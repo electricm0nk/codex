@@ -56,9 +56,9 @@
     "line": 10,
     "record_key": "Cold Iron Warden"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description",

@@ -56,9 +56,11 @@
     "line": 25,
     "record_key": "Codex-Named Unit (trait_champions_of_purity_cop_abilities_traits_lst_25)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "computed:pre_guard",
+    "derived:bonus"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

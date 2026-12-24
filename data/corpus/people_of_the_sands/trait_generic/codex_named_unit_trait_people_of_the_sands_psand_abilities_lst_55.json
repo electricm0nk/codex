@@ -56,9 +56,9 @@
     "line": 55,
     "record_key": "Codex-Named Unit (trait_people_of_the_sands_psand_abilities_lst_55)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

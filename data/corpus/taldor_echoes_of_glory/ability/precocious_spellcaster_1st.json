@@ -32,9 +32,10 @@
     "line": 15,
     "record_key": "Precocious Spellcaster 1st"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,

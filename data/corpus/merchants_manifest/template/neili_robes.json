@@ -39,9 +39,11 @@
     "line": 21,
     "record_key": "Neili Robes"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:simple_filename_kind_ingest"
+    "computed:choice",
+    "computed:tempbonus",
+    "derived:tempbonus"
   ],
   "license": "OGL",
   "pi_field": null,

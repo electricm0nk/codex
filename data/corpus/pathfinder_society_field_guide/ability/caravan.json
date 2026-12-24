@@ -56,9 +56,9 @@
     "line": 163,
     "record_key": "Prestige Award ~ Caravan"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

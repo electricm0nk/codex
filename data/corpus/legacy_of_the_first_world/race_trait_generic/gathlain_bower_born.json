@@ -64,9 +64,9 @@
     "line": 14,
     "record_key": "Gathlain ~ Bower Born"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description",

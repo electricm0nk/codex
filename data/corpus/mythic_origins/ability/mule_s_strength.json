@@ -64,9 +64,11 @@
     "line": 46,
     "record_key": "Mythic Path Ability ~ Mule's Strength"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
   ],
   "license": "OGL",
   "pi_field": null,

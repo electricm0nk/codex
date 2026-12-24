@@ -48,9 +48,9 @@
     "line": 19,
     "record_key": "Pesh Dealer_Trait"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

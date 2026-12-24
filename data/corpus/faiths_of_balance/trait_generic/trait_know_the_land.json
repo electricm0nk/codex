@@ -64,9 +64,10 @@
     "line": 32,
     "record_key": "Trait ~ Know the Land"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

@@ -36,8 +36,9 @@
     "line": 17,
     "record_key": "Evangelist Boon ~ Hadregash ~ Shut Up and Listen!"
   },
-  "wiring_class": "display",
+  "wiring_class": "derived",
   "wiring_class_signals": [
+    "derived:prose_formula_segment",
     "display:no_magnitude_token"
   ],
   "license": "OGL",

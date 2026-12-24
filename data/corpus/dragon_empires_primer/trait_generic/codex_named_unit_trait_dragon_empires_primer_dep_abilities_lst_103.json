@@ -56,9 +56,9 @@
     "line": 103,
     "record_key": "Codex-Named Unit (trait_dragon_empires_primer_dep_abilities_lst_103)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

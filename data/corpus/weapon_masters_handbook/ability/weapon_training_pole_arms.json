@@ -48,9 +48,9 @@
     "line": 177,
     "record_key": "Martial Focus ~ Weapon Training Pole Arms"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

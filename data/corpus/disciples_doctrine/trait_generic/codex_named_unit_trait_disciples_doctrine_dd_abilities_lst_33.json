@@ -72,9 +72,9 @@
     "line": 33,
     "record_key": "Codex-Named Unit (trait_disciples_doctrine_dd_abilities_lst_33)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

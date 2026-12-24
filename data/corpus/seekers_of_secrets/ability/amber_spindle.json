@@ -72,9 +72,9 @@
     "line": 94,
     "record_key": "Ioun Stone / Amber Spindle"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

@@ -56,9 +56,10 @@
     "line": 22,
     "record_key": "Codex-Named Unit (ability_kingmaker_players_guide_kmpg_abilities_lst_22)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name",

@@ -64,9 +64,11 @@
     "line": 44,
     "record_key": "Wisdom in the Flesh ~ DEX"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "computed:pre_guard",
+    "derived:bonus"
   ],
   "license": "PI-REDACTED",
   "pi_field": "raw_tokens",

@@ -48,9 +48,10 @@
     "line": 10,
     "record_key": "Codex-Named Unit (trait_legacy_of_the_first_world_lotfw_abilities_lst_10)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard",
+    "derived:bonus"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

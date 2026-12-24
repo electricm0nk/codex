@@ -23,9 +23,9 @@
     "line": 13,
     "record_key": "Codex-Named Unit (template_sargava_the_lost_colony_stlc_templates_lst_13)"
   },
-  "wiring_class": "display",
+  "wiring_class": "static",
   "wiring_class_signals": [
-    "display:simple_filename_kind_ingest"
+    "static:literal_magnitudes_only"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

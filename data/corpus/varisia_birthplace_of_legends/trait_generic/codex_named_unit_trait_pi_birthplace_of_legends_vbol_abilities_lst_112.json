@@ -52,9 +52,9 @@
     "line": 112,
     "record_key": "Codex-Named Unit (trait_pi_birthplace_of_legends_vbol_abilities_lst_112)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

@@ -43,9 +43,9 @@
     "line": 23,
     "record_key": "Guardian Spirit Level 6"
   },
-  "wiring_class": "display",
+  "wiring_class": "static",
   "wiring_class_signals": [
-    "display:simple_filename_kind_ingest"
+    "static:literal_magnitudes_only"
   ],
   "license": "OGL",
   "pi_field": null,

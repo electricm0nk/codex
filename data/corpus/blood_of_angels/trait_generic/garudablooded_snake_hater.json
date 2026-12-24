@@ -48,9 +48,10 @@
     "line": 20,
     "record_key": "GarudaBlooded ~ Snake Hater"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard",
+    "static:literal_magnitudes_only"
   ],
   "license": "OGL",
   "pi_field": null,

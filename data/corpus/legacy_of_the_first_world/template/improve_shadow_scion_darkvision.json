@@ -23,9 +23,9 @@
     "line": 10,
     "record_key": "Improve Shadow Scion Darkvision"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:simple_filename_kind_ingest"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

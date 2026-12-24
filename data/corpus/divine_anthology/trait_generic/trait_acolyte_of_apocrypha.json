@@ -48,9 +48,9 @@
     "line": 38,
     "record_key": "Trait ~ Acolyte of Apocrypha"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

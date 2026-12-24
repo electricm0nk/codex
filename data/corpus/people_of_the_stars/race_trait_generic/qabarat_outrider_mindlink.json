@@ -39,8 +39,9 @@
     "line": 139,
     "record_key": "Qabarat Outrider ~ Mindlink"
   },
-  "wiring_class": "display",
+  "wiring_class": "ambiguous",
   "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
     "display:no_magnitude_token"
   ],
   "license": "OGL",

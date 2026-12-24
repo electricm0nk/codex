@@ -44,9 +44,9 @@
     "line": 15,
     "record_key": "Codex-Named Unit (ability_heroes_of_the_high_court_hothc_abilities_lst_15)"
   },
-  "wiring_class": "static",
+  "wiring_class": "derived",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "derived:bonus"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

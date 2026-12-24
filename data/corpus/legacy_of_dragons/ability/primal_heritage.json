@@ -44,8 +44,11 @@
     "line": 39,
     "record_key": "Draconic Heritage ~ Primal"
   },
-  "wiring_class": "display",
+  "wiring_class": "derived",
   "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
     "display:no_magnitude_token"
   ],
   "license": "OGL",

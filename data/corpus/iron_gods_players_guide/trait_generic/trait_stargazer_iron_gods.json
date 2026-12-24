@@ -64,9 +64,9 @@
     "line": 10,
     "record_key": "Trait ~ Stargazer Iron Gods"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description",

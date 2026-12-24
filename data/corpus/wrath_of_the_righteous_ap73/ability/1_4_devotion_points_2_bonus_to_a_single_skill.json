@@ -56,9 +56,9 @@
     "line": 5,
     "record_key": "Devotion Reward ~ +2 Bonus to a Single Skill"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

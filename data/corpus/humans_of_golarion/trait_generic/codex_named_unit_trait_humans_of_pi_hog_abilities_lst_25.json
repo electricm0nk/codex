@@ -56,9 +56,10 @@
     "line": 25,
     "record_key": "Codex-Named Unit (trait_humans_of_pi_hog_abilities_lst_25)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description,name,raw_tokens",

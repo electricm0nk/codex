@@ -48,9 +48,9 @@
     "line": 207,
     "record_key": "Wayfinder Ioun Stone / Incandescent blue Sphere - Flawed"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

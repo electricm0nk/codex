@@ -56,9 +56,9 @@
     "line": 16,
     "record_key": "Codex-Named Unit (trait_mummys_mask_mummys_mask_players_guide_mm_abilities_lst_16)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

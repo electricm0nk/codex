@@ -36,9 +36,10 @@
     "line": 46,
     "record_key": "Equipment ~ Pelt of the Beast / Werewolf"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard",
+    "computed:tempbonus"
   ],
   "license": "OGL",
   "pi_field": null,

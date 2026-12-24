@@ -48,9 +48,9 @@
     "line": 62,
     "record_key": "Speak with Animals birds only ~ Constant"
   },
-  "wiring_class": "static",
+  "wiring_class": "derived",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "derived:spells"
   ],
   "license": "OGL",
   "pi_field": null,

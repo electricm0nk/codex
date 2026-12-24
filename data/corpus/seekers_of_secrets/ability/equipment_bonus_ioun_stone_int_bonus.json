@@ -36,9 +36,9 @@
     "line": 425,
     "record_key": "Equipment Bonus ~ Ioun Stone INT Bonus"
   },
-  "wiring_class": "static",
+  "wiring_class": "derived",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,

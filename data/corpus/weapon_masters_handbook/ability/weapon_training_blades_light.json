@@ -48,9 +48,9 @@
     "line": 168,
     "record_key": "Martial Focus ~ Weapon Training Blades Light"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

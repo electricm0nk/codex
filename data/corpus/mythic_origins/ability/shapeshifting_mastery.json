@@ -52,9 +52,11 @@
     "line": 37,
     "record_key": "Mythic Path Ability ~ Shapeshifting Mastery"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
   ],
   "license": "OGL",
   "pi_field": null,

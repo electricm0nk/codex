@@ -44,9 +44,9 @@
     "line": 13,
     "record_key": "Codex-Named Unit (trait_kingmaker_players_guide_kmpg_abilities_lst_13)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description,name,raw_tokens",

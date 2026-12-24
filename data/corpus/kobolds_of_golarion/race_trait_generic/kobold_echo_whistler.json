@@ -60,9 +60,9 @@
     "line": 29,
     "record_key": "Kobold ~ Echo Whistler"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

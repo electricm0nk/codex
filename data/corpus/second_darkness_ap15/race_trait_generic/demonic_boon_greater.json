@@ -20,9 +20,9 @@
     "line": 68,
     "record_key": "Demonic Boon (Greater)"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

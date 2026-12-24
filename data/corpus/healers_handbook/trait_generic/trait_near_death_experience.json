@@ -48,8 +48,9 @@
     "line": 18,
     "record_key": "Trait ~ Near-Death Experience"
   },
-  "wiring_class": "display",
+  "wiring_class": "ambiguous",
   "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
     "display:no_magnitude_token"
   ],
   "license": "PI-REDACTED",

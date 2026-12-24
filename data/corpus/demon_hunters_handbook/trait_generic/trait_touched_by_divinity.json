@@ -40,8 +40,10 @@
     "line": 41,
     "record_key": "Trait ~ Touched by Divinity"
   },
-  "wiring_class": "display",
+  "wiring_class": "derived",
   "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:prose_expr",
     "display:no_magnitude_token"
   ],
   "license": "OGL",

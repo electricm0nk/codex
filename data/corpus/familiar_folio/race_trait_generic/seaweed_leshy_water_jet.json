@@ -52,9 +52,10 @@
     "line": 87,
     "record_key": "Seaweed Leshy ~ Water Jet"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard",
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,

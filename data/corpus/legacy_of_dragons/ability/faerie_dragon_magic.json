@@ -56,9 +56,10 @@
     "line": 14,
     "record_key": "Builder Racial Trait ~ Faerie Dragon Magic"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard",
+    "derived:spells"
   ],
   "license": "OGL",
   "pi_field": null,

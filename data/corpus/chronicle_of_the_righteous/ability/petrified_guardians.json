@@ -36,8 +36,10 @@
     "line": 246,
     "record_key": "Celestial Boon ~ Soralyon ~ Petrified Guardians"
   },
-  "wiring_class": "display",
+  "wiring_class": "derived",
   "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
     "display:no_magnitude_token"
   ],
   "license": "OGL",

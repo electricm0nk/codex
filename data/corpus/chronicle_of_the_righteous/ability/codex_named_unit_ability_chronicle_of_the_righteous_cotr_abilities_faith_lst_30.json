@@ -60,9 +60,10 @@
     "line": 30,
     "record_key": "Codex-Named Unit (ability_chronicle_of_the_righteous_cotr_abilities_faith_lst_30)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard",
+    "derived:spells"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

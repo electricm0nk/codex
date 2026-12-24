@@ -56,9 +56,10 @@
     "line": 114,
     "record_key": "Ioun Stone / Emerald Ellipsoid - Cracked"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,

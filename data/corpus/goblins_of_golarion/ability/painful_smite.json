@@ -44,8 +44,9 @@
     "line": 15,
     "record_key": "Torture Subdomain ~ Painful Smite"
   },
-  "wiring_class": "display",
+  "wiring_class": "ambiguous",
   "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
     "display:no_magnitude_token"
   ],
   "license": "OGL",

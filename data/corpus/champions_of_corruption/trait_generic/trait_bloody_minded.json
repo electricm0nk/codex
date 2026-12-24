@@ -48,9 +48,9 @@
     "line": 12,
     "record_key": "Trait ~ Bloody-Minded"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

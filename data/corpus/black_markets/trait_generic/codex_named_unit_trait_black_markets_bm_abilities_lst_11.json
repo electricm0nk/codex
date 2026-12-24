@@ -72,9 +72,10 @@
     "line": 11,
     "record_key": "Codex-Named Unit (trait_black_markets_bm_abilities_lst_11)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description,name,raw_tokens",

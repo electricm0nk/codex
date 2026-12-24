@@ -68,9 +68,10 @@
     "line": 35,
     "record_key": "Havero Appendage ~ Acid-Spewer"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,

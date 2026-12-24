@@ -49,7 +49,7 @@
   },
   "wiring_class": "display",
   "wiring_class_signals": [
-    "display:simple_filename_kind_ingest"
+    "display:no_magnitude_token"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name",

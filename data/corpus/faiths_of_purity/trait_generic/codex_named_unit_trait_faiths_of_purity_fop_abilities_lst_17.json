@@ -56,9 +56,9 @@
     "line": 17,
     "record_key": "Codex-Named Unit (trait_faiths_of_purity_fop_abilities_lst_17)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "raw_tokens,name",

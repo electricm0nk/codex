@@ -56,9 +56,11 @@
     "line": 8,
     "record_key": "Trait ~ Exposed to Awfulness"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
   ],
   "license": "OGL",
   "pi_field": null,

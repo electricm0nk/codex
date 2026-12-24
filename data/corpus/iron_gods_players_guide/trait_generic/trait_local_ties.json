@@ -68,9 +68,10 @@
     "line": 6,
     "record_key": "Trait ~ Local Ties"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

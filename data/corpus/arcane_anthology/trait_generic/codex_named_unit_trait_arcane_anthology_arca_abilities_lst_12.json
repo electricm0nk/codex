@@ -56,9 +56,10 @@
     "line": 12,
     "record_key": "Codex-Named Unit (trait_arcane_anthology_arca_abilities_lst_12)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description,name,raw_tokens",

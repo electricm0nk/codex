@@ -40,8 +40,9 @@
     "line": 38,
     "record_key": "Trait ~ Relentless Fortitude"
   },
-  "wiring_class": "display",
+  "wiring_class": "ambiguous",
   "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
     "display:no_magnitude_token"
   ],
   "license": "PI-REDACTED",

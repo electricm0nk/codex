@@ -56,9 +56,10 @@
     "line": 20,
     "record_key": "Savannah Child_Trait"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description",

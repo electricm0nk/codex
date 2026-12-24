@@ -56,9 +56,9 @@
     "line": 171,
     "record_key": "Codex-Named Unit (trait_inner_sea_primer_isp_abilities_lst_171)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

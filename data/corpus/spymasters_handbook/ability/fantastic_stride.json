@@ -48,8 +48,9 @@
     "line": 112,
     "record_key": "Vigilante Talent ~ Fantastic Stride"
   },
-  "wiring_class": "display",
+  "wiring_class": "ambiguous",
   "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
     "display:no_magnitude_token"
   ],
   "license": "OGL",

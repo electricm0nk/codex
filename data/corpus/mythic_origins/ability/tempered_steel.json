@@ -48,8 +48,9 @@
     "line": 12,
     "record_key": "Mythic Path Ability ~ Tempered Steel"
   },
-  "wiring_class": "display",
+  "wiring_class": "derived",
   "wiring_class_signals": [
+    "derived:prose_formula_segment",
     "display:no_magnitude_token"
   ],
   "license": "PI-REDACTED",

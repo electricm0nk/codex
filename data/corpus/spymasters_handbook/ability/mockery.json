@@ -48,8 +48,9 @@
     "line": 115,
     "record_key": "Vigilante Talent ~ Mockery"
   },
-  "wiring_class": "display",
+  "wiring_class": "derived",
   "wiring_class_signals": [
+    "derived:prose_expr",
     "display:no_magnitude_token"
   ],
   "license": "OGL",

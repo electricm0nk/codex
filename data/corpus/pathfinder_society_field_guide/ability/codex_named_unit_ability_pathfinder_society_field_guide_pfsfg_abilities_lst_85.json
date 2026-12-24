@@ -56,9 +56,9 @@
     "line": 85,
     "record_key": "Codex-Named Unit (ability_pathfinder_society_field_guide_pfsfg_abilities_lst_85)"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description,name,raw_tokens",

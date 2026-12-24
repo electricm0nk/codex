@@ -40,9 +40,10 @@
     "line": 30,
     "record_key": "Vanity ~ Lookout"
   },
-  "wiring_class": "display",
+  "wiring_class": "ambiguous",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "ambiguous:prose_scaling_phrase",
+    "static:literal_magnitudes_only"
   ],
   "license": "OGL",
   "pi_field": null,

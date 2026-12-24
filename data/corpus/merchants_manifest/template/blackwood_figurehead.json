@@ -31,9 +31,9 @@
     "line": 20,
     "record_key": "Blackwood Figurehead"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:simple_filename_kind_ingest"
+    "computed:tempbonus"
   ],
   "license": "OGL",
   "pi_field": null,

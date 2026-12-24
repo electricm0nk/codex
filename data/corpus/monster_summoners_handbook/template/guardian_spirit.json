@@ -51,9 +51,11 @@
     "line": 17,
     "record_key": "Guardian Spirit"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:simple_filename_kind_ingest"
+    "computed:choice",
+    "computed:pre_guard",
+    "derived:sr"
   ],
   "license": "OGL",
   "pi_field": null,

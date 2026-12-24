@@ -56,8 +56,9 @@
     "line": 23,
     "record_key": "Codex-Named Unit (ability_divine_anthology_da_abilities_lst_23)"
   },
-  "wiring_class": "display",
+  "wiring_class": "ambiguous",
   "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
     "display:no_magnitude_token"
   ],
   "license": "PI-REDACTED",

@@ -48,9 +48,9 @@
     "line": 7,
     "record_key": "Trait ~ Lapsed Faith"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

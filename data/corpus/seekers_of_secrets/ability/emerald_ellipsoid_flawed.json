@@ -64,9 +64,10 @@
     "line": 115,
     "record_key": "Ioun Stone / Emerald Ellipsoid - Flawed"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,

@@ -52,9 +52,9 @@
     "line": 9,
     "record_key": "Codex-Named Unit (trait_serpents_skull_players_guide_sspg_abilities_lst_9)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description,name,raw_tokens",

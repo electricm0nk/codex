@@ -40,8 +40,9 @@
     "line": 28,
     "record_key": "Trait ~ Beast of the Society"
   },
-  "wiring_class": "display",
+  "wiring_class": "derived",
   "wiring_class_signals": [
+    "derived:prose_formula_segment",
     "display:no_magnitude_token"
   ],
   "license": "OGL",

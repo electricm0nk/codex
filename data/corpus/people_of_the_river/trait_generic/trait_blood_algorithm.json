@@ -48,8 +48,9 @@
     "line": 28,
     "record_key": "Trait ~ Blood Algorithm"
   },
-  "wiring_class": "display",
+  "wiring_class": "ambiguous",
   "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
     "display:no_magnitude_token"
   ],
   "license": "OGL",

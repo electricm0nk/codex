@@ -48,9 +48,10 @@
     "line": 26,
     "record_key": "Trait ~ Gnome Trickster"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard",
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,

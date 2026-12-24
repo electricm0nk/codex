@@ -64,9 +64,12 @@
     "line": 64,
     "record_key": "Codex-Named Unit (trait_divine_anthology_da_abilities_lst_64)"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:choice",
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:prose_formula_segment"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

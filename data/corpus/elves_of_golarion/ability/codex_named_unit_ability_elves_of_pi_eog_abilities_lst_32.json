@@ -56,9 +56,9 @@
     "line": 32,
     "record_key": "Codex-Named Unit (ability_elves_of_pi_eog_abilities_lst_32)"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

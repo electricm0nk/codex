@@ -148,9 +148,10 @@
     "line": 23,
     "record_key": "Darkborn ~ Poison Minion"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard",
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,

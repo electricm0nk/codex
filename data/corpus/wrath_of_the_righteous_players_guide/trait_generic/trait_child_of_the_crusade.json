@@ -56,9 +56,10 @@
     "line": 7,
     "record_key": "Trait ~ Child of the Crusade"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
   ],
   "license": "PI-REDACTED",
   "pi_field": "raw_tokens",

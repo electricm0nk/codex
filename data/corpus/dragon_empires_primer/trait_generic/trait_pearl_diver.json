@@ -51,9 +51,9 @@
     "line": 138,
     "record_key": "Trait ~ Pearl Diver"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

@@ -68,9 +68,10 @@
     "line": 62,
     "record_key": "Mythic Path Ability ~ Unbreakable Resilience"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

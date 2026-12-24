@@ -52,9 +52,9 @@
     "line": 11,
     "record_key": "Advanced Armor Training ~ Adaptable Training"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

@@ -56,9 +56,9 @@
     "line": 14,
     "record_key": "Codex-Named Unit (trait_elves_of_pi_eog_abilities_lst_14)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description,raw_tokens,name",

@@ -44,9 +44,9 @@
     "line": 78,
     "record_key": "Drawback ~ Superstitious"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

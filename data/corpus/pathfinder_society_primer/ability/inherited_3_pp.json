@@ -40,9 +40,9 @@
     "line": 45,
     "record_key": "Vanity ~ Inherited"
   },
-  "wiring_class": "display",
+  "wiring_class": "static",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "static:literal_magnitudes_only"
   ],
   "license": "OGL",
   "pi_field": null,

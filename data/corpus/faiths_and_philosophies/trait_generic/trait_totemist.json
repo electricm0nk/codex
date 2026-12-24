@@ -40,8 +40,9 @@
     "line": 36,
     "record_key": "Trait ~ Totemist"
   },
-  "wiring_class": "display",
+  "wiring_class": "derived",
   "wiring_class_signals": [
+    "derived:prose_expr",
     "display:no_magnitude_token"
   ],
   "license": "OGL",

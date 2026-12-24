@@ -44,9 +44,10 @@
     "line": 9,
     "record_key": "Deific Obedience Benefits"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:tempbonus",
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,

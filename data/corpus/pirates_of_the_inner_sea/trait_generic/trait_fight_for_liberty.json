@@ -44,8 +44,9 @@
     "line": 10,
     "record_key": "Trait ~ Fight for Liberty"
   },
-  "wiring_class": "display",
+  "wiring_class": "ambiguous",
   "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
     "display:no_magnitude_token"
   ],
   "license": "PI-REDACTED",

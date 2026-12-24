@@ -48,9 +48,10 @@
     "line": 35,
     "record_key": "Trait ~ Firebug"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard",
+    "derived:spells"
   ],
   "license": "OGL",
   "pi_field": null,

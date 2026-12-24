@@ -56,9 +56,9 @@
     "line": 20,
     "record_key": "Gnome ~ Nosophobia"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

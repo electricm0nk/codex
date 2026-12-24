@@ -36,8 +36,9 @@
     "line": 139,
     "record_key": "Banishment Domain ~ Dismissive Touch"
   },
-  "wiring_class": "display",
+  "wiring_class": "derived",
   "wiring_class_signals": [
+    "derived:prose_formula_segment",
     "display:no_magnitude_token"
   ],
   "license": "OGL",

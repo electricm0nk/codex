@@ -56,9 +56,9 @@
     "line": 32,
     "record_key": "Drawback ~ Lonely"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

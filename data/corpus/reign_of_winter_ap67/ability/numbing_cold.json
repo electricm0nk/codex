@@ -44,9 +44,9 @@
     "line": 39,
     "record_key": "Winter-Touched Fey ~ Numbing Cold"
   },
-  "wiring_class": "static",
+  "wiring_class": "derived",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,

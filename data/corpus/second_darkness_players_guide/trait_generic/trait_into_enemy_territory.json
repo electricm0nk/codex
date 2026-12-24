@@ -52,9 +52,9 @@
     "line": 59,
     "record_key": "Trait ~ Into Enemy Territory"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

@@ -52,9 +52,9 @@
     "line": 302,
     "record_key": "Wayfinder Ioun Stone Resonant Power ~ Pink And Green Sphere"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

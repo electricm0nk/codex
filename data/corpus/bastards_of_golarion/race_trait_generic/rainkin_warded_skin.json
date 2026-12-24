@@ -68,9 +68,10 @@
     "line": 31,
     "record_key": "Rainkin ~ Warded Skin"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard",
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,

@@ -44,9 +44,9 @@
     "line": 20,
     "record_key": "Masterpiece ~ Dance of Captivating Desire"
   },
-  "wiring_class": "static",
+  "wiring_class": "derived",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,

@@ -60,9 +60,9 @@
     "line": 35,
     "record_key": "Trait ~ Affinity of the Elements"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

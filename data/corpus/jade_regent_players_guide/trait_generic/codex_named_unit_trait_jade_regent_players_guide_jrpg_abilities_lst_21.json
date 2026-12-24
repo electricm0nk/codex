@@ -44,9 +44,9 @@
     "line": 21,
     "record_key": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_21)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

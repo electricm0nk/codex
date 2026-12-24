@@ -72,9 +72,10 @@
     "line": 9,
     "record_key": "Trait ~ Asmodean Acolyte"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description",

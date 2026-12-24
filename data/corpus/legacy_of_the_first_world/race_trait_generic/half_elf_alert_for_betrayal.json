@@ -64,9 +64,9 @@
     "line": 24,
     "record_key": "Half-Elf ~ Alert for Betrayal"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

@@ -34,7 +34,7 @@
   },
   "wiring_class": "static",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "static:literal_magnitudes_only"
   ],
   "license": "OGL",
   "pi_field": null,

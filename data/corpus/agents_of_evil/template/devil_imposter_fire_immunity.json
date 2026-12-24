@@ -35,9 +35,9 @@
     "line": 4,
     "record_key": "Devil Imposter Fire Immunity"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:simple_filename_kind_ingest"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

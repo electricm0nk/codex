@@ -44,9 +44,9 @@
     "line": 63,
     "record_key": "Codex-Named Unit (ability_pi_birthplace_of_legends_vbol_abilities_lst_63)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

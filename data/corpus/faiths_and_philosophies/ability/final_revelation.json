@@ -48,9 +48,10 @@
     "line": 26,
     "record_key": "Juju Mystery ~ Final Revelation"
   },
-  "wiring_class": "static",
+  "wiring_class": "derived",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "derived:bonus",
+    "derived:prose_formula_segment"
   ],
   "license": "OGL",
   "pi_field": null,

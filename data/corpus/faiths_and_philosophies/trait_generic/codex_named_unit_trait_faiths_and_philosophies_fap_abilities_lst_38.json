@@ -44,8 +44,9 @@
     "line": 38,
     "record_key": "Codex-Named Unit (trait_faiths_and_philosophies_fap_abilities_lst_38)"
   },
-  "wiring_class": "display",
+  "wiring_class": "ambiguous",
   "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
     "display:no_magnitude_token"
   ],
   "license": "PI-REDACTED",

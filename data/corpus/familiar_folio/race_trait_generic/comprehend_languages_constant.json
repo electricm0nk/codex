@@ -40,9 +40,9 @@
     "line": 92,
     "record_key": "Comprehend Languages ~ Constant"
   },
-  "wiring_class": "display",
+  "wiring_class": "derived",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "derived:spells"
   ],
   "license": "OGL",
   "pi_field": null,

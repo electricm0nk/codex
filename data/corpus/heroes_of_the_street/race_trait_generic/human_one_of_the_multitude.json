@@ -60,9 +60,9 @@
     "line": 18,
     "record_key": "Human ~ One of the Multitude"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

@@ -56,9 +56,10 @@
     "line": 80,
     "record_key": "Mythic Path Ability ~ Concentrated Barrage"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard",
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,

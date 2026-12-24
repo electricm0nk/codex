@@ -64,9 +64,9 @@
     "line": 50,
     "record_key": "Half-Elf ~ Drow Heritage"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

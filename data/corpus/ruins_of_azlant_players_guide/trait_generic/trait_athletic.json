@@ -64,9 +64,12 @@
     "line": 7,
     "record_key": "Trait ~ Athletic"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "ambiguous:prose_scaling_phrase",
+    "computed:choice",
+    "computed:pre_guard",
+    "derived:bonus"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description",

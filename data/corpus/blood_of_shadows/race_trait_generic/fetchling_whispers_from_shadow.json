@@ -60,9 +60,9 @@
     "line": 34,
     "record_key": "Fetchling ~ Whispers from Shadow"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description",

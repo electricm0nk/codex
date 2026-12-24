@@ -36,9 +36,9 @@
     "line": 28,
     "record_key": "Peerless Courtier ~ Bluff"
   },
-  "wiring_class": "static",
+  "wiring_class": "derived",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,

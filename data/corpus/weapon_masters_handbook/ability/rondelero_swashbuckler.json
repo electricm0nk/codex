@@ -120,9 +120,9 @@
     "line": 38,
     "record_key": "Swashbuckler Archetype ~ Rondelero Swashbuckler"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description",

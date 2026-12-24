@@ -68,9 +68,11 @@
     "line": 11,
     "record_key": "Trait ~ Touched by Divinity"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard",
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
   ],
   "license": "OGL",
   "pi_field": null,

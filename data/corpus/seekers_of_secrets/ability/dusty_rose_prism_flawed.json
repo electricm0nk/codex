@@ -52,9 +52,9 @@
     "line": 112,
     "record_key": "Ioun Stone / Dusty rose Prism - Flawed"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

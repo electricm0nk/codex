@@ -51,9 +51,9 @@
     "line": 173,
     "record_key": "Trait ~ Chivalrous"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description,raw_tokens",

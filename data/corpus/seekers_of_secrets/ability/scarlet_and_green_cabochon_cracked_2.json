@@ -48,9 +48,9 @@
     "line": 260,
     "record_key": "Wayfinder Ioun Stone / Scarlet and green Cabochon - Cracked"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

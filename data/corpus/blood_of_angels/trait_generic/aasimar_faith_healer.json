@@ -44,9 +44,10 @@
     "line": 31,
     "record_key": "Aasimar ~ Faith Healer"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard",
+    "static:literal_magnitudes_only"
   ],
   "license": "OGL",
   "pi_field": null,

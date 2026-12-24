@@ -36,9 +36,9 @@
     "line": 40,
     "record_key": "Rebellion Rank 16"
   },
-  "wiring_class": "display",
+  "wiring_class": "static",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "static:literal_magnitudes_only"
   ],
   "license": "OGL",
   "pi_field": null,

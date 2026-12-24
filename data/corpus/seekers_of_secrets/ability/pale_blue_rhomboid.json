@@ -36,9 +36,9 @@
     "line": 39,
     "record_key": "Equipment ~ Pale Blue Rhomboid"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

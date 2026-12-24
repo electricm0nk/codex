@@ -68,9 +68,10 @@
     "line": 38,
     "record_key": "Havero Appendage ~ Vorpal Tentacle"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,
