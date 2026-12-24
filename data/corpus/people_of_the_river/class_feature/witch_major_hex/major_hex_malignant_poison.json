@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Witch Major Hex ~ Malignant Poison",
+    "name": "Major Hex - Malignant Poison",
+    "class": "Witch Major Hex",
+    "description": "DC %1 |WitchHexDC_MalignantPoison As a full-round action, the witch can increase the save DC of any poison by 4 and increase its duration by 2 frequency increments (for example, large scorpion venom lasts 8 rounds instead of 6 and drow poison lasts 4 minutes instead of 2). Additionally, malignant poisons take effect immediately and do not have an onset time. This alchemical change lasts until the poison's extended duration ends or for %1 minutes, whichever comes first. After that, the poison reverts back to its original state.|WitchLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Major Hex ~ Malignant Poison"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialAttack.WitchHex.MajorHex"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "WitchLVL,10"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_MalignantPoison|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_MalignantPoison"
+      },
+      {
+        "key": "DESC",
+        "value": "As a full-round action, the witch can increase the save DC of any poison by 4 and increase its duration by 2 frequency increments (for example, large scorpion venom lasts 8 rounds instead of 6 and drow poison lasts 4 minutes instead of 2). Additionally, malignant poisons take effect immediately and do not have an onset time. This alchemical change lasts until the poison's extended duration ends or for %1 minutes, whichever comes first. After that, the poison reverts back to its original state.|WitchLVL"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Malignant Poison"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_MalignantPoison|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_MalignantPoison|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Malignant Poison)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 149,
+    "record_key": "Witch Major Hex ~ Malignant Poison"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

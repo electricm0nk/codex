@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 350.0,
+    "description": null,
+    "key": "Salt Lamp",
+    "name": "Salt Lamp",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "350"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_equip_magic_items.lst",
+    "record_key": "Salt Lamp",
+    "sha256": "4d8081a2fce1f600a5dc9ec2f86192ba51ed635b6e3cb5a70df8a377dd091a70"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

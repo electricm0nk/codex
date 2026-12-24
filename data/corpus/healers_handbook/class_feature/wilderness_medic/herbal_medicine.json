@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wilderness Medic ~ Herbal Medicine",
+    "name": "Herbal Medicine",
+    "class": "Ranger",
+    "description": "A wilderness medic can mimic the effects of stabilize at will in any wilderness area by spending one use of a healer's kit as long as he can see the target. Additionally, as a standard action %1 times per day, the wilderness medic can use encouraging words and herbs to lessen the severity of certain conditions affecting a touched target.|WildernessMedicHerbalMedicineTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wilderness Medic ~ Herbal Medicine"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger Class Features.Wilderness MedicClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildernessMedicHerbalMedicineTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A wilderness medic can mimic the effects of stabilize at will in any wilderness area by spending one use of a healer's kit as long as he can see the target. Additionally, as a standard action %1 times per day, the wilderness medic can use encouraging words and herbs to lessen the severity of certain conditions affecting a touched target.|WildernessMedicHerbalMedicineTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildernessMedicHerbalMedicineTimes|3+WIS"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 279,
+    "record_key": "Wilderness Medic ~ Herbal Medicine"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

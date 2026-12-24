@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Rogue Archetype ~ Snare Setter",
+    "name": "Snare Setter",
+    "class": "Rogue Archetype",
+    "description": "Deep in darkness, the snare setter constructs his deadly traps and brutal mechanisms to confound and destroy any who try to invade his domain.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rogue Archetype ~ Snare Setter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.RogueArchetype.RogueSneakAttack.RogueTrapfinding.RogueMasterStrike"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Rogue=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Rogue Archetype ~ Snare Setter],[!PREABILITY:1,CATEGORY=Archetype,TYPE.RogueSneakAttack,TYPE.RogueTrapfinding,TYPE.RogueMasterStrike]"
+      },
+      {
+        "key": "DESC",
+        "value": "Deep in darkness, the snare setter constructs his deadly traps and brutal mechanisms to confound and destroy any who try to invade his domain."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Snare Setter ~ Trapper|PRECLASS:1,Rogue=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Snare Setter ~ Trapsmithing|PRECLASS:1,Rogue=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Snare Setter ~ Deadly Traps|PRECLASS:1,Rogue=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Snare Setter ~ Sneak Attack|PRECLASS:1,Rogue=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Snare Setter ~ Master Snare Setter|PRECLASS:1,Rogue=20"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Rogue"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Rogue Archetype ~ Snare Setter],[!PREFACT:1,ABILITIES,Rogue_Archetype_SneakAttack=True,Rogue_Archetype_Trapfinding=True,Rogue_Archetype_MasterStrike=True]"
+      },
+      {
+        "key": "FACT",
+        "value": "Rogue_Archetype_SneakAttack|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Rogue_Archetype_Trapfinding|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Rogue_Archetype_MasterStrike|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Rogue_CF_SneakAttack|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Rogue_CF_Trapfinding|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Rogue_CF_MasterStrike|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities_class.lst",
+    "sha256": "217eea58a4677673d785f938bd1a98fd3471a1a77095f12abbedd01da8df601b",
+    "line": 94,
+    "record_key": "Rogue Archetype ~ Snare Setter"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

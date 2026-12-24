@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Firebrand Bombs",
+    "name": "Firebrand Bombs",
+    "class": null,
+    "description": "You can use %1 bombs each day. Bombs are considered weapons and can be selected using feats such as Point-Blank Shot and Weapon Focus. On a direct hit, your bomb inflicts 1d%2+%3 points of fire damage. Your bombs also inflict an additional %4d%2 points of fire damage that is not multiplied on a critical hit or by using feats such as Vital Strike. Splash damage from an your bomb is always equal to the bomb's minimum damage (%5). Those caught in the splash damage can attempt a DC %6 Reflex save for half damage.|FirebrandBombTimes|FirebrandBombDiceSize|FirebrandBombDamageBonus|FirebrandBombAdditionalDice|FirebrandBombSplashDamage|FirebrandBombDC|!PRERULE:1,FullAbilityDisplay You are adept at swiftly mixing various volatile chemicals and infusing them with their magical reserves to create powerful bombs that you can hurl at your enemies. You can use %1 bombs each day. Bombs are unstable, and if not used in the round they are created, they degrade and become inert - their method of creation prevents large volumes of explosive material from being created and stored. In order to create a bomb, you must use a small vial containing an ounce of liquid catalyst - you can create this liquid catalyst from small amounts of chemicals from an alchemy lab, and these supplies can be readily refilled in the same manner as a spellcaster's component pouch. Most firebrands create a number of catalyst vials at the start of the day equal to the total number of bombs they can create in that day - once created, a catalyst vial remains usable for years. Drawing the components of, creating, and throwing a bomb requires a standard action that provokes an attack of opportunity. Thrown bombs have a range of 20 feet and use the Throw Splash Weapon special attack. Bombs are considered weapons and can be selected using feats such as Point-Blank Shot and Weapon Focus. On a direct hit, your bomb inflicts 1d%2+%3 points of fire damage. Your bombs also inflict an additional %4d%2 points of fire damage that is not multiplied on a critical hit or by using feats such as Vital Strike. Splash damage from an your bomb is always equal to the bomb's minimum damage (%5). Those caught in the splash damage can attempt a DC %6 Reflex save for half damage.|FirebrandBombTimes|FirebrandBombDiceSize|FirebrandBombDamageBonus|FirebrandBombAdditionalDice|FirebrandBombSplashDamage|FirebrandBombDC|PRERULE:1,FullAbilityDisplay",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Firebrand Bombs"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FirebrandClassFeatures.SpecialAttack.Supernatural.Checklist.Bomb"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FirebrandBombLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FirebrandBombTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FirebrandBombDiceSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FirebrandBombAdditionalDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FirebrandBombDamageBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FirebrandBombSplashDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FirebrandBombDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FirebrandBombDamage|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use %1 bombs each day. Bombs are considered weapons and can be selected using feats such as Point-Blank Shot and Weapon Focus. On a direct hit, your bomb inflicts 1d%2+%3 points of fire damage. Your bombs also inflict an additional %4d%2 points of fire damage that is not multiplied on a critical hit or by using feats such as Vital Strike. Splash damage from an your bomb is always equal to the bomb's minimum damage (%5). Those caught in the splash damage can attempt a DC %6 Reflex save for half damage.|FirebrandBombTimes|FirebrandBombDiceSize|FirebrandBombDamageBonus|FirebrandBombAdditionalDice|FirebrandBombSplashDamage|FirebrandBombDC|!PRERULE:1,FullAbilityDisplay"
+      },
+      {
+        "key": "DESC",
+        "value": "You are adept at swiftly mixing various volatile chemicals and infusing them with their magical reserves to create powerful bombs that you can hurl at your enemies. You can use %1 bombs each day. Bombs are unstable, and if not used in the round they are created, they degrade and become inert - their method of creation prevents large volumes of explosive material from being created and stored. In order to create a bomb, you must use a small vial containing an ounce of liquid catalyst - you can create this liquid catalyst from small amounts of chemicals from an alchemy lab, and these supplies can be readily refilled in the same manner as a spellcaster's component pouch. Most firebrands create a number of catalyst vials at the start of the day equal to the total number of bombs they can create in that day - once created, a catalyst vial remains usable for years. Drawing the components of, creating, and throwing a bomb requires a standard action that provokes an attack of opportunity. Thrown bombs have a range of 20 feet and use the Throw Splash Weapon special attack. Bombs are considered weapons and can be selected using feats such as Point-Blank Shot and Weapon Focus. On a direct hit, your bomb inflicts 1d%2+%3 points of fire damage. Your bombs also inflict an additional %4d%2 points of fire damage that is not multiplied on a critical hit or by using feats such as Vital Strike. Splash damage from an your bomb is always equal to the bomb's minimum damage (%5). Those caught in the splash damage can attempt a DC %6 Reflex save for half damage.|FirebrandBombTimes|FirebrandBombDiceSize|FirebrandBombDamageBonus|FirebrandBombAdditionalDice|FirebrandBombSplashDamage|FirebrandBombDC|PRERULE:1,FullAbilityDisplay"
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|Bomb"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FirebrandBombDamageBonus|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FirebrandBombSplashDamage|1+FirebrandBombAdditionalDice+FirebrandBombDamageBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FirebrandBombDC|10+(FirebrandBombLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FirebrandBombTimes|FirebrandBombLVL+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FirebrandBombAdditionalDice|(FirebrandBombLVL-1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FirebrandBombDamage|(FirebrandBombDiceSize-6)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FirebrandBombLVL|FirebrandLVL-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bomb|DAMAGESIZE|FirebrandBombDamage"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bomb|DAMAGE|FirebrandBombDamageBonus-CHA"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|FirebrandBombTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 121,
+    "record_key": "Firebrand Bombs"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

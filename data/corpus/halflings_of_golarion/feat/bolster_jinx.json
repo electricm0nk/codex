@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
+    "key": "Bolster Jinx",
+    "category": "Jinx",
+    "name": "Bolster Jinx",
+    "description": "Your ability to resist certain effects somehow makes it even harder for creatures you jinx to do the same. A jinxed target's penalty on Fortitude, Reflex, or Will saves increases by 2 if you have the Great Fortitude, Lightning Reflexes, or Iron Will feat, respectively. If you have more than one of these feats, the additional penalties apply to all of the corresponding saves.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Halfling Jinx",
+      "PREABILITY:1,CATEGORY=FEAT,Great Fortitude,Iron Will,Lightning Reflexes"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/halflings_of_golarion/haog_feats.lst",
+    "sha256": "1f1552e500a5e71d376f47447c30065abfc9101473aefd6ae0f5d11f5e6d624f",
+    "line": 22,
+    "record_key": "Bolster Jinx"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

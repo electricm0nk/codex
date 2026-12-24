@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Babble-Peddler",
+    "category": "General",
+    "name": "Babble-Peddler",
+    "description": "Your talent for flimflam allows you to trick creatures into exchanging valuable objects for whatever junk you happen to offer.",
+    "prerequisites": [
+      "PRERACE:1,Gnome,RACESUBTYPE=Gnome",
+      "PRESKILL:2,Appraise=5,Bluff=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/gnomes_of_golarion/gnog_feats.lst",
+    "sha256": "f8915e5d2d1599f1328d715946079b485759ee8a0d7ddf5eeac908b44a0b8095",
+    "line": 13,
+    "record_key": "Babble-Peddler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

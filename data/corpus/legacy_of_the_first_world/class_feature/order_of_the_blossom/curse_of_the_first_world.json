@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Order of the Blossom ~ Curse of the First World",
+    "name": "Curse of the First World",
+    "class": "Order of the Blossom",
+    "description": "An order of the blossom cavalier channels pandemonium through his weapon. His melee attacks count as chaotic-aligned for the purpose of overcoming damage reduction. In addition, whenever he confirms a critical hit against a target under an enchantment effect, that target is confused for 1d6 rounds. Each round the confused creature rolls to determine its action, it rolls twice and the cavalier chooses which result to use. This is a mind-affecting effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Blossom ~ Curse of the First World"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "An order of the blossom cavalier channels pandemonium through his weapon. His melee attacks count as chaotic-aligned for the purpose of overcoming damage reduction. In addition, whenever he confirms a critical hit against a target under an enchantment effect, that target is confused for 1d6 rounds. Each round the confused creature rolls to determine its action, it rolls twice and the cavalier chooses which result to use. This is a mind-affecting effect."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 138,
+    "record_key": "Order of the Blossom ~ Curse of the First World"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

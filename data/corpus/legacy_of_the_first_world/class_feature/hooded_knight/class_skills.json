@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Hooded Knight ~ Class Skills",
+    "name": "Class Skills",
+    "class": "Cavalier",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hooded Knight ~ Class Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Features.HoodedKnightClassFeatures"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Bluff|TYPE=Craft|Diplomacy|Handle Animal|Intimidate|Knowledge (geography)|TYPE=Profession|Ride|Sense Motive|Survival"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 122,
+    "record_key": "Hooded Knight ~ Class Skills"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

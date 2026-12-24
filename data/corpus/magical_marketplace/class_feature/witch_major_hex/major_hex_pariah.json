@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Witch Major Hex ~ Pariah",
+    "name": "Major Hex - Pariah",
+    "class": "Witch Major Hex",
+    "description": "DC %1 |WitchHexDC_Pariah The witch can cause a creature within 60 feet to be shunned by its allies for %1 rounds. Any other creature attempting to directly assist the target with a harmless spell or aid another action must attempt a Will save. If the save succeeds, the aiding creature is unaffected by this hex. If the save fails, the aiding creature can't follow through, the action is lost, and the aiding creature can't directly aid the target for the duration of this hex. This hex does not prevent the target from benefiting from area of effect spells.|INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Major Hex ~ Pariah"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.WitchHex.MajorHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchMajorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,10]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_Pariah|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_Pariah"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch can cause a creature within 60 feet to be shunned by its allies for %1 rounds. Any other creature attempting to directly assist the target with a harmless spell or aid another action must attempt a Will save. If the save succeeds, the aiding creature is unaffected by this hex. If the save fails, the aiding creature can't follow through, the action is lost, and the aiding creature can't directly aid the target for the duration of this hex. This hex does not prevent the target from benefiting from area of effect spells.|INT"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Pariah"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_Pariah|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_Pariah|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Pariah)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities_class.lst",
+    "sha256": "846127760d48ac05a4f56b030eabb02cf15ddb6c81d750860ae52df90f052fa8",
+    "line": 59,
+    "record_key": "Witch Major Hex ~ Pariah"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

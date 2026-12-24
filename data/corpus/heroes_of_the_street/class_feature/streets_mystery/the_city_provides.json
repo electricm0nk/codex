@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Streets Mystery ~ The City Provides",
+    "name": "The City Provides",
+    "class": "Oracle",
+    "description": "Once per day as a full-round action when in an urban environment, you can scrounge up any nonmagical item of your choosing with a value of up to %1 gp. You cannot obtain coins or trade goods, and the item is too tattered to resell (though fully functional). If you scrounge a new item, any item previously obtained in this way becomes useless.|10*OracleLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Streets Mystery ~ The City Provides"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.StreetsRevelation.Extraordinary.PerDayOracleRevelation"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day as a full-round action when in an urban environment, you can scrounge up any nonmagical item of your choosing with a value of up to %1 gp. You cannot obtain coins or trade goods, and the item is too tattered to resell (though fully functional). If you scrounge a new item, any item previously obtained in this way becomes useless.|10*OracleLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 129,
+    "record_key": "Streets Mystery ~ The City Provides"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

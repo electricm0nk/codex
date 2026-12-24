@@ -24,66 +24,27 @@
       "pcgen": 1
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "reign_of_winter_players_guide:class_feature:winter_witch",
-          "reign_of_winter_players_guide:class_feature:winter_witch_blizzard_sight",
-          "reign_of_winter_players_guide:class_feature:winter_witch_cantrips",
-          "reign_of_winter_players_guide:class_feature:winter_witch_cold_flesh",
-          "reign_of_winter_players_guide:class_feature:winter_witch_familiar",
-          "reign_of_winter_players_guide:class_feature:winter_witch_freeze_and_thaw",
-          "reign_of_winter_players_guide:class_feature:winter_witch_hexes",
-          "reign_of_winter_players_guide:class_feature:winter_witch_hyperboreal_patronage",
-          "reign_of_winter_players_guide:class_feature:winter_witch_ice_magic",
-          "reign_of_winter_players_guide:class_feature:winter_witch_iceglide",
-          "reign_of_winter_players_guide:class_feature:winter_witch_inexorable_cold",
-          "reign_of_winter_players_guide:class_feature:winter_witch_patron",
-          "reign_of_winter_players_guide:class_feature:winter_witch_sculpt_ice_and_snow",
-          "reign_of_winter_players_guide:class_feature:winter_witch_spells_per_day",
-          "reign_of_winter_players_guide:class_feature:winter_witch_unearthly_cold",
-          "reign_of_winter_players_guide:class_feature:winter_witch_unnatural_cold",
-          "reign_of_winter_players_guide:class_feature:winter_witch_weapon_and_armor_proficiency",
-          "reign_of_winter_players_guide:class_feature:winter_witch_winter_hex",
-          "reign_of_winter_players_guide:class_feature:winter_witch_winter_witchcraft",
-          "reign_of_winter_players_guide:class_feature:witch_archetype_winter_witch",
-          "reign_of_winter_players_guide:class_feature:witch_hex_frostfoot",
-          "reign_of_winter_players_guide:class_feature:witch_hex_frozen_caress",
-          "reign_of_winter_players_guide:class_feature:witch_hex_numbing_chill"
-        ]
-      },
+      "excluded": {},
       "files": [
         "rowpg_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 23,
       "pcgen": 23
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "reign_of_winter_players_guide:equipment:hex_nail"
-        ]
-      },
+      "excluded": {},
       "files": [
         "rowpg_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "reign_of_winter_players_guide:monster:arctic_fox",
-          "reign_of_winter_players_guide:monster:ermine",
-          "reign_of_winter_players_guide:monster:familiar_arctic_fox",
-          "reign_of_winter_players_guide:monster:familiar_ermine",
-          "reign_of_winter_players_guide:monster:familiar_snowy_owl",
-          "reign_of_winter_players_guide:monster:snowy_owl"
-        ]
-      },
+      "excluded": {},
       "files": [
         "rowpg_races.lst"
       ],
-      "held": 0,
+      "held": 6,
       "pcgen": 6
     },
     "race": {
@@ -119,8 +80,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 15,
-    "records_redacted": 2,
+    "records_processed": 45,
+    "records_redacted": 3,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -158,6 +119,38 @@
         "file": "rowpg_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 52,
+        "code": "ROWPG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 62
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 62
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 62
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 62,
+        "code": "ROWPG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 62
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 58
@@ -175,21 +168,6 @@
       "command": "python3 scripts/book_lane.py run --id reign_of_winter_players_guide --pcgen-path pathfinder/paizo/adventure_path/reign_of_winter/players_guide (after the join's generators), then check",
       "what": "class: 1 unit(s) not made in the lane",
       "where": "data/corpus/reign_of_winter_players_guide/class/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id reign_of_winter_players_guide --pcgen-path pathfinder/paizo/adventure_path/reign_of_winter/players_guide (after the join's generators), then check",
-      "what": "class_feature: 23 unit(s) not made in the lane",
-      "where": "data/corpus/reign_of_winter_players_guide/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id reign_of_winter_players_guide --pcgen-path pathfinder/paizo/adventure_path/reign_of_winter/players_guide (after the join's generators), then check",
-      "what": "equipment: 1 unit(s) not made in the lane",
-      "where": "data/corpus/reign_of_winter_players_guide/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id reign_of_winter_players_guide --pcgen-path pathfinder/paizo/adventure_path/reign_of_winter/players_guide (after the join's generators), then check",
-      "what": "monster: 6 unit(s) not made in the lane",
-      "where": "data/corpus/reign_of_winter_players_guide/monster/"
     },
     {
       "command": "python3 scripts/book_lane.py run --id reign_of_winter_players_guide --pcgen-path pathfinder/paizo/adventure_path/reign_of_winter/players_guide (after the join's generators), then check",

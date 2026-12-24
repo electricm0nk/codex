@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Runeguard ~ Virtuous Rune",
+    "name": "Virtuous Rune",
+    "class": "Runeguard",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Runeguard ~ Virtuous Rune"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Runeguard Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Virtuous Rune Choice|1+(RuneguardLVL>=2)+(RuneguardLVL>=4)+(RuneguardLVL>=5)+(RuneguardLVL>=6)+(RuneguardLVL>=8)+(RuneguardLVL>=9)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ism.lst",
+    "sha256": "64a75dac80154fb6c198c1941bb3a32e39cd420fd67e8f396c3e5390eed0b3c3",
+    "line": 8,
+    "record_key": "Runeguard ~ Virtuous Rune"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Scaled Fist ~ Draconic Fury",
+    "name": "Draconic Fury",
+    "class": "Monk",
+    "description": "The scaled fist has gained some control over the draconic energies she studies. The scaled fist can expend 1 point from her ki pool as a swift action to imbue her natural attacks with this energy, causing them to deal an extra 1d6 points of",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scaled Fist ~ Draconic Fury"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Features.ScaledFistClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The scaled fist has gained some control over the draconic energies she studies. The scaled fist can expend 1 point from her ki pool as a swift action to imbue her natural attacks with this energy, causing them to deal an extra 1d6 points of"
+      },
+      {
+        "key": "DESC",
+        "value": " acid|PREVAREQ:ScaledFist_Acid,1"
+      },
+      {
+        "key": "DESC",
+        "value": " cold|PREVAREQ:ScaledFist_Cold,1"
+      },
+      {
+        "key": "DESC",
+        "value": " electricity|PREVAREQ:ScaledFist_Electricity,1"
+      },
+      {
+        "key": "DESC",
+        "value": " fire|PREVAREQ:ScaledFist_Fire,1"
+      },
+      {
+        "key": "DESC",
+        "value": " damage for %1 rounds.|MonkLVL/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 281,
+    "record_key": "Scaled Fist ~ Draconic Fury"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

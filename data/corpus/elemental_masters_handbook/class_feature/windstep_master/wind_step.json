@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Windstep Master ~ Wind Step",
+    "name": "Wind Step",
+    "class": "Monk",
+    "description": "The windstep master's steps become supernaturally light. As a move action, he can use air walk (as per the spell) up to a distance equal to his fast movement bonus. He must reach a solid, level surface able to support his weight by the end of his turn or he falls.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Windstep Master ~ Wind Step"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Features.WindstepMasterClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The windstep master's steps become supernaturally light. As a move action, he can use air walk (as per the spell) up to a distance equal to his fast movement bonus. He must reach a solid, level surface able to support his weight by the end of his turn or he falls."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 148,
+    "record_key": "Windstep Master ~ Wind Step"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

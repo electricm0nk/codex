@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Investigator ~ Rogue Talent ~ Scry Slip",
+    "name": "Scry Slip",
+    "class": "Investigator",
+    "description": "Whenever a investigator with this talent is targeted by a scrying effect that allows a Will save, the caster of the divination must succeed at a caster level check (DC %1). This talent wards the investigator and any objects she is holding or carrying.|15+InvestigatorTalentLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Investigator ~ Rogue Talent ~ Scry Slip"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RogueClassFeatures.SpecialQuality.Supernatural.RogueTalent"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a investigator with this talent is targeted by a scrying effect that allows a Will save, the caster of the divination must succeed at a caster level check (DC %1). This talent wards the investigator and any objects she is holding or carrying.|15+InvestigatorTalentLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 166,
+    "record_key": "Investigator ~ Rogue Talent ~ Scry Slip"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

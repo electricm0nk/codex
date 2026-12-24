@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Vexing Dodger ~ Distracting Climber",
+    "name": "Distracting Climber",
+    "class": "Rogue",
+    "description": "When a vexing dodger attempts a dirty trick maneuver against a creature she's climbing, she gets a +%1 bonus on the combat maneuver check. If she chooses to sicken the target with her dirty trick and succeeds at her combat maneuver check, the target must succeed at a Fortitude saving throw (DC %2) or be nauseated for 1 round.|SneakAttackDice|10+(RogueLVL/2)+INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vexing Dodger ~ Distracting Climber"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vexing Dodger Class Feature.Rogue Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "When a vexing dodger attempts a dirty trick maneuver against a creature she's climbing, she gets a +%1 bonus on the combat maneuver check. If she chooses to sicken the target with her dirty trick and succeeds at her combat maneuver check, the target must succeed at a Fortitude saving throw (DC %2) or be nauseated for 1 round.|SneakAttackDice|10+(RogueLVL/2)+INT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_abilities_class.lst",
+    "sha256": "c56ba23ca80b782d52b1e7dd4e5572662bbbbce990a4dc8ab19c97edcf7e3c68",
+    "line": 43,
+    "record_key": "Vexing Dodger ~ Distracting Climber"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

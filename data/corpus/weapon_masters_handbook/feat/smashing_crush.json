@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Smashing Crush",
+    "category": "Combat",
+    "name": "Smashing Crush",
+    "description": "Your hammers strike objects with destructive force. While using Smashing Style, if you successfully damage an object with the sunder combat maneuver, you reduce its hardness by 1. An object can't have its hardness reduced to less than 50% of its normal hardness, and its hardness is restored when the damage dealt by the sunder attack is repaired.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Improved Sunder,Smashing Style",
+      "PREABILITY:1,CATEGORY=FEAT,Weapon Focus",
+      "PRESTAT:1,STR=13",
+      "PRETEXT:Prerequisites: Str 13, Improved Sunder, Smashing Style, Weapon Focus with the chosen weapon."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 49,
+    "record_key": "Smashing Crush"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

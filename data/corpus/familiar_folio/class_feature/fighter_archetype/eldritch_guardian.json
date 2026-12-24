@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Fighter Archetype ~ Eldritch Guardian",
+    "name": "Eldritch Guardian",
+    "class": "Fighter Archetype",
+    "description": "Eldritch guardians are trained to detect and give warning about magic threats to the people and places they protect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fighter Archetype ~ Eldritch Guardian"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.FighterArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Fighter=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Fighter Archetype ~ Eldritch Guardian],[!PREFACT:1,ABILITIES,Fighter_Archetype_ClassSkills=True,Fighter_Archetype_BonusFeat1=True,Fighter_Archetype_BonusFeat2=True,Fighter_Archetype_Bravery=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Eldritch guardians are trained to detect and give warning about magic threats to the people and places they protect."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Eldritch Guardian ~ Class Skills|PRECLASS:1,Fighter=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Eldritch Guardian ~ Familiar|PRECLASS:1,Fighter=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Eldritch Guardian ~ Share Training|PRECLASS:1,Fighter=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Eldritch Guardian ~ Steel Will|PRECLASS:1,Fighter=2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_Archetype_BonusFeat1|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_Archetype_BonusFeat2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_Archetype_Bravery|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_CF_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_CF_BonusFeat1|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_CF_BonusFeat2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_CF_Bravery|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 76,
+    "record_key": "Fighter Archetype ~ Eldritch Guardian"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

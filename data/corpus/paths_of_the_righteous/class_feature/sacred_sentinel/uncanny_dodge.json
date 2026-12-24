@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Sacred Sentinel ~ Uncanny Dodge",
+    "name": "Uncanny Dodge",
+    "class": "Sacred Sentinel",
+    "description": "A sacred sentinel gains the ability to react to danger before her senses would normally allow her to do so. She gains uncanny dodge, as per the rogue class feature. If the character gains uncanny dodge from another class, she automatically gains improved uncanny dodge (as per the rogue talent).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sacred Sentinel ~ Uncanny Dodge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Sacred Sentinel Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "A sacred sentinel gains the ability to react to danger before her senses would normally allow her to do so. She gains uncanny dodge, as per the rogue class feature. If the character gains uncanny dodge from another class, she automatically gains improved uncanny dodge (as per the rogue talent)."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Uncanny Dodge ~ Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UncannyDodgeLVL|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UncannyDodgeFlankingLevel|SacredSentinelLVL|TYPE=EachClass.STACK"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 174,
+    "record_key": "Sacred Sentinel ~ Uncanny Dodge"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

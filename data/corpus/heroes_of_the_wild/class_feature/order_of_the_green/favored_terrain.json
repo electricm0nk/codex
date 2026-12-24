@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Order of the Green ~ Favored Terrain",
+    "name": "Favored Terrain",
+    "class": "Order of the Green",
+    "description": "An order of the Green cavalier chooses a favored terrain from the list of ranger favored terrains. He gains this as a favored terrain, as the ranger ability of the same name. Every 6 levels, he selects another favored terrain. In addition, at each such interval, the skill bonus in any one favored terrain (including the one just selected, if so desired) increases by 2.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Green ~ Favored Terrain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierOrderAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CavalierFavoredTerrainLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "An order of the Green cavalier chooses a favored terrain from the list of ranger favored terrains. He gains this as a favored terrain, as the ranger ability of the same name. Every 6 levels, he selects another favored terrain. In addition, at each such interval, the skill bonus in any one favored terrain (including the one just selected, if so desired) increases by 2."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Common Favored Terrain"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Basic Favored Terrain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredTerrainPool|(CavalierFavoredTerrainLVL+4)/6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CavalierFavoredTerrainLVL|CavalierLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 40,
+    "record_key": "Order of the Green ~ Favored Terrain"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

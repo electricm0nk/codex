@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:59Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Genie ~ Unchained Eidolon LVL12",
+    "delivery": null,
+    "description": "At 12th level, genie eidolons lose the resistance evolution gained at 1st level and instead gain the immunity evolution to the selected energy type. They can also cast plane shift as a spell-like ability once per day (CL 12th), but only to transport willing targets to the Astral Plane, Elemental Planes, or Material Plane.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "elemental_masters_handbook:monster_ability:genie_unchained_eidolon_lvl12",
+    "name": "Eidolon Progession Lv.12",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "GenieLVL12"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/support/emh_abilities_race_pu.lst",
+    "sha256": "f257340b4cc55d59766a9c3e17e0e3505a29875673d221c4a174e14adcd48a3b",
+    "line": 17,
+    "record_key": "Genie ~ Unchained Eidolon LVL12"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:spells"
+  ]
+}

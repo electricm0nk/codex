@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Patient Ambusher ~ Learned Traps",
+    "name": "Learned Traps",
+    "class": "Hunter",
+    "description": "At 3rd level and every 3 hunter levels thereafter, a patient ambusher can learn a new type of trap. Once a trap is learned, it can't be unlearned and replaced with a different type of trap. The patient ambusher cannot select an individual trap more than once.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Patient Ambusher ~ Learned Traps"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hunter Class Features.PatientAmbusherClassFeatures.SpecialAttack"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level and every 3 hunter levels thereafter, a patient ambusher can learn a new type of trap. Once a trap is learned, it can't be unlearned and replaced with a different type of trap. The patient ambusher cannot select an individual trap more than once."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NumberOfTraps|HunterLVL/3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 97,
+    "record_key": "Patient Ambusher ~ Learned Traps"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

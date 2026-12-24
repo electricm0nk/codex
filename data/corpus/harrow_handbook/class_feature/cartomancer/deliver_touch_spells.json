@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Cartomancer ~ Deliver Touch Spells",
+    "name": "Deliver Touch Spells",
+    "class": "Witch",
+    "description": "When the cartomancer uses the Deadly Dealer feat with a card fom her spell deck, the card is not destroyed and gains the returning weapon special ability. In addition, the cartomancer can deliver a touch spell with a thrown card. This uses the Deadly Dealer feat (see below), except the attack is resolved as a ranged touch attack and the card deals no damage of its own. This ability can be used with any card (not just one fom the cartomancer's spell deck).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cartomancer ~ Deliver Touch Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Feature.CartomancerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "When the cartomancer uses the Deadly Dealer feat with a card fom her spell deck, the card is not destroyed and gains the returning weapon special ability. In addition, the cartomancer can deliver a touch spell with a thrown card. This uses the Deadly Dealer feat (see below), except the attack is resolved as a ranged touch attack and the card deals no damage of its own. This ability can be used with any card (not just one fom the cartomancer's spell deck)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 34,
+    "record_key": "Cartomancer ~ Deliver Touch Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

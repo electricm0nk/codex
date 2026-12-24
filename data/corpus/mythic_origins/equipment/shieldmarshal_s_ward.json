@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": null,
+    "description": null,
+    "key": "Shieldmarshal's Ward",
+    "name": "Shieldmarshal's Ward",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Wood"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +1 ~ Shield.Special Ability ~ Arrow Deflection ~ Shield.Special Ability ~ Enhancement Cost|8000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPROP",
+        "value": "If arrow successfully deflected, as a free action spend a mythic point to redirect the projectile toward another creature in line of effect using original attack and damage rolls."
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever the bearer of this shield successfully deflects a projectile using the shield, she can, as a free action, expend one use of mythic power to redirect the deflected projectile toward any creature to which she has a clear line of effect, using the original attacker's attack and damage rolls. The range increment penalty on the attack roll of this deflected projectile is calculated from the original point at which the projectile was fired. A character who possesses levels in the Shieldmarshal prestige class can bear a shieldmarshal's ward without penalty, even if she isn't proficient with it."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_equipment.lst",
+    "record_key": "Shieldmarshal's Ward",
+    "sha256": "8298aed03c227395da0a47eabcad6a06f382c6d96fe039f9a87ee51aef75b5b8"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

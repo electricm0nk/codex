@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Titan Fighter ~ Unstoppable Momentum",
+    "name": "Unstoppable Momentum",
+    "class": "Fighter",
+    "description": "A titan fighter gains a +%1 bonus on combat maneuver checks and to CMD while wielding a weapon sized for a creature of a larger size category. When wielding oversized weapons, the titan fighter can attempt to bull rush, drag, overrun, reposition, and trip creatures up to two sizes categories larger than himself.|(FighterLVL-4)/4",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Titan Fighter ~ Unstoppable Momentum"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Titan Fighter Class Feature.Fighter Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A titan fighter gains a +%1 bonus on combat maneuver checks and to CMD while wielding a weapon sized for a creature of a larger size category. When wielding oversized weapons, the titan fighter can attempt to bull rush, drag, overrun, reposition, and trip creatures up to two sizes categories larger than himself.|(FighterLVL-4)/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_abilities_class.lst",
+    "sha256": "c56ba23ca80b782d52b1e7dd4e5572662bbbbce990a4dc8ab19c97edcf7e3c68",
+    "line": 31,
+    "record_key": "Titan Fighter ~ Unstoppable Momentum"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

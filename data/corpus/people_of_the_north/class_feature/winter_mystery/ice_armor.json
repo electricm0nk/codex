@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Winter Mystery ~ Ice Armor",
+    "name": "Ice Armor",
+    "class": "Oracle",
+    "description": "You can conjure armor of ice that grants you a +%1 armor bonus to AC.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Winter Mystery ~ Ice Armor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WinterRevelation.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "IceArmorBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "IceArmorDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can conjure armor of ice that grants you a +%1 armor bonus to AC."
+      },
+      {
+        "key": "DESC",
+        "value": "This icy armor also grants you DR 5/piercing.|PREVARGTEQ:OracleLVL,13"
+      },
+      {
+        "key": "DESC",
+        "value": "In cold conditions, the armor bonus and DR bonus increase by 2; in very hot conditions, however, they decrease by 2. You can use this armor for %2 hours per day. This duration does not need to be consecutive, but must be spent in 1-hour increments.|IceArmorBonus|IceArmorDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|IceArmorBonus|(max(2,floor(OracleLVL+1)/4))*2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|IceArmorDuration|OracleLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities_class.lst",
+    "sha256": "047d587c19d2ae9de6917e6f67cadc4e2ecce197dad2bb81a157d78bce93965d",
+    "line": 20,
+    "record_key": "Winter Mystery ~ Ice Armor"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

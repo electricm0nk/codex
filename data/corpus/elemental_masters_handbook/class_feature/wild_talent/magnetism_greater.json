@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wild Talent ~ Magnetism (Greater)",
+    "name": "Magnetism, Greater",
+    "class": "Wild Talent",
+    "description": "Element air or earth; Type utility (Sp); Level 9; Burn 0; Saving Throw none; Spell Resistance no; You can repel or attract metal objects in a vast line with a magnetism so strong that there is no hope of escaping. This functions as repel metal or stone, except only for metal objects, and you can also pull the objects toward you instead of pushing them away. The effect lasts for 1 round, and the pulling version of the effect can't pull objects into the air unless they are already airborne. You can accept 1 point of burn to increase the duration to %1 rounds.|KineticistLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Magnetism (Greater)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Utility Wild Talent"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Wild Talent ~ Magnetic Infusion,Wild Talent ~ Magnetism"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:KineticistLVL_Air,9],[PREVARGTEQ:KineticistLVL_Earth,9]"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Magnetic infusion, magnetism"
+      },
+      {
+        "key": "DESC",
+        "value": "Element air or earth; Type utility (Sp); Level 9; Burn 0; Saving Throw none; Spell Resistance no; You can repel or attract metal objects in a vast line with a magnetism so strong that there is no hope of escaping. This functions as repel metal or stone, except only for metal objects, and you can also pull the objects toward you instead of pushing them away. The effect lasts for 1 round, and the pulling version of the effect can't pull objects into the air unless they are already airborne. You can accept 1 point of burn to increase the duration to %1 rounds.|KineticistLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 138,
+    "record_key": "Wild Talent ~ Magnetism (Greater)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

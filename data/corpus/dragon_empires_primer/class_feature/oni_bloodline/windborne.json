@@ -1,0 +1,97 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Oni Bloodline ~ Windborne",
+    "name": "Windborne",
+    "class": "Sorcerer",
+    "description": "You can turn gaseous (as the spell gaseous form) for %1 rounds per day. These rounds need not be consecutive.|Sorcerer_OniWindborne_Duration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Oni Bloodline ~ Windborne"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Oni Bloodline ~ Power LVL 09.Sorcerer Bloodline Power.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Oni"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Oni_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Oni_BloodlinePower9LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_OniWindborne_Duration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_OniWindborne_Speed|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can turn gaseous (as the spell gaseous form) for %1 rounds per day. These rounds need not be consecutive.|Sorcerer_OniWindborne_Duration"
+      },
+      {
+        "key": "DESC",
+        "value": "Your speed while gaseous increases by +%1 feet.|Sorcerer_OniWindborne_Speed|PREVARGTEQ:Sorcerer_Oni_BloodlinePower9LVL,11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_OniWindborne_Duration|Sorcerer_Oni_BloodlinePower9LVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_OniWindborne_Speed|min(floor((TL-9)/2*10),50)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1 rounds/day)|Sorcerer_OniWindborne_Duration"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_OniWindborne_Duration"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Rounds per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|OniBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 97,
+    "record_key": "Oni Bloodline ~ Windborne"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

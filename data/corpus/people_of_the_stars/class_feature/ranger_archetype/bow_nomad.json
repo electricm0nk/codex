@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Ranger Archetype ~ Bow Nomad",
+    "name": "Bow Nomad",
+    "class": "Ranger Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger Archetype ~ Bow Nomad"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "RangerArchetype.RangerWildEmpathy.RangerEndurance.RangerFavoredTerrain.RangerCamouflage.RangerHideInPlainSight"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "PREHANDSGTEQ",
+        "value": "4"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Ranger Archetype ~ Bow Nomad],[!PREABILITY:1,CATEGORY=Archetype,TYPE.RangerWildEmpathy,TYPE.RangerEndurance,TYPE.RangerFavoredTerrain,TYPE.RangerCamouflage,TYPE.RangerHideInPlainSight]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Bow Nomad ~ Twin Bows|PRECLASS:1,Ranger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Bow Nomad ~ Combat Style|PRECLASS:1,Ranger=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Bow Nomad ~ Agile Maneuvers|PRECLASS:1,Ranger=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Bow Nomad ~ Trick Shot|PRECLASS:1,Ranger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Bow Nomad ~ Focused Fire|PRECLASS:1,Ranger=6"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_class.lst",
+    "sha256": "c0c809bf58d3c77d6e2f43c0421b45ac586e89ad97a6d78b0fb1f567bb1b0aa6",
+    "line": 6,
+    "record_key": "Ranger Archetype ~ Bow Nomad"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Fighter Dawnflower Dervish ~ Rapid Attack",
+    "name": "Rapid Attack",
+    "class": "Fighter Dawnflower Dervish",
+    "description": "You can combine a full attack with a single move. You must forgo the attack at your highest bonus but may take the remaining attacks at any point during your movement. This movement provokes attacks of opportunity as normal.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fighter Dawnflower Dervish ~ Rapid Attack"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.FighterArmorTraining3"
+      },
+      {
+        "key": "DESC",
+        "value": "You can combine a full attack with a single move. You must forgo the attack at your highest bonus but may take the remaining attacks at any point during your movement. This movement provokes attacks of opportunity as normal."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+    "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+    "line": 23,
+    "record_key": "Fighter Dawnflower Dervish ~ Rapid Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

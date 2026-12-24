@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Patron Familiar ~ Familiar's Illusions",
+    "name": "Familiar's Illusions",
+    "class": "Patron Familiar",
+    "description": "The familiar has a mischievous predilection toward simple illusions. Once per day, the familiar can use a 0-level illusion spell on its master's spell list as a spell-like ability. It can also use a 1st-level illusion spell on its master's spell list once per day.|PRECLASS:1,Witch=10 It can also use a 2nd-level illusion spell on its master's spell list once per day.|PRECLASS:1,Witch=20",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Patron Familiar ~ Familiar's Illusions"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "The familiar has a mischievous predilection toward simple illusions. Once per day, the familiar can use a 0-level illusion spell on its master's spell list as a spell-like ability."
+      },
+      {
+        "key": "DESC",
+        "value": "It can also use a 1st-level illusion spell on its master's spell list once per day.|PRECLASS:1,Witch=10"
+      },
+      {
+        "key": "DESC",
+        "value": "It can also use a 2nd-level illusion spell on its master's spell list once per day.|PRECLASS:1,Witch=20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 130,
+    "record_key": "Patron Familiar ~ Familiar's Illusions"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

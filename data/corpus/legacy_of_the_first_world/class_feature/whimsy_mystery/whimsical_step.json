@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Whimsy Mystery ~ Whimsical Step",
+    "name": "Whimsical Step",
+    "class": "Oracle",
+    "description": "%1 times per day as a move action, you can teleport up to %2 feet.|WhimsicalStepTimes|10*OracleLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Whimsy Mystery ~ Whimsical Step"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WhimsyRevelation.Supernatural.PerDayOracleRevelation"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=7"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WhimsicalStepTimes|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 times per day as a move action, you can teleport up to %2 feet.|WhimsicalStepTimes|10*OracleLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WhimsicalStepTimes|(OracleLVL-3)/4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_class_ui.lst",
+    "sha256": "eef7995062c8cb83a69d9c61e77a466beaf245bece77a00525ba279f0a85e3da",
+    "line": 18,
+    "record_key": "Whimsy Mystery ~ Whimsical Step"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

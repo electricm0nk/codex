@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Restoration Spirit ~ Spirit of Life",
+    "name": "Spirit of Life",
+    "class": "Shaman",
+    "description": "The shaman's spirit animal transforms into a conduit of life energy able to store succoring magic that can keep the shaman's allies safe. This allows the spirit animal to cast stabilize as a spell-like ability at will using the shaman's level as the spell's caster level. In addition, the shaman can transfer any cure spell (a spell with \"cure\" in its name) she casts to her spirit animal as a swift action, provided that the spirit animal is within 30 feet of her.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Restoration Spirit ~ Spirit of Life"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman's spirit animal transforms into a conduit of life energy able to store succoring magic that can keep the shaman's allies safe. This allows the spirit animal to cast stabilize as a spell-like ability at will using the shaman's level as the spell's caster level. In addition, the shaman can transfer any cure spell (a spell with \"cure\" in its name) she casts to her spirit animal as a swift action, provided that the spirit animal is within 30 feet of her."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 128,
+    "record_key": "Restoration Spirit ~ Spirit of Life"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

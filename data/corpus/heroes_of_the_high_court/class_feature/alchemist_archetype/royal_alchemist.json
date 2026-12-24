@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Alchemist Archetype ~ Royal Alchemist",
+    "name": "Royal Alchemist",
+    "class": "Alchemist Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alchemist Archetype ~ Royal Alchemist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.AlchemistArchetype"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Alchemist=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Alchemist Archetype ~ Royal Alchemist],[!PREFACT:1,ABILITIES,Alchemist_Archetype_ClassSkills=True,Alchemist_Archetype_PoisonUse=True,Alchemist_Archetype_SwiftPoisoning=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Royal Alchemist ~ Class Skills|PRECLASS:1,Alchemist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Royal Alchemist ~ Alchemical Antidote|PRECLASS:1,Alchemist=2"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_Archetype_PoisonUse|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_Archetype_SwiftPoisoning|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_CF_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_CF_PoisonUse|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_CF_SwiftPoisoning|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 7,
+    "record_key": "Alchemist Archetype ~ Royal Alchemist"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Hamatula Grasp",
+    "category": "Combat",
+    "name": "Hamatula Grasp",
+    "description": "You deal terrible damage to impaled foes.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Hamatula Strike,Improved Grapple",
+      "PRESTAT:1,STR=13",
+      "PRETOTALAB:9"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_feats.lst",
+    "sha256": "af1881fb06744584d01557c864452018486fee41d801f1bd5f240a39cb66ab73",
+    "line": 16,
+    "record_key": "Hamatula Grasp"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

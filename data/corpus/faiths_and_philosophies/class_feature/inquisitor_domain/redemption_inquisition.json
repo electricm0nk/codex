@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Inquisitor Domain ~ Redemption Inquisition",
+    "name": "Redemption Inquisition",
+    "class": "Inquisitor Domain",
+    "description": "You reach out to your misguided fellows and give them every chance to turn back from conflict with the true faith, even if your differences come to violence.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisitor Domain ~ Redemption Inquisition"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InquisitorDomain.Inquisition"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainRedemptionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainRedemptionDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainRedemptionTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You reach out to your misguided fellows and give them every chance to turn back from conflict with the true faith, even if your differences come to violence."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Redemption Domain ~ Patient Sensibility"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Redemption Domain ~ Redeemer's Mercy|PREVARGTEQ:DomainRedemptionLVL,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Redemption Domain ~ Second Chance|PREVARGTEQ:DomainRedemptionLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainRedemptionLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainRedemptionDC|10+(DomainRedemptionLVL/2)+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainRedemptionTimes|DomainPowerTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 94,
+    "record_key": "Inquisitor Domain ~ Redemption Inquisition"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

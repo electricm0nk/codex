@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Ranger Trap ~ Selective Trigger",
+    "name": "Selective Trigger*",
+    "class": "Ranger Trap",
+    "description": "The ranger adds a race, type, alignment, or minimum weight restriction to the trap's trigger. If this is an extraordinary trap, the ranger can choose only the minimum weight restriction.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger Trap ~ Selective Trigger"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trap Selective Trigger"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RangerClassFeatures.SpecialAttack.RangerTrap.RangerTrapAddon.Extraordinary.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The ranger adds a race, type, alignment, or minimum weight restriction to the trap's trigger. If this is an extraordinary trap, the ranger can choose only the minimum weight restriction."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities_class.lst",
+    "sha256": "217eea58a4677673d785f938bd1a98fd3471a1a77095f12abbedd01da8df601b",
+    "line": 36,
+    "record_key": "Ranger Trap ~ Selective Trigger"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

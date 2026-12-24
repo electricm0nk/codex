@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Corpse Hunter ~ Spells",
+    "name": "Spells",
+    "class": "Monk",
+    "description": "In addition to the default spells on the ranger spell list, a corpse hunter adds the following to his list of spells at the indicated spell levels: 1st-bless water, detect undead, hide from undead, sanctify corpse, 2nd-halt undead, 3rd-speak with dead, 4th-searing light.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Corpse Hunter ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "In addition to the default spells on the ranger spell list, a corpse hunter adds the following to his list of spells at the indicated spell levels: 1st-bless water, detect undead, hide from undead, sanctify corpse, 2nd-halt undead, 3rd-speak with dead, 4th-searing light."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Ranger=1|Bless Water,Detect Undead,Hide from Undead,Sanctify Corpse"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Ranger=2|Halt Undead"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Ranger=3|Speak with Dead"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Ranger=4|Searing Light"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 55,
+    "record_key": "Corpse Hunter ~ Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

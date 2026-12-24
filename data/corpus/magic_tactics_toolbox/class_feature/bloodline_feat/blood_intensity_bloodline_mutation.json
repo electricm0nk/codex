@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Bloodline Feat ~ Blood Intensity",
+    "name": "Blood Intensity Bloodline Mutation",
+    "class": "Bloodline Feat",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodline Feat ~ Blood Intensity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Bloodline Feat.Sorcerer Bloodline Feat"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Archetype ~ Blood Intensity,Bloodrager Archetype ~ Blood Intensity"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Sorcerer=3,Bloodrager=8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Mutation ~ Blood Intensity"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 31,
+    "record_key": "Bloodline Feat ~ Blood Intensity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

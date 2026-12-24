@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Slums Spirit ~ Manifestation",
+    "name": "Manifestation",
+    "class": "Shaman",
+    "description": "The shaman becomes a spirit of the slums. She is immune to all diseases and poisons. When in an urban environment, she gains a +4 insight bonus to her AC and on Reflex saves.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slums Spirit ~ Manifestation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman becomes a spirit of the slums. She is immune to all diseases and poisons. When in an urban environment, she gains a +4 insight bonus to her AC and on Reflex saves."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+4 on Reflex saves in urban environments"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+4 on AC in urban environments"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 187,
+    "record_key": "Slums Spirit ~ Manifestation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

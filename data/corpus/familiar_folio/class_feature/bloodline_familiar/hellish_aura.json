@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Bloodline Familiar ~ Hellish Aura",
+    "name": "Hellish Aura",
+    "class": "Bloodline Familiar",
+    "description": "Animals don't willingly approach the familiar unless the animal's master succeeds at a DC %1 Handle Animal, Ride, or wild empathy check. Animal companions, familiars and mounts are immune to this effect.|BloodlineFamiliarHellishAuraDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodline Familiar ~ Hellish Aura"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BloodlineFamiliarHellishAuraDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Animals don't willingly approach the familiar unless the animal's master succeeds at a DC %1 Handle Animal, Ride, or wild empathy check. Animal companions, familiars and mounts are immune to this effect.|BloodlineFamiliarHellishAuraDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BloodlineFamiliarHellishAuraDC|15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BloodlineFamiliarHellishAuraDC|5|PREVARGTEQ:FamiliarMasterLVL,10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BloodlineFamiliarHellishAuraDC|5|PREVARGTEQ:FamiliarMasterLVL,20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 48,
+    "record_key": "Bloodline Familiar ~ Hellish Aura"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

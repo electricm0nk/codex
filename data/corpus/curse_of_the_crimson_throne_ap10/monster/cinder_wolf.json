@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:40Z",
+  "data": {
+    "ability_keys": [],
+    "challenge_rating": "2",
+    "corpus_key": "Cinder Wolf",
+    "external_ability_refs": [
+      "Cinder Wolf Trip",
+      "Fast Healing",
+      "Fiery Body",
+      "Resistance To Fire",
+      "Vulnerability To Cold"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "curse_of_the_crimson_throne_ap10:monster:cinder_wolf",
+    "monster_class": "Magical Beast:2",
+    "name": "Cinder Wolf",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d6",
+        "name": "Bite"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Magical Beast",
+    "size": "M",
+    "source_page": "p.84",
+    "speeds": [
+      {
+        "feet": 50,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 6
+      },
+      {
+        "ability": "DEX",
+        "amount": 2
+      },
+      {
+        "ability": "CON",
+        "amount": 4
+      },
+      {
+        "ability": "INT",
+        "amount": -8
+      },
+      {
+        "ability": "WIS",
+        "amount": 2
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_races.lst",
+    "sha256": "e471cdb4b2f119682f9911dc15c854ae75d096680aace43ecd0df7d48c2abc70",
+    "line": 8,
+    "record_key": "Cinder Wolf"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

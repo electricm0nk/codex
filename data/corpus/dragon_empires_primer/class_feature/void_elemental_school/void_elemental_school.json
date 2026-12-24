@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Void Elemental School",
+    "name": "Void Elemental School",
+    "class": null,
+    "description": "The void is a complex idea considered by some to be a fifth element - one that comprises thought, space, spiritualism, and insight. Wizards who tap into its mysterious powers gain control over energies that bind the earth to the heavens and the planes to their mysterious and eternal alignments, as well as the powers that stitch living beings to their spirits. The void elemental school presented here is an additional arcane school for the wizard class.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.WizardClassFeatures.ClassSpecialization.ArcaneSchool"
+      },
+      {
+        "key": "DEFINE",
+        "value": "VoidElementalSchoolLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "VoidElementalSchoolProgressionLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The void is a complex idea considered by some to be a fifth element - one that comprises thought, space, spiritualism, and insight. Wizards who tap into its mysterious powers gain control over energies that bind the earth to the heavens and the planes to their mysterious and eternal alignments, as well as the powers that stitch living beings to their spirits. The void elemental school presented here is an additional arcane school for the wizard class."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Void Elemental School ~ Reveal Weakness|Void Elemental School ~ Void Awareness|Void Elemental School ~ Void Magic"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Void Elemental School ~ Aura of Prescience|PREVARGTEQ:VoidElementalSchoolProgressionLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Elemental Opposition School|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VoidElementalSchoolLVL|WizardSchoolLvl"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VoidElementalSchoolProgressionLVL|ArcaneSchoolProgressionLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.142"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 104,
+    "record_key": "Void Elemental School"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

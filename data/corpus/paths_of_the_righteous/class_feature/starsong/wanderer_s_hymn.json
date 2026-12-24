@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Starsong ~ Wanderer's Hymn",
+    "name": "Wanderer's Hymn",
+    "class": "Sphere Singer",
+    "description": "The sphere singer can use music to hasten her steps. As long as she maintains this starsong performance, she gains a +30-foot enhancement bonus to her base land speed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Starsong ~ Wanderer's Hymn"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Sphere Singer Class Feature.SpecialQuality.Supernatural.BardicPerformance.Bardic Performance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "DESC",
+        "value": "The sphere singer can use music to hasten her steps. As long as she maintains this starsong performance, she gains a +30-foot enhancement bonus to her base land speed."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_oa_ui.lst",
+    "sha256": "eab2b1bf160a41a86ad1bba928d1c0bb209a6e4178d83ac4c9faef8cb6906f86",
+    "line": 13,
+    "record_key": "Starsong ~ Wanderer's Hymn"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

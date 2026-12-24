@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Soul Warden ~ Harvest",
+    "name": "Harvest",
+    "class": "Soul Warden",
+    "description": "Whenever a soul warden destroys an undead creature using channel positive energy, channel damage, or a spell with an instantaneous duration, he regains a use of channel damage. A soul warden can regain only one use of channel damage per round, and can regain %1 uses of channel damage per day. A soul warden cannot use this to exceed his maximum number of uses of channel damage per day.|SoulWardenLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Soul Warden ~ Harvest"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Soul Warden Class Features.ClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a soul warden destroys an undead creature using channel positive energy, channel damage, or a spell with an instantaneous duration, he regains a use of channel damage. A soul warden can regain only one use of channel damage per round, and can regain %1 uses of channel damage per day. A soul warden cannot use this to exceed his maximum number of uses of channel damage per day.|SoulWardenLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 88,
+    "record_key": "Soul Warden ~ Harvest"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

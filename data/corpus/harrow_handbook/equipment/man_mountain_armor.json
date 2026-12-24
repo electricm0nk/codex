@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": null,
+    "description": "3 times/day, can turn area around wearer into difficult terrain when struck in melee combat, may knock adjacent opponents prone.",
+    "key": "Man Mountain Armor",
+    "name": "Man Mountain Armor",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +1 ~ Armor.Special Ability ~ Titanic ~ Armor.Special Ability ~ Enhancement Cost|26400"
+      },
+      {
+        "key": "SPROP",
+        "value": "3 times/day, can turn area around wearer into difficult terrain when struck in melee combat, may knock adjacent opponents prone."
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_equip_arms_armor.lst",
+    "record_key": "Man Mountain Armor",
+    "sha256": "31aef8bd60e594fabae6f7df8f0965d3ddc8e0d8a6b9d9397d2db203c880f68c"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

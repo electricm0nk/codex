@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Sacred Attendant ~ Channel Beauty",
+    "name": "Channel Beauty",
+    "class": "Cleric",
+    "description": "Whenever a sacred attendant channels energy to heal, she can opt to reduce the number of dice she rolls by 1 or more. For every die the sacred attendant subtracts, each of the targets of the channeled energy is healed of 1 point of Charisma damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sacred Attendant ~ Channel Beauty"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cleric Class Features.SacredAttendantClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Cleric ~ Channel Energy|Healing ~ Channel Positive Energy"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Channel Energy|-1"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a sacred attendant channels energy to heal, she can opt to reduce the number of dice she rolls by 1 or more. For every die the sacred attendant subtracts, each of the targets of the channeled energy is healed of 1 point of Charisma damage."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 199,
+    "record_key": "Sacred Attendant ~ Channel Beauty"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

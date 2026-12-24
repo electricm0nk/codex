@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Skald Archetype ~ Court Poet",
+    "name": "Court Poet",
+    "class": "Skald Archetype",
+    "description": "Many courts are places of artistic refinement, attracting those performers who wish to revel in an aristocratic art scene. Such artists may aim to become a darling of the court, focusing on the aesthetic requirements of a particular tradition as well as learning details about that court’s history and culture. Court poets elevate the skald’s love of history and poetry to an aristocratic ideal, captivating courts with complicated poetic traditions and inspiring others with their craft. Some court poets go on to create their own works, weaving their magic and force of personality into their unique performances.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Skald Archetype ~ Court Poet"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SkaldArchetype"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "DESC",
+        "value": "Many courts are places of artistic refinement, attracting those performers who wish to revel in an aristocratic art scene. Such artists may aim to become a darling of the court, focusing on the aesthetic requirements of a particular tradition as well as learning details about that court’s history and culture. Court poets elevate the skald’s love of history and poetry to an aristocratic ideal, captivating courts with complicated poetic traditions and inspiring others with their craft. Some court poets go on to create their own works, weaving their magic and force of personality into their unique performances."
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Skald=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Skald Archetype ~ Court Poet],[!PREFACT:1,ABILITIES,Skald_Archetype_InspiredRage=True,Skald_Archetype_SongOfStrength=True,Skald_Archetype_WellVersed=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Court Poet ~ Raging Song|PRECLASS:1,Skald=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Court Poet ~ Insightful Contemplation|PRECLASS:1,Skald=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Court Poet ~ Song of Inspiration|PRECLASS:1,Skald=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Court Poet ~ Handling the Crowd|PRECLASS:1,Skald=2"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_InspiredRage|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_SongOfStrength|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_WellVersed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_InspiredRage|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_SongOfStrength|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_WellVersed|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 172,
+    "record_key": "Skald Archetype ~ Court Poet"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

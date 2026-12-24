@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Cavalier Order ~ Order of the Green",
+    "name": "Order of the Green",
+    "class": "Cavalier",
+    "description": "Cavaliers of the order of the green are dedicated to protecting wild places and creatures, embracing the Green Faith in all its glory and terror. These cavaliers believe in preventing perversions to the natural order, through force if necessary.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cavalier Order ~ Order of the Green"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierOrder.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Cavaliers of the order of the green are dedicated to protecting wild places and creatures, embracing the Green Faith in all its glory and terror. These cavaliers believe in preventing perversions to the natural order, through force if necessary."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Order of the Green ~ Edicts|PREVARGTEQ:OrderAbilityLvl,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Order of the Green ~ Challenge|PREVARGTEQ:OrderAbilityLvl,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Order of the Green ~ Skills|PREVARGTEQ:OrderAbilityLvl,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Order of the Green ~ Order Abilities|PREVARGTEQ:OrderAbilityLvl,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Order of the Green ~ Favored Terrain|PREVARGTEQ:OrderAbilityLVL,2|PREVAREQ:OrderAbility2,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Order of the Green ~ Cut the Corruption|PREVARGTEQ:OrderAbilityLVL,8|PREVAREQ:OrderAbility8,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Order of the Green ~ End of the Cycle|PREVARGTEQ:OrderAbilityLVL,15|PREVAREQ:OrderAbility15,0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 34,
+    "record_key": "Cavalier Order ~ Order of the Green"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

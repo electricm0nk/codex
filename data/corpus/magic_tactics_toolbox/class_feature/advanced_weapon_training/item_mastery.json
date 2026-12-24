@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Advanced Weapon Training ~ Combat Competence",
+    "name": "Item Mastery",
+    "class": "Advanced Weapon Training",
+    "description": "The fighter gains an item mastery feat as a bonus feat, which functions with any magic weapon he wields, even if the magic weapon does not meet the feat's normal requirements. He must meet all of the feat's prerequisites.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Advanced Weapon Training ~ Combat Competence"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WeaponTraining.Advanced Weapon Training.WeaponTraining2.WeaponTraining3.WeaponTraining4.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:FighterLVL,9],[PREVARGTEQ:AdvancedWeaponTrainingQualify,1]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "DESC",
+        "value": "The fighter gains an item mastery feat as a bonus feat, which functions with any magic weapon he wields, even if the magic weapon does not meet the feat's normal requirements. He must meet all of the feat's prerequisites."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Item Mastery Feat|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 7,
+    "record_key": "Advanced Weapon Training ~ Combat Competence"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

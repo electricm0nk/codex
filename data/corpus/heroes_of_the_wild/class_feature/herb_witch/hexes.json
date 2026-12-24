@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Herb Witch ~ Hexes",
+    "name": "Hexes",
+    "class": "Witch",
+    "description": "An herb witch must select cauldron as her hex at 2nd level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Herb Witch ~ Hexes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Witch Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An herb witch must select cauldron as her hex at 2nd level."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Witch Hex ~ Cauldron"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 148,
+    "record_key": "Herb Witch ~ Hexes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

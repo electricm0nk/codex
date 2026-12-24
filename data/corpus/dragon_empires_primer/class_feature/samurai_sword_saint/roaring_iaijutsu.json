@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Samurai Sword Saint ~ Roaring Iaijutsu",
+    "name": "Roaring Iaijutsu",
+    "class": "Samurai Sword Saint",
+    "description": "Your iaijutsu strike deafens foes upon impact. When you successfully hit with an iaijutsu strike, all foes within 30 feet must succeed at a Fortitude save (DC %1) or be deafened for 1d4 minutes. This ability replaces greater banner.|SwordSaintRoaringIaijutsuSave",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Samurai Sword Saint ~ Roaring Iaijutsu"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.SamuraiGreaterBanner"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SwordSaintRoaringIaijutsuSave|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your iaijutsu strike deafens foes upon impact. When you successfully hit with an iaijutsu strike, all foes within 30 feet must succeed at a Fortitude save (DC %1) or be deafened for 1d4 minutes. This ability replaces greater banner.|SwordSaintRoaringIaijutsuSave"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SwordSaintRoaringIaijutsuSave|10+(SamuraiLVL/2)+STR"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 30,
+    "record_key": "Samurai Sword Saint ~ Roaring Iaijutsu"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

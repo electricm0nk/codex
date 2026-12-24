@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Harrow Bloodline ~ Invoke the Harrow",
+    "name": "Invoke the Harrow",
+    "class": "Sorcerer",
+    "description": "You can draw a random harrow card from a complete harrow deck you own as a standard action and channel the aspects of the card into your body. You take on superficial traits featured on the card and gain a +4 enhancement bonus to the ability score associated with the card's suit. You can invoke the harrow for %1 minutes per day; the duration need not be continuous, but it must be used in 1-minute increments.|Sorcerer_HarrowInvokeTheHarrow_Duration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Harrow Bloodline ~ Invoke the Harrow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Harrow Bloodline ~ Power LVL 09.Sorcerer Bloodline Power.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Harrow"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Harrow_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Harrow_BloodlinePower9LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_HarrowInvokeTheHarrow_Duration|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_HarrowInvokeTheHarrow_Duration|Sorcerer_Harrow_BloodlinePower9LVL"
+      },
+      {
+        "key": "DESC",
+        "value": "You can draw a random harrow card from a complete harrow deck you own as a standard action and channel the aspects of the card into your body. You take on superficial traits featured on the card and gain a +4 enhancement bonus to the ability score associated with the card's suit. You can invoke the harrow for %1 minutes per day; the duration need not be continuous, but it must be used in 1-minute increments.|Sorcerer_HarrowInvokeTheHarrow_Duration"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|%1 minutes/day|Sorcerer_HarrowInvokeTheHarrow_Duration"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|HarrowBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 159,
+    "record_key": "Harrow Bloodline ~ Invoke the Harrow"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

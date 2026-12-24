@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Hermit ~ Mystery",
+    "name": "Mystery",
+    "class": "Oracle",
+    "description": "A hermit must choose a mystery that adds Survival to his list of class skills, such as nature or stone. [PCGen cannot enforce this at this time]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hermit ~ Mystery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Oracle Class Features.HermitClassFeatures"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "A hermit must choose a mystery that adds Survival to his list of class skills, such as nature or stone. [PCGen cannot enforce this at this time]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 187,
+    "record_key": "Hermit ~ Mystery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,152 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Oracle Archetype ~ Elementalist Oracle",
+    "name": "Elementalist Oracle",
+    "class": "Oracle Archetype",
+    "description": "An elementalist oracle has an affinity with the elements and elemental creatures. She can communicate with elemental creatures, and can eventually become an elemental herself.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Oracle Archetype ~ Elementalist Oracle"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Oracle Archetype.OracleArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Oracle Archetype ~ Elementalist Oracle],[!PREFACT:1,ABILITIES,Oracle_Archetype_MysterySpell4=true,Oracle_Archetype_MysterySpell6=true,Oracle_Archetype_MysterySpell8=true,Oracle_Archetype_MysterySpell10=true,Oracle_Archetype_MysterySpell12=true,Oracle_Archetype_MysterySpell18=true,Oracle_Archetype_Revelation1=true,Oracle_Archetype_Revelation11=true,Oracle_Archetype_FinalRevelation=true]"
+      },
+      {
+        "key": "DESC",
+        "value": "An elementalist oracle has an affinity with the elements and elemental creatures. She can communicate with elemental creatures, and can eventually become an elemental herself."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Elementalist Oracle ~ Bonus Spells|PRECLASS:1,Oracle=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Elementalist Oracle ~ Elemental Linguist|PRECLASS:1,Oracle=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Elementalist Oracle ~ Elemental Form|PRECLASS:1,Oracle=11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Elementalist Oracle ~ Final Revelation|PRECLASS:1,Oracle=20"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_Archetype_MysterySpell4|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_Archetype_MysterySpell6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_Archetype_MysterySpell8|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_Archetype_MysterySpell10|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_Archetype_MysterySpell12|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_Archetype_MysterySpell18|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_Archetype_Revelation1|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_Archetype_Revelation11|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_Archetype_FinalRevelation|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_CF_MysterySpell4|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_CF_MysterySpell6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_CF_MysterySpell8|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_CF_MysterySpell10|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_CF_MysterySpell12|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_CF_MysterySpell18|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_CF_Revelation1|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_CF_Revelation11|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Oracle_CF_FinalRevelation|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 55,
+    "record_key": "Oracle Archetype ~ Elementalist Oracle"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

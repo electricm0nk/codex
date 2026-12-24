@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Winter Witch ~ Inexorable Cold",
+    "name": "Inexorable Cold",
+    "class": "Winter Witch",
+    "description": "At 10th level, a winter witch casts spells with the cold descriptor at +1 caster level. In addition, she gains a +1 bonus on caster level checks to counterspell, dispel, or penetrate spell resistance with these spells, and the DC to counterspell or dispel these spells increases by 1.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Winter Witch ~ Inexorable Cold"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.WinterWitchClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 10th level, a winter witch casts spells with the cold descriptor at +1 caster level. In addition, she gains a +1 bonus on caster level checks to counterspell, dispel, or penetrate spell resistance with these spells, and the DC to counterspell or dispel these spells increases by 1."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/players_guide/rowpg_abilities_class.lst",
+    "sha256": "35de243179ae1e400fb7e541d1a04aaae611580cfbb587df79a0c3491afb5403",
+    "line": 67,
+    "record_key": "Winter Witch ~ Inexorable Cold"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

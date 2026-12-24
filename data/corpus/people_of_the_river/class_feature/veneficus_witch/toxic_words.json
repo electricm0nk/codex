@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Veneficus Witch ~ Toxic Words",
+    "name": "Toxic Words",
+    "class": "Witch",
+    "description": "Whenever a veneficus witch targets a single creature with a hex, she can imbue her hex with a dose of injury or contact|!PRECLASS:1,Witch=10 injury, contact, inhaled, or ingested|PRECLASS:1,Witch=10 poison she is holding. The DCs of her hex and the poison are each reduced by 2|!PRECLASS:1,Witch=10 1|PRECLASS:1,Witch=10 ; if the creature fails its save against the hex, the poison is expended and the creature must succeed at a Fortitude save against the poison or become poisoned.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Veneficus Witch ~ Toxic Words"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Features.VeneficusWitchClassFeatures.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a veneficus witch targets a single creature with a hex, she can imbue her hex with a dose of"
+      },
+      {
+        "key": "DESC",
+        "value": " injury or contact|!PRECLASS:1,Witch=10"
+      },
+      {
+        "key": "DESC",
+        "value": " injury, contact, inhaled, or ingested|PRECLASS:1,Witch=10"
+      },
+      {
+        "key": "DESC",
+        "value": " poison she is holding. The DCs of her hex and the poison are each reduced by"
+      },
+      {
+        "key": "DESC",
+        "value": " 2|!PRECLASS:1,Witch=10"
+      },
+      {
+        "key": "DESC",
+        "value": " 1|PRECLASS:1,Witch=10"
+      },
+      {
+        "key": "DESC",
+        "value": "; if the creature fails its save against the hex, the poison is expended and the creature must succeed at a Fortitude save against the poison or become poisoned."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 144,
+    "record_key": "Veneficus Witch ~ Toxic Words"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Siegebreaker ~ Disorienting Blow",
+    "name": "Disorienting Blow",
+    "class": "Fighter",
+    "description": "As an immediate action, a siegebreaker can distract a foe he just hit with an attack or combat maneuver, imposing a -%1 penalty on the foe's attack rolls, caster level checks, or skill checks for 1 round. The foe can negate this penalty with a successful Fortitude save (DC %2).|(1+(FighterLVL>=14))*2|10+FighterLVL/2+STR",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Siegebreaker ~ Disorienting Blow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Features.SiegebreakerClassFeatures.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "As an immediate action, a siegebreaker can distract a foe he just hit with an attack or combat maneuver, imposing a -%1 penalty on the foe's attack rolls, caster level checks, or skill checks for 1 round. The foe can negate this penalty with a successful Fortitude save (DC %2).|(1+(FighterLVL>=14))*2|10+FighterLVL/2+STR"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 76,
+    "record_key": "Siegebreaker ~ Disorienting Blow"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

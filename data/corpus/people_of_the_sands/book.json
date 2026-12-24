@@ -25,116 +25,19 @@
       "pcgen": 2
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "people_of_the_sands:class_feature:curative_enhancement_blinded",
-          "people_of_the_sands:class_feature:curative_enhancement_cursed",
-          "people_of_the_sands:class_feature:curative_enhancement_dazed",
-          "people_of_the_sands:class_feature:curative_enhancement_deafened",
-          "people_of_the_sands:class_feature:curative_enhancement_diseased",
-          "people_of_the_sands:class_feature:curative_enhancement_exhausted",
-          "people_of_the_sands:class_feature:curative_enhancement_fatigued",
-          "people_of_the_sands:class_feature:curative_enhancement_frightened",
-          "people_of_the_sands:class_feature:curative_enhancement_nauseated",
-          "people_of_the_sands:class_feature:curative_enhancement_paralyzed",
-          "people_of_the_sands:class_feature:curative_enhancement_poisoned",
-          "people_of_the_sands:class_feature:curative_enhancement_shaken",
-          "people_of_the_sands:class_feature:curative_enhancement_sickened",
-          "people_of_the_sands:class_feature:curative_enhancement_staggered",
-          "people_of_the_sands:class_feature:curative_enhancement_stunned",
-          "people_of_the_sands:class_feature:discovery_bottled_elemental",
-          "people_of_the_sands:class_feature:discovery_capture_elemental",
-          "people_of_the_sands:class_feature:discovery_extra_curative_enhancement",
-          "people_of_the_sands:class_feature:discovery_sandstone_solution",
-          "people_of_the_sands:class_feature:discovery_shared_infusion",
-          "people_of_the_sands:class_feature:div_bloodline",
-          "people_of_the_sands:class_feature:div_bloodline_ahriman_s_favor",
-          "people_of_the_sands:class_feature:div_bloodline_bloodline_arcana",
-          "people_of_the_sands:class_feature:div_bloodline_bloodline_powers",
-          "people_of_the_sands:class_feature:div_bloodline_bonus_spells",
-          "people_of_the_sands:class_feature:div_bloodline_corrupting_aura",
-          "people_of_the_sands:class_feature:div_bloodline_div_resistances",
-          "people_of_the_sands:class_feature:div_bloodline_feat_tracker",
-          "people_of_the_sands:class_feature:div_bloodline_spoiling_touch",
-          "people_of_the_sands:class_feature:div_bloodline_squander",
-          "people_of_the_sands:class_feature:elementalist_oracle_air_form",
-          "people_of_the_sands:class_feature:elementalist_oracle_aquan_language",
-          "people_of_the_sands:class_feature:elementalist_oracle_auran_language",
-          "people_of_the_sands:class_feature:elementalist_oracle_bonus_spells",
-          "people_of_the_sands:class_feature:elementalist_oracle_earth_form",
-          "people_of_the_sands:class_feature:elementalist_oracle_elemental_form",
-          "people_of_the_sands:class_feature:elementalist_oracle_elemental_linguist",
-          "people_of_the_sands:class_feature:elementalist_oracle_final_revelation",
-          "people_of_the_sands:class_feature:elementalist_oracle_fire_form",
-          "people_of_the_sands:class_feature:elementalist_oracle_ignan_language",
-          "people_of_the_sands:class_feature:elementalist_oracle_terran_language",
-          "people_of_the_sands:class_feature:elementalist_oracle_water_form",
-          "people_of_the_sands:class_feature:living_monolith_ageless_stone",
-          "people_of_the_sands:class_feature:living_monolith_assumption_of_stone",
-          "people_of_the_sands:class_feature:living_monolith_attunement_to_stone",
-          "people_of_the_sands:class_feature:living_monolith_communion_with_stone",
-          "people_of_the_sands:class_feature:living_monolith_fortified_flesh",
-          "people_of_the_sands:class_feature:living_monolith_greater_ka_stone",
-          "people_of_the_sands:class_feature:living_monolith_ib_stone",
-          "people_of_the_sands:class_feature:living_monolith_judgment_of_the_monolith",
-          "people_of_the_sands:class_feature:living_monolith_ka_stone",
-          "people_of_the_sands:class_feature:living_monolith_master_ka_stone",
-          "people_of_the_sands:class_feature:living_monolith_soul_stone",
-          "people_of_the_sands:class_feature:living_monolith_stability",
-          "people_of_the_sands:class_feature:living_monolith_stone_blood",
-          "people_of_the_sands:class_feature:living_monolith_summon_sphinx",
-          "people_of_the_sands:class_feature:living_monolith_tombsight",
-          "people_of_the_sands:class_feature:oracle_archetype_elementalist_oracle",
-          "people_of_the_sands:class_feature:order_of_the_first_law",
-          "people_of_the_sands:class_feature:order_of_the_first_law_edicts",
-          "people_of_the_sands:class_feature:order_of_the_first_law_godslayer",
-          "people_of_the_sands:class_feature:order_of_the_first_law_rejection_of_faith",
-          "people_of_the_sands:class_feature:order_of_the_first_law_threat_of_reason",
-          "people_of_the_sands:class_feature:sorcerer_bloodline_div",
-          "people_of_the_sands:class_feature:thuvian_alchemist_bombs",
-          "people_of_the_sands:class_feature:thuvian_alchemist_curative_enhancement",
-          "people_of_the_sands:class_feature:thuvian_alchemist_eternal_youth",
-          "people_of_the_sands:class_feature:thuvian_alchemist_healing_solution",
-          "people_of_the_sands:class_feature:thuvian_alchemist_thuvian_discovery",
-          "people_of_the_sands:class_feature:thuvian_discovery_bottled_ooze",
-          "people_of_the_sands:class_feature:thuvian_discovery_combine_extracts",
-          "people_of_the_sands:class_feature:thuvian_discovery_dilution",
-          "people_of_the_sands:class_feature:thuvian_discovery_elixir_of_life",
-          "people_of_the_sands:class_feature:thuvian_discovery_healing_touch",
-          "people_of_the_sands:class_feature:thuvian_discovery_mummification"
-        ]
-      },
+      "excluded": {},
       "files": [
         "psand_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 75,
       "pcgen": 75
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "people_of_the_sands:equipment:burner",
-          "people_of_the_sands:equipment:burrower_s_bridle",
-          "people_of_the_sands:equipment:carpet_of_comfort",
-          "people_of_the_sands:equipment:fuel_pellet_10",
-          "people_of_the_sands:equipment:inviolate_marker",
-          "people_of_the_sands:equipment:purification_pellet",
-          "people_of_the_sands:equipment:ring_of_the_godless_1",
-          "people_of_the_sands:equipment:ring_of_the_godless_2",
-          "people_of_the_sands:equipment:ring_of_the_godless_3",
-          "people_of_the_sands:equipment:ring_of_the_godless_4",
-          "people_of_the_sands:equipment:ring_of_the_godless_5",
-          "people_of_the_sands:equipment:salt_tablets_10",
-          "people_of_the_sands:equipment:serpent_line",
-          "people_of_the_sands:equipment:smoke_signal",
-          "people_of_the_sands:equipment:sun_cream",
-          "people_of_the_sands:equipment:veil"
-        ]
-      },
+      "excluded": {},
       "files": [
         "psand_equip_general.lst"
       ],
-      "held": 0,
+      "held": 16,
       "pcgen": 16
     },
     "equipment_modifier": {
@@ -153,37 +56,22 @@
     "feat": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "people_of_the_sands:feat:horn_of_the_criosphinx",
           "people_of_the_sands:feat:osirinology",
-          "people_of_the_sands:feat:out_of_the_sun",
-          "people_of_the_sands:feat:thuvian_grenadier",
-          "people_of_the_sands:feat:undermine",
-          "people_of_the_sands:feat:wings_of_the_androsphinx"
+          "people_of_the_sands:feat:thuvian_grenadier"
         ]
       },
       "files": [
         "psand_feats.lst"
       ],
-      "held": 0,
+      "held": 4,
       "pcgen": 6
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "people_of_the_sands:spell:inner_focus",
-          "people_of_the_sands:spell:storm_of_blades",
-          "people_of_the_sands:spell:summon_monster_v_elementals_only"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "people_of_the_sands:spell:summon_genie",
-          "people_of_the_sands:spell:summon_genie_greater",
-          "people_of_the_sands:spell:summon_genie_lesser"
-        ]
-      },
+      "excluded": {},
       "files": [
         "psand_spells.lst"
       ],
-      "held": 0,
+      "held": 6,
       "pcgen": 6
     },
     "template": {
@@ -206,8 +94,8 @@
   "license": {
     "copyright_lines": 5,
     "isogl": true,
-    "records_processed": 35,
-    "records_redacted": 15,
+    "records_processed": 136,
+    "records_redacted": 48,
     "third_party_copyright_lines": [
       3
     ]
@@ -231,7 +119,7 @@
     {
       "campaign": "Inner Sea Primer",
       "path": "pathfinder/paizo/player_companion/inner_sea_primer",
-      "status": "lane:inner_sea_primer"
+      "status": "held:inner_sea_primer"
     },
     {
       "campaign": "Advanced Class Guide",
@@ -268,9 +156,62 @@
         "file": "psand_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 105,
+        "code": "PSand"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 115
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 115
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 115
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 115,
+        "code": "PSand"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 115
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 111
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 92,
+        "variant": "PeopleOfTheSands"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 92
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 92
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 92
       }
     ],
     "ingest_diagnostic_book": [
@@ -372,28 +313,13 @@
     },
     {
       "command": "python3 scripts/book_lane.py run --id people_of_the_sands --pcgen-path pathfinder/paizo/player_companion/people_of_the_sands (after the join's generators), then check",
-      "what": "class_feature: 75 unit(s) not made in the lane",
-      "where": "data/corpus/people_of_the_sands/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id people_of_the_sands --pcgen-path pathfinder/paizo/player_companion/people_of_the_sands (after the join's generators), then check",
-      "what": "equipment: 16 unit(s) not made in the lane",
-      "where": "data/corpus/people_of_the_sands/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id people_of_the_sands --pcgen-path pathfinder/paizo/player_companion/people_of_the_sands (after the join's generators), then check",
       "what": "equipment_modifier: 2 unit(s) not made in the lane",
       "where": "data/corpus/people_of_the_sands/equipment_modifier/"
     },
     {
       "command": "python3 scripts/book_lane.py run --id people_of_the_sands --pcgen-path pathfinder/paizo/player_companion/people_of_the_sands (after the join's generators), then check",
-      "what": "feat: 6 unit(s) not made in the lane",
+      "what": "feat: 2 unit(s) not made in the lane",
       "where": "data/corpus/people_of_the_sands/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id people_of_the_sands --pcgen-path pathfinder/paizo/player_companion/people_of_the_sands (after the join's generators), then check",
-      "what": "spell: 3 unit(s) not made in the lane",
-      "where": "data/corpus/people_of_the_sands/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/people_of_the_sands\"/*.pcc",

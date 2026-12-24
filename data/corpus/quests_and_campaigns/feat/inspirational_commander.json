@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Inspirational Commander",
+    "category": "General",
+    "name": "Inspirational Commander",
+    "description": "Armies under your command enjoy higher morale thanks to your excellent leadership. You or any army that is under your command gains a +2 bonus on Morale checks. Additionally, you gain two additional boons of your choice (see page 240 of Ultimate Campaign).",
+    "prerequisites": [
+      "PRESTAT:1,CHA=13",
+      "PRETEXT:Prerequisite: Charisma 13."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/quests_and_campaigns/qac_feats.lst",
+    "sha256": "c8056a0d1424d297fc9c8d0732928498a165c569a3c47a1998fbcad6a2c76728",
+    "line": 27,
+    "record_key": "Inspirational Commander"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

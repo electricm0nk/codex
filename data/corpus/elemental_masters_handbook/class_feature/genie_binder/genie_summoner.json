@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Genie Binder ~ Genie Summoner",
+    "name": "Genie Summoner",
+    "class": "Genie Binder",
+    "description": "A genie binder adds several types of genie to the creatures she can summon using the indicated summon monster spells: djinni (summon monster V), efreeti or shaitan (summon monster VI), or marid (summon monster VII). Each time she summons a genie in this way, she must expend 1 point from her binding pool, and summoned genies cannot cast wish.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Genie Binder ~ Genie Summoner"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Genie Binder Class Features.ClassFeatures.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A genie binder adds several types of genie to the creatures she can summon using the indicated summon monster spells: djinni (summon monster V), efreeti or shaitan (summon monster VI), or marid (summon monster VII). Each time she summons a genie in this way, she must expend 1 point from her binding pool, and summoned genies cannot cast wish."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/support/emh_abilities_class_pu.lst",
+    "sha256": "f5409c0a69e663532c605c71a6a48177d2a1b8698ff613d78ccf7bb52be85cf1",
+    "line": 13,
+    "record_key": "Genie Binder ~ Genie Summoner"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wyrm Sniper ~ Heavy Gunner",
+    "name": "Heavy Gunner",
+    "class": "Gunslinger",
+    "description": "A wyrm sniper may select one specific type of light siege weapon in place of a specific type of firearm as part of her gun training class ability. She gains a bonus equal to her Dexterity modifier on damage rolls when firing that type of weapon. Furthermore, when she misfires with that type of firearm, the misfire value of that firearm increases by 2 instead of 4. Every 4 levels thereafter (9th, i3th, and 17th), when she can pick a new type of firearm for the gun training class ability, the gunslinger may again select another type of light siege engine.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wyrm Sniper ~ Heavy Gunner"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wyrm Sniper Class Feature.Gunslinger Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A wyrm sniper may select one specific type of light siege weapon in place of a specific type of firearm as part of her gun training class ability. She gains a bonus equal to her Dexterity modifier on damage rolls when firing that type of weapon. Furthermore, when she misfires with that type of firearm, the misfire value of that firearm increases by 2 instead of 4. Every 4 levels thereafter (9th, i3th, and 17th), when she can pick a new type of firearm for the gun training class ability, the gunslinger may again select another type of light siege engine."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Wyrm Sniper Training Choice|min(4,floor((GunslingerLVL-1)/4))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_abilities_class.lst",
+    "sha256": "4b5cd150429a76968d453ae2cc570c187ea47f5b00c33b26f2af530f791eaf07",
+    "line": 20,
+    "record_key": "Wyrm Sniper ~ Heavy Gunner"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Warleader's Rage",
+    "category": "General",
+    "name": "Warleader's Rage",
+    "description": "Your rages are so inspiring to your allies that they don't have to remain adjacent to you to stay raging. Feats and abilities that allow an ally to rage or enhance a rage if adjacent to you (such as Amplified Rage and Sympathetic Rage) persist as long as your ally is within 30 feet of you and can see you. The conditions to activate the rage effect remain unchanged. For example, an ally with Sympathetic Rage must be adjacent to you to enter his own rage, but once his rage begins, he can continue raging as long as he can see you and you are within 30 feet.",
+    "prerequisites": [
+      "!PREALIGN:LG,LN,LE",
+      "PREFACT:1,TEMPLATES,IsOrc=true",
+      "PRESTAT:1,CHA=13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_feats.lst",
+    "sha256": "4ef80e84e20ff26d7c796a1c1d27cfafcbef170d3b1bff35fc55f318d3cd98e3",
+    "line": 14,
+    "record_key": "Warleader's Rage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Enduring Scar ~ Tenacity",
+    "name": "Tenacity",
+    "class": "Enduring Scar",
+    "description": "When a scar seeker is struck by a critical hit or sneak attack, the scar seeker can gain a +2 morale bonus on attack rolls, skill checks, ability checks, and saving throws for %1 rounds as an immediate action. If the scar seeker already receives a morale bonus on one or more of these rolls, the morale bonus increases by 1 while this ability lasts.|CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Enduring Scar ~ Tenacity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EnduringScar.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "DESC",
+        "value": "When a scar seeker is struck by a critical hit or sneak attack, the scar seeker can gain a +2 morale bonus on attack rolls, skill checks, ability checks, and saving throws for %1 rounds as an immediate action. If the scar seeker already receives a morale bonus on one or more of these rolls, the morale bonus increases by 1 while this ability lasts.|CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 195,
+    "record_key": "Enduring Scar ~ Tenacity"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

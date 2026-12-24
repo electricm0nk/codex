@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Chernasardo Warden ~ Aligned Class",
+    "name": "Aligned Class",
+    "class": "Chernasardo Warden",
+    "description": "Chernasardo wardens come from all walks of life, each offering a unique perspective and skill set. You must choose a class you belonged to before adding the prestige class to be your aligned class. You gain all the class features for one additional level of your aligned class as if you had gained a level in it. You gain the class features of an additional level of your aligned class at 4th, 6th, 8th, and 10th levels. You still retain the Hit Dice, base attack bonus, saving throw bonuses, and skill ranks of the prestige class. [Test floor %1, ceil %2]|(floor(ChernasardoWardenLVL/2))|(ceil(ChernasardoWardenLVL/2))",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chernasardo Warden ~ Aligned Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Chernasardo Warden Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Chernasardo wardens come from all walks of life, each offering a unique perspective and skill set. You must choose a class you belonged to before adding the prestige class to be your aligned class. You gain all the class features for one additional level of your aligned class as if you had gained a level in it. You gain the class features of an additional level of your aligned class at 4th, 6th, 8th, and 10th levels. You still retain the Hit Dice, base attack bonus, saving throw bonuses, and skill ranks of the prestige class. [Test floor %1, ceil %2]|(floor(ChernasardoWardenLVL/2))|(ceil(ChernasardoWardenLVL/2))"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Chernasardo Warden Aligned Class|((floor(ChernasardoWardenLVL/2))==(ceil(ChernasardoWardenLVL/2)))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.198"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_abilities_class.lst",
+    "sha256": "500526a634f2f2a8c3a128e2810255131df17805dd598e1378516ecde5cba210",
+    "line": 22,
+    "record_key": "Chernasardo Warden ~ Aligned Class"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Chivalry Domain ~ Mount",
+    "name": "Mount",
+    "class": "Cleric",
+    "description": "This ability acts as the cavalier ability of the same name.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chivalry Domain ~ Mount"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "This ability acts as the cavalier ability of the same name."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities_class.lst",
+    "sha256": "846127760d48ac05a4f56b030eabb02cf15ddb6c81d750860ae52df90f052fa8",
+    "line": 24,
+    "record_key": "Chivalry Domain ~ Mount"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

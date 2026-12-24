@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Juggler ~ Fast Reactions",
+    "name": "Fast Reactions",
+    "class": "Bard",
+    "description": "At 1st level, a juggler gains Deflect Arrows as a bonus feat. At 5th level, he gains Snatch Arrows as a bonus feat. The juggler doesn't need to meet the prerequisites for these feats. The juggler can use the ability granted by these feats an additional time each round at 11th level (with a -5 penalty on his second attack roll) and at 17th level (with a -10 penalty on his third attack roll).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Juggler ~ Fast Reactions"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Bard Class Feature.SpecialQuality.Extraordinary.BardBardicKnowledge.BardLoreMaster"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, a juggler gains Deflect Arrows as a bonus feat. At 5th level, he gains Snatch Arrows as a bonus feat. The juggler doesn't need to meet the prerequisites for these feats. The juggler can use the ability granted by these feats an additional time each round at 11th level (with a -5 penalty on his second attack roll) and at 17th level (with a -10 penalty on his third attack roll)."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Deflect Arrows|PRECLASS:1,Bard=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Snatch Arrows|PRECLASS:1,Bard=5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+    "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+    "line": 51,
+    "record_key": "Juggler ~ Fast Reactions"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

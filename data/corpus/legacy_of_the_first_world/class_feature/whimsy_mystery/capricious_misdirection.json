@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Whimsy Mystery ~ Capricious Misdirection",
+    "name": "Capricious Misdirection",
+    "class": "Oracle",
+    "description": "Your ever-changing nature allows you to misdirect aura-reading divinations with ease. You are constantly under the effects of a misdirection spell, except that you can take a standard action to select a creature or object within 60 feet to serve as the target of detection spells used against you until you select a different creature or object.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Whimsy Mystery ~ Capricious Misdirection"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WhimsyRevelation.SpellLike"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=7"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "Your ever-changing nature allows you to misdirect aura-reading divinations with ease. You are constantly under the effects of a misdirection spell, except that you can take a standard action to select a creature or object within 60 feet to serve as the target of detection spells used against you until you select a different creature or object."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_class_ui.lst",
+    "sha256": "eef7995062c8cb83a69d9c61e77a466beaf245bece77a00525ba279f0a85e3da",
+    "line": 11,
+    "record_key": "Whimsy Mystery ~ Capricious Misdirection"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

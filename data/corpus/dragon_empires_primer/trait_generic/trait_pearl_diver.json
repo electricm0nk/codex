@@ -3,6 +3,9 @@
   "completeness": "full",
   "ingested_at": "2026-12-24T01:03:02Z",
   "data": {
+    "member_types": [
+      "Half-Elf Race Trait"
+    ],
     "key": "Trait ~ Pearl Diver",
     "name": "Pearl Diver",
     "description": "You were a pearl harvester for a nation bordering Xidao, and you know just what clues to look for when searching for a worthwhile haul in the briny shallows. You gain a +1 trait bonus on Appraise and Swim checks.",

@@ -12,160 +12,44 @@
       "pcgen": 1
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "harrow_handbook:class_feature:card_caster_arcane_pool_focus",
-          "harrow_handbook:class_feature:card_caster_deadly_dealer",
-          "harrow_handbook:class_feature:card_caster_harrowed_spellstrike",
-          "harrow_handbook:class_feature:card_caster_role_dealer",
-          "harrow_handbook:class_feature:cartomancer_deadly_dealer",
-          "harrow_handbook:class_feature:cartomancer_deliver_touch_spells",
-          "harrow_handbook:class_feature:cartomancer_spell_deck",
-          "harrow_handbook:class_feature:cavalier_order_order_of_the_hammer",
-          "harrow_handbook:class_feature:harrow_bloodline",
-          "harrow_handbook:class_feature:harrow_bloodline_bloodline_arcana",
-          "harrow_handbook:class_feature:harrow_bloodline_bloodline_powers",
-          "harrow_handbook:class_feature:harrow_bloodline_bonus_spells",
-          "harrow_handbook:class_feature:harrow_bloodline_feat_tracker",
-          "harrow_handbook:class_feature:harrow_bloodline_harrowed_home",
-          "harrow_handbook:class_feature:harrow_bloodline_invoke_the_harrow",
-          "harrow_handbook:class_feature:harrow_bloodline_kin_to_the_old_tales",
-          "harrow_handbook:class_feature:harrow_bloodline_see_it_coming",
-          "harrow_handbook:class_feature:harrow_bloodline_twisted_fortune",
-          "harrow_handbook:class_feature:harrow_warden_big_sky_stance",
-          "harrow_handbook:class_feature:harrow_warden_eclipse_strike",
-          "harrow_handbook:class_feature:harrow_warden_idiot_strike",
-          "harrow_handbook:class_feature:harrow_warden_mute_hag_stance",
-          "harrow_handbook:class_feature:harrow_warden_weapon_and_armor_proficiency",
-          "harrow_handbook:class_feature:inquisitor_archetype_suit_seeker",
-          "harrow_handbook:class_feature:magus_arcana_arcane_dealer",
-          "harrow_handbook:class_feature:magus_arcana_rakshasa_s_fortune",
-          "harrow_handbook:class_feature:magus_archetype_card_caster",
-          "harrow_handbook:class_feature:masterpiece_illusion_s_decree",
-          "harrow_handbook:class_feature:masterpiece_tales_of_twisting_steel",
-          "harrow_handbook:class_feature:monk_archetype_harrow_warden",
-          "harrow_handbook:class_feature:oracle_solar_mystery",
-          "harrow_handbook:class_feature:order_of_the_hammer_challenge",
-          "harrow_handbook:class_feature:order_of_the_hammer_crushing_grapple",
-          "harrow_handbook:class_feature:order_of_the_hammer_edicts",
-          "harrow_handbook:class_feature:order_of_the_hammer_inspiring_flex",
-          "harrow_handbook:class_feature:order_of_the_hammer_mighty_bash",
-          "harrow_handbook:class_feature:order_of_the_hammer_order_abilities",
-          "harrow_handbook:class_feature:order_of_the_hammer_skills",
-          "harrow_handbook:class_feature:rogue_archetype_sczarni_swindler",
-          "harrow_handbook:class_feature:rogue_talent_card_sharp",
-          "harrow_handbook:class_feature:rogue_talent_demon_lantern",
-          "harrow_handbook:class_feature:rogue_talent_grig_jig",
-          "harrow_handbook:class_feature:rogue_talent_harrow_strike",
-          "harrow_handbook:class_feature:rogue_talent_papercraft_tools",
-          "harrow_handbook:class_feature:rogue_talent_rapid_boost",
-          "harrow_handbook:class_feature:sczarni_swindler_cheat_fate",
-          "harrow_handbook:class_feature:sczarni_swindler_let_fate_decide",
-          "harrow_handbook:class_feature:sczarni_swindler_no_fool",
-          "harrow_handbook:class_feature:sczarni_swindler_poker_face",
-          "harrow_handbook:class_feature:sczarni_swindler_quicker_than_the_eye",
-          "harrow_handbook:class_feature:solar_mysteries_class_skills",
-          "harrow_handbook:class_feature:solar_mystery_astral_caravan",
-          "harrow_handbook:class_feature:solar_mystery_blistered_caress",
-          "harrow_handbook:class_feature:solar_mystery_final_revelation",
-          "harrow_handbook:class_feature:solar_mystery_luminous_form",
-          "harrow_handbook:class_feature:solar_mystery_many_roads",
-          "harrow_handbook:class_feature:solar_mystery_serpent_in_the_sun",
-          "harrow_handbook:class_feature:solar_mystery_solar_wind",
-          "harrow_handbook:class_feature:solar_mystery_starlight_agility",
-          "harrow_handbook:class_feature:solar_mystery_sun_stride",
-          "harrow_handbook:class_feature:solar_mystery_sungazer",
-          "harrow_handbook:class_feature:solar_mystery_torch_touch",
-          "harrow_handbook:class_feature:sorcerer_bloodline_feat_fortune_teller",
-          "harrow_handbook:class_feature:sorcerer_bloodline_feat_harrowed",
-          "harrow_handbook:class_feature:sorcerer_bloodline_feat_varisian_tattoo",
-          "harrow_handbook:class_feature:sorcerer_bloodline_harrow",
-          "harrow_handbook:class_feature:spellblight_harrow_vexed",
-          "harrow_handbook:class_feature:story_summoner_evolve_base_form",
-          "harrow_handbook:class_feature:story_summoner_storykin_eidolon",
-          "harrow_handbook:class_feature:story_summoner_summon_arcana",
-          "harrow_handbook:class_feature:suit_seeker_class_skills",
-          "harrow_handbook:class_feature:suit_seeker_domain",
-          "harrow_handbook:class_feature:suit_seeker_eye_of_the_harrow",
-          "harrow_handbook:class_feature:suit_seeker_improvised_array",
-          "harrow_handbook:class_feature:suit_seeker_unravel_array",
-          "harrow_handbook:class_feature:summoner_archetype_story_summoner",
-          "harrow_handbook:class_feature:varisian_tattoo_avaria",
-          "harrow_handbook:class_feature:varisian_tattoo_avidais",
-          "harrow_handbook:class_feature:varisian_tattoo_carnasia",
-          "harrow_handbook:class_feature:varisian_tattoo_idolis",
-          "harrow_handbook:class_feature:varisian_tattoo_ragario",
-          "harrow_handbook:class_feature:varisian_tattoo_vangloris",
-          "harrow_handbook:class_feature:varisian_tattoo_voratalo",
-          "harrow_handbook:class_feature:witch_archetype_cartomancer",
-          "harrow_handbook:class_feature:witch_hex_harrowing_curse",
-          "harrow_handbook:class_feature:witch_hex_soothsayer"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hh_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 86,
       "pcgen": 86
     },
     "equipment": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "harrow_handbook:equipment:backbiter_s_focus",
-          "harrow_handbook:equipment:bastion_boots",
-          "harrow_handbook:equipment:deck_of_slivering_fate",
-          "harrow_handbook:equipment:fate_reader_s_lenses",
-          "harrow_handbook:equipment:harrow_carrying_case",
-          "harrow_handbook:equipment:harrow_mat",
-          "harrow_handbook:equipment:man_mountain_armor",
-          "harrow_handbook:equipment:medium_s_harrow_mat",
-          "harrow_handbook:equipment:mute_marionette",
-          "harrow_handbook:equipment:rabbit_s_blade",
-          "harrow_handbook:equipment:snakebite_dagger",
-          "harrow_handbook:equipment:traveler_s_grandiose_carrying_case"
+          "harrow_handbook:equipment:fate_reader_s_lenses"
         ]
       },
       "files": [
         "hh_equip.lst",
         "hh_equip_arms_armor.lst"
       ],
-      "held": 0,
+      "held": 11,
       "pcgen": 12
     },
     "feat": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "harrow_handbook:feat:all_consuming_swing",
-          "harrow_handbook:feat:bear_s_balance",
-          "harrow_handbook:feat:deadly_dealer",
-          "harrow_handbook:feat:fortune_teller",
-          "harrow_handbook:feat:harrowed",
-          "harrow_handbook:feat:harrowed_summoning",
-          "harrow_handbook:feat:masterpiece_illusion_s_decree",
-          "harrow_handbook:feat:masterpiece_tales_of_twisting_steel",
-          "harrow_handbook:feat:merciless_beating",
           "harrow_handbook:feat:varisian_tattoo"
         ]
       },
       "files": [
         "hh_feats.lst"
       ],
-      "held": 0,
+      "held": 9,
       "pcgen": 10
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "harrow_handbook:spell:harrowing",
-          "harrow_handbook:spell:harrowing_greater",
-          "harrow_handbook:spell:masterpiece_illusion_s_decree",
-          "harrow_handbook:spell:masterpiece_tales_of_twisting_steel"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hh_spells.lst"
       ],
-      "held": 0,
+      "held": 4,
       "pcgen": 4
     },
     "template": {
@@ -180,8 +64,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 2,
-    "records_redacted": 0,
+    "records_processed": 112,
+    "records_redacted": 22,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -240,9 +124,62 @@
         "file": "hh_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 82,
+        "code": "HH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 92
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 92
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 92
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 92,
+        "code": "HH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 92
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 88
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 70,
+        "variant": "HarrowHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 70
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 70
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 70
       }
     ],
     "ingest_diagnostic_book": [
@@ -339,23 +276,13 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id harrow_handbook --pcgen-path pathfinder/paizo/player_companion/harrow_handbook (after the join's generators), then check",
-      "what": "class_feature: 86 unit(s) not made in the lane",
-      "where": "data/corpus/harrow_handbook/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id harrow_handbook --pcgen-path pathfinder/paizo/player_companion/harrow_handbook (after the join's generators), then check",
-      "what": "equipment: 12 unit(s) not made in the lane",
+      "what": "equipment: 1 unit(s) not made in the lane",
       "where": "data/corpus/harrow_handbook/equipment/"
     },
     {
       "command": "python3 scripts/book_lane.py run --id harrow_handbook --pcgen-path pathfinder/paizo/player_companion/harrow_handbook (after the join's generators), then check",
-      "what": "feat: 10 unit(s) not made in the lane",
+      "what": "feat: 1 unit(s) not made in the lane",
       "where": "data/corpus/harrow_handbook/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id harrow_handbook --pcgen-path pathfinder/paizo/player_companion/harrow_handbook (after the join's generators), then check",
-      "what": "spell: 4 unit(s) not made in the lane",
-      "where": "data/corpus/harrow_handbook/spell/"
     }
   ]
 }

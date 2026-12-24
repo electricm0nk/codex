@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Shapechanger Bloodrager Bloodline ~ True Shapechanger",
+    "name": "True Shapechanger",
+    "class": "Bloodrager",
+    "description": "At 20th level, you are immune to all transmutation spells and effects unless you are a willing target. You can also use greater polymorph at will as a spell-like ability with a caster level equal to your bloodrager level targeting only yourself. These effects function even while you're not bloodraging.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shapechanger Bloodrager Bloodline ~ True Shapechanger"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Shapechanger Bloodrager Bloodline ~ Power LVL 20.Bloodrager Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Shapechanger"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Shapechanger_BloodlineProgressionLVL,20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Shapechanger_BloodlinePower20LVL|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Bloodline|TIMES=ATWILL|CASTERLEVEL=Bloodrager_Shapechanger_BloodlinePower20LVL|Polymorph (Greater)"
+      },
+      {
+        "key": "DESC",
+        "value": "At 20th level, you are immune to all transmutation spells and effects unless you are a willing target. You can also use greater polymorph at will as a spell-like ability with a caster level equal to your bloodrager level targeting only yourself. These effects function even while you're not bloodraging."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|ShapechangerBloodragerBloodlinePowers"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|CrossbloodedRagerBloodlinePowers|PREABILITY:1,CATEGORY=Archetype,Bloodrager Archetype ~ Crossblooded Rager"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 110,
+    "record_key": "Shapechanger Bloodrager Bloodline ~ True Shapechanger"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

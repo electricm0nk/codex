@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Bow Nomad ~ Focused Fire",
+    "name": "Focused Fire",
+    "class": "Ranger",
+    "description": "At 6th level, the Bow Nomad must select the Manyshot feat as her 6th-level combat style feat. In addition to the normal benefit of Manyshot, the Bow Nomad can specify the bow in her off hands as the source of the second arrow (precision damage and critical damage are still only added once). The Bow Nomad takes no two-weapon penalties when using this ability, but she cannot use it and Two-Weapon Fighting in the same round. The nomad can still choose to use Manyshot in the normal manner. At 11th and 16th level, the Bow Nomad can apply this ability to each of her iterative attacks. This ability alters the 6th-level combat style feat and replaces camouflage and hide in plain sight.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bow Nomad ~ Focused Fire"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Bow Nomad 5"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 6th level, the Bow Nomad must select the Manyshot feat as her 6th-level combat style feat. In addition to the normal benefit of Manyshot, the Bow Nomad can specify the bow in her off hands as the source of the second arrow (precision damage and critical damage are still only added once). The Bow Nomad takes no two-weapon penalties when using this ability, but she cannot use it and Two-Weapon Fighting in the same round. The nomad can still choose to use Manyshot in the normal manner. At 11th and 16th level, the Bow Nomad can apply this ability to each of her iterative attacks. This ability alters the 6th-level combat style feat and replaces camouflage and hide in plain sight."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_class.lst",
+    "sha256": "c0c809bf58d3c77d6e2f43c0421b45ac586e89ad97a6d78b0fb1f567bb1b0aa6",
+    "line": 16,
+    "record_key": "Bow Nomad ~ Focused Fire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

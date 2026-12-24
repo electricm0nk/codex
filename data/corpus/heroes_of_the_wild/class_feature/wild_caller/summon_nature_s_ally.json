@@ -1,0 +1,118 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wild Caller ~ Summon Nature's Ally",
+    "name": "Summon Nature's Ally",
+    "class": "Summoner",
+    "description": "You can cast Summon Nature's Ally %1 as a spell-like ability %2 times per day as a standard action and the creatures remain for %3 minutes (instead of %3 rounds).  Drawing upon this ability uses up the same power you use to call your eidolon. As a result, you can only use this ability when your eidolon is not summoned.|WildCallerSummonNaturesAllyLVL|WildCallerSummonNaturesAllyTimes|WildCallerSummonNaturesAllyDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Caller ~ Summon Nature's Ally"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Summoner Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildCallerSummonNaturesAllyLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildCallerSummonNaturesAllyTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildCallerSummonNaturesAllyDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast Summon Nature's Ally %1 as a spell-like ability %2 times per day as a standard action and the creatures remain for %3 minutes (instead of %3 rounds).  Drawing upon this ability uses up the same power you use to call your eidolon. As a result, you can only use this ability when your eidolon is not summoned.|WildCallerSummonNaturesAllyLVL|WildCallerSummonNaturesAllyTimes|WildCallerSummonNaturesAllyDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildCallerSummonNaturesAllyDuration|SummonerLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildCallerSummonNaturesAllyLVL|min(9,(SummonerLVL+1)/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildCallerSummonNaturesAllyTimes|CHA+3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|WildCallerSummonNaturesAllyTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per day"
+      },
+      {
+        "key": "SPELLS",
+        "value": "CLASS|TIMES=WildCallerSummonNaturesAllyTimes|CASTERLEVEL=SummonerLVL|Wild Caller Summon Nature's Ally I|PREVAREQ:WildCallerSummonNaturesAllyLVL,1"
+      },
+      {
+        "key": "SPELLS",
+        "value": "CLASS|TIMES=WildCallerSummonNaturesAllyTimes|CASTERLEVEL=SummonerLVL|Wild Caller Summon Nature's Ally II|PREVAREQ:WildCallerSummonNaturesAllyLVL,2"
+      },
+      {
+        "key": "SPELLS",
+        "value": "CLASS|TIMES=WildCallerSummonNaturesAllyTimes|CASTERLEVEL=SummonerLVL|Wild Caller Summon Nature's Ally III|PREVAREQ:WildCallerSummonNaturesAllyLVL,3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "CLASS|TIMES=WildCallerSummonNaturesAllyTimes|CASTERLEVEL=SummonerLVL|Wild Caller Summon Nature's Ally IV|PREVAREQ:WildCallerSummonNaturesAllyLVL,4"
+      },
+      {
+        "key": "SPELLS",
+        "value": "CLASS|TIMES=WildCallerSummonNaturesAllyTimes|CASTERLEVEL=SummonerLVL|Wild Caller Summon Nature's Ally V|PREVAREQ:WildCallerSummonNaturesAllyLVL,5"
+      },
+      {
+        "key": "SPELLS",
+        "value": "CLASS|TIMES=WildCallerSummonNaturesAllyTimes|CASTERLEVEL=SummonerLVL|Wild Caller Summon Nature's Ally VI|PREVAREQ:WildCallerSummonNaturesAllyLVL,6"
+      },
+      {
+        "key": "SPELLS",
+        "value": "CLASS|TIMES=WildCallerSummonNaturesAllyTimes|CASTERLEVEL=SummonerLVL|Wild Caller Summon Nature's Ally VII|PREVAREQ:WildCallerSummonNaturesAllyLVL,7"
+      },
+      {
+        "key": "SPELLS",
+        "value": "CLASS|TIMES=WildCallerSummonNaturesAllyTimes|CASTERLEVEL=SummonerLVL|Wild Caller Summon Nature's Ally VIII|PREVAREQ:WildCallerSummonNaturesAllyLVL,8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "CLASS|TIMES=WildCallerSummonNaturesAllyTimes|CASTERLEVEL=SummonerLVL|Wild Caller Summon Nature's Ally IX|PREVARGTEQ:WildCallerSummonNaturesAllyLVL,9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 121,
+    "record_key": "Wild Caller ~ Summon Nature's Ally"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Scaled Fist ~ Bonus Feats",
+    "name": "Bonus Feats",
+    "class": "Monk",
+    "description": "A scaled fist adds Dragon Style and Intimidating Prowess to her list of bonus feats at 1st level. At 6th level, she adds Dazzling Display and Dragon Ferocity. At 10th level, she adds Disheartening Display, Dragon Roar and Shatter Defenses. This ability modifies bonus feats.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scaled Fist ~ Bonus Feats"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Features.ScaledFistClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonScaleBonusFeat|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A scaled fist adds Dragon Style and Intimidating Prowess to her list of bonus feats at 1st level. At 6th level, she adds Dazzling Display and Dragon Ferocity. At 10th level, she adds Disheartening Display, Dragon Roar and Shatter Defenses. This ability modifies bonus feats."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonScaleBonusFeat|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 278,
+    "record_key": "Scaled Fist ~ Bonus Feats"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

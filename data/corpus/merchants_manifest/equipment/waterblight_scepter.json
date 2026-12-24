@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 12.0,
+    "description": "[redacted PI]",
+    "key": "Waterblight Scepter",
+    "name": "Waterblight Scepter",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Waterblight Scepter"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Waterblight Scepter"
+      },
+      {
+        "key": "COST",
+        "value": "12"
+      },
+      {
+        "key": "WT",
+        "value": "8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Enhancement Cost|10000.Special Ability ~ +1 ~ Weapon.Special Ability ~ Bane ~ Weapon|Water Outsider Bane.Material ~ Steel"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      }
+    ],
+    "weight_lbs": 8.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 17,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_arms_armor.lst",
+    "record_key": "Waterblight Scepter",
+    "sha256": "e003c82c4add1666cb301d529997d1a74a217e3f22a0b6fc43dd99552036c32b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

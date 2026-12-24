@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Oni Bloodline ~ Altered Form",
+    "name": "Altered Form",
+    "class": "Sorcerer",
+    "description": "You gain the ability to change shape (as the spell alter self) for %1 minutes per day. These rounds need not be consecutive.|Sorcerer_OniAlteredForm_Duration|PREVARLT:Sorcerer_Oni_BloodlinePower3LVL,17",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Oni Bloodline ~ Altered Form"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Oni Bloodline ~ Power LVL 03.Sorcerer Bloodline Power.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Oni"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Oni_BloodlineProgressionLVL,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Oni_BloodlinePower3LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_OniAlteredForm_Duration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain the ability to change shape (as the spell alter self) for %1 minutes per day. These rounds need not be consecutive.|Sorcerer_OniAlteredForm_Duration|PREVARLT:Sorcerer_Oni_BloodlinePower3LVL,17"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain the ability to change shape (as the spell alter self). You may remain in your chosen form as long as you want.|PREVARGTEQ:Sorcerer_Oni_BloodlinePower3LVL,17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_OniAlteredForm_Duration|Sorcerer_Oni_BloodlinePower3LVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1 minutes/day)|Sorcerer_OniAlteredForm_Duration|PREVARLT:Sorcerer_Oni_BloodlinePower3LVL,17"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_OniAlteredForm_Duration|PREVARLT:Sorcerer_Oni_BloodlinePower3LVL,17"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Minutes per Day|PREVARLT:Sorcerer_Oni_BloodlinePower3LVL,17"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|OniBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 96,
+    "record_key": "Oni Bloodline ~ Altered Form"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

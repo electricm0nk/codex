@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Feykiller ~ Resist Nature's Lure",
+    "name": "Resist Nature's Lure",
+    "class": "Hunter",
+    "description": "A feykiller gains the resist nature's lure druid class feature whenever her animal companion is within 60 feet.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Feykiller ~ Resist Nature's Lure"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hunter Class Features.FeykillerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FeykillerResistNaturesLure|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "DESC",
+        "value": "A feykiller gains the resist nature's lure druid class feature whenever her animal companion is within 60 feet."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|FeykillerResistNaturesLure|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Druid ~ Resist Nature's Lure|PREVAREQ:FeykillerResistNaturesLure,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 148,
+    "record_key": "Feykiller ~ Resist Nature's Lure"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

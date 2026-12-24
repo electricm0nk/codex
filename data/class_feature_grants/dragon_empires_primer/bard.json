@@ -1,0 +1,47 @@
+[
+  {
+    "key": "Bard Lotus Geisha ~ Bonus Feats",
+    "class": "Bard",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+      "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+      "line": 8
+    }
+  },
+  {
+    "key": "Bard Lotus Geisha ~ Enrapturing Performance",
+    "class": "Bard",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+      "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+      "line": 8
+    }
+  },
+  {
+    "key": "Bard Lotus Geisha ~ Weapon Proficiency",
+    "class": "Bard",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+      "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+      "line": 8
+    }
+  }
+]

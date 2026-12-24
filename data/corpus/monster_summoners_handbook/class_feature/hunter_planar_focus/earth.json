@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Hunter Planar Focus ~ Earth",
+    "name": "Earth",
+    "class": "Hunter Planar Focus",
+    "description": "You gain a burrow speed equal to your base land speed, and a +2 enhancement bonus to your natural armor.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hunter Planar Focus ~ Earth"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HunterAnimalFocusAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Planar Focus"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a burrow speed equal to your base land speed, and a +2 enhancement bonus to your natural armor."
+      },
+      {
+        "key": "MOVECLONE",
+        "value": "Walk,Burrow,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AC_Natural_Armor|2|TYPE=Enhancement"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+    "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+    "line": 52,
+    "record_key": "Hunter Planar Focus ~ Earth"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

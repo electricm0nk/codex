@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:41Z",
+  "data": {
+    "ability_keys": [],
+    "challenge_rating": "14",
+    "corpus_key": "Danse Macabre",
+    "external_ability_refs": [
+      "Dance of Death",
+      "Danse Macabre Constitution Drain",
+      "Deathless",
+      "Flight Maneuverability",
+      "Lifesense"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "curse_of_the_crimson_throne_ap11:monster:danse_macabre",
+    "monster_class": "Undead:16",
+    "name": "Danse Macabre",
+    "natural_attacks": [
+      {
+        "damage_dice": "2d6",
+        "name": "IncorScythe"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Undead",
+    "size": "L",
+    "source_page": "p.80",
+    "speeds": [
+      {
+        "feet": 40,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "DEX",
+        "amount": 14
+      },
+      {
+        "ability": "INT",
+        "amount": -2
+      },
+      {
+        "ability": "WIS",
+        "amount": 6
+      },
+      {
+        "ability": "CHA",
+        "amount": 10
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11/ap11_races.lst",
+    "sha256": "ab50935238547f81f03a838047e732e531e3c2428b0a633506dc89aa71593f9a",
+    "line": 12,
+    "record_key": "Danse Macabre"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

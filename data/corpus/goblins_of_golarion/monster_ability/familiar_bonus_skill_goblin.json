@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:02Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Familiar Bonus Skill ~ Goblin",
+    "delivery": null,
+    "description": "Add +1 skill rank.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "goblins_of_golarion:monster_ability:familiar_bonus_skill_goblin",
+    "name": "Familiar Bonus Skill",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "FavoredClassSkillBonus"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/goblins_of_golarion/goog_abilities_race.lst",
+    "sha256": "07d126deec4585d4a29fa3e12347b7fe58508d13754e420c1ea6371a02563834",
+    "line": 67,
+    "record_key": "Familiar Bonus Skill ~ Goblin"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice"
+  ]
+}

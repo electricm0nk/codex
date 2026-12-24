@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Fighter Rondelero Duelist ~ Strong Swing",
+    "name": "Strong Swing",
+    "class": "Fighter Rondelero Duelist",
+    "description": "You gain a +%1 bonus on attack and damage rolls when wielding a falcata and buckler that applies to attacks made by either hand. With a full-attack action, you may alternate between using your falcata or your buckler for each attack. This does not grant additional attacks or incur penalties as two-weapon fighting does.|RondeleroDuelistStrongSwingBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fighter Rondelero Duelist ~ Strong Swing"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.FighterWeaponTraining1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RondeleroDuelistStrongSwingBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 bonus on attack and damage rolls when wielding a falcata and buckler that applies to attacks made by either hand. With a full-attack action, you may alternate between using your falcata or your buckler for each attack. This does not grant additional attacks or incur penalties as two-weapon fighting does.|RondeleroDuelistStrongSwingBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RondeleroDuelistStrongSwingBonus|(FighterLVL-1)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Falcata|TOHIT,DAMAGE|RondeleroDuelistStrongSwingBonus|PREEQUIP:2,BASEITEM=Falcata,BASEITEM=Buckler"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Shieldbash|TOHIT,DAMAGE|RondeleroDuelistStrongSwingBonus|PREEQUIP:2,BASEITEM=Falcata,BASEITEM=Buckler"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+    "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+    "line": 29,
+    "record_key": "Fighter Rondelero Duelist ~ Strong Swing"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

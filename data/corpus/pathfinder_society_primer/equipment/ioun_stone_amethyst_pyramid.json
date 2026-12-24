@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 8000.0,
+    "description": "Pass undetected from undead",
+    "key": "Ioun Stone (Amethyst Pyramid)",
+    "name": "Ioun Stone (Amethyst Pyramid)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Ioun"
+      },
+      {
+        "key": "COST",
+        "value": "8000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "SPROP",
+        "value": "Pass undetected from undead"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_equip.lst",
+    "record_key": "Ioun Stone (Amethyst Pyramid)",
+    "sha256": "5e06efcde7612ecd0c1617d104b626fb1b09d470f7284fa323d2bad1149091d4"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

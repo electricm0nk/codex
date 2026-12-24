@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 25000.0,
+    "description": "This shimmering metallic belt is composed of dozens of looped silver cords tied together in elaborate braids and knots. As a standard action, the wearer can touch his animal companion to attach an invisible, incorporeal cord to it that, if it can be seen by anyone, appears to be superficially tied to the silver soul cord. This forms a deeper bond between the wearer and the animal companion. It can be attached to only one animal companion at a time. If the animal companion is killed or the link is broken while the cord is attached in this manner (though very few things can destroy the incorporeal cord), the wearer and the animal companion each gain a negative level and the silver soul cord cannot be reattached to any creature for 24 hours. The cord can extend for a length of up to 1 mile, but if the attached animal companion moves farther away from the wearer than this, the cord automatically detaches and the bond ends, though it is not considered to be broken and therefore does impart any negative levels. The wearer can remove the cord as a standard action. While the silver cord is attached, the wearer gains an empathic link with an animal companion as if it were a familiar (per the wizard arcane bond class feature). Additionally, as a standard action, the wearer can sacrifice his own hit points to heal the animal companion through this bond. The creature regains 1 hit point for every 1 hit point the wearer sacrifices. The wearer can sacrifice a maximum number of hit points per turn equal to his Hit Dice, and can’t sacrifice hit points if doing so would reduce him to 0 hit points or fewer.",
+    "key": "Silver Soul Cord",
+    "name": "Silver Soul Cord",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Belt.GreaterMedium"
+      },
+      {
+        "key": "COST",
+        "value": "25000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "DESC",
+        "value": "This shimmering metallic belt is composed of dozens of looped silver cords tied together in elaborate braids and knots. As a standard action, the wearer can touch his animal companion to attach an invisible, incorporeal cord to it that, if it can be seen by anyone, appears to be superficially tied to the silver soul cord. This forms a deeper bond between the wearer and the animal companion. It can be attached to only one animal companion at a time. If the animal companion is killed or the link is broken while the cord is attached in this manner (though very few things can destroy the incorporeal cord), the wearer and the animal companion each gain a negative level and the silver soul cord cannot be reattached to any creature for 24 hours. The cord can extend for a length of up to 1 mile, but if the attached animal companion moves farther away from the wearer than this, the cord automatically detaches and the bond ends, though it is not considered to be broken and therefore does impart any negative levels. The wearer can remove the cord as a standard action. While the silver cord is attached, the wearer gains an empathic link with an animal companion as if it were a familiar (per the wizard arcane bond class feature). Additionally, as a standard action, the wearer can sacrifice his own hit points to heal the animal companion through this bond. The creature regains 1 hit point for every 1 hit point the wearer sacrifices. The wearer can sacrifice a maximum number of hit points per turn equal to his Hit Dice, and can’t sacrifice hit points if doing so would reduce him to 0 hit points or fewer. "
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|moderate abjuration and necromancy"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|9th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|belt"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|12,500 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, shield other, vampiric touch"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 20,
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_equip_magic_items.lst",
+    "record_key": "Silver Soul Cord",
+    "sha256": "871cb5f271363cc5bddd0774df39b22e736155eab012cfc0f6e6bd8699cae556"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

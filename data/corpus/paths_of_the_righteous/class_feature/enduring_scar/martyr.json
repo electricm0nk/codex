@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Enduring Scar ~ Martyr",
+    "name": "Martyr",
+    "class": "Enduring Scar",
+    "description": "When the scar seeker is brought below 0 hit points, he can expend all his remaining uses of lay on hands (minimum 1) as an immediate action in order to heal his allies and harm evil enemies in a 30-foot radius. He restores or deals an amount of damage equal to 4d6+%1, and the damage increases by 1d6 for each use of lay on hands he expends; a creature takes half damage if it succeeds at a Will save (DC %2). The damage dealt by this ability comes from holy power and is not subject to damage reduction, energy immunities, or any energy resistances.|ScarSeekerLVL|10+ScarSeekerLVL+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Enduring Scar ~ Martyr"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EnduringScar.SpecialQuality"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ScarSeekerLVL,5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "When the scar seeker is brought below 0 hit points, he can expend all his remaining uses of lay on hands (minimum 1) as an immediate action in order to heal his allies and harm evil enemies in a 30-foot radius. He restores or deals an amount of damage equal to 4d6+%1, and the damage increases by 1d6 for each use of lay on hands he expends; a creature takes half damage if it succeeds at a Will save (DC %2). The damage dealt by this ability comes from holy power and is not subject to damage reduction, energy immunities, or any energy resistances.|ScarSeekerLVL|10+ScarSeekerLVL+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 191,
+    "record_key": "Enduring Scar ~ Martyr"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

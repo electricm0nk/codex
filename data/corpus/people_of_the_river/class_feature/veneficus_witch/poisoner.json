@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Veneficus Witch ~ Poisoner",
+    "name": "Poisoner",
+    "class": "Witch",
+    "description": "A veneficus witch can select certain alchemist discoveries as hexes, major hexes, or grand hexes. The witch's effective alchemist level is equal to her witch level for the purpose of qualifying for these discoveries. A veneficus witch can use Craft (alchemy) to craft poisons.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Veneficus Witch ~ Poisoner"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Features.VeneficusWitchClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A veneficus witch can select certain alchemist discoveries as hexes, major hexes, or grand hexes. The witch's effective alchemist level is equal to her witch level for the purpose of qualifying for these discoveries."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "DESC",
+        "value": " A veneficus witch can use Craft (alchemy) to craft poisons."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 142,
+    "record_key": "Veneficus Witch ~ Poisoner"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

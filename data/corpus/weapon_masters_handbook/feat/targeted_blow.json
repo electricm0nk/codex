@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Targeted Blow",
+    "category": "Weapon Mastery",
+    "name": "Targeted Blow",
+    "description": "You can inflict special injuries on your foes by attacking specific areas. As a standard action, you can make a single melee attack with an appropriate weapon while targeting a specific body part of your foe. On a successful attack, you affect the target as if you had used the targetingUC gunslinger deed. You can use this ability two times per day, plus one additional time per day when your base attack bonus reaches +10, +15, and +20.",
+    "prerequisites": [
+      "PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Power Attack],[PREABILITY:1,CATEGORY=Special Ability,TYPE=WeaponTraining]",
+      "PRESTAT:1,STR=13",
+      "PRETEXT:Prerequisites: Str 13, Power Attack, base attack bonus +9, weapon training class feature with a melee weapon.",
+      "PRETOTALAB:9"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 84,
+    "record_key": "Targeted Blow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -4,132 +4,20 @@
   "id": "ranged_tactics_toolbox",
   "kinds": {
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "ranged_tactics_toolbox:class_feature:barbarian_archetype_primal_hunter",
-          "ranged_tactics_toolbox:class_feature:bard_archetype_juggler",
-          "ranged_tactics_toolbox:class_feature:far_strike_monk_bonus_feats",
-          "ranged_tactics_toolbox:class_feature:far_strike_monk_fast_thrower",
-          "ranged_tactics_toolbox:class_feature:far_strike_monk_flurry_of_blows",
-          "ranged_tactics_toolbox:class_feature:far_strike_monk_invisible_blade",
-          "ranged_tactics_toolbox:class_feature:far_strike_monk_ki_missile",
-          "ranged_tactics_toolbox:class_feature:far_strike_monk_ki_pool",
-          "ranged_tactics_toolbox:class_feature:far_strike_monk_trick_throw",
-          "ranged_tactics_toolbox:class_feature:far_strike_monk_weapon_proficiencies",
-          "ranged_tactics_toolbox:class_feature:juggler_combat_juggling",
-          "ranged_tactics_toolbox:class_feature:juggler_evasion",
-          "ranged_tactics_toolbox:class_feature:juggler_fast_reactions",
-          "ranged_tactics_toolbox:class_feature:juggler_proficiencies",
-          "ranged_tactics_toolbox:class_feature:magus_arcana_dark_shifter",
-          "ranged_tactics_toolbox:class_feature:magus_arcana_pool_ray",
-          "ranged_tactics_toolbox:class_feature:magus_arcana_ranger_trap",
-          "ranged_tactics_toolbox:class_feature:magus_arcana_reach_magic",
-          "ranged_tactics_toolbox:class_feature:magus_arcana_throwing_magus",
-          "ranged_tactics_toolbox:class_feature:monk_archetype_far_strike_monk",
-          "ranged_tactics_toolbox:class_feature:monk_bonus_feat_far_strike_only_far_shot",
-          "ranged_tactics_toolbox:class_feature:monk_bonus_feat_far_strike_only_improved_precise_shot",
-          "ranged_tactics_toolbox:class_feature:monk_bonus_feat_far_strike_only_improvised_weapon_mastery",
-          "ranged_tactics_toolbox:class_feature:monk_bonus_feat_far_strike_only_parting_shot",
-          "ranged_tactics_toolbox:class_feature:monk_bonus_feat_far_strike_only_pinpoint_targeting",
-          "ranged_tactics_toolbox:class_feature:monk_bonus_feat_far_strike_only_point_blank_shot",
-          "ranged_tactics_toolbox:class_feature:monk_bonus_feat_far_strike_only_precise_shot",
-          "ranged_tactics_toolbox:class_feature:monk_bonus_feat_far_strike_only_ranged_disarm",
-          "ranged_tactics_toolbox:class_feature:monk_bonus_feat_far_strike_only_ranged_trip",
-          "ranged_tactics_toolbox:class_feature:monk_bonus_feat_far_strike_only_trick_shooter",
-          "ranged_tactics_toolbox:class_feature:primal_hunter_exceptional_pull",
-          "ranged_tactics_toolbox:class_feature:primal_hunter_focused_rage",
-          "ranged_tactics_toolbox:class_feature:ranger_archetype_toxophilite",
-          "ranged_tactics_toolbox:class_feature:ranger_trap_bludgeoning_trap",
-          "ranged_tactics_toolbox:class_feature:ranger_trap_decoy_trap",
-          "ranged_tactics_toolbox:class_feature:ranger_trap_dirty_trick_trap",
-          "ranged_tactics_toolbox:class_feature:ranger_trap_summoned_ally_trap",
-          "ranged_tactics_toolbox:class_feature:rogue_talent_bomber",
-          "ranged_tactics_toolbox:class_feature:rogue_talent_bomber_s_discovery",
-          "ranged_tactics_toolbox:class_feature:rogue_talent_without_a_trace",
-          "ranged_tactics_toolbox:class_feature:toxophilite_arrow_splitter",
-          "ranged_tactics_toolbox:class_feature:toxophilite_combat_style",
-          "ranged_tactics_toolbox:class_feature:toxophilite_greater_intercept",
-          "ranged_tactics_toolbox:class_feature:toxophilite_improved_intercept",
-          "ranged_tactics_toolbox:class_feature:toxophilite_intercept_arrow"
-        ]
-      },
+      "excluded": {},
       "files": [
         "rtt_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 45,
       "pcgen": 45
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "ranged_tactics_toolbox:equipment:alchemist_s_atlatl",
-          "ranged_tactics_toolbox:equipment:arrow_of_charming",
-          "ranged_tactics_toolbox:equipment:arrow_splitter",
-          "ranged_tactics_toolbox:equipment:assassin_s_sight",
-          "ranged_tactics_toolbox:equipment:assassin_s_sight_greater",
-          "ranged_tactics_toolbox:equipment:avalanche_sling_staff",
-          "ranged_tactics_toolbox:equipment:barbed_arrow",
-          "ranged_tactics_toolbox:equipment:barbed_bolt",
-          "ranged_tactics_toolbox:equipment:bell_tripwire_trap",
-          "ranged_tactics_toolbox:equipment:boulder_bullet",
-          "ranged_tactics_toolbox:equipment:boulder_bullet_greater",
-          "ranged_tactics_toolbox:equipment:boulder_bullet_lesser",
-          "ranged_tactics_toolbox:equipment:bow_of_ashes",
-          "ranged_tactics_toolbox:equipment:camouflage_blanket",
-          "ranged_tactics_toolbox:equipment:cavalryman_s_bow",
-          "ranged_tactics_toolbox:equipment:contracting_rope",
-          "ranged_tactics_toolbox:equipment:crank_crossbow_heavy",
-          "ranged_tactics_toolbox:equipment:crank_crossbow_light",
-          "ranged_tactics_toolbox:equipment:dizzying_bullet",
-          "ranged_tactics_toolbox:equipment:ear_trumpet",
-          "ranged_tactics_toolbox:equipment:ear_trumpet_masterwork",
-          "ranged_tactics_toolbox:equipment:entangling_aiguillette",
-          "ranged_tactics_toolbox:equipment:fire_wheel_firework",
-          "ranged_tactics_toolbox:equipment:flight_grapnel",
-          "ranged_tactics_toolbox:equipment:frozen_crossbow",
-          "ranged_tactics_toolbox:equipment:gabion",
-          "ranged_tactics_toolbox:equipment:hurlbat",
-          "ranged_tactics_toolbox:equipment:incendiary_arrow",
-          "ranged_tactics_toolbox:equipment:incendiary_bolt",
-          "ranged_tactics_toolbox:equipment:knobkerrie",
-          "ranged_tactics_toolbox:equipment:kunai",
-          "ranged_tactics_toolbox:equipment:mage_s_crossbow",
-          "ranged_tactics_toolbox:equipment:mute_dart",
-          "ranged_tactics_toolbox:equipment:perfect_ice",
-          "ranged_tactics_toolbox:equipment:phase_arrow",
-          "ranged_tactics_toolbox:equipment:portable_bolt_trap",
-          "ranged_tactics_toolbox:equipment:pronged_arrow",
-          "ranged_tactics_toolbox:equipment:ranged_piton",
-          "ranged_tactics_toolbox:equipment:reporting_cartridge",
-          "ranged_tactics_toolbox:equipment:ring_of_far_strike",
-          "ranged_tactics_toolbox:equipment:sandals_of_interception",
-          "ranged_tactics_toolbox:equipment:scouting_cartridge",
-          "ranged_tactics_toolbox:equipment:secret_crossbow",
-          "ranged_tactics_toolbox:equipment:sentry_mannequin_masterwork",
-          "ranged_tactics_toolbox:equipment:shadow_fletching",
-          "ranged_tactics_toolbox:equipment:shockwave_blunderbuss",
-          "ranged_tactics_toolbox:equipment:silver_nocking_point",
-          "ranged_tactics_toolbox:equipment:skulking_sniper_s_blowgun",
-          "ranged_tactics_toolbox:equipment:speaking_trumpet",
-          "ranged_tactics_toolbox:equipment:spear_sling_str",
-          "ranged_tactics_toolbox:equipment:splitting_bolt",
-          "ranged_tactics_toolbox:equipment:spyglass_masterwork",
-          "ranged_tactics_toolbox:equipment:stonebow",
-          "ranged_tactics_toolbox:equipment:swarm_bullet",
-          "ranged_tactics_toolbox:equipment:tenacious_atlatl_dart",
-          "ranged_tactics_toolbox:equipment:thorn_bow",
-          "ranged_tactics_toolbox:equipment:throwing_arrow",
-          "ranged_tactics_toolbox:equipment:throwing_arrow_cord",
-          "ranged_tactics_toolbox:equipment:tuned_bowstring",
-          "ranged_tactics_toolbox:equipment:venomous_whisper_dart",
-          "ranged_tactics_toolbox:equipment:vulnerability_bolt"
-        ]
-      },
+      "excluded": {},
       "files": [
         "rtt_equip_arms_armor.lst",
         "rtt_equip_general.lst"
       ],
-      "held": 0,
+      "held": 61,
       "pcgen": 61
     },
     "equipment_modifier": {
@@ -168,60 +56,26 @@
       "pcgen": 24
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "ranged_tactics_toolbox:feat:channel_ray",
-          "ranged_tactics_toolbox:feat:clinging_climber",
-          "ranged_tactics_toolbox:feat:combat_advice",
-          "ranged_tactics_toolbox:feat:concentrated_splash",
-          "ranged_tactics_toolbox:feat:covering_fire",
-          "ranged_tactics_toolbox:feat:directed_disarm",
-          "ranged_tactics_toolbox:feat:distant_spell_link",
-          "ranged_tactics_toolbox:feat:exceptional_pull",
-          "ranged_tactics_toolbox:feat:expansive_trap_ability",
-          "ranged_tactics_toolbox:feat:friendly_fire_maneuvers",
-          "ranged_tactics_toolbox:feat:lie_low",
-          "ranged_tactics_toolbox:feat:lob_shot",
-          "ranged_tactics_toolbox:feat:proxy_summoning",
-          "ranged_tactics_toolbox:feat:ranged_disarm",
-          "ranged_tactics_toolbox:feat:ranged_trip",
-          "ranged_tactics_toolbox:feat:relentless_shot",
-          "ranged_tactics_toolbox:feat:seeking_spell",
-          "ranged_tactics_toolbox:feat:throw_back_arrows",
-          "ranged_tactics_toolbox:feat:trick_shooter",
-          "ranged_tactics_toolbox:feat:volley_fire",
-          "ranged_tactics_toolbox:feat:warning_shot",
-          "ranged_tactics_toolbox:feat:weathered_warrior"
-        ]
-      },
+      "excluded": {},
       "files": [
         "rtt_feats.lst"
       ],
-      "held": 0,
+      "held": 22,
       "pcgen": 22
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "ranged_tactics_toolbox:spell:augmenting_wall",
-          "ranged_tactics_toolbox:spell:bloody_arrows",
-          "ranged_tactics_toolbox:spell:calm_air",
-          "ranged_tactics_toolbox:spell:conversing_wind",
-          "ranged_tactics_toolbox:spell:rain_of_arrows",
-          "ranged_tactics_toolbox:spell:telekinetic_volley"
-        ]
-      },
+      "excluded": {},
       "files": [
         "rtt_spells.lst"
       ],
-      "held": 0,
+      "held": 6,
       "pcgen": 6
     }
   },
   "license": {
     "copyright_lines": 5,
     "isogl": true,
-    "records_processed": 0,
+    "records_processed": 134,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3
@@ -268,9 +122,62 @@
         "file": "rtt_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 103,
+        "code": "RTT"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 113
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 113
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 113
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 113,
+        "code": "RTT"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 113
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 109
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 90,
+        "variant": "RangedTacticsToolbox"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 90
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 90
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 90
       }
     ],
     "ingest_diagnostic_book": [
@@ -367,28 +274,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id ranged_tactics_toolbox --pcgen-path pathfinder/paizo/player_companion/ranged_tactics_toolbox (after the join's generators), then check",
-      "what": "class_feature: 45 unit(s) not made in the lane",
-      "where": "data/corpus/ranged_tactics_toolbox/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id ranged_tactics_toolbox --pcgen-path pathfinder/paizo/player_companion/ranged_tactics_toolbox (after the join's generators), then check",
-      "what": "equipment: 61 unit(s) not made in the lane",
-      "where": "data/corpus/ranged_tactics_toolbox/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id ranged_tactics_toolbox --pcgen-path pathfinder/paizo/player_companion/ranged_tactics_toolbox (after the join's generators), then check",
       "what": "equipment_modifier: 24 unit(s) not made in the lane",
       "where": "data/corpus/ranged_tactics_toolbox/equipment_modifier/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id ranged_tactics_toolbox --pcgen-path pathfinder/paizo/player_companion/ranged_tactics_toolbox (after the join's generators), then check",
-      "what": "feat: 22 unit(s) not made in the lane",
-      "where": "data/corpus/ranged_tactics_toolbox/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id ranged_tactics_toolbox --pcgen-path pathfinder/paizo/player_companion/ranged_tactics_toolbox (after the join's generators), then check",
-      "what": "spell: 6 unit(s) not made in the lane",
-      "where": "data/corpus/ranged_tactics_toolbox/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/ranged_tactics_toolbox\"/*.pcc",

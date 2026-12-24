@@ -1,0 +1,107 @@
+[
+  {
+    "key": "Galvanic Saboteur ~ Class Skills",
+    "class": "Ranger",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+      "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+      "line": 62
+    }
+  },
+  {
+    "key": "Galvanic Saboteur ~ Favored Enemy",
+    "class": "Ranger",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+      "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+      "line": 62
+    }
+  },
+  {
+    "key": "Galvanic Saboteur ~ Lucky Dodge",
+    "class": "Ranger",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+      "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+      "line": 62
+    }
+  },
+  {
+    "key": "Galvanic Saboteur ~ Reprogram",
+    "class": "Ranger",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+      "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+      "line": 62
+    }
+  },
+  {
+    "key": "Galvanic Saboteur ~ Sensor Evasion",
+    "class": "Ranger",
+    "level": 17,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+      "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+      "line": 62
+    }
+  },
+  {
+    "key": "Galvanic Saboteur ~ Static Strike",
+    "class": "Ranger",
+    "level": 8,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+      "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+      "line": 62
+    }
+  },
+  {
+    "key": "Galvanic Saboteur ~ Technological Trapsmith",
+    "class": "Ranger",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+      "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+      "line": 62
+    }
+  }
+]

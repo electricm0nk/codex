@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Redemption Domain ~ Patient Sensibility",
+    "name": "Patient Sensibility",
+    "class": "Cleric",
+    "description": "You gain a +2 bonus on Diplomacy, Perception, and Sense Motive checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Redemption Domain ~ Patient Sensibility"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 bonus on Diplomacy, Perception, and Sense Motive checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy,Perception,Sense Motive|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 95,
+    "record_key": "Redemption Domain ~ Patient Sensibility"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

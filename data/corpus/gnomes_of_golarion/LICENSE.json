@@ -12,7 +12,7 @@
     "signed_off": false,
     "signed_off_at": null
   },
-  "records_processed": 18,
+  "records_processed": 41,
   "records_redacted": 4,
   "redaction_policy": {
     "blacklist_source": "docs/governance/ogl-pi-blacklist.md",
@@ -22,5 +22,5 @@
     "schema_preserving": true
   },
   "redistribution_posture": "ogl-notice-attached",
-  "screening_method_note": "records_processed 18 = find data/corpus/gnomes_of_golarion -mindepth 2 -name '*.json' ! -name LICENSE.json ! -name book.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l; records_redacted 4 = those whose pi_marker or pi_field is set or whose license is not OGL. Third-party COPYRIGHT lines: 0 (book.json license). Written by scripts/book_lane.py; not an exhaustive human legal review."
+  "screening_method_note": "records_processed 41 = find data/corpus/gnomes_of_golarion -mindepth 2 -name '*.json' ! -name LICENSE.json ! -name book.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l; records_redacted 4 = those whose pi_marker or pi_field is set or whose license is not OGL. Third-party COPYRIGHT lines: 0 (book.json license). Written by scripts/book_lane.py; not an exhaustive human legal review."
 }

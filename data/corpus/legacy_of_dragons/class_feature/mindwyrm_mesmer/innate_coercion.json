@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Mindwyrm Mesmer ~ Innate Coercion",
+    "name": "Innate Coercion",
+    "class": "Mindwyrm Mesmer",
+    "description": "A mindwyrm mesmer gains a +%1 bonus on Intimidate checks. In addition, a mindwyrm mesmer never takes penalties on Intimidate checks for being smaller than his target.|MAX(1,MesmeristLVL/2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mindwyrm Mesmer ~ Innate Coercion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mesmerist Class Features.MindwyrmMesmerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A mindwyrm mesmer gains a +%1 bonus on Intimidate checks. In addition, a mindwyrm mesmer never takes penalties on Intimidate checks for being smaller than his target.|MAX(1,MesmeristLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|MAX(1,MesmeristLVL/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/support/lod_abilities_class_oa.lst",
+    "sha256": "aa9b5faa6c5d00fd9b87a875c9fd49c0322b08ce27fe2e647a1850243811b313",
+    "line": 13,
+    "record_key": "Mindwyrm Mesmer ~ Innate Coercion"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

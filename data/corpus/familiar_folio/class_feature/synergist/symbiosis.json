@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Synergist ~ Symbiosis",
+    "name": "Symbiosis",
+    "class": "Witch",
+    "description": "A synergist gains the ability to meld or unmeld with her familiar as a standard action. While the familiar is melded, its body becomes part of the synergist's and can't be targeted or affected by any means (including ongoing effects), though the familiar can still communicate its feelings empathically. The symbiosis causes the synergist to adopt some basic physical features of the familiar and grants additional abilities based on the synergist's level. During symbiosis the synergist gains darkvision or low-light vision if the familiar possesses it.|!PRECLASS:1,Witch=5 During symbiosis the synergist gains any of the following abilities the familiar possesses;  Climb 30 feet, swim 30 feet, darkvision 60 feet, low-light vision, and scent.|PRECLASS:1,Witch=5|!PRECLASS:1,Witch=8 During symbiosis the synergist gains any of the following abilities the familiar possesses; Climb 60 feet, swim 60 feet, darkvision 60 feet, low-light vision, scent, grab, pounce, and trip. If the familiar can fly, the synergist can fly (60 feet, good maneuverability) for a total of %1 minutes per day while in symbiosis. This duration need not be consecutive, but it must be spent in 1-minute intervals. Additionally, during symbiosis the synergist gains a single natural attack of a type possessed by its familiar. The attack deals 1d6 points of damage if a primary attack (1d6 for Small synergists) and 1d4 points of damage if a secondary attack (1d3 for Small synergists).|WitchLVL|PRECLASS:1,Witch=8|!PRECLASS:1,Witch=11 During symbiosis the synergist gains any of the following abilities the familiar possesses; Burrow 30 feet, climb 90 feet, fly 90 feet (good maneuverability), swim 90 feet, blindsense 30 feet, darkvision 60 feet, low-light vision, scent, constrict, ferocity, grab, jet, poison, pounce, rake, trample, trip, and web. If the familiar can fly, the synergist can fly for an unlimited amount of time each day while in symbiosis. Additionally, during symbiosis the synergist gains a single natural attack of a type possessed by its familiar. The attack deals 1d6 points of damage if a primary attack (1d6 for Small synergists) and 1d4 points of damage if a secondary attack (1d3 for Small synergists).|PRECLASS:1,Witch=11|!PRECLASS:1,Witch=14 During symbiosis the synergist gains any of the following abilities the familiar possesses; Burrow 60 feet, climb 90 feet, fly 120 feet (good maneuverability), swim 120 feet, blindsense 60 feet, darkvision 90 feet, low-light vision, scent, tremorsense 60 feet, breath weapon, constrict, ferocity, grab, jet, poison, pounce, rake, rend, roar, spikes, trample, trip, and web. If the creature has immunity or resistance to any elements, you gain resistance 20 to those elements. If the creature has vulnerability to an element, you gain that vulnerability. If the familiar can fly, the synergist can fly for an unlimited amount of time each day while in symbiosis. If the familiar has multiple natural attacks, the synergist gains them all, rather than just one.|PRECLASS:1,Witch=14",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Synergist ~ Symbiosis"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Features.SynergistClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A synergist gains the ability to meld or unmeld with her familiar as a standard action. While the familiar is melded, its body becomes part of the synergist's and can't be targeted or affected by any means (including ongoing effects), though the familiar can still communicate its feelings empathically. The symbiosis causes the synergist to adopt some basic physical features of the familiar and grants additional abilities based on the synergist's level."
+      },
+      {
+        "key": "DESC",
+        "value": "During symbiosis the synergist gains darkvision or low-light vision if the familiar possesses it.|!PRECLASS:1,Witch=5"
+      },
+      {
+        "key": "DESC",
+        "value": "During symbiosis the synergist gains any of the following abilities the familiar possesses;  Climb 30 feet, swim 30 feet, darkvision 60 feet, low-light vision, and scent.|PRECLASS:1,Witch=5|!PRECLASS:1,Witch=8"
+      },
+      {
+        "key": "DESC",
+        "value": "During symbiosis the synergist gains any of the following abilities the familiar possesses; Climb 60 feet, swim 60 feet, darkvision 60 feet, low-light vision, scent, grab, pounce, and trip. If the familiar can fly, the synergist can fly (60 feet, good maneuverability) for a total of %1 minutes per day while in symbiosis. This duration need not be consecutive, but it must be spent in 1-minute intervals. Additionally, during symbiosis the synergist gains a single natural attack of a type possessed by its familiar. The attack deals 1d6 points of damage if a primary attack (1d6 for Small synergists) and 1d4 points of damage if a secondary attack (1d3 for Small synergists).|WitchLVL|PRECLASS:1,Witch=8|!PRECLASS:1,Witch=11"
+      },
+      {
+        "key": "DESC",
+        "value": "During symbiosis the synergist gains any of the following abilities the familiar possesses; Burrow 30 feet, climb 90 feet, fly 90 feet (good maneuverability), swim 90 feet, blindsense 30 feet, darkvision 60 feet, low-light vision, scent, constrict, ferocity, grab, jet, poison, pounce, rake, trample, trip, and web. If the familiar can fly, the synergist can fly for an unlimited amount of time each day while in symbiosis. Additionally, during symbiosis the synergist gains a single natural attack of a type possessed by its familiar. The attack deals 1d6 points of damage if a primary attack (1d6 for Small synergists) and 1d4 points of damage if a secondary attack (1d3 for Small synergists).|PRECLASS:1,Witch=11|!PRECLASS:1,Witch=14"
+      },
+      {
+        "key": "DESC",
+        "value": "During symbiosis the synergist gains any of the following abilities the familiar possesses; Burrow 60 feet, climb 90 feet, fly 120 feet (good maneuverability), swim 120 feet, blindsense 60 feet, darkvision 90 feet, low-light vision, scent, tremorsense 60 feet, breath weapon, constrict, ferocity, grab, jet, poison, pounce, rake, rend, roar, spikes, trample, trip, and web. If the creature has immunity or resistance to any elements, you gain resistance 20 to those elements. If the creature has vulnerability to an element, you gain that vulnerability. If the familiar can fly, the synergist can fly for an unlimited amount of time each day while in symbiosis. If the familiar has multiple natural attacks, the synergist gains them all, rather than just one.|PRECLASS:1,Witch=14"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 176,
+    "record_key": "Synergist ~ Symbiosis"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

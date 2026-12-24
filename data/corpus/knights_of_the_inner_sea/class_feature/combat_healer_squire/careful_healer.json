@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Combat Healer Squire ~ Careful Healer",
+    "name": "Careful Healer",
+    "class": "Combat Healer Squire",
+    "description": "A combat healer squire provokes no attacks of opportunity when she uses the Heal skill to stabilize a creature or treat poison. In addition, when she administers long-term care with the Heal skill, she can restore a total number of additional hit points equal to her character level, divided as she wishes among those she is tending.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Combat Healer Squire ~ Careful Healer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.PaladinClassFeatures.SpecialQuality.Extraordinary.PaladinDetectEvil"
+      },
+      {
+        "key": "DESC",
+        "value": "A combat healer squire provokes no attacks of opportunity when she uses the Heal skill to stabilize a creature or treat poison. In addition, when she administers long-term care with the Heal skill, she can restore a total number of additional hit points equal to her character level, divided as she wishes among those she is tending."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities_class.lst",
+    "sha256": "2850b88ac63d14f9de097e498ea8fa2566cb615cf867a5a4bd568ff9a01f7b03",
+    "line": 39,
+    "record_key": "Combat Healer Squire ~ Careful Healer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

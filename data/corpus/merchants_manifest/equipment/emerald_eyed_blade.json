@@ -1,0 +1,67 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 15.0,
+    "description": "This +3 scimitar has an emerald gem set into its hilt. When the wielder confirms a critical hit with the emerald-eyed blade, as a free action the wielder can cause the weapon to inflict a terrible curse upon the foe. The affected creature cannot benefit from spells, potions, or other magic items with the word “cure” in their names until the curse is lifted with a remove curse or break enchantment spell (DC 20) or a limited wish, wish, or miracle.",
+    "key": "Emerald-Eyed Blade",
+    "name": "Emerald-Eyed Blade",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Emerald-Eyed Blade"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Emerald-Eyed Blade"
+      },
+      {
+        "key": "COST",
+        "value": "15"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Enhancement Cost|6000.Special Ability ~ +3 ~ Weapon.Material ~ Steel"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "DESC",
+        "value": "This +3 scimitar has an emerald gem set into its hilt. When the wielder confirms a critical hit with the emerald-eyed blade, as a free action the wielder can cause the weapon to inflict a terrible curse upon the foe. The affected creature cannot benefit from spells, potions, or other magic items with the word “cure” in their names until the curse is lifted with a remove curse or break enchantment spell (DC 20) or a limited wish, wish, or miracle."
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      }
+    ],
+    "weight_lbs": 4.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 30,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_arms_armor.lst",
+    "record_key": "Emerald-Eyed Blade",
+    "sha256": "e003c82c4add1666cb301d529997d1a74a217e3f22a0b6fc43dd99552036c32b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

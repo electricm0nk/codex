@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Trap Breaker ~ Explosive Disarm",
+    "name": "Explosive Disarm",
+    "class": "Trap Breaker",
+    "description": "A Trap Breaker can attempt to disarm a mechanical trap by detonating it rather than disarming it with a Disable Device check. As a full round action, a Trap Breaker may expend one of his bombs to make a ranged touch attack against a trap, using the trap's Disable Device DC as its AC. If the attack misses, the bomb's splash damage activates the trap. If the attack hits, the bomb deactivates the trap without setting it off The Trap Breaker must both know the location of the trap and be able to reach the trap's trigger with a ranged touch attack in order to use this ability. At 8th level, a Trap Breaker can disarm magic traps with this ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trap Breaker ~ Explosive Disarm"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ArchetypeAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A Trap Breaker can attempt to disarm a mechanical trap by detonating it rather than disarming it with a Disable Device check. As a full round action, a Trap Breaker may expend one of his bombs to make a ranged touch attack against a trap, using the trap's Disable Device DC as its AC. If the attack misses, the bomb's splash damage activates the trap. If the attack hits, the bomb deactivates the trap without setting it off The Trap Breaker must both know the location of the trap and be able to reach the trap's trigger with a ranged touch attack in order to use this ability. At 8th level, a Trap Breaker can disarm magic traps with this ability."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities_class.lst",
+    "sha256": "9a1163c48c3c793d5e274e7e7d7582b63f0b9d0fce8d41e90ccebd64693f4976",
+    "line": 40,
+    "record_key": "Trap Breaker ~ Explosive Disarm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

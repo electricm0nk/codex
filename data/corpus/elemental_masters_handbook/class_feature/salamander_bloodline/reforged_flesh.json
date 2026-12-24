@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Salamander Bloodline ~ Reforged Flesh",
+    "name": "Reforged Flesh",
+    "class": "Sorcerer",
+    "description": "You become immune to fire damage and gain DR 10/adamantine and magic.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Salamander Bloodline ~ Reforged Flesh"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Salamander Bloodline ~ Power LVL 20.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Salamander"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Salamander_BloodlineProgressionLVL,20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Salamander_BloodlinePower20LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You become immune to fire damage and gain DR 10/adamantine and magic."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Fire"
+      },
+      {
+        "key": "DR",
+        "value": "10/adamantine and magic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|SalamanderBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 263,
+    "record_key": "Salamander Bloodline ~ Reforged Flesh"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

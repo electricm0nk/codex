@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Urban Hunter ~ Frightful Ferocity",
+    "name": "Frightful Ferocity",
+    "class": "Hunter",
+    "description": "An urban hunter and her animal companion can each attempt an Intimidate check to demoralize a foe as a swift action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Urban Hunter ~ Frightful Ferocity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hunter Class Features.UrbanHunterClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "An urban hunter and her animal companion can each attempt an Intimidate check to demoralize a foe as a swift action."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 89,
+    "record_key": "Urban Hunter ~ Frightful Ferocity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

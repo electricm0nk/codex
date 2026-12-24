@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Winter Witch ~ Familiar",
+    "name": "Familiar",
+    "class": "Witch",
+    "description": "Winter witches must choose a familiar that is native to the frozen north, even if they themselves operate in other regions. Traditionally, this limits winter witch familiar choices to bat, cat, fox, hawk, owl, rat, raven, or weasel. A winter witch who gains the Improved Familiar feat can select any familiar she desires, save for familiars with the fire subtype.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Winter Witch ~ Familiar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Witch Class Feature.Winter Witch Class Feature"
+      },
+      {
+        "key": "SERVESAS",
+        "value": "ABILITY=Special Ability|Witch ~ Familiar"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FamiliarMasterLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Winter witches must choose a familiar that is native to the frozen north, even if they themselves operate in other regions. Traditionally, this limits winter witch familiar choices to bat, cat, fox, hawk, owl, rat, raven, or weasel. A winter witch who gains the Improved Familiar feat can select any familiar she desires, save for familiars with the fire subtype."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FamiliarMasterLVL|WitchLVL|TYPE=Base"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Familiar|1"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Bat,Cat,Familiar (Fox),Hawk,Owl,Rat,Raven,Weasel"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/players_guide/rowpg_abilities_class.lst",
+    "sha256": "35de243179ae1e400fb7e541d1a04aaae611580cfbb587df79a0c3491afb5403",
+    "line": 27,
+    "record_key": "Winter Witch ~ Familiar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

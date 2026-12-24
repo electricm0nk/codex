@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Chosen One ~ Religious Mentor",
+    "name": "Religious Mentor",
+    "class": "Paladin",
+    "description": "The familiar's sworn duty is to help train the chosen one for her future glory. The familiar is treated as having a number of ranks in Knowledge (religion) equal to the chosen one's paladin level. The chosen one doesn't gain Knowledge (religion) as a class skill.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chosen One ~ Religious Mentor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.ChosenOneClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The familiar's sworn duty is to help train the chosen one for her future glory. The familiar is treated as having a number of ranks in Knowledge (religion) equal to the chosen one's paladin level. The chosen one doesn't gain Knowledge (religion) as a class skill."
+      },
+      {
+        "key": "CSKILL",
+        "value": "TYPE=Craft|Diplomacy|Handle Animal|Heal|Knowledge (Nobility)|TYPE=Profession|Ride|Sense Motive|Spellcraft"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 100,
+    "record_key": "Chosen One ~ Religious Mentor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

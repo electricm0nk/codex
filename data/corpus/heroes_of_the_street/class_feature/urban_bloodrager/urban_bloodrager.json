@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Bloodrager Archetype - Urban Bloodrager",
+    "name": "Urban Bloodrager",
+    "class": null,
+    "description": "Like the urban barbarian, the urban bloodrager has learned to control her rage in so-called polite society. Though she lacks the untamed resilience of her wilder fellows, she's an expert at keeping her rage from causing collateral damage in crowds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodrager Archetype - Urban Bloodrager"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.BloodragerArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Bloodrager=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Bloodrager Archetype - Urban Bloodrager],[!PREFACT:1,ABILITIES,Bloodrager_Archetype_ClassSkills=True,Bloodrager_Archetype_ArmorProficiency=True,Bloodrager_Archetype_Bloodrage=True,Bloodrager_Archetype_BloodSanctuary=True,Bloodrager_Archetype_DamageReduction=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Like the urban barbarian, the urban bloodrager has learned to control her rage in so-called polite society. Though she lacks the untamed resilience of her wilder fellows, she's an expert at keeping her rage from causing collateral damage in crowds."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Urban Bloodrager ~ Class Skills|PRECLASS:1,Bloodrager=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Urban Bloodrager ~ Armor Proficiency|PRECLASS:1,Bloodrager=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Urban Bloodrager ~ Controlled Bloodrage|PRECLASS:1,Bloodrager=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Urban Bloodrager ~ Restrained Magic|PRECLASS:1,Bloodrager=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Urban Bloodrager ~ Adopted Magic|PRECLASS:1,Bloodrager=7"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_Archetype_ArmorProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_Archetype_Bloodrage|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_Archetype_BloodSanctuary|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_Archetype_DamageReduction|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_CF_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_CF_ArmorProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_CF_Bloodrage|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_CF_BloodSanctuary|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_CF_DamageReduction|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 28,
+    "record_key": "Bloodrager Archetype - Urban Bloodrager"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

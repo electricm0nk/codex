@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:05:11Z",
+  "data": {
+    "ability_keys": [
+      "legacy_of_dragons:companion:calligraphy_wyrm_change_shape",
+      "legacy_of_dragons:companion:calligraphy_wyrm_ink_spray"
+    ],
+    "corpus_key": "Calligraphy Wyrm",
+    "external_ability_refs": [],
+    "key": "legacy_of_dragons:companion:calligraphy_wyrm",
+    "monster_class": "Dragon:3",
+    "name": "Calligraphy Wyrm",
+    "natural_armor": null,
+    "natural_attacks": [
+      {
+        "damage_dice": "1d2",
+        "name": "Gore"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Dragon",
+    "reach_feet": 0,
+    "record_type": "creature",
+    "size": "D",
+    "source_page": "p.26",
+    "speeds": [
+      {
+        "feet": 10,
+        "mode": "Walk"
+      },
+      {
+        "feet": 80,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": -6
+      },
+      {
+        "ability": "DEX",
+        "amount": 6
+      },
+      {
+        "ability": "INT",
+        "amount": 2
+      },
+      {
+        "ability": "WIS",
+        "amount": 2
+      },
+      {
+        "ability": "CHA",
+        "amount": 2
+      }
+    ],
+    "type_segments": [
+      "Dragon"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_races_companion.lst",
+    "sha256": "89e3d57aa565a7551c979651e27c15df51627305ae0ef5b422880024b69dfb07",
+    "line": 22,
+    "record_key": "Calligraphy Wyrm"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

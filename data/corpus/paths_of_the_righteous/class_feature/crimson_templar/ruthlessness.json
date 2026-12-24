@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Crimson Templar ~ Ruthlessness",
+    "name": "Ruthlessness",
+    "class": "Crimson Templar",
+    "description": "A crimson templar can use a bastard sword to deliver a coup de grace to a helpless opponent as a standard action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Crimson Templar ~ Ruthlessness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Crimson Templar Class Feature.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "A crimson templar can use a bastard sword to deliver a coup de grace to a helpless opponent as a standard action."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_isg.lst",
+    "sha256": "213e354019319737871643aeb338447b07d93ec1fd6f993b15ca2597492395f2",
+    "line": 10,
+    "record_key": "Crimson Templar ~ Ruthlessness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

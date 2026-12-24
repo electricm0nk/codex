@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Gunslinger Archetype ~ Wyrm Sniper",
+    "name": "Wyrm Sniper",
+    "class": "Gunslinger Archetype",
+    "description": "These long-shot artists are masters at taking down dragons with sharp shooting and light siege weaponry.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gunslinger Archetype ~ Wyrm Sniper"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.GunslingerArchetype.GunslingerStartlingShotDeed.GunslingerLightningReloadDeed.GunslingerMenacingShotDeed.GunslingerGunTraining"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Gunslinger=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Gunslinger Archetype ~ Wyrm Sniper],[!PREABILITY:1,CATEGORY=Archetype,TYPE.GunslingerStartlingShotDeed,TYPE.GunslingerLightningReloadDeed,TYPE.GunslingerMenacingShotDeed,TYPE.GunslingerGunTraining]"
+      },
+      {
+        "key": "DESC",
+        "value": "These long-shot artists are masters at taking down dragons with sharp shooting and light siege weaponry."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gunslinger Class Feature|AUTOMATIC|Wyrm Sniper ~ Class Skills|PRECLASS:1,Gunslinger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gunslinger Class Feature|AUTOMATIC|Wyrm Sniper ~ Artillery Proficiency|PRECLASS:1,Gunslinger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gunslinger Class Feature|AUTOMATIC|Wyrm Sniper ~ Munitions Master|PRECLASS:1,Gunslinger=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gunslinger Class Feature|AUTOMATIC|Wyrm Sniper ~ Skeleton Crew|PRECLASS:1,Gunslinger=11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gunslinger Class Feature|AUTOMATIC|Wyrm Sniper ~ Anti-Air Targeting|PRECLASS:1,Gunslinger=15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gunslinger Class Feature|AUTOMATIC|Wyrm Sniper ~ Siege Commander|PRECLASS:1,Gunslinger=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gunslinger Class Feature|AUTOMATIC|Wyrm Sniper ~ Heavy Gunner|PRECLASS:1,Gunslinger=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gunslinger Class Feature|AUTOMATIC|Wyrm Sniper ~ Master Siege Engineer|PRECLASS:1,Gunslinger=12"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Gunslinger Archetype ~ Wyrm Sniper],[!PREFACT:1,ABILITIES,Gunslinger_Archetype_StartlingShotDeed=True,Gunslinger_Archetype_LightningReloadDeed=True,Gunslinger_Archetype_MenacingShotDeed=True,Gunslinger_Archetype_GunTraining=True]"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_CF_StartlingShotDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_CF_LightningReloadDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_CF_MenacingShotDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_CF_GunTraining|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_Archetype_StartlingShotDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_Archetype_LightningReloadDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_Archetype_MenacingShotDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_Archetype_GunTraining|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_abilities_class.lst",
+    "sha256": "4b5cd150429a76968d453ae2cc570c187ea47f5b00c33b26f2af530f791eaf07",
+    "line": 12,
+    "record_key": "Gunslinger Archetype ~ Wyrm Sniper"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

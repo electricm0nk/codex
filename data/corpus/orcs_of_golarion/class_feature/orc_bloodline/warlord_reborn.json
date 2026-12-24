@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Orc Bloodline ~ Warlord Reborn",
+    "name": "Warlord Reborn",
+    "class": "Sorcerer",
+    "description": "You become a true orc warlord of legend. You gain immunity to fire and DR 5/--. Once per day, you can cast transformation as a spell-like ability using %1 as your caster level.|Sorcerer_Orc_BloodlinePower20LVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Orc Bloodline ~ Warlord Reborn"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Orc Bloodline ~ Power LVL 20.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Orc"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Orc_BloodlineProgressionLVL,20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Orc_BloodlinePower20LVL|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Bloodline|TIMES=1|CASTERLEVEL=Sorcerer_Orc_BloodlinePower20LVL|Transformation"
+      },
+      {
+        "key": "DESC",
+        "value": "You become a true orc warlord of legend. You gain immunity to fire and DR 5/--. Once per day, you can cast transformation as a spell-like ability using %1 as your caster level.|Sorcerer_Orc_BloodlinePower20LVL"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Fire"
+      },
+      {
+        "key": "DR",
+        "value": "5/-"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|OrcBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_abilities_class.lst",
+    "sha256": "f1fe6b2a00bb445ecb7351c7e4f69cc0a7a2d7fe0627212ccdc3ac96dc4632d0",
+    "line": 22,
+    "record_key": "Orc Bloodline ~ Warlord Reborn"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

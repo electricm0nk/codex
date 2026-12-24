@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Constable ~ Greater Badge",
+    "name": "Greater Badge",
+    "class": "Cavalier",
+    "description": "A constable can hold his badge aloft as a standard action to inspire his allies to be steadfast. All allies within 30 feet gain %1 temporary hit points for 10 minutes. A given ally can benefit from this ability only once per day.|CavalierLVL*2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Constable ~ Greater Badge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Features.ConstableClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A constable can hold his badge aloft as a standard action to inspire his allies to be steadfast. All allies within 30 feet gain %1 temporary hit points for 10 minutes. A given ally can benefit from this ability only once per day.|CavalierLVL*2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 62,
+    "record_key": "Constable ~ Greater Badge"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

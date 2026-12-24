@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Soul Warden",
+    "name": "Soul Warden",
+    "class": "Soul Warden",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Class"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SoulWarden_CFP_Level|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SoulWarden_CFP_Level|SoulWardenLVL|TYPE=Base"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 78,
+    "record_key": "Soul Warden"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

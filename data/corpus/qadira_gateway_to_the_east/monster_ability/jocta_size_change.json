@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:05Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Jocta ~ Size Change",
+    "delivery": "Supernatural",
+    "description": "Can change from Tiny to Small size or back at will as a free action.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "qadira_gateway_to_the_east:monster_ability:jocta_size_change",
+    "name": "Size Change",
+    "owners": [
+      "qadira_gateway_to_the_east:monster:jocta_air",
+      "qadira_gateway_to_the_east:monster:jocta_earth",
+      "qadira_gateway_to_the_east:monster:jocta_fire",
+      "qadira_gateway_to_the_east:monster:jocta_water"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_abilities_race.lst",
+    "sha256": "9c94e8eb45b4c2ddfc7405f106cd023c0824346134923cf79bab28e1aff88ebd",
+    "line": 11,
+    "record_key": "Jocta ~ Size Change"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

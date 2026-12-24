@@ -1,0 +1,52 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 50.0,
+    "description": "When you burn this powerful resin, it fills 8,000 cubic feet with faint smoke that persists for 8 full hours. Any creatures resting or receiving long-term care in the area while the healy myrrh is active regain 1 additional hit point per level. Multiple uses of healy myrrh in a 24-hour period do not stack.",
+    "key": "Healy Myrrh",
+    "name": "Healy Myrrh",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "SPROP",
+        "value": "When you burn this powerful resin, it fills 8,000 cubic feet with faint smoke that persists for 8 full hours. Any creatures resting or receiving long-term care in the area while the healy myrrh is active regain 1 additional hit point per level. Multiple uses of healy myrrh in a 24-hour period do not stack."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 10,
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_equip_magic_items.lst",
+    "record_key": "Healy Myrrh",
+    "sha256": "fc2dd18b1a67d37350d53a699df12168b1483bb4869246f2357fa581ce01982f"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "static:literal_magnitudes_only"
+  ]
+}

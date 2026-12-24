@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Pathfinder Field Agent ~ Pathfinder Training",
+    "name": "Pathfinder Training",
+    "class": "Pathfinder Field Agent",
+    "description": "A Pathfinder field agent receives additional training that aids her in her fulfilling her duty to explore, report, and cooperate. She can't receive the same training more than once unless otherwise noted.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Field Agent ~ Pathfinder Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pathfinder Field Agent Class Features.ClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PathfinderFieldAgentTrainingLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A Pathfinder field agent receives additional training that aids her in her fulfilling her duty to explore, report, and cooperate. She can't receive the same training more than once unless otherwise noted."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Pathfinder Field Agent Training|PathfinderFieldAgentTrainingLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PathfinderFieldAgentTrainingLVL|1+min(3,floor(PathfinderFieldAgentLVL/3))"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities_class.lst",
+    "sha256": "d3370606e8a9daa497193f55bcee0dad143c7dd46881e086a1c9bed99c155251",
+    "line": 18,
+    "record_key": "Pathfinder Field Agent ~ Pathfinder Training"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

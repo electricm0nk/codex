@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Betraying Blow",
+    "category": "Combat",
+    "name": "Betraying Blow",
+    "description": "When you break an alliance, you make sure it's broken for good. Whenever you use a melee attack to deal nonlethal damage to a creature that only you threaten, roll an opposed Bluff check. You deal an additional amount of nonlethal damage equal to 1/2 the difference between your Bluff check and your opponent's Sense Motive check (minimum 0). If your opponent has an attitude of friendly or helpful toward you (even temporarily), you instead deal an amount equal to the difference between your checks. Regardless, the amount of extra nonlethal damage cannot exceed your Hit Dice.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Solo Maneuvers",
+      "PRETEXT:Solo Maneuvers, base attack bonus +8.",
+      "PRETOTALAB:8"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_feats.lst",
+    "sha256": "b789568018cbb847d78e3c8e3daedeedc7892500d67530474830f681eb0af229",
+    "line": 14,
+    "record_key": "Betraying Blow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Hag of Gyronna ~ Curdle Thoughts",
+    "name": "Curdle Thoughts",
+    "class": "Witch",
+    "description": "A hag of Gyronna can insert negative emotions into the mind of a single target. She gains a +2 bonus on Diplomacy and Bluff checks to sow suspicion, hatred, or other forms of animosity. In addition, a hag of Gyronna can choose to increase the save DC of any spell with the fear descriptor she casts by 2. She can increase a spell's DC in this way %1 times per day.|WitchLVL/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hag of Gyronna ~ Curdle Thoughts"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Features.HagOfGyronnaClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A hag of Gyronna can insert negative emotions into the mind of a single target. She gains a +2 bonus on Diplomacy and Bluff checks to sow suspicion, hatred, or other forms of animosity. In addition, a hag of Gyronna can choose to increase the save DC of any spell with the fear descriptor she casts by 2. She can increase a spell's DC in this way %1 times per day.|WitchLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Bluff=Sow suspicion, hatred, or animosity,Diplomacy=Sow suspicion, hatred, or animosity|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 132,
+    "record_key": "Hag of Gyronna ~ Curdle Thoughts"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Bloodline Familiar ~ Unliving Physiology",
+    "name": "Unliving Physiology",
+    "class": "Bloodline Familiar",
+    "description": "The familiar is alive, but is treated as undead for all effects that affect undead differently from living creatures, such as cure spells and channeled energy.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodline Familiar ~ Unliving Physiology"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The familiar is alive, but is treated as undead for all effects that affect undead differently from living creatures, such as cure spells and channeled energy."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 49,
+    "record_key": "Bloodline Familiar ~ Unliving Physiology"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

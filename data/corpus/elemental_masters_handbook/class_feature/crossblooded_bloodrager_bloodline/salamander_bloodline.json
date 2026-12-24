@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Crossblooded Bloodrager Bloodline ~ Salamander",
+    "name": "Salamander Bloodline",
+    "class": "Bloodrager",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Crossblooded Bloodrager Bloodline ~ Salamander"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Crossblooded Bloodline"
+      },
+      {
+        "key": "TYPE",
+        "value": "BloodragerBloodlineChoice"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Salamander_BloodlineLVL|BloodragerBloodlineLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Salamander_BloodlineProgressionLVL|BloodragerBloodlineProgressionLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Salamander_BloodlinePower1Times|BloodragerBloodlinePowerTimes+BloodragerBloodlinePower1TimesBonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Salamander Bloodrager Bloodline ~ Feat Tracker"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodrager Bloodline ~ Salamander"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_BonusSpell_L1_LeadBlades|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_BonusSpell_L2_MakeWhole|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_BonusSpell_L3_VersatileWeapon|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_BonusSpell_L4_FireShieldWarm|1|TYPE=Boolean"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 92,
+    "record_key": "Crossblooded Bloodrager Bloodline ~ Salamander"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

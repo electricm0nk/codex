@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Dark Tapestry Subdomain ~ It Came From Beyond",
+    "name": "It Came From Beyond",
+    "class": "Dark Tapestry Subdomain",
+    "description": "Once per day when you cast a summoning spell, any one creature you summon is more powerful than normal. The creature gains the advanced creature simple template. If you summon more than one creature with a spell, only one of the summoned creatures gains the advanced creature simple template. A summoned creature that gains the advanced creature simple template in this manner looks unusually deformed or hideous. This ability only works on spells you cast as a cleric-it does not work on spellcasting ability gained from any other spellcasting classes you might have. This ability replaces the Guarded Mind ability of the Void domain.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dark Tapestry Subdomain ~ It Came From Beyond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.DomainPower"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day when you cast a summoning spell, any one creature you summon is more powerful than normal. The creature gains the advanced creature simple template. If you summon more than one creature with a spell, only one of the summoned creatures gains the advanced creature simple template. A summoned creature that gains the advanced creature simple template in this manner looks unusually deformed or hideous. This ability only works on spells you cast as a cleric-it does not work on spellcasting ability gained from any other spellcasting classes you might have. This ability replaces the Guarded Mind ability of the Void domain."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_class.lst",
+    "sha256": "c0c809bf58d3c77d6e2f43c0421b45ac586e89ad97a6d78b0fb1f567bb1b0aa6",
+    "line": 40,
+    "record_key": "Dark Tapestry Subdomain ~ It Came From Beyond"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

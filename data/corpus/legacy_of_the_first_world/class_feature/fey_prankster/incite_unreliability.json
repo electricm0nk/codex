@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Fey Prankster ~ Incite Unreliability",
+    "name": "Incite Unreliability",
+    "class": "Bard",
+    "description": "A fey prankster can use her performance to manipulate a single target into fighting erratically or haphazardly, as though affected by lesser confusion. To be affected, the target must be within 30 feet and able to hear the fey prankster's performance. The effect persists for as long as the target can hear the performance. A target that succeeds at a Will saving throw (DC %1) negates the effect and becomes immune to incite unreliability from the same fey prankster for 24 hours. Incite unreliability is an enchantment (compulsion), mind-affecting ability that relies on audible components.|10+BardLVL/2+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fey Prankster ~ Incite Unreliability"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Features.FeyPranksterClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "A fey prankster can use her performance to manipulate a single target into fighting erratically or haphazardly, as though affected by lesser confusion. To be affected, the target must be within 30 feet and able to hear the fey prankster's performance. The effect persists for as long as the target can hear the performance. A target that succeeds at a Will saving throw (DC %1) negates the effect and becomes immune to incite unreliability from the same fey prankster for 24 hours. Incite unreliability is an enchantment (compulsion), mind-affecting ability that relies on audible components.|10+BardLVL/2+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 54,
+    "record_key": "Fey Prankster ~ Incite Unreliability"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,105 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Silksworn ~ Devoted Mystic",
+    "name": "Devoted Mystic",
+    "class": "Silksworn",
+    "description": "A silksworn is proficient with only simple weapons and isn’t proficient with any armor or shields. At 1st level, the silksworn gains access to four implement schools instead of two. At 2nd level and every 4 occultist levels thereafter, the silksworn gains access to an additional implement school, to a maximum of nine schools at 18th level. At 8th, 12th, and 16th levels, the silksworn increases the number of spells of each level he can cast each day by one. This does not allow the silksworn to cast spells of a level he does not yet have access to. This ability alters implements and the occultist’s weapon and armor proficiencies.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Silksworn ~ Devoted Mystic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occultist Class Feature.SilkswornClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "A silksworn is proficient with only simple weapons and isn’t proficient with any armor or shields. At 1st level, the silksworn gains access to four implement schools instead of two. At 2nd level and every 4 occultist levels thereafter, the silksworn gains access to an additional implement school, to a maximum of nine schools at 18th level. At 8th, 12th, and 16th levels, the silksworn increases the number of spells of each level he can cast each day by one. This does not allow the silksworn to cast spells of a level he does not yet have access to. This ability alters implements and the occultist’s weapon and armor proficiencies."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OccultistImplementSchool|2+(OccultistLVL+2)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Occultist;LEVEL=1|1|PRECLASS:1,Occultist=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Occultist;LEVEL=2|1|PRECLASS:1,Occultist=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Occultist;LEVEL=3|1|PRECLASS:1,Occultist=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Occultist;LEVEL=1|1|PRECLASS:1,Occultist=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Occultist;LEVEL=2|1|PRECLASS:1,Occultist=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Occultist;LEVEL=3|1|PRECLASS:1,Occultist=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Occultist;LEVEL=4|1|PRECLASS:1,Occultist=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Occultist;LEVEL=1|1|PRECLASS:1,Occultist=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Occultist;LEVEL=2|1|PRECLASS:1,Occultist=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Occultist;LEVEL=3|1|PRECLASS:1,Occultist=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Occultist;LEVEL=4|1|PRECLASS:1,Occultist=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Occultist;LEVEL=5|1|PRECLASS:1,Occultist=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Occultist;LEVEL=6|1|PRECLASS:1,Occultist=16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/support/hothc_abilities_class_oa.lst",
+    "sha256": "00db55773fde2bea6e343bedffe88c3d9dc00d7d445f8d881b930dddc9c3d1d2",
+    "line": 14,
+    "record_key": "Silksworn ~ Devoted Mystic"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

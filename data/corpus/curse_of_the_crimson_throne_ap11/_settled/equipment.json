@@ -1,0 +1,174 @@
+{
+  "kind": "equipment",
+  "records": {
+    "celestial_plate_armor.json": {
+      "record": {
+        "ability_score_bonus": null,
+        "armor_class_bonus_type": "Armor",
+        "armor_class_chain_bonus": 9,
+        "base_damage_dice": null,
+        "base_item": null,
+        "cost_gp": 0.0,
+        "critical_multiplier": null,
+        "critical_threat_range": null,
+        "damage_size_steps": 0,
+        "eqmod_references": [
+          "Special Ability ~ Enhancement Cost",
+          "19500",
+          "Special Quality ~ Masterwork ~ Armor",
+          "Special Ability ~ +3 ~ Armor",
+          "Material ~ Steel"
+        ],
+        "identity": "Celestial Plate Armor",
+        "intelligent_item": null,
+        "is_modifier": false,
+        "is_natural_attack": false,
+        "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Fly",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
+        "name": "Celestial Plate Armor",
+        "skill_check_bonus": null,
+        "spell_resistance_bonus": null,
+        "stat_effect": {
+          "armor_check_penalty": -3,
+          "armor_class_bonus": 9,
+          "max_dex": 6,
+          "spell_failure": 20.0
+        },
+        "stated_bonuses": [],
+        "states_base_damage": false,
+        "var_bonuses": [],
+        "weapon_enhancement": null,
+        "weight_divisor": null,
+        "weight_lbs": 25.0,
+        "wield_category": null
+      },
+      "source_ref": {
+        "line": 1,
+        "source_path": ""
+      }
+    },
+    "ring_immolation.json": {
+      "record": {
+        "ability_score_bonus": null,
+        "armor_class_bonus_type": null,
+        "armor_class_chain_bonus": null,
+        "base_damage_dice": null,
+        "base_item": null,
+        "cost_gp": 12000.0,
+        "critical_multiplier": null,
+        "critical_threat_range": null,
+        "damage_size_steps": 0,
+        "eqmod_references": [
+          "Special Ability ~ Charged Item / 10 Maximum",
+          "CHARGES[10]"
+        ],
+        "identity": "Ring (Immolation)",
+        "intelligent_item": null,
+        "is_modifier": false,
+        "is_natural_attack": false,
+        "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Fire Shield",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
+        "name": "Ring (Immolation)",
+        "skill_check_bonus": null,
+        "spell_resistance_bonus": null,
+        "stat_effect": {
+          "armor_check_penalty": null,
+          "armor_class_bonus": null,
+          "max_dex": null,
+          "spell_failure": null
+        },
+        "stated_bonuses": [],
+        "states_base_damage": false,
+        "var_bonuses": [],
+        "weapon_enhancement": null,
+        "weight_divisor": null,
+        "weight_lbs": 0.0,
+        "wield_category": null
+      },
+      "source_ref": {
+        "line": 1,
+        "source_path": ""
+      }
+    },
+    "serithtial.json": {
+      "record": {
+        "ability_score_bonus": null,
+        "armor_class_bonus_type": null,
+        "armor_class_chain_bonus": null,
+        "base_damage_dice": {
+          "count": 4,
+          "die_size": 8
+        },
+        "base_item": null,
+        "cost_gp": 0.0,
+        "critical_multiplier": 3,
+        "critical_threat_range": [
+          20,
+          20
+        ],
+        "damage_size_steps": 0,
+        "eqmod_references": [
+          "[redacted PI]"
+        ],
+        "identity": "Serithtial",
+        "intelligent_item": null,
+        "is_modifier": false,
+        "is_natural_attack": false,
+        "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "2",
+            "spell": "Cure Moderate Wounds",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "2",
+            "spell": "Zone of Truth",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
+        "name": "Serithtial",
+        "skill_check_bonus": null,
+        "spell_resistance_bonus": null,
+        "stat_effect": {
+          "armor_check_penalty": null,
+          "armor_class_bonus": null,
+          "max_dex": null,
+          "spell_failure": null
+        },
+        "stated_bonuses": [],
+        "states_base_damage": true,
+        "var_bonuses": [],
+        "weapon_enhancement": {
+          "damage_bonus": 4,
+          "natural_attack_only": false,
+          "tohit_bonus": 4,
+          "weapon_prof_scope": null
+        },
+        "weight_divisor": null,
+        "weight_lbs": 5.0,
+        "wield_category": "OneHanded"
+      },
+      "source_ref": {
+        "line": 1,
+        "source_path": ""
+      }
+    }
+  }
+}

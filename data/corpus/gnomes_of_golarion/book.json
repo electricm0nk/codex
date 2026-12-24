@@ -21,61 +21,32 @@
       "pcgen": 3
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "gnomes_of_golarion:equipment:battle_ladder",
-          "gnomes_of_golarion:equipment:flailpole",
-          "gnomes_of_golarion:equipment:flask_thrower",
-          "gnomes_of_golarion:equipment:flickmace",
-          "gnomes_of_golarion:equipment:glaive_ripsaw",
-          "gnomes_of_golarion:equipment:javelin_shrillshaft",
-          "gnomes_of_golarion:equipment:maul_piston",
-          "gnomes_of_golarion:equipment:scarf_bladed",
-          "gnomes_of_golarion:equipment:snarlshield_steel",
-          "gnomes_of_golarion:equipment:snarlshield_wooden"
-        ]
-      },
+      "excluded": {},
       "files": [
         "gnog_equip_arms_armor.lst"
       ],
-      "held": 0,
+      "held": 10,
       "pcgen": 10
     },
     "feat": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "gnomes_of_golarion:feat:arcane_school_spirit",
-          "gnomes_of_golarion:feat:babble_peddler",
-          "gnomes_of_golarion:feat:bewildering_koan",
-          "gnomes_of_golarion:feat:blood_ties",
-          "gnomes_of_golarion:feat:caustic_slur",
-          "gnomes_of_golarion:feat:effortless_trickery",
-          "gnomes_of_golarion:feat:extra_gnome_magic",
-          "gnomes_of_golarion:feat:helpless_prisoner",
-          "gnomes_of_golarion:feat:invoke_primal_instinct",
-          "gnomes_of_golarion:feat:master_of_wonders",
-          "gnomes_of_golarion:feat:tantrum",
-          "gnomes_of_golarion:feat:threatening_illusion",
-          "gnomes_of_golarion:feat:witty_feint"
+          "gnomes_of_golarion:feat:master_of_wonders"
         ]
       },
       "files": [
         "gnog_abilities_pfs.lst",
         "gnog_feats.lst"
       ],
-      "held": 0,
+      "held": 12,
       "pcgen": 13
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "gnomes_of_golarion:spell:illusory_poison"
-        ]
-      },
+      "excluded": {},
       "files": [
         "gnog_spells.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "trait": {
@@ -91,7 +62,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 18,
+    "records_processed": 41,
     "records_redacted": 4,
     "third_party_copyright_lines": []
   },
@@ -120,9 +91,62 @@
         "module": "gnomes_of_golarion"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 79,
+        "code": "GNOG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 89
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 89
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 89
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 89,
+        "code": "GNOG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 89
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 85
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 67,
+        "variant": "Gnog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 67
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 67
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 67
       }
     ],
     "ingest_diagnostic_book": [
@@ -219,18 +243,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id gnomes_of_golarion --pcgen-path pathfinder/paizo/player_companion/gnomes_of_golarion (after the join's generators), then check",
-      "what": "equipment: 10 unit(s) not made in the lane",
-      "where": "data/corpus/gnomes_of_golarion/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id gnomes_of_golarion --pcgen-path pathfinder/paizo/player_companion/gnomes_of_golarion (after the join's generators), then check",
-      "what": "feat: 13 unit(s) not made in the lane",
+      "what": "feat: 1 unit(s) not made in the lane",
       "where": "data/corpus/gnomes_of_golarion/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id gnomes_of_golarion --pcgen-path pathfinder/paizo/player_companion/gnomes_of_golarion (after the join's generators), then check",
-      "what": "spell: 1 unit(s) not made in the lane",
-      "where": "data/corpus/gnomes_of_golarion/spell/"
     }
   ]
 }

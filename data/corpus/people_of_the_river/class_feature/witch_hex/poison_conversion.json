@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Witch Hex ~ Poison Conversion",
+    "name": "Poison Conversion",
+    "class": "Witch",
+    "description": "DC %1 |WitchHexDC_PoisonConversion By spending 1 minute, the witch can convert 1 dose of poison from its current type (contact, ingested, inhaled, or injury) to another type. For example, the witch can convert a dose of Small centipede poison (an injury poison) to an inhaled poison. This process requires an alchemy lab.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Hex ~ Poison Conversion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.WitchHex.MinorHex.Extraordinary"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "WitchLVL,6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_PoisonConversion|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_PoisonConversion"
+      },
+      {
+        "key": "DESC",
+        "value": "By spending 1 minute, the witch can convert 1 dose of poison from its current type (contact, ingested, inhaled, or injury) to another type. For example, the witch can convert a dose of Small centipede poison (an injury poison) to an inhaled poison. This process requires an alchemy lab."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Poison Conversion"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_PoisonConversion|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_PoisonConversion|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Poison Conversion)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 147,
+    "record_key": "Witch Hex ~ Poison Conversion"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

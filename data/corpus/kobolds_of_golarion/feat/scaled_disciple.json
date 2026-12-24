@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Scaled Disciple",
+    "category": "General",
+    "name": "Scaled Disciple",
+    "description": "Your draconic heritage manifests as divine power. [NOT IMPLEMENTED] You gain a +1 bonus to your caster level when casting spells included in the dragon domain or subdomains. Your spontaneous divine spellcasting qualifies in place of arcane casting for the dragon disciple prestige class, and you may increase spellcasting in your spontaneous divine class as you progress in dragon disciple levels. Add the bonus spells gained from the blood of dragons ability to those you can cast as divine spells.",
+    "prerequisites": [
+      "PREFACT:1,TEMPLATES,IsKobold=true",
+      "PRESPELLCAST:MEMORIZE=N,TYPE=Divine",
+      "PRETEXT:Ability to spontaneously cast divine spells, kobold."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_feats.lst",
+    "sha256": "afe76b184a08ba8386e58a7b0d7b959eeea86d7bb9e387c8a0cf2d54a6041e3d",
+    "line": 20,
+    "record_key": "Scaled Disciple"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

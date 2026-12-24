@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Scouting Summons",
+    "category": "Metamagic",
+    "name": "Scouting Summons",
+    "description": "Your experiments with the connection between summoners and the creatures they summon have taught you to see through the eyes of a summoned creature for a short time. When casting a conjuration (summoning) spell that summons a single creature, you can possess the creature as per magic jar (but with no receptacle necessary). If the creature takes damage while you possess it, you must succeed at a concentration check (DC equal to the amount of damage taken) or be ejected from the creature immediately. If the creature takes enough damage to reduce it to 0 hit points or fewer, you are immediately ejected from the creature and take an amount of damage equal to double the level of the spell slot used to summon that creature. A scouting summons spell takes up a spell slot 2 levels higher than the spell's actual level.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Spell Focus (conjuration)",
+      "PRESPELL:1,Magic Jar",
+      "PRETEXT:Spell Focus (conjuration), ability to cast magic jar."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_feats.lst",
+    "sha256": "77b4e48802e1a9ecb930ccc06118b6e7324c2fbcdf23f40e9d86289d452a09f4",
+    "line": 14,
+    "record_key": "Scouting Summons"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

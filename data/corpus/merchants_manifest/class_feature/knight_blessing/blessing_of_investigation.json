@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Knight Blessing ~ Blessing of Investigation",
+    "name": "Blessing of Investigation",
+    "class": "Warpriest",
+    "description": "The target can use locate object as a spell-like ability once with a caster level of %1.|PaladinLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Knight Blessing ~ Blessing of Investigation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "KnightOfCoinsClassFeatures.SpecialQuality.Supernatural.KnightBlessings"
+      },
+      {
+        "key": "DESC",
+        "value": "The target can use locate object as a spell-like ability once with a caster level of %1.|PaladinLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+    "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+    "line": 27,
+    "record_key": "Knight Blessing ~ Blessing of Investigation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

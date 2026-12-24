@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Bloodline Familiar ~ Squeezer",
+    "name": "Squeezer",
+    "class": "Bloodline Familiar",
+    "description": "The familiar gains the compression ability, allowing it to move through an area as small as one-quarter its space without squeezing or one-eighth its space when squeezing.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodline Familiar ~ Squeezer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The familiar gains the compression ability, allowing it to move through an area as small as one-quarter its space without squeezing or one-eighth its space when squeezing."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 40,
+    "record_key": "Bloodline Familiar ~ Squeezer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

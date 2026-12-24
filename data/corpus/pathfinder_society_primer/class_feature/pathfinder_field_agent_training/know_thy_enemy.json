@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Pathfinder Field Agent Training ~ Know Thy Enemy",
+    "name": "Know Thy Enemy",
+    "class": "Pathfinder Field Agent",
+    "description": "The Pathfinder field agent can select one creature type, and gains a +5 bonus on Knowledge checks to identify creatures of the chosen type. This can be taken more than once, and applies to a different creature type each time.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Field Agent Training ~ Know Thy Enemy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pathfinder Field Agent Training.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The Pathfinder field agent can select one creature type, and gains a +5 bonus on Knowledge checks to identify creatures of the chosen type. This can be taken more than once, and applies to a different creature type each time."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Aberrations|Animals|Constructs|Dragons|Fey|Humanoids|Magical Beasts|Monstrous Humanoids|Oozes|Outsiders|Plants|Undead|Vermin"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+5 bonus on Knowledge checks to identify %LIST"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities_class.lst",
+    "sha256": "d3370606e8a9daa497193f55bcee0dad143c7dd46881e086a1c9bed99c155251",
+    "line": 27,
+    "record_key": "Pathfinder Field Agent Training ~ Know Thy Enemy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

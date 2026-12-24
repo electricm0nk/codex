@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Devoted Muse ~ Artful Defense",
+    "name": "Artful Defense",
+    "class": "Devoted Muse",
+    "description": "When wearing light or no armor and not using a shield, a devoted muse adds 1 point of her Charisma bonus (if any) per class level as a dodge bonus to her Armor Class. If she is caught flat-footed or otherwise denied her Dexterity bonus, she also loses this bonus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Devoted Muse ~ Artful Defense"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Devoted Muse Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DevotedMuseAC|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "When wearing light or no armor and not using a shield, a devoted muse adds 1 point of her Charisma bonus (if any) per class level as a dodge bonus to her Armor Class. If she is caught flat-footed or otherwise denied her Dexterity bonus, she also loses this bonus."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DevotedMuseAC|min(max(0,CHA),DevotedMuseLVL)"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|DevotedMuseAC|TYPE=Dodge|PREVARLT:ENCUMBERANCE,1,var(\"COUNT[EQTYPE.ARMOR.EQUIPPED.IS.MEDIUM]\"),1,var(\"COUNT[EQTYPE.ARMOR.EQUIPPED.IS.HEAVY]\"),1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 66,
+    "record_key": "Devoted Muse ~ Artful Defense"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

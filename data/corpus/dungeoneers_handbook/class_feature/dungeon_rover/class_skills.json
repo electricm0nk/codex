@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Dungeon Rover ~ Class Skills",
+    "name": "Class Skills",
+    "class": "Dungeon Rover",
+    "description": "A Dungeon Rover gains Disable Device and Knowledge (engineering) as class skills and loses Ride as a class skill.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dungeon Rover ~ Class Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ArchetypeAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A Dungeon Rover gains Disable Device and Knowledge (engineering) as class skills and loses Ride as a class skill."
+      },
+      {
+        "key": "CSKILL",
+        "value": "Disable Device|Knowledge (Engineering)"
+      },
+      {
+        "key": "CCSKILL",
+        "value": "Ride"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities_class.lst",
+    "sha256": "9a1163c48c3c793d5e274e7e7d7582b63f0b9d0fce8d41e90ccebd64693f4976",
+    "line": 20,
+    "record_key": "Dungeon Rover ~ Class Skills"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Greater School Familiar",
+    "category": "General",
+    "name": "Greater School Familiar",
+    "description": "Your school familiar's powers are greater than others of its kind. Your school familiar gains the greater school power from the school familiar archetype.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,School Familiar",
+      "PREVARGTEQ:FeatQualifier_WizardLVL,10"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_feats.lst",
+    "sha256": "3cca217217b3d53892ebf12354b3750068d835a3a94f2ebbc6a20b5b53a24e43",
+    "line": 10,
+    "record_key": "Greater School Familiar"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,88 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 50.0,
+    "description": null,
+    "key": "Dorn-Dergar (Dwarven)",
+    "name": "Dorn-Dergar, Dwarven",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "WEAPON",
+          "WIELDCATEGORY",
+          "-1",
+          "PREABILITY:1,CATEGORY=FEAT,Dorn-Dergar Master"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dorn-Dergar (Dwarven)"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Dorn-Dergar (Dwarven)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Exotic.TwoHanded.Bludgeoning.MeleeBludgeoning.Dwarven.Reach.Flail"
+      },
+      {
+        "key": "COST",
+        "value": "50.0"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "REACHMULT",
+        "value": "2"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ],
+    "weight_lbs": 15.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/player_companion/dwarves_of_golarion/dog_equip_arms_armor.lst",
+    "record_key": "Dorn-Dergar (Dwarven)",
+    "sha256": "8ffab559df8cc0247a3e94d9a76f28ef82fd87b36f5166952739201f74927a70"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

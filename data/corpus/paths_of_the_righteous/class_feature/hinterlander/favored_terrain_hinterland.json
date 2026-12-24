@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Hinterlander ~ Favored Terrain (Hinterland)",
+    "name": "Favored Terrain (Hinterland)",
+    "class": "Hinterlander",
+    "description": "When a hinterlander is within a %1-mile radius of a settlement with a population of 2,000 or fewer individuals, he gains a +%2 bonus on initiative checks and Knowledge (geography), Perception, Stealth, and Survival checks. A hinterlander traveling through this terrain leaves no trail and can't be tracked (although he can leave a trail if he so desires).|HinterlanderTerrainRange|HinterlanderTerrainBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hinterlander ~ Favored Terrain (Hinterland)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Hinterlander Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HinterlanderTerrainBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HinterlanderTerrainRange|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "When a hinterlander is within a %1-mile radius of a settlement with a population of 2,000 or fewer individuals, he gains a +%2 bonus on initiative checks and Knowledge (geography), Perception, Stealth, and Survival checks. A hinterlander traveling through this terrain leaves no trail and can't be tracked (although he can leave a trail if he so desires).|HinterlanderTerrainRange|HinterlanderTerrainBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HinterlanderTerrainBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HinterlanderTerrainBonus|2|PREVARGTEQ:HinterlanderLVL,9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HinterlanderTerrainRange|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HinterlanderTerrainRange|10|PREVARGTEQ:HinterlanderLVL,9"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+%1 on initiative checks and Knowledge (geography), Perception, Stealth, and Survival checks when within %2 miles of a settlement of less than 2,000 individuals.|HinterlanderTerrainBonus|HinterlanderTerrainRange"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 112,
+    "record_key": "Hinterlander ~ Favored Terrain (Hinterland)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

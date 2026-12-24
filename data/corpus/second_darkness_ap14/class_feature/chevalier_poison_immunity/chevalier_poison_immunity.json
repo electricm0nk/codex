@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Chevalier Poison Immunity",
+    "name": "Chevalier Poison Immunity",
+    "class": "Chevalier",
+    "description": "a Chevalier is immune to poison",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Poison Immunity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.Immunity"
+      },
+      {
+        "key": "DESC",
+        "value": "a Chevalier is immune to poison"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_abilities_class.lst",
+    "sha256": "a359416fd5eaea9ef292cad4798d9c13f9f2f5d0b8a178acc5cac102e62b43df",
+    "line": 11,
+    "record_key": "Chevalier Poison Immunity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 4500.0,
+    "description": "Once per day, when used as focus for Summon Monster or Summon Nature's Ally, summons 1d3 additional creatures of the same kind from the next lower level list.",
+    "key": "Cauldron of Overwhelming Allies",
+    "name": "Cauldron of Overwhelming Allies",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "4500"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      },
+      {
+        "key": "SPROP",
+        "value": "Once per day, when used as focus for Summon Monster or Summon Nature's Ally, summons 1d3 additional creatures of the same kind from the next lower level list."
+      }
+    ],
+    "weight_lbs": 5.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 15,
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_equip_magic_items.lst",
+    "record_key": "Cauldron of Overwhelming Allies",
+    "sha256": "c36c854a1daf56f092965164937ca3e82012ff69e5142da3ebfc5825f1ce8b45"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

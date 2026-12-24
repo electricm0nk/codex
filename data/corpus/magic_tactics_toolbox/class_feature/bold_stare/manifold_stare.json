@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Bold Stare ~ Manifold Stare",
+    "name": "Manifold Stare",
+    "class": "Bold Stare",
+    "description": "You gain the Manifold Stare feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bold Stare ~ Manifold Stare"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "BoldStare.SpecialQuality"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "ManifoldStareCount,3"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Mesmerist=3"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mesmerist ~ Painful Stare"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain the Manifold Stare feat."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Manifold Stare Feat|1|PREMULT:1,[PREMULT:2,[PRECLASS:1,Mesmerist=3],[PREVAREQ:ManifoldStareCount,0]],[PREMULT:2,[PRECLASS:1,Mesmerist=9],[PREVAREQ:ManifoldStareCount,1]],[PREMULT:2,[PRECLASS:1,Mesmerist=15],[PREVAREQ:ManifoldStareCount,2]]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 201,
+    "record_key": "Bold Stare ~ Manifold Stare"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

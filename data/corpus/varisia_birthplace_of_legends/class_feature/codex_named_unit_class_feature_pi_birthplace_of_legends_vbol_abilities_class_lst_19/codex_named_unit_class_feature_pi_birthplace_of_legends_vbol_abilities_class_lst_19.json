@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_pi_birthplace_of_legends_vbol_abilities_class_lst_19)",
+    "name": "Codex-Named Unit (class_feature_pi_birthplace_of_legends_vbol_abilities_class_lst_19)",
+    "class": null,
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_pi_birthplace_of_legends_vbol_abilities_class_lst_19)"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.MagusArchetype.MagusWeaponProficiency.MagusArmorProficiency"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Magus=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_pi_birthplace_of_legends_vbol_abilities_class_lst_19)],[!PREABILITY:1,CATEGORY=Archetype,TYPE.MagusWeaponProficiency,TYPE.MagusArmorProficiency]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Magus Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_pi_birthplace_of_legends_vbol_abilities_class_lst_19) ~ Weapon and Armor Proficiency|PRECLASS:1,Magus=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Magus Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_pi_birthplace_of_legends_vbol_abilities_class_lst_19) ~ Diminished Spellcasting|PRECLASS:1,Magus=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Magus Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_pi_birthplace_of_legends_vbol_abilities_class_lst_19) ~ Canny Defense|PRECLASS:1,Magus=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Magus Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_pi_birthplace_of_legends_vbol_abilities_class_lst_19) ~ Weapon Focus|PRECLASS:1,Magus=1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Magus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_abilities_class.lst",
+    "sha256": "297886494de334763fd7e7cbbcc8a335a7ae40023e29929c86fed0d355563dd5",
+    "line": 19,
+    "record_key": "Codex-Named Unit (class_feature_pi_birthplace_of_legends_vbol_abilities_class_lst_19)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "varisia_birthplace_of_legends:vbol_abilities_class.lst:19"
+  }
+}

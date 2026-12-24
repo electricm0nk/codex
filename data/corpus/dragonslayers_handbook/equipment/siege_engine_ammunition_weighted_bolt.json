@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 50.0,
+    "description": null,
+    "key": "Siege Engine Ammunition (Weighted Bolt)",
+    "name": "Siege Engine Ammunition (Weighted Bolt)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Resizable.SiegeAmmo"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "WT",
+        "value": "40"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ],
+    "weight_lbs": 40.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 15,
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_equip_arms_armor.lst",
+    "record_key": "Siege Engine Ammunition (Weighted Bolt)",
+    "sha256": "564976792557d888b7f30da11072db7afd0fe3f942b650b6da15ef7292c87b5c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

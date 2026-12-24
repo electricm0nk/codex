@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Unusual Origin (Gillmen)",
+    "category": "General",
+    "name": "Unusual Origin (Gillmen)",
+    "description": "Your heritage is strange or difficult to trace, and people fear your otherworldly powers Once per day while sleeping, you can create a magical sensor, as arcane eye except this sensor can view only your current location as it exists on the Shadow Plane. This effect lasts for minutes, and can be used during any point while you sleep.",
+    "prerequisites": [
+      "PREFACT:1,TEMPLATES,IsGillman=true",
+      "PRETEXT:Gillmen"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_feats.lst",
+    "sha256": "b789568018cbb847d78e3c8e3daedeedc7892500d67530474830f681eb0af229",
+    "line": 21,
+    "record_key": "Unusual Origin (Gillmen)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

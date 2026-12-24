@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Witchguard ~ Bodyguard",
+    "name": "Bodyguard",
+    "class": "Witchguard",
+    "description": "A witchguard gains Bodyguard as a bonus feat, even if he doesn't meet the prerequisite.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witchguard ~ Bodyguard"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.RangerClassFeatures.SpecialQuality.Extraordinary.RangerEndurance"
+      },
+      {
+        "key": "DESC",
+        "value": "A witchguard gains Bodyguard as a bonus feat, even if he doesn't meet the prerequisite."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Bodyguard"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities_class.lst",
+    "sha256": "047d587c19d2ae9de6917e6f67cadc4e2ecce197dad2bb81a157d78bce93965d",
+    "line": 50,
+    "record_key": "Witchguard ~ Bodyguard"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

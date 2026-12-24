@@ -1,0 +1,75 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 0.2,
+    "description": "Thrown splash weapon, full-round action to prepare, 50% chance to ignite",
+    "key": "Whale Oil (1 Pint Flask)",
+    "name": "Whale Oil (1 Pint Flask)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Splash Weapon"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.General.Liquid.Flask.Consumable.Weapon.Ranged.Thrown.Fire.Splash"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "COST",
+        "value": "0.2"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "SPROP",
+        "value": "Thrown splash weapon, full-round action to prepare, 50%% chance to ignite"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 17,
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_equip_general.lst",
+    "record_key": "Whale Oil (1 Pint Flask)",
+    "sha256": "df0bcf0d20d884750c8ae95787437e39bdb13b8687b59978515307389e1971bc"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

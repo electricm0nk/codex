@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Deepwater Rager ~ Crushing Grapple",
+    "name": "Crushing Grapple",
+    "class": "Barbarian",
+    "description": "A deepwater rager gains the constrict special attack (Bestiary 298), which deals an amount of damage equal to the damage her unarmed strike deals.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deepwater Rager ~ Crushing Grapple"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Barbarian Class Features.DeepwaterRagerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "DESC",
+        "value": "A deepwater rager gains the constrict special attack (Bestiary 298), which deals an amount of damage equal to the damage her unarmed strike deals."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 33,
+    "record_key": "Deepwater Rager ~ Crushing Grapple"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Hunter Archetype ~ Feykiller",
+    "name": "Feykiller",
+    "class": "Hunter Archetype",
+    "description": "Some hunters in fey-plagued regions are dedicated to tracking down and eradicating these threats. They use their connection to the natural world to ground their senses and fight corrupted First World intrusions.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hunter Archetype ~ Feykiller"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.HunterArchetype"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "DESC",
+        "value": "Some hunters in fey-plagued regions are dedicated to tracking down and eradicating these threats. They use their connection to the natural world to ground their senses and fight corrupted First World intrusions."
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Hunter=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Hunter Archetype ~ Feykiller],[!PREFACT:1,ABILITIES,Hunter_Archetype_AnimalFocus=True,Hunter_Archetype_WildEmpathy=True,Hunter_Archetype_SpeakWithMaster=True,Hunter_Archetype_ImprovedEmpathicLink=True,Hunter_Archetype_OneWithTheWild=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Feykiller ~ Animal Focus|PRECLASS:1,Hunter=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Feykiller ~ Iron Talons|PRECLASS:1,Hunter=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Feykiller ~ Resist Nature's Lure|PRECLASS:1,Hunter=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Feykiller ~ Grounded|PRECLASS:1,Hunter=17"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_Archetype_AnimalFocus|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_Archetype_WildEmpathy|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_Archetype_SpeakWithMaster|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_Archetype_ImprovedEmpathicLink|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_Archetype_OneWithTheWild|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_CF_WildEmpathy|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_CF_SpeakWithMaster|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_CF_ImprovedEmpathicLink|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_CF_OneWithTheWild|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 144,
+    "record_key": "Hunter Archetype ~ Feykiller"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

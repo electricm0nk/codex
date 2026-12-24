@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:54Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Powerful Stench",
+    "delivery": "Extraordinary",
+    "description": "When a ghonhatine is enraged, it secretes a tarry, musk-like chemical similar to that of troglodytes, but much more offensive.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap16:monster_ability:powerful_stench",
+    "name": "Powerful Stench",
+    "owners": [
+      "second_darkness_ap16:monster:ghonhatine"
+    ],
+    "rename": null,
+    "source_page": "p.84",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_abilities_race.lst",
+    "sha256": "cbedb465a8709cf79dc233dc1dbee40188caf316bdfa9052e4be350c06518497",
+    "line": 25,
+    "record_key": "Powerful Stench"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

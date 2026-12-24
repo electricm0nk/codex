@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Viking ~ Rage Powers",
+    "name": "Rage Powers",
+    "class": "Viking",
+    "description": "Whenever a viking gains a fighter bonus feat, she can instead choose to gain a single rage power, as the barbarian class feature, in place of the bonus feat. Once selected, these rage powers cannot be changed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Viking ~ Rage Powers"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FighterClassFeatures.ArchetypeAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "VikingBonusFeatCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a viking gains a fighter bonus feat, she can instead choose to gain a single rage power, as the barbarian class feature, in place of the bonus feat. Once selected, these rage powers cannot be changed."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Viking Bonus Feat|VikingBonusFeatCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VikingBonusFeatCount|(FighterLVL-4)/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities_class.lst",
+    "sha256": "047d587c19d2ae9de6917e6f67cadc4e2ecce197dad2bb81a157d78bce93965d",
+    "line": 38,
+    "record_key": "Viking ~ Rage Powers"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

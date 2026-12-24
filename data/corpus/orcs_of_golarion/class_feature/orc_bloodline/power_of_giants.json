@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Orc Bloodline ~ Power of Giants",
+    "name": "Power of Giants",
+    "class": "Sorcerer",
+    "description": "You may grow to Large size as a standard action. At this size you gain a +6 size bonus to Strength, a -2 penalty to Dexterity, a +4 size bonus to Constitution, and a +4 natural armor bonus. You may return to your normal size as a standard action. You may remain in this size for up to %1 minutes per day; this duration does not need to be consecutive, but it must be used in 1 minute increments.|Sorcerer_OrcPowerOfGiants_Duration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Orc Bloodline ~ Power of Giants"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Orc Bloodline ~ Power LVL 15.Sorcerer Bloodline Power.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Orc"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Orc_BloodlineProgressionLVL,15"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Orc_BloodlinePower15LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_OrcPowerOfGiants_Duration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You may grow to Large size as a standard action. At this size you gain a +6 size bonus to Strength, a -2 penalty to Dexterity, a +4 size bonus to Constitution, and a +4 natural armor bonus. You may return to your normal size as a standard action. You may remain in this size for up to %1 minutes per day; this duration does not need to be consecutive, but it must be used in 1 minute increments.|Sorcerer_OrcPowerOfGiants_Duration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_OrcPowerOfGiants_Duration|TL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|%1 minutes/day|Sorcerer_OrcPowerOfGiants_Duration"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_OrcPowerOfGiants_Duration"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Minutes per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|OrcBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_abilities_class.lst",
+    "sha256": "f1fe6b2a00bb445ecb7351c7e4f69cc0a7a2d7fe0627212ccdc3ac96dc4632d0",
+    "line": 21,
+    "record_key": "Orc Bloodline ~ Power of Giants"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wild Talent ~ Vampiric Infusion",
+    "name": "Vampiric Infusion",
+    "class": "Wild Talent",
+    "description": "Element void; Type substance infusion; Level 5; Burn 3; Associated Blasts negative, void; Saving Throw none; Your kinetic blast can drain your foes' vitality to replenish your own. If your blast hits (or the enemy fails its saving throw against a blast without an attack roll), you can activate the void healer utility wild talent on yourself by accepting its burn cost; you don't need to take an action to do so. The void healer utility wild talent heals you when used in this way even if you are a living creature.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Vampiric Infusion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Infusion Wild Talent"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Wild Talent ~ Void Healer"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Void healer"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Void,5"
+      },
+      {
+        "key": "DESC",
+        "value": "Element void; Type substance infusion; Level 5; Burn 3; Associated Blasts negative, void; Saving Throw none; Your kinetic blast can drain your foes' vitality to replenish your own. If your blast hits (or the enemy fails its saving throw against a blast without an attack roll), you can activate the void healer utility wild talent on yourself by accepting its burn cost; you don't need to take an action to do so. The void healer utility wild talent heals you when used in this way even if you are a living creature."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 134,
+    "record_key": "Wild Talent ~ Vampiric Infusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

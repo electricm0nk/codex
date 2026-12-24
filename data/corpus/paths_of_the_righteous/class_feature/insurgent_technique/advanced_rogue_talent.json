@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Insurgent Technique ~ Advanced Rogue Talent",
+    "name": "Advanced Rogue Talent",
+    "class": "Insurgent Technique",
+    "description": "A rose warden can select one advanced rogue talent that she qualifies for. Her rose warden levels stack with rogue levels for the purpose of any advanced rogue talents she has with level-dependent effects, whether they were gained from this prestige class or another class.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Insurgent Technique ~ Advanced Rogue Talent"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InsurgentTechnique"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "RoseWardenLVL,5"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RogueTalentLVL|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "DESC",
+        "value": "A rose warden can select one advanced rogue talent that she qualifies for. Her rose warden levels stack with rogue levels for the purpose of any advanced rogue talents she has with level-dependent effects, whether they were gained from this prestige class or another class."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Advanced Talent|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RogueTalentLVL|RoseWardenLVL|!PREABILITY:1,CATEGORY=Special Ability,Insurgent Technique ~ Rogue Talent"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 160,
+    "record_key": "Insurgent Technique ~ Advanced Rogue Talent"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

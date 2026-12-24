@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Knight Blessing ~ Blessing of Persuasion",
+    "name": "Blessing of Persuasion",
+    "class": "Warpriest",
+    "description": "The target adds an extra 10%% to the gp value gained when selling off treasure (normally 50%% of the item's original value). This blessing cannot result in selling treasure for more than 100%% of its original value.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Knight Blessing ~ Blessing of Persuasion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "KnightOfCoinsClassFeatures.SpecialQuality.Supernatural.KnightBlessings"
+      },
+      {
+        "key": "DESC",
+        "value": "The target adds an extra 10%% to the gp value gained when selling off treasure (normally 50%% of the item's original value). This blessing cannot result in selling treasure for more than 100%% of its original value."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+    "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+    "line": 23,
+    "record_key": "Knight Blessing ~ Blessing of Persuasion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

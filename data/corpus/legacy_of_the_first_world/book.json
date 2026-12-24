@@ -12,180 +12,14 @@
       "pcgen": 4
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "legacy_of_the_first_world:class_feature:alchemist_archetype_first_world_innovator",
-          "legacy_of_the_first_world:class_feature:ankou_s_shadow_ankou_s_vision",
-          "legacy_of_the_first_world:class_feature:ankou_s_shadow_shadow_double",
-          "legacy_of_the_first_world:class_feature:ankou_s_shadow_shadow_prey",
-          "legacy_of_the_first_world:class_feature:ankou_s_shadow_unfettered_shadows",
-          "legacy_of_the_first_world:class_feature:barbarian_archetype_deepwater_rager",
-          "legacy_of_the_first_world:class_feature:bard_archetype_fey_prankster",
-          "legacy_of_the_first_world:class_feature:bard_archetype_first_world_minstrel",
-          "legacy_of_the_first_world:class_feature:bloodline_tracker",
-          "legacy_of_the_first_world:class_feature:bloodrager_bloodline_feat_fleet",
-          "legacy_of_the_first_world:class_feature:bloodrager_bloodline_shapechanger",
-          "legacy_of_the_first_world:class_feature:bloodrager_bonus_spell_l2_alter_self",
-          "legacy_of_the_first_world:class_feature:cavalier_archetype_hooded_knight",
-          "legacy_of_the_first_world:class_feature:chronomancer_accelerate",
-          "legacy_of_the_first_world:class_feature:chronomancer_complex_contingency",
-          "legacy_of_the_first_world:class_feature:chronomancer_forewarned",
-          "legacy_of_the_first_world:class_feature:chronomancer_parallel_self",
-          "legacy_of_the_first_world:class_feature:chronomancer_rewind",
-          "legacy_of_the_first_world:class_feature:chronomancer_temporal_pool",
-          "legacy_of_the_first_world:class_feature:deepwater_rager_crushing_grapple",
-          "legacy_of_the_first_world:class_feature:deepwater_rager_disorienting_grapple",
-          "legacy_of_the_first_world:class_feature:deepwater_rager_full_lungs",
-          "legacy_of_the_first_world:class_feature:deepwater_rager_spiraling_charge",
-          "legacy_of_the_first_world:class_feature:deepwater_rager_strong_lungs",
-          "legacy_of_the_first_world:class_feature:default",
-          "legacy_of_the_first_world:class_feature:discovery_fey_mutagen",
-          "legacy_of_the_first_world:class_feature:discovery_grand_fey_mutagen",
-          "legacy_of_the_first_world:class_feature:discovery_greater_fey_mutagen",
-          "legacy_of_the_first_world:class_feature:dual_oracle_pranked",
-          "legacy_of_the_first_world:class_feature:dual_oracle_reclusive",
-          "legacy_of_the_first_world:class_feature:fey_prankster_dirty_trickster",
-          "legacy_of_the_first_world:class_feature:fey_prankster_embarrassing_satire",
-          "legacy_of_the_first_world:class_feature:fey_prankster_incite_unreliability",
-          "legacy_of_the_first_world:class_feature:fey_prankster_master_of_mischief",
-          "legacy_of_the_first_world:class_feature:fey_prankster_mischievous_talent",
-          "legacy_of_the_first_world:class_feature:fey_prankster_song_of_clumsiness",
-          "legacy_of_the_first_world:class_feature:feykiller_animal_focus",
-          "legacy_of_the_first_world:class_feature:feykiller_animal_focus_crow",
-          "legacy_of_the_first_world:class_feature:feykiller_animal_focus_goat",
-          "legacy_of_the_first_world:class_feature:feykiller_animal_focus_mongoose",
-          "legacy_of_the_first_world:class_feature:feykiller_animal_focus_shark",
-          "legacy_of_the_first_world:class_feature:feykiller_animal_focus_turtle",
-          "legacy_of_the_first_world:class_feature:feykiller_grounded",
-          "legacy_of_the_first_world:class_feature:feykiller_iron_talons",
-          "legacy_of_the_first_world:class_feature:feykiller_resist_nature_s_lure",
-          "legacy_of_the_first_world:class_feature:first_world_innovator_bomb",
-          "legacy_of_the_first_world:class_feature:first_world_innovator_extract_or_potion",
-          "legacy_of_the_first_world:class_feature:first_world_innovator_limited_bombs",
-          "legacy_of_the_first_world:class_feature:first_world_innovator_mutagen",
-          "legacy_of_the_first_world:class_feature:first_world_innovator_primal_reagents",
-          "legacy_of_the_first_world:class_feature:first_world_innovator_refined_reagents",
-          "legacy_of_the_first_world:class_feature:first_world_minstrel_echoes_of_the_first_world",
-          "legacy_of_the_first_world:class_feature:first_world_minstrel_fey_magic",
-          "legacy_of_the_first_world:class_feature:first_world_minstrel_gremlin_s_luck",
-          "legacy_of_the_first_world:class_feature:first_world_minstrel_resist_nature_s_lure",
-          "legacy_of_the_first_world:class_feature:first_world_minstrel_wild_empathy",
-          "legacy_of_the_first_world:class_feature:grasping_vine_flower_s_form",
-          "legacy_of_the_first_world:class_feature:grasping_vine_greentongue",
-          "legacy_of_the_first_world:class_feature:grasping_vine_plant_spirit",
-          "legacy_of_the_first_world:class_feature:grasping_vine_verdant_magic",
-          "legacy_of_the_first_world:class_feature:hermit_bonus_spells",
-          "legacy_of_the_first_world:class_feature:hermit_fade_from_memory",
-          "legacy_of_the_first_world:class_feature:hermit_mystery",
-          "legacy_of_the_first_world:class_feature:hermit_oracle_s_curse",
-          "legacy_of_the_first_world:class_feature:hermit_recluse_s_stride",
-          "legacy_of_the_first_world:class_feature:hooded_knight_champion_of_the_roads",
-          "legacy_of_the_first_world:class_feature:hooded_knight_class_skills",
-          "legacy_of_the_first_world:class_feature:hooded_knight_feytouched_mount",
-          "legacy_of_the_first_world:class_feature:hooded_knight_hero_of_the_roads",
-          "legacy_of_the_first_world:class_feature:hooded_knight_paragon_of_the_roads",
-          "legacy_of_the_first_world:class_feature:hunter_archetype_feykiller",
-          "legacy_of_the_first_world:class_feature:masterpiece_ragadahn_s_raqs_beledi",
-          "legacy_of_the_first_world:class_feature:masterpiece_ragadahn_s_spiraling_ascent",
-          "legacy_of_the_first_world:class_feature:monk_archetype_nornkith",
-          "legacy_of_the_first_world:class_feature:nornkith_conviction_of_fate",
-          "legacy_of_the_first_world:class_feature:nornkith_fate_weaver",
-          "legacy_of_the_first_world:class_feature:nornkith_forewarned",
-          "legacy_of_the_first_world:class_feature:nornkith_inscrutable",
-          "legacy_of_the_first_world:class_feature:nornkith_norn_transformation",
-          "legacy_of_the_first_world:class_feature:nornkith_resist_death_s_lure",
-          "legacy_of_the_first_world:class_feature:nornkith_shears",
-          "legacy_of_the_first_world:class_feature:nornkith_snip_thread",
-          "legacy_of_the_first_world:class_feature:oracle_archetype_hermit",
-          "legacy_of_the_first_world:class_feature:oracle_pranked",
-          "legacy_of_the_first_world:class_feature:oracle_reclusive",
-          "legacy_of_the_first_world:class_feature:oracle_whimsy_mysteries",
-          "legacy_of_the_first_world:class_feature:order_of_the_blossom",
-          "legacy_of_the_first_world:class_feature:order_of_the_blossom_curse_of_the_first_world",
-          "legacy_of_the_first_world:class_feature:order_of_the_blossom_edicts",
-          "legacy_of_the_first_world:class_feature:order_of_the_blossom_fey_enchantments",
-          "legacy_of_the_first_world:class_feature:order_of_the_blossom_sneak_attack",
-          "legacy_of_the_first_world:class_feature:psychic_discipline_sorrow",
-          "legacy_of_the_first_world:class_feature:psychic_discipline_sorrow_bonus_spells",
-          "legacy_of_the_first_world:class_feature:psychic_discipline_sorrow_despair",
-          "legacy_of_the_first_world:class_feature:psychic_discipline_sorrow_fortress_of_sorrow",
-          "legacy_of_the_first_world:class_feature:psychic_discipline_sorrow_numb_to_the_pain",
-          "legacy_of_the_first_world:class_feature:psychic_discipline_sorrow_wave_of_gloom",
-          "legacy_of_the_first_world:class_feature:rage_power_master_of_the_deep",
-          "legacy_of_the_first_world:class_feature:rage_power_suffocating_grip",
-          "legacy_of_the_first_world:class_feature:rage_power_suffocating_grip_greater",
-          "legacy_of_the_first_world:class_feature:rogue_archetype_shadow_scion",
-          "legacy_of_the_first_world:class_feature:seducer_fey_charm",
-          "legacy_of_the_first_world:class_feature:seducer_garden_of_delight",
-          "legacy_of_the_first_world:class_feature:seducer_otherworldly_allure",
-          "legacy_of_the_first_world:class_feature:seducer_patron",
-          "legacy_of_the_first_world:class_feature:seducer_seducer_s_kiss",
-          "legacy_of_the_first_world:class_feature:serpent_herald_serpent_shape",
-          "legacy_of_the_first_world:class_feature:serpent_herald_serpentine_rage",
-          "legacy_of_the_first_world:class_feature:shadow_scion_shadow_dweller",
-          "legacy_of_the_first_world:class_feature:shadow_scion_shadow_master",
-          "legacy_of_the_first_world:class_feature:shadow_scion_shadow_speaker",
-          "legacy_of_the_first_world:class_feature:shadow_scion_shadow_step",
-          "legacy_of_the_first_world:class_feature:shadow_scion_shadow_strike",
-          "legacy_of_the_first_world:class_feature:shaman_archetype_grasping_vine",
-          "legacy_of_the_first_world:class_feature:shaman_hex_silkstring_snare",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodline",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodline_amorphous_anatomy",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodline_bloodline_arcana",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodline_bloodline_powers",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodline_bonus_spells",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodline_feat_tracker",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodline_hardened_fists",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodline_mutable_flesh",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodline_superior_transformation",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodline_vortex_of_flesh",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodrager_bloodline_beastskin",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodrager_bloodline_bloodline_powers",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodrager_bloodline_bonus_spells",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodrager_bloodline_evolving_aspect",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodrager_bloodline_feat_tracker",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodrager_bloodline_shed_skin",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodrager_bloodline_shifting_aspect",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodrager_bloodline_spontaneous_change",
-          "legacy_of_the_first_world:class_feature:shapechanger_bloodrager_bloodline_true_shapechanger",
-          "legacy_of_the_first_world:class_feature:skald_archetype_serpent_herald",
-          "legacy_of_the_first_world:class_feature:slayer_archetype_ankou_s_shadow",
-          "legacy_of_the_first_world:class_feature:sorcerer_bloodline_feat_skill_focus_disguise",
-          "legacy_of_the_first_world:class_feature:sorcerer_bloodline_shapechanger",
-          "legacy_of_the_first_world:class_feature:summoner_archetype_twinned_summoner",
-          "legacy_of_the_first_world:class_feature:twinned_summoner_teamwork_feats",
-          "legacy_of_the_first_world:class_feature:twinned_summoner_twin_summoner",
-          "legacy_of_the_first_world:class_feature:twinned_summoner_twinned_eidolon",
-          "legacy_of_the_first_world:class_feature:twinned_summoner_twinned_transposition",
-          "legacy_of_the_first_world:class_feature:unchained_shadow_scion_shadow_strike",
-          "legacy_of_the_first_world:class_feature:unchained_twinned_summoner_twinned_eidolon",
-          "legacy_of_the_first_world:class_feature:whimsy_mysteries_class_skills",
-          "legacy_of_the_first_world:class_feature:whimsy_mystery_assumed_form",
-          "legacy_of_the_first_world:class_feature:whimsy_mystery_capricious_misdirection",
-          "legacy_of_the_first_world:class_feature:whimsy_mystery_feywise",
-          "legacy_of_the_first_world:class_feature:whimsy_mystery_final_revelation",
-          "legacy_of_the_first_world:class_feature:whimsy_mystery_flicker",
-          "legacy_of_the_first_world:class_feature:whimsy_mystery_misdirection_mastery",
-          "legacy_of_the_first_world:class_feature:whimsy_mystery_pure_whimsy",
-          "legacy_of_the_first_world:class_feature:whimsy_mystery_versatile_comedy",
-          "legacy_of_the_first_world:class_feature:whimsy_mystery_whimsical_prank",
-          "legacy_of_the_first_world:class_feature:whimsy_mystery_whimsical_step",
-          "legacy_of_the_first_world:class_feature:whimsy_mystery_woodland_caprice",
-          "legacy_of_the_first_world:class_feature:witch_archetype_seducer",
-          "legacy_of_the_first_world:class_feature:witch_hex_mother_s_eyes",
-          "legacy_of_the_first_world:class_feature:witch_hex_seduction",
-          "legacy_of_the_first_world:class_feature:witch_patron_plant",
-          "legacy_of_the_first_world:class_feature:wizard_archetype_chronomancer"
-        ]
-      },
+      "excluded": {},
       "files": [
         "lotfw_abilities_class.lst",
-        "support/lotfw_abilities_class_hotw.lst",
         "support/lotfw_abilities_class_oa.lst",
         "support/lotfw_abilities_class_ui.lst"
       ],
-      "held": 0,
-      "pcgen": 162
+      "held": 161,
+      "pcgen": 161
     },
     "companion": {
       "excluded": {
@@ -211,55 +45,25 @@
       "pcgen": 12
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "legacy_of_the_first_world:equipment:charm_of_the_thriceborn",
-          "legacy_of_the_first_world:equipment:chroma_grenade",
-          "legacy_of_the_first_world:equipment:clandestine_horseshoes",
-          "legacy_of_the_first_world:equipment:hood_of_privacy",
-          "legacy_of_the_first_world:equipment:ribbon_of_the_three",
-          "legacy_of_the_first_world:equipment:rod_thriceborn",
-          "legacy_of_the_first_world:equipment:rod_thriceborn_greater",
-          "legacy_of_the_first_world:equipment:rod_thriceborn_lesser",
-          "legacy_of_the_first_world:equipment:vine_tube",
-          "legacy_of_the_first_world:equipment:whispering_gloves"
-        ]
-      },
+      "excluded": {},
       "files": [
         "lotfw_equip_general.lst",
         "lotfw_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 10,
       "pcgen": 10
     },
     "feat": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "legacy_of_the_first_world:feat:biological_lattice",
-          "legacy_of_the_first_world:feat:centered_spell",
-          "legacy_of_the_first_world:feat:city_locked",
-          "legacy_of_the_first_world:feat:conduit_casting",
-          "legacy_of_the_first_world:feat:eerily_centered",
-          "legacy_of_the_first_world:feat:embrace_the_dark_fey",
-          "legacy_of_the_first_world:feat:fascinated_by_the_mundane",
-          "legacy_of_the_first_world:feat:hydroponic_adaptation",
-          "legacy_of_the_first_world:feat:improved_outflank",
-          "legacy_of_the_first_world:feat:improved_precise_strike",
-          "legacy_of_the_first_world:feat:introspective_performance",
           "legacy_of_the_first_world:feat:masterpiece_ragadahn_s_raqs_beledi",
-          "legacy_of_the_first_world:feat:masterpiece_ragadahn_s_spiraling_ascent",
-          "legacy_of_the_first_world:feat:selfish_channel",
-          "legacy_of_the_first_world:feat:spell_synergy",
-          "legacy_of_the_first_world:feat:step_of_the_flighty_fey",
-          "legacy_of_the_first_world:feat:strange_yield",
-          "legacy_of_the_first_world:feat:unfettered_rage",
-          "legacy_of_the_first_world:feat:wild_speaker"
+          "legacy_of_the_first_world:feat:masterpiece_ragadahn_s_spiraling_ascent"
         ]
       },
       "files": [
         "lotfw_feats.lst"
       ],
-      "held": 0,
+      "held": 17,
       "pcgen": 19
     },
     "race_trait": {
@@ -272,29 +76,11 @@
       "pcgen": 19
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "legacy_of_the_first_world:spell:alluring_spores",
-          "legacy_of_the_first_world:spell:ally_across_time",
-          "legacy_of_the_first_world:spell:army_across_time",
-          "legacy_of_the_first_world:spell:cold_iron_fetters",
-          "legacy_of_the_first_world:spell:iron_spine",
-          "legacy_of_the_first_world:spell:masterpiece_ragadahn_s_raqs_beledi",
-          "legacy_of_the_first_world:spell:masterpiece_ragadahn_s_spiraling_ascent",
-          "legacy_of_the_first_world:spell:mortal_terror",
-          "legacy_of_the_first_world:spell:strand_of_the_tangled_knot",
-          "legacy_of_the_first_world:spell:temporal_divergence",
-          "legacy_of_the_first_world:spell:temporal_regression",
-          "legacy_of_the_first_world:spell:thirsting_entanglement",
-          "legacy_of_the_first_world:spell:threefold_face",
-          "legacy_of_the_first_world:spell:threefold_form",
-          "legacy_of_the_first_world:spell:threefold_sight"
-        ]
-      },
+      "excluded": {},
       "files": [
         "lotfw_spells.lst"
       ],
-      "held": 0,
+      "held": 15,
       "pcgen": 15
     },
     "template": {
@@ -317,8 +103,8 @@
   "license": {
     "copyright_lines": 5,
     "isogl": true,
-    "records_processed": 35,
-    "records_redacted": 6,
+    "records_processed": 238,
+    "records_redacted": 16,
     "third_party_copyright_lines": [
       3
     ]
@@ -332,7 +118,7 @@
     {
       "campaign": "Heroes of the Wild",
       "path": "pathfinder/paizo/player_companion/heroes_of_the_wild",
-      "status": "lane:heroes_of_the_wild"
+      "status": "held:heroes_of_the_wild"
     },
     {
       "campaign": "Occult Adventures",
@@ -384,9 +170,62 @@
         "file": "lotfw_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 90,
+        "code": "LOTFW"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 100
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 100
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 100
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 100,
+        "code": "LOTFW"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 100
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 96
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 78,
+        "variant": "LegacyOfTheFirstWorld"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 78
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 78
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 78
       }
     ],
     "ingest_diagnostic_book": [
@@ -483,28 +322,13 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id legacy_of_the_first_world --pcgen-path pathfinder/paizo/player_companion/legacy_of_the_first_world (after the join's generators), then check",
-      "what": "class_feature: 162 unit(s) not made in the lane",
-      "where": "data/corpus/legacy_of_the_first_world/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id legacy_of_the_first_world --pcgen-path pathfinder/paizo/player_companion/legacy_of_the_first_world (after the join's generators), then check",
       "what": "companion: 12 unit(s) not made in the lane",
       "where": "data/corpus/legacy_of_the_first_world/companion/"
     },
     {
       "command": "python3 scripts/book_lane.py run --id legacy_of_the_first_world --pcgen-path pathfinder/paizo/player_companion/legacy_of_the_first_world (after the join's generators), then check",
-      "what": "equipment: 10 unit(s) not made in the lane",
-      "where": "data/corpus/legacy_of_the_first_world/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id legacy_of_the_first_world --pcgen-path pathfinder/paizo/player_companion/legacy_of_the_first_world (after the join's generators), then check",
-      "what": "feat: 19 unit(s) not made in the lane",
+      "what": "feat: 2 unit(s) not made in the lane",
       "where": "data/corpus/legacy_of_the_first_world/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id legacy_of_the_first_world --pcgen-path pathfinder/paizo/player_companion/legacy_of_the_first_world (after the join's generators), then check",
-      "what": "spell: 15 unit(s) not made in the lane",
-      "where": "data/corpus/legacy_of_the_first_world/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/legacy_of_the_first_world\"/*.pcc",

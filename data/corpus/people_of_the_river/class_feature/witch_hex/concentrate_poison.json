@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Witch Hex ~ Concentrate Poison",
+    "name": "Concentrate Poison",
+    "class": "Witch",
+    "description": "DC %1 |WitchHexDC_ConcentratePoison The witch can combine two doses of the same poison to increase their effects. This requires two doses of the poison and 1 minute of concentration. When completed, the witch has one dose of poison. The poison's frequency is extended by 50%% and the save DC increases by +2. This poison must be used within 1 hour of its creation or it is ruined.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Hex ~ Concentrate Poison"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialAttack.WitchHex.MinorHex"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_ConcentratePoison|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_ConcentratePoison"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch can combine two doses of the same poison to increase their effects. This requires two doses of the poison and 1 minute of concentration. When completed, the witch has one dose of poison. The poison's frequency is extended by 50%% and the save DC increases by +2. This poison must be used within 1 hour of its creation or it is ruined."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Concentrate Poison"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_ConcentratePoison|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_ConcentratePoison|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Concentrate Poison)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 146,
+    "record_key": "Witch Hex ~ Concentrate Poison"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

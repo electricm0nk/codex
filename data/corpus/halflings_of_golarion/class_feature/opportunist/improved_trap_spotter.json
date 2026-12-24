@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Opportunist ~ Improved Trap Spotter",
+    "name": "Improved Trap Spotter",
+    "class": "Opportunist",
+    "description": "Your trap spotter ability increases.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Opportunist ~ Improved Trap Spotter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OpportunistClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Your trap spotter ability increases."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TrapSpotterDistance|10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/halflings_of_golarion/haog_abilities_classes.lst",
+    "sha256": "90f93852b083ded03a12aba480d8c15381edd2256cfb2f71fa9e15cb8b8a8d09",
+    "line": 18,
+    "record_key": "Opportunist ~ Improved Trap Spotter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

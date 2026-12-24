@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Living Monolith ~ Soul Stone",
+    "name": "Soul Stone",
+    "class": "Living Monolith",
+    "description": "The soul stone grants the living monolith a +2 bonus on saving throws against death effects, mind-affecting effects, effects that grant negative levels, and on saves to overcome negative levels. A living monolith can invoke the power of his soul stone 3 times per day as a swift action, enabling him to grow in size as if using enlarge person. When a living monolith first gains the soul stone ability, he must decide whether it takes the form of an ib stone or a ka stone. If the character was a spellcaster before becoming a living monolith, he can choose either an ib stone or a ka stone. If the character was not a spellcaster before becoming a living monolith, he must take a ka stone.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Living Monolith ~ Soul Stone"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Living Monolith Class Feature.ClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MonolithIbStone|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The soul stone grants the living monolith a +2 bonus on saving throws against death effects, mind-affecting effects, effects that grant negative levels, and on saves to overcome negative levels. A living monolith can invoke the power of his soul stone 3 times per day as a swift action, enabling him to grow in size as if using enlarge person. When a living monolith first gains the soul stone ability, he must decide whether it takes the form of an ib stone or a ka stone. If the character was a spellcaster before becoming a living monolith, he can choose either an ib stone or a ka stone. If the character was not a spellcaster before becoming a living monolith, he must take a ka stone."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Living Monolith ~ Ka Stone|!PRECLASS:1,SPELLCASTER=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Living Monolith Soul Stone Choice|1|PRECLASS:1,SPELLCASTER=1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 on saves vs. death effects, mind-affecting effects, effects that grant negative levels, and on saves to overcome negative levels."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 34,
+    "record_key": "Living Monolith ~ Soul Stone"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Salamander Bloodline ~ Serpent's Tail",
+    "name": "Serpent's Tail",
+    "class": "Sorcerer",
+    "description": "You can transform your legs into a slithering serpentine tail as a free action. Your speed is reduced by 10 feet (to a minimum of 5 feet), and you can't be tripped. Your footwear melds into your body and is nonfunctional unless it provides a constant bonus and does not need to be activated. You also gain a tail slap natural attack that deals 1d8 points of damage (1d6 if you are Small) + your Strength modifier.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Salamander Bloodline ~ Serpent's Tail"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Salamander Bloodline ~ Power LVL 09.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Salamander"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Salamander_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Salamander_BloodlinePower9LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_SalamanderSerpentsTail_Duration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can transform your legs into a slithering serpentine tail as a free action. Your speed is reduced by 10 feet (to a minimum of 5 feet), and you can't be tripped. Your footwear melds into your body and is nonfunctional unless it provides a constant bonus and does not need to be activated. You also gain a tail slap natural attack that deals 1d8 points of damage (1d6 if you are Small) + your Strength modifier."
+      },
+      {
+        "key": "DESC",
+        "value": "Your reach with your tail slap increases by 5 feet.|PREVARGTEQ:Sorcerer_Salamander_BloodlinePower9LVL,15"
+      },
+      {
+        "key": "DESC",
+        "value": "These effects last %1 minutes per day; the duration does not need to be consecutive, but it must be used in 1-minute increments.|Sorcerer_SalamanderSerpentsTail_Duration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_SalamanderSerpentsTail_Duration|Sorcerer_Salamander_BloodlinePower9LVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1 minutes/day)|Sorcerer_SalamanderSerpentsTail_Duration"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_SalamanderSerpentsTail_Duration"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Minutes per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|SalamanderBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 261,
+    "record_key": "Salamander Bloodline ~ Serpent's Tail"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

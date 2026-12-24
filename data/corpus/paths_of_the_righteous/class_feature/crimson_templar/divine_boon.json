@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Crimson Templar ~ Divine Boon",
+    "name": "Divine Boon",
+    "class": "Crimson Templar",
+    "description": "At 4th level, the crimson templar gains Ragathiel’s first boon. At 7th level, he gains the second boon. At 10th level, he gains the third boon. This ability allows the crimson templar to access these boons earlier than with the Deific Obedience or Celestial Obedience feat alone; it does not grant additional uses of the boons once the character reaches the necessary Hit Dice to earn the boons normally. Ragathiel’s boons are detailed on page 21 of Chronicle of the Righteous.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Crimson Templar ~ Divine Boon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Crimson Templar Class Feature.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "At 4th level, the crimson templar gains Ragathiel’s first boon. At 7th level, he gains the second boon. At 10th level, he gains the third boon. This ability allows the crimson templar to access these boons earlier than with the Deific Obedience or Celestial Obedience feat alone; it does not grant additional uses of the boons once the character reaches the necessary Hit Dice to earn the boons normally. Ragathiel’s boons are detailed on page 21 of Chronicle of the Righteous."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Celestial Boon ~ Ragathiel ~ Virtuous Combat"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Celestial Boon ~ Ragathiel ~ Retribution|PREVARGTEQ:CrimsonTemplarLVL,7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Celestial Boon ~ Ragathiel ~ Pure Soul|PREVARGTEQ:CrimsonTemplarLVL,10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_isg.lst",
+    "sha256": "213e354019319737871643aeb338447b07d93ec1fd6f993b15ca2597492395f2",
+    "line": 13,
+    "record_key": "Crimson Templar ~ Divine Boon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

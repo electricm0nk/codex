@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Crocodile Domain ~ Ambush",
+    "name": "Ambush",
+    "class": "Cleric",
+    "description": "DESC:You gain sneak attack +1d6.|PREVARLT:DomainCrocodileLVL,11",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Crocodile Domain ~ Ambush"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.DomainPower.Crocodile Domain"
+      },
+      {
+        "key": "DESC",
+        "value": "DESC:You gain sneak attack +1d6.|PREVARLT:DomainCrocodileLVL,11"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain sneak attack +2d6.|PREVARGTEQ:DomainCrocodileLVL,11|PREVARLT:DomainCrocodileLVL,16"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain sneak attack +3d6.|PREVARGTEQ:DomainCrocodileLVL,16"
+      },
+      {
+        "key": "DESC",
+        "value": "This increase to sneak attack damage stacks with sneak attack damage you may have from other sources."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 58,
+    "record_key": "Crocodile Domain ~ Ambush"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

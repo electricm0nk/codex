@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 10000.0,
+    "description": "This amulet of natural armor +2 is carved from blackwood and often takes abstract artistic forms that incorporate motifs of waves or moving water. When worn, an amulet of water parting confers additional protection from damaging water effects, providing a +2 resistance bonus on saving throws against spells or effects with the water descriptor as well as a +2 deflection bonus to AC against any such spells or effects that require an attack roll.",
+    "key": "Amulet of Water Parting",
+    "name": "Amulet of Water Parting",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "COST",
+        "value": "10000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|moderate transmutation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|11th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|neck"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|5,000 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, barkskin, control water"
+      },
+      {
+        "key": "DESC",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "DESC",
+        "value": "This amulet of natural armor +2 is carved from blackwood and often takes abstract artistic forms that incorporate motifs of waves or moving water. When worn, an amulet of water parting confers additional protection from damaging water effects, providing a +2 resistance bonus on saving throws against spells or effects with the water descriptor as well as a +2 deflection bonus to AC against any such spells or effects that require an attack roll. "
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 24,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Amulet of Water Parting",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

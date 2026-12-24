@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Benefactor Hex ~ Boon Reservoir",
+    "name": "Boon Reservoir",
+    "class": "Witch",
+    "description": "Once per  day, a benefactor can perform a 10-minute ritual with %1 of her allies. All creatures that participate in the ritual (including the benefactor) gain a boon reservoir with a %2 points for 24 hours. As an immediate action, a creature can spend 1 point from its boon reservoir to gain a +2 insight bonus on all saving throws it attempts until the start of its next turn. Boon reservoir points that are not spent within 24 hours are wasted.|BenefactorBoonReservoirNumber|BenefactorBoonReservoirBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Benefactor Hex ~ Boon Reservoir"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanHex.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Shaman Archetype ~ Benefactor"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BenefactorBoonReservoirNumber|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BenefactorBoonReservoirBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per  day, a benefactor can perform a 10-minute ritual with %1 of her allies. All creatures that participate in the ritual (including the benefactor) gain a boon reservoir with a %2 points for 24 hours. As an immediate action, a creature can spend 1 point from its boon reservoir to gain a +2 insight bonus on all saving throws it attempts until the start of its next turn. Boon reservoir points that are not spent within 24 hours are wasted.|BenefactorBoonReservoirNumber|BenefactorBoonReservoirBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BenefactorBoonReservoirNumber|1+classlevel(\"Shaman\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BenefactorBoonReservoirBonus|max(1,classlevel(\"Shaman\")/2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 296,
+    "record_key": "Benefactor Hex ~ Boon Reservoir"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Giant-Bane Caster",
+    "category": "General",
+    "name": "Giant-Bane Caster",
+    "description": "You can apply your specialized knowledge of giants' weaknesses in order to make your spells harder for giants to resist. Add to the DC of all saving throws against spells you cast against creatures with the giant subtype, as well as to caster level checks made to overcome the spell resistance of creatures with the giant subtype.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Humanoid (Giant)",
+      "PREMULT:1,[PRECLASS:1,SPELLCASTER=4],[PREVARGTEQ:CasterLevel_Highest,4]",
+      "PRETEXT:Caster level 4th, favored enemy (giants) class feature"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_feats.lst",
+    "sha256": "f5137789cdccd1fdea8d4b55db8a50d38a8f5f9025516b6e9fe2f914b73690fd",
+    "line": 15,
+    "record_key": "Giant-Bane Caster"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

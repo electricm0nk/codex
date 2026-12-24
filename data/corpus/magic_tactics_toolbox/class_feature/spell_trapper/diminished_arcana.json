@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Spell Trapper ~ Diminished Arcana",
+    "name": "Diminished Arcana",
+    "class": "Spell Trapper",
+    "description": "A spell trapper treats his effective magus level as 3 lower when determining which arcana he can select. A spell trapper can choose to learn a new trap (see Spell Traps below) in place of learning a new magus arcana. This modifies the magus arcana ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Trapper ~ Diminished Arcana"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magus Class Features.SpellTrapperClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "A spell trapper treats his effective magus level as 3 lower when determining which arcana he can select. A spell trapper can choose to learn a new trap (see Spell Traps below) in place of learning a new magus arcana. This modifies the magus arcana ability."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArcanaQualifyLVL|-3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 147,
+    "record_key": "Spell Trapper ~ Diminished Arcana"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

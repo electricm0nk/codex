@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Court Fool ~ Defuse Tension",
+    "name": "Defuse Tension",
+    "class": "Bard",
+    "description": "A court fool can use a silly performance to comfort a beleaguered ally. That ally |!PRECLASS:1,Bard=7 A court fool can use a silly performance to comfort up to %1 beleaguered allies. These allies|(BardLVL+1)/4|PRECLASS:1,Bard=7 must be within 30 feet and be able to see the court fool. An affected ally ignores the fatigued and shaken conditions (but not more extreme conditions, such as exhausted or frightened) as long as she continues to see the court fool’s performance. A court fool can’t use defuse tension on himself. Defuse tension relies on visual components.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Court Fool ~ Defuse Tension"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Feature.CourtFoolClassFeatures.SpecialQuality.Supernatural.BardicPerformance.Bardic Performance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "DESC",
+        "value": "A court fool can use a silly performance to comfort a beleaguered ally. That ally |!PRECLASS:1,Bard=7"
+      },
+      {
+        "key": "DESC",
+        "value": "A court fool can use a silly performance to comfort up to %1 beleaguered allies. These allies|(BardLVL+1)/4|PRECLASS:1,Bard=7"
+      },
+      {
+        "key": "DESC",
+        "value": "must be within 30 feet and be able to see the court fool. An affected ally ignores the fatigued and shaken conditions (but not more extreme conditions, such as exhausted or frightened) as long as she continues to see the court fool’s performance. A court fool can’t use defuse tension on himself. Defuse tension relies on visual components."
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Bardic Performance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 29,
+    "record_key": "Court Fool ~ Defuse Tension"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

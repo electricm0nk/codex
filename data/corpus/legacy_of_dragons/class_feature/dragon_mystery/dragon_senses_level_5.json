@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Dragon Mystery ~ Dragon Senses ~ Level 5",
+    "name": "Dragon Senses Level 5",
+    "class": "Oracle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Mystery ~ Dragon Senses ~ Level 5"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Dragon Mystery ~ Dragon Senses ~ Darkvision|PREVISION:1,Low-Light Vision=ANY"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Dragon Mystery ~ Dragon Senses ~ Low Light|PREMULT:2,[PREVISION:1,Darkvision=ANY],[!PREVISION:1,Low-Light Vision=ANY]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 194,
+    "record_key": "Dragon Mystery ~ Dragon Senses ~ Level 5"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

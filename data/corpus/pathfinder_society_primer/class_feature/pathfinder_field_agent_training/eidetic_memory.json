@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Pathfinder Field Agent Training ~ Eidetic Memory",
+    "name": "Eidetic Memory",
+    "class": "Pathfinder Field Agent",
+    "description": "Years of training in the libraries of countless Pathfinder lodges have given the Pathfinder field agent extraordinary recall. A Pathfinder field agent with this training adds +%1 to all Knowledge skill checks and can attempt all Knowledge skill checks untrained.|FieldAgentEideticMemory",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Field Agent Training ~ Eidetic Memory"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pathfinder Field Agent Training.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FieldAgentEideticMemory|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Years of training in the libraries of countless Pathfinder lodges have given the Pathfinder field agent extraordinary recall. A Pathfinder field agent with this training adds +%1 to all Knowledge skill checks and can attempt all Knowledge skill checks untrained.|FieldAgentEideticMemory"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FieldAgentEideticMemory|max(1,floor(PathfinderFieldAgentLVL/2))"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities_class.lst",
+    "sha256": "d3370606e8a9daa497193f55bcee0dad143c7dd46881e086a1c9bed99c155251",
+    "line": 25,
+    "record_key": "Pathfinder Field Agent Training ~ Eidetic Memory"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

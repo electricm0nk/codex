@@ -1,0 +1,43 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 16000.0,
+    "description": null,
+    "key": "Blazing Hand",
+    "name": "Blazing Hand",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.ElementalAugmentation"
+      },
+      {
+        "key": "COST",
+        "value": "16000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 19,
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_equip_magic_items.lst",
+    "record_key": "Blazing Hand",
+    "sha256": "fc1602164dfbdf4e1652aefc85c1bdf69d4eff62aa8deb9e614adf4547ae1772"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

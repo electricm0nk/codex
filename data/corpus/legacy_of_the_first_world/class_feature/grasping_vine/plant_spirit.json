@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Grasping Vine ~ Plant Spirit",
+    "name": "Plant Spirit",
+    "class": "Shaman",
+    "description": "A shaman's spirit animal is made of leaves and thorny vines. This plant spirit has the statistics and abilities as a shaman's spirit animal, but it is treated as a creature of the plant type rather than a native outsider. This ability alters the shaman's spirit animal.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Grasping Vine ~ Plant Spirit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Features.GraspingVineClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanPlantSpirit|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "A shaman's spirit animal is made of leaves and thorny vines. This plant spirit has the statistics and abilities as a shaman's spirit animal, but it is treated as a creature of the plant type rather than a native outsider. This ability alters the shaman's spirit animal."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanPlantSpirit|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 222,
+    "record_key": "Grasping Vine ~ Plant Spirit"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

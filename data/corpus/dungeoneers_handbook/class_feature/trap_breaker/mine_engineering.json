@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Trap Breaker ~ Mine Engineering",
+    "name": "Mine Engineering",
+    "class": "Trap Breaker",
+    "description": "At 10th level, a Trap Breaker's expertise in improving explosives allows him to create land mines with minimal expense. Creating a land mine uses up only one of the alchemist's bombs per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trap Breaker ~ Mine Engineering"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ArchetypeAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 10th level, a Trap Breaker's expertise in improving explosives allows him to create land mines with minimal expense. Creating a land mine uses up only one of the alchemist's bombs per day."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities_class.lst",
+    "sha256": "9a1163c48c3c793d5e274e7e7d7582b63f0b9d0fce8d41e90ccebd64693f4976",
+    "line": 42,
+    "record_key": "Trap Breaker ~ Mine Engineering"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

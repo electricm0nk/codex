@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Benefactor Hex ~ Expanded Boon",
+    "name": "Expanded Boon",
+    "class": "Witch",
+    "description": "When a benefactor gains this hex, she chooses one of the following: ability checks, attack rolls, or skill checks. Instead of gaining an insight bonus on saving throws, any creature with a boon reservoir granted by the benefactor can spend 1 point as an immediate action to gain a +2 insight bonus on rolls or checks of the chosen kind until the start of its next turn. This hex can be chosen multiple times. Each time, it applies to a different roll or check.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Benefactor Hex ~ Expanded Boon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanHex.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Shaman Archetype ~ Benefactor"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Benefactor Hex ~ Boon Reservoir"
+      },
+      {
+        "key": "DESC",
+        "value": "When a benefactor gains this hex, she chooses one of the following: ability checks, attack rolls, or skill checks. Instead of gaining an insight bonus on saving throws, any creature with a boon reservoir granted by the benefactor can spend 1 point as an immediate action to gain a +2 insight bonus on rolls or checks of the chosen kind until the start of its next turn. This hex can be chosen multiple times. Each time, it applies to a different roll or check."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 297,
+    "record_key": "Benefactor Hex ~ Expanded Boon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

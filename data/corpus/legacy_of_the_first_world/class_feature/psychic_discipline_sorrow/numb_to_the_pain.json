@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Psychic Discipline Sorrow ~ Numb to the Pain",
+    "name": "Numb to the Pain",
+    "class": "Psychic Discipline Sorrow",
+    "description": "You gain a +%1 morale bonus on saving throws against mind-affecting spells and effects.|min(CHA,PsychicLVL)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychic Discipline Sorrow ~ Numb to the Pain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 morale bonus on saving throws against mind-affecting spells and effects.|min(CHA,PsychicLVL)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 bonus on saves vs. mind-affecting spells and effects.|min(CHA,PsychicLVL)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_class_oa.lst",
+    "sha256": "1b5b5ad6b52d2c6f15b3cba669f70feb8813018189d3b0ed07a91f6f035d29ce",
+    "line": 10,
+    "record_key": "Psychic Discipline Sorrow ~ Numb to the Pain"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

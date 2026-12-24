@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Winter Witch",
+    "name": "Winter Witch",
+    "class": "Winter Witch",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Class"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WinterWitch_CFP_Level|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WinterWitch_CFP_Level,WitchLVL|WinterWitchLVL"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Winter Witch Class Feature|AUTOMATIC|Winter Witch ~ Weapon and Armor Proficiency|PREVARGTEQ:WinterWitch_CFP_Level,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Winter Witch Class Feature|AUTOMATIC|Winter Witch ~ Spells per Day|PREVARGTEQ:WinterWitch_CFP_Level,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Winter Witch Class Feature|AUTOMATIC|Winter Witch ~ Hyperboreal Patronage|PREVARGTEQ:WinterWitch_CFP_Level,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Winter Witch Class Feature|AUTOMATIC|Winter Witch ~ Winter Witchcraft|PREVARGTEQ:WinterWitch_CFP_Level,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Winter Witch Class Feature|AUTOMATIC|Winter Witch ~ Freeze and Thaw|PREVARGTEQ:WinterWitch_CFP_Level,2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Winter Witch Class Feature|AUTOMATIC|Winter Witch ~ Unnatural Cold|PREVARGTEQ:WinterWitch_CFP_Level,3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Winter Witch Class Feature|AUTOMATIC|Winter Witch ~ Sculpt Ice and Snow|PREVARGTEQ:WinterWitch_CFP_Level,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Winter Witch Class Feature|AUTOMATIC|Winter Witch ~ Winter Hex|PREVARGTEQ:WinterWitch_CFP_Level,5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Winter Witch Class Feature|AUTOMATIC|Winter Witch ~ Blizzard Sight|PREVARGTEQ:WinterWitch_CFP_Level,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Winter Witch Class Feature|AUTOMATIC|Winter Witch ~ Unearthly Cold|PREVARGTEQ:WinterWitch_CFP_Level,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Winter Witch Class Feature|AUTOMATIC|Winter Witch ~ Iceglide|PREVARGTEQ:WinterWitch_CFP_Level,10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Winter Witch Class Feature|AUTOMATIC|Winter Witch ~ Inexorable Cold|PREVARGTEQ:WinterWitch_CFP_Level,10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/players_guide/rowpg_abilities_class.lst",
+    "sha256": "35de243179ae1e400fb7e541d1a04aaae611580cfbb587df79a0c3491afb5403",
+    "line": 8,
+    "record_key": "Winter Witch"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

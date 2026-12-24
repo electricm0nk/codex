@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Ankou's Shadow ~ Shadow Double",
+    "name": "Shadow Double",
+    "class": "Slayer",
+    "description": "An ankou's shadow can take a full-round action to create a single, quasi-real, shadowy duplicate. This shadow double remains in his square, mimicking his movements as a single mirror image, except that it lasts until it is destroyed or he chooses to dismiss it as a swift action. This ability does not stack with the mirror image spell or with similar abilities, such as the copycat ability of the Trickery domain. &nl; At 5th level, an ankou's shadow gains a second shadow double. In addition to using these shadow doubles as mirror images in his square, he can move his doubles as part of his own move action, dividing his movement between himself and his doubles. When outside his square, shadow doubles do not protect the ankou's shadow as mirror image and are limited in the actions they can take. Shadow doubles provide flanking for the ankou's shadow and his allies, but they do not possess teamwork feats or special abilities that alter the effects of flanking or aiding another. As a swift action, the ankou's shadow can direct his shadow doubles to use the aid another action, using his own base attack bonus plus his Intelligence modifier for the roll. Although a shadow double appears to duplicate the ankou's shadow's gear, this gear is part of its form; a shadow double's gear cannot be destroyed, dropped, or stolen. A shadow double disappears if it ventures more than 50 feet from the ankou's shadow or if it leaves his line of sight or effect. A shadow double that is hit by an attack roll or takes any damage is destroyed. The AC of a shadow double is equal to the ankou's shadow's touch AC, and it has the same CMD and saving throw bonuses as the ankou's shadow. Shadow doubles possess evasion if the ankou's shadow does. Mind-affecting effects targeting a shadow double affect the ankou's shadow instead, though he isn't affected twice by effects that target both him and a shadow double.|PRECLASS:1,Slayer=5 &nl; At 10th level, an ankou's shadow gains a third shadow double. He can divide his actions between his actual body and his shadow doubles, using them as the origin point for attacks or abilities. For example, an ankou's shadow making three attacks as a part of a full attack could make his primary attack from his own body and his other two attacks from two of his shadow doubles.|PRECLASS:1,Slayer=10 &nl; At 15th level, an ankou's shadow gains a fourth shadow double. In addition to the abilities above, an ankou's shadow can assign the doubles to perform simple tasks on their own, as the unseen servant spell, except that the shadow doubles have an effective Strength score of 10.|PRECLASS:1,Slayer=15",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ankou's Shadow ~ Shadow Double"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Slayer Class Features.AnkousShadowClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "An ankou's shadow can take a full-round action to create a single, quasi-real, shadowy duplicate. This shadow double remains in his square, mimicking his movements as a single mirror image, except that it lasts until it is destroyed or he chooses to dismiss it as a swift action. This ability does not stack with the mirror image spell or with similar abilities, such as the copycat ability of the Trickery domain."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; At 5th level, an ankou's shadow gains a second shadow double. In addition to using these shadow doubles as mirror images in his square, he can move his doubles as part of his own move action, dividing his movement between himself and his doubles. When outside his square, shadow doubles do not protect the ankou's shadow as mirror image and are limited in the actions they can take. Shadow doubles provide flanking for the ankou's shadow and his allies, but they do not possess teamwork feats or special abilities that alter the effects of flanking or aiding another. As a swift action, the ankou's shadow can direct his shadow doubles to use the aid another action, using his own base attack bonus plus his Intelligence modifier for the roll. Although a shadow double appears to duplicate the ankou's shadow's gear, this gear is part of its form; a shadow double's gear cannot be destroyed, dropped, or stolen. A shadow double disappears if it ventures more than 50 feet from the ankou's shadow or if it leaves his line of sight or effect. A shadow double that is hit by an attack roll or takes any damage is destroyed. The AC of a shadow double is equal to the ankou's shadow's touch AC, and it has the same CMD and saving throw bonuses as the ankou's shadow. Shadow doubles possess evasion if the ankou's shadow does. Mind-affecting effects targeting a shadow double affect the ankou's shadow instead, though he isn't affected twice by effects that target both him and a shadow double.|PRECLASS:1,Slayer=5"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; At 10th level, an ankou's shadow gains a third shadow double. He can divide his actions between his actual body and his shadow doubles, using them as the origin point for attacks or abilities. For example, an ankou's shadow making three attacks as a part of a full attack could make his primary attack from his own body and his other two attacks from two of his shadow doubles.|PRECLASS:1,Slayer=10"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; At 15th level, an ankou's shadow gains a fourth shadow double. In addition to the abilities above, an ankou's shadow can assign the doubles to perform simple tasks on their own, as the unseen servant spell, except that the shadow doubles have an effective Strength score of 10.|PRECLASS:1,Slayer=15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 248,
+    "record_key": "Ankou's Shadow ~ Shadow Double"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

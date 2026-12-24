@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Galley Slave",
+    "category": "General",
+    "name": "Galley Slave",
+    "description": "Your experience as a galley slave has given you some unique insight into the world of sailing and piracy. You get a +2 circumstance bonus on Profession (sailor) and Use Rope checks made while aboard a ship with oars and rowers. When fighting on a ship, your first hit each battle gets a +2 damage bonus.",
+    "prerequisites": [
+      "PRESKILL:1,Profession (Sailor)=2",
+      "PRETEXT:Prerequisites: Profession (sailor) 2 ranks, current or former galley slave"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_feats.lst",
+    "sha256": "c47ecbf70fe1c10eb12e380a090bd1ded50741c183312318c850f02309403c3e",
+    "line": 7,
+    "record_key": "Galley Slave"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

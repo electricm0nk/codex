@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wizard Egorian Academy Infernal Binder ~ Imp Familiar",
+    "name": "Imp Familiar",
+    "class": "Wizard Egorian Academy Infernal Binder",
+    "description": "You gain Improved Familiar as a bonus feat, and must take an imp as a familiar. The imp replaces your current familiar.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard Egorian Academy Infernal Binder ~ Imp Familiar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WizardClassFeatures.SpecialQuality.Extraordinary.WizardDimensionalSteps"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain Improved Familiar as a bonus feat, and must take an imp as a familiar. The imp replaces your current familiar."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Familiar"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+    "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+    "line": 54,
+    "record_key": "Wizard Egorian Academy Infernal Binder ~ Imp Familiar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

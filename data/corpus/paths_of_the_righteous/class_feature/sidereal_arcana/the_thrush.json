@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Sidereal Arcana ~ The Thrush",
+    "name": "The Thrush",
+    "class": "Sidereal Arcana",
+    "description": "The stargazer's voice becomes harmonious. The stargazer gains a bonus equal to half his class level on Diplomacy and Perform (sing) checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sidereal Arcana ~ The Thrush"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SiderealArcana.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "DESC",
+        "value": "The stargazer's voice becomes harmonious. The stargazer gains a bonus equal to half his class level on Diplomacy and Perform (sing) checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy,Perform (sing)|StargazerLVL/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ui.lst",
+    "sha256": "ed99190703d917f7a40ac1092c74c4f04c4f6421069d6990ec77852dd0ba58e2",
+    "line": 32,
+    "record_key": "Sidereal Arcana ~ The Thrush"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

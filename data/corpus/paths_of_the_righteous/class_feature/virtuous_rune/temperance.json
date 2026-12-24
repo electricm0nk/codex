@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Virtuous Rune ~ Temperance",
+    "name": "Temperance",
+    "class": "Virtuous Rune",
+    "description": "By invoking the rune of temperance, the runeguard becomes immune to the effects of negative energy for 1 round per runeguard level. The runeguard can use this ability as an immediate action to gain immunity to the effects of a single negative energy effect as that effect targets him, but doing so leaves the runeguard staggered on his next action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Virtuous Rune ~ Temperance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VirtuousRune.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "By invoking the rune of temperance, the runeguard becomes immune to the effects of negative energy for 1 round per runeguard level. The runeguard can use this ability as an immediate action to gain immunity to the effects of a single negative energy effect as that effect targets him, but doing so leaves the runeguard staggered on his next action."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ism.lst",
+    "sha256": "64a75dac80154fb6c198c1941bb3a32e39cd420fd67e8f396c3e5390eed0b3c3",
+    "line": 17,
+    "record_key": "Virtuous Rune ~ Temperance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

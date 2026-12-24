@@ -1,0 +1,79 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 5.0,
+    "description": "Once per day, on a successful hit the wielder can cast Hold Person as an immediate action on the target hit by the attack (Will DC 13 negates).",
+    "key": "Spear of Manhunting",
+    "name": "Spear of Manhunting",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Spear (Boar)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.TwoHanded.Simple.Piercing.Spear"
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "WT",
+        "value": "8"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Quality ~ Brace.Special Ability ~ Enhancement Cost|1620.Special Ability ~ +1 ~ Weapon.Material ~ Wood"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      },
+      {
+        "key": "SPROP",
+        "value": "Once per day, on a successful hit the wielder can cast Hold Person as an immediate action on the target hit by the attack (Will DC 13 negates)."
+      }
+    ],
+    "weight_lbs": 8.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 10,
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_equip_magic_items.lst",
+    "record_key": "Spear of Manhunting",
+    "sha256": "c36c854a1daf56f092965164937ca3e82012ff69e5142da3ebfc5825f1ce8b45"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

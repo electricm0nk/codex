@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wizard Archetype ~ Mage of the Veil",
+    "name": "Mage of the Veil",
+    "class": "Wizard Archetype",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard Archetype ~ Mage of the Veil"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.WizardArchetype.WizardIllusion.WizardBlindingRay.WizardInvisibilityField"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Wizard Archetype ~ Mage of the Veil],[!PREABILITY:1,CATEGORY=Archetype,TYPE.WizardIllusion]"
+      },
+      {
+        "key": "PRESPELL",
+        "value": "1,Disguise Self"
+      },
+      {
+        "key": "PRESUBCLASS",
+        "value": "1,Illusionist"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wizard Mage of the Veil ~ Face in the Crowd"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wizard Mage of the Veil ~ Master of the Veil|PREVARGTEQ:IllusionSchoolLVL,8"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Bluff|Disguise|Stealth"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Wizard"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+    "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+    "line": 38,
+    "record_key": "Wizard Archetype ~ Mage of the Veil"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

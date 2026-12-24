@@ -12,15 +12,11 @@
       "pcgen": 4
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "iron_gods_players_guide:feat:technologist"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ig_abilities_feat.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "language": {
@@ -59,7 +55,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 10,
+    "records_processed": 11,
     "records_redacted": 4,
     "third_party_copyright_lines": []
   },
@@ -74,6 +70,27 @@
       {
         "at": 71,
         "date": "2014-01"
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 46,
+        "variant": "IronGodsPlayersGuide"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 46
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 46
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 46
       }
     ],
     "rule_set_book_content_dump": [
@@ -97,11 +114,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id iron_gods_players_guide --pcgen-path pathfinder/paizo/adventure_path/iron_gods/players_guide (after the join's generators), then check",
-      "what": "feat: 1 unit(s) not made in the lane",
-      "where": "data/corpus/iron_gods_players_guide/feat/"
-    },
     {
       "command": "python3 scripts/book_lane.py run --id iron_gods_players_guide --pcgen-path pathfinder/paizo/adventure_path/iron_gods/players_guide (after the join's generators), then check",
       "what": "language: 1 unit(s) not made in the lane",

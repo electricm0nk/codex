@@ -1,0 +1,1 @@
+{"var":"v881db1089e532120","label":"Sacred Sentinel LVL","declared_by":["paths_of_the_righteous:class:sacred_sentinel"],"contributions":[{"rule_id":"paths_of_the_righteous:class:sacred_sentinel","expr":{"ClassLevel":"sacred_sentinel"},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Blazing Torchbearer ~ Intense Light",
+    "name": "Intense Light",
+    "class": "Blazing Torchbearer",
+    "description": "A Blazing Torchbearer has mastered lighting and holding a torch to the point that it sheds more light than those carried by his peers. The radius of normal and increased illumination of any torch held by a Blazing Torchbearer increases by 10 feet. Once per day as a standard action, the Blazing Torchbearer can create a brilliant flash of light that blinds everyone within 10 feet (including the Torchbearer) for 1 round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Blazing Torchbearer ~ Intense Light"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ArchetypeAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A Blazing Torchbearer has mastered lighting and holding a torch to the point that it sheds more light than those carried by his peers. The radius of normal and increased illumination of any torch held by a Blazing Torchbearer increases by 10 feet. Once per day as a standard action, the Blazing Torchbearer can create a brilliant flash of light that blinds everyone within 10 feet (including the Torchbearer) for 1 round."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities_class.lst",
+    "sha256": "9a1163c48c3c793d5e274e7e7d7582b63f0b9d0fce8d41e90ccebd64693f4976",
+    "line": 50,
+    "record_key": "Blazing Torchbearer ~ Intense Light"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

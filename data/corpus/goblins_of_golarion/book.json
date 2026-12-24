@@ -28,59 +28,28 @@
       "pcgen": 4
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "goblins_of_golarion:equipment:caltrops_vicious",
-          "goblins_of_golarion:equipment:devastating_dog_whistle",
-          "goblins_of_golarion:equipment:explosion_pocket",
-          "goblins_of_golarion:equipment:fangfile",
-          "goblins_of_golarion:equipment:fetish_tribal",
-          "goblins_of_golarion:equipment:fire_carrier",
-          "goblins_of_golarion:equipment:goblin_pickles_jar",
-          "goblins_of_golarion:equipment:jumping_cinder",
-          "goblins_of_golarion:equipment:pig_grease",
-          "goblins_of_golarion:equipment:scavenger_s_stone",
-          "goblins_of_golarion:equipment:tossglove"
-        ]
-      },
+      "excluded": {},
       "files": [
         "goog_equip_general.lst",
         "goog_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 11,
       "pcgen": 11
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "goblins_of_golarion:feat:ankle_biter",
-          "goblins_of_golarion:feat:battle_singer",
-          "goblins_of_golarion:feat:burn_burn_burn",
-          "goblins_of_golarion:feat:combat_distraction",
-          "goblins_of_golarion:feat:dog_killer_horse_hunter",
-          "goblins_of_golarion:feat:lead_from_the_back",
-          "goblins_of_golarion:feat:letter_fury",
-          "goblins_of_golarion:feat:roll_with_it",
-          "goblins_of_golarion:feat:saddle_shrieker",
-          "goblins_of_golarion:feat:vandal"
-        ]
-      },
+      "excluded": {},
       "files": [
         "goog_feats.lst"
       ],
-      "held": 0,
+      "held": 10,
       "pcgen": 10
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "goblins_of_golarion:monster_ability:familiar_bonus_skill_goblin"
-        ]
-      },
+      "excluded": {},
       "files": [
         "goog_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "race_trait": {
@@ -92,17 +61,11 @@
       "pcgen": 11
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "goblins_of_golarion:spell:blot",
-          "goblins_of_golarion:spell:fire_sneeze",
-          "goblins_of_golarion:spell:limp_lash"
-        ]
-      },
+      "excluded": {},
       "files": [
         "goog_spells.lst"
       ],
-      "held": 0,
+      "held": 3,
       "pcgen": 3
     },
     "trait": {
@@ -117,7 +80,7 @@
   "license": {
     "copyright_lines": 3,
     "isogl": true,
-    "records_processed": 32,
+    "records_processed": 57,
     "records_redacted": 7,
     "third_party_copyright_lines": [
       2
@@ -148,9 +111,62 @@
         "module": "goblins_of_golarion"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 80,
+        "code": "GOOG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 90
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 90
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 90
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 90,
+        "code": "GOOG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 90
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 86
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 68,
+        "variant": "Goog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 68
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 68
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 68
       }
     ],
     "ingest_diagnostic_book": [
@@ -250,26 +266,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id goblins_of_golarion --pcgen-path pathfinder/paizo/player_companion/goblins_of_golarion (after the join's generators), then check",
-      "what": "equipment: 11 unit(s) not made in the lane",
-      "where": "data/corpus/goblins_of_golarion/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id goblins_of_golarion --pcgen-path pathfinder/paizo/player_companion/goblins_of_golarion (after the join's generators), then check",
-      "what": "feat: 10 unit(s) not made in the lane",
-      "where": "data/corpus/goblins_of_golarion/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id goblins_of_golarion --pcgen-path pathfinder/paizo/player_companion/goblins_of_golarion (after the join's generators), then check",
-      "what": "monster_ability: 1 unit(s) not made in the lane",
-      "where": "data/corpus/goblins_of_golarion/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id goblins_of_golarion --pcgen-path pathfinder/paizo/player_companion/goblins_of_golarion (after the join's generators), then check",
-      "what": "spell: 3 unit(s) not made in the lane",
-      "where": "data/corpus/goblins_of_golarion/spell/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/goblins_of_golarion\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [2] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

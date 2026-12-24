@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:04Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Dark Tapestry Subdomain ~ It Came From Beyond",
+    "delivery": null,
+    "description": "Once per day when you cast a summoning spell, any one creature you summon is more powerful than normal. The creature gains the advanced creature simple template. If you summon more than one creature with a spell, only one of the summoned creatures gains the advanced creature simple template. A summoned creature that gains the advanced creature simple template in this manner looks unusually deformed or hideous. This ability only works on spells you cast as a cleric-it does not work on spellcasting ability gained from any other spellcasting classes you might have. This ability replaces the Guarded Mind ability of the Void domain.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "people_of_the_stars:monster_ability:dark_tapestry_subdomain_it_came_from_beyond",
+    "name": "It Came From Beyond",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "DomainPower"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_race.lst",
+    "sha256": "d5ef6764e7192a65e5f9485bb7612dc0874fb0dbd9038340a6206389be248556",
+    "line": 150,
+    "record_key": "Dark Tapestry Subdomain ~ It Came From Beyond"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

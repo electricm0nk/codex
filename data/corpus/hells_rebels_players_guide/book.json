@@ -12,15 +12,11 @@
       "pcgen": 21
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "hells_rebels_players_guide:feat:noble_scion_hell_s_rebels"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hrpg_feats.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "trait": {
@@ -35,7 +31,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 31,
+    "records_processed": 32,
     "records_redacted": 8,
     "third_party_copyright_lines": []
   },
@@ -50,6 +46,27 @@
       {
         "at": 69,
         "date": "2015-09"
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 45,
+        "variant": "HellsRebelsPlayersGuide"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 45
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 45
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 45
       }
     ],
     "rule_set_book_content_dump": [
@@ -72,11 +89,5 @@
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id hells_rebels_players_guide --pcgen-path pathfinder/paizo/adventure_path/hells_rebels/players_guide (after the join's generators), then check",
-      "what": "feat: 1 unit(s) not made in the lane",
-      "where": "data/corpus/hells_rebels_players_guide/feat/"
-    }
-  ]
+  "todo": []
 }

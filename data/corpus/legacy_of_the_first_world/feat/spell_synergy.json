@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Spell Synergy",
+    "category": "Teamwork",
+    "name": "Spell Synergy",
+    "description": "You and an ally can amplify the effects of beneficial spells. Whenever you are adjacent to an ally who also has this feat and both of you are affected by the same spell or spell-like ability, you may amplify the spell's effect on yourself. As an immediate action as the spell affects you and your ally, you can increase the effective caster level of the spell by 3. This increase in caster level doesn't affect the spell's duration or the effects for any target of the spell other than yourself. The increase doesn't stack with any other effects that might increase the spell's caster level.",
+    "prerequisites": [
+      "PRESKILL:1,Spellcraft=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_feats.lst",
+    "sha256": "3941700591b4e2e0d560465f334a95eb0c677db42a8cd913d54255984b09549f",
+    "line": 13,
+    "record_key": "Spell Synergy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

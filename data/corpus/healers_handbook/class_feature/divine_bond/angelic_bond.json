@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Divine Bond ~ Angelic Bond",
+    "name": "Angelic Bond",
+    "class": "Divine Bond",
+    "description": "As a standard action, the paladin can call forth an angel spirit that bonds to her, causing her to manifest a resplendent halo. This bond allows the paladin to shine light as per continual flame for %1 minutes. Additionally, while the halo shines, all allies within 20 feet gain the benefits of protection from evil, except the deflection and resistance bonuses are +%2. The paladin can use this ability %3 times per day.|AngelicBondDuration|AngelicBondBonus|AngelicBondTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Divine Bond ~ Angelic Bond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PaladinClassFeatures.SpecialQuality.SpellLike.DivineBond.Divine Bond"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "Paladin_CF_BondedWeapon,0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AngelicBondDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AngelicBondBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AngelicBondTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, the paladin can call forth an angel spirit that bonds to her, causing her to manifest a resplendent halo. This bond allows the paladin to shine light as per continual flame for %1 minutes. Additionally, while the halo shines, all allies within 20 feet gain the benefits of protection from evil, except the deflection and resistance bonuses are +%2. The paladin can use this ability %3 times per day.|AngelicBondDuration|AngelicBondBonus|AngelicBondTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AngelicBondDuration|DivineBondLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AngelicBondBonus|3+min((1+((DivineBondLVL-5)/3)),8)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AngelicBondTimes|min((1+((DivineBondLVL-5)/4)),4)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|AngelicBondTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 104,
+    "record_key": "Divine Bond ~ Angelic Bond"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

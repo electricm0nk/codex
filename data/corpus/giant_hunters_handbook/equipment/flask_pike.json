@@ -1,0 +1,79 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 30.0,
+    "description": "Reach. Tip holds one flask of an alchemical splash, spent on successful hit. -2 on attacks when filled.",
+    "key": "Flask Pike",
+    "name": "Flask Pike",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Flask Pike"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Reach.TwoHanded.Exotic.Standard.Piercing.Polearm.Weapon Group Polearms"
+      },
+      {
+        "key": "COST",
+        "value": "30"
+      },
+      {
+        "key": "WT",
+        "value": "9"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel.Material ~ Wood"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "SPROP",
+        "value": "Reach. Tip holds one flask of an alchemical splash, spent on successful hit. -2 on attacks when filled."
+      }
+    ],
+    "weight_lbs": 9.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 14,
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_equip_arms_armor.lst",
+    "record_key": "Flask Pike",
+    "sha256": "d61e03845a873674f1f4cc0ab32abd6f57e59b28fb52bbaff1872f33e8446f97"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

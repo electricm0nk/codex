@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Dragon Mystery ~ Dragon Senses",
+    "name": "Dragon Senses",
+    "class": "Oracle",
+    "description": "Your senses take on a keen draconic edge.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Mystery ~ Dragon Senses"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.DragonRevelation.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Your senses take on a keen draconic edge."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Dragon Mystery ~ Dragon Senses ~ Level 1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Dragon Mystery ~ Dragon Senses ~ Level 5|PRECLASS:1,Oracle=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Dragon Mystery ~ Dragon Senses ~ Level 11|PRECLASS:1,Oracle=11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Dragon Mystery ~ Dragon Senses ~ Level 15|PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 182,
+    "record_key": "Dragon Mystery ~ Dragon Senses"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

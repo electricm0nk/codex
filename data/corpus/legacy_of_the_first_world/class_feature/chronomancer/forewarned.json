@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Chronomancer ~ Forewarned",
+    "name": "Forewarned",
+    "class": "Wizard",
+    "description": "The chronomancer can expend 1 point from his temporal pool when he rolls initiative to allow himself or an ally within 30 feet to roll 1d%1 and add it to that character's initiative result.|ChronomancerForewarnedDieSize The chronomancer can expend 2 points from his temporal pool as an immediate action to apply this benefit to a saving throw he has just rolled (but before the result is revealed).|PRECLASS:1,Wizard=5",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chronomancer ~ Forewarned"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wizard Class Features.ChronomancerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChronomancerForewarnedDieSize|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "DESC",
+        "value": "The chronomancer can expend 1 point from his temporal pool when he rolls initiative to allow himself or an ally within 30 feet to roll 1d%1 and add it to that character's initiative result.|ChronomancerForewarnedDieSize"
+      },
+      {
+        "key": "DESC",
+        "value": "The chronomancer can expend 2 points from his temporal pool as an immediate action to apply this benefit to a saving throw he has just rolled (but before the result is revealed).|PRECLASS:1,Wizard=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChronomancerForewarnedDieSize|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChronomancerForewarnedDieSize|2|PRECLASS:1,Wizard=10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 323,
+    "record_key": "Chronomancer ~ Forewarned"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

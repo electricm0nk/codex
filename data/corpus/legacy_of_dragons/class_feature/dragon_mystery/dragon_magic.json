@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Dragon Mystery ~ Dragon Magic",
+    "name": "Dragon Magic",
+    "class": "Oracle",
+    "description": "[NOT IMPLEMENTED] Your draconic power grants you a limited form of access to arcane magic. Select one spell from the sorcerer/wizard spell list that is 2 levels lower than the highest-level spell you can cast, or two spells that are both at least 3 levels lower. You can cast each of the selected spells once |!PRECLASS:1,Oracle=11 twice |PRECLASS:1,Oracle=11 per day as a spell-like ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Mystery ~ Dragon Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.DragonRevelation.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "[NOT IMPLEMENTED] Your draconic power grants you a limited form of access to arcane magic. Select one spell from the sorcerer/wizard spell list that is 2 levels lower than the highest-level spell you can cast, or two spells that are both at least 3 levels lower. You can cast each of the selected spells"
+      },
+      {
+        "key": "DESC",
+        "value": "once |!PRECLASS:1,Oracle=11"
+      },
+      {
+        "key": "DESC",
+        "value": "twice |PRECLASS:1,Oracle=11"
+      },
+      {
+        "key": "DESC",
+        "value": "per day as a spell-like ability."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 181,
+    "record_key": "Dragon Mystery ~ Dragon Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

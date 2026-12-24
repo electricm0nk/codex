@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Quivering Palm Adept",
+    "category": "Combat",
+    "name": "Quivering Palm Adept",
+    "description": "Your quivering palm strikes are more potent than most. Add +2 to the saving throw DC against your quivering palm attacks.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Quivering Palm"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_feats.lst",
+    "sha256": "2ca3704a63d2a5912499b6ed059129a44941c78bebb8c2c0aeaaf76491251e1a",
+    "line": 15,
+    "record_key": "Quivering Palm Adept"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

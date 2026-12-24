@@ -20,19 +20,11 @@
       "pcgen": 17
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "humans_of_golarion:spell:ablative_sphere",
-          "humans_of_golarion:spell:burning_arc",
-          "humans_of_golarion:spell:cultural_adaptation",
-          "humans_of_golarion:spell:snow_shape",
-          "humans_of_golarion:spell:summon_totem_creature"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hog_spells.lst"
       ],
-      "held": 0,
+      "held": 5,
       "pcgen": 5
     },
     "template": {
@@ -55,8 +47,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 160,
-    "records_redacted": 116,
+    "records_processed": 165,
+    "records_redacted": 121,
     "third_party_copyright_lines": []
   },
   "needs": [],
@@ -151,11 +143,5 @@
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id humans_of_golarion --pcgen-path pathfinder/paizo/player_companion/humans_of_golarion (after the join's generators), then check",
-      "what": "spell: 5 unit(s) not made in the lane",
-      "where": "data/corpus/humans_of_golarion/spell/"
-    }
-  ]
+  "todo": []
 }

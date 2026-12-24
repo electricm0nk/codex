@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Dragon Mystery ~ Draconic Resistances",
+    "name": "Draconic Resistances",
+    "class": "Oracle",
+    "description": "Like the great dragons, you are not easily harmed by common means of attack. You gain",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Mystery ~ Draconic Resistances"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.DragonRevelation.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonMysteryResistanceBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonMysteryResistanceAC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Like the great dragons, you are not easily harmed by common means of attack. You gain"
+      },
+      {
+        "key": "DESC",
+        "value": "acid |PREVARGTEQ:DragonMystery_Acid,1"
+      },
+      {
+        "key": "DESC",
+        "value": "electricity |PREVARGTEQ:DragonMystery_Electricity,1"
+      },
+      {
+        "key": "DESC",
+        "value": "cold |PREVARGTEQ:DragonMystery_Cold,1"
+      },
+      {
+        "key": "DESC",
+        "value": "fire |PREVARGTEQ:DragonMystery_Fire,1"
+      },
+      {
+        "key": "DESC",
+        "value": "resistance %1 and a +%2 natural armor bonus.|DragonMysteryResistanceBonus|DragonMysteryResistanceAC"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance to Acid|PREVARGTEQ:DragonMystery_Acid,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance to Cold|PREVARGTEQ:DragonMystery_Cold,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance to Electricity|PREVARGTEQ:DragonMystery_Electricity,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance to Fire|PREVARGTEQ:DragonMystery_Fire,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|DragonMysteryResistanceAC|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonMysteryResistanceBonus|5|!PRECLASS:1,Oracle=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonMysteryResistanceBonus|5|PRECLASS:1,Oracle=9|!PRECLASS:1,Oracle=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonMysteryResistanceBonus|10|PRECLASS:1,Oracle=15|!PRECLASS:1,Oracle=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonMysteryResistanceAC|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonMysteryResistanceAC|1|PRECLASS:1,Oracle=9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonMysteryResistanceAC|2|PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus|DragonMysteryResistanceBonus|PREVARGTEQ:DragonMystery_Acid,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus|DragonMysteryResistanceBonus|PREVARGTEQ:DragonMystery_Cold,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus|DragonMysteryResistanceBonus|PREVARGTEQ:DragonMystery_Electricity,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus|DragonMysteryResistanceBonus|PREVARGTEQ:DragonMystery_Fire,1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 180,
+    "record_key": "Dragon Mystery ~ Draconic Resistances"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

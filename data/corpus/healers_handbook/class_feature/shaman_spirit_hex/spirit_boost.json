@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Shaman Spirit Hex ~ Spirit Boost",
+    "name": "Spirit Boost",
+    "class": "Shaman Spirit Hex",
+    "description": "Whenever the shaman casts a healing spell that heals a target up to its maximum hit points, any excess hit points persist for %1 rounds as temporary hit points (up to a maximum number of %2 temporary hit points).|ShamanSpiritBoostBonus|ShamanSpiritBoostDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shaman Spirit Hex ~ Spirit Boost"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanSpiritHex.ShamanRestorationHex.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Hex ~ Shell of Succor"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ShamanRestorationSpirit,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanSpiritBoostBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanSpiritBoostDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever the shaman casts a healing spell that heals a target up to its maximum hit points, any excess hit points persist for %1 rounds as temporary hit points (up to a maximum number of %2 temporary hit points).|ShamanSpiritBoostBonus|ShamanSpiritBoostDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanSpiritBoostBonus|ShamanSpiritLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanSpiritBoostDuration|ShamanSpiritLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 119,
+    "record_key": "Shaman Spirit Hex ~ Spirit Boost"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Blazing Torchbearer ~ Everburning Flame",
+    "name": "Everburning Flame",
+    "class": "Blazing Torchbearer",
+    "description": "Any torch held by a Blazing Torchbearer is considered to be an everburning torch, although it still sheds heat and can be used as a weapon. In addition, a Blazing Torchbearer can cast Spark as a spell-like ability at will.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Blazing Torchbearer ~ Everburning Flame"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ArchetypeAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=AlchemistLvl|Spark"
+      },
+      {
+        "key": "DESC",
+        "value": "Any torch held by a Blazing Torchbearer is considered to be an everburning torch, although it still sheds heat and can be used as a weapon. In addition, a Blazing Torchbearer can cast Spark as a spell-like ability at will."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities_class.lst",
+    "sha256": "9a1163c48c3c793d5e274e7e7d7582b63f0b9d0fce8d41e90ccebd64693f4976",
+    "line": 49,
+    "record_key": "Blazing Torchbearer ~ Everburning Flame"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

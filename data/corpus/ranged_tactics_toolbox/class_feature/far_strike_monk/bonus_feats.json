@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Far Strike Monk ~ Bonus Feats",
+    "name": "Bonus Feats",
+    "class": "Monk",
+    "description": "A far strike monk adds the following feats to his list of bonus feats at 1st level: Far Shot, Point-Blank Shot, Precise Shot, and any targeting feat. At 6th level, he adds the following feats: Improved Precise Shot, Parting Shot, and Trick Shooter. At 10th level, he adds the following feats: Improvised Weapon Mastery and Pinpoint Targeting.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Far Strike Monk ~ Bonus Feats"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Monk Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A far strike monk adds the following feats to his list of bonus feats at 1st level: Far Shot, Point-Blank Shot, Precise Shot, and any targeting feat. At 6th level, he adds the following feats: Improved Precise Shot, Parting Shot, and Trick Shooter. At 10th level, he adds the following feats: Improvised Weapon Mastery and Pinpoint Targeting."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+    "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+    "line": 64,
+    "record_key": "Far Strike Monk ~ Bonus Feats"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

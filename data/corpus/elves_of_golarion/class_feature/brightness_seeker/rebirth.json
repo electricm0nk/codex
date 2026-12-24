@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Brightness Seeker ~ Rebirth",
+    "name": "Rebirth",
+    "class": "Brightness Seeker",
+    "description": "At 5th level, Brightness Seekers gain the ability to return from the grave if they die through violence or any other sort of unnatural end. A slain Brightness Seeker may activate this ability any time between 10 minutes and 1 week after death occurs, at which point their soul reincarnates in the form of a healthy adult animal the same size as the previous body and of a type common to where the previous body died. The character's ability scores do not change, but she gains all abilities associated with her new form, including forms of movement and speeds, natural armor, natural attacks, extraordinary abilities, and the like. The character gains a negative level, which cannot be removed by any means, but goes away automatically when the character achieves a new experience level or dies. This ability doesn't work if the character was killed by a death effect or she was turned into an undead creature. Each time a Brightness Seeker in animal form gains a new experience level, she may attempt a DC 20 Will save; success means she regains her previous race and appearance. If a Brightness Seeker is killed in animal form, she cannot use this ability to reincarnate again, though normal methods of reviving the dead still work. A miracle or wish can restore a living or dead animal Brightness Seeker's original form (and bring her back to life, if dead).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Brightness Seeker ~ Rebirth"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Brightness Seeker Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "At 5th level, Brightness Seekers gain the ability to return from the grave if they die through violence or any other sort of unnatural end. A slain Brightness Seeker may activate this ability any time between 10 minutes and 1 week after death occurs, at which point their soul reincarnates in the form of a healthy adult animal the same size as the previous body and of a type common to where the previous body died. The character's ability scores do not change, but she gains all abilities associated with her new form, including forms of movement and speeds, natural armor, natural attacks, extraordinary abilities, and the like. The character gains a negative level, which cannot be removed by any means, but goes away automatically when the character achieves a new experience level or dies. This ability doesn't work if the character was killed by a death effect or she was turned into an undead creature. Each time a Brightness Seeker in animal form gains a new experience level, she may attempt a DC 20 Will save; success means she regains her previous race and appearance. If a Brightness Seeker is killed in animal form, she cannot use this ability to reincarnate again, though normal methods of reviving the dead still work. A miracle or wish can restore a living or dead animal Brightness Seeker's original form (and bring her back to life, if dead)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elves_of_golarion/eog_abilities_class.lst",
+    "sha256": "a7d4091c0ede011027cf1943d9c3a1fb7ac7473752fb8c47156af56ed4b8e736",
+    "line": 13,
+    "record_key": "Brightness Seeker ~ Rebirth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

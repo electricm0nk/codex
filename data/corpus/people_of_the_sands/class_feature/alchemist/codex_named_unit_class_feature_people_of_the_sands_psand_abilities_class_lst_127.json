@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_people_of_the_sands_psand_abilities_class_lst_127)",
+    "name": "Codex-Named Unit (class_feature_people_of_the_sands_psand_abilities_class_lst_127)",
+    "class": "Alchemist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "codex_named_unit_term_pi_blacklist_pi_screening_rs_52n Discovery ~ Codex-Named Unit (class_feature_people_of_the_sands_psand_abilities_class_lst_127)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "QUALIFY",
+        "value": "[redacted PI]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 127,
+    "record_key": "Codex-Named Unit (class_feature_people_of_the_sands_psand_abilities_class_lst_127)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "people_of_the_sands:psand_abilities_class.lst:127"
+  }
+}

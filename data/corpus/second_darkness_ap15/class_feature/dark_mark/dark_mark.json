@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Dark Mark",
+    "name": "Dark Mark",
+    "class": null,
+    "description": "Demonic initiates innately recognize those dedicated to their Abyssal patron",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Demonic initiates innately recognize those dedicated to their Abyssal patron"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_abilities_class.lst",
+    "sha256": "790bd21fb156c63390030046fbacc98da232988b545dff2b9c0b75d33c4b73ad",
+    "line": 21,
+    "record_key": "Dark Mark"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

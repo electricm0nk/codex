@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Illusive Gnome Surprise",
+    "category": "Combat",
+    "name": "Illusive Gnome Surprise",
+    "description": "You can use gnome weapons in unusual ways. While using Illusive Gnome Style, you gain a +2 bonus on combat maneuver checks to perform dirty tricksAPG and on Bluff checks to feint. In addition, when you successfully use Bluff to feint against a foe, instead of denying that foe its Dexterity bonus to AC, you can treat one \"gnome\" weapon that you are wielding as if it had one of the following weapon special features: blockingUC, brace, disarm, distractingUC, performanceUC, sunder, or trip. This benefit applies only against that foe and lasts for a number of rounds equal to your Charisma modifier (minimum 1).",
+    "prerequisites": [
+      "PREABILITY:4,CATEGORY=FEAT,Combat Expertise,Gnome Weapon Focus,Illusive Gnome Style,Improved Feint",
+      "PREMULT:1,[PRESTAT:1,INT=13],[PREVARGTEQ:CombatFeatIntRequirement,13]",
+      "PRETEXT:Prerequisites: Int 13, Combat Expertise, Gnome Weapon FocusARG, Illusive Gnome Style, Improved Feint."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 20,
+    "record_key": "Illusive Gnome Surprise"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

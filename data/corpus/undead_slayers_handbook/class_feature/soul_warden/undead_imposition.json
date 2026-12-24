@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Soul Warden ~ Undead Imposition",
+    "name": "Undead Imposition",
+    "class": "Soul Warden",
+    "description": "As a standard action a soul warden may expend one use of channel damage to control an undead creature within 30 feet. The target can negate this effect with a successful Will save (DC %1). Failure means the creature falls under the soul warden's control, obeying his commands to the best of its ability for %2 rounds. This ability is otherwise identical to control undead.|10+floor(SoulWardenLVL/2)+CHA|SoulWardenLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Soul Warden ~ Undead Imposition"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Soul Warden Class Features.ClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action a soul warden may expend one use of channel damage to control an undead creature within 30 feet. The target can negate this effect with a successful Will save (DC %1). Failure means the creature falls under the soul warden's control, obeying his commands to the best of its ability for %2 rounds. This ability is otherwise identical to control undead.|10+floor(SoulWardenLVL/2)+CHA|SoulWardenLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 89,
+    "record_key": "Soul Warden ~ Undead Imposition"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

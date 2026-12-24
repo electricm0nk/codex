@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Hunter Planar Focus ~ Cold",
+    "name": "Cold",
+    "class": "Hunter Planar Focus",
+    "description": "Creatures that attack you with natural attacks or melee weapons take %1d4 points of cold damage.|HunterAnimalFocusLVL/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hunter Planar Focus ~ Cold"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HunterAnimalFocusAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Planar Focus"
+      },
+      {
+        "key": "DESC",
+        "value": "Creatures that attack you with natural attacks or melee weapons take %1d4 points of cold damage.|HunterAnimalFocusLVL/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|%1d4 cold damage to creatures that attack you with natural or melee weapons|HunterAnimalFocusLVL/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+    "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+    "line": 51,
+    "record_key": "Hunter Planar Focus ~ Cold"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

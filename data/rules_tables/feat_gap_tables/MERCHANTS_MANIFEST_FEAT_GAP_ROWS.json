@@ -1,0 +1,25 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/MERCHANTS_MANIFEST_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Masterpiece (Lingering Leitmotif)",
+      "category": "Masterpiece",
+      "name": "Masterpiece (Lingering Leitmotif)",
+      "description": "You learn the masterpiece The Lingering Leitmotif"
+    },
+    {
+      "key": "Masterpiece (Song of the Stonebearers)",
+      "category": "Masterpiece",
+      "name": "Masterpiece (Song of the Stonebearers)",
+      "description": "You learn the masterpiece The Song of the Stonebearers"
+    }
+  ]
+}

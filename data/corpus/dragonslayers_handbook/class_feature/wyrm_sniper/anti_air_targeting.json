@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wyrm Sniper ~ Anti-Air Targeting",
+    "name": "Anti-Air Targeting",
+    "class": "Gunslinger",
+    "description": "Whenever a wyrm sniper targets a creature's wings with the targeting deed, the wyrm sniper completely disables one of the creature's wings on a successful hit. If the wyrm sniper hits her target, the creature falls to the ground, regardless of its altitude, taking the appropriate amount of falling damage as a result. As long as the target has at least one functioning wing, it may attempt a DC 20 Fly check to gain the benefits of  feather fall  instead of plummeting to the ground. In either case, it must succeed at a Reflex save (DC %1) or fall prone when reaching the ground.|10+floor(GunslingerLVL/2)+WIS",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wyrm Sniper ~ Anti-Air Targeting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wyrm Sniper Class Feature.Gunslinger Class Feature.SpecialAttack"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a wyrm sniper targets a creature's wings with the targeting deed, the wyrm sniper completely disables one of the creature's wings on a successful hit. If the wyrm sniper hits her target, the creature falls to the ground, regardless of its altitude, taking the appropriate amount of falling damage as a result. As long as the target has at least one functioning wing, it may attempt a DC 20 Fly check to gain the benefits of  feather fall  instead of plummeting to the ground. In either case, it must succeed at a Reflex save (DC %1) or fall prone when reaching the ground.|10+floor(GunslingerLVL/2)+WIS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Deeds"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_abilities_class.lst",
+    "sha256": "4b5cd150429a76968d453ae2cc570c187ea47f5b00c33b26f2af530f791eaf07",
+    "line": 18,
+    "record_key": "Wyrm Sniper ~ Anti-Air Targeting"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Shadow Scion ~ Shadow Dweller",
+    "name": "Shadow Dweller",
+    "class": "Rogue",
+    "description": "A shadow scion gains darkvision with a range of %1 feet and a +%2 competence bonus on Stealth checks in dim light and darkness. If she already has darkvision, the range of her darkvision increases by %3 feet.|ShadowScionVision+30|ShadowScionStealth|ShadowScionVision",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadow Scion ~ Shadow Dweller"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rogue Class Features.ShadowScionClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShadowScionVision|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShadowScionStealth|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "A shadow scion gains darkvision with a range of %1 feet and a +%2 competence bonus on Stealth checks in dim light and darkness. If she already has darkvision, the range of her darkvision increases by %3 feet.|ShadowScionVision+30|ShadowScionStealth|ShadowScionVision"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShadowScionVision|10*((RogueLVL-1)/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShadowScionStealth|(RogueLVL=1)/2"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Add Shadow Scion Darkvision|Improve Shadow Scion Darkvision"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|ShadowScionVision"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Stealth=In dim light or darkness|ShadowScionStealth|TYPE=Competence"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 209,
+    "record_key": "Shadow Scion ~ Shadow Dweller"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

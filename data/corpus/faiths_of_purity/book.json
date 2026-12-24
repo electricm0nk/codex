@@ -12,45 +12,19 @@
       "pcgen": 9
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faiths_of_purity:feat:bestow_hope",
-          "faiths_of_purity:feat:bullseye_shot",
-          "faiths_of_purity:feat:butterfly_s_sting",
-          "faiths_of_purity:feat:charge_of_the_righteous",
-          "faiths_of_purity:feat:divination_guide",
-          "faiths_of_purity:feat:drunken_brawler",
-          "faiths_of_purity:feat:glorious_heat",
-          "faiths_of_purity:feat:nimble_natural_summons",
-          "faiths_of_purity:feat:protector_s_strike",
-          "faiths_of_purity:feat:spear_dancer",
-          "faiths_of_purity:feat:stone_read",
-          "faiths_of_purity:feat:undermining_exploit"
-        ]
-      },
+      "excluded": {},
       "files": [
         "fop_feats.lst"
       ],
-      "held": 0,
+      "held": 12,
       "pcgen": 12
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faiths_of_purity:spell:deadeye_s_lore",
-          "faiths_of_purity:spell:enhance_water",
-          "faiths_of_purity:spell:hairline_fractures",
-          "faiths_of_purity:spell:haze_of_dreams",
-          "faiths_of_purity:spell:sun_metal",
-          "faiths_of_purity:spell:tap_inner_beauty",
-          "faiths_of_purity:spell:trail_of_the_rose",
-          "faiths_of_purity:spell:weapons_against_evil"
-        ]
-      },
+      "excluded": {},
       "files": [
         "fop_spells.lst"
       ],
-      "held": 0,
+      "held": 8,
       "pcgen": 8
     },
     "trait": {
@@ -66,8 +40,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 31,
-    "records_redacted": 25,
+    "records_processed": 51,
+    "records_redacted": 26,
     "third_party_copyright_lines": [
       3
     ]
@@ -95,6 +69,27 @@
       {
         "at": 68,
         "module": "faiths_of_purity"
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 64,
+        "variant": "FaithsOfPurity"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 64
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 64
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 64
       }
     ],
     "ingest_diagnostic_book": [
@@ -189,16 +184,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id faiths_of_purity --pcgen-path pathfinder/paizo/player_companion/faiths_of_purity (after the join's generators), then check",
-      "what": "feat: 12 unit(s) not made in the lane",
-      "where": "data/corpus/faiths_of_purity/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id faiths_of_purity --pcgen-path pathfinder/paizo/player_companion/faiths_of_purity (after the join's generators), then check",
-      "what": "spell: 8 unit(s) not made in the lane",
-      "where": "data/corpus/faiths_of_purity/spell/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/faiths_of_purity\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

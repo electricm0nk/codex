@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wizard Archetype ~ Familiar Adept",
+    "name": "Familiar Adept",
+    "class": "Wizard Archetype",
+    "description": "Many wizards employ familiars to assist them, but only a few have unlocked the true power of their school of magic through the familiar itself.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard Archetype ~ Familiar Adept"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.WizardArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Wizard=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Wizard Archetype ~ Familiar Adept],[!PREFACT:1,ABILITIES,Wizard_Archetype_ArcaneBond=True,Wizard_Archetype_ScribeScroll=True,Wizard_Archetype_BonusFeat5=True,Wizard_Archetype_BonusFeat10=True,Wizard_Archetype_SpellBook=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Many wizards employ familiars to assist them, but only a few have unlocked the true power of their school of magic through the familiar itself."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Wizard Class Feature|AUTOMATIC|Familiar Adept ~ School Familiar|PRECLASS:1,Wizard=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Wizard Class Feature|AUTOMATIC|Familiar Adept ~ Familiar Spells|PRECLASS:1,Wizard=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Wizard Class Feature|AUTOMATIC|Familiar Adept ~ Focused School|PRECLASS:1,Wizard=1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_Archetype_ArcaneBond|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_Archetype_ScribeScroll|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_Archetype_BonusFeat5|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_Archetype_BonusFeat10|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_Archetype_SpellBook|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_CF_BondedObject|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_CF_ScribeScroll|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_CF_BonusFeat5|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_CF_BonusFeat10|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 146,
+    "record_key": "Wizard Archetype ~ Familiar Adept"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

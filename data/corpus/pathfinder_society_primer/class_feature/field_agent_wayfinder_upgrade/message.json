@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Field Agent Wayfinder Upgrade ~ Message",
+    "name": "Message",
+    "class": "Field Agent Wayfinder Upgrade",
+    "description": "In addition to the light spell-like ability, the wayfinder can be used to cast message at will.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Field Agent Wayfinder Upgrade ~ Message"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Field Agent Wayfinder Upgrade.SpecialQuality"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=FieldAgentWayfinderCasterLevel|Message"
+      },
+      {
+        "key": "DESC",
+        "value": "In addition to the light spell-like ability, the wayfinder can be used to cast message at will."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities_class.lst",
+    "sha256": "d3370606e8a9daa497193f55bcee0dad143c7dd46881e086a1c9bed99c155251",
+    "line": 37,
+    "record_key": "Field Agent Wayfinder Upgrade ~ Message"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

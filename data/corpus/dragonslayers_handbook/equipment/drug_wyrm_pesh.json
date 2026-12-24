@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 500.0,
+    "description": "Ingested or inhaled; Addiction severe, Fortitude DC 24; Effect 1 hr; 25 temporary hp;Effect  1 day; +2 alchemical bonus on saves against sleep and paralysis effects;Damage  1d2 Wis",
+    "key": "Drug (Wyrm Pesh)",
+    "name": "Drug (Wyrm Pesh)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Drug.Dragoncraft.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ingested or inhaled; Addiction severe, Fortitude DC 24; Effect 1 hr; 25 temporary hp;Effect  1 day; +2 alchemical bonus on saves against sleep and paralysis effects;Damage  1d2 Wis"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 22,
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_equip.lst",
+    "record_key": "Drug (Wyrm Pesh)",
+    "sha256": "91a3849f352cd16824bdad29569123034f00819b68c555b3315ef115a94810c2"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

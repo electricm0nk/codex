@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 10.0,
+    "description": "Protects cards against rips, tears, water damage, bending, and flames.",
+    "key": "Harrow Carrying Case",
+    "name": "Harrow Carrying Case",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "5|Total=2|CardDeck=1|HarrowMat=1"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "SPROP",
+        "value": "Protects cards against rips, tears, water damage, bending, and flames."
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_equip.lst",
+    "record_key": "Harrow Carrying Case",
+    "sha256": "4ea055374dc9c8972d4c3474cca06893b6c11fe0b61b80dab2b9ee84babb3c2c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

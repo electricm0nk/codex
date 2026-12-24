@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Witch-Watcher ~ Diminished Spellcasting",
+    "name": "Diminished Spellcasting",
+    "class": "Witch",
+    "description": "A witch-watcher gains one fewer spell of each level than normal. If this reduces the number to zero, she can cast spells of that level only if her Intelligence score is high enough to grant bonus spells of that level. This alters the witch’s spellcasting.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch-Watcher ~ Diminished Spellcasting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Feature.WitchWatcherClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "A witch-watcher gains one fewer spell of each level than normal. If this reduces the number to zero, she can cast spells of that level only if her Intelligence score is high enough to grant bonus spells of that level. This alters the witch’s spellcasting."
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Witch;LEVEL=ALL|-1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 201,
+    "record_key": "Witch-Watcher ~ Diminished Spellcasting"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

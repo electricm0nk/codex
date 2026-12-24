@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Harrow Bloodline",
+    "name": "Harrow Bloodline",
+    "class": "Sorcerer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Sorcerer Bloodline"
+      },
+      {
+        "key": "TYPE",
+        "value": "SorcererBloodlineChoice"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlineLVL|BloodlineLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlineProgressionLVL|BloodlineProgressionLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlineArcana1|if(Sorcerer_CF_BloodlineArcana==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlineSpells1|if(Sorcerer_CF_BloodlineSpells==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlineClassSkill1|if(Sorcerer_CF_BloodlineClassSkill==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePowers|if(Sorcerer_CF_BloodlinePowers==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower1|if(Sorcerer_CF_BloodlinePower1==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower3|if((Sorcerer_CF_BloodlinePower3==0&&Sorcerer_Harrow_BloodlineProgressionLVL>=3),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower9|if((Sorcerer_CF_BloodlinePower9==0&&Sorcerer_Harrow_BloodlineProgressionLVL>=9),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower15|if((Sorcerer_CF_BloodlinePower15==0&&Sorcerer_Harrow_BloodlineProgressionLVL>=15),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower20|if((Sorcerer_CF_BloodlinePower20==0&&Sorcerer_Harrow_BloodlineProgressionLVL>=20),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower1Times|BloodlinePowerTimes+BloodlinePower1TimesBonus|TYPE=Base"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Harrow Bloodline ~ Feat Tracker"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Sorcerer Bloodline Feat|BloodlineFeatCount"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sorcerer Bloodline ~ Harrow"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 148,
+    "record_key": "Harrow Bloodline"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

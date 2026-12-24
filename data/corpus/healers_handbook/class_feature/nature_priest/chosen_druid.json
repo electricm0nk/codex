@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Nature Priest ~ Chosen Druid",
+    "name": "Chosen Druid",
+    "class": "Druid",
+    "description": "If a nature priest chooses a domain for her nature bond, she must choose one of her deity's domains (or subdomains) in place of those typically available to a druid. [RESTRICTION NOT YET IMPLEMENTED]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nature Priest ~ Chosen Druid"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.Nature PriestClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "If a nature priest chooses a domain for her nature bond, she must choose one of her deity's domains (or subdomains) in place of those typically available to a druid. [RESTRICTION NOT YET IMPLEMENTED]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 225,
+    "record_key": "Nature Priest ~ Chosen Druid"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

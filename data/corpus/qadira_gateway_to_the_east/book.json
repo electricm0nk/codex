@@ -26,55 +26,11 @@
       "pcgen": 2
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "qadira_gateway_to_the_east:class_feature:daivrat_genie_kin",
-          "qadira_gateway_to_the_east:class_feature:daivrat_genie_s_friend",
-          "qadira_gateway_to_the_east:class_feature:daivrat_genie_tongue",
-          "qadira_gateway_to_the_east:class_feature:daivrat_spell_fetch",
-          "qadira_gateway_to_the_east:class_feature:daivrat_zhyen_familiar",
-          "qadira_gateway_to_the_east:class_feature:elemental_attunement_acid",
-          "qadira_gateway_to_the_east:class_feature:elemental_attunement_acid_output",
-          "qadira_gateway_to_the_east:class_feature:elemental_attunement_cold",
-          "qadira_gateway_to_the_east:class_feature:elemental_attunement_cold_output",
-          "qadira_gateway_to_the_east:class_feature:elemental_attunement_electricity",
-          "qadira_gateway_to_the_east:class_feature:elemental_attunement_electricity_output",
-          "qadira_gateway_to_the_east:class_feature:elemental_attunement_fire",
-          "qadira_gateway_to_the_east:class_feature:elemental_attunement_fire_output",
-          "qadira_gateway_to_the_east:class_feature:elemental_focus_acid",
-          "qadira_gateway_to_the_east:class_feature:elemental_focus_acid_output",
-          "qadira_gateway_to_the_east:class_feature:elemental_focus_air",
-          "qadira_gateway_to_the_east:class_feature:elemental_focus_air_output",
-          "qadira_gateway_to_the_east:class_feature:elemental_focus_cold",
-          "qadira_gateway_to_the_east:class_feature:elemental_focus_cold_output",
-          "qadira_gateway_to_the_east:class_feature:elemental_focus_earth",
-          "qadira_gateway_to_the_east:class_feature:elemental_focus_earth_output",
-          "qadira_gateway_to_the_east:class_feature:elemental_focus_electricity",
-          "qadira_gateway_to_the_east:class_feature:elemental_focus_electricity_output",
-          "qadira_gateway_to_the_east:class_feature:elemental_focus_fire",
-          "qadira_gateway_to_the_east:class_feature:elemental_focus_fire_output",
-          "qadira_gateway_to_the_east:class_feature:elemental_focus_water",
-          "qadira_gateway_to_the_east:class_feature:elemental_focus_water_output",
-          "qadira_gateway_to_the_east:class_feature:greater_elemental_focus_acid",
-          "qadira_gateway_to_the_east:class_feature:greater_elemental_focus_acid_output",
-          "qadira_gateway_to_the_east:class_feature:greater_elemental_focus_air",
-          "qadira_gateway_to_the_east:class_feature:greater_elemental_focus_air_output",
-          "qadira_gateway_to_the_east:class_feature:greater_elemental_focus_cold",
-          "qadira_gateway_to_the_east:class_feature:greater_elemental_focus_cold_output",
-          "qadira_gateway_to_the_east:class_feature:greater_elemental_focus_earth",
-          "qadira_gateway_to_the_east:class_feature:greater_elemental_focus_earth_output",
-          "qadira_gateway_to_the_east:class_feature:greater_elemental_focus_electricity",
-          "qadira_gateway_to_the_east:class_feature:greater_elemental_focus_electricity_output",
-          "qadira_gateway_to_the_east:class_feature:greater_elemental_focus_fire",
-          "qadira_gateway_to_the_east:class_feature:greater_elemental_focus_fire_output",
-          "qadira_gateway_to_the_east:class_feature:greater_elemental_focus_water",
-          "qadira_gateway_to_the_east:class_feature:greater_elemental_focus_water_output"
-        ]
-      },
+      "excluded": {},
       "files": [
         "qgtte_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 41,
       "pcgen": 41
     },
     "deity": {
@@ -86,16 +42,11 @@
       "pcgen": 5
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "qadira_gateway_to_the_east:equipment:healy_myrrh",
-          "qadira_gateway_to_the_east:equipment:war_kilt_of_sarenrae"
-        ]
-      },
+      "excluded": {},
       "files": [
         "qgtte_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 2,
       "pcgen": 2
     },
     "equipment_modifier": {
@@ -112,16 +63,11 @@
       "pcgen": 2
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "qadira_gateway_to_the_east:feat:dervish_dance",
-          "qadira_gateway_to_the_east:feat:mounted_blade"
-        ]
-      },
+      "excluded": {},
       "files": [
         "qgtte_feats.lst"
       ],
-      "held": 0,
+      "held": 2,
       "pcgen": 2
     },
     "language": {
@@ -133,34 +79,19 @@
       "pcgen": 1
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "qadira_gateway_to_the_east:monster:jocta_air",
-          "qadira_gateway_to_the_east:monster:jocta_earth",
-          "qadira_gateway_to_the_east:monster:jocta_fire",
-          "qadira_gateway_to_the_east:monster:jocta_water",
-          "qadira_gateway_to_the_east:monster:zhyen_air",
-          "qadira_gateway_to_the_east:monster:zhyen_earth",
-          "qadira_gateway_to_the_east:monster:zhyen_fire",
-          "qadira_gateway_to_the_east:monster:zhyen_water"
-        ]
-      },
+      "excluded": {},
       "files": [
         "qgtte_races.lst"
       ],
-      "held": 0,
+      "held": 8,
       "pcgen": 8
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "qadira_gateway_to_the_east:monster_ability:jocta_size_change"
-        ]
-      },
+      "excluded": {},
       "files": [
         "qgtte_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "race_trait": {
@@ -191,8 +122,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 26,
-    "records_redacted": 21,
+    "records_processed": 80,
+    "records_redacted": 22,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -225,9 +156,62 @@
         "file": "qgtte_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 101,
+        "code": "QGTTE"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 111
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 111
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 111
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 111,
+        "code": "QGTTE"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 111
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 107
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 88,
+        "variant": "Qgtte"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 88
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 88
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 88
       }
     ],
     "monster_data_package": [
@@ -263,33 +247,8 @@
     },
     {
       "command": "python3 scripts/book_lane.py run --id qadira_gateway_to_the_east --pcgen-path pathfinder/paizo/player_companion/qadira_gateway_to_the_east (after the join's generators), then check",
-      "what": "class_feature: 41 unit(s) not made in the lane",
-      "where": "data/corpus/qadira_gateway_to_the_east/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id qadira_gateway_to_the_east --pcgen-path pathfinder/paizo/player_companion/qadira_gateway_to_the_east (after the join's generators), then check",
-      "what": "equipment: 2 unit(s) not made in the lane",
-      "where": "data/corpus/qadira_gateway_to_the_east/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id qadira_gateway_to_the_east --pcgen-path pathfinder/paizo/player_companion/qadira_gateway_to_the_east (after the join's generators), then check",
       "what": "equipment_modifier: 2 unit(s) not made in the lane",
       "where": "data/corpus/qadira_gateway_to_the_east/equipment_modifier/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id qadira_gateway_to_the_east --pcgen-path pathfinder/paizo/player_companion/qadira_gateway_to_the_east (after the join's generators), then check",
-      "what": "feat: 2 unit(s) not made in the lane",
-      "where": "data/corpus/qadira_gateway_to_the_east/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id qadira_gateway_to_the_east --pcgen-path pathfinder/paizo/player_companion/qadira_gateway_to_the_east (after the join's generators), then check",
-      "what": "monster: 8 unit(s) not made in the lane",
-      "where": "data/corpus/qadira_gateway_to_the_east/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id qadira_gateway_to_the_east --pcgen-path pathfinder/paizo/player_companion/qadira_gateway_to_the_east (after the join's generators), then check",
-      "what": "monster_ability: 1 unit(s) not made in the lane",
-      "where": "data/corpus/qadira_gateway_to_the_east/monster_ability/"
     }
   ]
 }

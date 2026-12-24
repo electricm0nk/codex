@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Crimson Templar ~ Immolate",
+    "name": "Immolate",
+    "class": "Crimson Templar",
+    "description": "Whenever the crimson templar reduces a creature with an evil alignment to negative hit points with a sneak attack or coup de grace, the target must attempt a Fortitude saving throw (DC %1). If the target fails this save, it is entirely disintegrated, leaving behind only a trace of fine ash (as per disintegrate). If an evil target is reduced to negative hit points from the heavenly fire ability, it receives no saving throw against this effect. This ability has no effect if the target does not have an evil alignment.|10+CrimsonTemplarLVL+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Crimson Templar ~ Immolate"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Crimson Templar Class Feature.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever the crimson templar reduces a creature with an evil alignment to negative hit points with a sneak attack or coup de grace, the target must attempt a Fortitude saving throw (DC %1). If the target fails this save, it is entirely disintegrated, leaving behind only a trace of fine ash (as per disintegrate). If an evil target is reduced to negative hit points from the heavenly fire ability, it receives no saving throw against this effect. This ability has no effect if the target does not have an evil alignment.|10+CrimsonTemplarLVL+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_isg.lst",
+    "sha256": "213e354019319737871643aeb338447b07d93ec1fd6f993b15ca2597492395f2",
+    "line": 15,
+    "record_key": "Crimson Templar ~ Immolate"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

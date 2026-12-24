@@ -12,130 +12,32 @@
       "pcgen": 2
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dragonslayers_handbook:class_feature:dragon_drinker_bleeding_spells",
-          "dragonslayers_handbook:class_feature:dragon_drinker_blood_drinking",
-          "dragonslayers_handbook:class_feature:dragon_drinker_blood_siphon",
-          "dragonslayers_handbook:class_feature:dragon_drinker_bloodline",
-          "dragonslayers_handbook:class_feature:dragon_drinker_breath_mimicry",
-          "dragonslayers_handbook:class_feature:dragon_drinker_energy_assimilation",
-          "dragonslayers_handbook:class_feature:dragon_hunter_class_skills",
-          "dragonslayers_handbook:class_feature:dragon_hunter_dragoncrafting",
-          "dragonslayers_handbook:class_feature:dragon_hunter_elemental_resilience",
-          "dragonslayers_handbook:class_feature:dragon_hunter_expert_dragoncrafter",
-          "dragonslayers_handbook:class_feature:dragon_hunter_predatory_deduction",
-          "dragonslayers_handbook:class_feature:dragon_hunter_undaunted",
-          "dragonslayers_handbook:class_feature:dragon_hunter_wyrm_hatred",
-          "dragonslayers_handbook:class_feature:gunslinger_archetype_wyrm_sniper",
-          "dragonslayers_handbook:class_feature:masterpiece_ancients_flight",
-          "dragonslayers_handbook:class_feature:masterpiece_fafnheir_and_the_first_king",
-          "dragonslayers_handbook:class_feature:masterpiece_pageant_of_the_peacock",
-          "dragonslayers_handbook:class_feature:wyrm_sniper_anti_air_targeting",
-          "dragonslayers_handbook:class_feature:wyrm_sniper_artillery_proficiency",
-          "dragonslayers_handbook:class_feature:wyrm_sniper_class_skills",
-          "dragonslayers_handbook:class_feature:wyrm_sniper_firearm_training_choice",
-          "dragonslayers_handbook:class_feature:wyrm_sniper_heavy_gunner",
-          "dragonslayers_handbook:class_feature:wyrm_sniper_master_siege_engineer",
-          "dragonslayers_handbook:class_feature:wyrm_sniper_munitions_master",
-          "dragonslayers_handbook:class_feature:wyrm_sniper_siege_commander",
-          "dragonslayers_handbook:class_feature:wyrm_sniper_siege_engine_training_choice",
-          "dragonslayers_handbook:class_feature:wyrm_sniper_skeleton_crew"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "dragonslayers_handbook:class_feature:ranger_archetype_dragon_hunter",
-          "dragonslayers_handbook:class_feature:sorcerer_archetype_dragon_drinker"
-        ]
-      },
+      "excluded": {},
       "files": [
         "dsh_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 29,
       "pcgen": 29
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dragonslayers_handbook:equipment:balloon_trap",
-          "dragonslayers_handbook:equipment:boots_of_the_vengeful_behir",
-          "dragonslayers_handbook:equipment:dahak_s_fire",
-          "dragonslayers_handbook:equipment:death_s_preservation_banded_mail",
-          "dragonslayers_handbook:equipment:draconic_perfume_rosewood_and_myrrh",
-          "dragonslayers_handbook:equipment:draconic_perfume_sage_with_bergamot_and_cedar_ash",
-          "dragonslayers_handbook:equipment:draconic_perfume_sulfur_and_honeycomb",
-          "dragonslayers_handbook:equipment:dragoncrafting_kit",
-          "dragonslayers_handbook:equipment:dragonform_armor",
-          "dragonslayers_handbook:equipment:dragonskin_grip",
-          "dragonslayers_handbook:equipment:drug_wyrm_pesh",
-          "dragonslayers_handbook:equipment:elemental_proofing_acid",
-          "dragonslayers_handbook:equipment:elemental_proofing_cold",
-          "dragonslayers_handbook:equipment:elemental_proofing_electricity",
-          "dragonslayers_handbook:equipment:elemental_proofing_fire",
-          "dragonslayers_handbook:equipment:elixir_of_elemental_protection",
-          "dragonslayers_handbook:equipment:eye_of_abenatrex",
-          "dragonslayers_handbook:equipment:hexing_runes",
-          "dragonslayers_handbook:equipment:incense_of_dulled_senses",
-          "dragonslayers_handbook:equipment:knight_s_kit_cold",
-          "dragonslayers_handbook:equipment:knight_s_kit_fire",
-          "dragonslayers_handbook:equipment:net_of_snaring",
-          "dragonslayers_handbook:equipment:perilous_gloves",
-          "dragonslayers_handbook:equipment:ring_of_fear_reflection",
-          "dragonslayers_handbook:equipment:scaled_sash",
-          "dragonslayers_handbook:equipment:siege_engine_ammunition_ballista_net",
-          "dragonslayers_handbook:equipment:siege_engine_ammunition_flak",
-          "dragonslayers_handbook:equipment:siege_engine_ammunition_flechette_bolt",
-          "dragonslayers_handbook:equipment:siege_engine_ammunition_weighted_bolt",
-          "dragonslayers_handbook:equipment:smoke_cover",
-          "dragonslayers_handbook:equipment:spotlight",
-          "dragonslayers_handbook:equipment:staff_of_hunting",
-          "dragonslayers_handbook:equipment:staff_of_internal_assault",
-          "dragonslayers_handbook:equipment:tracker_s_kit",
-          "dragonslayers_handbook:equipment:trickster_s_kit",
-          "dragonslayers_handbook:equipment:wind_platform",
-          "dragonslayers_handbook:equipment:wing_hobble"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "dragonslayers_handbook:equipment:dragon_muzzle",
-          "dragonslayers_handbook:equipment:dragon_s_blood",
-          "dragonslayers_handbook:equipment:dragon_s_gut",
-          "dragonslayers_handbook:equipment:dragon_s_tail"
-        ]
-      },
+      "excluded": {},
       "files": [
         "dsh_equip.lst",
         "dsh_equip_arms_armor.lst"
       ],
-      "held": 0,
+      "held": 41,
       "pcgen": 41
     },
     "feat": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dragonslayers_handbook:feat:courage_in_numbers",
-          "dragonslayers_handbook:feat:covering_shield",
-          "dragonslayers_handbook:feat:death_from_below",
-          "dragonslayers_handbook:feat:dragoncrafting",
-          "dragonslayers_handbook:feat:dragonheart",
-          "dragonslayers_handbook:feat:dragonslayer",
-          "dragonslayers_handbook:feat:flaying_critical",
-          "dragonslayers_handbook:feat:masterpiece_ancients_flight",
-          "dragonslayers_handbook:feat:masterpiece_fafnheir_and_the_first_king",
-          "dragonslayers_handbook:feat:masterpiece_pageant_of_the_peacock",
-          "dragonslayers_handbook:feat:overwhelm",
-          "dragonslayers_handbook:feat:porcupine_defense",
-          "dragonslayers_handbook:feat:reach_defense",
-          "dragonslayers_handbook:feat:snoutgrip",
-          "dragonslayers_handbook:feat:tandem_evasion",
-          "dragonslayers_handbook:feat:wingclipper"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "dragonslayers_handbook:feat:dragon_touched"
+          "dragonslayers_handbook:feat:masterpiece_fafnheir_and_the_first_king"
         ]
       },
       "files": [
         "dsh_feats.lst"
       ],
-      "held": 0,
+      "held": 16,
       "pcgen": 17
     },
     "language": {
@@ -147,27 +49,11 @@
       "pcgen": 1
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dragonslayers_handbook:spell:draconic_suppression",
-          "dragonslayers_handbook:spell:dragonvoice",
-          "dragonslayers_handbook:spell:dungeonsight",
-          "dragonslayers_handbook:spell:erode_defenses",
-          "dragonslayers_handbook:spell:gravity_well",
-          "dragonslayers_handbook:spell:heart_of_the_mammoth",
-          "dragonslayers_handbook:spell:illusory_hoard",
-          "dragonslayers_handbook:spell:masterpiece_ancients_flight",
-          "dragonslayers_handbook:spell:masterpiece_fafnheir_and_the_first_king",
-          "dragonslayers_handbook:spell:masterpiece_pageant_of_the_peacock"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "dragonslayers_handbook:spell:dragon_turtle_shell"
-        ]
-      },
+      "excluded": {},
       "files": [
         "dsh_spells.lst"
       ],
-      "held": 0,
+      "held": 11,
       "pcgen": 11
     },
     "template": {
@@ -190,8 +76,8 @@
   "license": {
     "copyright_lines": 6,
     "isogl": true,
-    "records_processed": 12,
-    "records_redacted": 8,
+    "records_processed": 109,
+    "records_redacted": 12,
     "third_party_copyright_lines": [
       3,
       4
@@ -238,9 +124,62 @@
         "file": "dsh_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 70,
+        "code": "DSH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 80
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 80
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 80
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 80,
+        "code": "DSH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 80
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 76
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 56,
+        "variant": "DragonslayersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 56
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 56
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 56
       }
     ],
     "ingest_diagnostic_book": [
@@ -337,23 +276,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id dragonslayers_handbook --pcgen-path pathfinder/paizo/player_companion/dragonslayers_handbook (after the join's generators), then check",
-      "what": "class_feature: 27 unit(s) not made in the lane",
-      "where": "data/corpus/dragonslayers_handbook/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id dragonslayers_handbook --pcgen-path pathfinder/paizo/player_companion/dragonslayers_handbook (after the join's generators), then check",
-      "what": "equipment: 37 unit(s) not made in the lane",
-      "where": "data/corpus/dragonslayers_handbook/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id dragonslayers_handbook --pcgen-path pathfinder/paizo/player_companion/dragonslayers_handbook (after the join's generators), then check",
-      "what": "feat: 16 unit(s) not made in the lane",
+      "what": "feat: 1 unit(s) not made in the lane",
       "where": "data/corpus/dragonslayers_handbook/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id dragonslayers_handbook --pcgen-path pathfinder/paizo/player_companion/dragonslayers_handbook (after the join's generators), then check",
-      "what": "spell: 10 unit(s) not made in the lane",
-      "where": "data/corpus/dragonslayers_handbook/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/dragonslayers_handbook\"/*.pcc",

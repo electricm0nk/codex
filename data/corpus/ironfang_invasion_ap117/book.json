@@ -12,40 +12,26 @@
       "pcgen": 15
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "ironfang_invasion_ap117:equipment:skelterhide"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap117_equip.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "ironfang_invasion_ap117:spell:barghest_feast",
-          "ironfang_invasion_ap117:spell:blood_armor_hadregash",
-          "ironfang_invasion_ap117:spell:hobbling_bomb_admixture",
-          "ironfang_invasion_ap117:spell:lead_blades_hadregash",
-          "ironfang_invasion_ap117:spell:summon_monster_ii_hadregash",
-          "ironfang_invasion_ap117:spell:summon_monster_v_hadregash",
-          "ironfang_invasion_ap117:spell:summon_monster_vi_hadregash"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap117_spells.lst"
       ],
-      "held": 0,
+      "held": 7,
       "pcgen": 7
     }
   },
   "license": {
     "copyright_lines": 10,
     "isogl": true,
-    "records_processed": 15,
+    "records_processed": 23,
     "records_redacted": 4,
     "third_party_copyright_lines": [
       3,
@@ -61,7 +47,7 @@
     {
       "campaign": "Ironfang Invasion Player's Guide",
       "path": "pathfinder/paizo/adventure_path/ironfang_invasion/players_guide",
-      "status": "lane:ironfang_invasion_players_guide"
+      "status": "held:ironfang_invasion_players_guide"
     },
     {
       "campaign": "Ultimate Combat",
@@ -71,7 +57,7 @@
     {
       "campaign": "Weapon Master's Handbook",
       "path": "pathfinder/paizo/player_companion/weapon_masters_handbook",
-      "status": "lane:weapon_masters_handbook"
+      "status": "held:weapon_masters_handbook"
     },
     {
       "campaign": "Inner Sea Gods",
@@ -95,6 +81,38 @@
       {
         "at": 58,
         "module": "ironfang_invasion_ap117"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 64,
+        "code": "AP117"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 74
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 74
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 74
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 74,
+        "code": "AP117"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 74
       }
     ],
     "equipment_raw_token_books": [
@@ -176,16 +194,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id ironfang_invasion_ap117 --pcgen-path pathfinder/paizo/adventure_path/ironfang_invasion/ap117 (after the join's generators), then check",
-      "what": "equipment: 1 unit(s) not made in the lane",
-      "where": "data/corpus/ironfang_invasion_ap117/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id ironfang_invasion_ap117 --pcgen-path pathfinder/paizo/adventure_path/ironfang_invasion/ap117 (after the join's generators), then check",
-      "what": "spell: 7 unit(s) not made in the lane",
-      "where": "data/corpus/ironfang_invasion_ap117/spell/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/ironfang_invasion/ap117\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

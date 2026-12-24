@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Daivrat ~ Genie's Friend",
+    "name": "Genie's Friend",
+    "class": "Daivrat",
+    "description": "You gain a +%1 bonus to your caster level when conjuring genies|GenieFriendBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Daivrat ~ Genie's Friend"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GenieFriendBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 bonus to your caster level when conjuring genies|GenieFriendBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_abilities_class.lst",
+    "sha256": "1bcab8f2aee3178a3301a2efe266c5b7624773c3184cb03b1f518f44278a8ea8",
+    "line": 57,
+    "record_key": "Daivrat ~ Genie's Friend"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

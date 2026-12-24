@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Terra-Cotta Monk ~ Sudden Adit",
+    "name": "Sudden Adit",
+    "class": "Terra-Cotta Monk",
+    "description": "A Terra-Cotta Monk can create passages through stone or dirt as if using the spell passwall with a caster level equal to his monk level. Using this ability is a move action that consumes 2 points of the monk's ki pool.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Terra-Cotta Monk ~ Sudden Adit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ArchetypeAbility.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A Terra-Cotta Monk can create passages through stone or dirt as if using the spell passwall with a caster level equal to his monk level. Using this ability is a move action that consumes 2 points of the monk's ki pool."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities_class.lst",
+    "sha256": "9a1163c48c3c793d5e274e7e7d7582b63f0b9d0fce8d41e90ccebd64693f4976",
+    "line": 33,
+    "record_key": "Terra-Cotta Monk ~ Sudden Adit"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

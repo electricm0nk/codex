@@ -12,30 +12,11 @@
       "pcgen": 8
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "shattered_star_ap61:equipment:cat_burglar_s_boots",
-          "shattered_star_ap61:equipment:extraction_scarificator",
-          "shattered_star_ap61:equipment:injection_spear",
-          "shattered_star_ap61:equipment:paradox_box",
-          "shattered_star_ap61:equipment:pendant_of_the_souk",
-          "shattered_star_ap61:equipment:poison_abysium_powder",
-          "shattered_star_ap61:equipment:poison_cytillesh_extract",
-          "shattered_star_ap61:equipment:poison_frostspore",
-          "shattered_star_ap61:equipment:second_story_harness",
-          "shattered_star_ap61:equipment:shard_of_envy",
-          "shattered_star_ap61:equipment:shard_of_gluttony",
-          "shattered_star_ap61:equipment:shard_of_greed",
-          "shattered_star_ap61:equipment:shard_of_lust",
-          "shattered_star_ap61:equipment:shard_of_pride",
-          "shattered_star_ap61:equipment:shard_of_sloth",
-          "shattered_star_ap61:equipment:shard_of_wrath"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap61_equip.lst"
       ],
-      "held": 0,
+      "held": 16,
       "pcgen": 16
     },
     "equipment_modifier": {
@@ -84,7 +65,7 @@
   "license": {
     "copyright_lines": 13,
     "isogl": true,
-    "records_processed": 8,
+    "records_processed": 24,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3,
@@ -112,6 +93,38 @@
         "date": "2013-02"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 66,
+        "code": "AP61"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 76
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 76
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 76
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 76,
+        "code": "AP61"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 76
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 72
@@ -120,11 +133,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id shattered_star_ap61 --pcgen-path pathfinder/paizo/adventure_path/shattered_star/ap61 (after the join's generators), then check",
-      "what": "equipment: 16 unit(s) not made in the lane",
-      "where": "data/corpus/shattered_star_ap61/equipment/"
-    },
     {
       "command": "python3 scripts/book_lane.py run --id shattered_star_ap61 --pcgen-path pathfinder/paizo/adventure_path/shattered_star/ap61 (after the join's generators), then check",
       "what": "equipment_modifier: 31 unit(s) not made in the lane",

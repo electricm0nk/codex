@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Ankou's Shadow ~ Unfettered Shadows",
+    "name": "Unfettered Shadows",
+    "class": "Slayer",
+    "description": "As a standard action an ankou's shadow can unfetter all of his shadow doubles for 1 minute. While unfettered, each shadow double can move and attack as if it were the ankou's shadow without using any of his actions. A creature struck by a shadow double can attempt a Will save (DC %1) each time it takes damage to recognize the illusion. If it succeeds, the target treats all the shadow doubles as 20%% real, as the spell shadow conjuration. The shadow doubles cannot use the shadow double ability. The ankou's shadow can use this ability %2 times per day.|20+INT|3+INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ankou's Shadow ~ Unfettered Shadows"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Slayer Class Features.AnkousShadowClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action an ankou's shadow can unfetter all of his shadow doubles for 1 minute. While unfettered, each shadow double can move and attack as if it were the ankou's shadow without using any of his actions. A creature struck by a shadow double can attempt a Will save (DC %1) each time it takes damage to recognize the illusion. If it succeeds, the target treats all the shadow doubles as 20%% real, as the spell shadow conjuration. The shadow doubles cannot use the shadow double ability. The ankou's shadow can use this ability %2 times per day.|20+INT|3+INT"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 251,
+    "record_key": "Ankou's Shadow ~ Unfettered Shadows"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

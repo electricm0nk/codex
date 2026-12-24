@@ -4,110 +4,11 @@
   "id": "familiar_folio",
   "kinds": {
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "familiar_folio:class_feature:alchemist_archetype_homunculist",
-          "familiar_folio:class_feature:bard_archetype_duettist",
-          "familiar_folio:class_feature:beastblade_familiar_pool",
-          "familiar_folio:class_feature:beastblade_familiar_spellstrike",
-          "familiar_folio:class_feature:beastblade_tandem_touch",
-          "familiar_folio:class_feature:bloodline_familiar_amusing_familiar",
-          "familiar_folio:class_feature:bloodline_familiar_bloodrager_familiar",
-          "familiar_folio:class_feature:bloodline_familiar_dualistic_energy",
-          "familiar_folio:class_feature:bloodline_familiar_foretold_touch",
-          "familiar_folio:class_feature:bloodline_familiar_grotesque_appendages",
-          "familiar_folio:class_feature:bloodline_familiar_heavenly_touch",
-          "familiar_folio:class_feature:bloodline_familiar_hellish_aura",
-          "familiar_folio:class_feature:bloodline_familiar_sorcerer_familiar",
-          "familiar_folio:class_feature:bloodline_familiar_spell_catalyst",
-          "familiar_folio:class_feature:bloodline_familiar_squeezer",
-          "familiar_folio:class_feature:bloodline_familiar_tracker",
-          "familiar_folio:class_feature:bloodline_familiar_unliving_physiology",
-          "familiar_folio:class_feature:bloodrager_archetype_bloodline_familiar",
-          "familiar_folio:class_feature:chosen_one_delayed_grace",
-          "familiar_folio:class_feature:chosen_one_divine_emissary",
-          "familiar_folio:class_feature:chosen_one_emissary_s_smite",
-          "familiar_folio:class_feature:chosen_one_lay_on_paws",
-          "familiar_folio:class_feature:chosen_one_religious_mentor",
-          "familiar_folio:class_feature:chosen_one_true_form",
-          "familiar_folio:class_feature:deception_patron_familiar",
-          "familiar_folio:class_feature:default",
-          "familiar_folio:class_feature:discovery_evolved_familiar",
-          "familiar_folio:class_feature:druid_archetype_leshy_warden",
-          "familiar_folio:class_feature:duettist_familiar",
-          "familiar_folio:class_feature:duettist_harmonizing_familiar",
-          "familiar_folio:class_feature:duettist_performing_familiar",
-          "familiar_folio:class_feature:duettist_symphonic_familiar",
-          "familiar_folio:class_feature:duettist_versatile_familiar",
-          "familiar_folio:class_feature:eldritch_guardian_class_skills",
-          "familiar_folio:class_feature:eldritch_guardian_familiar",
-          "familiar_folio:class_feature:eldritch_guardian_share_training",
-          "familiar_folio:class_feature:eldritch_guardian_steel_will",
-          "familiar_folio:class_feature:familiar_adept_familiar_spells",
-          "familiar_folio:class_feature:familiar_adept_focused_school",
-          "familiar_folio:class_feature:familiar_adept_school_familiar",
-          "familiar_folio:class_feature:fighter_archetype_eldritch_guardian",
-          "familiar_folio:class_feature:homunculist_experimentation",
-          "familiar_folio:class_feature:homunculist_homunculus_familiar",
-          "familiar_folio:class_feature:leshy_familiar_fungus_leshy",
-          "familiar_folio:class_feature:leshy_familiar_gourd_leshy",
-          "familiar_folio:class_feature:leshy_familiar_seaweed_leshy",
-          "familiar_folio:class_feature:leshy_familiar_stat_bonus",
-          "familiar_folio:class_feature:leshy_tender_stat_bonus",
-          "familiar_folio:class_feature:leshy_warden_green_empathy",
-          "familiar_folio:class_feature:leshy_warden_leshy_caller",
-          "familiar_folio:class_feature:leshy_warden_leshy_familiar",
-          "familiar_folio:class_feature:leshy_warden_leshy_tender",
-          "familiar_folio:class_feature:leshy_warden_spirit_whisperer",
-          "familiar_folio:class_feature:leshy_warden_wild_shape",
-          "familiar_folio:class_feature:magus_archetype_beastblade",
-          "familiar_folio:class_feature:pact_wizard_aura",
-          "familiar_folio:class_feature:pact_wizard_familiar",
-          "familiar_folio:class_feature:pact_wizard_pact",
-          "familiar_folio:class_feature:pact_wizard_pact_focus",
-          "familiar_folio:class_feature:pact_wizard_pact_summons",
-          "familiar_folio:class_feature:pact_wizard_true_form",
-          "familiar_folio:class_feature:paladin_archetype_chosen_one",
-          "familiar_folio:class_feature:patron_familiar_acid_touch",
-          "familiar_folio:class_feature:patron_familiar_amphibious_familiar",
-          "familiar_folio:class_feature:patron_familiar_animal_speaker",
-          "familiar_folio:class_feature:patron_familiar_cold_touch",
-          "familiar_folio:class_feature:patron_familiar_diseased_touch",
-          "familiar_folio:class_feature:patron_familiar_distracting",
-          "familiar_folio:class_feature:patron_familiar_electricity_touch",
-          "familiar_folio:class_feature:patron_familiar_elemental_touch",
-          "familiar_folio:class_feature:patron_familiar_endure_afflictions",
-          "familiar_folio:class_feature:patron_familiar_familiar_s_illusions",
-          "familiar_folio:class_feature:patron_familiar_fearsome_shadows",
-          "familiar_folio:class_feature:patron_familiar_fire_touch",
-          "familiar_folio:class_feature:patron_familiar_preternatural_wisdom",
-          "familiar_folio:class_feature:patron_familiar_shapechanging_familiar",
-          "familiar_folio:class_feature:patron_familiar_strength_of_mind",
-          "familiar_folio:class_feature:patron_familiar_supernatural_speed",
-          "familiar_folio:class_feature:patron_familiar_tracker",
-          "familiar_folio:class_feature:patron_familiar_witch_familiar",
-          "familiar_folio:class_feature:religious_mentor_familiar",
-          "familiar_folio:class_feature:sorcerer_archetype_bloodline_familiar",
-          "familiar_folio:class_feature:soulbound_familiar_lost_talents",
-          "familiar_folio:class_feature:spirit_binder_lost_talents",
-          "familiar_folio:class_feature:spirit_binder_soulbound_familiar",
-          "familiar_folio:class_feature:synergist_symbiosis",
-          "familiar_folio:class_feature:wisdom_patron_familiar",
-          "familiar_folio:class_feature:witch_archetype_patron_familiar",
-          "familiar_folio:class_feature:witch_archetype_synergist",
-          "familiar_folio:class_feature:witch_hex_familiar_feat",
-          "familiar_folio:class_feature:wizard_archetype_familiar_adept",
-          "familiar_folio:class_feature:wizard_archetype_pact_wizard",
-          "familiar_folio:class_feature:wizard_archetype_spirit_binder"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "familiar_folio:class_feature:bloodline_familiar_dragon_s_flight"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ff_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 94,
       "pcgen": 94
     },
     "companion": {
@@ -131,25 +32,6 @@
           "familiar_folio:companion:familiar_archetype_protector",
           "familiar_folio:companion:familiar_archetype_sage",
           "familiar_folio:companion:familiar_archetype_school_familiar",
-          "familiar_folio:companion:familiar_cat_sith",
-          "familiar_folio:companion:familiar_caypup",
-          "familiar_folio:companion:familiar_chicken",
-          "familiar_folio:companion:familiar_fungus_leshy",
-          "familiar_folio:companion:familiar_gourd_leshy",
-          "familiar_folio:companion:familiar_ioun_wyrd",
-          "familiar_folio:companion:familiar_kakapo",
-          "familiar_folio:companion:familiar_koala",
-          "familiar_folio:companion:familiar_leaf_leshy",
-          "familiar_folio:companion:familiar_leopard_slug",
-          "familiar_folio:companion:familiar_mole",
-          "familiar_folio:companion:familiar_peacock",
-          "familiar_folio:companion:familiar_penguin",
-          "familiar_folio:companion:familiar_petrifern",
-          "familiar_folio:companion:familiar_popoto_dolphin",
-          "familiar_folio:companion:familiar_pseudosphinx",
-          "familiar_folio:companion:familiar_pufferfish",
-          "familiar_folio:companion:familiar_seaweed_leshy",
-          "familiar_folio:companion:familiar_wallaby",
           "familiar_folio:companion:figment_manifest_dreams",
           "familiar_folio:companion:figment_recurring_dream",
           "familiar_folio:companion:mascot_affinity_for_my_team",
@@ -221,75 +103,25 @@
         "ff_abilities_companion.lst",
         "ff_races_companion.lst"
       ],
-      "held": 0,
+      "held": 19,
       "pcgen": 102
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "familiar_folio:equipment:aquarium_ball",
-          "familiar_folio:equipment:beast_whistle_avian",
-          "familiar_folio:equipment:beast_whistle_canine",
-          "familiar_folio:equipment:beast_whistle_feline",
-          "familiar_folio:equipment:beast_whistle_reptile",
-          "familiar_folio:equipment:beast_whistle_rodent",
-          "familiar_folio:equipment:beast_whistle_ungulate",
-          "familiar_folio:equipment:drug_catnip",
-          "familiar_folio:equipment:featherleaf_barding",
-          "familiar_folio:equipment:glove_of_familiar_s_touch",
-          "familiar_folio:equipment:hide_dye_cold",
-          "familiar_folio:equipment:hide_dye_desert",
-          "familiar_folio:equipment:hide_dye_forest",
-          "familiar_folio:equipment:hide_dye_jungle",
-          "familiar_folio:equipment:hide_dye_mountain",
-          "familiar_folio:equipment:hide_dye_plains",
-          "familiar_folio:equipment:hide_dye_swamp",
-          "familiar_folio:equipment:hide_dye_underground",
-          "familiar_folio:equipment:hide_dye_urban",
-          "familiar_folio:equipment:hide_dye_water",
-          "familiar_folio:equipment:mundanity_grease",
-          "familiar_folio:equipment:poison_hazemind_concentrate",
-          "familiar_folio:equipment:poison_hazemind_mist",
-          "familiar_folio:equipment:replenishing_aquarium_ball_greater",
-          "familiar_folio:equipment:replenishing_aquarium_ball_lesser",
-          "familiar_folio:equipment:replenishing_aquarium_ball_standard",
-          "familiar_folio:equipment:spell_sharing_collar"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ff_equip_arms_armor.lst",
         "ff_equip_general.lst",
         "ff_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 27,
       "pcgen": 27
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "familiar_folio:feat:decoy_s_misdirection",
-          "familiar_folio:feat:emissary_s_emboldening",
-          "familiar_folio:feat:familiar_bond",
-          "familiar_folio:feat:far_roaming_familiar",
-          "familiar_folio:feat:figment_s_fluidity",
-          "familiar_folio:feat:greater_school_familiar",
-          "familiar_folio:feat:group_deliver_touch_spells",
-          "familiar_folio:feat:group_shared_spells",
-          "familiar_folio:feat:guardian_s_return",
-          "familiar_folio:feat:improved_familiar_bond",
-          "familiar_folio:feat:mascot_s_affection",
-          "familiar_folio:feat:mauler_s_endurance",
-          "familiar_folio:feat:pact_wizard_sacred_summons",
-          "familiar_folio:feat:polyglot_familiar",
-          "familiar_folio:feat:sage_s_guidance",
-          "familiar_folio:feat:school_familiar",
-          "familiar_folio:feat:telepathic_link"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ff_feats.lst"
       ],
-      "held": 0,
+      "held": 17,
       "pcgen": 17
     },
     "language": {
@@ -301,60 +133,19 @@
       "pcgen": 5
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "familiar_folio:monster:cat_sith",
-          "familiar_folio:monster:caypup",
-          "familiar_folio:monster:chicken",
-          "familiar_folio:monster:dolphin_popoto",
-          "familiar_folio:monster:ioun_wyrd",
-          "familiar_folio:monster:kakapo",
-          "familiar_folio:monster:koala",
-          "familiar_folio:monster:leopard_slug",
-          "familiar_folio:monster:mole",
-          "familiar_folio:monster:peacock",
-          "familiar_folio:monster:penguin",
-          "familiar_folio:monster:petrifern",
-          "familiar_folio:monster:pseudosphinx",
-          "familiar_folio:monster:pufferfish",
-          "familiar_folio:monster:wallaby"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ff_races.lst"
       ],
-      "held": 0,
+      "held": 15,
       "pcgen": 15
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "familiar_folio:monster_ability:cat_sith_false_curse",
-          "familiar_folio:monster_ability:cat_sith_no_luck",
-          "familiar_folio:monster_ability:cat_sith_spell_like_abilities",
-          "familiar_folio:monster_ability:caypup_spell_like_abilities",
-          "familiar_folio:monster_ability:caypup_thunderous_growl",
-          "familiar_folio:monster_ability:chicken_drift",
-          "familiar_folio:monster_ability:ioun_wyrd_ioun_affinity",
-          "familiar_folio:monster_ability:ioun_wyrd_share_iouns",
-          "familiar_folio:monster_ability:kakapo_parachute",
-          "familiar_folio:monster_ability:leopard_slug_slime_strand",
-          "familiar_folio:monster_ability:leopard_slug_suction",
-          "familiar_folio:monster_ability:peacock_drift",
-          "familiar_folio:monster_ability:penguin_hold_breath",
-          "familiar_folio:monster_ability:penguin_toboggan",
-          "familiar_folio:monster_ability:petrifern_petrify",
-          "familiar_folio:monster_ability:petrifern_toxic_secretion",
-          "familiar_folio:monster_ability:pseudosphinx_aided_insight",
-          "familiar_folio:monster_ability:pseudosphinx_spell_like_abilities",
-          "familiar_folio:monster_ability:pufferfish_poison",
-          "familiar_folio:monster_ability:pufferfish_spines"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ff_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 20,
       "pcgen": 20
     },
     "race_trait": {
@@ -366,29 +157,18 @@
       "pcgen": 13
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "familiar_folio:spell:callback",
-          "familiar_folio:spell:callback_greater",
-          "familiar_folio:spell:disrupt_link",
-          "familiar_folio:spell:duplicate_familiar",
-          "familiar_folio:spell:empathy_conduit",
-          "familiar_folio:spell:merge_with_familiar",
-          "familiar_folio:spell:soulswitch",
-          "familiar_folio:spell:transfer_familiar"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ff_spells.lst"
       ],
-      "held": 0,
+      "held": 8,
       "pcgen": 8
     }
   },
   "license": {
     "copyright_lines": 7,
     "isogl": true,
-    "records_processed": 18,
+    "records_processed": 218,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3,
@@ -452,9 +232,62 @@
         "at": 3
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 77,
+        "code": "FF"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 87
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 87
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 87
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 87,
+        "code": "FF"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 87
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 83
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 65,
+        "variant": "FamiliarFolio"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 65
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 65
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 65
       }
     ],
     "ingest_diagnostic_book": [
@@ -556,38 +389,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id familiar_folio --pcgen-path pathfinder/paizo/player_companion/familiar_folio (after the join's generators), then check",
-      "what": "class_feature: 93 unit(s) not made in the lane",
-      "where": "data/corpus/familiar_folio/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id familiar_folio --pcgen-path pathfinder/paizo/player_companion/familiar_folio (after the join's generators), then check",
-      "what": "companion: 102 unit(s) not made in the lane",
+      "what": "companion: 83 unit(s) not made in the lane",
       "where": "data/corpus/familiar_folio/companion/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id familiar_folio --pcgen-path pathfinder/paizo/player_companion/familiar_folio (after the join's generators), then check",
-      "what": "equipment: 27 unit(s) not made in the lane",
-      "where": "data/corpus/familiar_folio/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id familiar_folio --pcgen-path pathfinder/paizo/player_companion/familiar_folio (after the join's generators), then check",
-      "what": "feat: 17 unit(s) not made in the lane",
-      "where": "data/corpus/familiar_folio/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id familiar_folio --pcgen-path pathfinder/paizo/player_companion/familiar_folio (after the join's generators), then check",
-      "what": "monster: 15 unit(s) not made in the lane",
-      "where": "data/corpus/familiar_folio/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id familiar_folio --pcgen-path pathfinder/paizo/player_companion/familiar_folio (after the join's generators), then check",
-      "what": "monster_ability: 20 unit(s) not made in the lane",
-      "where": "data/corpus/familiar_folio/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id familiar_folio --pcgen-path pathfinder/paizo/player_companion/familiar_folio (after the join's generators), then check",
-      "what": "spell: 8 unit(s) not made in the lane",
-      "where": "data/corpus/familiar_folio/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/familiar_folio\"/*.pcc",

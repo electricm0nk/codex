@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Vexing Dodger ~ Underfoot Agility",
+    "name": "Underfoot Agility",
+    "class": "Rogue",
+    "description": "A vexing dodger gains a +%1 morale bonus on Acrobatics, Climb, and Escape Artist attempts against creatures at least one size category larger than herself.|RogueLVL/3",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vexing Dodger ~ Underfoot Agility"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vexing Dodger Class Feature.Rogue Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A vexing dodger gains a +%1 morale bonus on Acrobatics, Climb, and Escape Artist attempts against creatures at least one size category larger than herself.|RogueLVL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Acrobatics=Against Larger Creatures,Climb=Against Larger Creatures,Escape Artist=Against Larger Creatures|RogueLVL/3|TYPE=Morale"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_abilities_class.lst",
+    "sha256": "c56ba23ca80b782d52b1e7dd4e5572662bbbbce990a4dc8ab19c97edcf7e3c68",
+    "line": 41,
+    "record_key": "Vexing Dodger ~ Underfoot Agility"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

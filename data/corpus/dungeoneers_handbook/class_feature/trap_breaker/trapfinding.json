@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Trap Breaker ~ Trapfinding",
+    "name": "Trapfinding",
+    "class": "Trap Breaker",
+    "description": "A Trap Breaker adds 1/2 his alchemist level on Perception checks made to locate traps and on Disable Device checks. A Trap Breaker can use Disable Device to disarm magic traps.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trap Breaker ~ Trapfinding"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ArchetypeAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A Trap Breaker adds 1/2 his alchemist level on Perception checks made to locate traps and on Disable Device checks. A Trap Breaker can use Disable Device to disarm magic traps."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Perception=Trapfinding|AlchemistLvl/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device|AlchemistLvl/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities_class.lst",
+    "sha256": "9a1163c48c3c793d5e274e7e7d7582b63f0b9d0fce8d41e90ccebd64693f4976",
+    "line": 39,
+    "record_key": "Trap Breaker ~ Trapfinding"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

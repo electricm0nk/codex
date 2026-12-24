@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Succor Mystery ~ Teamwork Mastery",
+    "name": "Teamwork Mastery",
+    "class": "Oracle",
+    "description": "You are an immaculate team player and can distribute your team-based insights to your allies with a touch. This revelation grants you a bonus teamwork feat. You must meet the teamwork feat's prerequisites, if any. Additionally, you can touch an ally as a standard action to confer upon it the benefits of any one teamwork feat that you have. This effect persists for a %1 rounds.. You can confer the benefits of a teamwork feat you have %2 times per day.|OracleTeamworkMasteryDuration|OracleTeamworkMasteryTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Succor Mystery ~ Teamwork Mastery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.SuccorRevelation.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OracleTeamworkMasteryDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OracleTeamworkMasteryTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You are an immaculate team player and can distribute your team-based insights to your allies with a touch. This revelation grants you a bonus teamwork feat. You must meet the teamwork feat's prerequisites, if any. Additionally, you can touch an ally as a standard action to confer upon it the benefits of any one teamwork feat that you have. This effect persists for a %1 rounds.. You can confer the benefits of a teamwork feat you have %2 times per day.|OracleTeamworkMasteryDuration|OracleTeamworkMasteryTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OracleTeamworkMasteryDuration|max(1,floor(classlevel(\"Oracle\")/2))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OracleTeamworkMasteryTimes|3+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 73,
+    "record_key": "Succor Mystery ~ Teamwork Mastery"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

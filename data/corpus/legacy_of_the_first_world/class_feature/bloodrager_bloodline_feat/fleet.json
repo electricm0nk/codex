@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Bloodrager Bloodline Feat ~ Fleet",
+    "name": "Fleet",
+    "class": "Bloodrager Bloodline Feat",
+    "description": "<<Feat1 Description>>",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodrager Bloodline Feat ~ Fleet"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Bloodline Feat"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_BloodlineFeat_Fleet,1"
+      },
+      {
+        "key": "DESC",
+        "value": "<<Feat1 Description>>"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Fleet"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.<<Feat1 Source Page>>"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "<<Feat1 Benefits>>"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 81,
+    "record_key": "Bloodrager Bloodline Feat ~ Fleet"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

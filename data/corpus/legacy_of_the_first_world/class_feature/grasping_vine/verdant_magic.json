@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Grasping Vine ~ Verdant Magic",
+    "name": "Verdant Magic",
+    "class": "Shaman",
+    "description": "A grasping vine adds the following spells to the list of spells she can cast using spirit magic: entangle (1st), barkskin (2nd), thorny entanglement ACG (3rd), command plants (4th), wall of thorns (5th), fire seeds (6th), animate plants (7th), horrid wilting (8th), and shambler (9th). This ability replaces the spirit magic spells granted by the shaman's spirit.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Grasping Vine ~ Verdant Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Features.GraspingVineClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "A grasping vine adds the following spells to the list of spells she can cast using spirit magic: entangle (1st), barkskin (2nd), thorny entanglement ACG (3rd), command plants (4th), wall of thorns (5th), fire seeds (6th), animate plants (7th), horrid wilting (8th), and shambler (9th). This ability replaces the spirit magic spells granted by the shaman's spirit."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 223,
+    "record_key": "Grasping Vine ~ Verdant Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

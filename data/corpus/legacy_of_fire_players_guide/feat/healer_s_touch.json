@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Healer's Touch",
+    "category": "Achievement",
+    "name": "Healer's Touch",
+    "description": "The magic of life flows through your body like a river.",
+    "prerequisites": [
+      "PRETEXT:Cure a cumulative total of 1,000 points of damage for other creatures using healing spells"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/legacy_of_fire/players_guide/lofpg_feats.lst",
+    "sha256": "aa6c9d906bc055caee2bd8c01349ab0d850e962c3dd1254fa147b8a033828802",
+    "line": 14,
+    "record_key": "Healer's Touch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

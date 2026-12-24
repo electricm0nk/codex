@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Twinned Summoner ~ Twinned Transposition",
+    "name": "Twinned Transposition",
+    "class": "Summoner",
+    "description": "As a standard action,|!PRECLASS:1,Summoner=8 As a swift action,|PRECLASS:1,Summoner=8 a twinned summoner can swap locations with his eidolon as if each were using dimension door, using the twinned summoner's caster level. If the eidolon is out of range, the ability is wasted. If either the twinned summoner or his eidolon occupies more squares than the other, each must occupy one or more squares that were occupied by the other if possible, or as close as possible if not. The twinned summoner can use this ability %1 times per day.|(SummonerLVL-2)/4",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Twinned Summoner ~ Twinned Transposition"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Summoner Class Features.TwinnedSummonerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action,|!PRECLASS:1,Summoner=8"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action,|PRECLASS:1,Summoner=8"
+      },
+      {
+        "key": "DESC",
+        "value": "a twinned summoner can swap locations with his eidolon as if each were using dimension door, using the twinned summoner's caster level. If the eidolon is out of range, the ability is wasted. If either the twinned summoner or his eidolon occupies more squares than the other, each must occupy one or more squares that were occupied by the other if possible, or as close as possible if not. The twinned summoner can use this ability %1 times per day.|(SummonerLVL-2)/4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 287,
+    "record_key": "Twinned Summoner ~ Twinned Transposition"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

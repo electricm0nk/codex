@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Nameless Shadow ~ Harmless Guise",
+    "name": "Harmless Guise",
+    "class": "Rogue",
+    "description": "A nameless shadow gains the dual identity and seamless guise vigilante class features, with the following restrictions. Her social identity must be that of a mundane and nonthreatening member of society, such as a farmer or a merchant. Additionally, when a nameless shadow attacks a foe while in a social or mundane identity, her target takes a –2 penalty to AC for the purpose of resolving that attack. This use of harmless guise forces the nameless shadow into her vigilante identity after the attack is completed, and the target (if it survives) then becomes aware of the nameless shadow's secret. This ability cannot be used on targets that are aware of the nameless shadow's dual identity.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nameless Shadow ~ Harmless Guise"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rogue Class Features.NamelessShadowClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A nameless shadow gains the dual identity and seamless guise vigilante class features, with the following restrictions. Her social identity must be that of a mundane and nonthreatening member of society, such as a farmer or a merchant. Additionally, when a nameless shadow attacks a foe while in a social or mundane identity, her target takes a –2 penalty to AC for the purpose of resolving that attack. This use of harmless guise forces the nameless shadow into her vigilante identity after the attack is completed, and the target (if it survives) then becomes aware of the nameless shadow's secret. This ability cannot be used on targets that are aware of the nameless shadow's dual identity."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Nameless Shadow ~ Dual Identity|Nameless Shadow ~ Seamless Guise"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Social Talent ~ Many Guises|PRECLASS:1,Rogue=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Social Talent ~ Quick Change|PRECLASS:1,Rogue=8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Social Talent ~ Everyman|PRECLASS:1,Rogue=14"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Social Talent ~ Any Guise|PRECLASS:1,Rogue=18"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+    "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+    "line": 42,
+    "record_key": "Nameless Shadow ~ Harmless Guise"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,97 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Orc Bloodline ~ Fearless",
+    "name": "Fearless",
+    "class": "Sorcerer",
+    "description": "You gain a +4 bonus on saving throws made against fear and a +1 natural armor bonus.|PREVARLT:Sorcerer_Orc_BloodlinePower3LVL,9",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Orc Bloodline ~ Fearless"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Orc Bloodline ~ Power LVL 03.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Orc"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Orc_BloodlineProgressionLVL,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Orc_BloodlinePower3LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_OrcFearless_NaturalArmorBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RemoveLightSensitive|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +4 bonus on saving throws made against fear and a +1 natural armor bonus.|PREVARLT:Sorcerer_Orc_BloodlinePower3LVL,9"
+      },
+      {
+        "key": "DESC",
+        "value": "You lose your light sensitivity, gain immunity to fear, and gain a +2 natural armor bonus.|PREVARGTEQ:Sorcerer_Orc_BloodlinePower3LVL,9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Fear|PREVARGTEQ:Sorcerer_Orc_BloodlinePower3LVL,9"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|Sorcerer_OrcFearless_NaturalArmorBonus|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_OrcFearless_NaturalArmorBonus|min(floor((Sorcerer_Orc_BloodlinePower3LVL+3)/6),2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RemoveLightSensitive|1|TYPE=Boolean|PREVARGTEQ:Sorcerer_Orc_BloodlinePower3LVL,9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+4 vs. fear|PREVARLT:Sorcerer_Orc_BloodlinePower3LVL,9"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|OrcBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_abilities_class.lst",
+    "sha256": "f1fe6b2a00bb445ecb7351c7e4f69cc0a7a2d7fe0627212ccdc3ac96dc4632d0",
+    "line": 19,
+    "record_key": "Orc Bloodline ~ Fearless"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

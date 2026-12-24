@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Psychic Discipline Sorrow ~ Fortress of Sorrow",
+    "name": "Fortress of Sorrow",
+    "class": "Psychic Discipline Sorrow",
+    "description": "You can mentally construct an extraplanar retreat on the Astral Plane. This ability functions as lesser create demiplane (UM) with a caster level equal to your psychic level, with the following adjustments: you need no focus to create the fortress of sorrow; the demiplane is permanent until dismissed by you; you cannot create more than one demiplane with this ability or add to the plane's area by casting the spell again; the light level on the demiplane is dim, though light sources affect it normally; and you cannot bring other creatures to your demiplane. Once per day, you can enter your demiplane (as plane shift), and once per day, you can return in a similar manner, arriving at the same spot you left from (or the nearest available space).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychic Discipline Sorrow ~ Fortress of Sorrow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "You can mentally construct an extraplanar retreat on the Astral Plane. This ability functions as lesser create demiplane (UM) with a caster level equal to your psychic level, with the following adjustments: you need no focus to create the fortress of sorrow; the demiplane is permanent until dismissed by you; you cannot create more than one demiplane with this ability or add to the plane's area by casting the spell again; the light level on the demiplane is dim, though light sources affect it normally; and you cannot bring other creatures to your demiplane. Once per day, you can enter your demiplane (as plane shift), and once per day, you can return in a similar manner, arriving at the same spot you left from (or the nearest available space)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_class_oa.lst",
+    "sha256": "1b5b5ad6b52d2c6f15b3cba669f70feb8813018189d3b0ed07a91f6f035d29ce",
+    "line": 13,
+    "record_key": "Psychic Discipline Sorrow ~ Fortress of Sorrow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

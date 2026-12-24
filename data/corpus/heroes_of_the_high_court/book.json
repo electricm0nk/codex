@@ -12,160 +12,14 @@
       "pcgen": 22
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "heroes_of_the_high_court:class_feature:alchemist_archetype_royal_alchemist",
-          "heroes_of_the_high_court:class_feature:bard_archetype_court_fool",
-          "heroes_of_the_high_court:class_feature:butterfly_blade_bonus_feats",
-          "heroes_of_the_high_court:class_feature:butterfly_blade_butterfly_s_kiss",
-          "heroes_of_the_high_court:class_feature:butterfly_blade_deadly_butterfly",
-          "heroes_of_the_high_court:class_feature:butterfly_blade_innocent_butterfly",
-          "heroes_of_the_high_court:class_feature:butterfly_blade_studied_stalker",
-          "heroes_of_the_high_court:class_feature:cavalier_archetype_gallant",
-          "heroes_of_the_high_court:class_feature:core_domain_chivalry_subdomain",
-          "heroes_of_the_high_court:class_feature:core_domain_sovereignty_subdomain",
-          "heroes_of_the_high_court:class_feature:court_fool_buffoonery",
-          "heroes_of_the_high_court:class_feature:court_fool_caper_and_jeer",
-          "heroes_of_the_high_court:class_feature:court_fool_defuse_tension",
-          "heroes_of_the_high_court:class_feature:court_fool_distracting_motley",
-          "heroes_of_the_high_court:class_feature:court_poet_handling_the_crowd",
-          "heroes_of_the_high_court:class_feature:court_poet_insightful_contemplation",
-          "heroes_of_the_high_court:class_feature:court_poet_raging_song",
-          "heroes_of_the_high_court:class_feature:court_poet_song_of_inspiration",
-          "heroes_of_the_high_court:class_feature:defender_s_reflexes_combat_reflexes",
-          "heroes_of_the_high_court:class_feature:defender_s_reflexes_stand_still",
-          "heroes_of_the_high_court:class_feature:discovery_aromatic_extract",
-          "heroes_of_the_high_court:class_feature:discovery_nostrum",
-          "heroes_of_the_high_court:class_feature:discovery_remote_bomb",
-          "heroes_of_the_high_court:class_feature:domain_power_bolstering_touch",
-          "heroes_of_the_high_court:class_feature:domain_power_demand_subjugation",
-          "heroes_of_the_high_court:class_feature:druid_domain_chivalry_subdomain",
-          "heroes_of_the_high_court:class_feature:druid_domain_sovereignty_subdomain",
-          "heroes_of_the_high_court:class_feature:fighter_archetype_high_guardian",
-          "heroes_of_the_high_court:class_feature:gallant_code_of_gallantry",
-          "heroes_of_the_high_court:class_feature:gallant_symbol_of_inspiration",
-          "heroes_of_the_high_court:class_feature:gallant_symbol_of_resilience",
-          "heroes_of_the_high_court:class_feature:gunslinger_archetype_thronewarden",
-          "heroes_of_the_high_court:class_feature:high_guardian_class_skills",
-          "heroes_of_the_high_court:class_feature:high_guardian_defender_s_reflexes",
-          "heroes_of_the_high_court:class_feature:high_guardian_obligation",
-          "heroes_of_the_high_court:class_feature:high_guardian_right_hand",
-          "heroes_of_the_high_court:class_feature:high_guardian_royal_protector",
-          "heroes_of_the_high_court:class_feature:high_guardian_unassailable_allegiance",
-          "heroes_of_the_high_court:class_feature:inerrant_voice_bonus_spells",
-          "heroes_of_the_high_court:class_feature:inerrant_voice_vigilant_protector",
-          "heroes_of_the_high_court:class_feature:inquisitor_domain_chivalry_subdomain",
-          "heroes_of_the_high_court:class_feature:inquisitor_domain_sovereignty_subdomain",
-          "heroes_of_the_high_court:class_feature:invested_regent_investiture",
-          "heroes_of_the_high_court:class_feature:invested_regent_vested_power",
-          "heroes_of_the_high_court:class_feature:monk_archetype_invested_regent",
-          "heroes_of_the_high_court:class_feature:occultist_archetype_silksworn",
-          "heroes_of_the_high_court:class_feature:oracle_archetype_inerrant_voice",
-          "heroes_of_the_high_court:class_feature:paladin_archetype_virtuous_bravo",
-          "heroes_of_the_high_court:class_feature:psychic_discipline_pageantry",
-          "heroes_of_the_high_court:class_feature:psychic_discipline_pageantry_bonus_spells",
-          "heroes_of_the_high_court:class_feature:psychic_discipline_pageantry_force_of_habit",
-          "heroes_of_the_high_court:class_feature:psychic_discipline_pageantry_power_from_pageantry",
-          "heroes_of_the_high_court:class_feature:psychic_discipline_pageantry_ritual_unity",
-          "heroes_of_the_high_court:class_feature:psychic_discipline_pageantry_unrivaled_focus",
-          "heroes_of_the_high_court:class_feature:royal_alchemist_alchemical_antidote",
-          "heroes_of_the_high_court:class_feature:royal_alchemist_class_skills",
-          "heroes_of_the_high_court:class_feature:silksworn_cantrips",
-          "heroes_of_the_high_court:class_feature:silksworn_class_skills",
-          "heroes_of_the_high_court:class_feature:silksworn_devoted_mystic",
-          "heroes_of_the_high_court:class_feature:silksworn_implement_mastery",
-          "heroes_of_the_high_court:class_feature:silksworn_implements",
-          "heroes_of_the_high_court:class_feature:silksworn_mental_focus",
-          "heroes_of_the_high_court:class_feature:silksworn_silksworn_arcana",
-          "heroes_of_the_high_court:class_feature:silksworn_silksworn_deception",
-          "heroes_of_the_high_court:class_feature:silksworn_silksworn_eloquence",
-          "heroes_of_the_high_court:class_feature:silksworn_spells",
-          "heroes_of_the_high_court:class_feature:skald_archetype_court_poet",
-          "heroes_of_the_high_court:class_feature:slayer_archetype_butterfly_blade",
-          "heroes_of_the_high_court:class_feature:slayer_talent_cutting_humiliation",
-          "heroes_of_the_high_court:class_feature:slayer_talent_enforcer",
-          "heroes_of_the_high_court:class_feature:slayer_talent_intimidating_prowess",
-          "heroes_of_the_high_court:class_feature:slayer_talent_nerve_racking_negotiator",
-          "heroes_of_the_high_court:class_feature:slayer_talent_threatening_negotiator",
-          "heroes_of_the_high_court:class_feature:thronewarden_class_skills",
-          "heroes_of_the_high_court:class_feature:thronewarden_eye_for_trouble",
-          "heroes_of_the_high_court:class_feature:thronewarden_hair_trigger_reflexes",
-          "heroes_of_the_high_court:class_feature:thronewarden_opening_shot",
-          "heroes_of_the_high_court:class_feature:thronewarden_warning_shot",
-          "heroes_of_the_high_court:class_feature:unchained_monk_archetype_invested_regent",
-          "heroes_of_the_high_court:class_feature:vested_power_air_walk",
-          "heroes_of_the_high_court:class_feature:vested_power_antilife_shell",
-          "heroes_of_the_high_court:class_feature:vested_power_calm_emotions",
-          "heroes_of_the_high_court:class_feature:vested_power_cloak_of_winds",
-          "heroes_of_the_high_court:class_feature:vested_power_command_greater",
-          "heroes_of_the_high_court:class_feature:vested_power_comprehend_languages",
-          "heroes_of_the_high_court:class_feature:vested_power_death_ward",
-          "heroes_of_the_high_court:class_feature:vested_power_dimension_door",
-          "heroes_of_the_high_court:class_feature:vested_power_disarming_strike",
-          "heroes_of_the_high_court:class_feature:vested_power_discern_lies",
-          "heroes_of_the_high_court:class_feature:vested_power_divine_favor",
-          "heroes_of_the_high_court:class_feature:vested_power_divine_power",
-          "heroes_of_the_high_court:class_feature:vested_power_divine_vessel",
-          "heroes_of_the_high_court:class_feature:vested_power_dodge",
-          "heroes_of_the_high_court:class_feature:vested_power_enthrall",
-          "heroes_of_the_high_court:class_feature:vested_power_entropic_shield",
-          "heroes_of_the_high_court:class_feature:vested_power_expeditious_retreat",
-          "heroes_of_the_high_court:class_feature:vested_power_feather_step",
-          "heroes_of_the_high_court:class_feature:vested_power_forbid_action_greater",
-          "heroes_of_the_high_court:class_feature:vested_power_foresight",
-          "heroes_of_the_high_court:class_feature:vested_power_freedom_of_movement",
-          "heroes_of_the_high_court:class_feature:vested_power_gaseous_form",
-          "heroes_of_the_high_court:class_feature:vested_power_greater_blind_fight",
-          "heroes_of_the_high_court:class_feature:vested_power_helping_hand",
-          "heroes_of_the_high_court:class_feature:vested_power_heroic_defiance",
-          "heroes_of_the_high_court:class_feature:vested_power_heroic_recovery",
-          "heroes_of_the_high_court:class_feature:vested_power_hide_from_undead",
-          "heroes_of_the_high_court:class_feature:vested_power_improved_blind_fight",
-          "heroes_of_the_high_court:class_feature:vested_power_improved_great_fortitude",
-          "heroes_of_the_high_court:class_feature:vested_power_improved_iron_will",
-          "heroes_of_the_high_court:class_feature:vested_power_improved_lightning_reflexes",
-          "heroes_of_the_high_court:class_feature:vested_power_lightning_stance",
-          "heroes_of_the_high_court:class_feature:vested_power_mark_of_justice",
-          "heroes_of_the_high_court:class_feature:vested_power_monk_feat",
-          "heroes_of_the_high_court:class_feature:vested_power_neutralize_poison",
-          "heroes_of_the_high_court:class_feature:vested_power_protective_spirit",
-          "heroes_of_the_high_court:class_feature:vested_power_regenerate",
-          "heroes_of_the_high_court:class_feature:vested_power_remove_disease",
-          "heroes_of_the_high_court:class_feature:vested_power_repulsion",
-          "heroes_of_the_high_court:class_feature:vested_power_restoration",
-          "heroes_of_the_high_court:class_feature:vested_power_restoration_greater",
-          "heroes_of_the_high_court:class_feature:vested_power_sanctuary",
-          "heroes_of_the_high_court:class_feature:vested_power_shadow_walk",
-          "heroes_of_the_high_court:class_feature:vested_power_shield_of_faith",
-          "heroes_of_the_high_court:class_feature:vested_power_sidestep",
-          "heroes_of_the_high_court:class_feature:vested_power_snatch_arrows",
-          "heroes_of_the_high_court:class_feature:vested_power_spell_resistance",
-          "heroes_of_the_high_court:class_feature:vested_power_spring_attack",
-          "heroes_of_the_high_court:class_feature:vested_power_tongues",
-          "heroes_of_the_high_court:class_feature:vested_power_unwilling_shield",
-          "heroes_of_the_high_court:class_feature:vested_power_wind_stance",
-          "heroes_of_the_high_court:class_feature:virtuous_bravo_advanced_deeds",
-          "heroes_of_the_high_court:class_feature:virtuous_bravo_bravo_s_finesse",
-          "heroes_of_the_high_court:class_feature:virtuous_bravo_bravo_s_holy_strike",
-          "heroes_of_the_high_court:class_feature:virtuous_bravo_bravo_s_smite",
-          "heroes_of_the_high_court:class_feature:virtuous_bravo_nimble",
-          "heroes_of_the_high_court:class_feature:virtuous_bravo_panache_and_deeds",
-          "heroes_of_the_high_court:class_feature:virtuous_bravo_weapon_and_armor_proficiency",
-          "heroes_of_the_high_court:class_feature:witch_archetype_witch_watcher",
-          "heroes_of_the_high_court:class_feature:witch_hex_distraction",
-          "heroes_of_the_high_court:class_feature:witch_hex_protective_luck",
-          "heroes_of_the_high_court:class_feature:witch_patron_protection",
-          "heroes_of_the_high_court:class_feature:witch_watcher_covenant_ally",
-          "heroes_of_the_high_court:class_feature:witch_watcher_diminished_spellcasting"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hothc_abilities_class.lst",
         "support/hothc_abilities_class_oa.lst",
         "support/hothc_abilities_class_pu.lst",
         "support/hothc_abilities_class_ui.lst"
       ],
-      "held": 0,
+      "held": 143,
       "pcgen": 143
     },
     "domain": {
@@ -177,67 +31,25 @@
       "pcgen": 2
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "heroes_of_the_high_court:equipment:bastion_crown",
-          "heroes_of_the_high_court:equipment:booming_scepter",
-          "heroes_of_the_high_court:equipment:chastising_baton",
-          "heroes_of_the_high_court:equipment:choker_of_body_alteration",
-          "heroes_of_the_high_court:equipment:crown_of_false_rule",
-          "heroes_of_the_high_court:equipment:headband_of_social_competence",
-          "heroes_of_the_high_court:equipment:kerchief_of_remembrance",
-          "heroes_of_the_high_court:equipment:laurel_of_the_champion",
-          "heroes_of_the_high_court:equipment:long_gloves",
-          "heroes_of_the_high_court:equipment:lover_s_breath",
-          "heroes_of_the_high_court:equipment:lucky_button",
-          "heroes_of_the_high_court:equipment:ostentatious_garment",
-          "heroes_of_the_high_court:equipment:paper_flower",
-          "heroes_of_the_high_court:equipment:phantom_entourage",
-          "heroes_of_the_high_court:equipment:throne_of_ardent_defense",
-          "heroes_of_the_high_court:equipment:throne_of_fetters",
-          "heroes_of_the_high_court:equipment:throne_of_pleasing_mien",
-          "heroes_of_the_high_court:equipment:token_of_gallantry",
-          "heroes_of_the_high_court:equipment:veil"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hothc_equip_general.lst",
         "hothc_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 19,
       "pcgen": 19
     },
     "feat": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "heroes_of_the_high_court:feat:aspiring_noble",
-          "heroes_of_the_high_court:feat:conceal_aura",
-          "heroes_of_the_high_court:feat:conservatory_trained",
-          "heroes_of_the_high_court:feat:countering_loophole",
-          "heroes_of_the_high_court:feat:enlightened_noble",
-          "heroes_of_the_high_court:feat:ennobled_resistances",
-          "heroes_of_the_high_court:feat:extra_investiture_points",
-          "heroes_of_the_high_court:feat:extra_vested_power",
-          "heroes_of_the_high_court:feat:inured_to_draconic_majesty",
-          "heroes_of_the_high_court:feat:legalistic_reading",
-          "heroes_of_the_high_court:feat:masterpiece_anthem_of_pageantry",
-          "heroes_of_the_high_court:feat:masterpiece_melody_of_surrender",
-          "heroes_of_the_high_court:feat:masterpiece_wise_king_s_saga",
-          "heroes_of_the_high_court:feat:noble_impostor",
-          "heroes_of_the_high_court:feat:noble_stipend",
-          "heroes_of_the_high_court:feat:peerless_courtier",
-          "heroes_of_the_high_court:feat:righteous_orator",
           "heroes_of_the_high_court:feat:seeker_of_the_eternal_emperor",
-          "heroes_of_the_high_court:feat:self_exiled_noble",
-          "heroes_of_the_high_court:feat:sense_magical_interrogation",
-          "heroes_of_the_high_court:feat:student_of_sulunai",
-          "heroes_of_the_high_court:feat:veiled_contempt"
+          "heroes_of_the_high_court:feat:student_of_sulunai"
         ]
       },
       "files": [
         "hothc_feats.lst"
       ],
-      "held": 0,
+      "held": 20,
       "pcgen": 22
     },
     "race_trait": {
@@ -249,24 +61,11 @@
       "pcgen": 7
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "heroes_of_the_high_court:spell:enchantment_sight",
-          "heroes_of_the_high_court:spell:false_face",
-          "heroes_of_the_high_court:spell:masterpiece_anthem_of_pageantry",
-          "heroes_of_the_high_court:spell:masterpiece_melody_of_surrender",
-          "heroes_of_the_high_court:spell:masterpiece_wise_king_s_saga",
-          "heroes_of_the_high_court:spell:perceive_betrayal",
-          "heroes_of_the_high_court:spell:pierce_facade",
-          "heroes_of_the_high_court:spell:reveal_emotions",
-          "heroes_of_the_high_court:spell:shroud_of_innocuity",
-          "heroes_of_the_high_court:spell:speechreader_s_sight"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hothc_spells.lst"
       ],
-      "held": 0,
+      "held": 10,
       "pcgen": 10
     },
     "template": {
@@ -289,8 +88,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 39,
-    "records_redacted": 19,
+    "records_processed": 231,
+    "records_redacted": 29,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -364,9 +163,62 @@
         "file": "hothc_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 84,
+        "code": "HOTHC"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 94
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 94
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 94
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 94,
+        "code": "HOTHC"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 94
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 90
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 72,
+        "variant": "HeroesOfTheHighCourt"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 72
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 72
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 72
       }
     ],
     "ingest_diagnostic_book": [
@@ -463,23 +315,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id heroes_of_the_high_court --pcgen-path pathfinder/paizo/player_companion/heroes_of_the_high_court (after the join's generators), then check",
-      "what": "class_feature: 143 unit(s) not made in the lane",
-      "where": "data/corpus/heroes_of_the_high_court/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id heroes_of_the_high_court --pcgen-path pathfinder/paizo/player_companion/heroes_of_the_high_court (after the join's generators), then check",
-      "what": "equipment: 19 unit(s) not made in the lane",
-      "where": "data/corpus/heroes_of_the_high_court/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id heroes_of_the_high_court --pcgen-path pathfinder/paizo/player_companion/heroes_of_the_high_court (after the join's generators), then check",
-      "what": "feat: 22 unit(s) not made in the lane",
+      "what": "feat: 2 unit(s) not made in the lane",
       "where": "data/corpus/heroes_of_the_high_court/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id heroes_of_the_high_court --pcgen-path pathfinder/paizo/player_companion/heroes_of_the_high_court (after the join's generators), then check",
-      "what": "spell: 10 unit(s) not made in the lane",
-      "where": "data/corpus/heroes_of_the_high_court/spell/"
     }
   ]
 }

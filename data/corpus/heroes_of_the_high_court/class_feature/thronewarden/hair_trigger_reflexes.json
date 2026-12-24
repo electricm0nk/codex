@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Thronewarden ~ Hair-Trigger Reflexes",
+    "name": "Hair-Trigger Reflexes",
+    "class": "Gunslinger",
+    "description": "As long as she has at least 1 grit point, a thronewarden can act in a surprise round even if she doesn’t notice her enemies, though she remains flat-footed until she acts. In addition, she gains a +%1 bonus on initiative checks.|(2+GunslingerLVL)/4 She can spend 1 grit point to take both a standard action and a move action (or a full-round action) during the surprise round.|PRECLASS:1,Gunslinger=10",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Thronewarden ~ Hair-Trigger Reflexes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gunslinger Class Feature.ThronewardenClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "As long as she has at least 1 grit point, a thronewarden can act in a surprise round even if she doesn’t notice her enemies, though she remains flat-footed until she acts. In addition, she gains a +%1 bonus on initiative checks.|(2+GunslingerLVL)/4"
+      },
+      {
+        "key": "DESC",
+        "value": "She can spend 1 grit point to take both a standard action and a move action (or a full-round action) during the surprise round.|PRECLASS:1,Gunslinger=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|(2+GunslingerLVL)/4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 65,
+    "record_key": "Thronewarden ~ Hair-Trigger Reflexes"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

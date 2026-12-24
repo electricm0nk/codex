@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Qabarat Outrider ~ Mindlink",
+    "name": "Mindlink",
+    "class": "Cavalier",
+    "description": "At 5th level, a Qabarat Outrider's innate telepathy develops into a mindlink, allowing contact between himself and his allies and companions. As long as the Qabarat Outrider is conscious, all allies within range of his limited telepathy racial ability (30 feet for most Qabarat Outriders) receive a +2 morale bonus on saving throws against charm and compulsion effects and a +1 morale bonus on attack rolls made while flanking. At 10th level and every 5 levels thereafter, these bonuses increase by 1. This ability replaces banner.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Qabarat Outrider ~ Mindlink"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Feature.CavalierClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "At 5th level, a Qabarat Outrider's innate telepathy develops into a mindlink, allowing contact between himself and his allies and companions. As long as the Qabarat Outrider is conscious, all allies within range of his limited telepathy racial ability (30 feet for most Qabarat Outriders) receive a +2 morale bonus on saving throws against charm and compulsion effects and a +1 morale bonus on attack rolls made while flanking. At 10th level and every 5 levels thereafter, these bonuses increase by 1. This ability replaces banner."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_class.lst",
+    "sha256": "c0c809bf58d3c77d6e2f43c0421b45ac586e89ad97a6d78b0fb1f567bb1b0aa6",
+    "line": 29,
+    "record_key": "Qabarat Outrider ~ Mindlink"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

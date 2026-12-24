@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Galvanic Saboteur ~ Static Strike",
+    "name": "Static Strike",
+    "class": "Ranger",
+    "description": "The galvanic saboteur has gathered enough parts and scrap from his constructed enemies that he can infuse some of his attacks with a bit of their alien energy. Once|!PRECLASS:1,Ranger=14 Twice|PRECLASS:1,Ranger=14|!PRECLASS:1,Ranger=20 Three times|PRECLASS:1,Ranger=20 per day as a standard action, the ranger can make a static strike as a melee attack at his full base attack bonus. If the attack hits, it deals an additional 1d6 points of electricity damage and the ranger can make an additional attack at his full base attack bonus against a foe that is adjacent to the previous foe and still within his reach, as if he had Cleave, except he doesn't take a -2 penalty to his AC and the second attack deals an additional 2d6 points of electricity damage. The ranger can continue to make attacks against adjacent creatures, as if he had Greater Cleave, with each hit increasing the amount of electricity damage dealt to the next foe in line.|PRECLASS:1,Ranger=12",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Galvanic Saboteur ~ Static Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger Class Features.GalvanicSaboteurClassFeatures.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The galvanic saboteur has gathered enough parts and scrap from his constructed enemies that he can infuse some of his attacks with a bit of their alien energy."
+      },
+      {
+        "key": "DESC",
+        "value": " Once|!PRECLASS:1,Ranger=14"
+      },
+      {
+        "key": "DESC",
+        "value": " Twice|PRECLASS:1,Ranger=14|!PRECLASS:1,Ranger=20"
+      },
+      {
+        "key": "DESC",
+        "value": " Three times|PRECLASS:1,Ranger=20"
+      },
+      {
+        "key": "DESC",
+        "value": "per day as a standard action, the ranger can make a static strike as a melee attack at his full base attack bonus. If the attack hits, it deals an additional 1d6 points of electricity damage and the ranger can make an additional attack at his full base attack bonus against a foe that is adjacent to the previous foe and still within his reach, as if he had Cleave, except he doesn't take a -2 penalty to his AC and the second attack deals an additional 2d6 points of electricity damage."
+      },
+      {
+        "key": "DESC",
+        "value": " The ranger can continue to make attacks against adjacent creatures, as if he had Greater Cleave, with each hit increasing the amount of electricity damage dealt to the next foe in line.|PRECLASS:1,Ranger=12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 69,
+    "record_key": "Galvanic Saboteur ~ Static Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

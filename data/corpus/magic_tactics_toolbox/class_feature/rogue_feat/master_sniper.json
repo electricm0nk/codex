@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Rogue Feat ~ Master Sniper",
+    "name": "Master Sniper",
+    "class": "Rogue Feat",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rogue Feat ~ Master Sniper"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Master Sniper"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/support/magtt_abilities_class_dtt.lst",
+    "sha256": "6be72f625537654a32713cd7374987c81f1e610203bf05a20c524e143c6fa476",
+    "line": 6,
+    "record_key": "Rogue Feat ~ Master Sniper"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

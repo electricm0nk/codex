@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Greater Elemental Focus ~ Acid",
+    "name": "Greater Elemental Focus ~ Acid",
+    "class": "Greater Elemental Focus",
+    "description": "Your connection with your chosen element deepens. When casting spells with the Acid descriptor you are now considered to possess the Greater Spell Focus feat.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Elemental Focus"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.GrtElementalFocus"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Elemental Focus,Elemental Focus ~ Acid"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Elemental Focus,TYPE.GrtElementalFocus],[PREABILITY:1,CATEGORY=Elemental Focus,Greater Elemental Focus ~ Acid]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your connection with your chosen element deepens. When casting spells with the Acid descriptor you are now considered to possess the Greater Spell Focus feat."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Greater Elemental Focus ~ Acid Output"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|DESCRIPTOR.Acid|2|TYPE=SpellFocus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_abilities_class.lst",
+    "sha256": "1bcab8f2aee3178a3301a2efe266c5b7624773c3184cb03b1f518f44278a8ea8",
+    "line": 26,
+    "record_key": "Greater Elemental Focus ~ Acid"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

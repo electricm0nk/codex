@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "First World Minstrel ~ Echoes of the First World",
+    "name": "Echoes of the First World",
+    "class": "Bard",
+    "description": "A First World minstrel can use his performance to infuse himself or a single willing ally within 30 feet with the strange magic of the First World, granting the target one of the special abilities from the fey creature template (see Pathfinder RPG Bestiary 3 116) other than change shape for 1 round. For every 3 levels beyond 1st the First World minstrel has, he can target one additional ally or add an additional special ability to one of his targets. This is a polymorph effect that relies on audible components.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "First World Minstrel ~ Echoes of the First World"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Features.FirstWorldMinstrelClassFeatures.SpecialQuality.Supernatural.BardicPerformance.Bardic Performance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "A First World minstrel can use his performance to infuse himself or a single willing ally within 30 feet with the strange magic of the First World, granting the target one of the special abilities from the fey creature template (see Pathfinder RPG Bestiary 3 116) other than change shape for 1 round. For every 3 levels beyond 1st the First World minstrel has, he can target one additional ally or add an additional special ability to one of his targets. This is a polymorph effect that relies on audible components."
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Bardic Performance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 64,
+    "record_key": "First World Minstrel ~ Echoes of the First World"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

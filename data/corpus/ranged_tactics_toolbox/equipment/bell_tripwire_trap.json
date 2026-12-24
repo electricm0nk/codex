@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 2.0,
+    "description": "Type mechanical; Perception DC 20; Disable Device DC 20; Trigger touch; Reset manual; Effect bell rings (Perception DC 0 to hear)",
+    "key": "Bell Tripwire Trap",
+    "name": "Bell Tripwire Trap",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "SPROP",
+        "value": "Type mechanical; Perception DC 20; Disable Device DC 20; Trigger touch; Reset manual; Effect bell rings (Perception DC 0 to hear)"
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_equip_general.lst",
+    "record_key": "Bell Tripwire Trap",
+    "sha256": "22ab4e3d75906b48bd11b3cd555573c670de921f8de76d200b83490a8df76aa0"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

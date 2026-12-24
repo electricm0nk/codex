@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Firebrand ~ Scorched Earth",
+    "name": "Scorched Earth",
+    "class": "Gunslinger",
+    "description": "The firebrand knows how to make dragon's breath burn white-hot. The fire damage of the first dragon's breath cartridge fired by the firebrand each round increases by %1d6|min(5,GunslingerLVL/4)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Firebrand ~ Scorched Earth"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gunslinger Class Features.FirebrandClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The firebrand knows how to make dragon's breath burn white-hot. The fire damage of the first dragon's breath cartridge fired by the firebrand each round increases by %1d6|min(5,GunslingerLVL/4)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 118,
+    "record_key": "Firebrand ~ Scorched Earth"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

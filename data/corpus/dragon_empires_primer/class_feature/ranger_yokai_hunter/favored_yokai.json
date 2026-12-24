@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Ranger Yokai Hunter ~ Favored Yokai",
+    "name": "Favored Yokai",
+    "class": "Ranger Yokai Hunter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger Yokai Hunter ~ Favored Yokai"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Internal.ClassFeatures"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FavoredBase|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RangerFavoredEnemyLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RangerFavoredEnemyCount|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FavoredYokaiIdentifyBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Favored Yokai|RangerFavoredEnemyCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredBase|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerFavoredEnemyCount|RangerFavoredEnemyLVL/5+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredYokaiIdentifyBonus|RangerFavoredEnemyLVL+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 40,
+    "record_key": "Ranger Yokai Hunter ~ Favored Yokai"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

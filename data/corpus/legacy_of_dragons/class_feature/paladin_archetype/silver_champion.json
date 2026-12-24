@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Paladin Archetype ~ Silver Champion",
+    "name": "Silver Champion",
+    "class": "Paladin Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Paladin Archetype ~ Silver Champion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.PaladinArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Paladin=1"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Apsu"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Paladin Archetype ~ Silver Champion],[!PREFACT:1,ABILITIES,Paladin_Archetype_DivineBond=True,Paladin_Archetype_ChannelPositiveEnergy=True,Paladin_Archetype_AuraOfJustice=True,Paladin_Archetype_AuraOfRighteousness=True,Paladin_Archetype_Mercy6=True,Paladin_Archetype_Mercy12=True,Paladin_Archetype_Mercy18=True]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Silver Champion ~ Drake Mount|PRECLASS:1,Paladin=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Silver Champion ~ Dragon Magic|PRECLASS:1,Paladin=4"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_DivineBond|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_ChannelPositiveEnergy|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_AuraOfJustice|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_AuraOfRighteousness|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_Mercy6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_Mercy12|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_Mercy18|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_CF_DivineBond|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_CF_ChannelPositiveEnergy|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_CF_AuraOfJustice|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_CF_AuraOfRighteousness|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_CF_Mercy6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_CF_Mercy12|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_CF_Mercy18|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 317,
+    "record_key": "Paladin Archetype ~ Silver Champion"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

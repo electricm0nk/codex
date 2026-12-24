@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Streets Mystery ~ Shroud of the City",
+    "name": "Shroud of the City",
+    "class": "Oracle",
+    "description": "You can melt into the streets and alleys. You can cast veil once |!PRECLASS:1,Oracle=7 twice |PRECLASS:1,Oracle=7|!PRECLASS:1,Oracle=15 three times |PRECLASS:1,Oracle=15 per day, but can affect only yourself and %1 willing allies within 30 feet. You can make the targets appear only as typical members of a settlement with which you are familiar, and can't match the appearance of specific creatures.|OracleLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Streets Mystery ~ Shroud of the City"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.StreetsRevelation.SpellLike.PerDayOracleRevelation"
+      },
+      {
+        "key": "DESC",
+        "value": "You can melt into the streets and alleys. You can cast veil"
+      },
+      {
+        "key": "DESC",
+        "value": "once |!PRECLASS:1,Oracle=7"
+      },
+      {
+        "key": "DESC",
+        "value": "twice |PRECLASS:1,Oracle=7|!PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "DESC",
+        "value": "three times |PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "DESC",
+        "value": " per day, but can affect only yourself and %1 willing allies within 30 feet. You can make the targets appear only as typical members of a settlement with which you are familiar, and can't match the appearance of specific creatures.|OracleLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 136,
+    "record_key": "Streets Mystery ~ Shroud of the City"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

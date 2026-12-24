@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Samurai Archetype ~ Sovereign Blade",
+    "name": "Sovereign Blade",
+    "class": "Samurai Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Samurai Archetype ~ Sovereign Blade"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SamuraiArchetype"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LN,NG,CN,NE,TN"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Samurai=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Samurai Archetype ~ Sovereign Blade],[!PREFACT:1,ABILITIES,Samurai_Archetype_Mount=True,Samurai_Archetype_MountedArcher=True,Samurai_Archetype_BonusFeats=True]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sovereign Blade ~ Alignment|PRECLASS:1,Samurai=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sovereign Blade ~ Dogmatic Denial|PRECLASS:1,Samurai=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sovereign Blade ~ Golden Armor|PRECLASS:1,Samurai=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sovereign Blade ~ Sovereign Breath|PRECLASS:1,Samurai=6"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_Mount|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_MountedArcher|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_BonusFeats|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_Mount|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_MountedArcher|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_BonusFeats|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 334,
+    "record_key": "Samurai Archetype ~ Sovereign Blade"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:39Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Dream Eater ~ Psychic Assault",
+    "delivery": "Supernatural",
+    "description": "As a swift action, a dream eater can imbue any melee attack he makes with a psychic assault, infusing the mind of the creature struck with hideous nightmare visions and hallucinations. The magnitude of the effect depends on how many psychic points the dream eater spends in the assault. By expending 1 point, the dream eater can cause the victim to become dazzled for 1d6 rounds. By expending 3 points, he can make a victim become staggered for 1d6 rounds. By expending 5 points, he can make the victim nauseated for 1d6 rounds. By expending 7 points, he can make the victim confused for 1d6 rounds. And by expending 9 points, he can stun the victim for 1d6 rounds. The victim can resist the psychic assault entirely by making a Will saving throw (DC %1).",
+    "description_variables": [
+      "10+HD/2+CHA"
+    ],
+    "facet": "SpecialAttack",
+    "key": "dungeons_of_golarion:monster_ability:dream_eater_psychic_assault",
+    "name": "Psychic Assault",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.42",
+    "traits": [
+      "DreamEater"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_abilities_race.lst",
+    "sha256": "950304a9a7e5ad36e13c2a01f9a026bdddda1e67dc19d50b5aecd06e984a41e7",
+    "line": 9,
+    "record_key": "Dream Eater ~ Psychic Assault"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

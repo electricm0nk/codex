@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_arms_armor_lst_26)",
+    "category": "ArmsArmor",
+    "name": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_arms_armor_lst_26)",
+    "cost_gp": 625.0,
+    "weight_lbs": 10.0,
+    "description": "[redacted PI]"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_arms_armor.lst",
+    "sha256": "e003c82c4add1666cb301d529997d1a74a217e3f22a0b6fc43dd99552036c32b",
+    "line": 26,
+    "record_key": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_arms_armor_lst_26)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "merchants_manifest:mmf_equip_arms_armor.lst:26"
+  }
+}

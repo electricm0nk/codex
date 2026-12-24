@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Ascetic Strike",
+    "category": "Combat",
+    "name": "Ascetic Strike",
+    "description": "Your weapon strikes deal more damage than usual. You can use the unarmed strike damage of a monk 4 levels lower than your character level (minimum 1st) instead of the base damage for the chosen weapon. Ascetic Strike functions in all other ways as the brawler's close weapon masteryACG class feature. In addition, you ignore the still mind class feature prerequisite for the Monastic LegacyUC feat.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Ascetic Form,Ascetic Style",
+      "PREABILITY:1,CATEGORY=FEAT,Weapon Focus",
+      "PREMULT:1,[PRETOTALAB:7],[PRECLASS:1,Monk=7]",
+      "PRETEXT:Prerequisites: Ascetic Form; Ascetic Style; Weapon Focus with the chosen weapon; base attack bonus +7 or monk level 7th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 44,
+    "record_key": "Ascetic Strike"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

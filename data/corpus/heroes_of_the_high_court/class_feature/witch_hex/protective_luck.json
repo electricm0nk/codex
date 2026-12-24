@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Witch Hex ~ Protective Luck",
+    "name": "Protective Luck",
+    "class": "Witch",
+    "description": "DC %1 |WitchHexDC_ProtectiveLuck The witch can cause fate to twist so that it benefits a creature within 30 feet for %1 rounds. Whenever that creature is targeted by an effect that requires an attack roll, including weapon attacks, the attacker must roll twice and take the worse result. A witch cannot use this ability on herself. Hexes that affect the fortune hex, such as cackle, also affect protective luck.|1+(WitchHexAbilityLVL>=8)+(WitchHexAbilityLVL>=16)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Hex ~ Protective Luck"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.Supernatural.WitchHex.MinorHex"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "WitchHexAbilityLVL,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_ProtectiveLuck|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_ProtectiveLuck"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch can cause fate to twist so that it benefits a creature within 30 feet for %1 rounds. Whenever that creature is targeted by an effect that requires an attack roll, including weapon attacks, the attacker must roll twice and take the worse result. A witch cannot use this ability on herself. Hexes that affect the fortune hex, such as cackle, also affect protective luck.|1+(WitchHexAbilityLVL>=8)+(WitchHexAbilityLVL>=16)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_ProtectiveLuck|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_ProtectiveLuck|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Protective Luck)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 209,
+    "record_key": "Witch Hex ~ Protective Luck"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:56Z",
+  "data": {
+    "ability_keys": [
+      "second_darkness_ap18:monster_ability:metalmorph",
+      "second_darkness_ap18:monster_ability:stone_curse",
+      "second_darkness_ap18:monster_ability:stone_glide"
+    ],
+    "challenge_rating": "7",
+    "corpus_key": "Shaitan",
+    "external_ability_refs": [
+      "Immunity To Electricity"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "second_darkness_ap18:monster:shaitan",
+    "monster_class": "Outsider (Fort/Ref):9",
+    "name": "Shaitan",
+    "natural_attacks": [
+      {
+        "damage_dice": "2d6",
+        "name": "Slam"
+      }
+    ],
+    "race_subtype": "Earth|Extraplanar",
+    "race_type": "Outsider",
+    "size": "L",
+    "source_page": "p.86",
+    "speeds": [
+      {
+        "feet": 20,
+        "mode": "Walk"
+      },
+      {
+        "feet": 60,
+        "mode": "Burrow"
+      },
+      {
+        "feet": 20,
+        "mode": "Climb"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 16
+      },
+      {
+        "ability": "DEX",
+        "amount": 2
+      },
+      {
+        "ability": "CON",
+        "amount": 4
+      },
+      {
+        "ability": "INT",
+        "amount": 4
+      },
+      {
+        "ability": "WIS",
+        "amount": 4
+      },
+      {
+        "ability": "CHA",
+        "amount": 4
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap18/ap18_races.lst",
+    "sha256": "5cc8709fc5eca5cc4da230003b7d95f382b7f515cd08864b0e3dd2bd72a66b82",
+    "line": 7,
+    "record_key": "Shaitan"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:spells"
+  ]
+}

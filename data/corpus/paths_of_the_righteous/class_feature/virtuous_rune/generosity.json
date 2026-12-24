@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Virtuous Rune ~ Generosity",
+    "name": "Generosity",
+    "class": "Virtuous Rune",
+    "description": "When using the aid another action, the runeguard can draw upon the rune of generosity and expend a prepared spell or spell slot as an immediate action to grant an ally an insight bonus on attack rolls, on skill checks, or to Armor Class equal to the level of spell expended. The bonus persists for a number of rounds equal to the runeguard’s class level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Virtuous Rune ~ Generosity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VirtuousRune.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "When using the aid another action, the runeguard can draw upon the rune of generosity and expend a prepared spell or spell slot as an immediate action to grant an ally an insight bonus on attack rolls, on skill checks, or to Armor Class equal to the level of spell expended. The bonus persists for a number of rounds equal to the runeguard’s class level."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ism.lst",
+    "sha256": "64a75dac80154fb6c198c1941bb3a32e39cd420fd67e8f396c3e5390eed0b3c3",
+    "line": 14,
+    "record_key": "Virtuous Rune ~ Generosity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

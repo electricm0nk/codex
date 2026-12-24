@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Nanite Bloodline ~ Distributed Body",
+    "name": "Distributed Body",
+    "class": "Sorcerer",
+    "description": "Anytime you are struck by a critical hit or a sneak attack, there is a 25%% chance that your nanites scatter and reincorporate around the attack, negating the extra damage and causing the attack to deal damage as normal instead.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nanite Bloodline ~ Distributed Body"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Nanite Bloodline ~ Power LVL 15.Sorcerer Bloodline Power.SpecialQuality.Extraordinary.Defensive"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Nanite"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Nanite_BloodlineProgressionLVL,15"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Nanite_BloodlinePower15LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Anytime you are struck by a critical hit or a sneak attack, there is a 25%% chance that your nanites scatter and reincorporate around the attack, negating the extra damage and causing the attack to deal damage as normal instead."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(25%% chance to negate critical or sneak attack)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|25%% chance to negate critical or sneak attack."
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|NaniteBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 110,
+    "record_key": "Nanite Bloodline ~ Distributed Body"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

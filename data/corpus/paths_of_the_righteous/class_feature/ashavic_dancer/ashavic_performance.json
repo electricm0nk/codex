@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Ashavic Dancer ~ Ashavic Performance",
+    "name": "Ashavic Performance",
+    "class": "Ashavic Dancer",
+    "description": "An Ashavic dancer can use Perform (dance) to create magical effects, as per the bardic performance bard class feature, for %1 rounds per day. He can also use rounds of bardic performance gained from bard levels to perform Ashavic performances, and vice versa.|AshavicDancerLVL*2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ashavic Dancer ~ Ashavic Performance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Ashavic Dancer Class Feature.SpecialQuality.Supernatural.BardicPerformance.Bardic Performance"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AshavicPerformanceDuration|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "DESC",
+        "value": "An Ashavic dancer can use Perform (dance) to create magical effects, as per the bardic performance bard class feature, for %1 rounds per day. He can also use rounds of bardic performance gained from bard levels to perform Ashavic performances, and vice versa.|AshavicDancerLVL*2"
+      },
+      {
+        "key": "DESC",
+        "value": "Starting an Ashavic performance is a move action, but it can be maintained each round as a free action. If the Ashavic dancer has bardic performance, he can also start bardic performances as a move action instead of a standard action even if he does not have sufficient bard levels to do so. |PREVARLT:AshavicDancerLVL,7"
+      },
+      {
+        "key": "DESC",
+        "value": "An Ashavic dancer can start an Ashavic performance or a bardic performance as a swift action, but it can be maintained each round as a free action.|PREVARGTEQ:AshavicDancerLVL,7"
+      },
+      {
+        "key": "DESC",
+        "value": "The performance cannot be disrupted, but ends immediately if the dancer is killed, paralyzed, stunned, knocked unconscious, or otherwise prevented from taking a free action to maintain it each round. The performance counts as a bardic performance for the purpose of determining how many performances the dancer can have in effect at one time. The performance has visual components but not audible components. The save DC against an Ashavic dancer's performance is %1.|10+AshavicDancerLVL+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AshavicPerformanceDuration|AshavicDancerLVL*2"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|AshavicPerformanceDuration"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Rounds per days"
+      },
+      {
+        "key": "ASPECT",
+        "value": "MasterAbility|Ashavic Performance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 7,
+    "record_key": "Ashavic Dancer ~ Ashavic Performance"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

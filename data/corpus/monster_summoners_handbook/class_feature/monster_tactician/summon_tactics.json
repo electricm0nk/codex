@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Monster Tactician ~ Summon Tactics",
+    "name": "Summon Tactics",
+    "class": "Inquisitor",
+    "description": "Every time a monster tactician casts a summoning spell, she can choose any one teamwork feat she knows. All creatures summoned by the spell are treated as if they had the chosen feat for all purposes, without needing to meet any prerequisites.|!PRECLASS:1,Inquisitor=8 she can choose any two teamwork feats she knows. All creatures summoned by the spell are treated as if they had the chosen feats for all purposes, without needing to meet any prerequisites. She cannot choose the same feat twice.|PRECLASS:1,Inquisitor=8|!PRECLASS:1,Inquisitor=16 she can choose any three teamwork feats she knows. All creatures summoned by the spell are treated as if they had the chosen feats for all purposes, without needing to meet any prerequisites. She cannot choose the same feat twice.|PRECLASS:1,Inquisitor=16|!PRECLASS:1,Inquisitor=20 all creatures summoned by the spell are treated as if they knew all of the monster tactician's teamwork feats.|PRECLASS:1,Inquisitor=20",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Monster Tactician ~ Summon Tactics"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Features.MonsterTacticianClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Every time a monster tactician casts a summoning spell,"
+      },
+      {
+        "key": "DESC",
+        "value": "she can choose any one teamwork feat she knows. All creatures summoned by the spell are treated as if they had the chosen feat for all purposes, without needing to meet any prerequisites.|!PRECLASS:1,Inquisitor=8"
+      },
+      {
+        "key": "DESC",
+        "value": "she can choose any two teamwork feats she knows. All creatures summoned by the spell are treated as if they had the chosen feats for all purposes, without needing to meet any prerequisites. She cannot choose the same feat twice.|PRECLASS:1,Inquisitor=8|!PRECLASS:1,Inquisitor=16"
+      },
+      {
+        "key": "DESC",
+        "value": "she can choose any three teamwork feats she knows. All creatures summoned by the spell are treated as if they had the chosen feats for all purposes, without needing to meet any prerequisites. She cannot choose the same feat twice.|PRECLASS:1,Inquisitor=16|!PRECLASS:1,Inquisitor=20"
+      },
+      {
+        "key": "DESC",
+        "value": "all creatures summoned by the spell are treated as if they knew all of the monster tactician's teamwork feats.|PRECLASS:1,Inquisitor=20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+    "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+    "line": 67,
+    "record_key": "Monster Tactician ~ Summon Tactics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

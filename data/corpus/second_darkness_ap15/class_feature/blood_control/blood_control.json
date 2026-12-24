@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Blood Control",
+    "name": "Blood Control",
+    "class": null,
+    "description": "You gain precise control over the movement of blood within your body (%1 points/round)|BloodControlBonus",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.ModifyAC"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BloodControlBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain precise control over the movement of blood within your body (%1 points/round)|BloodControlBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_abilities_class.lst",
+    "sha256": "790bd21fb156c63390030046fbacc98da232988b545dff2b9c0b75d33c4b73ad",
+    "line": 15,
+    "record_key": "Blood Control"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

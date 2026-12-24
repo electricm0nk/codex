@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Whimsy Mystery ~ Assumed Form",
+    "name": "Assumed Form",
+    "class": "Oracle",
+    "description": "You can change your appearance at will, as disguise self with a caster level equal to your oracle level. You can instead physically transform, as alter self.|PRECLASS:1,Oracle=7 This ability lasts until you dismiss it or use it again, allowing you to keep it active while you sleep.|PRECLASS:1,Oracle=11",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Whimsy Mystery ~ Assumed Form"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WhimsyRevelation.SpellLike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "You can change your appearance at will, as disguise self with a caster level equal to your oracle level."
+      },
+      {
+        "key": "DESC",
+        "value": "You can instead physically transform, as alter self.|PRECLASS:1,Oracle=7"
+      },
+      {
+        "key": "DESC",
+        "value": "This ability lasts until you dismiss it or use it again, allowing you to keep it active while you sleep.|PRECLASS:1,Oracle=11"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=OracleLVL|Disguise Self"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=OracleLVL|Alter Self|PRECLASS:1,Oracle=7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_class_ui.lst",
+    "sha256": "eef7995062c8cb83a69d9c61e77a466beaf245bece77a00525ba279f0a85e3da",
+    "line": 10,
+    "record_key": "Whimsy Mystery ~ Assumed Form"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Seducer ~ Garden of Delight",
+    "name": "Garden of Delight",
+    "class": "Witch",
+    "description": "The seducer can create a magical bower once per day. This functions as tiny hut with a caster level equal to the seducer's witch level, but the interior is a lush garden. Those who rest for 8 hours within the garden heal at twice the usual rate. In addition, any creature engaging in willing sexual relations with the seducer in this garden gains a +2 morale bonus on saving throws for the next 24 hours. This bonus does not apply on saving throws against the seducer's spells or abilities.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Seducer ~ Garden of Delight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Features.SeducerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "The seducer can create a magical bower once per day. This functions as tiny hut with a caster level equal to the seducer's witch level, but the interior is a lush garden. Those who rest for 8 hours within the garden heal at twice the usual rate. In addition, any creature engaging in willing sexual relations with the seducer in this garden gains a +2 morale bonus on saving throws for the next 24 hours. This bonus does not apply on saving throws against the seducer's spells or abilities."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 300,
+    "record_key": "Seducer ~ Garden of Delight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

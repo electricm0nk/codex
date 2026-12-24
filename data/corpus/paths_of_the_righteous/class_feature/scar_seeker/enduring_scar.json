@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Scar Seeker ~ Enduring Scar",
+    "name": "Enduring Scar",
+    "class": "Scar Seeker",
+    "description": "As a scar seeker gains levels, he accumulates scars of supernatural significance. He can activate his enduring scars abilities in any combination %1 times per day. At 1st level and every 2 class levels thereafter, the scar seeker awakens a new enduring scar.|ScarSeekerLVL/2+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scar Seeker ~ Enduring Scar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Scar Seeker Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "As a scar seeker gains levels, he accumulates scars of supernatural significance. He can activate his enduring scars abilities in any combination %1 times per day. At 1st level and every 2 class levels thereafter, the scar seeker awakens a new enduring scar.|ScarSeekerLVL/2+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Enduring Scar Choice|(1+ScarSeekerLVL)/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 182,
+    "record_key": "Scar Seeker ~ Enduring Scar"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

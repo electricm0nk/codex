@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Sphere Singer ~ Tapestry Traveler",
+    "name": "Tapestry Traveler",
+    "class": "Sphere Singer",
+    "description": "The sphere singer transcends mortality like a butterfly emerging from its chrysalis, her essence infused with stardust and unearthly energies. Her type changes to fey, and she grows large butterfly wings, gaining a fly speed of 50 feet (good). In addition, she becomes immune to cold and gains the no breath universal monster ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sphere Singer ~ Tapestry Traveler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Sphere Singer Class Feature.SpecialQuality.Extraordinary.SpellLike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "The sphere singer transcends mortality like a butterfly emerging from its chrysalis, her essence infused with stardust and unearthly energies. Her type changes to fey, and she grows large butterfly wings, gaining a fly speed of 50 feet (good). In addition, she becomes immune to cold and gains the no breath universal monster ability."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Tapestry Traveler"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_oa_ui.lst",
+    "sha256": "eab2b1bf160a41a86ad1bba928d1c0bb209a6e4178d83ac4c9faef8cb6906f86",
+    "line": 11,
+    "record_key": "Sphere Singer ~ Tapestry Traveler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

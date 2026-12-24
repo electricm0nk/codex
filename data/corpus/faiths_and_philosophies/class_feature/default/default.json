@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Default",
+    "name": "Default",
+    "class": null,
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "DruidBadlandsAllowed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DruidCrocodileAllowed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DruidPantherAllowed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DruidVultureAllowed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DruidBadlandsAllowed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DruidCrocodileAllowed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DruidPantherAllowed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DruidVultureAllowed|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 39,
+    "record_key": "Default"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

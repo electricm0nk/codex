@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Winter Witch ~ Winter Hex",
+    "name": "Winter Hex",
+    "class": "Winter Witch",
+    "description": "Starting at 5th level, whenever a winter witch can choose a major hex, she must choose from the following hexes: ice tombUM, hoarfrostUM, numbing chill (see below). Once the winter witch has selected all three winter hexes, she may thereafter choose any other hex she meets the prerequisites for.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Winter Witch ~ Winter Hex"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WinterWitchClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Starting at 5th level, whenever a winter witch can choose a major hex, she must choose from the following hexes: ice tombUM, hoarfrostUM, numbing chill (see below). Once the winter witch has selected all three winter hexes, she may thereafter choose any other hex she meets the prerequisites for."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/players_guide/rowpg_abilities_class.lst",
+    "sha256": "35de243179ae1e400fb7e541d1a04aaae611580cfbb587df79a0c3491afb5403",
+    "line": 63,
+    "record_key": "Winter Witch ~ Winter Hex"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

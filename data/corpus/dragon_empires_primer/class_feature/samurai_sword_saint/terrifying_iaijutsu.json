@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Samurai Sword Saint ~ Terrifying Iaijutsu",
+    "name": "Terrifying Iaijutsu",
+    "class": "Samurai Sword Saint",
+    "description": "Your iaijutsu strike devastates the morale of foes that witness it. When you successfully hit with an iaijutsu strike, all foes within 30 feet must succeed at a Will save (DC %1) or become shaken for 1d4+1 rounds. This ability replaces banner.|SwordSaintTerrifyingIaijutsuSave",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Samurai Sword Saint ~ Terrifying Iaijutsu"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.SamuraiBanner"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SwordSaintTerrifyingIaijutsuSave|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your iaijutsu strike devastates the morale of foes that witness it. When you successfully hit with an iaijutsu strike, all foes within 30 feet must succeed at a Will save (DC %1) or become shaken for 1d4+1 rounds. This ability replaces banner.|SwordSaintTerrifyingIaijutsuSave"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SwordSaintTerrifyingIaijutsuSave|10+(SamuraiLVL/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 29,
+    "record_key": "Samurai Sword Saint ~ Terrifying Iaijutsu"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

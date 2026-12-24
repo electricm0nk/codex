@@ -4,41 +4,11 @@
   "id": "people_of_the_stars",
   "kinds": {
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "people_of_the_stars:class_feature:bow_nomad_agile_maneuvers",
-          "people_of_the_stars:class_feature:bow_nomad_combat_style",
-          "people_of_the_stars:class_feature:bow_nomad_focused_fire",
-          "people_of_the_stars:class_feature:bow_nomad_trick_shot",
-          "people_of_the_stars:class_feature:bow_nomad_twin_bows",
-          "people_of_the_stars:class_feature:cavalier_archetype_qabarat_outrider",
-          "people_of_the_stars:class_feature:dark_tapestry_subdomain_it_came_from_beyond",
-          "people_of_the_stars:class_feature:draconic_bloodline_choice_lunar",
-          "people_of_the_stars:class_feature:draconic_bloodline_choice_solar",
-          "people_of_the_stars:class_feature:draconic_bloodline_choice_time",
-          "people_of_the_stars:class_feature:draconic_bloodline_choice_void",
-          "people_of_the_stars:class_feature:draconic_bloodline_choice_vortex",
-          "people_of_the_stars:class_feature:druid_archetype_season_keeper",
-          "people_of_the_stars:class_feature:qabarat_outrider_armor_proficiency",
-          "people_of_the_stars:class_feature:qabarat_outrider_combat_expertise",
-          "people_of_the_stars:class_feature:qabarat_outrider_maneuver_tactics",
-          "people_of_the_stars:class_feature:qabarat_outrider_mindlink",
-          "people_of_the_stars:class_feature:qabarat_outrider_mindlink_pulse",
-          "people_of_the_stars:class_feature:ranger_archetype_bow_nomad",
-          "people_of_the_stars:class_feature:season_keeper_nature_bond",
-          "people_of_the_stars:class_feature:season_keeper_seasonal_spirits",
-          "people_of_the_stars:class_feature:season_keeper_wild_shape",
-          "people_of_the_stars:class_feature:stars_subdomain_the_stars_are_right",
-          "people_of_the_stars:class_feature:trick_shot_deflecting_arrow",
-          "people_of_the_stars:class_feature:trick_shot_exploit_the_gap",
-          "people_of_the_stars:class_feature:trick_shot_hampering_strike",
-          "people_of_the_stars:class_feature:trick_shot_pinning_strike"
-        ]
-      },
+      "excluded": {},
       "files": [
         "pots_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 27,
       "pcgen": 27
     },
     "deity": {
@@ -58,67 +28,27 @@
       "pcgen": 2
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "people_of_the_stars:equipment:anchoring_balloon",
-          "people_of_the_stars:equipment:astrologer_s_telescope",
-          "people_of_the_stars:equipment:compressed_air",
-          "people_of_the_stars:equipment:cosmogram",
-          "people_of_the_stars:equipment:harvesting_lens",
-          "people_of_the_stars:equipment:kasatha_spinal_sword",
-          "people_of_the_stars:equipment:leg_stabilizers",
-          "people_of_the_stars:equipment:lens_of_starsight",
-          "people_of_the_stars:equipment:ointment_of_void_sealing",
-          "people_of_the_stars:equipment:orrery_calculating_grand",
-          "people_of_the_stars:equipment:orrery_calculating_standard",
-          "people_of_the_stars:equipment:orrery_calculating_tellurium",
-          "people_of_the_stars:equipment:orrery_grand",
-          "people_of_the_stars:equipment:orrery_standard",
-          "people_of_the_stars:equipment:orrery_tellurium",
-          "people_of_the_stars:equipment:rations_space_day",
-          "people_of_the_stars:equipment:telescope_x10",
-          "people_of_the_stars:equipment:telescope_x250",
-          "people_of_the_stars:equipment:telescope_x50",
-          "people_of_the_stars:equipment:traveler_s_pocket_watch",
-          "people_of_the_stars:equipment:traveler_s_translator",
-          "people_of_the_stars:equipment:wayfinder_of_the_stars"
-        ]
-      },
+      "excluded": {},
       "files": [
         "pots_equip.lst"
       ],
-      "held": 0,
+      "held": 22,
       "pcgen": 22
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "people_of_the_stars:feat:astrological_timing",
-          "people_of_the_stars:feat:celestial_guidance",
-          "people_of_the_stars:feat:empathy",
-          "people_of_the_stars:feat:extra_surge",
-          "people_of_the_stars:feat:nanite_disruption",
-          "people_of_the_stars:feat:rapid_recovery",
-          "people_of_the_stars:feat:rapid_repair"
-        ]
-      },
+      "excluded": {},
       "files": [
         "pots_abilities_feat.lst"
       ],
-      "held": 0,
+      "held": 7,
       "pcgen": 7
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "people_of_the_stars:monster_ability:dark_tapestry_subdomain_it_came_from_beyond",
-          "people_of_the_stars:monster_ability:stars_subdomain_the_stars_are_right"
-        ]
-      },
+      "excluded": {},
       "files": [
         "pots_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 2,
       "pcgen": 2
     },
     "race_trait": {
@@ -135,29 +65,19 @@
       "pcgen": 44
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "people_of_the_stars:spell:cosmic_ray",
-          "people_of_the_stars:spell:gravity_sphere",
-          "people_of_the_stars:spell:planetarium",
-          "people_of_the_stars:spell:planetary_adaptation",
-          "people_of_the_stars:spell:planetary_adaptation_mass",
-          "people_of_the_stars:spell:reboot",
-          "people_of_the_stars:spell:starsight"
-        ]
-      },
+      "excluded": {},
       "files": [
         "pots_spells.lst"
       ],
-      "held": 0,
+      "held": 7,
       "pcgen": 7
     }
   },
   "license": {
     "copyright_lines": 8,
     "isogl": true,
-    "records_processed": 48,
-    "records_redacted": 7,
+    "records_processed": 113,
+    "records_redacted": 8,
     "third_party_copyright_lines": [
       3,
       4,
@@ -201,9 +121,62 @@
         "file": "pots_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 99,
+        "code": "PotS"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 109
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 109
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 109
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 109,
+        "code": "PotS"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 109
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 105
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 87,
+        "variant": "PeopleOfTheStars"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 87
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 87
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 87
       }
     ],
     "ingest_diagnostic_book": [
@@ -305,33 +278,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id people_of_the_stars --pcgen-path pathfinder/paizo/player_companion/people_of_the_stars (after the join's generators), then check",
-      "what": "class_feature: 27 unit(s) not made in the lane",
-      "where": "data/corpus/people_of_the_stars/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id people_of_the_stars --pcgen-path pathfinder/paizo/player_companion/people_of_the_stars (after the join's generators), then check",
-      "what": "equipment: 22 unit(s) not made in the lane",
-      "where": "data/corpus/people_of_the_stars/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id people_of_the_stars --pcgen-path pathfinder/paizo/player_companion/people_of_the_stars (after the join's generators), then check",
-      "what": "feat: 7 unit(s) not made in the lane",
-      "where": "data/corpus/people_of_the_stars/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id people_of_the_stars --pcgen-path pathfinder/paizo/player_companion/people_of_the_stars (after the join's generators), then check",
-      "what": "monster_ability: 2 unit(s) not made in the lane",
-      "where": "data/corpus/people_of_the_stars/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id people_of_the_stars --pcgen-path pathfinder/paizo/player_companion/people_of_the_stars (after the join's generators), then check",
       "what": "race_trait: 2 unit(s) not made in the lane",
       "where": "data/corpus/people_of_the_stars/race_trait/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id people_of_the_stars --pcgen-path pathfinder/paizo/player_companion/people_of_the_stars (after the join's generators), then check",
-      "what": "spell: 7 unit(s) not made in the lane",
-      "where": "data/corpus/people_of_the_stars/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/people_of_the_stars\"/*.pcc",

@@ -1,0 +1,1 @@
+{"var":"vda238087425c7bed","label":"Bloodrager DRLVL","declared_by":["advanced_class_guide:class_feature:bloodrager_damage_reduction"],"contributions":[{"rule_id":"advanced_class_guide:class_feature:bloodrager_damage_reduction","expr":{"Var":"vca4e20e30e4444b8"},"when":"Always"}],"provenance":{}}

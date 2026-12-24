@@ -12,15 +12,11 @@
       "pcgen": 8
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "serpents_skull_players_guide:equipment:map_mwangi_expanse"
-        ]
-      },
+      "excluded": {},
       "files": [
         "sspg_equip_general.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "language": {
@@ -63,8 +59,8 @@
   "license": {
     "copyright_lines": 5,
     "isogl": true,
-    "records_processed": 18,
-    "records_redacted": 9,
+    "records_processed": 19,
+    "records_redacted": 10,
     "third_party_copyright_lines": [
       4
     ]
@@ -88,6 +84,38 @@
         "date": "2010-08"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 61,
+        "code": "SSPG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 71
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 71
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 71
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 71,
+        "code": "SSPG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 71
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 67
@@ -96,11 +124,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id serpents_skull_players_guide --pcgen-path pathfinder/paizo/adventure_path/serpents_skull/players_guide (after the join's generators), then check",
-      "what": "equipment: 1 unit(s) not made in the lane",
-      "where": "data/corpus/serpents_skull_players_guide/equipment/"
-    },
     {
       "command": "python3 scripts/book_lane.py run --id serpents_skull_players_guide --pcgen-path pathfinder/paizo/adventure_path/serpents_skull/players_guide (after the join's generators), then check",
       "what": "language: 1 unit(s) not made in the lane",

@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Butterfly Blade ~ Innocent Butterfly",
+    "name": "Innocent Butterfly",
+    "class": "Slayer",
+    "description": "A butterfly blade can use aura of the unremarkable once per day as a spell-like ability.|!PRECLASS:1,Slayer=11 twice per day as a spell-like ability.|!PRECLASS:1,Slayer=14|PRECLASS:1,Slayer=11 as a constant spell-like ability that he can activate or deactivate as a free action.|PRECLASS:1,Slayer=14",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Butterfly Blade ~ Innocent Butterfly"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Slayer Class Feature.ButterflyBladeClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "A butterfly blade can use aura of the unremarkable"
+      },
+      {
+        "key": "DESC",
+        "value": "once per day as a spell-like ability.|!PRECLASS:1,Slayer=11"
+      },
+      {
+        "key": "DESC",
+        "value": "twice per day as a spell-like ability.|!PRECLASS:1,Slayer=14|PRECLASS:1,Slayer=11"
+      },
+      {
+        "key": "DESC",
+        "value": "as a constant spell-like ability that he can activate or deactivate as a free action.|PRECLASS:1,Slayer=14"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=SlayerLVL|Aura of the Unremarkable,10+max(skillinfo(\"RANK\", \"Bluff\"),skillinfo(\"RANK\", \"Intimidate\"))|!PRECLASS:1,Slayer=11"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=2|CASTERLEVEL=SlayerLVL|Aura of the Unremarkable,10+max(skillinfo(\"RANK\", \"Bluff\"),skillinfo(\"RANK\", \"Intimidate\"))|!PRECLASS:1,Slayer=14|PRECLASS:1,Slayer=11"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=SlayerLVL|Aura of the Unremarkable,10+max(skillinfo(\"RANK\", \"Bluff\"),skillinfo(\"RANK\", \"Intimidate\"))|PRECLASS:1,Slayer=14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/support/hothc_abilities_class_ui.lst",
+    "sha256": "23772516d5688cd6be51b495fcbe7c3a4c7bc9b1157633c06104d2efe95db879",
+    "line": 12,
+    "record_key": "Butterfly Blade ~ Innocent Butterfly"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "key": "Elementalist Oracle ~ Bonus Spells",
+    "class": "Oracle",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+      "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+      "line": 55
+    }
+  },
+  {
+    "key": "Elementalist Oracle ~ Elemental Form",
+    "class": "Oracle",
+    "level": 11,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+      "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+      "line": 55
+    }
+  },
+  {
+    "key": "Elementalist Oracle ~ Elemental Linguist",
+    "class": "Oracle",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+      "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+      "line": 55
+    }
+  },
+  {
+    "key": "Elementalist Oracle ~ Final Revelation",
+    "class": "Oracle",
+    "level": 20,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+      "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+      "line": 55
+    }
+  }
+]

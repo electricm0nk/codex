@@ -1,0 +1,133 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Hair",
+    "name": "Hair",
+    "class": null,
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Natural Attack"
+      },
+      {
+        "key": "TYPE",
+        "value": "NaturalAttack"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NaturalHairReach|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HairAttackBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HairDamageDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HairDamageSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HairDamageBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HairThreatRange|0"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Hair"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NaturalHairReach|WitchWhiteHairedHairRange"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HairAttackBonus|BAB+STR"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HairDamageDice|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HairDamageSize|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HairDamageBonus|INT"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HairDamageSize|-1|PRESIZELTEQ:S"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HairAttackBonus|1|PREABILITY:1,CATEGORY=FEAT,Weapon Focus (Hair)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HairAttackBonus|DEX-STR|PREABILITY:1,CATEGORY=FEAT,Weapon Finesse"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HairThreatRange|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HairThreatRange|-1|PREABILITY:1,CATEGORY=FEAT,Improved Critical (Hair)"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NaturalAttackName|Hair"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NaturalAttackToHit|+%1|HairAttackBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NaturalAttackDamage|%1d%2+%3|HairDamageDice|HairDamageSize|HairDamageBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NaturalAttackReach|%1 ft.|NaturalHairReach"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NaturalAttackType|Lethal"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NaturalAttackThreatRange|%1|HairThreatRange"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 33,
+    "record_key": "Hair"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

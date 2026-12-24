@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Witchguard ~ Defend Charge",
+    "name": "Defend Charge",
+    "class": "Witchguard",
+    "description": "A witchguard forms a bond with a spellcaster he has sworn to defend. This bond allows the witchguard to spend a move action to grant an adjacent spellcaster a +%1 dodge bonus to AC and a +%1 circumstance bonus on concentration checks. The bonuses last for %2 rounds. The witchguard can use this ability %3 times per day.|(RangerLVL/4)*2|max(1,WIS)|floor((RangerLVL-1)/3)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witchguard ~ Defend Charge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.RangerClassFeatures.SpecialQuality.Extraordinary.RangerHuntersBond"
+      },
+      {
+        "key": "DESC",
+        "value": "A witchguard forms a bond with a spellcaster he has sworn to defend. This bond allows the witchguard to spend a move action to grant an adjacent spellcaster a +%1 dodge bonus to AC and a +%1 circumstance bonus on concentration checks. The bonuses last for %2 rounds. The witchguard can use this ability %3 times per day.|(RangerLVL/4)*2|max(1,WIS)|floor((RangerLVL-1)/3)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities_class.lst",
+    "sha256": "047d587c19d2ae9de6917e6f67cadc4e2ecce197dad2bb81a157d78bce93965d",
+    "line": 49,
+    "record_key": "Witchguard ~ Defend Charge"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

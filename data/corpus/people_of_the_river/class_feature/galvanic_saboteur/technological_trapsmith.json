@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Galvanic Saboteur ~ Technological Trapsmith",
+    "name": "Technological Trapsmith",
+    "class": "Ranger",
+    "description": "A galvanic saboteur can rig technological traps using the remains of destroyed constructs with the clockwork or robot subtype. To successfully rig such a trap, the ranger must spend 1 minute working on the destroyed construct and succeed at a Disable Device check (DC = 10 + the construct's HD). On a failure, the trap doesn't function and the construct's remains are ruined. On a success, the ranger creates a mechanical trap with the following statistics. [Rigged Construct Trap] - Type mechanical; Perception DC 20; Disable Device DC 20; Trigger location (all spaces occupied by the construct's remains); Reset none; Effect blast of electricity (1d6 electricity damage/2 HD of construct); Reflex negates (DC %1); multiple targets (all targets within 5 ft. of construct's remains) Other types of destroyed constructs can serve as suitable materials for a rigged construct trap (at the GM's discretion). Constructs destroyed by disintegrate or similar effects that leave no intact remains cannot be used to create a rigged construct trap.|10+RangerLVL/2+INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Galvanic Saboteur ~ Technological Trapsmith"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger Class Features.GalvanicSaboteurClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A galvanic saboteur can rig technological traps using the remains of destroyed constructs with the clockwork or robot subtype. To successfully rig such a trap, the ranger must spend 1 minute working on the destroyed construct and succeed at a Disable Device check (DC = 10 + the construct's HD). On a failure, the trap doesn't function and the construct's remains are ruined. On a success, the ranger creates a mechanical trap with the following statistics. [Rigged Construct Trap] - Type mechanical; Perception DC 20; Disable Device DC 20; Trigger location (all spaces occupied by the construct's remains); Reset none; Effect blast of electricity (1d6 electricity damage/2 HD of construct); Reflex negates (DC %1); multiple targets (all targets within 5 ft. of construct's remains) Other types of destroyed constructs can serve as suitable materials for a rigged construct trap (at the GM's discretion). Constructs destroyed by disintegrate or similar effects that leave no intact remains cannot be used to create a rigged construct trap.|10+RangerLVL/2+INT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 68,
+    "record_key": "Galvanic Saboteur ~ Technological Trapsmith"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

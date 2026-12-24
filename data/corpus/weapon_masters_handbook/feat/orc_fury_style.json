@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Style"
+    ],
+    "key": "Orc Fury Style",
+    "category": "Combat",
+    "name": "Orc Fury Style",
+    "description": "You inspire great fear in your enemies. While wielding a greataxe, a falchion, or any melee weapon that has \"orc\" in its name, you can use the Bullying Blow feat with the first attack of a full-attack action or as part of a standard action to make one or more attacks (such as with the Cleave feat).",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Bullying Blow,Intimidating Prowess",
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Weapon Familiarity",
+      "PRESKILL:1,Intimidate=3",
+      "PRETEXT:Prerequisites: Bullying BlowARG, Intimidating Prowess, Intimidate 3 ranks, weapon familiarity racial trait."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 21,
+    "record_key": "Orc Fury Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

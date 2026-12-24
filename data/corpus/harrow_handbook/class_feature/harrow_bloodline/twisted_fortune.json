@@ -1,0 +1,89 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Harrow Bloodline ~ Twisted Fortune",
+    "name": "Twisted Fortune",
+    "class": "Sorcerer",
+    "description": "You can use your supernatural insight to hijack the fortunes of a single target within 30 feet. For l round, the target becomes confused and cannot directly control its actions (Will negates, DC %1). Once a creature has been aﬀected by twisted fortune, it is immune to the ability's effects for 24 hours. You can use this ability %2 times per day.|Sorcerer_HarrowTwistedFortune_DC|Sorcerer_Harrow_BloodlinePower1Times",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Harrow Bloodline ~ Twisted Fortune"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Harrow Bloodline ~ Power LVL 01.Sorcerer Bloodline Power.SpecialAttack.Special Attack.SpellLike"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Harrow"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Harrow_BloodlineProgressionLVL,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Harrow_BloodlinePower1LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Harrow_BloodlinePower1Times|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_HarrowTwistedFortune_DC|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_HarrowTwistedFortune_DC|10+(Sorcerer_Harrow_BloodlinePower1LVL/2)+Sorcerer_Spells_StatBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use your supernatural insight to hijack the fortunes of a single target within 30 feet. For l round, the target becomes confused and cannot directly control its actions (Will negates, DC %1). Once a creature has been aﬀected by twisted fortune, it is immune to the ability's effects for 24 hours. You can use this ability %2 times per day.|Sorcerer_HarrowTwistedFortune_DC|Sorcerer_Harrow_BloodlinePower1Times"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|%2/day (DC %1)|Sorcerer_HarrowTwistedFortune_DC|Sorcerer_Harrow_BloodlinePower1Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_Harrow_BloodlinePower1Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|HarrowBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 157,
+    "record_key": "Harrow Bloodline ~ Twisted Fortune"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

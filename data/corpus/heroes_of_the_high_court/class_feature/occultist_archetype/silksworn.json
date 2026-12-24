@@ -1,0 +1,176 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Occultist Archetype ~ Silksworn",
+    "name": "Silksworn",
+    "class": "Occultist Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Occultist Archetype ~ Silksworn"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.OccultistArchetype"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Occultist=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Occultist Archetype ~ Silksworn],[!PREFACT:1,ABILITIES,Occultist_Archetype_ClassSkills=True,Occultist_Archetype_Spells=True,Occultist_Archetype_Implements=True,Occultist_Archetype_Knacks=True,Occultist_Archetype_MentalFocus=True,Occultist_Archetype_WeaponandArmorProficiency=True,Occultist_Archetype_Implements=True,Occultist_Archetype_OutsideContact=True,Occultist_Archetype_MagicCircles=True,Occultist_Archetype_BindingCircles=True,Occultist_Archetype_FastCircles=True,Occultist_Archetype_ImplementMastery=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Silksworn ~ Class Skills|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Silksworn ~ Spells|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Silksworn ~ Implements|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Silksworn ~ Cantrips|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Silksworn ~ Mental Focus|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Silksworn ~ Devoted Mystic|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Silksworn ~ Silksworn Eloquence|PRECLASS:1,Occultist=8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Silksworn ~ Silksworn Deception|PRECLASS:1,Occultist=12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Silksworn ~ Silksworn Arcana|PRECLASS:1,Occultist=16"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Silksworn ~ Implement Mastery|PRECLASS:1,Occultist=20"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_Spells|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_Implements|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_Knacks|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_MentalFocus|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_WeaponandArmorProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_Implements|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_OutsideContact|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_MagicCircles|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_BindingCircles|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_FastCircles|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_ImplementMastery|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_WeaponandArmorProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_OutsideContact|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_MagicCircles|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_BindingCircles|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_FastCircles|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/support/hothc_abilities_class_oa.lst",
+    "sha256": "00db55773fde2bea6e343bedffe88c3d9dc00d7d445f8d881b930dddc9c3d1d2",
+    "line": 7,
+    "record_key": "Occultist Archetype ~ Silksworn"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

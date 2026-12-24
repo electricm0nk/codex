@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Masterpiece ~ Bear's Jig",
+    "name": "Bear's Jig",
+    "class": "Masterpiece",
+    "description": "Choose a non-hostile animal within line of sight that can see and hear you perform. This masterpiece affects the target as the awaken spell for as long as you maintain the performance. Abilities that extend the duration of a bardic performance (such as Lingering Performance) affect this masterpiece. Use: 1 round of bardic performance per round. Action: 1 full round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Bear's Jig"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Bear's Jig"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose a non-hostile animal within line of sight that can see and hear you perform. This masterpiece affects the target as the awaken spell for as long as you maintain the performance. Abilities that extend the duration of a bardic performance (such as Lingering Performance) affect this masterpiece. Use: 1 round of bardic performance per round. Action: 1 full round."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 32,
+    "record_key": "Masterpiece ~ Bear's Jig"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

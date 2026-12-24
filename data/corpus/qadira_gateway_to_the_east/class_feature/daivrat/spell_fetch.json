@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Daivrat ~ Spell Fetch",
+    "name": "Spell Fetch",
+    "class": "Daivrat",
+    "description": "Once per day, while preparing spells (or spell slots, for spontaneous casters), you can conjure a minor genie to find an unusual spell for you of level %1 or lower.|SpellFetchLvl",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Daivrat ~ Spell Fetch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellFetchLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, while preparing spells (or spell slots, for spontaneous casters), you can conjure a minor genie to find an unusual spell for you of level %1 or lower.|SpellFetchLvl"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_abilities_class.lst",
+    "sha256": "1bcab8f2aee3178a3301a2efe266c5b7624773c3184cb03b1f518f44278a8ea8",
+    "line": 56,
+    "record_key": "Daivrat ~ Spell Fetch"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

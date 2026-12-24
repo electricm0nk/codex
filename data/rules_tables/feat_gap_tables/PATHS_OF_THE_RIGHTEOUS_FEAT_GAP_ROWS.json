@@ -1,0 +1,88 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/PATHS_OF_THE_RIGHTEOUS_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 5,
+        "field": "description"
+      },
+      {
+        "row": 9,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "key": "Bladed Brush",
+      "category": "Combat",
+      "name": "Bladed Brush",
+      "description": "You know how to balance a polearm perfectly, striking with artful, yet deadly precision. You can use the Weapon Finesse feat to apply your Dexterity modifier instead of your Strength modifier to attack rolls with a glaive sized for you, even though it isn’t a light weapon. When wielding a glaive, you can treat it as a one-handed piercing or slashing melee weapon and as if you were not making attacks with your off-hand for all feats and class abilities that require such a weapon (such as a duelist’s or swashbuckler’s precise strike). As a move action, you can shorten your grip on the glaive, treating it as though it lacked the reach weapon property. You can adjust your grip to grant the weapon the reach property as a move action."
+    },
+    {
+      "key": "Daring Exploit",
+      "category": "General",
+      "name": "Daring Exploit",
+      "description": "Your determination allows you to accomplish great things, at a risk of great failure. times per day before using the derring-do deed, a dare, or a similar ability that allows you to roll a die and add the result to a d20 roll, you can roll the bonus die twice and take the higher result. If rolling a high result would allow you to roll the bonus dice additional times, you gain the benefits of this feat only on the first roll."
+    },
+    {
+      "key": "Favored Prestige Class",
+      "category": "General",
+      "name": "Favored Prestige Class",
+      "description": "Levels gained in your favored prestige class grant additional benefits in a way similar to those you gain for taking levels in your base favored class. [NOT IMPLEMENTED] Choose one prestige class and one skill that is a class skill for that prestige class. Whenever you gain a level in that prestige class, you receive +1 hit point or +1 skill rank. You gain a +2 bonus on checks using the skill you chose from that prestige class’s class skills. If you have 10 or more ranks in one of these skills, the bonus increases to +4 for that skill. This bonus stacks with the bonus granted by Skill Focus, but does not stack with a bonus granted by any other feat (such as Magical Aptitude or Persuasive). The choice of favored prestige class cannot be changed once you make it. Levels in a favored prestige class are not the same as levels in a regular favored class, and as such levels in a favored prestige class can never be used to qualify or gain favored class options like those introduced in Pathfinder RPG Advanced Player’s Guide. You can have only one favored prestige class, but can still have a favored base class as well. You can select this feat before you gain levels in your chosen favored prestige class, but the benefits of the feat do not apply until you actually gain at least 1 level in that prestige class. [Normal] Prestige classes cannot be a favored class, and cannot benefit from the additional hit point or skill rank afforded to those who take levels in a favored class."
+    },
+    {
+      "key": "Flame Blade Dervish",
+      "category": "Combat",
+      "name": "Flame Blade Dervish",
+      "description": "You move effortlessly when wielding a flame blade. When you cast flame blade, you gain a +10 enhancement bonus to your base speed as long as the spell persists, along with a +4 competence bonus on all Acrobatics checks. You add your Charisma modifier to damage rolls with your flame blade, and ignore the first 10 points of fire resistance possessed by a creature you hit with the flame blade for the purposes of determining the damage dealt by the flame blade. Against undead foes, you ignore the first 30 points of fire resistance. Immunity to fire still completely protects against damage from your flame blade."
+    },
+    {
+      "key": "Ghost Whisperer",
+      "category": "General",
+      "name": "Ghost Whisperer",
+      "description": "Your words soothe the dead and undead alike, and can even affect haunts. You gain Necril as a bonus language, and gain a +2 bonus on Bluff, Diplomacy, Intimidate, and Sense Motive checks against undead creatures or when you speak Necril. Add speak with dead to your list of spells known. As soon as you gain the ability to cast 4th-level spells, add speak with haunt ACG to your list of spells known. Whenever you cast speak with dead or speak with haunt, treat your alignment as identical to that of the dead creature or haunt with which you are speaking, and increase the effective caster level of the spell by 2."
+    },
+    {
+      "key": "Guided Star",
+      "category": "Combat",
+      "name": "Guided Star",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Prestigious Spellcaster",
+      "category": "General",
+      "name": "Prestigious Spellcaster",
+      "description": "You gain 1 additional effective spellcaster level from your prestige class levels. [NOT IMPLEMENTED] The first time you gain a level in your favored prestige class and the spells per day class feature does not grant an increase in effective level for the purpose of casting spells, you gain new spells per day as if the prestige class did grant +1 level of spellcasting for that level. This effect is retroactive if you gain this feat at a level beyond the point where your favored prestige class would normally have not advanced your spellcasting. The Prestigious Spellcaster feat does not have any effect if your favored prestige class does not have the spells per day class feature, or if it does have the spells per day class feature but already grants a level increase for every level of the prestige class (as do the arcane trickster and loremaster prestige classes). [Special] You can select the Prestigious Spellcaster feat multiple times. Each time you select the Prestigious Spellcaster feat, your effective caster level increases by 1. However, regardless of the number of times you choose this feat, the total increase to your effective caster level cannot exceed your actual prestige class level. This feat also applies to prestige classes that grant extracts per day instead of spells per day."
+    },
+    {
+      "key": "Smite Evil Magic",
+      "category": "General",
+      "name": "Smite Evil Magic",
+      "description": "You can slice apart foul enchantments. You can expend a use of your smite evil class ability to perform a sunder combat maneuver against an ongoing spell effect created by an evil creature. For any effect other than one on a creature, the CMD equals 15 + the effect’s caster level. When sundering an effect on a creature, use the creature’s CMD + 5, ignoring any miss chance caused by a spell or spell-like ability. If successful, you suppress the effect for 1d4+1 rounds. If you exceed the CMD by 10 or more, the effect is dispelled. If an evil outsider, evil dragon, or undead creature created the spell effect, add your Charisma bonus to your combat maneuver check."
+    },
+    {
+      "key": "Strike True",
+      "category": "Combat",
+      "name": "Strike True",
+      "description": "Rather than attempting a series of wild blows, you line up a perfect attack. You can focus yourself as a move action. When focused, you gain a +4 bonus on your next melee attack roll before the end of your turn."
+    },
+    {
+      "key": "Two-Weapon Drunkard",
+      "category": "Combat",
+      "name": "Two-Weapon Drunkard",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Uncanny Ally",
+      "category": "General",
+      "name": "Uncanny Ally",
+      "description": "You have learned to use your senses to protect others. When you are conscious and able to move freely, allies adjacent to you who can see and hear you gain the benefit of your uncanny dodge. If you have improved uncanny dodge, as a free action at the beginning of your turn, you can designate one adjacent ally to receive the benefit of that ability as well. The ally can be sneak attacked by foes with 4 more rogue levels than your character level or your ally’s character level, whichever is lower."
+    }
+  ]
+}

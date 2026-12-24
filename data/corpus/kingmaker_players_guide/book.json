@@ -12,20 +12,12 @@
       "pcgen": 6
     },
     "companion": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "kingmaker_players_guide:companion:companion_advancement_elk",
-          "kingmaker_players_guide:companion:companion_advancement_thylacine",
-          "kingmaker_players_guide:companion:companion_elk",
-          "kingmaker_players_guide:companion:companion_thylacine",
-          "kingmaker_players_guide:companion:powerful_jaws_thylacine"
-        ]
-      },
+      "excluded": {},
       "files": [
         "kmpg_abilities_companion.lst",
         "kmpg_races_companion.lst"
       ],
-      "held": 0,
+      "held": 5,
       "pcgen": 5
     },
     "language": {
@@ -65,7 +57,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 13,
+    "records_processed": 18,
     "records_redacted": 13,
     "third_party_copyright_lines": []
   },
@@ -96,11 +88,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id kingmaker_players_guide --pcgen-path pathfinder/paizo/adventure_path/kingmaker/players_guide (after the join's generators), then check",
-      "what": "companion: 5 unit(s) not made in the lane",
-      "where": "data/corpus/kingmaker_players_guide/companion/"
-    },
     {
       "command": "python3 scripts/book_lane.py run --id kingmaker_players_guide --pcgen-path pathfinder/paizo/adventure_path/kingmaker/players_guide (after the join's generators), then check",
       "what": "language: 2 unit(s) not made in the lane",

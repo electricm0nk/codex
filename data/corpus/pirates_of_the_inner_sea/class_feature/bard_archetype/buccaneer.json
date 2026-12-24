@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Bard Archetype ~ Buccaneer",
+    "name": "Buccaneer",
+    "class": "Bard Archetype",
+    "description": "A buccaneer is a pirate who specializes in raiding ships and port towns, but who leaves his victims alive whenever possible. Buccaneers are flashy, debonair pirates who enjoy the excitement and rewards of piracy, but prefer not to kill; they are welcome on ships whose captains prefer to avoid the punishments that murder would bring or who lack the heart to strike down civilians in cold blood. Buccaneers are also popular in privateer crews - and among slave traders.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bard Archetype ~ Buccaneer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.BardArchetype.BardBardicKnowledge.BardSuggestion.BardMassSuggestion.BardLoreMaster"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Bard=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Bard Archetype ~ Buccaneer],[!PREABILITY:1,CATEGORY=Archetype,TYPE.BardBardicKnowledge.BardSuggestion.BardMassSuggestion.BardLoreMaster]"
+      },
+      {
+        "key": "DESC",
+        "value": "A buccaneer is a pirate who specializes in raiding ships and port towns, but who leaves his victims alive whenever possible. Buccaneers are flashy, debonair pirates who enjoy the excitement and rewards of piracy, but prefer not to kill; they are welcome on ships whose captains prefer to avoid the punishments that murder would bring or who lack the heart to strike down civilians in cold blood. Buccaneers are also popular in privateer crews - and among slave traders."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bard Buccaneer ~ Hilt Bash|PRECLASS:1,Bard=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bard Buccaneer ~ Song of Surrender|PRECLASS:1,Bard=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bard Buccaneer ~ Knock Out|PRECLASS:1,Bard=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bard Buccaneer ~ Mass Song of Surrender|PRECLASS:1,Bard=16"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Bard"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+    "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+    "line": 37,
+    "record_key": "Bard Archetype ~ Buccaneer"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

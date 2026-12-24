@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Opportunist ~ Opportunity Attacker",
+    "name": "Opportunity Attacker",
+    "class": "Opportunist",
+    "description": "You have mastered the art of striking foes when they are at their most vulnerable. When making an attack of opportunity, you deal your sneak attack damage even if your target is not flat-footed or otherwise denied its Dexterity bonus to AC.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Opportunist ~ Opportunity Attacker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OpportunistClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You have mastered the art of striking foes when they are at their most vulnerable. When making an attack of opportunity, you deal your sneak attack damage even if your target is not flat-footed or otherwise denied its Dexterity bonus to AC."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/halflings_of_golarion/haog_abilities_classes.lst",
+    "sha256": "90f93852b083ded03a12aba480d8c15381edd2256cfb2f71fa9e15cb8b8a8d09",
+    "line": 20,
+    "record_key": "Opportunist ~ Opportunity Attacker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

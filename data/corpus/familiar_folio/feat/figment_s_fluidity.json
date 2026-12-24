@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
+    "key": "Figment's Fluidity",
+    "category": "Familiar",
+    "name": "Figment's Fluidity",
+    "description": "Your familiar can rework the dream-stuff it is made of. Once per day,",
+    "prerequisites": [
+      "PRETEXT:Must have a familiar with the figment archetype.",
+      "PREVARGTEQ:FamiliarMasterLVL,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_feats.lst",
+    "sha256": "3cca217217b3d53892ebf12354b3750068d835a3a94f2ebbc6a20b5b53a24e43",
+    "line": 9,
+    "record_key": "Figment's Fluidity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

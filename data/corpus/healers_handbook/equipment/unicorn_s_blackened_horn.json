@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 50000.0,
+    "description": "This long ivory horn is twisted, elegant, and shining, but marring its beautiful length are black, diseased lines of corruption. This item is an intact unicorn’s horn that has been horribly tainted by evil forces. The wielder of the unicorn’s blackened horn can be healed by positive energy as well as negative energy, regardless of her creature type, as long as she holds the horn. When holding the horn, a spellcaster can also use its corrupted innocence to shape both positive and negative energy. Furthermore, if the spellcaster is able to spontaneously cast either cure or inflict spells (for an example, see the cleric’s spontaneous casting ability), then she can spontaneously cast both cure and inflict spells while wielding the unicorn’s blackened horn. If the wielder can channel energy using a class feature, twice per day she can channel the opposite type of energy that she normally channels. The unicorn’s horn imposes 1 permanent negative level on any good creature that is attempting to wield it. The negative level remains as long as the horn is held in hand and disappears when the horn is no longer held.",
+    "key": "Unicorn's Blackened Horn",
+    "name": "Unicorn's Blackened Horn",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.GreaterMajor"
+      },
+      {
+        "key": "COST",
+        "value": "50000"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "DESC",
+        "value": "This long ivory horn is twisted, elegant, and shining, but marring its beautiful length are black, diseased lines of corruption. This item is an intact unicorn’s horn that has been horribly tainted by evil forces. The wielder of the unicorn’s blackened horn can be healed by positive energy as well as negative energy, regardless of her creature type, as long as she holds the horn. When holding the horn, a spellcaster can also use its corrupted innocence to shape both positive and negative energy. Furthermore, if the spellcaster is able to spontaneously cast either cure or inflict spells (for an example, see the cleric’s spontaneous casting ability), then she can spontaneously cast both cure and inflict spells while wielding the unicorn’s blackened horn. If the wielder can channel energy using a class feature, twice per day she can channel the opposite type of energy that she normally channels. The unicorn’s horn imposes 1 permanent negative level on any good creature that is attempting to wield it. The negative level remains as long as the horn is held in hand and disappears when the horn is no longer held."
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|moderate conjuration and necromancy"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|11th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|25,000 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Rod, harm, heal, creator must be evil-aligned and able to channel energy"
+      }
+    ],
+    "weight_lbs": 5.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 23,
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_equip_magic_items.lst",
+    "record_key": "Unicorn's Blackened Horn",
+    "sha256": "871cb5f271363cc5bddd0774df39b22e736155eab012cfc0f6e6bd8699cae556"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Sphere Singer ~ Versatile Performance",
+    "name": "Versatile Performance",
+    "class": "Sphere Singer",
+    "description": "At 2nd and 6th levels, the sphere singer gains versatile performance, as per the bard class feature. The sphere singer can choose only Perform (sing) or Perform (dance); once she has already chosen both of these, she can instead gain any other versatile performance. When the sphere singer gains this ability, she can retrain ranks in the associated skills at no cost.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sphere Singer ~ Versatile Performance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Sphere Singer Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd and 6th levels, the sphere singer gains versatile performance, as per the bard class feature. The sphere singer can choose only Perform (sing) or Perform (dance); once she has already chosen both of these, she can instead gain any other versatile performance. When the sphere singer gains this ability, she can retrain ranks in the associated skills at no cost."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Versatile Performance|1+(SphereSingerLVL>=6)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_oa_ui.lst",
+    "sha256": "eab2b1bf160a41a86ad1bba928d1c0bb209a6e4178d83ac4c9faef8cb6906f86",
+    "line": 9,
+    "record_key": "Sphere Singer ~ Versatile Performance"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

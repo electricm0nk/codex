@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Reformation Domain ~ Inspired Rhetoric",
+    "name": "Inspired Rhetoric",
+    "class": "Cleric",
+    "description": "You use your Wisdom modifier in place of your Charisma modifier when making Diplomacy, Intimidate, and Perform (oratory) checks. Perform (oratory) is an inquisitor class skill for you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Reformation Domain ~ Inspired Rhetoric"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You use your Wisdom modifier in place of your Charisma modifier when making Diplomacy, Intimidate, and Perform (oratory) checks. Perform (oratory) is an inquisitor class skill for you."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy|max(CHA,WIS)-CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|max(CHA,WIS)-CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform (Oratory)|max(CHA,WIS)-CHA"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Perform (Oratory)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 100,
+    "record_key": "Reformation Domain ~ Inspired Rhetoric"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

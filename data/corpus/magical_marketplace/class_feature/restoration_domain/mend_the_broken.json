@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Restoration Domain ~ Mend the Broken",
+    "name": "Mend the Broken",
+    "class": "Cleric",
+    "description": "You can touch an object or creature as a standard action, healing it of 1d4+%1 points of damage. You can use this ability only on a broken object or a creature with fewer than half its maximum hit points. You can use this ability %2 times per day.|floor(DomainRestorationLVL/2)|DomainRestorationTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Restoration Domain ~ Mend the Broken"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You can touch an object or creature as a standard action, healing it of 1d4+%1 points of damage. You can use this ability only on a broken object or a creature with fewer than half its maximum hit points. You can use this ability %2 times per day.|floor(DomainRestorationLVL/2)|DomainRestorationTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities_class.lst",
+    "sha256": "846127760d48ac05a4f56b030eabb02cf15ddb6c81d750860ae52df90f052fa8",
+    "line": 28,
+    "record_key": "Restoration Domain ~ Mend the Broken"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 12000.0,
+    "description": "As a free action, the wearer can activate the ring to create a fire shield (warm) on himself. Aura moderate evocation (fire)",
+    "key": "Ring (Immolation)",
+    "name": "Ring (Immolation)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ring of [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Ring"
+      },
+      {
+        "key": "COST",
+        "value": "12000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Charged Item / 10 Maximum|CHARGES[10]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=ATWILL|CASTERLEVEL=10|Fire Shield"
+      },
+      {
+        "key": "SPROP",
+        "value": "As a free action, the wearer can activate the ring to create a fire shield (warm) on himself. Aura moderate evocation (fire)"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11/ap11_equip_magic_items.lst",
+    "record_key": "Ring (Immolation)",
+    "sha256": "c79abdbed7258b0af039a493d4f9459c5f7b1c2c1fea91a14f22d343bedf23d5"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

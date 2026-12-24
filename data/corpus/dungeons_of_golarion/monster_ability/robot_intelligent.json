@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:39Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Robot ~ Intelligent",
+    "delivery": null,
+    "description": "Robots are intelligent, and thus have skills and feats as appropriate for their Hit Dice.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "dungeons_of_golarion:monster_ability:robot_intelligent",
+    "name": "Intelligent",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.49",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_abilities_race.lst",
+    "sha256": "950304a9a7e5ad36e13c2a01f9a026bdddda1e67dc19d50b5aecd06e984a41e7",
+    "line": 27,
+    "record_key": "Robot ~ Intelligent"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

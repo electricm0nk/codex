@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wizard Egorian Academy Infernal Binder ~ Assume Control",
+    "name": "Assume Control",
+    "class": "Wizard Egorian Academy Infernal Binder",
+    "description": "You can attempt to gain control over a summoned creature by disrupting the bond between it and the caster who summoned it. You must make a caster level check equal to 10 + the summoning caster's level. If you know the summoned creature's name, you receive a +2 circumstance bonus on the check. If the check is successful, you can control the summoned creature as if you had summoned it for %1 rounds. This does not increase the duration of the original summoning. The original summoning caster can attempt to regain control of the summoned creature as a standard action by making a caster level check against your caster level + 10. When your control ends, the creature reverts to the control of its summoner.|ArcanamiriumCrafterAssumeControlRounds",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard Egorian Academy Infernal Binder ~ Assume Control"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WizardClassFeatures.SpecialAttack.Supernatural.WizardAcidDart"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArcanamiriumCrafterAssumeControlRounds|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArcanamiriumCrafterAssumeControlTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can attempt to gain control over a summoned creature by disrupting the bond between it and the caster who summoned it. You must make a caster level check equal to 10 + the summoning caster's level. If you know the summoned creature's name, you receive a +2 circumstance bonus on the check. If the check is successful, you can control the summoned creature as if you had summoned it for %1 rounds. This does not increase the duration of the original summoning. The original summoning caster can attempt to regain control of the summoned creature as a standard action by making a caster level check against your caster level + 10. When your control ends, the creature reverts to the control of its summoner.|ArcanamiriumCrafterAssumeControlRounds"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability to bargain with called creatures as if you were the caster who conjured them.|PREVARGTEQ:ConjurationSchoolLVL,9"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability a %1 times per day.|ArcanamiriumCrafterAssumeControlTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArcanamiriumCrafterAssumeControlRounds|max(ConjurationSchoolLVL/2,1)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArcanamiriumCrafterAssumeControlTimes|INT+3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|ArcanamiriumCrafterAssumeControlTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+    "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+    "line": 53,
+    "record_key": "Wizard Egorian Academy Infernal Binder ~ Assume Control"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Pirate Trick ~ Classic Duelist",
+    "name": "Classic Duelist",
+    "class": "Pirate Trick",
+    "description": "You gain a +1 competence bonus on attack rolls made with a cutlass, rapier, or short sword.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pirate Trick ~ Classic Duelist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.PirateTrick"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 competence bonus on attack rolls made with a cutlass, rapier, or short sword."
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Cutlass|DAMAGE,TOHIT|1|TYPE=Competence"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Rapier|DAMAGE,TOHIT|1|TYPE=Competence"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Sword (Short)|DAMAGE,TOHIT|1|TYPE=Competence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+    "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+    "line": 17,
+    "record_key": "Pirate Trick ~ Classic Duelist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Brood Defender",
+    "category": "General",
+    "name": "Brood Defender",
+    "description": "When someone under your protection is set upon, you react viciously against the attacker. If an opponent misses its attack on an ally after you successfully used the aid another action to improve that ally's AC this round, you can attempt an Intimidate check as an immediate action to demoralize that opponent.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Bodyguard,Combat Reflexes",
+      "PRERACE:1,Wyvaran",
+      "PRETEXT:Bodyguard, Combat Reflexes, wyvaran."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst",
+    "sha256": "fa75872701a7bce55e74407b9bca5440cf8e426e07a22ae35b20a1f86f690a30",
+    "line": 11,
+    "record_key": "Brood Defender"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,88 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 0.0,
+    "description": "wearer is never surprised or flat-footed and is granted regeneration 20",
+    "key": "Crown of Fangs",
+    "name": "Crown of Fangs",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "2",
+          "TYPE=Insight"
+        ]
+      },
+      {
+        "qualifiers": [
+          "SAVE",
+          "Reflex",
+          "2",
+          "TYPE=Insight"
+        ]
+      },
+      {
+        "qualifiers": [
+          "STAT",
+          "CHA,CON",
+          "6",
+          "TYPE=Enhancement"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Artifact.Headgear"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=ATWILL|CASTERLEVEL=20|Alter Self"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=3|CASTERLEVEL=20|Dominate Person|Major Image|Mirror Image|Mislead"
+      },
+      {
+        "key": "SPROP",
+        "value": "wearer is never surprised or flat-footed and is granted regeneration 20"
+      }
+    ],
+    "weight_lbs": 4.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 6,
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12/ap12_equip_magic_items.lst",
+    "record_key": "Crown of Fangs",
+    "sha256": "d1026378bf6339c80e63ba9d816367a2d0f38ace8a68897f7ddcca7e882ca925"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Sorcerer Archetype ~ Dragon Drinker",
+    "name": "Dragon Drinker",
+    "class": "Sorcerer Archetype",
+    "description": "The blood of dragons not only flows through a dragon drinker's veins, but also empowers her spells and magical abilities when consumed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sorcerer Archetype ~ Dragon Drinker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.Sorcerer Archetype.Sorcerer Bloodline.SorcererBloodlineFeats"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Sorcerer=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Sorcerer Archetype ~ Dragon Drinker],[!PREABILITY:1,CATEGORY=Archetype,TYPE.Sorcerer Bloodline,TYPE.SorcererBloodlineFeats]"
+      },
+      {
+        "key": "DESC",
+        "value": "The blood of dragons not only flows through a dragon drinker's veins, but also empowers her spells and magical abilities when consumed."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Sorcerer Class Feature|AUTOMATIC|Dragon Drinker ~ Bloodline|PRECLASS:1,Sorcerer=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Sorcerer Class Feature|AUTOMATIC|Dragon Drinker ~ Energy Assimilation|PRECLASS:1,Sorcerer=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Sorcerer Class Feature|AUTOMATIC|Dragon Drinker ~ Breath Mimicry|PRECLASS:1,Sorcerer=13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Sorcerer Class Feature|AUTOMATIC|Dragon Drinker ~ Blood Siphon|PRECLASS:1,Sorcerer=19"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Sorcerer Archetype ~ Dragon Drinker],[!PREFACT:1,ABILITIES,Sorcerer_Archetype_Bloodline=True,Sorcerer_Archetype_BloodlineBonusFeat7=True,Sorcerer_Archetype_BloodlineBonusFeat13=True,Sorcerer_Archetype_BloodlineBonusFeat19=True]"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_CF_Bloodline|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_CF_BloodlineBonusFeat7|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_CF_BloodlineBonusFeat13|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_CF_BloodlineBonusFeat19|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_Archetype_Bloodline|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_Archetype_BloodlineBonusFeat7|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_Archetype_BloodlineBonusFeat13|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_Archetype_BloodlineBonusFeat19|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_abilities_class.lst",
+    "sha256": "4b5cd150429a76968d453ae2cc570c187ea47f5b00c33b26f2af530f791eaf07",
+    "line": 44,
+    "record_key": "Sorcerer Archetype ~ Dragon Drinker"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

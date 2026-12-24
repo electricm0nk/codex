@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Firebrand ~ Wild Card",
+    "name": "Wild Card",
+    "class": "Gunslinger",
+    "description": "A firebrand uses her Charisma instead of Wisdom to determine the number of grit points she gains at the start of each day and to determine the DCs of her gunslinger deeds. A firebrand treats direct hits with her bombs as firearm attacks for the purpose of regaining grit (see the bombs ability on page 5). This ability works in all other ways like the gunslinger's grit class feature. This ability alters grit.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Firebrand ~ Wild Card"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gunslinger Class Features.FirebrandClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A firebrand uses her Charisma instead of Wisdom to determine the number of grit points she gains at the start of each day and to determine the DCs of her gunslinger deeds. A firebrand treats direct hits with her bombs as firearm attacks for the purpose of regaining grit (see the bombs ability on page 5). This ability works in all other ways like the gunslinger's grit class feature. This ability alters grit."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GunslingerGritLimit|CHA-WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GunslingerGritPoints|CHA-WIS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 115,
+    "record_key": "Firebrand ~ Wild Card"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

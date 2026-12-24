@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Story Summoner ~ Storykin Eidolon",
+    "name": "Storykin Eidolon",
+    "class": "Summoner",
+    "description": "Unlike most eidolons, a story summoner's eidolon cannot touch or attack creatures warded by protection from evil and similar effects that prevent contact with summoned creatures. As a standard action while his eidolon is summoned, the story summoner can draw a random card from a complete harrow deck he owns. For %1 rounds, the eidolon's alignment changes to match that of the harrow card drawn, and the eidolon gains a +4 enhancement bonus on the ability score linked to the drawn card's suit. The eidolon continues to follow its summoner's orders regardless of its alignment. The story summoner can use this ability %2 times per day.|min(1,SummonerLVL/2)|3+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Story Summoner ~ Storykin Eidolon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Summoner Class Feature.StorySummonerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "Unlike most eidolons, a story summoner's eidolon cannot touch or attack creatures warded by protection from evil and similar effects that prevent contact with summoned creatures. As a standard action while his eidolon is summoned, the story summoner can draw a random card from a complete harrow deck he owns. For %1 rounds, the eidolon's alignment changes to match that of the harrow card drawn, and the eidolon gains a +4 enhancement bonus on the ability score linked to the drawn card's suit. The eidolon continues to follow its summoner's orders regardless of its alignment. The story summoner can use this ability %2 times per day.|min(1,SummonerLVL/2)|3+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 119,
+    "record_key": "Story Summoner ~ Storykin Eidolon"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Bloodline Familiar ~ Heavenly Touch",
+    "name": "Heavenly Touch",
+    "class": "Bloodline Familiar",
+    "description": "%1 times per day, your familiar can grant fast healing %2 to an allied creature it's touching. This effect lasts %3 rounds or until the familiar stops touching the creature, whichever comes first.|3+CHA|1+(FamiliarMasterLVL>=10)+(FamiliarMasterLVL>=20)|max(1,CHA)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodline Familiar ~ Heavenly Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 times per day, your familiar can grant fast healing %2 to an allied creature it's touching. This effect lasts %3 rounds or until the familiar stops touching the creature, whichever comes first.|3+CHA|1+(FamiliarMasterLVL>=10)+(FamiliarMasterLVL>=20)|max(1,CHA)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 43,
+    "record_key": "Bloodline Familiar ~ Heavenly Touch"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

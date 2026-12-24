@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Supernatural Spy",
+    "category": "Story",
+    "name": "Supernatural Spy",
+    "description": "[redacted PI]",
+    "prerequisites": [
+      "PRETEXT:Alchemist discovery, arcane discovery, arcanist exploit, or magus arcana class feature and you must either have observed a created magical effect you could not understand or have the Master Craftsman UCA or the Unquenchable Hunger for Knowledge UCA background (Ultimate Campaign pages 25 and 43, respectively)."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/smh_feats.lst",
+    "sha256": "24a22a40566dda1b4b2e9097e94df41e0be76a51ef47414e585eb474f0368286",
+    "line": 15,
+    "record_key": "Supernatural Spy"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted"
+}

@@ -1,0 +1,60 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 2000.0,
+    "description": "1/day, as an immediate action, reroll any one failed Acrobatics, Climb, or Stealth check. Can hold a set of masterwork thieves' tools in secret pocket.",
+    "key": "Cat Burglar's Boots",
+    "name": "Cat Burglar's Boots",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "SKILL",
+          "Acrobatics,Climb,Stealth",
+          "2",
+          "TYPE=Competence"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Boot"
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      },
+      {
+        "key": "SPROP",
+        "value": "1/day, as an immediate action, reroll any one failed Acrobatics, Climb, or Stealth check. Can hold a set of masterwork thieves' tools in secret pocket."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 17,
+    "path": "pathfinder/paizo/adventure_path/shattered_star/ap61/ap61_equip.lst",
+    "record_key": "Cat Burglar's Boots",
+    "sha256": "92ba02f6311a7f255fa964192008909a41d8be83e5fbbd25b1498973f14bd3a0"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

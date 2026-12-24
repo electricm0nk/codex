@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:11Z",
+  "data": {
+    "corpus_key": "Drake Companion ~ Breath Weapon (Fire)",
+    "delivery": null,
+    "description": "The drake gains a breath weapon it can use %1/day that fires a glob of fire up to 60 feet. It deals %2d6 points of fire damage in a %3-foot-radius spread (Reflex half; DC %4).",
+    "description_variables": [
+      "DrakeCompanionTimes",
+      "DrakeCompanionBreathDamage",
+      "DrakeCompanionBreathRadius",
+      "DrakeCompanionBreathDC"
+    ],
+    "description_variants": [],
+    "facet": "SpecialAttack",
+    "key": "legacy_of_dragons:companion:drake_companion_breath_weapon_fire",
+    "name": "Breath Weapon (Fire)",
+    "owners": [
+      "legacy_of_dragons:companion:companion_fire_drake"
+    ],
+    "record_type": "ability",
+    "source_page": "p.23",
+    "stat_adjustments": [],
+    "type_segments": [
+      "DrakeCompanionPower",
+      "SpecialAttack",
+      "DrakeBreath"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_companion.lst",
+    "sha256": "96568643f02b9f109e3b4e85e3eeb9b5630a3e0b085dea88325dfbcfcfb6c7fc",
+    "line": 27,
+    "record_key": "Drake Companion ~ Breath Weapon (Fire)"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ]
+}

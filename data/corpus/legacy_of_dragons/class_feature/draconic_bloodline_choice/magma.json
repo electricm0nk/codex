@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Draconic Bloodline Choice ~ Magma",
+    "name": "Magma",
+    "class": "Draconic Bloodline Choice",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Draconic Bloodline Choice ~ Magma"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sorcerer Draconic Bloodline Choice.Primal Draconic Bloodline"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DraconicBloodline_Magma|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DraconicBloodline_Magma|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_DraconicBreathWeapon_Cone|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_DraconicDamageType_Fire|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DraconicBloodline_Primal|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 85,
+    "record_key": "Draconic Bloodline Choice ~ Magma"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

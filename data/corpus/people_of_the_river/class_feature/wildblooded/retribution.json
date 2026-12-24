@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wildblooded ~ Retribution",
+    "name": "Retribution",
+    "class": "Wildblooded",
+    "description": "One of your ancestors was unjustly executed, and your soul is infused with this forebear's vengeful spirit.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wildblooded ~ Retribution"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wildblooded Bloodline"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Martyred"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Martyred_Description|0"
+      },
+      {
+        "key": "DESC",
+        "value": "One of your ancestors was unjustly executed, and your soul is infused with this forebear's vengeful spirit."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Retribution Bloodline ~ Bloodline Arcana|Retribution Bloodline ~ Bloodline Powers"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Retribution Bloodline ~ Vengeful Strike|PREVARGTEQ:Sorcerer_Martyred_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Martyred_Description|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_Archetype_BloodlinePower9|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_CF_BloodlinePower9|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/support/potr_abilities_class_boa.lst",
+    "sha256": "d8d07d8cf150d44ab51116b2c792d310a1e9926375bebad7a34fd33a89b61cc4",
+    "line": 12,
+    "record_key": "Wildblooded ~ Retribution"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

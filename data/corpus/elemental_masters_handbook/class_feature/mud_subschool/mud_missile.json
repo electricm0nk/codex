@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Mud Subschool ~ Mud Missile",
+    "name": "Mud Missile",
+    "class": "Mud Subschool",
+    "description": "You can fling a ball of hardened mud at a foe within 30 feet as a standard action. If you succeed at a ranged touch attack, the mud slams into the target's face, dealing %1d6 points of bludgeoning damage and blinding the target for 1d4 rounds. A creature can remove the blinding mud from itself or another creature with a successful Strength check (DC %2) as a standard action. You can use this ability %1 times per day. A creature struck by a mud missile may attempt a Reflex save (DC %3) to negate the blinding effect. This does not negate the bludgeoning damage.|WizardLVL/2|10+WizardLVL/2|10+WizardLVL/2+INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mud Subschool ~ Mud Missile"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WizardClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You can fling a ball of hardened mud at a foe within 30 feet as a standard action. If you succeed at a ranged touch attack, the mud slams into the target's face, dealing %1d6 points of bludgeoning damage and blinding the target for 1d4 rounds. A creature can remove the blinding mud from itself or another creature with a successful Strength check (DC %2) as a standard action. You can use this ability %1 times per day. A creature struck by a mud missile may attempt a Reflex save (DC %3) to negate the blinding effect. This does not negate the bludgeoning damage.|WizardLVL/2|10+WizardLVL/2|10+WizardLVL/2+INT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "Wizard_CF_SchoolPower8,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 322,
+    "record_key": "Mud Subschool ~ Mud Missile"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -24,266 +24,42 @@
       "pcgen": 1
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "elemental_masters_handbook:class_feature:abendego_diver_aquatic_adaptation",
-          "elemental_masters_handbook:class_feature:abendego_diver_aquatic_terrain",
-          "elemental_masters_handbook:class_feature:abendego_diver_deep_diver",
-          "elemental_masters_handbook:class_feature:abendego_diver_killer_of_the_deep",
-          "elemental_masters_handbook:class_feature:abendego_diver_ocean_s_blessing",
-          "elemental_masters_handbook:class_feature:abendego_diver_shark_sense",
-          "elemental_masters_handbook:class_feature:abendego_diver_weapon_and_armor_proficiency",
-          "elemental_masters_handbook:class_feature:aether_school",
-          "elemental_masters_handbook:class_feature:aether_school_aether_magic",
-          "elemental_masters_handbook:class_feature:aether_school_aether_supremacy",
-          "elemental_masters_handbook:class_feature:aether_school_receptive_vibrations",
-          "elemental_masters_handbook:class_feature:aether_school_telekinetic_protection",
-          "elemental_masters_handbook:class_feature:alchemist_archetype_energy_scientist",
-          "elemental_masters_handbook:class_feature:bard_archetype_flamesinger",
-          "elemental_masters_handbook:class_feature:bloodrager_bloodline_feat_cleave",
-          "elemental_masters_handbook:class_feature:bloodrager_bloodline_feat_craft_wondrous_item",
-          "elemental_masters_handbook:class_feature:bloodrager_bloodline_feat_improved_grapple",
-          "elemental_masters_handbook:class_feature:bloodrager_bloodline_feat_improved_iron_will",
-          "elemental_masters_handbook:class_feature:bloodrager_bloodline_feat_iron_will",
-          "elemental_masters_handbook:class_feature:bloodrager_bloodline_feat_power_attack",
-          "elemental_masters_handbook:class_feature:bloodrager_bloodline_feat_prodigy",
-          "elemental_masters_handbook:class_feature:bloodrager_bloodline_feat_toughness",
-          "elemental_masters_handbook:class_feature:bloodrager_bloodline_salamander",
-          "elemental_masters_handbook:class_feature:bloodrager_bloodline_tracker",
-          "elemental_masters_handbook:class_feature:bloodrager_bonus_spell_l1_lead_blades",
-          "elemental_masters_handbook:class_feature:bloodrager_bonus_spell_l2_make_whole",
-          "elemental_masters_handbook:class_feature:bloodrager_bonus_spell_l3_versatile_weapon",
-          "elemental_masters_handbook:class_feature:bloodrager_bonus_spell_l4_fire_shield_warm",
-          "elemental_masters_handbook:class_feature:cleric_archetype_foundation_of_faith",
-          "elemental_masters_handbook:class_feature:crossblooded_bloodrager_bloodline_salamander",
-          "elemental_masters_handbook:class_feature:discovery_elemental_destabilizers",
-          "elemental_masters_handbook:class_feature:dual_cursed_oracle_elemental_imbalance_air",
-          "elemental_masters_handbook:class_feature:dual_cursed_oracle_elemental_imbalance_earth",
-          "elemental_masters_handbook:class_feature:dual_cursed_oracle_elemental_imbalance_fire",
-          "elemental_masters_handbook:class_feature:dual_cursed_oracle_elemental_imbalance_water",
-          "elemental_masters_handbook:class_feature:earthshadow_earthcraft",
-          "elemental_masters_handbook:class_feature:earthshadow_earthlink",
-          "elemental_masters_handbook:class_feature:elemental_mysteries_class_skills",
-          "elemental_masters_handbook:class_feature:elemental_mystery_dance_of_whirling_water",
-          "elemental_masters_handbook:class_feature:elemental_mystery_desert_mirage",
-          "elemental_masters_handbook:class_feature:elemental_mystery_elemental_aegis",
-          "elemental_masters_handbook:class_feature:elemental_mystery_elemental_aegis_air",
-          "elemental_masters_handbook:class_feature:elemental_mystery_elemental_aegis_earth",
-          "elemental_masters_handbook:class_feature:elemental_mystery_elemental_aegis_fire",
-          "elemental_masters_handbook:class_feature:elemental_mystery_elemental_aegis_water",
-          "elemental_masters_handbook:class_feature:elemental_mystery_elemental_allies",
-          "elemental_masters_handbook:class_feature:elemental_mystery_elemental_channeling",
-          "elemental_masters_handbook:class_feature:elemental_mystery_elemental_channeling_air",
-          "elemental_masters_handbook:class_feature:elemental_mystery_elemental_channeling_earth",
-          "elemental_masters_handbook:class_feature:elemental_mystery_elemental_channeling_fire",
-          "elemental_masters_handbook:class_feature:elemental_mystery_elemental_channeling_water",
-          "elemental_masters_handbook:class_feature:elemental_mystery_elemental_resistance",
-          "elemental_masters_handbook:class_feature:elemental_mystery_final_revelation",
-          "elemental_masters_handbook:class_feature:elemental_mystery_flowing_step",
-          "elemental_masters_handbook:class_feature:elemental_mystery_reforged_arms",
-          "elemental_masters_handbook:class_feature:elemental_mystery_roiling_soil",
-          "elemental_masters_handbook:class_feature:elemental_mystery_sweeping_impact",
-          "elemental_masters_handbook:class_feature:energy_scientist_attuned_resistance",
-          "elemental_masters_handbook:class_feature:energy_scientist_class_skills",
-          "elemental_masters_handbook:class_feature:energy_scientist_energy_bombs",
-          "elemental_masters_handbook:class_feature:energy_scientist_limited_extracts",
-          "elemental_masters_handbook:class_feature:energy_scientist_salvage_energy",
-          "elemental_masters_handbook:class_feature:firebrand_big_boom",
-          "elemental_masters_handbook:class_feature:firebrand_bombs__48f506dcf2a68191",
-          "elemental_masters_handbook:class_feature:firebrand_bombs__a42e67e0223129bb",
-          "elemental_masters_handbook:class_feature:firebrand_dragon_fire",
-          "elemental_masters_handbook:class_feature:firebrand_gunsmith",
-          "elemental_masters_handbook:class_feature:firebrand_scorched_earth",
-          "elemental_masters_handbook:class_feature:firebrand_wild_card",
-          "elemental_masters_handbook:class_feature:flamesinger_blazing_blades",
-          "elemental_masters_handbook:class_feature:flamesinger_fire_music",
-          "elemental_masters_handbook:class_feature:flamesinger_wildfire",
-          "elemental_masters_handbook:class_feature:foundation_of_faith_bastion",
-          "elemental_masters_handbook:class_feature:foundation_of_faith_granite_focus",
-          "elemental_masters_handbook:class_feature:foundation_of_faith_rooted_vitality",
-          "elemental_masters_handbook:class_feature:genie_binder_binding_pool",
-          "elemental_masters_handbook:class_feature:genie_binder_elemental_seal",
-          "elemental_masters_handbook:class_feature:genie_binder_extra_seal",
-          "elemental_masters_handbook:class_feature:genie_binder_spellcasting",
-          "elemental_masters_handbook:class_feature:genie_binder_unstoppable_seal",
-          "elemental_masters_handbook:class_feature:gunslinger_archetype_firebrand",
-          "elemental_masters_handbook:class_feature:ice_subschool_air",
-          "elemental_masters_handbook:class_feature:ice_subschool_freezing_shards",
-          "elemental_masters_handbook:class_feature:ice_subschool_icy_shackles",
-          "elemental_masters_handbook:class_feature:ice_subschool_water",
-          "elemental_masters_handbook:class_feature:investigator_rogue_talent_castling",
-          "elemental_masters_handbook:class_feature:investigator_rogue_talent_extra_earthcraft",
-          "elemental_masters_handbook:class_feature:investigator_rogue_talent_fortified_position",
-          "elemental_masters_handbook:class_feature:investigator_rogue_talent_unbalancing_trick",
-          "elemental_masters_handbook:class_feature:magma_subschool_earth",
-          "elemental_masters_handbook:class_feature:magma_subschool_fire",
-          "elemental_masters_handbook:class_feature:magma_subschool_lava_shield",
-          "elemental_masters_handbook:class_feature:magma_subschool_magma_furrow",
-          "elemental_masters_handbook:class_feature:monk_archetype_windstep_master",
-          "elemental_masters_handbook:class_feature:mud_subschool_earth",
-          "elemental_masters_handbook:class_feature:mud_subschool_hindering_muck",
-          "elemental_masters_handbook:class_feature:mud_subschool_mud_missile",
-          "elemental_masters_handbook:class_feature:mud_subschool_water",
-          "elemental_masters_handbook:class_feature:oracle_elemental_imbalance_air",
-          "elemental_masters_handbook:class_feature:oracle_elemental_imbalance_earth",
-          "elemental_masters_handbook:class_feature:oracle_elemental_imbalance_fire",
-          "elemental_masters_handbook:class_feature:oracle_elemental_imbalance_water",
-          "elemental_masters_handbook:class_feature:oracle_elemental_mystery",
-          "elemental_masters_handbook:class_feature:ranger_archetype_abendego_diver",
-          "elemental_masters_handbook:class_feature:rogue_archetype_earthshadow",
-          "elemental_masters_handbook:class_feature:rogue_talent_against_the_wall",
-          "elemental_masters_handbook:class_feature:rogue_talent_castling",
-          "elemental_masters_handbook:class_feature:rogue_talent_extra_earthcraft",
-          "elemental_masters_handbook:class_feature:rogue_talent_fortified_position",
-          "elemental_masters_handbook:class_feature:rogue_talent_petrifying_strike",
-          "elemental_masters_handbook:class_feature:rogue_talent_resonating_rumbles",
-          "elemental_masters_handbook:class_feature:rogue_talent_stony_skin",
-          "elemental_masters_handbook:class_feature:rogue_talent_unbalancing_trick",
-          "elemental_masters_handbook:class_feature:salamander_bloodline",
-          "elemental_masters_handbook:class_feature:salamander_bloodline_bloodline_arcana",
-          "elemental_masters_handbook:class_feature:salamander_bloodline_bloodline_powers",
-          "elemental_masters_handbook:class_feature:salamander_bloodline_bonus_spells",
-          "elemental_masters_handbook:class_feature:salamander_bloodline_ember",
-          "elemental_masters_handbook:class_feature:salamander_bloodline_feat_tracker",
-          "elemental_masters_handbook:class_feature:salamander_bloodline_forge_and_fire",
-          "elemental_masters_handbook:class_feature:salamander_bloodline_reforged_flesh",
-          "elemental_masters_handbook:class_feature:salamander_bloodline_searing_heat",
-          "elemental_masters_handbook:class_feature:salamander_bloodline_serpent_s_tail",
-          "elemental_masters_handbook:class_feature:salamander_bloodrager_bloodline_bloodline_powers",
-          "elemental_masters_handbook:class_feature:salamander_bloodrager_bloodline_bloodsmith",
-          "elemental_masters_handbook:class_feature:salamander_bloodrager_bloodline_bonus_spells",
-          "elemental_masters_handbook:class_feature:salamander_bloodrager_bloodline_essence_of_fire",
-          "elemental_masters_handbook:class_feature:salamander_bloodrager_bloodline_feat_tracker",
-          "elemental_masters_handbook:class_feature:salamander_bloodrager_bloodline_master_bloodsmith",
-          "elemental_masters_handbook:class_feature:salamander_bloodrager_bloodline_salamander_scales",
-          "elemental_masters_handbook:class_feature:salamander_bloodrager_bloodline_scorching_heat",
-          "elemental_masters_handbook:class_feature:salamander_bloodrager_bloodline_serpent_s_tail",
-          "elemental_masters_handbook:class_feature:slayer_talent_castling",
-          "elemental_masters_handbook:class_feature:slayer_talent_extra_earthcraft",
-          "elemental_masters_handbook:class_feature:slayer_talent_fortified_position",
-          "elemental_masters_handbook:class_feature:slayer_talent_unbalancing_trick",
-          "elemental_masters_handbook:class_feature:smoke_subschool_air",
-          "elemental_masters_handbook:class_feature:smoke_subschool_body_of_smoke",
-          "elemental_masters_handbook:class_feature:smoke_subschool_fire",
-          "elemental_masters_handbook:class_feature:smoke_subschool_smokesight",
-          "elemental_masters_handbook:class_feature:sorcerer_bloodline_salamander",
-          "elemental_masters_handbook:class_feature:storm_caller_electrical_polarity",
-          "elemental_masters_handbook:class_feature:storm_caller_storm_s_wings",
-          "elemental_masters_handbook:class_feature:storm_caller_stormy_eidolon",
-          "elemental_masters_handbook:class_feature:storm_caller_stormy_eidolon_unchained",
-          "elemental_masters_handbook:class_feature:storm_caller_summon_storm_s_fury",
-          "elemental_masters_handbook:class_feature:summoner_archetype_storm_caller",
-          "elemental_masters_handbook:class_feature:unchained_monk_archetype_windstep_master",
-          "elemental_masters_handbook:class_feature:unchained_summoner_archetype_storm_caller",
-          "elemental_masters_handbook:class_feature:wild_talent_dampening_infusion",
-          "elemental_masters_handbook:class_feature:wild_talent_dazzling_infusion",
-          "elemental_masters_handbook:class_feature:wild_talent_energize_weapon",
-          "elemental_masters_handbook:class_feature:wild_talent_magnetism",
-          "elemental_masters_handbook:class_feature:wild_talent_magnetism_greater",
-          "elemental_masters_handbook:class_feature:wild_talent_penetrating_infusion",
-          "elemental_masters_handbook:class_feature:wild_talent_pillar",
-          "elemental_masters_handbook:class_feature:wild_talent_spindle",
-          "elemental_masters_handbook:class_feature:wild_talent_unnerving_infusion",
-          "elemental_masters_handbook:class_feature:wild_talent_vampiric_infusion",
-          "elemental_masters_handbook:class_feature:windstep_master_hurricane_punch",
-          "elemental_masters_handbook:class_feature:windstep_master_swift_ki",
-          "elemental_masters_handbook:class_feature:windstep_master_wind_step"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "elemental_masters_handbook:class_feature:genie_binder_genie_mastery",
-          "elemental_masters_handbook:class_feature:genie_binder_genie_minion",
-          "elemental_masters_handbook:class_feature:genie_binder_genie_summoner",
-          "elemental_masters_handbook:class_feature:genie_binder_spellcasting_bonus"
-        ]
-      },
+      "excluded": {},
       "files": [
         "emh_abilities_class.lst",
         "support/emh_abilities_class_pu.lst"
       ],
-      "held": 0,
+      "held": 166,
       "pcgen": 166
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "elemental_masters_handbook:equipment:aquemir",
-          "elemental_masters_handbook:equipment:battered_pistol_dragon",
-          "elemental_masters_handbook:equipment:blazing_eyes",
-          "elemental_masters_handbook:equipment:blazing_hand",
-          "elemental_masters_handbook:equipment:corrosenze",
-          "elemental_masters_handbook:equipment:deadground_dust",
-          "elemental_masters_handbook:equipment:density_hammer",
-          "elemental_masters_handbook:equipment:esoteric_diadem_greater_void",
-          "elemental_masters_handbook:equipment:esoteric_diadem_greater_wood",
-          "elemental_masters_handbook:equipment:esoteric_diadem_lesser_void",
-          "elemental_masters_handbook:equipment:esoteric_diadem_lesser_wood",
-          "elemental_masters_handbook:equipment:esoteric_diadem_void",
-          "elemental_masters_handbook:equipment:esoteric_diadem_wood",
-          "elemental_masters_handbook:equipment:figurine_of_wondrous_power_hematite_cougar",
-          "elemental_masters_handbook:equipment:gemcarver_s_tools",
-          "elemental_masters_handbook:equipment:hoarfrost_bones",
-          "elemental_masters_handbook:equipment:light_of_axtarr",
-          "elemental_masters_handbook:equipment:quicksilver_blood",
-          "elemental_masters_handbook:equipment:rod_fossilizing",
-          "elemental_masters_handbook:equipment:smoldering_blood",
-          "elemental_masters_handbook:equipment:somnigrip",
-          "elemental_masters_handbook:equipment:vaporous_lungs",
-          "elemental_masters_handbook:equipment:whirlpool_maw"
-        ]
-      },
+      "excluded": {},
       "files": [
         "emh_equip_arms_armor.lst",
         "emh_equip_general.lst",
         "emh_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 23,
       "pcgen": 23
     },
     "feat": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "elemental_masters_handbook:feat:benthic_spell",
-          "elemental_masters_handbook:feat:bilge_rat",
-          "elemental_masters_handbook:feat:brackish_spell",
-          "elemental_masters_handbook:feat:flumefire_rage",
-          "elemental_masters_handbook:feat:growth_in_ash",
-          "elemental_masters_handbook:feat:hammer_guards_the_anvil",
-          "elemental_masters_handbook:feat:hurricane_punch",
-          "elemental_masters_handbook:feat:improved_elemental_counterspell",
-          "elemental_masters_handbook:feat:joyless_toil",
-          "elemental_masters_handbook:feat:kraggodan_s_stance",
-          "elemental_masters_handbook:feat:masterpiece_blazing_rondo",
-          "elemental_masters_handbook:feat:masterpiece_dance_of_captivating_desire",
-          "elemental_masters_handbook:feat:mobile_gathering",
-          "elemental_masters_handbook:feat:mountain_eyes",
-          "elemental_masters_handbook:feat:stone_handed",
-          "elemental_masters_handbook:feat:storm_breaker",
-          "elemental_masters_handbook:feat:sunblade",
-          "elemental_masters_handbook:feat:tundra_stride",
-          "elemental_masters_handbook:feat:wind_song"
+          "elemental_masters_handbook:feat:kraggodan_s_stance"
         ]
       },
       "files": [
         "emh_feats.lst"
       ],
-      "held": 0,
+      "held": 18,
       "pcgen": 19
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "elemental_masters_handbook:monster_ability:genie_unchained_eidolon_lvl01",
-          "elemental_masters_handbook:monster_ability:genie_unchained_eidolon_lvl04",
-          "elemental_masters_handbook:monster_ability:genie_unchained_eidolon_lvl08",
-          "elemental_masters_handbook:monster_ability:genie_unchained_eidolon_lvl12",
-          "elemental_masters_handbook:monster_ability:genie_unchained_eidolon_lvl16",
-          "elemental_masters_handbook:monster_ability:genie_unchained_eidolon_lvl20"
-        ]
-      },
+      "excluded": {},
       "files": [
         "support/emh_abilities_race_pu.lst"
       ],
-      "held": 0,
+      "held": 6,
       "pcgen": 6
     },
     "race_trait": {
@@ -296,28 +72,11 @@
       "pcgen": 21
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "elemental_masters_handbook:spell:blast_of_wind",
-          "elemental_masters_handbook:spell:carrying_wind",
-          "elemental_masters_handbook:spell:elemental_speech_water_only",
-          "elemental_masters_handbook:spell:expel_blood",
-          "elemental_masters_handbook:spell:lightning_conductor",
-          "elemental_masters_handbook:spell:masterpiece_blazing_rondo",
-          "elemental_masters_handbook:spell:masterpiece_dance_of_captivating_desire",
-          "elemental_masters_handbook:spell:rising_water",
-          "elemental_masters_handbook:spell:second_wind",
-          "elemental_masters_handbook:spell:speak_with_waves",
-          "elemental_masters_handbook:spell:spindrift_spritz",
-          "elemental_masters_handbook:spell:spindrift_spritz_mass",
-          "elemental_masters_handbook:spell:wall_of_mist",
-          "elemental_masters_handbook:spell:waterproof"
-        ]
-      },
+      "excluded": {},
       "files": [
         "emh_spells.lst"
       ],
-      "held": 0,
+      "held": 14,
       "pcgen": 14
     },
     "template": {
@@ -340,8 +99,8 @@
   "license": {
     "copyright_lines": 5,
     "isogl": true,
-    "records_processed": 29,
-    "records_redacted": 0,
+    "records_processed": 256,
+    "records_redacted": 17,
     "third_party_copyright_lines": [
       3
     ]
@@ -422,9 +181,62 @@
         "file": "emh_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 73,
+        "code": "EMH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 83
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 83
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 83
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 83,
+        "code": "EMH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 83
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 79
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 59,
+        "variant": "ElementalMastersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 59
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 59
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 59
       }
     ],
     "ingest_diagnostic_book": [
@@ -526,28 +338,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id elemental_masters_handbook --pcgen-path pathfinder/paizo/player_companion/elemental_masters_handbook (after the join's generators), then check",
-      "what": "class_feature: 162 unit(s) not made in the lane",
-      "where": "data/corpus/elemental_masters_handbook/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id elemental_masters_handbook --pcgen-path pathfinder/paizo/player_companion/elemental_masters_handbook (after the join's generators), then check",
-      "what": "equipment: 23 unit(s) not made in the lane",
-      "where": "data/corpus/elemental_masters_handbook/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id elemental_masters_handbook --pcgen-path pathfinder/paizo/player_companion/elemental_masters_handbook (after the join's generators), then check",
-      "what": "feat: 19 unit(s) not made in the lane",
+      "what": "feat: 1 unit(s) not made in the lane",
       "where": "data/corpus/elemental_masters_handbook/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id elemental_masters_handbook --pcgen-path pathfinder/paizo/player_companion/elemental_masters_handbook (after the join's generators), then check",
-      "what": "monster_ability: 6 unit(s) not made in the lane",
-      "where": "data/corpus/elemental_masters_handbook/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id elemental_masters_handbook --pcgen-path pathfinder/paizo/player_companion/elemental_masters_handbook (after the join's generators), then check",
-      "what": "spell: 14 unit(s) not made in the lane",
-      "where": "data/corpus/elemental_masters_handbook/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/elemental_masters_handbook\"/*.pcc",

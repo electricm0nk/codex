@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Card Caster ~ Arcane Pool Focus",
+    "name": "Arcane Pool Focus",
+    "class": "Card Caster",
+    "description": "A card caster's arcane pool can be used to augment only ranged weapons. At 5th level, a card caster can use his arcane pool to add the following weapon special abilities to ranged weapons: brilliant energy, distance, flaming, flaming burst, frost, icy burst, returning, seeking, shock, shocking burst, and speed. He can use his arcane pool to augment an entire harrow deck as if it were ammunition. All cards fom a deck enhanced with a special ability, such as flaming, must share the same bonus. This ability modifes arcane pool.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Card Caster ~ Arcane Pool Focus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magus Class Feature.CardCasterClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "A card caster's arcane pool can be used to augment only ranged weapons. At 5th level, a card caster can use his arcane pool to add the following weapon special abilities to ranged weapons: brilliant energy, distance, flaming, flaming burst, frost, icy burst, returning, seeking, shock, shocking burst, and speed. He can use his arcane pool to augment an entire harrow deck as if it were ammunition. All cards fom a deck enhanced with a special ability, such as flaming, must share the same bonus. This ability modifes arcane pool."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 102,
+    "record_key": "Card Caster ~ Arcane Pool Focus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

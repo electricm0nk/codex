@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wild Talent ~ Energize Weapon",
+    "name": "Energize Weapon",
+    "class": "Wild Talent",
+    "description": "Element air, fire, void, or water; Type form infusion; Level 1; Burn 1; Associated Blasts blue flame, cold, electric, fire, negative; Saving Throw none; Choose a manufactured weapon in your hand (not an unarmed strike or natural attack); if the weapon is a double weapon, you must choose one of its ends to receive this benefit. You imbue the chosen weapon with your elemental energy as part of an attack action, charge action, or full-attack action to add extra damage to each of your attacks with that weapon until the beginning of your next turn. Your attacks with the chosen weapon during that action deal %1d6 additional points of damage. Blue flame blasts deal double this additional damage. The additional damage is of the same type as the infused blast's damage. This additional damage ignores spell resistance and doesn't apply any modifiers to your kinetic blast's damage (such as your Constitution modifier).|1+((KineticistLVL-1)/6)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Energize Weapon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Infusion Wild Talent"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:KineticistLVL_Air,1],[PREVARGTEQ:KineticistLVL_Fire,1],[PREVARGTEQ:KineticistLVL_Void,1],[PREVARGTEQ:KineticistLVL_Water,1]"
+      },
+      {
+        "key": "DESC",
+        "value": "Element air, fire, void, or water; Type form infusion; Level 1; Burn 1; Associated Blasts blue flame, cold, electric, fire, negative; Saving Throw none; Choose a manufactured weapon in your hand (not an unarmed strike or natural attack); if the weapon is a double weapon, you must choose one of its ends to receive this benefit. You imbue the chosen weapon with your elemental energy as part of an attack action, charge action, or full-attack action to add extra damage to each of your attacks with that weapon until the beginning of your next turn. Your attacks with the chosen weapon during that action deal %1d6 additional points of damage. Blue flame blasts deal double this additional damage. The additional damage is of the same type as the infused blast's damage. This additional damage ignores spell resistance and doesn't apply any modifiers to your kinetic blast's damage (such as your Constitution modifier).|1+((KineticistLVL-1)/6)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 130,
+    "record_key": "Wild Talent ~ Energize Weapon"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

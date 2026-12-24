@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wild Talent ~ Kinetic Revivification",
+    "name": "Kinetic Revivification",
+    "class": "Wild Talent",
+    "description": "Element aether or water; Type utility (Su); Level 6; Burn -; You can bring an ally who died within 1 round back from the dead with your kinetic healer wild talent similarly to the breath of life spell, except the ally regains the normal number of hit points from the kinetic healer utility wild talent instead of the amount healed by breath of life. An ally revived in this way takes 1 point of burn + any points of burn from the kinetic healer utility wild talent (if you choose to have the ally take points of burn instead of taking it yourself). If you have the metahealer ability (such as from the kinetic chirurgeon kineticist archetype found on page 90 of Occult Adventures), this feat instead allows you to bring an ally back who died within a number of rounds equal to 3 + the ally's Constitution modifier (minimum 0) - the number of points of burn the ally had taken before it died. For each round that the ally was dead, when it is brought back to life in this way, it takes 1 additional point of burn + any points of burn from the kinetic healer talent.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Kinetic Revivification"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Utility Wild Talent.Utility Wild Talent Aether.Utility Wild Talent Water"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite kinetic healer"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Wild Talent ~ kinetic healer"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:KineticistLVL_Aether,6],[PREVARGTEQ:KineticistLVL_Water,6]"
+      },
+      {
+        "key": "DESC",
+        "value": "Element aether or water; Type utility (Su); Level 6; Burn -; You can bring an ally who died within 1 round back from the dead with your kinetic healer wild talent similarly to the breath of life spell, except the ally regains the normal number of hit points from the kinetic healer utility wild talent instead of the amount healed by breath of life. An ally revived in this way takes 1 point of burn + any points of burn from the kinetic healer utility wild talent (if you choose to have the ally take points of burn instead of taking it yourself). If you have the metahealer ability (such as from the kinetic chirurgeon kineticist archetype found on page 90 of Occult Adventures), this feat instead allows you to bring an ally back who died within a number of rounds equal to 3 + the ally's Constitution modifier (minimum 0) - the number of points of burn the ally had taken before it died. For each round that the ally was dead, when it is brought back to life in this way, it takes 1 additional point of burn + any points of burn from the kinetic healer talent."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 96,
+    "record_key": "Wild Talent ~ Kinetic Revivification"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -12,223 +12,39 @@
       "pcgen": 3
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "healers_handbook:class_feature:alchemist_archetype_sacrament_alchemist",
-          "healers_handbook:class_feature:alchemist_archetype_wasteland_blightbreaker",
-          "healers_handbook:class_feature:angelfire_apostle_armor_proficiency",
-          "healers_handbook:class_feature:angelfire_apostle_channel_angelfire",
-          "healers_handbook:class_feature:angelfire_apostle_cleansing_flames",
-          "healers_handbook:class_feature:angelfire_apostle_diminished_spellcasting",
-          "healers_handbook:class_feature:angelfire_apostle_extra_channel",
-          "healers_handbook:class_feature:angelfire_apostle_versatile_healing_channel",
-          "healers_handbook:class_feature:arcane_physician_brew_potion",
-          "healers_handbook:class_feature:arcane_physician_medicinal_alchemy",
-          "healers_handbook:class_feature:bard_archetype_faith_singer",
-          "healers_handbook:class_feature:bard_archetype_solacer",
-          "healers_handbook:class_feature:benefactor_benefactor_ethos",
-          "healers_handbook:class_feature:benefactor_benefactor_hexes",
-          "healers_handbook:class_feature:benefactor_hex_boon_reservoir",
-          "healers_handbook:class_feature:benefactor_hex_expanded_boon",
-          "healers_handbook:class_feature:benefactor_hex_suppress_curse",
-          "healers_handbook:class_feature:blessings_community_cooperation_blessing",
-          "healers_handbook:class_feature:blessings_healing_restoration_blessing",
-          "healers_handbook:class_feature:blessings_healing_resurrection_blessing",
-          "healers_handbook:class_feature:blessings_liberation_freedom_blessing",
-          "healers_handbook:class_feature:blessings_nobility_martyr_blessing",
-          "healers_handbook:class_feature:cleric_archetype_angelfire_apostle",
-          "healers_handbook:class_feature:cleric_archetype_sacred_attendant",
-          "healers_handbook:class_feature:cleric_archetype_stoic_caregiver",
-          "healers_handbook:class_feature:cleric_spellcasting_reduction",
-          "healers_handbook:class_feature:community_cooperation_blessing_fight_as_one",
-          "healers_handbook:class_feature:community_cooperation_blessing_team_effort",
-          "healers_handbook:class_feature:disciple_of_wholeness_healing_ki",
-          "healers_handbook:class_feature:disciple_of_wholeness_hone_body",
-          "healers_handbook:class_feature:disciple_of_wholeness_hone_body_greater",
-          "healers_handbook:class_feature:disciple_of_wholeness_hone_soul",
-          "healers_handbook:class_feature:discovery_neutralizing_bomb",
-          "healers_handbook:class_feature:discovery_purging_mutagen",
-          "healers_handbook:class_feature:discovery_remedy_extract",
-          "healers_handbook:class_feature:divine_bond_agathion_bond",
-          "healers_handbook:class_feature:divine_bond_angelic_bond",
-          "healers_handbook:class_feature:divine_bond_archon_bond",
-          "healers_handbook:class_feature:druid_archetype_nature_priest",
-          "healers_handbook:class_feature:druid_archetype_restorer",
-          "healers_handbook:class_feature:faith_singer_devout_spell_knowledge",
-          "healers_handbook:class_feature:faith_singer_faithful",
-          "healers_handbook:class_feature:healing_restoration_blessing_ameliorating_touch",
-          "healers_handbook:class_feature:healing_restoration_blessing_fast_healing",
-          "healers_handbook:class_feature:healing_resurrection_blessing_powerful_healer",
-          "healers_handbook:class_feature:healing_resurrection_blessing_return_of_the_fallen",
-          "healers_handbook:class_feature:invigorator_bestow_hope",
-          "healers_handbook:class_feature:invigorator_champion_of_life",
-          "healers_handbook:class_feature:invigorator_holy_fount",
-          "healers_handbook:class_feature:liberation_freedom_blessing_greater_liberation",
-          "healers_handbook:class_feature:liberation_freedom_blessing_liberation",
-          "healers_handbook:class_feature:masterpiece_endless_waltz_of_the_eldest",
-          "healers_handbook:class_feature:masterpiece_symphony_of_sylandurla_s_ascent",
-          "healers_handbook:class_feature:mercy_confused",
-          "healers_handbook:class_feature:mercy_deceived",
-          "healers_handbook:class_feature:mercy_enfeebled",
-          "healers_handbook:class_feature:mercy_haunted",
-          "healers_handbook:class_feature:mercy_injured",
-          "healers_handbook:class_feature:mercy_restorative",
-          "healers_handbook:class_feature:mercy_riled",
-          "healers_handbook:class_feature:mercy_targeted",
-          "healers_handbook:class_feature:monk_archetype_disciple_of_wholeness",
-          "healers_handbook:class_feature:nature_priest_chosen_druid",
-          "healers_handbook:class_feature:nature_priest_class_skills",
-          "healers_handbook:class_feature:nature_priest_divine_servants",
-          "healers_handbook:class_feature:nature_priest_faithful",
-          "healers_handbook:class_feature:nature_priest_shepherd_of_the_faithful",
-          "healers_handbook:class_feature:nature_priest_studious_piety",
-          "healers_handbook:class_feature:nature_priest_weapon_proficiencies",
-          "healers_handbook:class_feature:nature_s_bond_druidic_herbalism",
-          "healers_handbook:class_feature:nobility_martyr_blessing_inspiring_word",
-          "healers_handbook:class_feature:nobility_martyr_blessing_martyr_s_sacrifice",
-          "healers_handbook:class_feature:oracle_archetype_pei_zin_practitioner",
-          "healers_handbook:class_feature:oracle_succor_mystery",
-          "healers_handbook:class_feature:paladin_archetype_invigorator",
-          "healers_handbook:class_feature:pei_zin_practitioner_healer_s_way",
-          "healers_handbook:class_feature:pei_zin_practitioner_master_healing_technique",
-          "healers_handbook:class_feature:pei_zin_practitioner_master_herbalist",
-          "healers_handbook:class_feature:ranger_archetype_wilderness_medic",
-          "healers_handbook:class_feature:restoration_spirit_channel",
-          "healers_handbook:class_feature:restoration_spirit_healer_s_touch",
-          "healers_handbook:class_feature:restoration_spirit_manifestation",
-          "healers_handbook:class_feature:restoration_spirit_spirit_of_life",
-          "healers_handbook:class_feature:restorer_enemy_of_blight",
-          "healers_handbook:class_feature:restorer_guide_across_lifetimes",
-          "healers_handbook:class_feature:restorer_healing_touch",
-          "healers_handbook:class_feature:restorer_natural_medic",
-          "healers_handbook:class_feature:sacrament_alchemist_divinely_inspired_alchemy",
-          "healers_handbook:class_feature:sacrament_alchemist_faithful",
-          "healers_handbook:class_feature:sacrament_alchemist_sacramental_cognatogen",
-          "healers_handbook:class_feature:sacred_attendant_channel_beauty",
-          "healers_handbook:class_feature:sacred_attendant_domains",
-          "healers_handbook:class_feature:sacred_attendant_inspiring_camaraderie",
-          "healers_handbook:class_feature:sacred_attendant_nimble",
-          "healers_handbook:class_feature:sacred_attendant_nurture_grace",
-          "healers_handbook:class_feature:shaman_archetype_benefactor",
-          "healers_handbook:class_feature:shaman_spirit_hex_enhanced_cures",
-          "healers_handbook:class_feature:shaman_spirit_hex_life_link",
-          "healers_handbook:class_feature:shaman_spirit_hex_life_sight",
-          "healers_handbook:class_feature:shaman_spirit_hex_shell_of_succor",
-          "healers_handbook:class_feature:shaman_spirit_hex_spirit_boost",
-          "healers_handbook:class_feature:shaman_spirit_restoration",
-          "healers_handbook:class_feature:solacer_class_skills",
-          "healers_handbook:class_feature:solacer_creative_treatment",
-          "healers_handbook:class_feature:solacer_inspire_tenacity",
-          "healers_handbook:class_feature:solacer_invigorating_artistry",
-          "healers_handbook:class_feature:solacer_learned_physician",
-          "healers_handbook:class_feature:stoic_caregiver_domains",
-          "healers_handbook:class_feature:stoic_caregiver_fated_cures",
-          "healers_handbook:class_feature:stoic_caregiver_midwife_training",
-          "healers_handbook:class_feature:stoic_caregiver_positive_channeler",
-          "healers_handbook:class_feature:stoic_caregiver_three_aspect_channel",
-          "healers_handbook:class_feature:succor_mysteries_class_skills",
-          "healers_handbook:class_feature:succor_mystery_combat_healer",
-          "healers_handbook:class_feature:succor_mystery_curse_of_dampening",
-          "healers_handbook:class_feature:succor_mystery_enhanced_afflictions",
-          "healers_handbook:class_feature:succor_mystery_enhanced_cures",
-          "healers_handbook:class_feature:succor_mystery_final_revelation",
-          "healers_handbook:class_feature:succor_mystery_perfect_aid",
-          "healers_handbook:class_feature:succor_mystery_pitiful_foe",
-          "healers_handbook:class_feature:succor_mystery_shell_of_succor",
-          "healers_handbook:class_feature:succor_mystery_soul_siphon",
-          "healers_handbook:class_feature:succor_mystery_succor_boost",
-          "healers_handbook:class_feature:succor_mystery_teamwork_mastery",
-          "healers_handbook:class_feature:wasteland_blightbreaker_banish_blights",
-          "healers_handbook:class_feature:wasteland_blightbreaker_healing_infusion",
-          "healers_handbook:class_feature:wasteland_blightbreaker_swift_healing_infusions",
-          "healers_handbook:class_feature:wild_talent_kinetic_restoration",
-          "healers_handbook:class_feature:wild_talent_kinetic_revivification",
-          "healers_handbook:class_feature:wilderness_medic_herbal_medicine",
-          "healers_handbook:class_feature:wilderness_medic_herbalist_training",
-          "healers_handbook:class_feature:wilderness_medic_rallying_bond",
-          "healers_handbook:class_feature:witch_grand_hex_death_interrupted",
-          "healers_handbook:class_feature:witch_hex_ameliorating",
-          "healers_handbook:class_feature:witch_major_hex_major_ameliorating",
-          "healers_handbook:class_feature:witch_major_hex_regenerative_sinew",
-          "healers_handbook:class_feature:witch_patron_recovery",
-          "healers_handbook:class_feature:wizard_archetype_arcane_physician"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hhb_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 138,
       "pcgen": 138
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "healers_handbook:equipment:gloves_of_stolen_breath",
-          "healers_handbook:equipment:healer_s_satchel_normal",
-          "healers_handbook:equipment:healer_s_satchel_specialized",
-          "healers_handbook:equipment:memoriam_root",
-          "healers_handbook:equipment:nursing_necklace_ant",
-          "healers_handbook:equipment:nursing_necklace_centipede",
-          "healers_handbook:equipment:nursing_necklace_leech",
-          "healers_handbook:equipment:nursing_necklace_mosquito",
-          "healers_handbook:equipment:nursing_necklace_spider",
-          "healers_handbook:equipment:phoenix_feather",
-          "healers_handbook:equipment:ring_of_resumption",
-          "healers_handbook:equipment:silver_soul_cord",
-          "healers_handbook:equipment:soothing_lyre",
-          "healers_handbook:equipment:trollskin_tourniquet",
-          "healers_handbook:equipment:unicorn_s_blackened_horn"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hhb_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 15,
       "pcgen": 15
     },
     "feat": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "healers_handbook:feat:combat_vigor",
-          "healers_handbook:feat:conditional_spell",
-          "healers_handbook:feat:contingent_spell",
-          "healers_handbook:feat:curative_mastery",
-          "healers_handbook:feat:fortuitous_vigor",
-          "healers_handbook:feat:insidious_healing",
-          "healers_handbook:feat:lifebound",
-          "healers_handbook:feat:masterpiece_endless_waltz_of_the_eldest",
-          "healers_handbook:feat:masterpiece_symphony_of_sylandurla_s_ascent",
-          "healers_handbook:feat:painful_cures",
-          "healers_handbook:feat:restorative_vigor",
-          "healers_handbook:feat:take_a_breather",
-          "healers_handbook:feat:unconquerable_resolve",
-          "healers_handbook:feat:vim_and_vigor"
+          "healers_handbook:feat:masterpiece_symphony_of_sylandurla_s_ascent"
         ]
       },
       "files": [
         "hhb_feats.lst"
       ],
-      "held": 0,
+      "held": 13,
       "pcgen": 14
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "healers_handbook:spell:balance_of_suffering",
-          "healers_handbook:spell:befuddled_combatant",
-          "healers_handbook:spell:curative_distillation",
-          "healers_handbook:spell:healing_flames",
-          "healers_handbook:spell:healing_token",
-          "healers_handbook:spell:inspiring_recovery",
-          "healers_handbook:spell:masterpiece_endless_waltz_of_the_eldest",
-          "healers_handbook:spell:masterpiece_symphony_of_sylandurla_s_ascent",
-          "healers_handbook:spell:purify_body"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hhb_spells.lst"
       ],
-      "held": 0,
+      "held": 9,
       "pcgen": 9
     },
     "template": {
@@ -251,8 +67,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 25,
-    "records_redacted": 19,
+    "records_processed": 200,
+    "records_redacted": 22,
     "third_party_copyright_lines": [
       3
     ]
@@ -308,9 +124,62 @@
         "file": "hhb_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 83,
+        "code": "HHB"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 93
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 93
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 93
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 93,
+        "code": "HHB"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 93
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 89
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 71,
+        "variant": "HealersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 71
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 71
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 71
       }
     ],
     "ingest_diagnostic_book": [
@@ -407,23 +276,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id healers_handbook --pcgen-path pathfinder/paizo/player_companion/healers_handbook (after the join's generators), then check",
-      "what": "class_feature: 138 unit(s) not made in the lane",
-      "where": "data/corpus/healers_handbook/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id healers_handbook --pcgen-path pathfinder/paizo/player_companion/healers_handbook (after the join's generators), then check",
-      "what": "equipment: 15 unit(s) not made in the lane",
-      "where": "data/corpus/healers_handbook/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id healers_handbook --pcgen-path pathfinder/paizo/player_companion/healers_handbook (after the join's generators), then check",
-      "what": "feat: 14 unit(s) not made in the lane",
+      "what": "feat: 1 unit(s) not made in the lane",
       "where": "data/corpus/healers_handbook/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id healers_handbook --pcgen-path pathfinder/paizo/player_companion/healers_handbook (after the join's generators), then check",
-      "what": "spell: 9 unit(s) not made in the lane",
-      "where": "data/corpus/healers_handbook/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/healers_handbook\"/*.pcc",

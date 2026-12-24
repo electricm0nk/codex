@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Witch Patron ~ Protection",
+    "name": "Protection Patron",
+    "class": "Witch Patron",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Patron ~ Protection"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchPatron.SpecialQuality"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=1|Sanctuary|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,2],[!PREABILITY:1,CATEGORY=Archetype,TYPE.WitchPatronSpell2]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=2|Resist Energy|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,4],[!PREABILITY:1,CATEGORY=Archetype,TYPE.WitchPatronSpell4]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=3|Wrathful Mantle|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,6],[!PREABILITY:1,CATEGORY=Archetype,TYPE.WitchPatronSpell6]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=4|Stoneskin|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,8],[!PREABILITY:1,CATEGORY=Archetype,TYPE.WitchPatronSpell8]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=5|Interposing Hand|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,10],[!PREABILITY:1,CATEGORY=Archetype,TYPE.WitchPatronSpell10]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=6|Forbiddance|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,12],[!PREABILITY:1,CATEGORY=Archetype,TYPE.WitchPatronSpell12]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=7|Spell Immunity (Greater)|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,14],[!PREABILITY:1,CATEGORY=Archetype,TYPE.WitchPatronSpell14]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=8|Prismatic Wall|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,16],[!PREABILITY:1,CATEGORY=Archetype,TYPE.WitchPatronSpell16]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=9|Freedom|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,18],[!PREABILITY:1,CATEGORY=Archetype,TYPE.WitchPatronSpell18]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 218,
+    "record_key": "Witch Patron ~ Protection"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -12,81 +12,20 @@
       "pcgen": 7
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "monster_summoners_handbook:class_feature:ancestral_harbinger_spirit_servants",
-          "monster_summoners_handbook:class_feature:bloodrager_archetype_ancestral_harbinger",
-          "monster_summoners_handbook:class_feature:cleric_archetype_herald_caller",
-          "monster_summoners_handbook:class_feature:counter_summoner_counter_summon",
-          "monster_summoners_handbook:class_feature:counter_summoner_detect_summons",
-          "monster_summoners_handbook:class_feature:counter_summoner_weaken_summons",
-          "monster_summoners_handbook:class_feature:druid_archetype_elemental_ally",
-          "monster_summoners_handbook:class_feature:elemental_ally_elemental_eidolons",
-          "monster_summoners_handbook:class_feature:elemental_ally_elemental_empathy",
-          "monster_summoners_handbook:class_feature:elemental_ally_elemental_magic",
-          "monster_summoners_handbook:class_feature:elemental_ally_elemental_resistance",
-          "monster_summoners_handbook:class_feature:herald_caller_call_heralds",
-          "monster_summoners_handbook:class_feature:herald_caller_dedicated_summoner",
-          "monster_summoners_handbook:class_feature:herald_caller_divine_heralds",
-          "monster_summoners_handbook:class_feature:herald_caller_mighty_heralds",
-          "monster_summoners_handbook:class_feature:herald_caller_skill_ranks",
-          "monster_summoners_handbook:class_feature:hunter_planar_focus_air",
-          "monster_summoners_handbook:class_feature:hunter_planar_focus_chaotic",
-          "monster_summoners_handbook:class_feature:hunter_planar_focus_cold",
-          "monster_summoners_handbook:class_feature:hunter_planar_focus_earth",
-          "monster_summoners_handbook:class_feature:hunter_planar_focus_evil",
-          "monster_summoners_handbook:class_feature:hunter_planar_focus_fire",
-          "monster_summoners_handbook:class_feature:hunter_planar_focus_good",
-          "monster_summoners_handbook:class_feature:hunter_planar_focus_lawful",
-          "monster_summoners_handbook:class_feature:hunter_planar_focus_shadow",
-          "monster_summoners_handbook:class_feature:hunter_planar_focus_water",
-          "monster_summoners_handbook:class_feature:inquisitor_archetype_monster_tactician",
-          "monster_summoners_handbook:class_feature:magus_arcana_intuitive_protection",
-          "monster_summoners_handbook:class_feature:magus_arcana_planar_hunter",
-          "monster_summoners_handbook:class_feature:masterpiece_ballad_of_the_homesick_wanderer",
-          "monster_summoners_handbook:class_feature:monster_tactician_summon_monster",
-          "monster_summoners_handbook:class_feature:monster_tactician_summon_tactics",
-          "monster_summoners_handbook:class_feature:morphic_savant_chaos_magic",
-          "monster_summoners_handbook:class_feature:morphic_savant_eidolon_of_chaos",
-          "monster_summoners_handbook:class_feature:morphic_savant_morphic_monsters",
-          "monster_summoners_handbook:class_feature:summoner_archetype_counter_summoner",
-          "monster_summoners_handbook:class_feature:summoner_archetype_morphic_savant",
-          "monster_summoners_handbook:class_feature:summoner_archetype_unwavering_conduit",
-          "monster_summoners_handbook:class_feature:unwavering_conduit_eidolon_of_law",
-          "monster_summoners_handbook:class_feature:unwavering_conduit_law_magic",
-          "monster_summoners_handbook:class_feature:unwavering_conduit_unwavering_monsters",
-          "monster_summoners_handbook:class_feature:witch_hex_disrupt_connection"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "monster_summoners_handbook:class_feature:ancestral_harbinger_spirit_guardian"
-        ]
-      },
+      "excluded": {},
       "files": [
         "msh_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 43,
       "pcgen": 43
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "monster_summoners_handbook:equipment:armor_of_fragmenting_stone",
-          "monster_summoners_handbook:equipment:bracers_of_celestial_intervention",
-          "monster_summoners_handbook:equipment:caller_s_feather",
-          "monster_summoners_handbook:equipment:periapt_of_temporary_familiar",
-          "monster_summoners_handbook:equipment:rod_giant_summoning",
-          "monster_summoners_handbook:equipment:rod_giant_summoning_greater",
-          "monster_summoners_handbook:equipment:rod_giant_summoning_lesser",
-          "monster_summoners_handbook:equipment:summoner_s_robe",
-          "monster_summoners_handbook:equipment:sword_of_tempests",
-          "monster_summoners_handbook:equipment:visage_of_the_bound"
-        ]
-      },
+      "excluded": {},
       "files": [
         "msh_equip_arms_armor.lst",
         "msh_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 10,
       "pcgen": 10
     },
     "equipment_modifier": {
@@ -102,82 +41,27 @@
       "pcgen": 1
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "monster_summoners_handbook:feat:augment_calling",
-          "monster_summoners_handbook:feat:banishing_critical",
-          "monster_summoners_handbook:feat:dimensional_awareness",
-          "monster_summoners_handbook:feat:dimensional_disruption",
-          "monster_summoners_handbook:feat:dispel_focus",
-          "monster_summoners_handbook:feat:expanded_summon_monster",
-          "monster_summoners_handbook:feat:greater_dispel_focus",
-          "monster_summoners_handbook:feat:masterpiece_ballad_of_the_homesick_wanderer",
-          "monster_summoners_handbook:feat:planar_focus",
-          "monster_summoners_handbook:feat:scouting_summons",
-          "monster_summoners_handbook:feat:solid_shadows",
-          "monster_summoners_handbook:feat:tattoo_attunement",
-          "monster_summoners_handbook:feat:tattoo_conversion",
-          "monster_summoners_handbook:feat:tattoo_transformation",
-          "monster_summoners_handbook:feat:versatile_summon_monster",
-          "monster_summoners_handbook:feat:versatile_summon_nature_s_ally"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "monster_summoners_handbook:feat:summon_guardian_spirit"
-        ]
-      },
+      "excluded": {},
       "files": [
         "msh_feats.lst"
       ],
-      "held": 0,
+      "held": 17,
       "pcgen": 17
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "monster_summoners_handbook:monster_ability:aerial_creature_bonus_damage",
-          "monster_summoners_handbook:monster_ability:aerial_creature_movement_bonus",
-          "monster_summoners_handbook:monster_ability:aqueous_creature_bonus_damage",
-          "monster_summoners_handbook:monster_ability:aqueous_creature_movement_bonus",
-          "monster_summoners_handbook:monster_ability:chthonic_creature_bonus_damage",
-          "monster_summoners_handbook:monster_ability:chthonic_creature_movement_bonus",
-          "monster_summoners_handbook:monster_ability:dark_creature_shadow_blend",
-          "monster_summoners_handbook:monster_ability:fiery_creature_bonus_damage",
-          "monster_summoners_handbook:monster_ability:primordial_creature_bonus_damage",
-          "monster_summoners_handbook:monster_ability:primordial_creature_spell_like_abilities"
-        ]
-      },
+      "excluded": {},
       "files": [
         "msh_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 10,
       "pcgen": 10
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "monster_summoners_handbook:spell:alter_summoned_monster",
-          "monster_summoners_handbook:spell:final_sacrifice",
-          "monster_summoners_handbook:spell:gird_ally",
-          "monster_summoners_handbook:spell:instant_restoration",
-          "monster_summoners_handbook:spell:master_s_escape",
-          "monster_summoners_handbook:spell:master_s_mutation",
-          "monster_summoners_handbook:spell:masterpiece_ballad_of_the_homesick_wanderer",
-          "monster_summoners_handbook:spell:summon_laborers",
-          "monster_summoners_handbook:spell:summon_monster_i_monster_tactician",
-          "monster_summoners_handbook:spell:summon_monster_ii_monster_tactician",
-          "monster_summoners_handbook:spell:summon_monster_iii_monster_tactician",
-          "monster_summoners_handbook:spell:summon_monster_iv_monster_tactician",
-          "monster_summoners_handbook:spell:summon_monster_ix_monster_tactician",
-          "monster_summoners_handbook:spell:summon_monster_v_monster_tactician",
-          "monster_summoners_handbook:spell:summon_monster_vi_monster_tactician",
-          "monster_summoners_handbook:spell:summon_monster_vii_monster_tactician",
-          "monster_summoners_handbook:spell:summon_monster_viii_monster_tactician"
-        ]
-      },
+      "excluded": {},
       "files": [
         "msh_spells.lst"
       ],
-      "held": 0,
+      "held": 17,
       "pcgen": 17
     },
     "template": {
@@ -201,8 +85,8 @@
   "license": {
     "copyright_lines": 12,
     "isogl": true,
-    "records_processed": 45,
-    "records_redacted": 8,
+    "records_processed": 142,
+    "records_redacted": 13,
     "third_party_copyright_lines": [
       3,
       4,
@@ -261,9 +145,62 @@
         "file": "msh_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 94,
+        "code": "MSH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 104
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 104
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 104
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 104,
+        "code": "MSH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 104
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 100
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 82,
+        "variant": "MonsterSummonersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 82
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 82
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 82
       }
     ],
     "ingest_diagnostic_book": [
@@ -365,33 +302,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id monster_summoners_handbook --pcgen-path pathfinder/paizo/player_companion/monster_summoners_handbook (after the join's generators), then check",
-      "what": "class_feature: 42 unit(s) not made in the lane",
-      "where": "data/corpus/monster_summoners_handbook/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id monster_summoners_handbook --pcgen-path pathfinder/paizo/player_companion/monster_summoners_handbook (after the join's generators), then check",
-      "what": "equipment: 10 unit(s) not made in the lane",
-      "where": "data/corpus/monster_summoners_handbook/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id monster_summoners_handbook --pcgen-path pathfinder/paizo/player_companion/monster_summoners_handbook (after the join's generators), then check",
       "what": "equipment_modifier: 1 unit(s) not made in the lane",
       "where": "data/corpus/monster_summoners_handbook/equipment_modifier/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id monster_summoners_handbook --pcgen-path pathfinder/paizo/player_companion/monster_summoners_handbook (after the join's generators), then check",
-      "what": "feat: 16 unit(s) not made in the lane",
-      "where": "data/corpus/monster_summoners_handbook/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id monster_summoners_handbook --pcgen-path pathfinder/paizo/player_companion/monster_summoners_handbook (after the join's generators), then check",
-      "what": "monster_ability: 10 unit(s) not made in the lane",
-      "where": "data/corpus/monster_summoners_handbook/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id monster_summoners_handbook --pcgen-path pathfinder/paizo/player_companion/monster_summoners_handbook (after the join's generators), then check",
-      "what": "spell: 17 unit(s) not made in the lane",
-      "where": "data/corpus/monster_summoners_handbook/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/monster_summoners_handbook\"/*.pcc",

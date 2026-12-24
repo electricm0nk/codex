@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Heritor Knight ~ Mighty Strike",
+    "name": "Mighty Strike",
+    "class": "Heritor Knight",
+    "description": "A heritor knight gains Vital Strike and Improved Vital Strike as bonus feats. Whenever the heritor knight makes a melee attack as a standard action, she can apply the effects of Improved Vital Strike to that attack. If she has Greater Vital Strike, she can apply that feat's effects instead.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Heritor Knight ~ Mighty Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Heritor Knight Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "A heritor knight gains Vital Strike and Improved Vital Strike as bonus feats. Whenever the heritor knight makes a melee attack as a standard action, she can apply the effects of Improved Vital Strike to that attack. If she has Greater Vital Strike, she can apply that feat's effects instead."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Vital Strike|Improved Vital Strike"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 96,
+    "record_key": "Heritor Knight ~ Mighty Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

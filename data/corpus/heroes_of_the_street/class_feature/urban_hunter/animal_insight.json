@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Urban Hunter ~ Animal Insight",
+    "name": "Animal Insight",
+    "class": "Hunter",
+    "description": "An urban hunter and her animal companion learn to combine their insights to defeat deception and manipulation. As long as they are within 30 feet of each other, both hunter and animal companion gain a +%1 insight bonus on Sense Motive checks. They also gain a +2 insight bonus on Will saving throws against illusions and mind-affecting effects.|HunterLVL/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Urban Hunter ~ Animal Insight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hunter Class Features.UrbanHunterClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "An urban hunter and her animal companion learn to combine their insights to defeat deception and manipulation. As long as they are within 30 feet of each other, both hunter and animal companion gain a +%1 insight bonus on Sense Motive checks. They also gain a +2 insight bonus on Will saving throws against illusions and mind-affecting effects.|HunterLVL/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 on Will saves vs. illusions and mind-affecting effects."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 88,
+    "record_key": "Urban Hunter ~ Animal Insight"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

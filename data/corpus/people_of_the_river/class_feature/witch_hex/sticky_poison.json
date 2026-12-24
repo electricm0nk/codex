@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Witch Hex ~ Sticky Poison",
+    "name": "Sticky Poison",
+    "class": "Witch",
+    "description": "DC %1 |WitchHexDC_StickyPoison Any poison the witch creates is sticky - when the witch applies it to a weapon, the weapon remains poisoned for %1 strikes.|INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Hex ~ Sticky Poison"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialAttack.WitchHex.MinorHex"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "WitchLVL,6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_StickyPoison|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_StickyPoison"
+      },
+      {
+        "key": "DESC",
+        "value": "Any poison the witch creates is sticky - when the witch applies it to a weapon, the weapon remains poisoned for %1 strikes.|INT"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Sticky Poison"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_StickyPoison|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_StickyPoison|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Sticky Poison)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 148,
+    "record_key": "Witch Hex ~ Sticky Poison"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

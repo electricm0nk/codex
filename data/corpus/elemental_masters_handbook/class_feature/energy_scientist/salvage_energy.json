@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Energy Scientist ~ Salvage Energy",
+    "name": "Salvage Energy",
+    "class": "Alchemist",
+    "description": "An energy scientist can siphon power from slain elementals into temporary alchemical weapons. While studying the remains of an elemental that has been dead for no longer than 1 minute per alchemist level, you can attempt a Craft (alchemy) check (DC = 20 + the elemental's CR) as a standard action. Success means the alchemist produces a number of canisters of alchemist's fire (from fire and magma elementals), bottled lightning UE (from air and lightning elementals), deadground dust (from earth and mud elementals; see page 31), or liquid ice UE (from water and ice elementals) equal to half the elemental's CR, rounded down. These items cannot be sold and become inert after 24 hours. The save DCs of the items produced increase by 2.|PRECLASS:1,Alchemist=6",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Energy Scientist ~ Salvage Energy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.EnergyScientistClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "An energy scientist can siphon power from slain elementals into temporary alchemical weapons. While studying the remains of an elemental that has been dead for no longer than 1 minute per alchemist level, you can attempt a Craft (alchemy) check (DC = 20 + the elemental's CR) as a standard action. Success means the alchemist produces a number of canisters of alchemist's fire (from fire and magma elementals), bottled lightning UE (from air and lightning elementals), deadground dust (from earth and mud elementals; see page 31), or liquid ice UE (from water and ice elementals) equal to half the elemental's CR, rounded down. These items cannot be sold and become inert after 24 hours."
+      },
+      {
+        "key": "DESC",
+        "value": "The save DCs of the items produced increase by 2.|PRECLASS:1,Alchemist=6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 16,
+    "record_key": "Energy Scientist ~ Salvage Energy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

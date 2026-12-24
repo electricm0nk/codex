@@ -13,241 +13,37 @@
       "pcgen": 25
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "legacy_of_dragons:class_feature:alchemist_archetype_dragonblood_chymist",
-          "legacy_of_dragons:class_feature:astral",
-          "legacy_of_dragons:class_feature:brine",
-          "legacy_of_dragons:class_feature:cavalier_archetype_drakerider",
-          "legacy_of_dragons:class_feature:cloud",
-          "legacy_of_dragons:class_feature:companion_drake_companion",
-          "legacy_of_dragons:class_feature:crystal",
-          "legacy_of_dragons:class_feature:discovery_elemental_mutagen_air",
-          "legacy_of_dragons:class_feature:discovery_elemental_mutagen_earth",
-          "legacy_of_dragons:class_feature:discovery_elemental_mutagen_fire",
-          "legacy_of_dragons:class_feature:discovery_elemental_mutagen_water",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_astral",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_brine",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_cloud",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_crystal",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_dream",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_etheric",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_forest",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_lunar",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_magma",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_nightmare",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_occult_cold",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_occult_fire",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_sea",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_sky",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_solar",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_sovereign",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_time",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_umbral",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_underworld",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_void",
-          "legacy_of_dragons:class_feature:draconic_bloodline_choice_vortex",
-          "legacy_of_dragons:class_feature:draconic_druid_drake_companion",
-          "legacy_of_dragons:class_feature:draconic_druid_temp_bonuses",
-          "legacy_of_dragons:class_feature:draconic_resistance_bludgeoning",
-          "legacy_of_dragons:class_feature:draconic_resistance_piercing",
-          "legacy_of_dragons:class_feature:draconic_shaman_drake_companion",
-          "legacy_of_dragons:class_feature:dragon_mystery_acid_association",
-          "legacy_of_dragons:class_feature:dragon_mystery_breath_weapon",
-          "legacy_of_dragons:class_feature:dragon_mystery_breath_weapon_cone",
-          "legacy_of_dragons:class_feature:dragon_mystery_breath_weapon_line",
-          "legacy_of_dragons:class_feature:dragon_mystery_cold_association",
-          "legacy_of_dragons:class_feature:dragon_mystery_draconic_resistances",
-          "legacy_of_dragons:class_feature:dragon_mystery_electricity_association",
-          "legacy_of_dragons:class_feature:dragon_mystery_final_revelation",
-          "legacy_of_dragons:class_feature:dragon_mystery_fire_association",
-          "legacy_of_dragons:class_feature:dragon_mystery_presence_of_dragons",
-          "legacy_of_dragons:class_feature:dragon_mystery_scaled_toughness",
-          "legacy_of_dragons:class_feature:dragon_mystery_tail_swipe",
-          "legacy_of_dragons:class_feature:dragonblood_chymist_draconic_resistances",
-          "legacy_of_dragons:class_feature:dragonblood_chymist_dragonblood_mutagen",
-          "legacy_of_dragons:class_feature:dragonblood_chymist_explosive_breath",
-          "legacy_of_dragons:class_feature:dragonheir_scion_class_skills",
-          "legacy_of_dragons:class_feature:dragonheir_scion_draconic_bloodline",
-          "legacy_of_dragons:class_feature:dragonheir_scion_draconic_defenses",
-          "legacy_of_dragons:class_feature:dragonheir_scion_draconic_presence",
-          "legacy_of_dragons:class_feature:dragonheir_scion_draconic_strike",
-          "legacy_of_dragons:class_feature:dragonheir_scion_eldritch_strikes",
-          "legacy_of_dragons:class_feature:dragonheir_scion_fearful_might",
-          "legacy_of_dragons:class_feature:dragonheir_scion_might_of_wyrms",
-          "legacy_of_dragons:class_feature:dragonheir_scion_wings",
-          "legacy_of_dragons:class_feature:drake_warden_young_drake",
-          "legacy_of_dragons:class_feature:drakerider_approved_order",
-          "legacy_of_dragons:class_feature:drakerider_drake_mount",
-          "legacy_of_dragons:class_feature:dream",
-          "legacy_of_dragons:class_feature:druid_archetype_draconic_druid",
-          "legacy_of_dragons:class_feature:dual_cursed_oracle_covetous",
-          "legacy_of_dragons:class_feature:etheric",
-          "legacy_of_dragons:class_feature:fighter_archetype_dragonheir_scion",
-          "legacy_of_dragons:class_feature:forest",
-          "legacy_of_dragons:class_feature:lunar",
-          "legacy_of_dragons:class_feature:magma",
-          "legacy_of_dragons:class_feature:masterful_trick_frightful_countenance",
-          "legacy_of_dragons:class_feature:mesmerist_archetype_mindwyrm_mesmer",
-          "legacy_of_dragons:class_feature:mesmerist_trick_threatening_mien",
-          "legacy_of_dragons:class_feature:mindwyrm_mesmer_acid_association",
-          "legacy_of_dragons:class_feature:mindwyrm_mesmer_cold_association",
-          "legacy_of_dragons:class_feature:mindwyrm_mesmer_electricity_association",
-          "legacy_of_dragons:class_feature:mindwyrm_mesmer_energy_type",
-          "legacy_of_dragons:class_feature:mindwyrm_mesmer_fire_association",
-          "legacy_of_dragons:class_feature:mindwyrm_mesmer_innate_coercion",
-          "legacy_of_dragons:class_feature:mindwyrm_mesmer_phantasmagoric_breath",
-          "legacy_of_dragons:class_feature:monk_archetype_scaled_fist",
-          "legacy_of_dragons:class_feature:monk_bonus_feat_dazzling_display",
-          "legacy_of_dragons:class_feature:monk_bonus_feat_default",
-          "legacy_of_dragons:class_feature:monk_bonus_feat_disheartening_display",
-          "legacy_of_dragons:class_feature:monk_bonus_feat_intimidating_prowess",
-          "legacy_of_dragons:class_feature:monk_bonus_feat_shatter_defenses",
-          "legacy_of_dragons:class_feature:nightmare",
-          "legacy_of_dragons:class_feature:occult_cold",
-          "legacy_of_dragons:class_feature:occult_fire",
-          "legacy_of_dragons:class_feature:oracle_covetous",
-          "legacy_of_dragons:class_feature:paladin_archetype_silver_champion",
-          "legacy_of_dragons:class_feature:power_of_wyrms_bludgeoning",
-          "legacy_of_dragons:class_feature:power_of_wyrms_piercing",
-          "legacy_of_dragons:class_feature:ranger_archetype_drake_warden",
-          "legacy_of_dragons:class_feature:samurai_archetype_sovereign_blade",
-          "legacy_of_dragons:class_feature:scaled_fist_acid_association",
-          "legacy_of_dragons:class_feature:scaled_fist_bonus_feats",
-          "legacy_of_dragons:class_feature:scaled_fist_cold_association",
-          "legacy_of_dragons:class_feature:scaled_fist_draconic_breath",
-          "legacy_of_dragons:class_feature:scaled_fist_draconic_fury",
-          "legacy_of_dragons:class_feature:scaled_fist_draconic_mettle",
-          "legacy_of_dragons:class_feature:scaled_fist_draconic_might",
-          "legacy_of_dragons:class_feature:scaled_fist_electricity_association",
-          "legacy_of_dragons:class_feature:scaled_fist_energy_type",
-          "legacy_of_dragons:class_feature:scaled_fist_fire_association",
-          "legacy_of_dragons:class_feature:sea",
-          "legacy_of_dragons:class_feature:shaman_archetype_draconic_shaman",
-          "legacy_of_dragons:class_feature:silver_champion_drake_mount",
-          "legacy_of_dragons:class_feature:skald_archetype_wyrm_singer",
-          "legacy_of_dragons:class_feature:sky",
-          "legacy_of_dragons:class_feature:solar",
-          "legacy_of_dragons:class_feature:sovereign",
-          "legacy_of_dragons:class_feature:sovereign_blade_alignment",
-          "legacy_of_dragons:class_feature:sovereign_blade_dogmatic_denial",
-          "legacy_of_dragons:class_feature:sovereign_blade_golden_armor",
-          "legacy_of_dragons:class_feature:sovereign_blade_sovereign_breath",
-          "legacy_of_dragons:class_feature:time",
-          "legacy_of_dragons:class_feature:umbral",
-          "legacy_of_dragons:class_feature:unchained_monk_archetype_scaled_fist",
-          "legacy_of_dragons:class_feature:unchained_monk_bonus_feat_dazzling_display",
-          "legacy_of_dragons:class_feature:unchained_monk_bonus_feat_disheartening_display",
-          "legacy_of_dragons:class_feature:unchained_monk_bonus_feat_intimidating_prowess",
-          "legacy_of_dragons:class_feature:unchained_monk_bonus_feat_shatter_defenses",
-          "legacy_of_dragons:class_feature:underworld",
-          "legacy_of_dragons:class_feature:void",
-          "legacy_of_dragons:class_feature:vortex",
-          "legacy_of_dragons:class_feature:witch_archetype_wyrmwitch",
-          "legacy_of_dragons:class_feature:wyrm_singer_breath_weapon",
-          "legacy_of_dragons:class_feature:wyrm_singer_draconic_rage",
-          "legacy_of_dragons:class_feature:wyrm_singer_wyrm_saga",
-          "legacy_of_dragons:class_feature:wyrmwitch_draconic_patronage",
-          "legacy_of_dragons:class_feature:wyrmwitch_patron_chromatic",
-          "legacy_of_dragons:class_feature:wyrmwitch_patron_esoteric",
-          "legacy_of_dragons:class_feature:wyrmwitch_patron_imperial",
-          "legacy_of_dragons:class_feature:wyrmwitch_patron_metallic",
-          "legacy_of_dragons:class_feature:wyrmwitch_patron_outer",
-          "legacy_of_dragons:class_feature:wyrmwitch_patron_primal",
-          "legacy_of_dragons:class_feature:wyrmwitch_wyrmwitch_s_hoard"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "legacy_of_dragons:class_feature:draconic_druid_dragon_sense",
-          "legacy_of_dragons:class_feature:draconic_druid_dragon_shape",
-          "legacy_of_dragons:class_feature:draconic_druid_resist_dragon_s_might",
-          "legacy_of_dragons:class_feature:dragon_mysteries_class_skills",
-          "legacy_of_dragons:class_feature:dragon_mystery_dragon_form_alien",
-          "legacy_of_dragons:class_feature:dragon_mystery_dragon_form_exotic",
-          "legacy_of_dragons:class_feature:dragon_mystery_dragon_form_standard",
-          "legacy_of_dragons:class_feature:dragon_mystery_dragon_magic",
-          "legacy_of_dragons:class_feature:dragon_mystery_dragon_senses",
-          "legacy_of_dragons:class_feature:dragon_mystery_dragon_senses_darkvision",
-          "legacy_of_dragons:class_feature:dragon_mystery_dragon_senses_level_1",
-          "legacy_of_dragons:class_feature:dragon_mystery_dragon_senses_level_11",
-          "legacy_of_dragons:class_feature:dragon_mystery_dragon_senses_level_15",
-          "legacy_of_dragons:class_feature:dragon_mystery_dragon_senses_level_5",
-          "legacy_of_dragons:class_feature:dragon_mystery_dragon_senses_low_light",
-          "legacy_of_dragons:class_feature:dragon_mystery_dragon_senses_perception",
-          "legacy_of_dragons:class_feature:dragon_mystery_dragon_senses_scent",
-          "legacy_of_dragons:class_feature:dragon_mystery_form_of_the_dragon",
-          "legacy_of_dragons:class_feature:dragon_mystery_talons_of_the_dragon",
-          "legacy_of_dragons:class_feature:dragon_mystery_wings_of_the_dragon",
-          "legacy_of_dragons:class_feature:dragonheir_scion_black_dragon_bloodline",
-          "legacy_of_dragons:class_feature:dragonheir_scion_blue_dragon_bloodline",
-          "legacy_of_dragons:class_feature:dragonheir_scion_brass_dragon_bloodline",
-          "legacy_of_dragons:class_feature:dragonheir_scion_bronze_dragon_bloodline",
-          "legacy_of_dragons:class_feature:dragonheir_scion_copper_dragon_bloodline",
-          "legacy_of_dragons:class_feature:dragonheir_scion_gold_dragon_bloodline",
-          "legacy_of_dragons:class_feature:dragonheir_scion_green_dragon_bloodline",
-          "legacy_of_dragons:class_feature:dragonheir_scion_red_dragon_bloodline",
-          "legacy_of_dragons:class_feature:dragonheir_scion_silver_dragon_bloodline",
-          "legacy_of_dragons:class_feature:dragonheir_scion_white_dragon_bloodline",
-          "legacy_of_dragons:class_feature:monk_bonus_feat_dragon_ferocity",
-          "legacy_of_dragons:class_feature:monk_bonus_feat_dragon_roar",
-          "legacy_of_dragons:class_feature:monk_bonus_feat_dragon_style",
-          "legacy_of_dragons:class_feature:oracle_dragon_mystery",
-          "legacy_of_dragons:class_feature:silver_champion_dragon_magic",
-          "legacy_of_dragons:class_feature:unchained_monk_bonus_feat_dragon_ferocity",
-          "legacy_of_dragons:class_feature:unchained_monk_bonus_feat_dragon_roar",
-          "legacy_of_dragons:class_feature:unchained_monk_bonus_feat_dragon_style"
-        ]
-      },
+      "excluded": {},
       "files": [
         "lod_abilities_class.lst",
-        "support/lod_abilities_class_mm.lst",
         "support/lod_abilities_class_oa.lst",
         "support/lod_abilities_class_pu.lst"
       ],
-      "held": 0,
-      "pcgen": 178
+      "held": 174,
+      "pcgen": 174
     },
     "companion": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
           "legacy_of_dragons:companion:1",
-          "legacy_of_dragons:companion:calligraphy_wyrm",
-          "legacy_of_dragons:companion:calligraphy_wyrm_change_shape",
-          "legacy_of_dragons:companion:calligraphy_wyrm_ink_spray",
-          "legacy_of_dragons:companion:companion_aether_drake",
-          "legacy_of_dragons:companion:companion_air_drake",
-          "legacy_of_dragons:companion:companion_cold_drake",
-          "legacy_of_dragons:companion:companion_earth_drake",
-          "legacy_of_dragons:companion:companion_fire_drake",
-          "legacy_of_dragons:companion:companion_water_drake",
           "legacy_of_dragons:companion:drake_companion",
           "legacy_of_dragons:companion:drake_companion_aether_bite",
           "legacy_of_dragons:companion:drake_companion_blindsense",
           "legacy_of_dragons:companion:drake_companion_breath_weapon_acid",
-          "legacy_of_dragons:companion:drake_companion_breath_weapon_cold",
           "legacy_of_dragons:companion:drake_companion_breath_weapon_electricity",
-          "legacy_of_dragons:companion:drake_companion_breath_weapon_fire",
           "legacy_of_dragons:companion:drake_companion_breath_weapon_greater",
           "legacy_of_dragons:companion:drake_companion_breath_weapon_improved",
-          "legacy_of_dragons:companion:drake_companion_burrow",
           "legacy_of_dragons:companion:drake_companion_burrow_improved",
           "legacy_of_dragons:companion:drake_companion_energy_bite_cold",
           "legacy_of_dragons:companion:drake_companion_energy_bite_fire",
           "legacy_of_dragons:companion:drake_companion_flight",
           "legacy_of_dragons:companion:drake_companion_flight_greater",
           "legacy_of_dragons:companion:drake_companion_flight_improved",
-          "legacy_of_dragons:companion:drake_companion_glide",
           "legacy_of_dragons:companion:drake_companion_intellect",
           "legacy_of_dragons:companion:drake_companion_keen_mind",
-          "legacy_of_dragons:companion:drake_companion_magic_attacks",
-          "legacy_of_dragons:companion:drake_companion_mount",
           "legacy_of_dragons:companion:drake_companion_mount_improved",
           "legacy_of_dragons:companion:drake_companion_scent",
-          "legacy_of_dragons:companion:drake_companion_swim",
-          "legacy_of_dragons:companion:drake_companion_swim_improved",
-          "legacy_of_dragons:companion:familiar_calligraphy_wyrm",
-          "legacy_of_dragons:companion:familiar_pseudowyvern",
-          "legacy_of_dragons:companion:pseudowyvern",
-          "legacy_of_dragons:companion:pseudowyvern_poison"
+          "legacy_of_dragons:companion:drake_companion_swim_improved"
         ]
       },
       "files": [
@@ -255,35 +51,15 @@
         "lod_classes_companion.lst",
         "lod_races_companion.lst"
       ],
-      "held": 0,
+      "held": 20,
       "pcgen": 39
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "legacy_of_dragons:feat:brood_defender",
-          "legacy_of_dragons:feat:draconian_law",
-          "legacy_of_dragons:feat:draconic_heritage",
-          "legacy_of_dragons:feat:draconic_manifestation",
-          "legacy_of_dragons:feat:linnorm_style",
-          "legacy_of_dragons:feat:linnorm_vengeance",
-          "legacy_of_dragons:feat:linnorm_wrath",
-          "legacy_of_dragons:feat:relic_familiarity",
-          "legacy_of_dragons:feat:sincere_flattery",
-          "legacy_of_dragons:feat:tail_maneuvers",
-          "legacy_of_dragons:feat:tatzlwyrm_claw_style",
-          "legacy_of_dragons:feat:tatzlwyrm_grappler",
-          "legacy_of_dragons:feat:tatzlwyrm_rake",
-          "legacy_of_dragons:feat:wyvaran_spellcasting",
-          "legacy_of_dragons:feat:wyvern_fury_style",
-          "legacy_of_dragons:feat:wyvern_sting",
-          "legacy_of_dragons:feat:wyvern_wing"
-        ]
-      },
+      "excluded": {},
       "files": [
         "lod_feats.lst"
       ],
-      "held": 0,
+      "held": 17,
       "pcgen": 17
     },
     "race_trait": {
@@ -295,29 +71,11 @@
       "pcgen": 16
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "legacy_of_dragons:spell:apsu_s_shining_scales",
-          "legacy_of_dragons:spell:dahak_s_release",
-          "legacy_of_dragons:spell:draconic_ally",
-          "legacy_of_dragons:spell:draconic_malice",
-          "legacy_of_dragons:spell:hermean_potential",
-          "legacy_of_dragons:spell:scales_of_deflection",
-          "legacy_of_dragons:spell:tail_strike"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "legacy_of_dragons:spell:form_of_the_alien_dragon_i",
-          "legacy_of_dragons:spell:form_of_the_alien_dragon_ii",
-          "legacy_of_dragons:spell:form_of_the_alien_dragon_iii",
-          "legacy_of_dragons:spell:form_of_the_exotic_dragon_i",
-          "legacy_of_dragons:spell:form_of_the_exotic_dragon_ii",
-          "legacy_of_dragons:spell:form_of_the_exotic_dragon_iii"
-        ]
-      },
+      "excluded": {},
       "files": [
         "lod_spells.lst"
       ],
-      "held": 0,
+      "held": 13,
       "pcgen": 13
     },
     "trait": {
@@ -333,8 +91,8 @@
   "license": {
     "copyright_lines": 5,
     "isogl": true,
-    "records_processed": 54,
-    "records_redacted": 1,
+    "records_processed": 278,
+    "records_redacted": 12,
     "third_party_copyright_lines": [
       3
     ]
@@ -373,7 +131,7 @@
     {
       "campaign": "Magical Marketplace",
       "path": "pathfinder/paizo/player_companion/magical_marketplace",
-      "status": "lane:magical_marketplace"
+      "status": "held:magical_marketplace"
     },
     {
       "campaign": "Occult Adventures",
@@ -418,6 +176,27 @@
     "companion_data_package": [
       {
         "at": 4
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 77,
+        "variant": "LegacyOfDragons"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 77
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 77
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 77
       }
     ],
     "ingest_diagnostic_book": [
@@ -514,23 +293,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id legacy_of_dragons --pcgen-path pathfinder/paizo/player_companion/legacy_of_dragons (after the join's generators), then check",
-      "what": "class_feature: 140 unit(s) not made in the lane",
-      "where": "data/corpus/legacy_of_dragons/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id legacy_of_dragons --pcgen-path pathfinder/paizo/player_companion/legacy_of_dragons (after the join's generators), then check",
-      "what": "companion: 39 unit(s) not made in the lane",
+      "what": "companion: 19 unit(s) not made in the lane",
       "where": "data/corpus/legacy_of_dragons/companion/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id legacy_of_dragons --pcgen-path pathfinder/paizo/player_companion/legacy_of_dragons (after the join's generators), then check",
-      "what": "feat: 17 unit(s) not made in the lane",
-      "where": "data/corpus/legacy_of_dragons/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id legacy_of_dragons --pcgen-path pathfinder/paizo/player_companion/legacy_of_dragons (after the join's generators), then check",
-      "what": "spell: 7 unit(s) not made in the lane",
-      "where": "data/corpus/legacy_of_dragons/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/legacy_of_dragons\"/*.pcc",

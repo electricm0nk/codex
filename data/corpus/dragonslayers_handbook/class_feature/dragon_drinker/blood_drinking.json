@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Dragon Drinker ~ Blood Drinking",
+    "name": "Blood Drinking",
+    "class": "Sorcerer",
+    "description": "A dragon drinker gains the ability to drink a vial of dragon blood as a standard action to alter or augment her spellcasting abilities. A vial of dragon's blood heals %1d%2 points of damage. It also grants a +%3 alchemical bonus on Will and Fortitude saving throws for 1 minute. For the purposes of harvesting dragon's blood, treat the dragon drinker as though she has Dragoncrafting feat.|DragonBloodHealingDiceNumber|DragonBloodHealingDiceSize|DragonBloodAlchemicalBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Drinker ~ Blood Drinking"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragon Drinker Class Feature.Sorcerer Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonBloodHealingDiceNumber|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonBloodAlchemicalBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonBloodHealingDiceSize|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A dragon drinker gains the ability to drink a vial of dragon blood as a standard action to alter or augment her spellcasting abilities. A vial of dragon's blood heals %1d%2 points of damage. It also grants a +%3 alchemical bonus on Will and Fortitude saving throws for 1 minute. For the purposes of harvesting dragon's blood, treat the dragon drinker as though she has Dragoncrafting feat.|DragonBloodHealingDiceNumber|DragonBloodHealingDiceSize|DragonBloodAlchemicalBonus"
+      },
+      {
+        "key": "DESC",
+        "value": " Drinking a vial of dragon's blood also provides the dragon drinker with a +1 bonus to her caster level for purposes of level-dependent spell effects on a single spell cast within 1 minute.|PREVARGTEQ:SorcererLVL,5"
+      },
+      {
+        "key": "DESC",
+        "value": " In the absence of true dragon's blood, the dragon drinker may tap into the draconic blood flowing through her veins to gain the temporary effects of having consumed dragon's blood. As a free action, she can activate this ability, healing ld4 points of damage and gaining a +1 resistance bonus on Will and Fortitude saves for 1 round. This action may only be performed once per round, and can be performed %1 times per day.|3+Sorcerer_Spells_StatBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonBloodHealingDiceSize|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonBloodHealingDiceSize|4|PREVARGTEQ:SorcererLVL,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonBloodAlchemicalBonus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonBloodAlchemicalBonus|1|PREVARGTEQ:SorcererLVL,11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonBloodHealingDiceNumber|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonBloodHealingDiceNumber|2|PREVARGTEQ:SorcererLVL,19"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_abilities_class.lst",
+    "sha256": "4b5cd150429a76968d453ae2cc570c187ea47f5b00c33b26f2af530f791eaf07",
+    "line": 48,
+    "record_key": "Dragon Drinker ~ Blood Drinking"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

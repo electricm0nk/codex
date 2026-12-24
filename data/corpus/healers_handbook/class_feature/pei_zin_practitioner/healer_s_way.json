@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Pei Zin Practitioner ~ Healer's Way",
+    "name": "Healer's Way",
+    "class": "Oracle",
+    "description": "A Pei Zin practitioner combines alchemy, acupuncture, and divine magic to heal wounds by touch. She can use this ability %1 times per day. With one use of this ability, she uses positive energy to heal the target of %2d6 hit points. Using this ability is a standard action unless the oracle targets herself, in which case it is a swift action. Using this ability requires only one free hand. This ability counts as a paladin's lay on hands ability for the purposes of feats, spells, and effects that work with that class feature when it is used for healing purposes. Unlike lay on hands, this ability cannot be used to harm undead.|PeiZinHealersWayTimes|PeiZinHealersWayBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pei Zin Practitioner ~ Healer's Way"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Oracle Class Features.Pei Zin PractitionerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PeiZinHealersWayTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PeiZinHealersWayBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A Pei Zin practitioner combines alchemy, acupuncture, and divine magic to heal wounds by touch. She can use this ability %1 times per day. With one use of this ability, she uses positive energy to heal the target of %2d6 hit points. Using this ability is a standard action unless the oracle targets herself, in which case it is a swift action. Using this ability requires only one free hand. This ability counts as a paladin's lay on hands ability for the purposes of feats, spells, and effects that work with that class feature when it is used for healing purposes. Unlike lay on hands, this ability cannot be used to harm undead.|PeiZinHealersWayTimes|PeiZinHealersWayBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PeiZinHealersWayTimes|1+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PeiZinHealersWayBonus|max(1,classlevel(\"Oracle\")/2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 257,
+    "record_key": "Pei Zin Practitioner ~ Healer's Way"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

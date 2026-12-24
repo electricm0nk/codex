@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Sidereal Arcana ~ The Pack",
+    "name": "The Pack",
+    "class": "Sidereal Arcana",
+    "description": "The stargazer becomes attuned to the beasts that follow the Caravan. He gains a +2 bonus on Handle Animal checks. In addition, whenever he casts a summoning spell that conjures multiple creatures of the animal type, he summons an additional animal of that type.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sidereal Arcana ~ The Pack"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SiderealArcana.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "DESC",
+        "value": "The stargazer becomes attuned to the beasts that follow the Caravan. He gains a +2 bonus on Handle Animal checks. In addition, whenever he casts a summoning spell that conjures multiple creatures of the animal type, he summons an additional animal of that type."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Handle Animal|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ui.lst",
+    "sha256": "ed99190703d917f7a40ac1092c74c4f04c4f6421069d6990ec77852dd0ba58e2",
+    "line": 27,
+    "record_key": "Sidereal Arcana ~ The Pack"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

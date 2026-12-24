@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Rose Warden ~ Insurrectionist",
+    "name": "Insurrectionist",
+    "class": "Rose Warden",
+    "description": "A rose warden can ignore impediments to her mobility. For %1 rounds per day, she can move normally regardless of magical effects that impede movement, as if she were affected by freedom of movement. These rounds do not need to be consecutive. In addition, once per day she can grant this ability to all allies within 30 feet. This effect occurs automatically as soon as it applies.|RoseWardenLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rose Warden ~ Insurrectionist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Rose Warden Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "DESC",
+        "value": "A rose warden can ignore impediments to her mobility. For %1 rounds per day, she can move normally regardless of magical effects that impede movement, as if she were affected by freedom of movement. These rounds do not need to be consecutive. In addition, once per day she can grant this ability to all allies within 30 feet. This effect occurs automatically as soon as it applies.|RoseWardenLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 151,
+    "record_key": "Rose Warden ~ Insurrectionist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

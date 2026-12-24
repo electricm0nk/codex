@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Flamesinger ~ Fire Music",
+    "name": "Fire Music",
+    "class": "Bard",
+    "description": "A flamesinger gains Fire Music as a bonus feat (without needing the meet the normal prerequisites). At 4th level (when she gains access to 2nd-level spells), she adds summon monster I and summon monster II to her bard spells known; every 3 levels thereafter she gains the next level of summon monster, until she adds summon monster VI to her spells known at 16th level. The flamesinger must apply the Fire Music feat's effect when casting these spells.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Flamesinger ~ Fire Music"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Features.FlamesingerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A flamesinger gains Fire Music as a bonus feat (without needing the meet the normal prerequisites)."
+      },
+      {
+        "key": "DESC",
+        "value": " At 4th level (when she gains access to 2nd-level spells), she adds summon monster I and summon monster II to her bard spells known; every 3 levels thereafter she gains the next level of summon monster, until she adds summon monster VI to her spells known at 16th level. The flamesinger must apply the Fire Music feat's effect when casting these spells."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Fire Music"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Bard=1|Summon Monster I|PRECLASS:1,Bard=4"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Bard=1|Summon Monster II|PRECLASS:1,Bard=4"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Bard=1|Summon Monster III|PRECLASS:1,Bard=7"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Bard=1|Summon Monster IV|PRECLASS:1,Bard=10"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Bard=1|Summon Monster V|PRECLASS:1,Bard=13"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Bard=1|Summon Monster VI|PRECLASS:1,Bard=16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 30,
+    "record_key": "Flamesinger ~ Fire Music"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

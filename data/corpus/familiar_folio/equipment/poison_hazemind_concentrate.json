@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 200.0,
+    "description": "Injury; Fort DC 16; Onset 1 rnd; Freq 1 rnd (6); Effect DCs to influence with Charisma, Diplomacy, Handle Animal, or Intimidate checks increase by 4; Cure 1 save",
+    "key": "Poison (Hazemind Concentrate)",
+    "name": "Poison (Hazemind Concentrate)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "200"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "SPROP",
+        "value": "Injury; Fort DC 16; Onset 1 rnd; Freq 1 rnd (6); Effect DCs to influence with Charisma, Diplomacy, Handle Animal, or Intimidate checks increase by 4; Cure 1 save"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 32,
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_equip_general.lst",
+    "record_key": "Poison (Hazemind Concentrate)",
+    "sha256": "041aac21b851d23e4eb99ac4120821c00fc9d97bf177e9da4b2ea1548b0d4fe2"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Deadly Dealer",
+    "category": "General",
+    "name": "Deadly Dealer",
+    "description": "Your skill with handling a deck and your arcane talents allow you to turn mundane cards into weapons. You can throw a card as though it were a dart, with the same damage, range, and other features . You must use the Arcane Strike feat when throwing a card in this way, or else the card lacks the magical force and precision to deal lethal damage . A card is destroyed when thrown in this way. Harrow cards are treated as masterwork weapons when thrown using this feat, but are still destroyed after they are thrown . A harrow deck can no longer be used as a fortune-telling device after even a single card is thrown. A spellcaster with this feat can enhance a deck of cards as though it were a ranged weapon with S4 pieces of ammunition . This enhancement functions only when used in tandem with this feat, and has no affect on any other way the cards might be used . Only a character who possesses this feat can use an enhanced deck of cards; she must still use the Arcane Strike feat to activate the cards' enhancement. [SPECIAL] The Deadly Dealer feat allows a character to enhance sets of 54 harrow cards with any enhancement that would normally be able to apply to ammunition, for the same price that it would normally cost to enhance 50 pieces of ammunition. Only harrow decks may be enhanced in this way. Decks of cards made of special materials are not available for purchase.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Arcane Strike",
+      "PRESKILL:1,Sleight of Hand=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_feats.lst",
+    "sha256": "da55454ebfd59e3998bb4713064b52b26dc080aab9d73754daaca36ac30268d6",
+    "line": 9,
+    "record_key": "Deadly Dealer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

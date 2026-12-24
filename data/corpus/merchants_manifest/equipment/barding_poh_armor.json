@@ -1,0 +1,79 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 250.0,
+    "description": "Named after a ferocious unicorn-tiger hybrid, this suit of scale mail barding bears a vicious horn on the forehead plate and metal tiger claws protruding from the poitrel. The armor is heavily reinforced to protect a horse's chest and neck. A horse wearing poh armor gains a gore attack as a secondary natural attack that deals 1d8 points of damage. Additionally, a horse wearing poh armor deals 2d6 points of damage to any foe it knocks prone when using an overrun combat maneuver. Poh armor otherwise functions like barding",
+    "key": "Barding (Poh Armor)",
+    "name": "Barding, Poh Armor",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Barding (Poh Armor)"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Barding, Poh Armor"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Poh Armor Barding"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Scale Mail (Base)"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Barding (Medium)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Barding.Mount"
+      },
+      {
+        "key": "COST",
+        "value": "250"
+      },
+      {
+        "key": "WT",
+        "value": "35"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel.Special Quality ~ Nonhumanoid ~ Armor"
+      },
+      {
+        "key": "DESC",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "DESC",
+        "value": "Named after a ferocious unicorn-tiger hybrid, this suit of scale mail barding bears a vicious horn on the forehead plate and metal tiger claws protruding from the poitrel. The armor is heavily reinforced to protect a horse's chest and neck. A horse wearing poh armor gains a gore attack as a secondary natural attack that deals 1d8 points of damage. Additionally, a horse wearing poh armor deals 2d6 points of damage to any foe it knocks prone when using an overrun combat maneuver. Poh armor otherwise functions like barding"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      }
+    ],
+    "weight_lbs": 35.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 34,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_arms_armor.lst",
+    "record_key": "Barding (Poh Armor)",
+    "sha256": "e003c82c4add1666cb301d529997d1a74a217e3f22a0b6fc43dd99552036c32b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

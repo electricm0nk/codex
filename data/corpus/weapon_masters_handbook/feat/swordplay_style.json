@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Style"
+    ],
+    "key": "Swordplay Style",
+    "category": "Combat",
+    "name": "Swordplay Style",
+    "description": "Your defense relies on perfectly timed attacks. Choose one weapon from the heavy blades or light blades fighter weapon group. While using this style, wielding the chosen weapon, and fighting defensively or using either the total defense action or the Combat Expertise feat, you gain a +1 shield bonus to your Armor Class. In addition, you do not take the penalty on melee attacks from Combat Expertise on the first attack roll you make each turn. You still take the penalty on additional attacks, including attacks of opportunity. Special: A character with the swashbuckler weapon trainingACG or weapon training (heavy blades or light blades) class feature can use Swordplay Style with any light or one-handed piercing melee weapon, heavy blade, or light blade, respectively, in addition to the chosen weapon.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Combat Expertise",
+      "PREABILITY:1,CATEGORY=FEAT,Weapon Focus",
+      "PRETEXT:Prerequisites: Combat Expertise, Weapon Focus with the chosen weapon, base attack bonus +3.",
+      "PRETOTALAB:3"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 56,
+    "record_key": "Swordplay Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wizard Mage of the Veil ~ Face in the Crowd",
+    "name": "Face in the Crowd",
+    "class": "Wizard Mage of the Veil",
+    "description": "As a standard action, you can cause yourself to appear so normal, mundane, and unexceptional that you blend in to your surroundings. All creatures within 30 feet treat you as if you belonged there, effectively ignoring you. Creatures outside of this area may notice that you appear out of place, but as soon as they approach within 30 feet they are affected by the magic and no longer think something is amiss. If you interact with an affected creature in any way, it gains a Will save (DC %1) to disbelieve the illusion and notice you. The effect lasts for %2 minutes, or until the illusion is dispelled. The minutes do not need to be consecutive, but must be used in 1-minute increments. This is a mind-affecting phantasm effect. This ability does not turn you invisible and opponents are not considered flat-footed. It does not allow you to disguise yourself as a specific individual, type of person, or member of another race, so you cannot blend into a group of uniformed guards or appear as a member of an individual's family, and a human cannot blend into a group of gnolls. You can blend in with any group made up of different types of people, such as a crowd of courtiers in a king's throne room, and you can disguise yourself (either through magic or more mundane means) to appear as a specific type of person or another race (such as a uniformed guard or a gnoll) before using this ability.|MageOfTheVeilFaceInTheCrowdDC|MageOfTheVeilFaceInTheCrowdDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard Mage of the Veil ~ Face in the Crowd"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WizardClassFeatures.SpecialQuality.SpellLike.WizardBlindingRay"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MageOfTheVeilFaceInTheCrowdDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MageOfTheVeilFaceInTheCrowdDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can cause yourself to appear so normal, mundane, and unexceptional that you blend in to your surroundings. All creatures within 30 feet treat you as if you belonged there, effectively ignoring you. Creatures outside of this area may notice that you appear out of place, but as soon as they approach within 30 feet they are affected by the magic and no longer think something is amiss. If you interact with an affected creature in any way, it gains a Will save (DC %1) to disbelieve the illusion and notice you. The effect lasts for %2 minutes, or until the illusion is dispelled. The minutes do not need to be consecutive, but must be used in 1-minute increments. This is a mind-affecting phantasm effect. This ability does not turn you invisible and opponents are not considered flat-footed. It does not allow you to disguise yourself as a specific individual, type of person, or member of another race, so you cannot blend into a group of uniformed guards or appear as a member of an individual's family, and a human cannot blend into a group of gnolls. You can blend in with any group made up of different types of people, such as a crowd of courtiers in a king's throne room, and you can disguise yourself (either through magic or more mundane means) to appear as a specific type of person or another race (such as a uniformed guard or a gnoll) before using this ability.|MageOfTheVeilFaceInTheCrowdDC|MageOfTheVeilFaceInTheCrowdDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MageOfTheVeilFaceInTheCrowdDC|10+(IllusionSchoolLVL/2)+INT"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MageOfTheVeilFaceInTheCrowdDuration|IllusionSchoolLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|MageOfTheVeilFaceInTheCrowdDuration"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Minutes per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+    "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+    "line": 57,
+    "record_key": "Wizard Mage of the Veil ~ Face in the Crowd"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

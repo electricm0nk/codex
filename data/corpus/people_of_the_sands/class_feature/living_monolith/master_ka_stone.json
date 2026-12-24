@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Living Monolith ~ Master Ka Stone",
+    "name": "Master Ka Stone",
+    "class": "Living Monolith",
+    "description": "When a living monolith with a ka stone invokes his ka stone's power to increase his size, he regains lost hit points as if he had rested for a night. This healing does not restore temporary ability damage or provide other benefits of resting, and changing back does not heal him further.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Living Monolith ~ Master Ka Stone"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Living Monolith Class Feature.ClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "When a living monolith with a ka stone invokes his ka stone's power to increase his size, he regains lost hit points as if he had rested for a night. This healing does not restore temporary ability damage or provide other benefits of resting, and changing back does not heal him further."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 46,
+    "record_key": "Living Monolith ~ Master Ka Stone"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Cavalier Archetype ~ Herald Squire",
+    "name": "Herald Squire",
+    "class": "Cavalier Archetype",
+    "description": "The herald squire is the eyes and ears of a traveling knight, often arriving ahead of her liege to bring word of his arrival, find lodgings, and get the lay of the land.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cavalier Archetype ~ Herald Squire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.CavalierArchetype.CavalierTactician.CavaliersCharge"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Cavalier=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Cavalier Archetype ~ Herald Squire],[!PREABILITY:1,CATEGORY=Archetype,TYPE.CavalierInitiativeDeed,TYPE.CavaliersDodgeDeed]"
+      },
+      {
+        "key": "DESC",
+        "value": "The herald squire is the eyes and ears of a traveling knight, often arriving ahead of her liege to bring word of his arrival, find lodgings, and get the lay of the land."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Cavalier Class Feature|AUTOMATIC|Herald Squire ~ Introduction|PRECLASS:1,Cavalier=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Cavalier Class Feature|AUTOMATIC|Herald Squire ~ Fleet of Foot|PRECLASS:1,Cavalier=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Cavalier Class Feature|AUTOMATIC|Herald Squire ~ Transcend Language|PRECLASS:1,Cavalier=3"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Cavalier"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_Archetype_OrderAbility2|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_CF_OrderAbility2|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities_class.lst",
+    "sha256": "2850b88ac63d14f9de097e498ea8fa2566cb615cf867a5a4bd568ff9a01f7b03",
+    "line": 11,
+    "record_key": "Cavalier Archetype ~ Herald Squire"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

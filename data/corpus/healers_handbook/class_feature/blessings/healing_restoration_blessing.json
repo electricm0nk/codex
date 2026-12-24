@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Blessings ~ Healing (Restoration) Blessing",
+    "name": "Healing (Restoration) Blessing",
+    "class": "Blessings",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Blessings ~ Healing (Restoration) Blessing"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Blessings"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDEITYDOMAIN:1,Restoration Subdomain]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Healing (Restoration)  Blessing ~ Ameliorating Touch|PREVARGTEQ:WarpriestBlessingLVL,WarpriestMinorBlessingGrantedLVL"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Healing (Restoration)  Blessing ~ Fast Healing|PREVARGTEQ:WarpriestBlessingLVL,WarpriestMajorBlessingGrantedLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 22,
+    "record_key": "Blessings ~ Healing (Restoration) Blessing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

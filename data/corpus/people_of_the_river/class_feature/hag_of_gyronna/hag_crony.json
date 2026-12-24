@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Hag of Gyronna ~ Hag Crony",
+    "name": "Hag Crony",
+    "class": "Witch",
+    "description": "A hag of Gyronna gains a blessing from the Angry Hag in the form of an alliance with a night hag. Once|!PRECLASS:1,Witch=15 Twice|PRECLASS:1,Witch=15|!PRECLASS:1,Witch=18 Three times|PRECLASS:1,Witch=18 per week, the hag of Gyronna can as a full-round action summon the night hag from the Shadow Plane. The night hag serves the hag of Gyronna to the best of its ability as long as the witch's commands are consistent with the night hag's alignment and goals, but flees back to its native plane after a number of rounds equal to the witch's level or upon losing half or more of its hit points. The night hag may provide the hag of Gyronna with other favors or gifts at the GM's discretion.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hag of Gyronna ~ Hag Crony"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Features.HagOfGyronnaClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A hag of Gyronna gains a blessing from the Angry Hag in the form of an alliance with a night hag."
+      },
+      {
+        "key": "DESC",
+        "value": " Once|!PRECLASS:1,Witch=15"
+      },
+      {
+        "key": "DESC",
+        "value": " Twice|PRECLASS:1,Witch=15|!PRECLASS:1,Witch=18"
+      },
+      {
+        "key": "DESC",
+        "value": " Three times|PRECLASS:1,Witch=18"
+      },
+      {
+        "key": "DESC",
+        "value": " per week, the hag of Gyronna can as a full-round action summon the night hag from the Shadow Plane. The night hag serves the hag of Gyronna to the best of its ability as long as the witch's commands are consistent with the night hag's alignment and goals, but flees back to its native plane after a number of rounds equal to the witch's level or upon losing half or more of its hit points. The night hag may provide the hag of Gyronna with other favors or gifts at the GM's discretion."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 134,
+    "record_key": "Hag of Gyronna ~ Hag Crony"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Heritor Knight ~ Savior of the Swallowed",
+    "name": "Savior of the Swallowed",
+    "class": "Heritor Knight",
+    "description": "As a standard action, a heritor knight can make a melee attack with a longsword against a creature that is physically restraining an ally. This includes grappling, pinning, swallowing whole, and similar effects (at the GM's discretion). Resolve the attack normally, but if the attack roll equals or exceeds the creature's CMD, the restraining effect is immediately ended.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Heritor Knight ~ Savior of the Swallowed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Heritor Knight Class Feature.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, a heritor knight can make a melee attack with a longsword against a creature that is physically restraining an ally. This includes grappling, pinning, swallowing whole, and similar effects (at the GM's discretion). Resolve the attack normally, but if the attack roll equals or exceeds the creature's CMD, the restraining effect is immediately ended."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 90,
+    "record_key": "Heritor Knight ~ Savior of the Swallowed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

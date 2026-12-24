@@ -1,0 +1,68 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 0.0,
+    "description": null,
+    "key": "Shard of Lust",
+    "name": "Shard of Lust",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "INITIATIVE",
+          "4",
+          "TYPE=Insight"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Artifact.Major.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|IounLust=1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Shard of Lust Save Bonus"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Shard of Lust|TIMES=1|CASTERLEVEL=HD|Suggestion,13+CHA"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 27,
+    "path": "pathfinder/paizo/adventure_path/shattered_star/ap61/ap61_equip.lst",
+    "record_key": "Shard of Lust",
+    "sha256": "92ba02f6311a7f255fa964192008909a41d8be83e5fbbd25b1498973f14bd3a0"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ]
+}

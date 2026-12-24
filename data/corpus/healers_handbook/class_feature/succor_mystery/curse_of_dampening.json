@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Succor Mystery ~ Curse of Dampening",
+    "name": "Curse of Dampening",
+    "class": "Oracle",
+    "description": "You diminish one target within 30 feet as a standard action, making its attacks weaker.Whenever the target would roll to deal damage with an attack or spell, it deals the minimum amount of damage. This curse lasts for %1 rounds. A successful Will saving throw negates this effect. This is a mind-affecting curse effect. You can use this ability %2 time(s) per day.|OracleCurseOfDampeningDuration|OracleCurseOfDampeningTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Succor Mystery ~ Curse of Dampening"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.SuccorRevelation.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=7"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OracleCurseOfDampeningDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OracleCurseOfDampeningTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You diminish one target within 30 feet as a standard action, making its attacks weaker.Whenever the target would roll to deal damage with an attack or spell, it deals the minimum amount of damage. This curse lasts for %1 rounds. A successful Will saving throw negates this effect. This is a mind-affecting curse effect. You can use this ability %2 time(s) per day.|OracleCurseOfDampeningDuration|OracleCurseOfDampeningTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OracleCurseOfDampeningDuration|max(1,floor(classlevel(\"Oracle\")/2))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OracleCurseOfDampeningTimes|1+(classlevel(\"Oracle\")-11)/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 65,
+    "record_key": "Succor Mystery ~ Curse of Dampening"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

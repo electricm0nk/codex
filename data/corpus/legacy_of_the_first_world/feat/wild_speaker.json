@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Wild Speaker",
+    "category": "General",
+    "name": "Wild Speaker",
+    "description": "The Bleaching enhances a gnome's ability to communicate with the natural world. You can use your speak with animals spell-like ability at will.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Bleachling",
+      "PREFACT:1,TEMPLATES,IsGnome=true"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_feats.lst",
+    "sha256": "3941700591b4e2e0d560465f334a95eb0c677db42a8cd913d54255984b09549f",
+    "line": 17,
+    "record_key": "Wild Speaker"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

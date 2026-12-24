@@ -20,42 +20,21 @@
       "pcgen": 2
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "sargava_the_lost_colony:equipment:cloak_of_the_jungle",
-          "sargava_the_lost_colony:equipment:expedition_pavilion",
-          "sargava_the_lost_colony:equipment:jungle_boots",
-          "sargava_the_lost_colony:equipment:kaava_musk_flask",
-          "sargava_the_lost_colony:equipment:machete_of_clearing",
-          "sargava_the_lost_colony:equipment:mwangi_spirit_shield_bear_s_endurance",
-          "sargava_the_lost_colony:equipment:mwangi_spirit_shield_bull_s_strength",
-          "sargava_the_lost_colony:equipment:mwangi_spirit_shield_cat_s_grace",
-          "sargava_the_lost_colony:equipment:staff_of_spirit_talking"
-        ]
-      },
+      "excluded": {},
       "files": [
         "stlc_equip_arms_armor.lst",
         "stlc_equip_general.lst",
         "stlc_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 9,
       "pcgen": 9
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "sargava_the_lost_colony:feat:elephant_stomp",
-          "sargava_the_lost_colony:feat:equipment_trick",
-          "sargava_the_lost_colony:feat:jaguar_pounce",
-          "sargava_the_lost_colony:feat:monkey_lunge",
-          "sargava_the_lost_colony:feat:piranha_strike",
-          "sargava_the_lost_colony:feat:rhino_charge"
-        ]
-      },
+      "excluded": {},
       "files": [
         "stlc_feats.lst"
       ],
-      "held": 0,
+      "held": 6,
       "pcgen": 6
     },
     "language": {
@@ -67,17 +46,11 @@
       "pcgen": 2
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "sargava_the_lost_colony:spell:ape_walk",
-          "sargava_the_lost_colony:spell:defoliate",
-          "sargava_the_lost_colony:spell:heatstroke"
-        ]
-      },
+      "excluded": {},
       "files": [
         "stlc_spells.lst"
       ],
-      "held": 0,
+      "held": 3,
       "pcgen": 3
     },
     "template": {
@@ -100,8 +73,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 60,
-    "records_redacted": 33,
+    "records_processed": 78,
+    "records_redacted": 37,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -129,9 +102,62 @@
         "module": "sargava_the_lost_colony"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 106,
+        "code": "STLC"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 116
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 116
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 116
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 116,
+        "code": "STLC"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 116
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 112
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 93,
+        "variant": "SargavaTheLostColony"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 93
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 93
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 93
       }
     ],
     "ingest_diagnostic_book": [
@@ -225,21 +251,5 @@
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id sargava_the_lost_colony --pcgen-path pathfinder/paizo/player_companion/sargava_the_lost_colony (after the join's generators), then check",
-      "what": "equipment: 9 unit(s) not made in the lane",
-      "where": "data/corpus/sargava_the_lost_colony/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id sargava_the_lost_colony --pcgen-path pathfinder/paizo/player_companion/sargava_the_lost_colony (after the join's generators), then check",
-      "what": "feat: 6 unit(s) not made in the lane",
-      "where": "data/corpus/sargava_the_lost_colony/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id sargava_the_lost_colony --pcgen-path pathfinder/paizo/player_companion/sargava_the_lost_colony (after the join's generators), then check",
-      "what": "spell: 3 unit(s) not made in the lane",
-      "where": "data/corpus/sargava_the_lost_colony/spell/"
-    }
-  ]
+  "todo": []
 }

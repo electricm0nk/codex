@@ -12,56 +12,27 @@
       "pcgen": 3
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "bastards_of_golarion:class_feature:averaka_arbiter_inspire_teamwork",
-          "bastards_of_golarion:class_feature:averaka_arbiter_ritual_of_reconciliation",
-          "bastards_of_golarion:class_feature:averaka_arbiter_versatile_teamwork",
-          "bastards_of_golarion:class_feature:bard_archetype_averaka_arbiter",
-          "bastards_of_golarion:class_feature:dark_shifter_magus",
-          "bastards_of_golarion:class_feature:greensting_slayer_arcane_pool",
-          "bastards_of_golarion:class_feature:magus_archetype_greensting_slayer",
-          "bastards_of_golarion:class_feature:masterpiece_the_canticle_of_joy"
-        ]
-      },
+      "excluded": {},
       "files": [
         "bog_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 8,
       "pcgen": 8
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "bastards_of_golarion:equipment:drug_felwil",
-          "bastards_of_golarion:equipment:drug_silvertongue",
-          "bastards_of_golarion:equipment:kin_s_face_tattoo"
-        ]
-      },
+      "excluded": {},
       "files": [
         "bog_equip_general.lst"
       ],
-      "held": 0,
+      "held": 3,
       "pcgen": 3
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "bastards_of_golarion:feat:betraying_blow",
-          "bastards_of_golarion:feat:dirty_trick_master",
-          "bastards_of_golarion:feat:divert_harm",
-          "bastards_of_golarion:feat:masterpiece_the_canticle_of_joy",
-          "bastards_of_golarion:feat:solo_maneuvers",
-          "bastards_of_golarion:feat:unusual_origin_changeling",
-          "bastards_of_golarion:feat:unusual_origin_dhampir",
-          "bastards_of_golarion:feat:unusual_origin_fetchling",
-          "bastards_of_golarion:feat:unusual_origin_gillmen"
-        ]
-      },
+      "excluded": {},
       "files": [
         "bog_feats.lst"
       ],
-      "held": 0,
+      "held": 9,
       "pcgen": 9
     },
     "language": {
@@ -88,15 +59,11 @@
       "pcgen": 24
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "bastards_of_golarion:spell:masterpiece_the_canticle_of_joy"
-        ]
-      },
+      "excluded": {},
       "files": [
         "bog_spells.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "template": {
@@ -119,8 +86,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 72,
-    "records_redacted": 13,
+    "records_processed": 93,
+    "records_redacted": 19,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -174,9 +141,62 @@
         "file": "bog_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 41,
+        "code": "BOG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 51
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 51
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 51
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 51,
+        "code": "BOG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 51
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 47
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 42,
+        "variant": "Bog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 42
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 42
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 42
       }
     ],
     "ingest_diagnostic_book": [
@@ -273,28 +293,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id bastards_of_golarion --pcgen-path pathfinder/paizo/player_companion/bastards_of_golarion (after the join's generators), then check",
-      "what": "class_feature: 8 unit(s) not made in the lane",
-      "where": "data/corpus/bastards_of_golarion/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id bastards_of_golarion --pcgen-path pathfinder/paizo/player_companion/bastards_of_golarion (after the join's generators), then check",
-      "what": "equipment: 3 unit(s) not made in the lane",
-      "where": "data/corpus/bastards_of_golarion/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id bastards_of_golarion --pcgen-path pathfinder/paizo/player_companion/bastards_of_golarion (after the join's generators), then check",
-      "what": "feat: 9 unit(s) not made in the lane",
-      "where": "data/corpus/bastards_of_golarion/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id bastards_of_golarion --pcgen-path pathfinder/paizo/player_companion/bastards_of_golarion (after the join's generators), then check",
       "what": "race_trait: 4 unit(s) not made in the lane",
       "where": "data/corpus/bastards_of_golarion/race_trait/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id bastards_of_golarion --pcgen-path pathfinder/paizo/player_companion/bastards_of_golarion (after the join's generators), then check",
-      "what": "spell: 1 unit(s) not made in the lane",
-      "where": "data/corpus/bastards_of_golarion/spell/"
     }
   ]
 }

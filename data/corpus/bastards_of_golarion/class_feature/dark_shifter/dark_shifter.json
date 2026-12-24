@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Dark Shifter ~ Magus",
+    "name": "Dark Shifter",
+    "class": "Dark Shifter",
+    "description": "You can expend 1 point from your arcane pool as a move action to change the target of an ongoing spell effect with the darkness descriptor within 60 feet. The new target must be within the spell's range, using your level as the effective caster level for the purpose of determining the maximum range the effect can be moved from you. If the spell effect you are moving originated from another creature, you must succeed at a caster level check to reposition the effect (DC = 11 + the effect's caster level). Failure wastes your move action, but does not expend the point from your arcane pool.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dark Shifter ~ Magus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.MagusArcana"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Magus=6"
+      },
+      {
+        "key": "DESC",
+        "value": "You can expend 1 point from your arcane pool as a move action to change the target of an ongoing spell effect with the darkness descriptor within 60 feet. The new target must be within the spell's range, using your level as the effective caster level for the purpose of determining the maximum range the effect can be moved from you. If the spell effect you are moving originated from another creature, you must succeed at a caster level check to reposition the effect (DC = 11 + the effect's caster level). Failure wastes your move action, but does not expend the point from your arcane pool."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_class.lst",
+    "sha256": "5b163456c59d65586339e1ef42a8a3aefb79f93793531bd59f3608768dbedb85",
+    "line": 31,
+    "record_key": "Dark Shifter ~ Magus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

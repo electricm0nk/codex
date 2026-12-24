@@ -12,83 +12,35 @@
       "pcgen": 24
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "knights_of_the_inner_sea:class_feature:cavalier_archetype_herald_squire",
-          "knights_of_the_inner_sea:class_feature:combat_healer_squire_careful_healer",
-          "knights_of_the_inner_sea:class_feature:combat_healer_squire_dress_wounds",
-          "knights_of_the_inner_sea:class_feature:combat_healer_squire_swift_healer",
-          "knights_of_the_inner_sea:class_feature:fighter_archetype_weapon_bearer_squire",
-          "knights_of_the_inner_sea:class_feature:gunner_squire_safe_handling",
-          "knights_of_the_inner_sea:class_feature:gunner_squire_side_arm",
-          "knights_of_the_inner_sea:class_feature:gunner_squire_spotter",
-          "knights_of_the_inner_sea:class_feature:gunslinger_archetype_gunner_squire",
-          "knights_of_the_inner_sea:class_feature:herald_squire_fleet_of_foot",
-          "knights_of_the_inner_sea:class_feature:herald_squire_introduction",
-          "knights_of_the_inner_sea:class_feature:herald_squire_transcend_language",
-          "knights_of_the_inner_sea:class_feature:paladin_archetype_combat_healer_squire",
-          "knights_of_the_inner_sea:class_feature:weapon_bearer_squire_combat_repairs",
-          "knights_of_the_inner_sea:class_feature:weapon_bearer_squire_swift_sharpening",
-          "knights_of_the_inner_sea:class_feature:weapon_bearer_squire_weapon_rack"
-        ]
-      },
+      "excluded": {},
       "files": [
         "kotis_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 16,
       "pcgen": 16
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "knights_of_the_inner_sea:equipment:armiger_s_panoply",
-          "knights_of_the_inner_sea:equipment:bridle_of_tricks_3_tricks",
-          "knights_of_the_inner_sea:equipment:bridle_of_tricks_4_tricks",
-          "knights_of_the_inner_sea:equipment:bridle_of_tricks_5_tricks",
-          "knights_of_the_inner_sea:equipment:champion_s_banner",
-          "knights_of_the_inner_sea:equipment:commander_s_banner",
-          "knights_of_the_inner_sea:equipment:crusader_s_tabard",
-          "knights_of_the_inner_sea:equipment:glaive_guisarme_of_the_vanguard",
-          "knights_of_the_inner_sea:equipment:knight_captain_s_lance",
-          "knights_of_the_inner_sea:equipment:war_lance",
-          "knights_of_the_inner_sea:equipment:war_saddle"
-        ]
-      },
+      "excluded": {},
       "files": [
         "kotis_equip.lst"
       ],
-      "held": 0,
+      "held": 11,
       "pcgen": 11
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "knights_of_the_inner_sea:feat:squire"
-        ]
-      },
+      "excluded": {},
       "files": [
         "kotis_feats.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "knights_of_the_inner_sea:spell:bed_of_iron",
-          "knights_of_the_inner_sea:spell:carry_companion",
-          "knights_of_the_inner_sea:spell:clarion_call",
-          "knights_of_the_inner_sea:spell:emblazon_crest",
-          "knights_of_the_inner_sea:spell:keep_watch",
-          "knights_of_the_inner_sea:spell:serren_s_armor_lock",
-          "knights_of_the_inner_sea:spell:serren_s_swift_girding",
-          "knights_of_the_inner_sea:spell:ward_shield"
-        ]
-      },
+      "excluded": {},
       "files": [
         "kotis_spells.lst"
       ],
-      "held": 0,
+      "held": 8,
       "pcgen": 8
     },
     "trait": {
@@ -103,7 +55,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 49,
+    "records_processed": 85,
     "records_redacted": 9,
     "third_party_copyright_lines": []
   },
@@ -132,9 +84,62 @@
         "file": "kotis_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 88,
+        "code": "KOTIS"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 98
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 98
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 98
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 98,
+        "code": "KOTIS"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 98
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 94
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 75,
+        "variant": "KnightsOfTheInnerSea"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 75
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 75
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 75
       }
     ],
     "ingest_diagnostic_book": [
@@ -228,26 +233,5 @@
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id knights_of_the_inner_sea --pcgen-path pathfinder/paizo/player_companion/knights_of_the_inner_sea (after the join's generators), then check",
-      "what": "class_feature: 16 unit(s) not made in the lane",
-      "where": "data/corpus/knights_of_the_inner_sea/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id knights_of_the_inner_sea --pcgen-path pathfinder/paizo/player_companion/knights_of_the_inner_sea (after the join's generators), then check",
-      "what": "equipment: 11 unit(s) not made in the lane",
-      "where": "data/corpus/knights_of_the_inner_sea/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id knights_of_the_inner_sea --pcgen-path pathfinder/paizo/player_companion/knights_of_the_inner_sea (after the join's generators), then check",
-      "what": "feat: 1 unit(s) not made in the lane",
-      "where": "data/corpus/knights_of_the_inner_sea/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id knights_of_the_inner_sea --pcgen-path pathfinder/paizo/player_companion/knights_of_the_inner_sea (after the join's generators), then check",
-      "what": "spell: 8 unit(s) not made in the lane",
-      "where": "data/corpus/knights_of_the_inner_sea/spell/"
-    }
-  ]
+  "todo": []
 }

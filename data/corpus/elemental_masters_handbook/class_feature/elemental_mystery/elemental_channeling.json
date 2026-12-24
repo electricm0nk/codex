@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Elemental Mystery ~ Elemental Channeling",
+    "name": "Elemental Channeling",
+    "class": "Oracle",
+    "description": "You can heal and harm elemental beings. You gain Elemental Channel (your choice of air, earth, fire, or water) as a bonus feat. You gain the cleric's channel energy ability, as a cleric of your oracle level, but only to use Elemental Channel. The DC for this effect is %1. At 5th, 10th, and 15th level, you gain Elemental Channel with one of the remaining elemental subtypes as a bonus feat. You can take other feats to add to this ability, such as Improved Channeling, but not feats that alter this ability, such as Alignment Channel. This revelation's effects do not stack with levels in other classes that grant the channel energy ability.|OracleRevelationDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Mystery ~ Elemental Channeling"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.ElementalRevelation.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You can heal and harm elemental beings. You gain Elemental Channel (your choice of air, earth, fire, or water) as a bonus feat. You gain the cleric's channel energy ability, as a cleric of your oracle level, but only to use Elemental Channel. The DC for this effect is %1. At 5th, 10th, and 15th level, you gain Elemental Channel with one of the remaining elemental subtypes as a bonus feat. You can take other feats to add to this ability, such as Improved Channeling, but not feats that alter this ability, such as Alignment Channel. This revelation's effects do not stack with levels in other classes that grant the channel energy ability.|OracleRevelationDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Elemental Mystery Channeling Choice|1+min(3,OracleLVL/5)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 176,
+    "record_key": "Elemental Mystery ~ Elemental Channeling"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

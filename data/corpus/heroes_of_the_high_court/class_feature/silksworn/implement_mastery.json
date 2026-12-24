@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Silksworn ~ Implement Mastery",
+    "name": "Implement Mastery",
+    "class": "Silksworn",
+    "description": "A silksworn chooses two implement schools instead of one, and implement mastery’s effects apply to both. The silksworn gains 4 additional points of mental focus for each school’s implement. This alters the occultist’s implement mastery.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Silksworn ~ Implement Mastery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occultist Class Feature.SilkswornClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "A silksworn chooses two implement schools instead of one, and implement mastery’s effects apply to both. The silksworn gains 4 additional points of mental focus for each school’s implement. This alters the occultist’s implement mastery."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/support/hothc_abilities_class_oa.lst",
+    "sha256": "00db55773fde2bea6e343bedffe88c3d9dc00d7d445f8d881b930dddc9c3d1d2",
+    "line": 18,
+    "record_key": "Silksworn ~ Implement Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Lion Blade ~ Glean Information",
+    "name": "Glean Information",
+    "class": "Lion Blade",
+    "description": "At 5th level, a Lion Blade's study of body language gives her an advantage when observing or manipulating others. A Lion Blade gains a +2 bonus to Bluff, Intimidate, Gather Information, and Sense Motive checks. Once per day per character level, a Lion Blade can add a +2 circumstance bonus to any Knowledge skill check (including bardic knowledge) relating to humanoids in her presence.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lion Blade ~ Glean Information"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.Lion Blade Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 5th level, a Lion Blade's study of body language gives her an advantage when observing or manipulating others. A Lion Blade gains a +2 bonus to Bluff, Intimidate, Gather Information, and Sense Motive checks. Once per day per character level, a Lion Blade can add a +2 circumstance bonus to any Knowledge skill check (including bardic knowledge) relating to humanoids in her presence."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_abilities_class.lst",
+    "sha256": "29cb4f74d51e78a82c6a90686967ac23d62a21e888f2d3a2baa51ba2f61d2e93",
+    "line": 14,
+    "record_key": "Lion Blade ~ Glean Information"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

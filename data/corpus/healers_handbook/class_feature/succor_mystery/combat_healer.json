@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Succor Mystery ~ Combat Healer",
+    "name": "Combat Healer",
+    "class": "Oracle",
+    "description": "Whenever you cast a cure spell (a spell with \"cure\" in its name), you can cast it as a swift action, as if using the Quicken Spell feat, by expending two spell slots. This does not increase the level of the spell. You can use this ability %1 time(s) per day.|OracleCombatHealerTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Succor Mystery ~ Combat Healer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.SuccorRevelation.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=7"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OracleCombatHealerTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you cast a cure spell (a spell with \"cure\" in its name), you can cast it as a swift action, as if using the Quicken Spell feat, by expending two spell slots. This does not increase the level of the spell. You can use this ability %1 time(s) per day.|OracleCombatHealerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OracleCombatHealerTimes|1+(classlevel(\"Oracle\")-7)/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 64,
+    "record_key": "Succor Mystery ~ Combat Healer"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

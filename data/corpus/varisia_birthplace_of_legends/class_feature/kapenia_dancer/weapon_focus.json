@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Kapenia Dancer ~ Weapon Focus",
+    "name": "Weapon Focus",
+    "class": "Kapenia Dancer",
+    "description": "At 1st level, a kapenia dancer gains Weapon Focus (Bladed Scarf) as a bonus feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kapenia Dancer ~ Weapon Focus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MagusClassFeatures.Extraordinary.ArchetypeAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, a kapenia dancer gains Weapon Focus (Bladed Scarf) as a bonus feat."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Weapon Focus (Scarf (Bladed))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_abilities_class.lst",
+    "sha256": "297886494de334763fd7e7cbbcc8a335a7ae40023e29929c86fed0d355563dd5",
+    "line": 26,
+    "record_key": "Kapenia Dancer ~ Weapon Focus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

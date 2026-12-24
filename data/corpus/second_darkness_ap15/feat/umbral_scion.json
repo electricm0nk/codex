@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Umbral Scion",
+    "category": "General",
+    "name": "Umbral Scion",
+    "description": "You develop more advanced spell-like abilities related to your drow heritage.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Drow ~ Spell-Like Abilities",
+      "PREABILITY:1,CATEGORY=FEAT,Dark Adept",
+      "PREGENDER:Female",
+      "PREMULT:1,[PRERACE:1,Drow%,RACESUBTYPE=Drow],[PREABILITY:1,CATEGORY=FEAT,Half-Drow Paragon]",
+      "PREPCLEVEL:MIN=7"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_feats.lst",
+    "sha256": "a5842132deb444fce58078bb3bc5e39d6dba0ffb245fb8a17bd235e9460b9556",
+    "line": 7,
+    "record_key": "Umbral Scion"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

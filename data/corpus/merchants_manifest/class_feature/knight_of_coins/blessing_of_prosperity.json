@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Knight of Coins ~ Blessing of Prosperity",
+    "name": "Blessing of Prosperity",
+    "class": "Paladin",
+    "description": "A knight of coins is a patron of wealth and seeks to even the playing field for those who have unfair economic disadvantages. By expending a use of lay on hands, the knight of coins can instead grant a boon to herself or a creature touched as a standard action. These boons do not stack with themselves or with blessings from another knight of coins. A blessing of prosperity lasts up to 1 hour, though the knight of coins who bestowed it can end a blessing's benefits early (whether it affects her or another creature) as a free action. Using this ability requires only one free hand and is a standard action, unless the knight of coins targets herself, in which case it is a swift action. If she knows multiple blessings of prosperity, the knight of coins can bestow multiple blessings on a single target as part of the action and the expenditure of a use of lay on hands required to use this ability. If she bestows multiple different blessings, these blessings are cumulative. Once a blessing of prosperity is chosen, it can't be changed. A character who has benefited from a blessing of prosperity cannot benefit from that same blessing again (whether bestowed by the same knight of coins or another knight of coins) for 24 hours.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Knight of Coins ~ Blessing of Prosperity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.KnightOfCoinsClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A knight of coins is a patron of wealth and seeks to even the playing field for those who have unfair economic disadvantages. By expending a use of lay on hands, the knight of coins can instead grant a boon to herself or a creature touched as a standard action. These boons do not stack with themselves or with blessings from another knight of coins. A blessing of prosperity lasts up to 1 hour, though the knight of coins who bestowed it can end a blessing's benefits early (whether it affects her or another creature) as a free action. Using this ability requires only one free hand and is a standard action, unless the knight of coins targets herself, in which case it is a swift action. If she knows multiple blessings of prosperity, the knight of coins can bestow multiple blessings on a single target as part of the action and the expenditure of a use of lay on hands required to use this ability. If she bestows multiple different blessings, these blessings are cumulative. Once a blessing of prosperity is chosen, it can't be changed. A character who has benefited from a blessing of prosperity cannot benefit from that same blessing again (whether bestowed by the same knight of coins or another knight of coins) for 24 hours."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Blessing of Prosperity|floor((PaladinLVL+3)/6)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+    "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+    "line": 20,
+    "record_key": "Knight of Coins ~ Blessing of Prosperity"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

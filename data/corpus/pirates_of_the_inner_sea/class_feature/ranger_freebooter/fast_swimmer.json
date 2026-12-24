@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Ranger Freebooter ~ Fast Swimmer",
+    "name": "Fast Swimmer",
+    "class": "Ranger Freebooter",
+    "description": "You can swim half your speed as a move action or your normal speed as a full-round action with a successful Swim check. You gain a +2 bonus on Swim checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger Freebooter ~ Fast Swimmer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.RangerWoodlandStride"
+      },
+      {
+        "key": "DESC",
+        "value": "You can swim half your speed as a move action or your normal speed as a full-round action with a successful Swim check. You gain a +2 bonus on Swim checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Swim|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+    "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+    "line": 65,
+    "record_key": "Ranger Freebooter ~ Fast Swimmer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

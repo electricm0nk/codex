@@ -1,0 +1,121 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Nanite Bloodline ~ Nanite Resurgence",
+    "name": "Nanite Resurgence",
+    "class": "Sorcerer",
+    "description": "Once per day|PREVAREQ:Sorcerer_NaniteNaniteResurgence_Times,1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nanite Bloodline ~ Nanite Resurgence"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Nanite Bloodline ~ Power LVL 09.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Nanite"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Nanite_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Nanite_BloodlinePower9LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_NaniteNaniteResurgence_Times|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_NaniteNaniteResurgence_Threshold|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_NaniteNaniteResurgence_CL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day|PREVAREQ:Sorcerer_NaniteNaniteResurgence_Times,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Twice per day|PREVAREQ:Sorcerer_NaniteNaniteResurgence_Times,2"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 times per day|Sorcerer_NaniteNaniteResurgence_Times|PREVARGTEQ:Sorcerer_NaniteNaniteResurgence_Times,3"
+      },
+      {
+        "key": "DESC",
+        "value": "(though using this ability twice in one 24-hour period entails a chance of system shock and death; see the spell's description for more details)|PREVARGTEQ:Sorcerer_NaniteNaniteResurgence_Times,2|PREVARLT:Sorcerer_Nanite_BloodlinePower9LVL,20"
+      },
+      {
+        "key": "DESC",
+        "value": "as an immediate action upon being reduced to %1 hit points, you can force the mechanical swarm living inside you to keep you alive. This ability functions like a resurgent transformation spell using %2 as the caster level, except it is an extraordinary ability and cannot be dispelled.|Sorcerer_NaniteNaniteResurgence_Threshold|Sorcerer_NaniteNaniteResurgence_CL"
+      },
+      {
+        "key": "DESC",
+        "value": "You never die of system shock from using this ability.|PREVARGTEQ:Sorcerer_Nanite_BloodlinePower9LVL,20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_NaniteNaniteResurgence_Times|floor((Sorcerer_Nanite_BloodlinePower9LVL-1)/8)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_NaniteNaniteResurgence_Threshold|HP/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_NaniteNaniteResurgence_CL|Sorcerer_Nanite_BloodlinePower9LVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1/day)|Sorcerer_NaniteNaniteResurgence_Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_NaniteNaniteResurgence_Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|NaniteBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 109,
+    "record_key": "Nanite Bloodline ~ Nanite Resurgence"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

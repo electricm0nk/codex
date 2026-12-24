@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Salamander Bloodrager Bloodline ~ Salamander Scales",
+    "name": "Salamander Scales",
+    "class": "Bloodrager",
+    "description": "You gain fire resistance %1 and a +%2 natural armor bonus to AC.|SalamanderScalesResistance|SalamanderScalesACBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Salamander Bloodrager Bloodline ~ Salamander Scales"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Salamander Bloodrager Bloodline ~ Power LVL 04.Bloodrager Bloodline Power.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Salamander"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Salamander_BloodlineProgressionLVL,4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Salamander_BloodlinePower4LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SalamanderScalesResistance|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SalamanderScalesACBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain fire resistance %1 and a +%2 natural armor bonus to AC.|SalamanderScalesResistance|SalamanderScalesACBonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance to Fire|PREVARGTEQ:Raging,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|SalamanderScalesACBonus|TYPE=NaturalArmor|PREVARGTEQ:Raging,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireResistanceBonus|SalamanderScalesResistance|TYPE=Resistance|PREVARGTEQ:Raging,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SalamanderScalesACBonus|1+if(BloodragerBloodlineLVL>=8,1,0)+if(BloodragerBloodlineLVL>=16,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SalamanderScalesResistance|5+if(BloodragerBloodlineLVL>=8,10,0)+if(BloodragerBloodlineLVL>=16,20,0)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|SalamanderBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 66,
+    "record_key": "Salamander Bloodrager Bloodline ~ Salamander Scales"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

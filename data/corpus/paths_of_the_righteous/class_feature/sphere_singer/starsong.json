@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Sphere Singer ~ Starsong",
+    "name": "Starsong",
+    "class": "Sphere Singer",
+    "description": "A sphere singer is able to use Perform (sing) to create magical effects, as per the bardic performance bard class feature. She can use this ability for %1 rounds per day, and can also use rounds of bardic performance gained from bard levels to perform starsong performances, and vice versa.|2*SphereSingerLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sphere Singer ~ Starsong"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Sphere Singer Class Feature.SpecialQuality.Supernatural.BardicPerformance.Bardic Performance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "DESC",
+        "value": "A sphere singer is able to use Perform (sing) to create magical effects, as per the bardic performance bard class feature. She can use this ability for %1 rounds per day, and can also use rounds of bardic performance gained from bard levels to perform starsong performances, and vice versa.|2*SphereSingerLVL"
+      },
+      {
+        "key": "DESC",
+        "value": "Starting a starsong performance is a move action, but it can be maintained each round as a free action. If the sphere singer has bardic performance, she can also start bardic performances as a move action instead of a standard action.|PREVARLT:SphereSingerLVL,7"
+      },
+      {
+        "key": "DESC",
+        "value": "Starting a starsong performance is a swift action, but it can be maintained each round as a free action. If the sphere singer has bardic performance, she can also start bardic performances as a swift action instead of a standard action.|PREVARGTEQ:SphereSingerLVL,7"
+      },
+      {
+        "key": "DESC",
+        "value": "A starsong performance cannot be disrupted, but ends immediately if the sphere singer is killed, paralyzed, stunned, knocked unconscious, silenced, or otherwise prevented from taking a free action to maintain it each round. A starsong performance counts as a bardic performance for the purpose of determining how many performances the sphere singer can have in effect at one time. A starsong performance has audible components but not visual components. The save DC against a sphere singer’s performance is %1. The sphere singer’s performances grow stronger as her level increases.|10+SphereSingerLVL+CHA"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|2*SphereSingerLVL"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Rounds per days"
+      },
+      {
+        "key": "ASPECT",
+        "value": "MasterAbility|Starsong"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_oa_ui.lst",
+    "sha256": "eab2b1bf160a41a86ad1bba928d1c0bb209a6e4178d83ac4c9faef8cb6906f86",
+    "line": 8,
+    "record_key": "Sphere Singer ~ Starsong"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

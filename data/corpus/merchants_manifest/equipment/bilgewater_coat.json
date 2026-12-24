@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": null,
+    "description": "This +1 putrid UE padded armor is made up of colorful silks, complete with a ruffled collar that is accented with a brass button. Whenever a creature that is adjacent to the wearer confirms a critical hit against her, slimy bilgewater gushes from inside the coat onto the ground, landing in the attacking creature's space. Each creature touching the ground in this space when this effect activates must succeed at a DC 13 Reflex saving throw or fall prone. For the next 5 minutes, the bilgewater replicates the effects of grease in that square, and any creatures that move through it, including the wearer of the coat, must attempt Acrobatics checks as the grease spell requires.",
+    "key": "Bilgewater Coat",
+    "name": "Bilgewater Coat",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bilgewater Coat"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Bilgewater Coat"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Padded Armor (Base)"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Cloth.Special Ability ~ +1 ~ Armor.Special Ability ~ Putrid ~ Armor.Special Ability ~ Enhancement Cost|510"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "DESC",
+        "value": "This +1 putrid UE padded armor is made up of colorful silks, complete with a ruffled collar that is accented with a brass button. Whenever a creature that is adjacent to the wearer confirms a critical hit against her, slimy bilgewater gushes from inside the coat onto the ground, landing in the attacking creature's space. Each creature touching the ground in this space when this effect activates must succeed at a DC 13 Reflex saving throw or fall prone. For the next 5 minutes, the bilgewater replicates the effects of grease in that square, and any creatures that move through it, including the wearer of the coat, must attempt Acrobatics checks as the grease spell requires."
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 37,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_arms_armor.lst",
+    "record_key": "Bilgewater Coat",
+    "sha256": "e003c82c4add1666cb301d529997d1a74a217e3f22a0b6fc43dd99552036c32b"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:39Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Shriezyx ~ Fear of Fire",
+    "delivery": "Extraordinary",
+    "description": "A shriezyx within 30 feet of a fire the size of a torch or larger becomes shaken as long as it remains within that range. If damaged by fire, a shriezyx must make a Will save (DC equals the amount of fire damage dealt) or become frightened for 1 round.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "dungeons_of_golarion:monster_ability:shriezyx_fear_of_fire",
+    "name": "Fear of Fire",
+    "owners": [
+      "dungeons_of_golarion:monster:shriezyx"
+    ],
+    "rename": null,
+    "source_page": "p.32",
+    "traits": [
+      "Shriezyx"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_abilities_race.lst",
+    "sha256": "950304a9a7e5ad36e13c2a01f9a026bdddda1e67dc19d50b5aecd06e984a41e7",
+    "line": 17,
+    "record_key": "Shriezyx ~ Fear of Fire"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

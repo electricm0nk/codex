@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Pirate Trick ~ Drink for Free",
+    "name": "Drink for Free",
+    "class": "Pirate Trick",
+    "description": "You are admired or feared in the taverns you frequent. You can designate %1 taverns as \"favored taverns\". When in a favored tavern, you drink for free. In addition, you gain a +2 circumstance bonus on Diplomacy and Intimidate checks within a favored tavern.|CL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pirate Trick ~ Drink for Free"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.PirateTrick"
+      },
+      {
+        "key": "DESC",
+        "value": "You are admired or feared in the taverns you frequent. You can designate %1 taverns as \"favored taverns\". When in a favored tavern, you drink for free. In addition, you gain a +2 circumstance bonus on Diplomacy and Intimidate checks within a favored tavern.|CL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+    "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+    "line": 19,
+    "record_key": "Pirate Trick ~ Drink for Free"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

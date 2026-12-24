@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 78000.0,
+    "description": "Can curse a weapon to deal half damage for 7 rounds, magic weapons get a saving throw",
+    "key": "Backbiter's Focus",
+    "name": "Backbiter's Focus",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Rod"
+      },
+      {
+        "key": "COST",
+        "value": "78000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "SPROP",
+        "value": "Can curse a weapon to deal half damage for 7 rounds, magic weapons get a saving throw"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 14,
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_equip.lst",
+    "record_key": "Backbiter's Focus",
+    "sha256": "4ea055374dc9c8972d4c3474cca06893b6c11fe0b61b80dab2b9ee84babb3c2c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

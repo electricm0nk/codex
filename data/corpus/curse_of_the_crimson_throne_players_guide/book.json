@@ -12,58 +12,28 @@
       "pcgen": 7
     },
     "companion": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "curse_of_the_crimson_throne_players_guide:companion:companion_hippogriff"
-        ]
-      },
+      "excluded": {},
       "files": [
         "cotctpg_races_companion.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "curse_of_the_crimson_throne_players_guide:equipment:barbarian_chew",
-          "curse_of_the_crimson_throne_players_guide:equipment:doctor_s_mask",
-          "curse_of_the_crimson_throne_players_guide:equipment:earth_breaker",
-          "curse_of_the_crimson_throne_players_guide:equipment:harrow_deck",
-          "curse_of_the_crimson_throne_players_guide:equipment:hide_shirt",
-          "curse_of_the_crimson_throne_players_guide:equipment:klar",
-          "curse_of_the_crimson_throne_players_guide:equipment:klar_as_weapon",
-          "curse_of_the_crimson_throne_players_guide:equipment:perfume_common_1_dose",
-          "curse_of_the_crimson_throne_players_guide:equipment:perfume_exotic_1_dose",
-          "curse_of_the_crimson_throne_players_guide:equipment:sawtooth_sabre",
-          "curse_of_the_crimson_throne_players_guide:equipment:scarf_bladed",
-          "curse_of_the_crimson_throne_players_guide:equipment:scarf_pocketed",
-          "curse_of_the_crimson_throne_players_guide:equipment:scarf_reinforced",
-          "curse_of_the_crimson_throne_players_guide:equipment:shoanti_bola",
-          "curse_of_the_crimson_throne_players_guide:equipment:starknife",
-          "curse_of_the_crimson_throne_players_guide:equipment:varisian_idol"
-        ]
-      },
+      "excluded": {},
       "files": [
         "cotctpg_equip_arms_armor.lst",
         "cotctpg_equip_general.lst"
       ],
-      "held": 0,
+      "held": 16,
       "pcgen": 16
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "curse_of_the_crimson_throne_players_guide:feat:acadamae_graduate",
-          "curse_of_the_crimson_throne_players_guide:feat:harrowed",
-          "curse_of_the_crimson_throne_players_guide:feat:sable_company_marine",
-          "curse_of_the_crimson_throne_players_guide:feat:shingle_runner"
-        ]
-      },
+      "excluded": {},
       "files": [
         "cotctpg_feats.lst"
       ],
-      "held": 0,
+      "held": 4,
       "pcgen": 4
     },
     "language": {
@@ -90,7 +60,7 @@
   "license": {
     "copyright_lines": 5,
     "isogl": true,
-    "records_processed": 18,
+    "records_processed": 39,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3
@@ -125,9 +95,62 @@
         "at": 0
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 49,
+        "code": "COTCTPG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 59
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 59
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 59
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 59,
+        "code": "COTCTPG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 59
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 55
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 44,
+        "variant": "CurseOfTheCrimsonThronePlayersGuide"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 44
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 44
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 44
       }
     ],
     "rule_set_book_content_dump": [
@@ -151,21 +174,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_players_guide --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide (after the join's generators), then check",
-      "what": "companion: 1 unit(s) not made in the lane",
-      "where": "data/corpus/curse_of_the_crimson_throne_players_guide/companion/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_players_guide --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide (after the join's generators), then check",
-      "what": "equipment: 16 unit(s) not made in the lane",
-      "where": "data/corpus/curse_of_the_crimson_throne_players_guide/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_players_guide --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide (after the join's generators), then check",
-      "what": "feat: 4 unit(s) not made in the lane",
-      "where": "data/corpus/curse_of_the_crimson_throne_players_guide/feat/"
-    },
     {
       "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_players_guide --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide (after the join's generators), then check",
       "what": "language: 1 unit(s) not made in the lane",

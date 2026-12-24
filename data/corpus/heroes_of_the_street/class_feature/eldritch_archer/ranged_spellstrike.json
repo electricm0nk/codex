@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Eldritch Archer ~ Ranged Spellstrike",
+    "name": "Ranged Spellstrike",
+    "class": "Eldritch Archer",
+    "description": "Whenever an eldritch archer casts a spell that calls for a ranged attack, she can deliver the spell through a ranged weapon she wields as part of a ranged attack. Instead of the free ranged attack normally allowed to deliver the spell, an eldritch archer can make one free ranged attack with a ranged weapon (at her highest base attack bonus) as part of casting this spell. The attack does not increase the spell's range. If the spell can normally affect multiple targets, only a single missile, ray, or effect accompanies each attack; if the spell allows multiple attacks and the eldritch archer can make additional ranged attacks as part of a full-round action with spell combat, one additional ray, missile, or effect from the spell accompanies each subsequent ranged attack the eldritch archer makes in the same round until all attacks allowed by the spell are made. Unused missiles, rays, or effects remaining at the end of the eldritch archer's turn are wasted. This ability alters spellstrike.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Eldritch Archer ~ Ranged Spellstrike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magus Class Features.EldritchArcherClassFeatures.SpecialAttack.Supernatural.RangedSpellstrike"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever an eldritch archer casts a spell that calls for a ranged attack, she can deliver the spell through a ranged weapon she wields as part of a ranged attack. Instead of the free ranged attack normally allowed to deliver the spell, an eldritch archer can make one free ranged attack with a ranged weapon (at her highest base attack bonus) as part of casting this spell. The attack does not increase the spell's range. If the spell can normally affect multiple targets, only a single missile, ray, or effect accompanies each attack; if the spell allows multiple attacks and the eldritch archer can make additional ranged attacks as part of a full-round action with spell combat, one additional ray, missile, or effect from the spell accompanies each subsequent ranged attack the eldritch archer makes in the same round until all attacks allowed by the spell are made. Unused missiles, rays, or effects remaining at the end of the eldritch archer's turn are wasted. This ability alters spellstrike."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 118,
+    "record_key": "Eldritch Archer ~ Ranged Spellstrike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

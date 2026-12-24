@@ -1,0 +1,137 @@
+[
+  {
+    "key": "Counter-Summoner ~ Counter-Summon",
+    "class": "Summoner",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 80
+    }
+  },
+  {
+    "key": "Counter-Summoner ~ Detect Summons",
+    "class": "Summoner",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 80
+    }
+  },
+  {
+    "key": "Counter-Summoner ~ Weaken Summons",
+    "class": "Summoner",
+    "level": 10,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 80
+    }
+  },
+  {
+    "key": "Morphic Savant ~ Chaos Magic",
+    "class": "Summoner",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 90
+    }
+  },
+  {
+    "key": "Morphic Savant ~ Eidolon of Chaos",
+    "class": "Summoner",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 90
+    }
+  },
+  {
+    "key": "Morphic Savant ~ Morphic Monsters",
+    "class": "Summoner",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 90
+    }
+  },
+  {
+    "key": "Unwavering Conduit ~ Eidolon of Law",
+    "class": "Summoner",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 100
+    }
+  },
+  {
+    "key": "Unwavering Conduit ~ Law Magic",
+    "class": "Summoner",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 100
+    }
+  },
+  {
+    "key": "Unwavering Conduit ~ Unwavering Monsters",
+    "class": "Summoner",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 100
+    }
+  }
+]

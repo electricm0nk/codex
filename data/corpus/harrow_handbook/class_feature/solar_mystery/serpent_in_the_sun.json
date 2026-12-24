@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Solar Mystery ~ Serpent in the Sun",
+    "name": "Serpent in the Sun",
+    "class": "Oracle",
+    "description": "So long as you are exposed to at least 4 hours of sunlight per day, you no longer need to eat to survive and you gain +2 bonus on saves against diseases. You become immune to nonmagical diseases and no longer need to drink water to survive.|PRECLASS:1,Oracle=5 You become immune to magical diseases, gain a +2 bonus on saving throws against poisons, and only need to sleep half as long to rest or recover from fatigue or exhaustion.|PRECLASS:1,Oracle=10 You become immune to poison and fatigue.|PRECLASS:1,Oracle=15 You lose these benefts if you fail to spend at least 4 hours in sunlight in a 24-hour period.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Solar Mystery ~ Serpent in the Sun"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.SolarRevelation.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "DESC",
+        "value": "So long as you are exposed to at least 4 hours of sunlight per day, you no longer need to eat to survive and you gain +2 bonus on saves against diseases."
+      },
+      {
+        "key": "DESC",
+        "value": "You become immune to nonmagical diseases and no longer need to drink water to survive.|PRECLASS:1,Oracle=5"
+      },
+      {
+        "key": "DESC",
+        "value": "You become immune to magical diseases, gain a +2 bonus on saving throws against poisons, and only need to sleep half as long to rest or recover from fatigue or exhaustion.|PRECLASS:1,Oracle=10"
+      },
+      {
+        "key": "DESC",
+        "value": "You become immune to poison and fatigue.|PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "DESC",
+        "value": "You lose these benefts if you fail to spend at least 4 hours in sunlight in a 24-hour period."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 134,
+    "record_key": "Solar Mystery ~ Serpent in the Sun"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

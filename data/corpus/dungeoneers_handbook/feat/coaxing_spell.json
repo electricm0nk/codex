@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Coaxing Spell",
+    "category": "Metamagic",
+    "name": "Coaxing Spell",
+    "description": "Your charms and enchantments reach the minds of even the lowliest dungeon denizens. This feat only works with mind-affecting effects. A coaxing spell affects mindless oozes and vermin as if they weren't mindless, but has no effect on other creature types. A coaxing spell uses a spell slot 2 levels higher than the spell's actual level.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Spell Focus (Enchantment)",
+      "PRESKILL:1,Knowledge (Dungeoneering)=6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_feats.lst",
+    "sha256": "add9466074d26d1f4c2b6dfbf38d0f11a34ed10e78f9c351a6e83acefa5e351e",
+    "line": 11,
+    "record_key": "Coaxing Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Void Elemental School ~ Void Awareness",
+    "name": "Void Awareness",
+    "class": "Void Elemental School",
+    "description": "Your ability to recognize the void allows your body to react to magical manifestations before you're even aware of them. You gain a +%1 insight bonus on saving throws against spells and spell-like abilities.|VoidAwarenessBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Void Elemental School ~ Void Awareness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "VoidAwarenessBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your ability to recognize the void allows your body to react to magical manifestations before you're even aware of them. You gain a +%1 insight bonus on saving throws against spells and spell-like abilities.|VoidAwarenessBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you would be affected by a spell or spell-like ability that allows a saving throw, you can roll twice to save against the effect and take the better result.|PREVARGTEQ:VoidAwarenessBonus,20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VoidAwarenessBonus|2+floor(VoidElementalSchoolLVL/5)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 insight bonus against spells and spell-like abilities|VoidAwarenessBonus"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "Wizard_CF_SchoolPower1,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 116,
+    "record_key": "Void Elemental School ~ Void Awareness"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -16,36 +16,20 @@
       "pcgen": 1
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "second_darkness_ap14:class_feature:chevalier_aura_of_courage",
-          "second_darkness_ap14:class_feature:chevalier_poison_immunity",
-          "second_darkness_ap14:class_feature:chevalier_smite_evil",
-          "second_darkness_ap14:class_feature:controlled_charge",
-          "second_darkness_ap14:class_feature:noqual_armor_save_bonus",
-          "second_darkness_ap14:class_feature:recklessness",
-          "second_darkness_ap14:class_feature:stubborn_mind"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap14_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 7,
       "pcgen": 7
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "second_darkness_ap14:equipment:noqual_ore_per_lb",
-          "second_darkness_ap14:equipment:pickaxe",
-          "second_darkness_ap14:equipment:tyranny_s_foil"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap14_equip_arms_armor.lst",
         "ap14_equip_general.lst"
       ],
-      "held": 0,
+      "held": 3,
       "pcgen": 3
     },
     "equipment_modifier": {
@@ -84,75 +68,34 @@
       "pcgen": 1
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "second_darkness_ap14:monster:akata",
-          "second_darkness_ap14:monster:moonflower",
-          "second_darkness_ap14:monster:siren",
-          "second_darkness_ap14:monster:thais",
-          "second_darkness_ap14:monster:witchwyrd",
-          "second_darkness_ap14:monster:zombie_void"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap14_races.lst"
       ],
-      "held": 0,
+      "held": 6,
       "pcgen": 6
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "second_darkness_ap14:monster_ability:absorb_force",
-          "second_darkness_ap14:monster_ability:akata_deaf",
-          "second_darkness_ap14:monster_ability:akata_hibernation",
-          "second_darkness_ap14:monster_ability:akata_immunities",
-          "second_darkness_ap14:monster_ability:akata_no_breath",
-          "second_darkness_ap14:monster_ability:armor_of_valor",
-          "second_darkness_ap14:monster_ability:aura_of_bravery",
-          "second_darkness_ap14:monster_ability:charmed_life",
-          "second_darkness_ap14:monster_ability:force_bolt",
-          "second_darkness_ap14:monster_ability:fortune_s_kiss",
-          "second_darkness_ap14:monster_ability:light_pulse",
-          "second_darkness_ap14:monster_ability:moonflower_hide",
-          "second_darkness_ap14:monster_ability:pod_prison",
-          "second_darkness_ap14:monster_ability:pod_spawn",
-          "second_darkness_ap14:monster_ability:salt_water_vulnerability",
-          "second_darkness_ap14:monster_ability:siren_immunities",
-          "second_darkness_ap14:monster_ability:siren_song",
-          "second_darkness_ap14:monster_ability:thais_change_shape",
-          "second_darkness_ap14:monster_ability:thais_piercing_gaze",
-          "second_darkness_ap14:monster_ability:thais_tongues",
-          "second_darkness_ap14:monster_ability:void_bite",
-          "second_darkness_ap14:monster_ability:void_zombie_blood_drain",
-          "second_darkness_ap14:monster_ability:void_zombie_vulnerable_to_critical_hits",
-          "second_darkness_ap14:monster_ability:witchwyrd_tongues"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap14_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 24,
       "pcgen": 24
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "second_darkness_ap14:spell:drunkard_s_breath",
-          "second_darkness_ap14:spell:interplanetary_teleport"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap14_spells.lst"
       ],
-      "held": 0,
+      "held": 2,
       "pcgen": 2
     }
   },
   "license": {
     "copyright_lines": 6,
     "isogl": true,
-    "records_processed": 0,
+    "records_processed": 42,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3,
@@ -187,6 +130,38 @@
       {
         "at": 41,
         "file": "ap14_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 55,
+        "code": "AP14"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 65
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 65
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 65
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 65,
+        "code": "AP14"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 65
       }
     ],
     "equipment_raw_token_books": [
@@ -280,16 +255,6 @@
     },
     {
       "command": "python3 scripts/book_lane.py run --id second_darkness_ap14 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap14 (after the join's generators), then check",
-      "what": "class_feature: 7 unit(s) not made in the lane",
-      "where": "data/corpus/second_darkness_ap14/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id second_darkness_ap14 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap14 (after the join's generators), then check",
-      "what": "equipment: 3 unit(s) not made in the lane",
-      "where": "data/corpus/second_darkness_ap14/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id second_darkness_ap14 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap14 (after the join's generators), then check",
       "what": "equipment_modifier: 12 unit(s) not made in the lane",
       "where": "data/corpus/second_darkness_ap14/equipment_modifier/"
     },
@@ -297,21 +262,6 @@
       "command": "python3 scripts/book_lane.py run --id second_darkness_ap14 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap14 (after the join's generators), then check",
       "what": "language: 1 unit(s) not made in the lane",
       "where": "data/corpus/second_darkness_ap14/language/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id second_darkness_ap14 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap14 (after the join's generators), then check",
-      "what": "monster: 6 unit(s) not made in the lane",
-      "where": "data/corpus/second_darkness_ap14/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id second_darkness_ap14 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap14 (after the join's generators), then check",
-      "what": "monster_ability: 24 unit(s) not made in the lane",
-      "where": "data/corpus/second_darkness_ap14/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id second_darkness_ap14 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap14 (after the join's generators), then check",
-      "what": "spell: 2 unit(s) not made in the lane",
-      "where": "data/corpus/second_darkness_ap14/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/second_darkness/ap14\"/*.pcc",

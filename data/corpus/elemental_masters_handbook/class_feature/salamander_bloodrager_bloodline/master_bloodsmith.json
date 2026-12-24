@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Salamander Bloodrager Bloodline ~ Master Bloodsmith",
+    "name": "Master Bloodsmith",
+    "class": "Bloodrager",
+    "description": "You can affect up to two items simultaneously with your bloodsmith bloodline power.|PREVARLT:BloodragerBloodlineLVL,20",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Salamander Bloodrager Bloodline ~ Master Bloodsmith"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Salamander Bloodrager Bloodline ~ Power LVL 16.Bloodrager Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Salamander"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Salamander_BloodlineProgressionLVL,16"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Salamander_BloodlinePower16LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can affect up to two items simultaneously with your bloodsmith bloodline power.|PREVARLT:BloodragerBloodlineLVL,20"
+      },
+      {
+        "key": "DESC",
+        "value": "You can affect up to three items simultaneously with your bloodsmith bloodline power.|PREVARGTEQ:BloodragerBloodlineLVL,20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|SalamanderBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 69,
+    "record_key": "Salamander Bloodrager Bloodline ~ Master Bloodsmith"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Whimsy Mystery ~ Feywise",
+    "name": "Feywise",
+    "class": "Oracle",
+    "description": "Your whimsy grants you protection from fey mischief. You gain the resist nature's lure druid class feature. In addition, you gain a +2 bonus on Perception, Sense Motive, and Survival checks against fey.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Whimsy Mystery ~ Feywise"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WhimsyRevelation.Extraordinary"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "Your whimsy grants you protection from fey mischief. You gain the resist nature's lure druid class feature. In addition, you gain a +2 bonus on Perception, Sense Motive, and Survival checks against fey."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Druid ~ Resist Nature's Lure"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Perception=against fey,Sense Motive=against fey,Survival=against fey|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_class_ui.lst",
+    "sha256": "eef7995062c8cb83a69d9c61e77a466beaf245bece77a00525ba279f0a85e3da",
+    "line": 12,
+    "record_key": "Whimsy Mystery ~ Feywise"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Green Faith Initiate ~ Zephyr Message",
+    "name": "Zephyr Message",
+    "class": "Green Faith Initiate",
+    "description": "Once per day, the Green Faith initiate can cast whispering wind as a spell-like ability, treating her druid level as her caster level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Green Faith Initiate ~ Zephyr Message"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DruidClassFeatures.ArchetypeDruid.SpecialQuality.SpellLike.DruidWildShape6"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, the Green Faith initiate can cast whispering wind as a spell-like ability, treating her druid level as her caster level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 27,
+    "record_key": "Green Faith Initiate ~ Zephyr Message"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

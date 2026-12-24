@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Renown",
+    "category": "General",
+    "name": "Renown",
+    "description": "Word of your pre-Pathf inder accomplishments precedes you, and you know how to make the most of your previous reputation. When in a settlement of 5,000 people or more, treat your Fame score as 2 higher for the purposes of qualifying for Prestige Awards or purchasing equipment. This feat doesn’t grant you any additional Prestige Points. Normal: Your Fame score is determined by the total number of Prestige Points earned over the course of your career.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_feats.lst",
+    "sha256": "d1967feba9f342f7660a42d14347c50b4e6edeb0e89b6f67b0b8528b27ab9de6",
+    "line": 10,
+    "record_key": "Renown"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

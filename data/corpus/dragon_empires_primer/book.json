@@ -12,64 +12,11 @@
       "pcgen": 36
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dragon_empires_primer:class_feature:bard_archetype_lotus_geisha",
-          "dragon_empires_primer:class_feature:bard_lotus_geisha_bonus_feats",
-          "dragon_empires_primer:class_feature:bard_lotus_geisha_enrapturing_performance",
-          "dragon_empires_primer:class_feature:bard_lotus_geisha_weapon_proficiency",
-          "dragon_empires_primer:class_feature:bloodline_tracker",
-          "dragon_empires_primer:class_feature:domain_power_moonfire",
-          "dragon_empires_primer:class_feature:favored_yokai_aberration",
-          "dragon_empires_primer:class_feature:favored_yokai_dragon",
-          "dragon_empires_primer:class_feature:favored_yokai_fey",
-          "dragon_empires_primer:class_feature:favored_yokai_magical_beast",
-          "dragon_empires_primer:class_feature:favored_yokai_outsider_native",
-          "dragon_empires_primer:class_feature:favored_yokai_undead_incorporeal",
-          "dragon_empires_primer:class_feature:hair",
-          "dragon_empires_primer:class_feature:oni_bloodline",
-          "dragon_empires_primer:class_feature:oni_bloodline_altered_form",
-          "dragon_empires_primer:class_feature:oni_bloodline_bloodline_arcana",
-          "dragon_empires_primer:class_feature:oni_bloodline_bloodline_powers",
-          "dragon_empires_primer:class_feature:oni_bloodline_bonus_spells",
-          "dragon_empires_primer:class_feature:oni_bloodline_feat_tracker",
-          "dragon_empires_primer:class_feature:oni_bloodline_hedonistic_master",
-          "dragon_empires_primer:class_feature:oni_bloodline_oni_healing",
-          "dragon_empires_primer:class_feature:oni_bloodline_touch_of_agony",
-          "dragon_empires_primer:class_feature:oni_bloodline_windborne",
-          "dragon_empires_primer:class_feature:ranger_archetype_yokai_hunter",
-          "dragon_empires_primer:class_feature:ranger_yokai_hunter_favored_yokai",
-          "dragon_empires_primer:class_feature:ranger_yokai_hunter_resist_yokai",
-          "dragon_empires_primer:class_feature:ranger_yokai_hunter_yokai_sense",
-          "dragon_empires_primer:class_feature:samurai_archetype_sword_saint",
-          "dragon_empires_primer:class_feature:samurai_sword_saint_brutal_slash",
-          "dragon_empires_primer:class_feature:samurai_sword_saint_iaijutsu_strike",
-          "dragon_empires_primer:class_feature:samurai_sword_saint_roaring_iaijutsu",
-          "dragon_empires_primer:class_feature:samurai_sword_saint_terrifying_iaijutsu",
-          "dragon_empires_primer:class_feature:sorcerer_bloodline_feat_exotic_weapon_proficiency_katana",
-          "dragon_empires_primer:class_feature:sorcerer_bloodline_oni",
-          "dragon_empires_primer:class_feature:void_elemental_air_opposition_school",
-          "dragon_empires_primer:class_feature:void_elemental_earth_opposition_school",
-          "dragon_empires_primer:class_feature:void_elemental_fire_opposition_school",
-          "dragon_empires_primer:class_feature:void_elemental_school",
-          "dragon_empires_primer:class_feature:void_elemental_school_aura_of_prescience",
-          "dragon_empires_primer:class_feature:void_elemental_school_reveal_weakness",
-          "dragon_empires_primer:class_feature:void_elemental_school_void_awareness",
-          "dragon_empires_primer:class_feature:void_elemental_school_void_magic",
-          "dragon_empires_primer:class_feature:void_elemental_water_opposition_school",
-          "dragon_empires_primer:class_feature:witch_archetype_white_haired_witch",
-          "dragon_empires_primer:class_feature:witch_white_haired_witch_rogue_talents",
-          "dragon_empires_primer:class_feature:witch_white_haired_witch_white_hair",
-          "dragon_empires_primer:class_feature:witch_white_haired_witch_white_hair_constrict",
-          "dragon_empires_primer:class_feature:witch_white_haired_witch_white_hair_pull",
-          "dragon_empires_primer:class_feature:witch_white_haired_witch_white_hair_strangle",
-          "dragon_empires_primer:class_feature:witch_white_haired_witch_white_hair_trip"
-        ]
-      },
+      "excluded": {},
       "files": [
         "dep_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 50,
       "pcgen": 50
     },
     "domain": {
@@ -81,28 +28,11 @@
       "pcgen": 1
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dragon_empires_primer:feat:blinding_flash",
-          "dragon_empires_primer:feat:disorienting_blow",
-          "dragon_empires_primer:feat:enhanced_ki_throw",
-          "dragon_empires_primer:feat:feinting_flurry",
-          "dragon_empires_primer:feat:fox_shape",
-          "dragon_empires_primer:feat:hold_the_blade",
-          "dragon_empires_primer:feat:improved_feinting_flurry",
-          "dragon_empires_primer:feat:katana_weapon_proficiency",
-          "dragon_empires_primer:feat:quivering_palm_adept",
-          "dragon_empires_primer:feat:quivering_palm_versatility",
-          "dragon_empires_primer:feat:sleeper_hold",
-          "dragon_empires_primer:feat:stunning_fist_adept",
-          "dragon_empires_primer:feat:swift_kitsune_shapechanger",
-          "dragon_empires_primer:feat:vulpine_pounce"
-        ]
-      },
+      "excluded": {},
       "files": [
         "dep_feats.lst"
       ],
-      "held": 0,
+      "held": 14,
       "pcgen": 14
     },
     "language": {
@@ -122,15 +52,11 @@
       "pcgen": 5
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dragon_empires_primer:spell:call_the_void"
-        ]
-      },
+      "excluded": {},
       "files": [
         "dep_spells.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "template": {
@@ -153,7 +79,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 149,
+    "records_processed": 214,
     "records_redacted": 88,
     "third_party_copyright_lines": [
       3
@@ -203,6 +129,27 @@
       {
         "at": 46,
         "file": "dep_abilities_class.lst"
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 55,
+        "variant": "DragonEmpiresPrimer"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 55
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 55
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 55
       }
     ],
     "ingest_diagnostic_book": [
@@ -297,21 +244,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id dragon_empires_primer --pcgen-path pathfinder/paizo/player_companion/dragon_empires_primer (after the join's generators), then check",
-      "what": "class_feature: 50 unit(s) not made in the lane",
-      "where": "data/corpus/dragon_empires_primer/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id dragon_empires_primer --pcgen-path pathfinder/paizo/player_companion/dragon_empires_primer (after the join's generators), then check",
-      "what": "feat: 14 unit(s) not made in the lane",
-      "where": "data/corpus/dragon_empires_primer/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id dragon_empires_primer --pcgen-path pathfinder/paizo/player_companion/dragon_empires_primer (after the join's generators), then check",
-      "what": "spell: 1 unit(s) not made in the lane",
-      "where": "data/corpus/dragon_empires_primer/spell/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/dragon_empires_primer\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

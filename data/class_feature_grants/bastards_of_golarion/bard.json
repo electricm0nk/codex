@@ -1,0 +1,47 @@
+[
+  {
+    "key": "Averaka Arbiter ~ Inspire Teamwork",
+    "class": "Bard",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_class.lst",
+      "sha256": "5b163456c59d65586339e1ef42a8a3aefb79f93793531bd59f3608768dbedb85",
+      "line": 14
+    }
+  },
+  {
+    "key": "Averaka Arbiter ~ Ritual of Reconciliation",
+    "class": "Bard",
+    "level": 8,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_class.lst",
+      "sha256": "5b163456c59d65586339e1ef42a8a3aefb79f93793531bd59f3608768dbedb85",
+      "line": 14
+    }
+  },
+  {
+    "key": "Averaka Arbiter ~ Versatile Teamwork",
+    "class": "Bard",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_class.lst",
+      "sha256": "5b163456c59d65586339e1ef42a8a3aefb79f93793531bd59f3608768dbedb85",
+      "line": 14
+    }
+  }
+]

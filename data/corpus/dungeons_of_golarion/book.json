@@ -4,20 +4,12 @@
   "id": "dungeons_of_golarion",
   "kinds": {
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dungeons_of_golarion:equipment:deadflesh_waraxe",
-          "dungeons_of_golarion:equipment:gem_of_dreams",
-          "dungeons_of_golarion:equipment:horns_of_naraga",
-          "dungeons_of_golarion:equipment:norgir_s_ruin",
-          "dungeons_of_golarion:equipment:raven_bracers"
-        ]
-      },
+      "excluded": {},
       "files": [
         "dung_equip_arms_armor.lst",
         "dung_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 5,
       "pcgen": 5
     },
     "language": {
@@ -29,51 +21,27 @@
       "pcgen": 1
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dungeons_of_golarion:monster:shriezyx"
-        ]
-      },
+      "excluded": {},
       "files": [
         "dung_races.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dungeons_of_golarion:monster_ability:dream_eater_dream_eating",
-          "dungeons_of_golarion:monster_ability:dream_eater_psychic_assault",
-          "dungeons_of_golarion:monster_ability:dream_eater_telepathy",
-          "dungeons_of_golarion:monster_ability:gallowdead_chain_of_the_dead",
-          "dungeons_of_golarion:monster_ability:gallowdead_whispers",
-          "dungeons_of_golarion:monster_ability:robot_critical_hit_vulnerability",
-          "dungeons_of_golarion:monster_ability:robot_difficult_to_create",
-          "dungeons_of_golarion:monster_ability:robot_electricity_vulnerability",
-          "dungeons_of_golarion:monster_ability:robot_intelligent",
-          "dungeons_of_golarion:monster_ability:shriezyx_fear_of_fire",
-          "dungeons_of_golarion:monster_ability:shriezyx_poison",
-          "dungeons_of_golarion:monster_ability:shriezyx_slowing_toxin"
-        ]
-      },
+      "excluded": {},
       "files": [
         "dung_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 12,
       "pcgen": 12
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dungeons_of_golarion:spell:battering_blast",
-          "dungeons_of_golarion:spell:undeath_ward"
-        ]
-      },
+      "excluded": {},
       "files": [
         "dung_spells.lst"
       ],
-      "held": 0,
+      "held": 2,
       "pcgen": 2
     },
     "template": {
@@ -88,8 +56,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 5,
-    "records_redacted": 1,
+    "records_processed": 25,
+    "records_redacted": 4,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -120,6 +88,38 @@
       {
         "at": 48,
         "module": "dungeons_of_golarion"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 43,
+        "code": "DUNG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 53
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 53
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 53
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 53,
+        "code": "DUNG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 53
       }
     ],
     "equipment_raw_token_books": [
@@ -205,26 +205,5 @@
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id dungeons_of_golarion --pcgen-path pathfinder/paizo/campaign_setting/dungeons_of_golarion (after the join's generators), then check",
-      "what": "equipment: 5 unit(s) not made in the lane",
-      "where": "data/corpus/dungeons_of_golarion/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id dungeons_of_golarion --pcgen-path pathfinder/paizo/campaign_setting/dungeons_of_golarion (after the join's generators), then check",
-      "what": "monster: 1 unit(s) not made in the lane",
-      "where": "data/corpus/dungeons_of_golarion/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id dungeons_of_golarion --pcgen-path pathfinder/paizo/campaign_setting/dungeons_of_golarion (after the join's generators), then check",
-      "what": "monster_ability: 12 unit(s) not made in the lane",
-      "where": "data/corpus/dungeons_of_golarion/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id dungeons_of_golarion --pcgen-path pathfinder/paizo/campaign_setting/dungeons_of_golarion (after the join's generators), then check",
-      "what": "spell: 2 unit(s) not made in the lane",
-      "where": "data/corpus/dungeons_of_golarion/spell/"
-    }
-  ]
+  "todo": []
 }

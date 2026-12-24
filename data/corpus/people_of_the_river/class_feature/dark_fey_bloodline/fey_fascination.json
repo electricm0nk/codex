@@ -1,0 +1,97 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Dark Fey Bloodline ~ Fey Fascination",
+    "name": "Fey Fascination",
+    "class": "Sorcerer",
+    "description": "As a standard action, you can force one target within 30 feet to make a Will save (DC = %1) or be fascinated for %2 rounds. This is a mind-affecting, illusion (pattern) effect. You can use this ability %3 times per day. This bloodline power replaces laughing touch.|Sorcerer_FeyFeyFascination_DC|Sorcerer_FeyFeyFascination_Duration|Sorcerer_Fey_BloodlinePower1Times",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dark Fey Bloodline ~ Fey Fascination"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Dark Fey Bloodline ~ Power LVL 01.Sorcerer Bloodline Power.SpecialAttack.Special Attack.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Wildblooded ~ Dark Fey"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Fey_BloodlineProgressionLVL,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Fey_BloodlinePower1LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Fey_BloodlinePower1Times|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_FeyFeyFascination_DC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_FeyFeyFascination_Duration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can force one target within 30 feet to make a Will save (DC = %1) or be fascinated for %2 rounds. This is a mind-affecting, illusion (pattern) effect. You can use this ability %3 times per day. This bloodline power replaces laughing touch.|Sorcerer_FeyFeyFascination_DC|Sorcerer_FeyFeyFascination_Duration|Sorcerer_Fey_BloodlinePower1Times"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_FeyFeyFascination_DC|10+(Sorcerer_Fey_BloodlinePower1LVL/2)+Sorcerer_Spells_StatBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_FeyFeyFascination_Duration|max((Sorcerer_Fey_BloodlinePower1LVL/2),1)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(DC %1, %2 rounds, %3/day)|Sorcerer_FeyFeyFascination_DC|Sorcerer_FeyFeyFascination_Duration|Sorcerer_Fey_BloodlinePower1Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_Fey_BloodlinePower1Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|FeyBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 123,
+    "record_key": "Dark Fey Bloodline ~ Fey Fascination"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

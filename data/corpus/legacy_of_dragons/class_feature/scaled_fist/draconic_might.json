@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Scaled Fist ~ Draconic Might",
+    "name": "Draconic Might",
+    "class": "Monk",
+    "description": "Any of the scaled fist's class abilities that make calculations based on her Wisdom (including bonus feats with DCs or uses per day, such as Stunning Fist, but not Wisdom-based skills or Will saving throws) are instead based on her Charisma.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scaled Fist ~ Draconic Might"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Features.ScaledFistClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KiPoolCha|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Any of the scaled fist's class abilities that make calculations based on her Wisdom (including bonus feats with DCs or uses per day, such as Stunning Fist, but not Wisdom-based skills or Will saving throws) are instead based on her Charisma."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkACStatBonus|CHA|TYPE=Class"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkACStatBonus|-WIS|TYPE=Class"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StunningFistDC|CHA-WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KiPoolWis|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KiPoolCha|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|QuiveringPalmDC|CHA-WIS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 277,
+    "record_key": "Scaled Fist ~ Draconic Might"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

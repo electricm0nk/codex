@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wild Caller ~ Fey Friend",
+    "name": "Fey Friend",
+    "class": "Summoner",
+    "description": "The wild caller gains a +4 bonus on Bluff, Diplomacy, and Sense Motive checks against fey.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Caller ~ Fey Friend"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Summoner Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The wild caller gains a +4 bonus on Bluff, Diplomacy, and Sense Motive checks against fey."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 122,
+    "record_key": "Wild Caller ~ Fey Friend"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

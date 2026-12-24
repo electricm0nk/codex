@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Kapenia Dancer ~ Weapon and Armor Proficiency",
+    "name": "Weapon and Armor Proficiency",
+    "class": "Kapenia Dancer",
+    "description": "A kapenia dancer is proficient in simple weapons and bladed scarves (The Inner Sea World Guide 290). Additionally, a kapenia dancer can wield a bladed scarf as a one-handed melee weapon. A kapenia dancer is not proficient with armor or shields and suffers the normal arcane spell failure chance when casting magus spells while armored.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kapenia Dancer ~ Weapon and Armor Proficiency"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MagusClassFeatures.ArchetypeAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A kapenia dancer is proficient in simple weapons and bladed scarves (The Inner Sea World Guide 290). Additionally, a kapenia dancer can wield a bladed scarf as a one-handed melee weapon. A kapenia dancer is not proficient with armor or shields and suffers the normal arcane spell failure chance when casting magus spells while armored."
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Scarf (Bladed)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|TYPE=WeaponProfSimple"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Scarf (Bladed)|WIELDCATEGORY|-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_abilities_class.lst",
+    "sha256": "297886494de334763fd7e7cbbcc8a335a7ae40023e29929c86fed0d355563dd5",
+    "line": 23,
+    "record_key": "Kapenia Dancer ~ Weapon and Armor Proficiency"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

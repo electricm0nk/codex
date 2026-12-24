@@ -1,0 +1,51 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures"
+    ],
+    "key": "Lion Blade ~ Slowing Strike",
+    "name": "Slowing Strike",
+    "class": "Lion Blade",
+    "description": "Once per round on a successful sneak attack, a Lion Blade may choose to deal 1 less die of sneak attack damage and instead reduce the target's ground speed by 5 feet. Once an opponent's speed has been reduced to 0 feet, he is immobilized (but not helpless). If the target uses wings to fly, the Lion Blade can choose to reduce the creature's flying speed instead of its ground speed. The movement penalties imposed by slow strike are removed once the creature fully heals or it receives a lesser restoration spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lion Blade ~ Slowing Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.Lion Blade Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per round on a successful sneak attack, a Lion Blade may choose to deal 1 less die of sneak attack damage and instead reduce the target's ground speed by 5 feet. Once an opponent's speed has been reduced to 0 feet, he is immobilized (but not helpless). If the target uses wings to fly, the Lion Blade can choose to reduce the creature's flying speed instead of its ground speed. The movement penalties imposed by slow strike are removed once the creature fully heals or it receives a lesser restoration spell."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_abilities_class.lst",
+    "sha256": "29cb4f74d51e78a82c6a90686967ac23d62a21e888f2d3a2baa51ba2f61d2e93",
+    "line": 9,
+    "record_key": "Lion Blade ~ Slowing Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

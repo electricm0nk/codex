@@ -1,0 +1,109 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/HALFLINGS_OF_GOLARION_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Ammo Drop",
+      "category": "Combat",
+      "name": "Ammo Drop",
+      "description": "Your coordination is so perfect that you can simply drop ammunition from your hand at the exact moment required for it to fall into an open sling as your twirl it around. You can load a sling or one end of a double sling with one hand as a swift action or move action. This does not provoke an attack of opportunity."
+    },
+    {
+      "key": "Halfling Slinger",
+      "category": "Combat",
+      "name": "Halfling Slinger",
+      "description": "You have honed your racial talent for slingcraft. You gain a +1 racial bonus on attack rolls made using a sling."
+    },
+    {
+      "key": "Juggle Load",
+      "category": "Combat",
+      "name": "Juggle Load",
+      "description": "Your fingers are so nimble that reloading your sling is almost effortless for you. You can load a sling or double sling as a free action. This does not provoke attacks of opportunity. This feat allows you to fire your sling as many times in a full attack action as you could attack if you were using a bow."
+    },
+    {
+      "key": "Large Target",
+      "category": "Combat",
+      "name": "Large Target",
+      "description": "The larger a creature is, the easier you find it to strike a vulnerable spot when attacking with a sling. Your attacks with all kinds of slings add a +1 bonus on damage rolls for every size category your opponent is larger than you. For example, if you are Small and your opponent Large (a difference of two sizes), you gain a +2 damage bonus. This is considered precision damage and is not multiplied on a critical hit."
+    },
+    {
+      "key": "Whip-Slinger",
+      "category": "Combat",
+      "name": "Whip-Slinger",
+      "description": "You can use your sling as a sap to make attacks of opportunity. When wielding a sling, double sling, or halfling sling staff, you threaten areas around you as normal and can make attacks of opportunity with the sling into these threatened areas. The sling deals 1d4 nonlethal bludgeoning damage (1d6 for a Medium wielder), threatens a critical hit on a 20, and deals x2 damage on a critical hit. If the sling isn't loaded with ammunition when you make an attack of opportunity, you take a -4 penalty on the attack roll."
+    },
+    {
+      "key": "Arcane Jinxer",
+      "category": "Jinx",
+      "name": "Arcane Jinxer",
+      "description": "You can sacrifice arcane spells or spell slots in order to make it harder to resist your jinxes. When you attempt to jinx a creature, you can expend one of your prepared arcane spells or available arcane spell slots to give your target a penalty on its jinx save equal to the level of the expended spell or spell slot. This does not alter the effect of the jinx, only the saving throw to resist the jinx."
+    },
+    {
+      "key": "Area Jinx",
+      "category": "Jinx",
+      "name": "Area Jinx",
+      "description": "You can jinx multiple creatures so long as they are near each other. When you use your jinx, you create an instantaneous invisible burst with a maximum radius of feet anywhere within the normal range of your jinx, affecting multiple targets. Any creature within this burst, regardless of whether or not you can see it, must make a saving throw to resist your jinx. If you use your jinx again, all of your current jinxes immediately end."
+    },
+    {
+      "key": "Bolster Jinx",
+      "category": "Jinx",
+      "name": "Bolster Jinx",
+      "description": "Your ability to resist certain effects somehow makes it even harder for creatures you jinx to do the same. A jinxed target's penalty on Fortitude, Reflex, or Will saves increases by 2 if you have the Great Fortitude, Lightning Reflexes, or Iron Will feat, respectively. If you have more than one of these feats, the additional penalties apply to all of the corresponding saves."
+    },
+    {
+      "key": "Distant Jinx",
+      "category": "Jinx",
+      "name": "Distant Jinx",
+      "description": "Your jinx can affect creatures from farther away than normal. The range of your jinx increases by 30 feet. You can gain this feat multiple times. Its effects stack."
+    },
+    {
+      "key": "Fascination Jinx",
+      "category": "Jinx",
+      "name": "Fascination Jinx",
+      "description": "If you jinx an already fascinated creature, it doesn't fully recover until the jinx ends. If you jinx a creature under the effect of a bard's fascinate ability, it also takes a -10 penalty on initiative checks while affected by the jinx. A creature under the effect of your fascinate ability has a -2 penalty on its save against your jinx."
+    },
+    {
+      "key": "Jinx Alchemy",
+      "category": "Jinx",
+      "name": "Jinx Alchemy",
+      "description": "With your knowledge of alchemy, creatures you jinx cannot benefit from most sorts of alchemical compounds. A jinxed creature cannot benefit from the effects of potions, elixirs, or any other substance that he must ingest in order to activate. This includes alchemical substances such as antitoxin, but not extracts, mutagens, or other alchemist class abilities that only affect the alchemist. A jinxed creature still takes any penalties and detrimental effects from ingested compounds or poisons."
+    },
+    {
+      "key": "Jinxed Spell",
+      "category": "Jinx",
+      "name": "Jinxed Spell",
+      "description": "You can make a creature that fails its spell save suffer your jinx as well. Any creature that fails its saving throw against a jinxed spell also suffers the effects of your jinx. This feat has no effect on spells that do not allow a saving throw. If the spell affects an area or multiple creatures, you must select one creature to take the jinx, unless you have the Area Jinx feat; if you have the Area Jinx feat, choose a jinx burst area within the spell's area or among its targets and apply the jinx to those in the burst that failed their save. A jinxed spell uses up a spell slot one level higher than the spell's actual level."
+    },
+    {
+      "key": "Malicious Eye",
+      "category": "Jinx",
+      "name": "Malicious Eye",
+      "description": "You can combine the effects of your evil eye and your jinx. When a creature fails its save against your evil eye hex, add the effect of your jinx to the effect of the hex. The save penalties from the hex and jinx stack. Using your jinx on another creature does not end the hex or the jinx effect on the hexed target."
+    },
+    {
+      "key": "Sluggish Jinx",
+      "category": "Jinx",
+      "name": "Sluggish Jinx",
+      "description": "Your jinx makes creatures slow and clumsy. Your jinx's penalty on saving throws also applies to the target's initiative and attack rolls."
+    },
+    {
+      "key": "Versatile Jinxer",
+      "category": "Jinx",
+      "name": "Versatile Jinxer",
+      "description": "Your jinx's power comes from a different source than most halflings. The DC of your jinx is based on your score."
+    },
+    {
+      "key": "Worst Case Jinx",
+      "category": "Jinx",
+      "name": "Worst Case Jinx",
+      "description": "Your jinxes hinder beneficial spells. Beneficial variable effects on a jinxed target (such as aid, cure spells, false life, the variable ability damage cured by lesser restoration, and so on) always result in the minimum possible amount for the effect."
+    }
+  ]
+}

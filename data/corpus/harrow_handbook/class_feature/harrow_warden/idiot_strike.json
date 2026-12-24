@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Harrow Warden ~ Idiot Strike",
+    "name": "Idiot Strike",
+    "class": "Monk",
+    "description": "The harrow warden can make an unarmed strike against a target and curse the creature with bad luck. Foes damaged by an idiot strike must succeed at a Will save (DC %1) or become jinxed. A jinxed creature must roll twice whenever it attempts an attack roll, a saving throw, a skill check, or a caster level check for|10+MonkLVL/2+WIS 1 round,|!PRECLASS:1,Monk=4 2 rounds,|PRECLASS:1,Monk=4|!PRECLASS:1,Monk=12 3 rounds,|PRECLASS:1,Monk=12 taking the lower result in each instance. The harrow warden can use idiot strike %1 times per day. She must declare that she is using an idiot strike before making the attack roll; thus, a failed roll wastes the attempt.|MonkLVL A harrow warden can expend two uses of idiot strike to instead curse her target as the bestow curse spell.|PRECLASS:1,Monk=16",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Harrow Warden ~ Idiot Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Feature.HarrowWardenClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "The harrow warden can make an unarmed strike against a target and curse the creature with bad luck. Foes damaged by an idiot strike must succeed at a Will save (DC %1) or become jinxed. A jinxed creature must roll twice whenever it attempts an attack roll, a saving throw, a skill check, or a caster level check for|10+MonkLVL/2+WIS"
+      },
+      {
+        "key": "DESC",
+        "value": "1 round,|!PRECLASS:1,Monk=4"
+      },
+      {
+        "key": "DESC",
+        "value": "2 rounds,|PRECLASS:1,Monk=4|!PRECLASS:1,Monk=12"
+      },
+      {
+        "key": "DESC",
+        "value": "3 rounds,|PRECLASS:1,Monk=12"
+      },
+      {
+        "key": "DESC",
+        "value": "taking the lower result in each instance. The harrow warden can use idiot strike %1 times per day. She must declare that she is using an idiot strike before making the attack roll; thus, a failed roll wastes the attempt.|MonkLVL"
+      },
+      {
+        "key": "DESC",
+        "value": "A harrow warden can expend two uses of idiot strike to instead curse her target as the bestow curse spell.|PRECLASS:1,Monk=16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 10,
+    "record_key": "Harrow Warden ~ Idiot Strike"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

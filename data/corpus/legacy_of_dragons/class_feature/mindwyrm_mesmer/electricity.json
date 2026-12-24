@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Mindwyrm Mesmer ~ Electricity Association",
+    "name": "Electricity",
+    "class": "Mindwyrm Mesmer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mindwyrm Mesmer ~ Electricity Association"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "MindwyrmMesmerAssociatedElement"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MindwyrmMesmer_Electricity|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MindwyrmMesmer_Electricity|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/support/lod_abilities_class_oa.lst",
+    "sha256": "aa9b5faa6c5d00fd9b87a875c9fd49c0322b08ce27fe2e647a1850243811b313",
+    "line": 22,
+    "record_key": "Mindwyrm Mesmer ~ Electricity Association"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

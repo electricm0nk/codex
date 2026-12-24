@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Draconic Bloodline Choice ~ Time",
+    "name": "Time",
+    "class": "Draconic Bloodline Choice",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Draconic Bloodline Choice ~ Time"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sorcerer Draconic Bloodline Choice"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Trait ~ Outer Dragon Blood"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DraconicBloodline_Time|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DraconicBloodline_BW_Cone|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DraconicBloodline_Electricity|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DraconicBloodline_Time|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_class.lst",
+    "sha256": "c0c809bf58d3c77d6e2f43c0421b45ac586e89ad97a6d78b0fb1f567bb1b0aa6",
+    "line": 47,
+    "record_key": "Draconic Bloodline Choice ~ Time"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

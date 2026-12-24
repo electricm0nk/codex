@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Gunslinger Archetype ~ Gunner Squire",
+    "name": "Gunner Squire",
+    "class": "Gunslinger Archetype",
+    "description": "Prepared to reload or repair her lord's firearms at a moment's notice, the gunner squire is an indispensable aid for knights skilled in the use of pistols and rifles.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gunslinger Archetype ~ Gunner Squire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.GunslingerArchetype.GunslingersDodgeDeed.GunslingerInitiativeDeed.GunslingerNimble"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Gunslinger=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Gunslinger Archetype ~ Gunner Squire],[!PREABILITY:1,CATEGORY=Archetype,TYPE.GunslingerInitiativeDeed,TYPE.GunslingersDodgeDeed,TYPE.GunslingerNimble]"
+      },
+      {
+        "key": "DESC",
+        "value": "Prepared to reload or repair her lord's firearms at a moment's notice, the gunner squire is an indispensable aid for knights skilled in the use of pistols and rifles."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gunslinger Class Feature|AUTOMATIC|Gunner Squire ~ Spotter|PRECLASS:1,Gunslinger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gunslinger Class Feature|AUTOMATIC|Gunner Squire ~ Side Arm|PRECLASS:1,Gunslinger=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gunslinger Class Feature|AUTOMATIC|Gunner Squire ~ Safe Handling|PRECLASS:1,Gunslinger=2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Gunslinger"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities_class.lst",
+    "sha256": "2850b88ac63d14f9de097e498ea8fa2566cb615cf867a5a4bd568ff9a01f7b03",
+    "line": 29,
+    "record_key": "Gunslinger Archetype ~ Gunner Squire"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Hooded Knight ~ Feytouched Mount",
+    "name": "Feytouched Mount",
+    "class": "Cavalier",
+    "description": "A hooded knight's mount has the feytouched simple template when he is riding it, but it cannot use its change shape ability while being ridden. This ability alters the cavalier's mount.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hooded Knight ~ Feytouched Mount"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Features.HoodedKnightClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MasterIsHoodedKnight|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "A hooded knight's mount has the feytouched simple template when he is riding it, but it cannot use its change shape ability while being ridden. This ability alters the cavalier's mount."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MasterIsHoodedKnight|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 123,
+    "record_key": "Hooded Knight ~ Feytouched Mount"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

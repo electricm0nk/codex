@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Dragon Mystery ~ Dragon Form ~ Exotic",
+    "name": "Dragon Form (Exotic)",
+    "class": "Oracle",
+    "description": "Your kinship with dragonkind allows you to take on the form of a dragon. As a standard action, you can assume the form of a Medium dragon, as per Form of the Exotic Dragon I . You can also assume the form of a Large dragon, as per Form of the Exotic Dragon II|PRECLASS:1,Oracle=15 ,or of a Huge dragon, as per Form of the Exotic Dragon III|PRECLASS:1,Oracle=19 . You can use this ability once per day, but the duration is %1 minutes.|OracleLVL*10 If you choose to have this ability function as per Form of the Exotic Dragon I, the duration is instead %1 hours.|OracleLVL|PRECLASS:1,Oracle=15",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Mystery ~ Dragon Form ~ Exotic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragon Mystery Dragon Form"
+      },
+      {
+        "key": "DESC",
+        "value": "Your kinship with dragonkind allows you to take on the form of a dragon. As a standard action,"
+      },
+      {
+        "key": "DESC",
+        "value": "you can assume the form of a Medium dragon, as per Form of the Exotic Dragon I"
+      },
+      {
+        "key": "DESC",
+        "value": ". You can also assume the form of a Large dragon, as per Form of the Exotic Dragon II|PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "DESC",
+        "value": ",or of a Huge dragon, as per Form of the Exotic Dragon III|PRECLASS:1,Oracle=19"
+      },
+      {
+        "key": "DESC",
+        "value": ". You can use this ability once per day, but the duration is %1 minutes.|OracleLVL*10"
+      },
+      {
+        "key": "DESC",
+        "value": "If you choose to have this ability function as per Form of the Exotic Dragon I, the duration is instead %1 hours.|OracleLVL|PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 203,
+    "record_key": "Dragon Mystery ~ Dragon Form ~ Exotic"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

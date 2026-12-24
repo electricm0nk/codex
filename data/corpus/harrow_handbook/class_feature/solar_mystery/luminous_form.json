@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Solar Mystery ~ Luminous Form",
+    "name": "Luminous Form",
+    "class": "Oracle",
+    "description": "You can transform your body into churning light, granting you the effects of blur and causing your body to shed light as a sunrod. Creatures that end their turn adjacent to your luminous form become blinded for 1 round (Fortitude negates).|PRECLASS:1,Oracle=7|!PRECLASS:1,Oracle=13 Creatures that end their turn adjacent to your luminous form are blinded for 1d4 rounds (Fortitude reduces to 1 round).|PRECLASS:1,Oracle=13 Your luminescence is as bright as natural sunlight, and creatures affected by natural sunlight are so affected if they end their turn adjacent to your luminous form.|PRECLASS:1,Oracle=18 You can maintain your luminous form for up to %1 minutes per day; this duration need not be continuous, but it must be used in 1-minute increments. You can forgo the blur and blinding aspects of this ability to instead simply shed light as a torch, though this still counts against the ability's duration for the day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Solar Mystery ~ Luminous Form"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.SolarRevelation.Supernatural.MinutesPerDayOracleRevelation"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "You can transform your body into churning light, granting you the effects of blur and causing your body to shed light as a sunrod."
+      },
+      {
+        "key": "DESC",
+        "value": "Creatures that end their turn adjacent to your luminous form become blinded for 1 round (Fortitude negates).|PRECLASS:1,Oracle=7|!PRECLASS:1,Oracle=13"
+      },
+      {
+        "key": "DESC",
+        "value": "Creatures that end their turn adjacent to your luminous form are blinded for 1d4 rounds (Fortitude reduces to 1 round).|PRECLASS:1,Oracle=13"
+      },
+      {
+        "key": "DESC",
+        "value": "Your luminescence is as bright as natural sunlight, and creatures affected by natural sunlight are so affected if they end their turn adjacent to your luminous form.|PRECLASS:1,Oracle=18"
+      },
+      {
+        "key": "DESC",
+        "value": "You can maintain your luminous form for up to %1 minutes per day; this duration need not be continuous, but it must be used in 1-minute increments. You can forgo the blur and blinding aspects of this ability to instead simply shed light as a torch, though this still counts against the ability's duration for the day."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 132,
+    "record_key": "Solar Mystery ~ Luminous Form"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

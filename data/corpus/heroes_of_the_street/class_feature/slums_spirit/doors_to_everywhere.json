@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Slums Spirit ~ Doors to Everywhere",
+    "name": "Doors to Everywhere",
+    "class": "Shaman",
+    "description": "As a standard action, the shaman can step through any door and instantly exit through another distant doorway. This functions as per jester's jaunt, but it can transport only you, and |!PRECLASS:1,Shaman=9 This functions as per dimension door it can transport only you, and |PRECLASS:1,Shaman=9|!PRECLASS:1,Shaman=14 The shaman can use this ability as per tree stride (treating all doors as generic coniferous trees), but |PRECLASS:1,Shaman=14 both your departure and arrival spaces must be adjacent to a door or similar opening. You can use this ability %1 times per day.|3+(ShamanLVL>=12)+(ShamanLVL>=20)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slums Spirit ~ Doors to Everywhere"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, the shaman can step through any door and instantly exit through another distant doorway."
+      },
+      {
+        "key": "DESC",
+        "value": "This functions as per jester's jaunt, but it can transport only you, and |!PRECLASS:1,Shaman=9"
+      },
+      {
+        "key": "DESC",
+        "value": "This functions as per dimension door it can transport only you, and |PRECLASS:1,Shaman=9|!PRECLASS:1,Shaman=14"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman can use this ability as per tree stride (treating all doors as generic coniferous trees), but |PRECLASS:1,Shaman=14"
+      },
+      {
+        "key": "DESC",
+        "value": "both your departure and arrival spaces must be adjacent to a door or similar opening. You can use this ability %1 times per day.|3+(ShamanLVL>=12)+(ShamanLVL>=20)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 184,
+    "record_key": "Slums Spirit ~ Doors to Everywhere"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

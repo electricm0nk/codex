@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Patient Strike",
+    "category": "Combat",
+    "name": "Patient Strike",
+    "description": "Your training under the Master of Swords has taught you that a well-timed strike is worth waiting for and that patience will serve you well in the long run. You can choose to ready an attack as a fullround action instead of a standard action. When you do so, you gain a +2 bonus on your attack roll when your readied action triggers. Normal: Readying an attack is a standard action and doesn't grant a bonus on your attack roll.",
+    "prerequisites": [
+      "PRETEXT:Prerequisite: Int 13.",
+      "PRESTAT:1,INT=13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_feats.lst",
+    "sha256": "d1967feba9f342f7660a42d14347c50b4e6edeb0e89b6f67b0b8528b27ab9de6",
+    "line": 6,
+    "record_key": "Patient Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -12,15 +12,11 @@
       "pcgen": 3
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "curse_of_the_crimson_throne_ap7:monster:dream_spider"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap7_races.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "template": {
@@ -42,7 +38,7 @@
   "license": {
     "copyright_lines": 6,
     "isogl": true,
-    "records_processed": 3,
+    "records_processed": 4,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3,
@@ -70,11 +66,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap7 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap7 (after the join's generators), then check",
-      "what": "monster: 1 unit(s) not made in the lane",
-      "where": "data/corpus/curse_of_the_crimson_throne_ap7/monster/"
-    },
     {
       "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap7 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap7 (after the join's generators), then check",
       "what": "template: 4 unit(s) not made in the lane",

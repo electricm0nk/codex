@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Rogue Smuggler ~ Bribery",
+    "name": "Bribery",
+    "class": "Rogue Smuggler",
+    "description": "As an experienced smuggler, you know how to smooth over interactions with customs officials. When dealing with officials working at a checkpoint, conducting an inspection, or performing another such activity, you can make a Diplomacy check opposed by the presiding official's Sense Motive check to ensure your contraband makes it through. You gain a +%1 bonus on this Diplomacy check. On a successful check, you pay a small bribe (5d4 gp) to guarantee your cargo remains undisturbed.|SmugglerDiplomacyBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rogue Smuggler ~ Bribery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.RogueTrapSense"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SmugglerDiplomacyBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As an experienced smuggler, you know how to smooth over interactions with customs officials. When dealing with officials working at a checkpoint, conducting an inspection, or performing another such activity, you can make a Diplomacy check opposed by the presiding official's Sense Motive check to ensure your contraband makes it through. You gain a +%1 bonus on this Diplomacy check. On a successful check, you pay a small bribe (5d4 gp) to guarantee your cargo remains undisturbed.|SmugglerDiplomacyBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmugglerDiplomacyBonus|(RogueLvl/3)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+    "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+    "line": 69,
+    "record_key": "Rogue Smuggler ~ Bribery"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

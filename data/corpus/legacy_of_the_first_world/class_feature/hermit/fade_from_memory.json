@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Hermit ~ Fade from Memory",
+    "name": "Fade from Memory",
+    "class": "Oracle",
+    "description": "Whenever there are no creatures within 10 feet of you at the end of your turn, you gain 20%%|!PRECLASS:1,Oracle=14 50%%|PRECLASS:1,Oracle=14 concealment until the beginning of your next turn as a free action. You can use this ability %1 times per day.|OracleLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hermit ~ Fade from Memory"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Oracle Class Features.HermitClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever there are no creatures within 10 feet of you at the end of your turn, you gain"
+      },
+      {
+        "key": "DESC",
+        "value": "20%%|!PRECLASS:1,Oracle=14"
+      },
+      {
+        "key": "DESC",
+        "value": "50%%|PRECLASS:1,Oracle=14"
+      },
+      {
+        "key": "DESC",
+        "value": "concealment until the beginning of your next turn as a free action. You can use this ability %1 times per day.|OracleLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 191,
+    "record_key": "Hermit ~ Fade from Memory"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

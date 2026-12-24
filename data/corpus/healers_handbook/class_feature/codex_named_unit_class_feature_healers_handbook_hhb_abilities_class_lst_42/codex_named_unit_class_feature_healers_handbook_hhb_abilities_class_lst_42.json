@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_healers_handbook_hhb_abilities_class_lst_42)",
+    "name": "Codex-Named Unit (class_feature_healers_handbook_hhb_abilities_class_lst_42)",
+    "class": null,
+    "description": "All allies within 30 feet become immune to one of the following (your choice) while they can hear your performance: charm effects, the dazed condition, fear effects, magical sleep, paralysis, the staggered condition, or the stunned condition. You must choose the condition before activating the performance and can't change your choice during the performance. If any affected ally currently has the chosen condition, she can attempt a new saving throw against it each round she can hear your song. Success on this saving throw has its usual benefit, but failure has no effect at all. This performance relies on audible components. Use: 1 round of bardic performance per round. Action: 1 full round.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_healers_handbook_hhb_abilities_class_lst_42)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.Codex-Named Unit (class_feature_healers_handbook_hhb_abilities_class_lst_42)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "All allies within 30 feet become immune to one of the following (your choice) while they can hear your performance: charm effects, the dazed condition, fear effects, magical sleep, paralysis, the staggered condition, or the stunned condition. You must choose the condition before activating the performance and can't change your choice during the performance. If any affected ally currently has the chosen condition, she can attempt a new saving throw against it each round she can hear your song. Success on this saving throw has its usual benefit, but failure has no effect at all. This performance relies on audible components. Use: 1 round of bardic performance per round. Action: 1 full round."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 42,
+    "record_key": "Codex-Named Unit (class_feature_healers_handbook_hhb_abilities_class_lst_42)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "healers_handbook:hhb_abilities_class.lst:42"
+  }
+}

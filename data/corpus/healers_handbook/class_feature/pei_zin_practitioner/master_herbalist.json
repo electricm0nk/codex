@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Pei Zin Practitioner ~ Master Herbalist",
+    "name": "Master Herbalist",
+    "class": "Oracle",
+    "description": "A Pei Zin practitioner has mastered countless alchemical techniques that supplement her divine powers and greatly aid her when she heals the sick and wounded. She gains a competence bonus on Profession (herbalist) checks equal to +%1, and uses her Charisma modifier in place of her Wisdom modifier when attempting Profession (herbalist) checks. Additionally, a Pei Zin practitioner can identify potions as if via detect magic using Profession (herbalist) instead of Spellcraft, and she can attempt such a check after holding a potion for 1 round.|max(1,classlevel(\"Oracle\")/2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pei Zin Practitioner ~ Master Herbalist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Oracle Class Features.Pei Zin PractitionerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "A Pei Zin practitioner has mastered countless alchemical techniques that supplement her divine powers and greatly aid her when she heals the sick and wounded. She gains a competence bonus on Profession (herbalist) checks equal to +%1, and uses her Charisma modifier in place of her Wisdom modifier when attempting Profession (herbalist) checks. Additionally, a Pei Zin practitioner can identify potions as if via detect magic using Profession (herbalist) instead of Spellcraft, and she can attempt such a check after holding a potion for 1 round.|max(1,classlevel(\"Oracle\")/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Profession (Herbalist)|max(1,classlevel(\"Oracle\")/2)|TYPE=Competence"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Profession (Herbalist)|max(WIS,CHA)-WIS"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 256,
+    "record_key": "Pei Zin Practitioner ~ Master Herbalist"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

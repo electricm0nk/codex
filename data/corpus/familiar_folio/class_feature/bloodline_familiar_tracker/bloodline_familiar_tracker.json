@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Bloodline Familiar Tracker",
+    "name": "Bloodline Familiar Tracker",
+    "class": null,
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Familiar ~ Squeezer|PREABILITY:1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Aberrant,Bloodrager Bloodline ~ Aberrant"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Familiar ~ Grotesque Appendages|PREABILITY:1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Abyssal,Bloodrager Bloodline ~ Abyssal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Familiar ~ Spell Catalyst|PREABILITY:1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Arcane,Bloodrager Bloodline ~ Arcane"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Familiar ~ Heavenly Touch|PREABILITY:1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Celestial,Bloodrager Bloodline ~ Celestial"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Familiar ~ Foretold Touch|PREABILITY:1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Destined,Bloodrager Bloodline ~ Destined"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Familiar ~ Dragon's Flight|PREABILITY:1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Draconic,Bloodrager Bloodline ~ Draconic"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Familiar ~ Dualistic Energy|PREABILITY:1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Elemental,Bloodrager Bloodline ~ Elemental"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Familiar ~ Amusing Familiar|PREABILITY:1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Fey,Bloodrager Bloodline ~ Fey"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Familiar ~ Hellish Aura|PREABILITY:1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Infernal,Bloodrager Bloodline ~ Infernal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Familiar ~ Unliving Physiology|PREABILITY:1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Undead,Bloodrager Bloodline ~ Undead"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 38,
+    "record_key": "Bloodline Familiar Tracker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

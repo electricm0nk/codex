@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Slaver's Ruin",
+    "name": "Slaver's Ruin",
+    "class": null,
+    "description": "The sight of imprisonment and slavery can drive a liberator into a righteous frenzy",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The sight of imprisonment and slavery can drive a liberator into a righteous frenzy"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_abilities_class.lst",
+    "sha256": "8a1d140b3ff4221dc9fc7413c2ea6580bcbc19f988226f9a701fe3903bc12fcc",
+    "line": 13,
+    "record_key": "Slaver's Ruin"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

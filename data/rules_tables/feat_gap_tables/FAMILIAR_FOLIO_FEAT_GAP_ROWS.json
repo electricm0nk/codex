@@ -1,0 +1,115 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/FAMILIAR_FOLIO_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Decoy's Misdirection",
+      "category": "Familiar",
+      "name": "Decoy's Misdirection",
+      "description": "You can fool scrying attempts by using your familiar. As long as your familiar is within 30 feet of you, anytime you succeed at a Will save to negate a scrying effect (including scrying and greater scrying), you become aware of the scrying attempt as though you succeeded at the Spellcraft check to identify it, and you can choose to let the spell function as normal instead of causing it to fail. If you do, you can choose to redirect the scrying effect toward your familiar, causing the familiar to immediately change shape (as its secret sharer spell-like ability, except the duration is as long as the scrying effect lasts). The creator of the scrying effect observes the familiar as though it were you, though spells such as detect magic detect the alter self effect as normal."
+    },
+    {
+      "key": "Emissary's Emboldening",
+      "category": "Familiar",
+      "name": "Emissary's Emboldening",
+      "description": "Your familiar lends you divine courage. As long as your familiar is adjacent to you, you gain a morale bonus against fear effects."
+    },
+    {
+      "key": "Familiar Bond",
+      "category": "General",
+      "name": "Familiar Bond",
+      "description": "You have learned a ritual that allows you to gain a familiar. You gain a familiar, as the wizard arcane bond class feature. You do not gain the special ability the familiar normally grants its master,  and the familiar does not gain the deliver touch spells, scry on familiar, share spells, speak with animals of its kind, or spell resistance special abilities. Otherwise, your total Hit Dice are used as your wizard level for determining the familiar's abilities. [Special] If you have (or later gain) levels in a class that grants a familiar, whenever you select a familiar, you can either base your familiar's abilities on your total Hit Dice per this feat (including the restrictions on its special abilities), or choose to apply only your levels in classes that grant a familiar (and thus gain all the special abilities that familiar would grant based on those class levels). You can never have more than one familiar."
+    },
+    {
+      "key": "Far-Roaming Familiar",
+      "category": "General",
+      "name": "Far-Roaming Familiar",
+      "description": "Distance can't sever the bond between you and your familiar. You retain your empathic link to your familiar regardless of distance, though lead blocks the link at distances greater than 1 mile (similar to the way lead blocks detect magic effects)."
+    },
+    {
+      "key": "Figment's Fluidity",
+      "category": "Familiar",
+      "name": "Figment's Fluidity",
+      "description": "Your familiar can rework the dream-stuff it is made of. Once per day,"
+    },
+    {
+      "key": "Greater School Familiar",
+      "category": "General",
+      "name": "Greater School Familiar",
+      "description": "Your school familiar's powers are greater than others of its kind. Your school familiar gains the greater school power from the school familiar archetype."
+    },
+    {
+      "key": "Group Deliver Touch Spells",
+      "category": "Teamwork",
+      "name": "Group Deliver Touch Spells",
+      "description": "You and your teammates can deliver touch spells through each other's familiars. You and any allies with this feat can cast spells through one another's familiars as though each ally had the share spells ability with each other familiar. This feat otherwise functions as the share spells ability."
+    },
+    {
+      "key": "Group Shared Spells",
+      "category": "Teamwork",
+      "name": "Group Shared Spells",
+      "description": "Your allies can cast spells through each other's familiars. You and any allies with this feat can cast spells with a target of \"you\" on each other's familiars as touch spells. Both the target familiar and that familiar's master must be willing for the spell to take effect. You can cast spells on each other's familiars even if the spells would not normally affect creatures of the targeted familiar's type."
+    },
+    {
+      "key": "Guardian's Return",
+      "category": "Familiar",
+      "name": "Guardian's Return",
+      "description": "Your familiar can teleport to you when you're in need. Once per day when you take damage from a melee attack, as long as your familiar is within empathic link range, it can teleport back to your square as an immediate action. It can bring no more than 5 pounds of items with it when it teleports in this way. This ability otherwise functions as dimension door."
+    },
+    {
+      "key": "Improved Familiar Bond",
+      "category": "General",
+      "name": "Improved Familiar Bond",
+      "description": "Your familiar gains greater power. Your familiar gains all the normal abilities available to a familiar of a wizard with a level equal to your total Hit Dice. You also gain the special ability normally gained by a master of your type of familiar. [NOTE:To use this feat, you must deactivate the Familiar Bond Feat option AND remove the Feat-Granted Familiar archetype from your familiar]"
+    },
+    {
+      "key": "Mascot's Affection",
+      "category": "Familiar",
+      "name": "Mascot's Affection",
+      "description": "Your familiar can bond with many creatures. The maximum number of team members your familiar can have increases by two."
+    },
+    {
+      "key": "Mauler's Endurance",
+      "category": "Familiar",
+      "name": "Mauler's Endurance",
+      "description": "Your familiar is harder to kill than most. Your familiar gains 2 hit points per level you possess."
+    },
+    {
+      "key": "Polyglot Familiar",
+      "category": "Familiar",
+      "name": "Polyglot Familiar",
+      "description": "Your familiar can speak with animals other than those of its own kind. Choose a category of creature: amphibians, birds, felines, invertebrates, reptiles, rodents, simians, or vermin. Your familiar can speak with creatures of that kind. [Special] This feat can be taken multiple times, choosing a different category of creature each time. The first time you take this feat, if your familiar can't already speak with creatures of its kind, you must choose that category of creature. If your familiar later gains the ability to speak with creatures of its kind, you can choose to apply this feat's benefits to a different category of creature instead."
+    },
+    {
+      "key": "Sage's Guidance",
+      "category": "Familiar",
+      "name": "Sage's Guidance",
+      "description": "Your familiar's keen observations help you defeat foes. When your familiar succeeds at a Knowledge check to identify a hazard or an opponent's weaknesses and abilities, you gain a +2 insight bonus on attacks and skill checks against the opponent or hazard for 1 round. If your familiar is sharing a space with the opponent or hazard, this bonus is granted to all allies who can see and understand the familiar."
+    },
+    {
+      "key": "School Familiar",
+      "category": "General",
+      "name": "School Familiar",
+      "description": "Your familiar is tied to your school specialization. You can apply the school familiar archetype to your familiar."
+    },
+    {
+      "key": "Telepathic Link",
+      "category": "General",
+      "name": "Telepathic Link",
+      "description": "You can telepathically communicate with your familiar. You and your familiar can communicate with each other telepathically at a range of up to 1 mile."
+    },
+    {
+      "key": "Pact Wizard Sacred Summons",
+      "category": "WizardBonus",
+      "name": "Sacred Summons",
+      "description": "The minions of your divine patrons stand ready to answer your call. When using summon monster to summon outsiders whose alignment subtype or subtypes exactly match your aura, you may cast the spell as a standard action instead of with a casting time of 1 round."
+    }
+  ]
+}

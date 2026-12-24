@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Fighter Archetype ~ Weapon Bearer Squire",
+    "name": "Weapon Bearer Squire",
+    "class": "Fighter Archetype",
+    "description": "With myriad weapons, armor, and useful gear always on hand, the weapon bearer squire ensures her knight is equipped for any task.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fighter Archetype ~ Weapon Bearer Squire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.FighterArchetype.FighterBonusFeat1.FighterBonusFeat2.FighterArmorTraining1"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Fighter=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Fighter Archetype ~ Weapon Bearer Squire],[!PREABILITY:1,CATEGORY=Archetype,TYPE.FighterBonusFeat1,TYPE.FighterBonusFeat2,TYPE.FighterArmorTraining1]"
+      },
+      {
+        "key": "DESC",
+        "value": "With myriad weapons, armor, and useful gear always on hand, the weapon bearer squire ensures her knight is equipped for any task."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fighter Class Feature|AUTOMATIC|Weapon Bearer Squire ~ Weapon Rack|PRECLASS:1,Fighter=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fighter Class Feature|AUTOMATIC|Weapon Bearer Squire ~ Swift Sharpening|PRECLASS:1,Fighter=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fighter Class Feature|AUTOMATIC|Weapon Bearer Squire ~ Combat Repairs|PRECLASS:1,Fighter=3"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Fighter"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities_class.lst",
+    "sha256": "2850b88ac63d14f9de097e498ea8fa2566cb615cf867a5a4bd568ff9a01f7b03",
+    "line": 20,
+    "record_key": "Fighter Archetype ~ Weapon Bearer Squire"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

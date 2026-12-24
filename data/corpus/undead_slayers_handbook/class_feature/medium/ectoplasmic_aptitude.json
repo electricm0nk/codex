@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Medium ~ Ectoplasmic Aptitude",
+    "name": "Ectoplasmic Aptitude",
+    "class": "Witch",
+    "description": "The medium can sling spells at ghosts and spirits as surely as at corporeal foes. She gains the Ectoplasmic Spell metamagic feat as a bonus feat. In addition, as an immediate action %1 times per day, the medium can apply the Ectoplasmic Spell feat to any spell she is casting without increasing its spell level.|INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium ~ Ectoplasmic Aptitude"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The medium can sling spells at ghosts and spirits as surely as at corporeal foes. She gains the Ectoplasmic Spell metamagic feat as a bonus feat. In addition, as an immediate action %1 times per day, the medium can apply the Ectoplasmic Spell feat to any spell she is casting without increasing its spell level.|INT"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Ectoplasmic Spell"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 68,
+    "record_key": "Medium ~ Ectoplasmic Aptitude"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

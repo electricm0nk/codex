@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Retribution Bloodline ~ Bloodline Powers",
+    "name": "Bloodline Powers",
+    "class": "Sorcerer",
+    "description": "You never forgive those who wrong you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Retribution Bloodline ~ Bloodline Powers"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "You never forgive those who wrong you."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "ASPECT",
+        "value": "MasterAbility|MartyredBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/support/potr_abilities_class_boa.lst",
+    "sha256": "d8d07d8cf150d44ab51116b2c792d310a1e9926375bebad7a34fd33a89b61cc4",
+    "line": 17,
+    "record_key": "Retribution Bloodline ~ Bloodline Powers"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

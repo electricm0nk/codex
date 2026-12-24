@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Vulture Domain ~ Death's Companion",
+    "name": "Death's Companion",
+    "class": "Cleric",
+    "description": "Your totem grants you protection from the harbingers of death. As an immediate action, you gain a +%1 bonus on saving throws against disease, death spells, and death effects that lasts %2 round. You may use this ability %3 times per day.|2+(min(6,floor((DomainVultureLVL-1)/5)*2))|DomainVultureLVL|DomainVultureTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vulture Domain ~ Death's Companion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.DomainPower.Vulture Domain"
+      },
+      {
+        "key": "DESC",
+        "value": "Your totem grants you protection from the harbingers of death. As an immediate action, you gain a +%1 bonus on saving throws against disease, death spells, and death effects that lasts %2 round. You may use this ability %3 times per day.|2+(min(6,floor((DomainVultureLVL-1)/5)*2))|DomainVultureLVL|DomainVultureTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|DomainVultureTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 65,
+    "record_key": "Vulture Domain ~ Death's Companion"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

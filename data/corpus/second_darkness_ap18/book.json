@@ -32,58 +32,27 @@
       "pcgen": 17
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "second_darkness_ap18:equipment:lash_of_abraxas"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap18_equip_arms_armor.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "second_darkness_ap18:monster:charda",
-          "second_darkness_ap18:monster:shaitan",
-          "second_darkness_ap18:monster:xacarba"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap18_races.lst"
       ],
-      "held": 0,
+      "held": 3,
       "pcgen": 3
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "second_darkness_ap18:monster_ability:aura_of_voices",
-          "second_darkness_ap18:monster_ability:bile_blast",
-          "second_darkness_ap18:monster_ability:bile_spray",
-          "second_darkness_ap18:monster_ability:black_bile",
-          "second_darkness_ap18:monster_ability:black_blooded_breath_weapon",
-          "second_darkness_ap18:monster_ability:blood_bite",
-          "second_darkness_ap18:monster_ability:blood_born",
-          "second_darkness_ap18:monster_ability:blood_rain",
-          "second_darkness_ap18:monster_ability:body_slam",
-          "second_darkness_ap18:monster_ability:cold_damage",
-          "second_darkness_ap18:monster_ability:immunity_to_black_blood",
-          "second_darkness_ap18:monster_ability:metalmorph",
-          "second_darkness_ap18:monster_ability:serpentine_mask",
-          "second_darkness_ap18:monster_ability:stone_curse",
-          "second_darkness_ap18:monster_ability:stone_glide",
-          "second_darkness_ap18:monster_ability:tainted_life",
-          "second_darkness_ap18:monster_ability:tri_venom",
-          "second_darkness_ap18:monster_ability:xacarba_summon_demon"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap18_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 18,
       "pcgen": 18
     },
     "template": {
@@ -102,8 +71,8 @@
   "license": {
     "copyright_lines": 10,
     "isogl": true,
-    "records_processed": 0,
-    "records_redacted": 0,
+    "records_processed": 22,
+    "records_redacted": 1,
     "third_party_copyright_lines": [
       3,
       4,
@@ -126,6 +95,38 @@
         "date": "2009-01"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 59,
+        "code": "AP18"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 69
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 69
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 69
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 69,
+        "code": "AP18"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 69
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 65
@@ -143,21 +144,6 @@
       "command": "python3 scripts/book_lane.py run --id second_darkness_ap18 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap18 (after the join's generators), then check",
       "what": "deity: 17 unit(s) not made in the lane",
       "where": "data/corpus/second_darkness_ap18/deity/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id second_darkness_ap18 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap18 (after the join's generators), then check",
-      "what": "equipment: 1 unit(s) not made in the lane",
-      "where": "data/corpus/second_darkness_ap18/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id second_darkness_ap18 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap18 (after the join's generators), then check",
-      "what": "monster: 3 unit(s) not made in the lane",
-      "where": "data/corpus/second_darkness_ap18/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id second_darkness_ap18 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap18 (after the join's generators), then check",
-      "what": "monster_ability: 18 unit(s) not made in the lane",
-      "where": "data/corpus/second_darkness_ap18/monster_ability/"
     },
     {
       "command": "python3 scripts/book_lane.py run --id second_darkness_ap18 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap18 (after the join's generators), then check",

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Horticulturist ~ Plant Familiar",
+    "name": "Plant Familiar",
+    "class": "Alchemist",
+    "description": "The horticulturist creates a Diminutive or Tiny alchemical plant creature that vaguely resembles a kind of animal suitable for a familiar (such as a bat or cat) and acts as his familiar (granting the horticulturist a skill bonus, the Alertness feat, and so on). A familiar grants special abilities to its master. These special abilities apply only when the master and familiar are within 1 mile of each other. The plant familiar has all the abilities of the animal it resembles (for example, a batlike plant familiar can fly), but is treated as a creature of the plant type and has familiar abilities based on the horticulturist's alchemist level (though some familiar abilities may be useless to the horticulturist). An alchemist's extracts and mutagens are considered spells for the purposes of familiar abilities like share spells and deliver touch spells. If a plant familiar is lost or dies, it can be replaced 1 week later through a specialized procedure that costs %1 gp. The ritual takes 8 hours to complete.|AlchemistLVL*200",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Horticulturist ~ Plant Familiar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Alchemist Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FamiliarMasterLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FamiliarMasterLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The horticulturist creates a Diminutive or Tiny alchemical plant creature that vaguely resembles a kind of animal suitable for a familiar (such as a bat or cat) and acts as his familiar (granting the horticulturist a skill bonus, the Alertness feat, and so on). A familiar grants special abilities to its master. These special abilities apply only when the master and familiar are within 1 mile of each other. The plant familiar has all the abilities of the animal it resembles (for example, a batlike plant familiar can fly), but is treated as a creature of the plant type and has familiar abilities based on the horticulturist's alchemist level (though some familiar abilities may be useless to the horticulturist). An alchemist's extracts and mutagens are considered spells for the purposes of familiar abilities like share spells and deliver touch spells. If a plant familiar is lost or dies, it can be replaced 1 week later through a specialized procedure that costs %1 gp. The ritual takes 8 hours to complete.|AlchemistLVL*200"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FamiliarMasterLVL|AlchemistLVL"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Familiar|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Standard Familiar List"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 17,
+    "record_key": "Horticulturist ~ Plant Familiar"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

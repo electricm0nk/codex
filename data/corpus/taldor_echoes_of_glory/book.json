@@ -24,49 +24,19 @@
       "pcgen": 1
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "taldor_echoes_of_glory:class_feature:lion_blade_cloud_the_mind",
-          "taldor_echoes_of_glory:class_feature:lion_blade_expeditious_advance",
-          "taldor_echoes_of_glory:class_feature:lion_blade_glean_information",
-          "taldor_echoes_of_glory:class_feature:lion_blade_grandmaster_of_disguise",
-          "taldor_echoes_of_glory:class_feature:lion_blade_hide_in_plain_sight",
-          "taldor_echoes_of_glory:class_feature:lion_blade_inspire_self",
-          "taldor_echoes_of_glory:class_feature:lion_blade_master_of_disguise",
-          "taldor_echoes_of_glory:class_feature:lion_blade_move_with_crowd",
-          "taldor_echoes_of_glory:class_feature:lion_blade_narrow_miss",
-          "taldor_echoes_of_glory:class_feature:lion_blade_secret_step",
-          "taldor_echoes_of_glory:class_feature:lion_blade_silent_soul",
-          "taldor_echoes_of_glory:class_feature:lion_blade_slowing_strike",
-          "taldor_echoes_of_glory:class_feature:lion_blade_sneak_attack",
-          "taldor_echoes_of_glory:class_feature:lion_blade_unexpected_suggestion",
-          "taldor_echoes_of_glory:class_feature:lion_blade_weapon_and_armor_proficiency"
-        ]
-      },
+      "excluded": {},
       "files": [
         "teog_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 15,
       "pcgen": 15
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "taldor_echoes_of_glory:equipment:costume_bureau",
-          "taldor_echoes_of_glory:equipment:gossip_glass",
-          "taldor_echoes_of_glory:equipment:missive_stone",
-          "taldor_echoes_of_glory:equipment:philanderous_compact",
-          "taldor_echoes_of_glory:equipment:raucous_canard",
-          "taldor_echoes_of_glory:equipment:ring_of_the_sublime",
-          "taldor_echoes_of_glory:equipment:soaring_cathedra",
-          "taldor_echoes_of_glory:equipment:talisman_of_the_summoned_steed",
-          "taldor_echoes_of_glory:equipment:the_pendulate_divan_of_emperor_fortigre"
-        ]
-      },
+      "excluded": {},
       "files": [
         "teog_equip.lst"
       ],
-      "held": 0,
+      "held": 9,
       "pcgen": 9
     },
     "equipment_modifier": {
@@ -85,39 +55,23 @@
     "feat": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "taldor_echoes_of_glory:feat:experienced_vagabond",
-          "taldor_echoes_of_glory:feat:galley_slave",
-          "taldor_echoes_of_glory:feat:master_of_the_ledger",
-          "taldor_echoes_of_glory:feat:sneaky_vagabond",
           "taldor_echoes_of_glory:feat:taldan_conscript",
           "taldor_echoes_of_glory:feat:taldan_knight",
-          "taldor_echoes_of_glory:feat:taldan_squire",
-          "taldor_echoes_of_glory:feat:urban_forager"
+          "taldor_echoes_of_glory:feat:taldan_squire"
         ]
       },
       "files": [
         "teog_feats.lst"
       ],
-      "held": 0,
+      "held": 5,
       "pcgen": 8
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "taldor_echoes_of_glory:spell:admonishing_ray",
-          "taldor_echoes_of_glory:spell:detect_the_faithful",
-          "taldor_echoes_of_glory:spell:enhanced_diplomacy",
-          "taldor_echoes_of_glory:spell:sand_whirlwind",
-          "taldor_echoes_of_glory:spell:sand_whirlwind_greater",
-          "taldor_echoes_of_glory:spell:shield_speech",
-          "taldor_echoes_of_glory:spell:shield_speech_greater",
-          "taldor_echoes_of_glory:spell:sign_of_the_dawnflower"
-        ]
-      },
+      "excluded": {},
       "files": [
         "teog_spells.lst"
       ],
-      "held": 0,
+      "held": 8,
       "pcgen": 8
     },
     "trait": {
@@ -132,8 +86,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 25,
-    "records_redacted": 14,
+    "records_processed": 62,
+    "records_redacted": 15,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -172,9 +126,62 @@
         "file": "teog_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 108,
+        "code": "TEOG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 118
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 118
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 118
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 118,
+        "code": "TEOG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 118
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 114
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 95,
+        "variant": "Teog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 95
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 95
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 95
       }
     ],
     "ingest_diagnostic_book": [
@@ -276,28 +283,13 @@
     },
     {
       "command": "python3 scripts/book_lane.py run --id taldor_echoes_of_glory --pcgen-path pathfinder/paizo/player_companion/taldor_echoes_of_glory (after the join's generators), then check",
-      "what": "class_feature: 15 unit(s) not made in the lane",
-      "where": "data/corpus/taldor_echoes_of_glory/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id taldor_echoes_of_glory --pcgen-path pathfinder/paizo/player_companion/taldor_echoes_of_glory (after the join's generators), then check",
-      "what": "equipment: 9 unit(s) not made in the lane",
-      "where": "data/corpus/taldor_echoes_of_glory/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id taldor_echoes_of_glory --pcgen-path pathfinder/paizo/player_companion/taldor_echoes_of_glory (after the join's generators), then check",
       "what": "equipment_modifier: 2 unit(s) not made in the lane",
       "where": "data/corpus/taldor_echoes_of_glory/equipment_modifier/"
     },
     {
       "command": "python3 scripts/book_lane.py run --id taldor_echoes_of_glory --pcgen-path pathfinder/paizo/player_companion/taldor_echoes_of_glory (after the join's generators), then check",
-      "what": "feat: 8 unit(s) not made in the lane",
+      "what": "feat: 3 unit(s) not made in the lane",
       "where": "data/corpus/taldor_echoes_of_glory/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id taldor_echoes_of_glory --pcgen-path pathfinder/paizo/player_companion/taldor_echoes_of_glory (after the join's generators), then check",
-      "what": "spell: 8 unit(s) not made in the lane",
-      "where": "data/corpus/taldor_echoes_of_glory/spell/"
     }
   ]
 }

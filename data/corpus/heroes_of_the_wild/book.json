@@ -4,167 +4,28 @@
   "id": "heroes_of_the_wild",
   "kinds": {
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "heroes_of_the_wild:class_feature:alchemist_archetype_horticulturist",
-          "heroes_of_the_wild:class_feature:cavalier_order_order_of_the_green",
-          "heroes_of_the_wild:class_feature:eidolon_companion_progression_standard",
-          "heroes_of_the_wild:class_feature:eidolon_wild_caller",
-          "heroes_of_the_wild:class_feature:extract_summon_plant_monster_i",
-          "heroes_of_the_wild:class_feature:extract_summon_plant_monster_ii",
-          "heroes_of_the_wild:class_feature:extract_summon_plant_monster_iii",
-          "heroes_of_the_wild:class_feature:extract_summon_plant_monster_iv",
-          "heroes_of_the_wild:class_feature:extract_summon_plant_monster_v",
-          "heroes_of_the_wild:class_feature:extract_summon_plant_monster_vi",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_aquatic_domain",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_arctic_domain",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_cave_domain",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_desert_domain",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_eagle_domain",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_frog_domain",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_jungle_domain",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_monkey_domain",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_mountain_domain",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_nature_s_ally",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_plains_domain",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_power_of_nature",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_serpent_domain",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_swamp_domain",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_wild_lore",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_wild_step",
-          "heroes_of_the_wild:class_feature:green_faith_marshal_wolf_domain",
-          "heroes_of_the_wild:class_feature:herb_witch_herb_lore",
-          "heroes_of_the_wild:class_feature:herb_witch_hexes",
-          "heroes_of_the_wild:class_feature:herb_witch_patron",
-          "heroes_of_the_wild:class_feature:horticulturist_fury_of_nature",
-          "heroes_of_the_wild:class_feature:horticulturist_herbal_bombs",
-          "heroes_of_the_wild:class_feature:horticulturist_plant_familiar",
-          "heroes_of_the_wild:class_feature:horticulturist_plant_voice",
-          "heroes_of_the_wild:class_feature:horticulturist_seed_extract",
-          "heroes_of_the_wild:class_feature:inquisitor_archetype_green_faith_marshal",
-          "heroes_of_the_wild:class_feature:order_of_the_green_challenge",
-          "heroes_of_the_wild:class_feature:order_of_the_green_cut_the_corruption",
-          "heroes_of_the_wild:class_feature:order_of_the_green_edicts",
-          "heroes_of_the_wild:class_feature:order_of_the_green_end_of_the_cycle",
-          "heroes_of_the_wild:class_feature:order_of_the_green_favored_terrain",
-          "heroes_of_the_wild:class_feature:order_of_the_green_order_abilities",
-          "heroes_of_the_wild:class_feature:order_of_the_green_skills",
-          "heroes_of_the_wild:class_feature:rogue_talent_developed_poison_immunity",
-          "heroes_of_the_wild:class_feature:rogue_talent_favored_terrain",
-          "heroes_of_the_wild:class_feature:rogue_talent_green_tongue",
-          "heroes_of_the_wild:class_feature:rogue_talent_swift_tracker",
-          "heroes_of_the_wild:class_feature:rogue_talent_wild_magic",
-          "heroes_of_the_wild:class_feature:secondary_shaman_wandering_spirit_wood",
-          "heroes_of_the_wild:class_feature:shaman_spirit_hex_hex_of_lignification",
-          "heroes_of_the_wild:class_feature:shaman_spirit_hex_nature_s_gifts",
-          "heroes_of_the_wild:class_feature:shaman_spirit_hex_spines_and_brambles",
-          "heroes_of_the_wild:class_feature:shaman_spirit_hex_verdant_path",
-          "heroes_of_the_wild:class_feature:shaman_spirit_hex_whispering_leaves",
-          "heroes_of_the_wild:class_feature:shaman_spirit_wood",
-          "heroes_of_the_wild:class_feature:shaman_wandering_hex_hex_of_lignification",
-          "heroes_of_the_wild:class_feature:shaman_wandering_hex_nature_s_gifts",
-          "heroes_of_the_wild:class_feature:shaman_wandering_hex_spines_and_brambles",
-          "heroes_of_the_wild:class_feature:shaman_wandering_hex_verdant_path",
-          "heroes_of_the_wild:class_feature:shaman_wandering_hex_whispering_leaves",
-          "heroes_of_the_wild:class_feature:shaman_wandering_spirit_wood",
-          "heroes_of_the_wild:class_feature:spirit_animal_wood",
-          "heroes_of_the_wild:class_feature:summoner_archetype_wild_caller_hotw",
-          "heroes_of_the_wild:class_feature:wild_caller_fey_friend",
-          "heroes_of_the_wild:class_feature:wild_caller_plant_eidolon",
-          "heroes_of_the_wild:class_feature:wild_caller_summon_nature_s_ally",
-          "heroes_of_the_wild:class_feature:witch_archetype_herb_witch",
-          "heroes_of_the_wild:class_feature:witch_hex_witch_s_bottle",
-          "heroes_of_the_wild:class_feature:witch_patron_mountain",
-          "heroes_of_the_wild:class_feature:witch_patron_plant",
-          "heroes_of_the_wild:class_feature:witch_patron_storms",
-          "heroes_of_the_wild:class_feature:witch_patron_summer",
-          "heroes_of_the_wild:class_feature:witch_patron_thorns",
-          "heroes_of_the_wild:class_feature:wood_spirit_bloody_roots",
-          "heroes_of_the_wild:class_feature:wood_spirit_manifestation",
-          "heroes_of_the_wild:class_feature:wood_spirit_tree_form",
-          "heroes_of_the_wild:class_feature:wood_spirit_tree_limb"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hotw_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 77,
       "pcgen": 77
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "heroes_of_the_wild:equipment:arboreal_armor",
-          "heroes_of_the_wild:equipment:arctic_kit",
-          "heroes_of_the_wild:equipment:blain_bane",
-          "heroes_of_the_wild:equipment:bogstrider_boots",
-          "heroes_of_the_wild:equipment:desert_kit",
-          "heroes_of_the_wild:equipment:desna_s_star",
-          "heroes_of_the_wild:equipment:duskeye",
-          "heroes_of_the_wild:equipment:fan_of_autumn",
-          "heroes_of_the_wild:equipment:forecast_station",
-          "heroes_of_the_wild:equipment:forest_kit",
-          "heroes_of_the_wild:equipment:frostwild_bridle",
-          "heroes_of_the_wild:equipment:gauntlets_of_twisting_vines",
-          "heroes_of_the_wild:equipment:goblinvine",
-          "heroes_of_the_wild:equipment:greensurge_bomb",
-          "heroes_of_the_wild:equipment:leechwort",
-          "heroes_of_the_wild:equipment:moss_cloak",
-          "heroes_of_the_wild:equipment:nethys_s_dagger",
-          "heroes_of_the_wild:equipment:nightsage",
-          "heroes_of_the_wild:equipment:oaken_staff",
-          "heroes_of_the_wild:equipment:poison_blistercap_spore",
-          "heroes_of_the_wild:equipment:poison_brinestump_special",
-          "heroes_of_the_wild:equipment:poison_goblinvine_oil",
-          "heroes_of_the_wild:equipment:poison_jackalroot_essence",
-          "heroes_of_the_wild:equipment:poison_red_bedlam",
-          "heroes_of_the_wild:equipment:poison_violet_venom",
-          "heroes_of_the_wild:equipment:scent_blocker",
-          "heroes_of_the_wild:equipment:shatterstone_hammer",
-          "heroes_of_the_wild:equipment:storm_goggles",
-          "heroes_of_the_wild:equipment:thunder_strap",
-          "heroes_of_the_wild:equipment:track_obscuring_soles",
-          "heroes_of_the_wild:equipment:tropical_kit",
-          "heroes_of_the_wild:equipment:winterbite"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hotw_equip_arms_armor.lst",
         "hotw_equip_general.lst"
       ],
-      "held": 0,
+      "held": 32,
       "pcgen": 32
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "heroes_of_the_wild:feat:bounding_step",
-          "heroes_of_the_wild:feat:branch_pounce",
-          "heroes_of_the_wild:feat:charging_stag_style",
-          "heroes_of_the_wild:feat:diversion_shot",
-          "heroes_of_the_wild:feat:earth_magic",
-          "heroes_of_the_wild:feat:electric_discharge",
-          "heroes_of_the_wild:feat:fey_performance",
-          "heroes_of_the_wild:feat:foebane_magic",
-          "heroes_of_the_wild:feat:forest_ambush",
-          "heroes_of_the_wild:feat:greater_uncivilized_tactics",
-          "heroes_of_the_wild:feat:herbal_components",
-          "heroes_of_the_wild:feat:improved_uncivilized_tactics",
-          "heroes_of_the_wild:feat:mystical_reverberation",
-          "heroes_of_the_wild:feat:scion_of_the_land",
-          "heroes_of_the_wild:feat:stag_horns",
-          "heroes_of_the_wild:feat:stag_submission",
-          "heroes_of_the_wild:feat:summon_plant_ally",
-          "heroes_of_the_wild:feat:supernatural_tracker",
-          "heroes_of_the_wild:feat:tribal_hunter",
-          "heroes_of_the_wild:feat:uncivilized_tactics",
-          "heroes_of_the_wild:feat:verdant_spell"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hotw_feats.lst"
       ],
-      "held": 0,
+      "held": 21,
       "pcgen": 21
     },
     "race_trait": {
@@ -176,31 +37,11 @@
       "pcgen": 8
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "heroes_of_the_wild:spell:cheetah_s_sprint",
-          "heroes_of_the_wild:spell:clear_grove",
-          "heroes_of_the_wild:spell:globe_of_tranquil_water",
-          "heroes_of_the_wild:spell:nature_s_paths",
-          "heroes_of_the_wild:spell:oasis",
-          "heroes_of_the_wild:spell:planar_refuge",
-          "heroes_of_the_wild:spell:raven_s_flight",
-          "heroes_of_the_wild:spell:wild_caller_summon_nature_s_ally_i",
-          "heroes_of_the_wild:spell:wild_caller_summon_nature_s_ally_ii",
-          "heroes_of_the_wild:spell:wild_caller_summon_nature_s_ally_iii",
-          "heroes_of_the_wild:spell:wild_caller_summon_nature_s_ally_iv",
-          "heroes_of_the_wild:spell:wild_caller_summon_nature_s_ally_ix",
-          "heroes_of_the_wild:spell:wild_caller_summon_nature_s_ally_v",
-          "heroes_of_the_wild:spell:wild_caller_summon_nature_s_ally_vi",
-          "heroes_of_the_wild:spell:wild_caller_summon_nature_s_ally_vii",
-          "heroes_of_the_wild:spell:wild_caller_summon_nature_s_ally_viii",
-          "heroes_of_the_wild:spell:wild_instinct"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hotw_spells.lst"
       ],
-      "held": 0,
+      "held": 17,
       "pcgen": 17
     },
     "trait": {
@@ -215,8 +56,8 @@
   "license": {
     "copyright_lines": 5,
     "isogl": true,
-    "records_processed": 20,
-    "records_redacted": 0,
+    "records_processed": 167,
+    "records_redacted": 2,
     "third_party_copyright_lines": [
       3
     ]
@@ -272,9 +113,62 @@
         "file": "hotw_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 86,
+        "code": "HOTW"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 96
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 96
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 96
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 96,
+        "code": "HOTW"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 96
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 92
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 74,
+        "variant": "HeroesOfTheWild"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 74
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 74
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 74
       }
     ],
     "ingest_diagnostic_book": [
@@ -369,26 +263,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id heroes_of_the_wild --pcgen-path pathfinder/paizo/player_companion/heroes_of_the_wild (after the join's generators), then check",
-      "what": "class_feature: 77 unit(s) not made in the lane",
-      "where": "data/corpus/heroes_of_the_wild/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id heroes_of_the_wild --pcgen-path pathfinder/paizo/player_companion/heroes_of_the_wild (after the join's generators), then check",
-      "what": "equipment: 32 unit(s) not made in the lane",
-      "where": "data/corpus/heroes_of_the_wild/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id heroes_of_the_wild --pcgen-path pathfinder/paizo/player_companion/heroes_of_the_wild (after the join's generators), then check",
-      "what": "feat: 21 unit(s) not made in the lane",
-      "where": "data/corpus/heroes_of_the_wild/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id heroes_of_the_wild --pcgen-path pathfinder/paizo/player_companion/heroes_of_the_wild (after the join's generators), then check",
-      "what": "spell: 17 unit(s) not made in the lane",
-      "where": "data/corpus/heroes_of_the_wild/spell/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/heroes_of_the_wild\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

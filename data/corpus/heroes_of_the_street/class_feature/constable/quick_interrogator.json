@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Constable ~ Quick Interrogator",
+    "name": "Quick Interrogator",
+    "class": "Cavalier",
+    "description": "A constable can attempt a Diplomacy check to gather information in 1d6 x 5 minutes and attempt a Diplomacy or Intimidate check to change someone's attitude in 5 rounds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Constable ~ Quick Interrogator"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Features.ConstableClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A constable can attempt a Diplomacy check to gather information in 1d6 x 5 minutes and attempt a Diplomacy or Intimidate check to change someone's attitude in 5 rounds."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 59,
+    "record_key": "Constable ~ Quick Interrogator"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

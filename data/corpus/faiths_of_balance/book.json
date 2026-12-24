@@ -12,67 +12,29 @@
       "pcgen": 14
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faiths_of_balance:equipment:bronze_gong",
-          "faiths_of_balance:equipment:calming_oils",
-          "faiths_of_balance:equipment:clockwork_key",
-          "faiths_of_balance:equipment:driftwood_icon",
-          "faiths_of_balance:equipment:iron_eye",
-          "faiths_of_balance:equipment:just_scale",
-          "faiths_of_balance:equipment:manual_of_calm_reflection",
-          "faiths_of_balance:equipment:mask_of_destruction_and_creation",
-          "faiths_of_balance:equipment:razored_ropes",
-          "faiths_of_balance:equipment:spiral_tiles",
-          "faiths_of_balance:equipment:stinging_whip",
-          "faiths_of_balance:equipment:sundered_mask",
-          "faiths_of_balance:equipment:triple_stinging_blade",
-          "faiths_of_balance:equipment:winged_fetish"
-        ]
-      },
+      "excluded": {},
       "files": [
         "fob_equip_arms_armor.lst",
         "fob_equip_general.lst",
         "fob_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 14,
       "pcgen": 14
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faiths_of_balance:feat:arcane_insight",
-          "faiths_of_balance:feat:bloody_vengeance",
-          "faiths_of_balance:feat:measured_response",
-          "faiths_of_balance:feat:riptide_attack",
-          "faiths_of_balance:feat:spiked_destroyer",
-          "faiths_of_balance:feat:steady_engagement"
-        ]
-      },
+      "excluded": {},
       "files": [
         "fob_feats.lst"
       ],
-      "held": 0,
+      "held": 6,
       "pcgen": 6
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faiths_of_balance:spell:abstemiousness",
-          "faiths_of_balance:spell:early_judgment",
-          "faiths_of_balance:spell:fairness",
-          "faiths_of_balance:spell:lighten_object",
-          "faiths_of_balance:spell:lighten_object_mass",
-          "faiths_of_balance:spell:read_weather",
-          "faiths_of_balance:spell:seducer_s_eyes",
-          "faiths_of_balance:spell:sky_swim",
-          "faiths_of_balance:spell:spell_gauge"
-        ]
-      },
+      "excluded": {},
       "files": [
         "fob_spells.lst"
       ],
-      "held": 0,
+      "held": 9,
       "pcgen": 9
     },
     "trait": {
@@ -87,7 +49,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 38,
+    "records_processed": 67,
     "records_redacted": 29,
     "third_party_copyright_lines": []
   },
@@ -116,9 +78,62 @@
         "module": "faiths_of_balance"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 76,
+        "code": "FOB"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 86
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 86
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 86
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 86,
+        "code": "FOB"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 86
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 82
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 62,
+        "variant": "FaithsOfBalance"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 62
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 62
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 62
       }
     ],
     "ingest_diagnostic_book": [
@@ -212,21 +227,5 @@
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id faiths_of_balance --pcgen-path pathfinder/paizo/player_companion/faiths_of_balance (after the join's generators), then check",
-      "what": "equipment: 14 unit(s) not made in the lane",
-      "where": "data/corpus/faiths_of_balance/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id faiths_of_balance --pcgen-path pathfinder/paizo/player_companion/faiths_of_balance (after the join's generators), then check",
-      "what": "feat: 6 unit(s) not made in the lane",
-      "where": "data/corpus/faiths_of_balance/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id faiths_of_balance --pcgen-path pathfinder/paizo/player_companion/faiths_of_balance (after the join's generators), then check",
-      "what": "spell: 9 unit(s) not made in the lane",
-      "where": "data/corpus/faiths_of_balance/spell/"
-    }
-  ]
+  "todo": []
 }

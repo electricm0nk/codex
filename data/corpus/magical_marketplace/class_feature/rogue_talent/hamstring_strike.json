@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "member_types": [
+      "PoisonDarterTalentChoice"
+    ],
+    "key": "Rogue Talent ~ Hamstring Strike",
+    "name": "Hamstring Strike*",
+    "class": "Rogue",
+    "description": "When a rogue with this talent hits an opponent with a sneak attack, she may forgo her sneak attack damage to instead deal weapon damage as normal knock the target prone, leaving them unable to take move actions during their next turn. A successful Fortitude save (DC %1) negates this effect.|10+floor(RogueLVL/2)+DEX",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rogue Talent ~ Hamstring Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpecialAttack.AttackOption.RogueAdvancedTalent"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "RogueTalentLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "When a rogue with this talent hits an opponent with a sneak attack, she may forgo her sneak attack damage to instead deal weapon damage as normal knock the target prone, leaving them unable to take move actions during their next turn. A successful Fortitude save (DC %1) negates this effect.|10+floor(RogueLVL/2)+DEX"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities_class.lst",
+    "sha256": "846127760d48ac05a4f56b030eabb02cf15ddb6c81d750860ae52df90f052fa8",
+    "line": 52,
+    "record_key": "Rogue Talent ~ Hamstring Strike"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -12,49 +12,11 @@
       "pcgen": 22
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:anathema_archive",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:anima_focus",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:boots_of_the_mire",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:chellen_sword_of_greed",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:elixir_of_the_peaks",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:fanged_falchion",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:fog_cutting_lenses",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:impaler_of_thorns",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:ioun_stone_amber_spindle",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:ioun_stone_crimson_sphere",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:ioun_stone_emerald_ellipsoid",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:ioun_stone_onyx_rhomboid",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:karzoug_s_burning_glaive",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:medusa_mask",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:repear_s_mask",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:revelation_quill",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:robe_of_runes",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:robes_of_xin_shalast",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:runechill_hatchet",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:runeslave_cauldron",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:runewell_amulet",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:runewell_minor",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:runewell_of_greed",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:sadist_s_lash",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:sihedron_medallion",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:sihedron_ring",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:sihedron_tome",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:skinsaw_mask",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:snakeskin_tunic",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:soul_lens",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:staff_of_heaven_and_earth",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:staff_of_hungry_shadows",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:staff_of_mithral_might",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:stalker_s_mask",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment:talons_of_leng"
-        ]
-      },
+      "excluded": {},
       "files": [
         "rotr_equip.lst"
       ],
-      "held": 0,
+      "held": 35,
       "pcgen": 35
     },
     "equipment_modifier": {
@@ -95,40 +57,19 @@
       "pcgen": 1
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "rise_of_the_runelords_rise_of_the_runelords_ae:monster:black_magga",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:monster:black_magga_mothers_of_oblivion",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:monster:carrionstorm",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:monster:forgefiend_scanderig",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:monster:lamia_kin_hungerer",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:monster:lamia_kin_kuchrima",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:monster:scarlet_walker",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:monster:skull_ripper"
-        ]
-      },
+      "excluded": {},
       "files": [
         "rotr_races.lst"
       ],
-      "held": 0,
+      "held": 8,
       "pcgen": 8
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "rise_of_the_runelords_rise_of_the_runelords_ae:spell:blood_money",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:spell:covetous_aura",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:spell:deathwine",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:spell:raiment_of_command",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:spell:sign_of_wrath",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:spell:swipe",
-          "rise_of_the_runelords_rise_of_the_runelords_ae:spell:unconscious_agenda"
-        ]
-      },
+      "excluded": {},
       "files": [
         "rotr_spells.lst"
       ],
-      "held": 0,
+      "held": 7,
       "pcgen": 7
     },
     "template": {
@@ -150,8 +91,8 @@
   "license": {
     "copyright_lines": 22,
     "isogl": true,
-    "records_processed": 22,
-    "records_redacted": 1,
+    "records_processed": 72,
+    "records_redacted": 6,
     "third_party_copyright_lines": [
       3,
       4,
@@ -209,9 +150,62 @@
         "module": "rise_of_the_runelords_rise_of_the_runelords_ae"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 53,
+        "code": "RotR"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 63
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 63
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 63
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 63,
+        "code": "RotR"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 63
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 59
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 48,
+        "variant": "RiseOfTheRunelordsRiseOfTheRunelordsAe"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 48
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 48
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 48
       }
     ],
     "ingest_diagnostic_book": [
@@ -313,11 +307,6 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id rise_of_the_runelords_rise_of_the_runelords_ae --pcgen-path pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae (after the join's generators), then check",
-      "what": "equipment: 35 unit(s) not made in the lane",
-      "where": "data/corpus/rise_of_the_runelords_rise_of_the_runelords_ae/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id rise_of_the_runelords_rise_of_the_runelords_ae --pcgen-path pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae (after the join's generators), then check",
       "what": "equipment_modifier: 14 unit(s) not made in the lane",
       "where": "data/corpus/rise_of_the_runelords_rise_of_the_runelords_ae/equipment_modifier/"
     },
@@ -325,16 +314,6 @@
       "command": "python3 scripts/book_lane.py run --id rise_of_the_runelords_rise_of_the_runelords_ae --pcgen-path pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae (after the join's generators), then check",
       "what": "feat: 1 unit(s) not made in the lane",
       "where": "data/corpus/rise_of_the_runelords_rise_of_the_runelords_ae/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id rise_of_the_runelords_rise_of_the_runelords_ae --pcgen-path pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae (after the join's generators), then check",
-      "what": "monster: 8 unit(s) not made in the lane",
-      "where": "data/corpus/rise_of_the_runelords_rise_of_the_runelords_ae/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id rise_of_the_runelords_rise_of_the_runelords_ae --pcgen-path pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae (after the join's generators), then check",
-      "what": "spell: 7 unit(s) not made in the lane",
-      "where": "data/corpus/rise_of_the_runelords_rise_of_the_runelords_ae/spell/"
     },
     {
       "command": "python3 scripts/book_lane.py run --id rise_of_the_runelords_rise_of_the_runelords_ae --pcgen-path pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae (after the join's generators), then check",

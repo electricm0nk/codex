@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Feykiller ~ Animal Focus",
+    "name": "Animal Focus",
+    "class": "Hunter",
+    "description": "A feykiller emulates animals that grant her the ability to unmask fey trickery. She adds the following choices to her animal focus ability instead of the bear, frog, monkey, mouse, and snake choices.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Feykiller ~ Animal Focus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hunter Class Features.FeykillerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FeykillerAnimalFocusACPool|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "DESC",
+        "value": "A feykiller emulates animals that grant her the ability to unmask fey trickery. She adds the following choices to her animal focus ability instead of the bear, frog, monkey, mouse, and snake choices."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Hunter Animal Focus|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Hunter Animal Focus|-1|PREVARGT:HunterACDead,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Feykiller Animal Focus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Feykiller Animal Focus|HunterACDead"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Feykiller Animal Focus|1|PRECLASS:1,Hunter=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Feykiller Animal Focus|1|PRECLASS:1,Hunter=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusACPool|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusACPool|-1|PRECLASS:1,Hunter=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FeykillerAnimalFocusACPool|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FeykillerAnimalFocusACPool|1|PRECLASS:1,Hunter=8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 146,
+    "record_key": "Feykiller ~ Animal Focus"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

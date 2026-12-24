@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Dragon Drinker ~ Bloodline",
+    "name": "Bloodline",
+    "class": "Sorcerer",
+    "description": "A dragon drinker must belong to the draconic bloodline - At some point in your family's history, a dragon interbred with your bloodline, and now its ancient power flows through your veins.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Drinker ~ Bloodline"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragon Drinker Class Feature.Sorcerer Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A dragon drinker must belong to the draconic bloodline - At some point in your family's history, a dragon interbred with your bloodline, and now its ancient power flows through your veins."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Dragon Drinker ~ Bleeding Spells|Draconic Bloodline ~ Bonus Spells"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Dragon Drinker ~ Blood Drinking|PREVAREQ:Sorcerer_CF_BloodlinePower1,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Draconic Bloodline ~ Dragon Resistances|PREVAREQ:Sorcerer_CF_BloodlinePower3,0|PREVARGTEQ:BloodlineLVL,3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Draconic Bloodline ~ Breath Weapon|PREVAREQ:Sorcerer_CF_BloodlinePower9,0|PREVARGTEQ:BloodlineLVL,9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Draconic Bloodline ~ Wings|PREVAREQ:Sorcerer_CF_BloodlinePower15,0|PREVARGTEQ:BloodlineLVL,15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Draconic Bloodline ~ Power of Wyrms|PREVAREQ:Sorcerer_CF_BloodlinePower20,0|PREVARGTEQ:BloodlineLVL,20"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Drinker Draconic Bloodline Choice|1"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Perception"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_abilities_class.lst",
+    "sha256": "4b5cd150429a76968d453ae2cc570c187ea47f5b00c33b26f2af530f791eaf07",
+    "line": 46,
+    "record_key": "Dragon Drinker ~ Bloodline"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

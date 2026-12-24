@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "High Guardian ~ Royal Protector",
+    "name": "Royal Protector",
+    "class": "Fighter",
+    "description": "A high guardian gains Bodyguard and In Harm's Way as bonus feats, though he can use them only to improve his obligation’s AC or intercept a successful attack against his obligation.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "High Guardian ~ Royal Protector"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Feature.HighGuardianClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "DESC",
+        "value": "A high guardian gains Bodyguard and In Harm's Way as bonus feats, though he can use them only to improve his obligation’s AC or intercept a successful attack against his obligation."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Bodyguard|In Harm's Way"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 53,
+    "record_key": "High Guardian ~ Royal Protector"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

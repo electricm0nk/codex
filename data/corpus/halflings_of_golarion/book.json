@@ -24,22 +24,11 @@
       "pcgen": 1
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "halflings_of_golarion:class_feature:opportunist_excellent_aid",
-          "halflings_of_golarion:class_feature:opportunist_exceptionally_lucky",
-          "halflings_of_golarion:class_feature:opportunist_exploitive_maneuver",
-          "halflings_of_golarion:class_feature:opportunist_fit_in",
-          "halflings_of_golarion:class_feature:opportunist_improved_trap_spotter",
-          "halflings_of_golarion:class_feature:opportunist_opportunity_attacker",
-          "halflings_of_golarion:class_feature:opportunist_sneak_attack",
-          "halflings_of_golarion:class_feature:opportunist_trap_spotter"
-        ]
-      },
+      "excluded": {},
       "files": [
         "haog_abilities_classes.lst"
       ],
-      "held": 0,
+      "held": 8,
       "pcgen": 8
     },
     "deity": {
@@ -51,57 +40,20 @@
       "pcgen": 2
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "halflings_of_golarion:equipment:dragon_punch_whiskey_cup",
-          "halflings_of_golarion:equipment:lisken_s_medicinal_tonic_cup",
-          "halflings_of_golarion:equipment:little_starstones",
-          "halflings_of_golarion:equipment:little_starstones_10",
-          "halflings_of_golarion:equipment:luglurch_ale_gallon",
-          "halflings_of_golarion:equipment:luglurch_ale_mug",
-          "halflings_of_golarion:equipment:sacred_keepsake",
-          "halflings_of_golarion:equipment:sharpstones",
-          "halflings_of_golarion:equipment:sharpstones_10",
-          "halflings_of_golarion:equipment:sling_double",
-          "halflings_of_golarion:equipment:sling_stiched",
-          "halflings_of_golarion:equipment:softstones",
-          "halflings_of_golarion:equipment:softstones_10",
-          "halflings_of_golarion:equipment:spongestones",
-          "halflings_of_golarion:equipment:spongestones_10"
-        ]
-      },
+      "excluded": {},
       "files": [
         "haog_equip_arms_armor.lst",
         "haog_equip_general.lst"
       ],
-      "held": 0,
+      "held": 15,
       "pcgen": 15
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "halflings_of_golarion:feat:ammo_drop",
-          "halflings_of_golarion:feat:arcane_jinxer",
-          "halflings_of_golarion:feat:area_jinx",
-          "halflings_of_golarion:feat:bolster_jinx",
-          "halflings_of_golarion:feat:distant_jinx",
-          "halflings_of_golarion:feat:fascination_jinx",
-          "halflings_of_golarion:feat:halfling_slinger",
-          "halflings_of_golarion:feat:jinx_alchemy",
-          "halflings_of_golarion:feat:jinxed_spell",
-          "halflings_of_golarion:feat:juggle_load",
-          "halflings_of_golarion:feat:large_target",
-          "halflings_of_golarion:feat:malicious_eye",
-          "halflings_of_golarion:feat:sluggish_jinx",
-          "halflings_of_golarion:feat:versatile_jinxer",
-          "halflings_of_golarion:feat:whip_slinger",
-          "halflings_of_golarion:feat:worst_case_jinx"
-        ]
-      },
+      "excluded": {},
       "files": [
         "haog_feats.lst"
       ],
-      "held": 0,
+      "held": 16,
       "pcgen": 16
     },
     "trait": {
@@ -116,8 +68,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 25,
-    "records_redacted": 19,
+    "records_processed": 64,
+    "records_redacted": 20,
     "third_party_copyright_lines": [
       2,
       3
@@ -153,9 +105,62 @@
         "file": "haog_abilities_classes.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 81,
+        "code": "HAOG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 91
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 91
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 91
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 91,
+        "code": "HAOG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 91
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 87
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 69,
+        "variant": "Haog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 69
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 69
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 69
       }
     ],
     "rule_set_book_content_dump": [
@@ -183,21 +188,6 @@
       "command": "python3 scripts/book_lane.py run --id halflings_of_golarion --pcgen-path pathfinder/paizo/player_companion/halflings_of_golarion (after the join's generators), then check",
       "what": "class: 1 unit(s) not made in the lane",
       "where": "data/corpus/halflings_of_golarion/class/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id halflings_of_golarion --pcgen-path pathfinder/paizo/player_companion/halflings_of_golarion (after the join's generators), then check",
-      "what": "class_feature: 8 unit(s) not made in the lane",
-      "where": "data/corpus/halflings_of_golarion/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id halflings_of_golarion --pcgen-path pathfinder/paizo/player_companion/halflings_of_golarion (after the join's generators), then check",
-      "what": "equipment: 15 unit(s) not made in the lane",
-      "where": "data/corpus/halflings_of_golarion/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id halflings_of_golarion --pcgen-path pathfinder/paizo/player_companion/halflings_of_golarion (after the join's generators), then check",
-      "what": "feat: 16 unit(s) not made in the lane",
-      "where": "data/corpus/halflings_of_golarion/feat/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/halflings_of_golarion\"/*.pcc",

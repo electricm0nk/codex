@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Masterpiece ~ Vindictive Soliloquy",
+    "name": "Vindictive Soliloquy",
+    "class": "Masterpiece",
+    "description": "Your bombastic speech creates booming reverberations of sound. Upon completing the performance, you may conjure bolts of lightning (as call lightning storm, except the bolts are made of elemental thunder and deal sonic damage, and the bolts do not increase in damage if outdoors in a stormy area). You may attempt a DC 25 Perform check as part of the standard action to call a bolt. If your Perform check is successful, that bolt deals 5d10 points of sonic damage instead of 5d6.  Use: 5 bardic performance rounds. Action: 5 full rounds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Vindictive Soliloquy"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Vindictive Soliloquy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DESC",
+        "value": "Your bombastic speech creates booming reverberations of sound."
+      },
+      {
+        "key": "DESC",
+        "value": " Upon completing the performance, you may conjure bolts of lightning (as call lightning storm, except the bolts are made of elemental thunder and deal sonic damage, and the bolts do not increase in damage if outdoors in a stormy area). You may attempt a DC 25 Perform check as part of the standard action to call a bolt. If your Perform check is successful, that bolt deals 5d10 points of sonic damage instead of 5d6.  Use: 5 bardic performance rounds. Action: 5 full rounds."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities_class.lst",
+    "sha256": "846127760d48ac05a4f56b030eabb02cf15ddb6c81d750860ae52df90f052fa8",
+    "line": 79,
+    "record_key": "Masterpiece ~ Vindictive Soliloquy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

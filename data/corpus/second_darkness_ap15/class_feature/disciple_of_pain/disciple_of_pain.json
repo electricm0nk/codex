@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Disciple of Pain",
+    "name": "Disciple of Pain",
+    "class": null,
+    "description": "A pain taster gains insight into the mysteries of self-torture and torment.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A pain taster gains insight into the mysteries of self-torture and torment."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Disciple of Pain Routine|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_abilities_class.lst",
+    "sha256": "790bd21fb156c63390030046fbacc98da232988b545dff2b9c0b75d33c4b73ad",
+    "line": 7,
+    "record_key": "Disciple of Pain"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

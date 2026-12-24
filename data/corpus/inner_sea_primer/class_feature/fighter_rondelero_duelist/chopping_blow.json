@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Fighter Rondelero Duelist ~ Chopping Blow",
+    "name": "Chopping Blow",
+    "class": "Fighter Rondelero Duelist",
+    "description": "You can make a single melee attack with a falcata. If the attack hits, you may make a sunder combat maneuver against the target of your attack as a free action that does not provoke an attack of opportunity.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fighter Rondelero Duelist ~ Chopping Blow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.FighterArmorTraining3"
+      },
+      {
+        "key": "DESC",
+        "value": "You can make a single melee attack with a falcata. If the attack hits, you may make a sunder combat maneuver against the target of your attack as a free action that does not provoke an attack of opportunity."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+    "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+    "line": 31,
+    "record_key": "Fighter Rondelero Duelist ~ Chopping Blow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

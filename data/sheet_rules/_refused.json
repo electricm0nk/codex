@@ -1,7 +1,18 @@
 {
-  "records": 55636,
-  "converted": 55636,
-  "refused": 0,
-  "by_token_type": {},
-  "entries": []
+  "records": 63603,
+  "converted": 63602,
+  "refused": 1,
+  "by_token_type": {
+    "no_corpus_record": 1
+  },
+  "entries": [
+    {
+      "id": "skull_and_shackles_ap55\u003aspell\u003afreedom_of_movement_self_only",
+      "book": "skull_and_shackles_ap55",
+      "kind": "spell",
+      "token_types": [
+        "no_corpus_record"
+      ]
+    }
+  ]
 }

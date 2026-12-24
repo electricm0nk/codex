@@ -16,23 +16,11 @@
       "pcgen": 166
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "weapon_masters_handbook:equipment:cailean_fighting_tankard",
-          "weapon_masters_handbook:equipment:crusader_s_longsword",
-          "weapon_masters_handbook:equipment:gnome_flick_mace",
-          "weapon_masters_handbook:equipment:khakkhara",
-          "weapon_masters_handbook:equipment:shieldmarshal_s_pistol",
-          "weapon_masters_handbook:equipment:spear_of_the_honored_ancestors",
-          "weapon_masters_handbook:equipment:valorous_blade",
-          "weapon_masters_handbook:equipment:war_flute",
-          "weapon_masters_handbook:equipment:windreader_s_bow"
-        ]
-      },
+      "excluded": {},
       "files": [
         "wmh_equip.lst"
       ],
-      "held": 0,
+      "held": 9,
       "pcgen": 9
     },
     "equipment_modifier": {
@@ -61,84 +49,11 @@
       "pcgen": 14
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "weapon_masters_handbook:feat:ace_disarm",
-          "weapon_masters_handbook:feat:ace_trip",
-          "weapon_masters_handbook:feat:advanced_weapon_training",
-          "weapon_masters_handbook:feat:ascetic_form",
-          "weapon_masters_handbook:feat:ascetic_strike",
-          "weapon_masters_handbook:feat:ascetic_style",
-          "weapon_masters_handbook:feat:bullseye_shot",
-          "weapon_masters_handbook:feat:burrowing_shot",
-          "weapon_masters_handbook:feat:compulsion_mastery",
-          "weapon_masters_handbook:feat:curse_mastery",
-          "weapon_masters_handbook:feat:cut_from_the_air",
-          "weapon_masters_handbook:feat:devastating_assault",
-          "weapon_masters_handbook:feat:difficult_swings",
-          "weapon_masters_handbook:feat:dispel_mastery",
-          "weapon_masters_handbook:feat:divine_fighting_technique",
-          "weapon_masters_handbook:feat:dwarven_fury",
-          "weapon_masters_handbook:feat:dwarven_hatred_style",
-          "weapon_masters_handbook:feat:dwarven_seething",
-          "weapon_masters_handbook:feat:elven_battle_focus",
-          "weapon_masters_handbook:feat:elven_battle_style",
-          "weapon_masters_handbook:feat:elven_battle_torrent",
-          "weapon_masters_handbook:feat:empty_quiver_flexibility",
-          "weapon_masters_handbook:feat:empty_quiver_flurry",
-          "weapon_masters_handbook:feat:empty_quiver_style",
-          "weapon_masters_handbook:feat:energy_mastery",
-          "weapon_masters_handbook:feat:finesse_shot",
-          "weapon_masters_handbook:feat:flight_mastery",
-          "weapon_masters_handbook:feat:illusion_mastery",
-          "weapon_masters_handbook:feat:illusive_gnome_bewilderment",
-          "weapon_masters_handbook:feat:illusive_gnome_style",
-          "weapon_masters_handbook:feat:illusive_gnome_surprise",
-          "weapon_masters_handbook:feat:impressive_grit",
-          "weapon_masters_handbook:feat:liberating_shot",
-          "weapon_masters_handbook:feat:marksman_s_utility",
-          "weapon_masters_handbook:feat:martial_focus",
-          "weapon_masters_handbook:feat:orc_fury_style",
-          "weapon_masters_handbook:feat:orc_rampage",
-          "weapon_masters_handbook:feat:orc_snarl",
-          "weapon_masters_handbook:feat:outslug_sprint",
-          "weapon_masters_handbook:feat:outslug_style",
-          "weapon_masters_handbook:feat:outslug_weave",
-          "weapon_masters_handbook:feat:overwatch_style",
-          "weapon_masters_handbook:feat:overwatch_tactician",
-          "weapon_masters_handbook:feat:overwatch_vortex",
-          "weapon_masters_handbook:feat:retributive_kick",
-          "weapon_masters_handbook:feat:ricochet_toss",
-          "weapon_masters_handbook:feat:slipslinger_bombardment",
-          "weapon_masters_handbook:feat:slipslinger_grenadier",
-          "weapon_masters_handbook:feat:slipslinger_style",
-          "weapon_masters_handbook:feat:smash_from_the_air",
-          "weapon_masters_handbook:feat:smashing_crush",
-          "weapon_masters_handbook:feat:smashing_dent",
-          "weapon_masters_handbook:feat:smashing_style",
-          "weapon_masters_handbook:feat:spear_dancing_reach",
-          "weapon_masters_handbook:feat:spear_dancing_spiral",
-          "weapon_masters_handbook:feat:spear_dancing_style",
-          "weapon_masters_handbook:feat:spellcut",
-          "weapon_masters_handbook:feat:startoss_comet",
-          "weapon_masters_handbook:feat:startoss_shower",
-          "weapon_masters_handbook:feat:startoss_style",
-          "weapon_masters_handbook:feat:swordplay_deflection",
-          "weapon_masters_handbook:feat:swordplay_style",
-          "weapon_masters_handbook:feat:swordplay_upset",
-          "weapon_masters_handbook:feat:targeted_blow",
-          "weapon_masters_handbook:feat:telekinetic_mastery",
-          "weapon_masters_handbook:feat:teleportation_mastery",
-          "weapon_masters_handbook:feat:vision_mastery",
-          "weapon_masters_handbook:feat:weapon_material_mastery",
-          "weapon_masters_handbook:feat:weapon_style_mastery",
-          "weapon_masters_handbook:feat:weapon_trick"
-        ]
-      },
+      "excluded": {},
       "files": [
         "wmh_feats.lst"
       ],
-      "held": 0,
+      "held": 70,
       "pcgen": 70
     },
     "trait": {
@@ -153,7 +68,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 177,
+    "records_processed": 256,
     "records_redacted": 43,
     "third_party_copyright_lines": []
   },
@@ -201,9 +116,62 @@
         "date": "2015-12"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 111,
+        "code": "WMH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 121
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 121
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 121
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 121,
+        "code": "WMH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 121
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 117
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 98,
+        "variant": "WeaponMastersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 98
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 98
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 98
       }
     ],
     "rule_set_book_content_dump": [
@@ -229,18 +197,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id weapon_masters_handbook --pcgen-path pathfinder/paizo/player_companion/weapon_masters_handbook (after the join's generators), then check",
-      "what": "equipment: 9 unit(s) not made in the lane",
-      "where": "data/corpus/weapon_masters_handbook/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id weapon_masters_handbook --pcgen-path pathfinder/paizo/player_companion/weapon_masters_handbook (after the join's generators), then check",
       "what": "equipment_modifier: 14 unit(s) not made in the lane",
       "where": "data/corpus/weapon_masters_handbook/equipment_modifier/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id weapon_masters_handbook --pcgen-path pathfinder/paizo/player_companion/weapon_masters_handbook (after the join's generators), then check",
-      "what": "feat: 70 unit(s) not made in the lane",
-      "where": "data/corpus/weapon_masters_handbook/feat/"
     }
   ]
 }

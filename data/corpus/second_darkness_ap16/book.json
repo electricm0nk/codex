@@ -4,107 +4,51 @@
   "id": "second_darkness_ap16",
   "kinds": {
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "second_darkness_ap16:equipment:bloodlink",
-          "second_darkness_ap16:equipment:fleshcrafting_poison_antennae",
-          "second_darkness_ap16:equipment:fleshcrafting_poison_blinding_spittle",
-          "second_darkness_ap16:equipment:fleshcrafting_poison_burrowing_claws",
-          "second_darkness_ap16:equipment:fleshcrafting_poison_chitinous_skin",
-          "second_darkness_ap16:equipment:fleshcrafting_poison_poison_fangs",
-          "second_darkness_ap16:equipment:fleshcrafting_poison_retractable_spines",
-          "second_darkness_ap16:equipment:fleshcrafting_poison_stinging_tail"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap16_equip_general.lst",
         "ap16_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 8,
       "pcgen": 8
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "second_darkness_ap16:feat:brew_fleshcrafting_poison"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap16_feats.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "second_darkness_ap16:monster:deep_crow",
-          "second_darkness_ap16:monster:demon_omox",
-          "second_darkness_ap16:monster:ghonhatine",
-          "second_darkness_ap16:monster:irnakurse",
-          "second_darkness_ap16:monster:mothman"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap16_races.lst"
       ],
-      "held": 0,
+      "held": 5,
       "pcgen": 5
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "second_darkness_ap16:monster_ability:agent_of_fate",
-          "second_darkness_ap16:monster_ability:ancient_caw",
-          "second_darkness_ap16:monster_ability:blurred",
-          "second_darkness_ap16:monster_ability:deep_crow_hide",
-          "second_darkness_ap16:monster_ability:deep_crow_immunities",
-          "second_darkness_ap16:monster_ability:deep_crow_stealth",
-          "second_darkness_ap16:monster_ability:fear_of_magic",
-          "second_darkness_ap16:monster_ability:filth_fever",
-          "second_darkness_ap16:monster_ability:fluid_form",
-          "second_darkness_ap16:monster_ability:ghonhatine_feed",
-          "second_darkness_ap16:monster_ability:ghonhatine_hide_checks",
-          "second_darkness_ap16:monster_ability:ghonhatine_immunities",
-          "second_darkness_ap16:monster_ability:ghonhatine_survival_checks",
-          "second_darkness_ap16:monster_ability:invasive_grapple",
-          "second_darkness_ap16:monster_ability:irnakurse_rend",
-          "second_darkness_ap16:monster_ability:liquid_leap",
-          "second_darkness_ap16:monster_ability:mind_lash",
-          "second_darkness_ap16:monster_ability:mind_warping_gaze",
-          "second_darkness_ap16:monster_ability:mothman_telepathy",
-          "second_darkness_ap16:monster_ability:omox_demon_immunities",
-          "second_darkness_ap16:monster_ability:omox_slime",
-          "second_darkness_ap16:monster_ability:omox_summon_demon",
-          "second_darkness_ap16:monster_ability:powerful_stench",
-          "second_darkness_ap16:monster_ability:regurgitate",
-          "second_darkness_ap16:monster_ability:seer_speak",
-          "second_darkness_ap16:monster_ability:soul_scream"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap16_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 26,
       "pcgen": 26
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "second_darkness_ap16:spell:recorporeal_incarnation"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap16_spells.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     }
   },
   "license": {
     "copyright_lines": 8,
     "isogl": true,
-    "records_processed": 0,
+    "records_processed": 41,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3,
@@ -132,9 +76,62 @@
         "module": "second_darkness_ap16"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 57,
+        "code": "AP16"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 67
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 67
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 67
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 67,
+        "code": "AP16"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 67
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 63
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 50,
+        "variant": "SecondDarknessAp16"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 50
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 50
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 50
       }
     ],
     "ingest_diagnostic_book": [
@@ -234,31 +231,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id second_darkness_ap16 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap16 (after the join's generators), then check",
-      "what": "equipment: 8 unit(s) not made in the lane",
-      "where": "data/corpus/second_darkness_ap16/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id second_darkness_ap16 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap16 (after the join's generators), then check",
-      "what": "feat: 1 unit(s) not made in the lane",
-      "where": "data/corpus/second_darkness_ap16/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id second_darkness_ap16 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap16 (after the join's generators), then check",
-      "what": "monster: 5 unit(s) not made in the lane",
-      "where": "data/corpus/second_darkness_ap16/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id second_darkness_ap16 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap16 (after the join's generators), then check",
-      "what": "monster_ability: 26 unit(s) not made in the lane",
-      "where": "data/corpus/second_darkness_ap16/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id second_darkness_ap16 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap16 (after the join's generators), then check",
-      "what": "spell: 1 unit(s) not made in the lane",
-      "where": "data/corpus/second_darkness_ap16/spell/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/second_darkness/ap16\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

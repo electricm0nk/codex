@@ -13,20 +13,11 @@
       "pcgen": 53
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "spymasters_handbook:equipment:biting_bracelet",
-          "spymasters_handbook:equipment:grafting_blade",
-          "spymasters_handbook:equipment:mask_of_anonymous_mien",
-          "spymasters_handbook:equipment:stirge_lancet",
-          "spymasters_handbook:equipment:torc_of_innocuous_gems",
-          "spymasters_handbook:equipment:untouchable_jacket"
-        ]
-      },
+      "excluded": {},
       "files": [
         "smh_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 6,
       "pcgen": 6
     },
     "equipment_modifier": {
@@ -46,48 +37,23 @@
     "feat": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "spymasters_handbook:feat:ascendant",
-          "spymasters_handbook:feat:conciliator",
-          "spymasters_handbook:feat:discovery_observant_illusion",
           "spymasters_handbook:feat:golden_league_tattoos",
-          "spymasters_handbook:feat:inerrant_justice",
-          "spymasters_handbook:feat:infiltrator",
-          "spymasters_handbook:feat:magical_enigma",
-          "spymasters_handbook:feat:obliviating_stare",
-          "spymasters_handbook:feat:puppet_master",
-          "spymasters_handbook:feat:pure_legion_assault",
-          "spymasters_handbook:feat:rival",
-          "spymasters_handbook:feat:sense_loyalties",
-          "spymasters_handbook:feat:supernatural_spy",
-          "spymasters_handbook:feat:wily_warrior"
+          "spymasters_handbook:feat:pure_legion_assault"
         ]
       },
       "files": [
         "smh_feats.lst",
         "support/smh_feats_oa.lst"
       ],
-      "held": 0,
+      "held": 12,
       "pcgen": 14
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "spymasters_handbook:spell:claim_identity",
-          "spymasters_handbook:spell:claim_identity_greater",
-          "spymasters_handbook:spell:egorian_diplomacy",
-          "spymasters_handbook:spell:garrulous_grin",
-          "spymasters_handbook:spell:insect_scouts",
-          "spymasters_handbook:spell:passing_fancy",
-          "spymasters_handbook:spell:passing_fancy_mass",
-          "spymasters_handbook:spell:scribe_s_binding",
-          "spymasters_handbook:spell:trial_by_fire",
-          "spymasters_handbook:spell:watchful_animal"
-        ]
-      },
+      "excluded": {},
       "files": [
         "smh_spells.lst"
       ],
-      "held": 0,
+      "held": 10,
       "pcgen": 10
     },
     "trait": {
@@ -102,8 +68,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 66,
-    "records_redacted": 8,
+    "records_processed": 94,
+    "records_redacted": 10,
     "third_party_copyright_lines": [
       3
     ]
@@ -168,9 +134,62 @@
         "module": "spymasters_handbook"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 107,
+        "code": "SMH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 117
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 117
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 117
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 117,
+        "code": "SMH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 117
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 113
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 94,
+        "variant": "SpymastersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 94
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 94
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 94
       }
     ],
     "ingest_diagnostic_book": [
@@ -267,23 +286,13 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id spymasters_handbook --pcgen-path pathfinder/paizo/player_companion/spymasters_handbook (after the join's generators), then check",
-      "what": "equipment: 6 unit(s) not made in the lane",
-      "where": "data/corpus/spymasters_handbook/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id spymasters_handbook --pcgen-path pathfinder/paizo/player_companion/spymasters_handbook (after the join's generators), then check",
       "what": "equipment_modifier: 3 unit(s) not made in the lane",
       "where": "data/corpus/spymasters_handbook/equipment_modifier/"
     },
     {
       "command": "python3 scripts/book_lane.py run --id spymasters_handbook --pcgen-path pathfinder/paizo/player_companion/spymasters_handbook (after the join's generators), then check",
-      "what": "feat: 14 unit(s) not made in the lane",
+      "what": "feat: 2 unit(s) not made in the lane",
       "where": "data/corpus/spymasters_handbook/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id spymasters_handbook --pcgen-path pathfinder/paizo/player_companion/spymasters_handbook (after the join's generators), then check",
-      "what": "spell: 10 unit(s) not made in the lane",
-      "where": "data/corpus/spymasters_handbook/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/spymasters_handbook\"/*.pcc",

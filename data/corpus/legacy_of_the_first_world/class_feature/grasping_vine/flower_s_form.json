@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Grasping Vine ~ Flower's Form",
+    "name": "Flower's Form",
+    "class": "Shaman",
+    "description": "As a standard action, a grasping vine can assume the form of a Small or Medium plant creature, as per plant shape I|!PRECLASS:1,Shaman=12 II|PRECLASS:1,Shaman=12|!PRECLASS:1,Shaman=16 III|PRECLASS:1,Shaman=16 The grasping vine can use this ability for %1 minutes per day. This duration does not need to be used consecutively, but it must be spent in 1-minute increments.|ShamanLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Grasping Vine ~ Flower's Form"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Features.GraspingVineClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, a grasping vine can assume the form of a Small or Medium plant creature, as per plant shape"
+      },
+      {
+        "key": "DESC",
+        "value": "I|!PRECLASS:1,Shaman=12"
+      },
+      {
+        "key": "DESC",
+        "value": "II|PRECLASS:1,Shaman=12|!PRECLASS:1,Shaman=16"
+      },
+      {
+        "key": "DESC",
+        "value": "III|PRECLASS:1,Shaman=16"
+      },
+      {
+        "key": "DESC",
+        "value": "The grasping vine can use this ability for %1 minutes per day. This duration does not need to be used consecutively, but it must be spent in 1-minute increments.|ShamanLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 225,
+    "record_key": "Grasping Vine ~ Flower's Form"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -3,6 +3,9 @@
   "completeness": "full",
   "ingested_at": "2026-12-24T01:04:40Z",
   "data": {
+    "member_types": [
+      "SpecialQuality"
+    ],
     "key": "Trait ~ Chivalrous",
     "name": "Chivalrous",
     "description": "[redacted PI]",

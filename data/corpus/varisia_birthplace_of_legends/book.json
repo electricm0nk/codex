@@ -12,84 +12,29 @@
       "pcgen": 23
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "varisia_birthplace_of_legends:class_feature:bard_archetype_thundercaller",
-          "varisia_birthplace_of_legends:class_feature:kapenia_dancer_canny_defense",
-          "varisia_birthplace_of_legends:class_feature:kapenia_dancer_diminished_spellcasting",
-          "varisia_birthplace_of_legends:class_feature:kapenia_dancer_weapon_and_armor_proficiency",
-          "varisia_birthplace_of_legends:class_feature:kapenia_dancer_weapon_focus",
-          "varisia_birthplace_of_legends:class_feature:magus_arcana_elasticity",
-          "varisia_birthplace_of_legends:class_feature:magus_arcana_kapenia_curse",
-          "varisia_birthplace_of_legends:class_feature:magus_arcana_kapenia_curse_spirit_step",
-          "varisia_birthplace_of_legends:class_feature:magus_arcana_spirit_fingers",
-          "varisia_birthplace_of_legends:class_feature:magus_archetype_kapenia_dancer",
-          "varisia_birthplace_of_legends:class_feature:thundercaller_bound_to_the_land",
-          "varisia_birthplace_of_legends:class_feature:thundercaller_call_lightning",
-          "varisia_birthplace_of_legends:class_feature:thundercaller_call_lightning_storm",
-          "varisia_birthplace_of_legends:class_feature:thundercaller_incite_rage",
-          "varisia_birthplace_of_legends:class_feature:thundercaller_thunder_call"
-        ]
-      },
+      "excluded": {},
       "files": [
         "vbol_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 15,
       "pcgen": 15
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "varisia_birthplace_of_legends:equipment:barbarian_chew",
-          "varisia_birthplace_of_legends:equipment:boot",
-          "varisia_birthplace_of_legends:equipment:bucket",
-          "varisia_birthplace_of_legends:equipment:daring_doomsayer_s_placard",
-          "varisia_birthplace_of_legends:equipment:earth_breaker",
-          "varisia_birthplace_of_legends:equipment:fixed_dice",
-          "varisia_birthplace_of_legends:equipment:frying_pan",
-          "varisia_birthplace_of_legends:equipment:harpy_musk",
-          "varisia_birthplace_of_legends:equipment:hide_shirt",
-          "varisia_birthplace_of_legends:equipment:klar_as_a_shield",
-          "varisia_birthplace_of_legends:equipment:klar_as_a_weapon",
-          "varisia_birthplace_of_legends:equipment:mug",
-          "varisia_birthplace_of_legends:equipment:rolling_pin",
-          "varisia_birthplace_of_legends:equipment:scarf_bladed",
-          "varisia_birthplace_of_legends:equipment:scarf_normal",
-          "varisia_birthplace_of_legends:equipment:scarf_pocketed",
-          "varisia_birthplace_of_legends:equipment:scarf_reinforced",
-          "varisia_birthplace_of_legends:equipment:shoanti_bola",
-          "varisia_birthplace_of_legends:equipment:spade",
-          "varisia_birthplace_of_legends:equipment:starknife",
-          "varisia_birthplace_of_legends:equipment:stool",
-          "varisia_birthplace_of_legends:equipment:totem_spear",
-          "varisia_birthplace_of_legends:equipment:varisian_idol_avaria",
-          "varisia_birthplace_of_legends:equipment:varisian_idol_avidais",
-          "varisia_birthplace_of_legends:equipment:varisian_idol_carnasia",
-          "varisia_birthplace_of_legends:equipment:varisian_idol_idolis",
-          "varisia_birthplace_of_legends:equipment:varisian_idol_ragario",
-          "varisia_birthplace_of_legends:equipment:varisian_idol_vangloris",
-          "varisia_birthplace_of_legends:equipment:varisian_idol_voratalo"
-        ]
-      },
+      "excluded": {},
       "files": [
         "vbol_equip.lst",
         "vbol_equip_arms_armor.lst",
         "vbol_equip_general.lst"
       ],
-      "held": 0,
+      "held": 29,
       "pcgen": 29
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "varisia_birthplace_of_legends:feat:deadly_dealer",
-          "varisia_birthplace_of_legends:feat:thunder_and_fang"
-        ]
-      },
+      "excluded": {},
       "files": [
         "vbol_feats.lst"
       ],
-      "held": 0,
+      "held": 2,
       "pcgen": 2
     },
     "trait": {
@@ -105,8 +50,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 57,
-    "records_redacted": 31,
+    "records_processed": 103,
+    "records_redacted": 40,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -149,9 +94,62 @@
         "file": "vbol_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 110,
+        "code": "VBOL"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 120
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 120
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 120
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 120,
+        "code": "VBOL"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 120
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 116
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 97,
+        "variant": "Vbol"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 97
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 97
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 97
       }
     ],
     "rule_set_book_content_dump": [
@@ -174,21 +172,5 @@
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id varisia_birthplace_of_legends --pcgen-path pathfinder/paizo/player_companion/varisia_birthplace_of_legends (after the join's generators), then check",
-      "what": "class_feature: 15 unit(s) not made in the lane",
-      "where": "data/corpus/varisia_birthplace_of_legends/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id varisia_birthplace_of_legends --pcgen-path pathfinder/paizo/player_companion/varisia_birthplace_of_legends (after the join's generators), then check",
-      "what": "equipment: 29 unit(s) not made in the lane",
-      "where": "data/corpus/varisia_birthplace_of_legends/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id varisia_birthplace_of_legends --pcgen-path pathfinder/paizo/player_companion/varisia_birthplace_of_legends (after the join's generators), then check",
-      "what": "feat: 2 unit(s) not made in the lane",
-      "where": "data/corpus/varisia_birthplace_of_legends/feat/"
-    }
-  ]
+  "todo": []
 }

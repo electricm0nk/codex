@@ -1,0 +1,51 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures"
+    ],
+    "key": "Lion Blade ~ Expeditious Advance",
+    "name": "Expeditious Advance",
+    "class": "Lion Blade",
+    "description": "At 4th level, a Lion Blade's land speed is faster than the norm for her race by +10 feet. This benefit applies only when she is wearing no armor or light armor and not carrying a heavy load. Apply this bonus before modifying the Lion Blade's speed because of any load carried or armor worn.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lion Blade ~ Expeditious Advance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.Lion Blade Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 4th level, a Lion Blade's land speed is faster than the norm for her race by +10 feet. This benefit applies only when she is wearing no armor or light armor and not carrying a heavy load. Apply this bonus before modifying the Lion Blade's speed because of any load carried or armor worn."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_abilities_class.lst",
+    "sha256": "29cb4f74d51e78a82c6a90686967ac23d62a21e888f2d3a2baa51ba2f61d2e93",
+    "line": 13,
+    "record_key": "Lion Blade ~ Expeditious Advance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

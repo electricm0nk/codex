@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Elemental Mystery ~ Roiling Soil",
+    "name": "Roiling Soil",
+    "class": "Oracle",
+    "description": "Combining your mastery of earth and water, you shape the battlefield in your favor, bending the terrain to benefit you and your allies and hinder any who might oppose you. The ground within %1 feet shifts and rolls unpredictably; if you use this ability underwater, the surrounding waters churn. This area moves with you, and you and your allies are unaffected by the roiling terrain. Other creatures can move within the area at half speed with a successful DC 10 Acrobatics check. Failure means they stop moving for the round, while failure by 5 or more causes them to fall prone; if underwater, creatures gain the effects of being off-balance (Core Rulebook 433) instead of falling prone. This effect lasts %2 rounds, and you can use this ability %3 times per day.|(OracleLVL/2)*5|OracleLVL|3+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Mystery ~ Roiling Soil"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.ElementalRevelation.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Combining your mastery of earth and water, you shape the battlefield in your favor, bending the terrain to benefit you and your allies and hinder any who might oppose you. The ground within %1 feet shifts and rolls unpredictably; if you use this ability underwater, the surrounding waters churn. This area moves with you, and you and your allies are unaffected by the roiling terrain. Other creatures can move within the area at half speed with a successful DC 10 Acrobatics check. Failure means they stop moving for the round, while failure by 5 or more causes them to fall prone; if underwater, creatures gain the effects of being off-balance (Core Rulebook 433) instead of falling prone. This effect lasts %2 rounds, and you can use this ability %3 times per day.|(OracleLVL/2)*5|OracleLVL|3+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 180,
+    "record_key": "Elemental Mystery ~ Roiling Soil"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

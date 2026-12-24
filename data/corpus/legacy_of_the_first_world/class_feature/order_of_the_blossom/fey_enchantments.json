@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Order of the Blossom ~ Fey Enchantments",
+    "name": "Fey Enchantments",
+    "class": "Order of the Blossom",
+    "description": "An order of the blossom cavalier learns to use certain spell-like abilities. He can use these spell-like abilities a total of %1 times per day, in any combination (such as by casting enthrall three times, or animal messenger once and suggestion twice). The saving throw DC for these spell-like abilities is %2.|OrderBlossomSpellCount|OrderBlossomDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Blossom ~ Fey Enchantments"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OrderOfTheBlossomSpellCount|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OrderBlossomDC|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "An order of the blossom cavalier learns to use certain spell-like abilities. He can use these spell-like abilities a total of %1 times per day, in any combination (such as by casting enthrall three times, or animal messenger once and suggestion twice). The saving throw DC for these spell-like abilities is %2.|OrderBlossomSpellCount|OrderBlossomDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OrderBlossomSpellCount|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OrderBlossomSpellCount|4|PRECLASS:1,Cavalier=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OrderBlossomDC|10+CavalierLVL/2+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Order of the Blossom|TIMES=1|TIMEUNIT=Charge|CASTERLEVEL=CavalierLVL|Animal Messenger|Enthrall,OrderBlossomDC|Hideous Laughter,OrderBlossomDC|Suggestion,OrderBlossomDC"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Order of the Blossom|TIMES=1|TIMEUNIT=Charge|CASTERLEVEL=CavalierLVL|Charm Monster,OrderBlossomDC|Terrible Remorse,OrderBlossomDC|PRECLASS:1,Cavalier=16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 137,
+    "record_key": "Order of the Blossom ~ Fey Enchantments"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

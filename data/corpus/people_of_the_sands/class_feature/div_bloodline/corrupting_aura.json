@@ -1,0 +1,129 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Div Bloodline ~ Corrupting Aura",
+    "name": "Corrupting Aura",
+    "class": "Sorcerer",
+    "description": "You can surround yourself with an aura of corrupting energy for %1 rounds per day. Any creature within 10 feet of you takes 1d6|Sorcerer_DivCorruptingAura_Duration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Div Bloodline ~ Corrupting Aura"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Div Bloodline ~ Power LVL 09.Sorcerer Bloodline Power.SpecialAttack.Special Attack.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Div"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Div_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Div_BloodlinePower9LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_DivCorruptingAura_Duration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_DivCorruptingAura_DamageBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_DivCorruptingAura_Times|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can surround yourself with an aura of corrupting energy for %1 rounds per day. Any creature within 10 feet of you takes 1d6|Sorcerer_DivCorruptingAura_Duration"
+      },
+      {
+        "key": "DESC",
+        "value": "+ %1|Sorcerer_DivCorruptingAura_DamageBonus|PREVARGTEQ:Sorcerer_DivCorruptingAura_DamageBonus,1"
+      },
+      {
+        "key": "DESC",
+        "value": "points of nonlethal damage, and it is sickened for 1 round. In addition, any creature within the aura that attempts casting a divine spell must succeed at a caster level check (DC 15 + double the level of the spell) or lose the spell."
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability once per day.|PREVAREQ:Sorcerer_DivCorruptingAura_Times,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability twice per day.|PREVAREQ:Sorcerer_DivCorruptingAura_Times,2"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability three times per day.|PREVAREQ:Sorcerer_DivCorruptingAura_Times,3"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability %1 times per day.|PREVARGTEQ:Sorcerer_DivCorruptingAura_Times,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_DivCorruptingAura_Duration|Sorcerer_Div_BloodlinePower9LVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_DivCorruptingAura_DamageBonus|Sorcerer_Div_BloodlinePower9LVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_DivCorruptingAura_Times|max(floor((Sorcerer_Div_BloodlinePower9LVL-11)/3),1)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1 rounds, 1d6 nonlethal, %2/day)|Sorcerer_DivCorruptingAura_Duration|Sorcerer_DivCorruptingAura_Times|PREVARLT:Sorcerer_DivCorruptingAura_DamageBonus,1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1 rounds, 1d6+%2 nonlethal, %3/day)|Sorcerer_DivCorruptingAura_Duration|Sorcerer_DivCorruptingAura_DamageBonus|Sorcerer_DivCorruptingAura_Times|PREVARGTEQ:Sorcerer_DivCorruptingAura_DamageBonus,1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_DivCorruptingAura_Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|DivBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 90,
+    "record_key": "Div Bloodline ~ Corrupting Aura"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Ancestral Harbinger ~ Spirit Guardian",
+    "name": "Spirit Guardian",
+    "class": "Bloodrager",
+    "description": "An ancestral harbinger can call upon her ancestors to aid her in combat, summoning a weapon of force that functions as per spiritual weapon. Her ancestral spirit can take the form of a savage creature, functioning as per summon nature's ally II (this can't be used to summon multiple creatures from the summon nature's ally I list).|PRECLASS:1,Bloodrager=6 Her ancestor can manifest physically as a ghostly figure, functioning as per spiritual ally (Pathfinder RPG Advanced Player's Guide 246).|PRECLASS:1,Bloodrager=12 Her ancestral spirit can manifest either as a single powerful creature or as multiple lesser ancestors, functioning as per summon nature's ally VI. The harbinger chooses which spell this ability functions as at the time of casting, and can use this ability while in a bloodrage.|PRECLASS:1,Bloodrager=18 The ancestral harbinger can use this ability %1 times per day.|(BloodragerLVL+2)/4",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ancestral Harbinger ~ Spirit Guardian"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Features.AncestralHarbingerClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "An ancestral harbinger can call upon her ancestors to aid her in combat, summoning a weapon of force that functions as per spiritual weapon."
+      },
+      {
+        "key": "DESC",
+        "value": " Her ancestral spirit can take the form of a savage creature, functioning as per summon nature's ally II (this can't be used to summon multiple creatures from the summon nature's ally I list).|PRECLASS:1,Bloodrager=6"
+      },
+      {
+        "key": "DESC",
+        "value": " Her ancestor can manifest physically as a ghostly figure, functioning as per spiritual ally (Pathfinder RPG Advanced Player's Guide 246).|PRECLASS:1,Bloodrager=12"
+      },
+      {
+        "key": "DESC",
+        "value": " Her ancestral spirit can manifest either as a single powerful creature or as multiple lesser ancestors, functioning as per summon nature's ally VI. The harbinger chooses which spell this ability functions as at the time of casting, and can use this ability while in a bloodrage.|PRECLASS:1,Bloodrager=18"
+      },
+      {
+        "key": "DESC",
+        "value": " The ancestral harbinger can use this ability %1 times per day.|(BloodragerLVL+2)/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+    "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+    "line": 19,
+    "record_key": "Ancestral Harbinger ~ Spirit Guardian"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

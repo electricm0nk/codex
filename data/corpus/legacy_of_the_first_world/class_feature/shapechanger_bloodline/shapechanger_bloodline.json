@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Shapechanger Bloodline",
+    "name": "Shapechanger Bloodline",
+    "class": "Sorcerer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Bloodrager Bloodline"
+      },
+      {
+        "key": "TYPE",
+        "value": "BloodragerBloodlineChoice"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Shapechanger Bloodrager Bloodline ~ Feat Tracker"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodrager Bloodline ~ Shapechanger"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Bloodrager Bloodline Feat|BloodragerBloodlineFeatCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Shapechanger_BloodlineLVL|BloodragerBloodlineLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Shapechanger_BloodlineProgressionLVL|BloodragerBloodlineProgressionLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Shapechanger_BloodlineSpells1|if(Bloodrager_CF_BloodlineSpells==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Shapechanger_BloodlinePowers|if(Bloodrager_CF_BloodlinePowers==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Shapechanger_BloodlinePower1|if(Bloodrager_CF_BloodlinePower1==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Shapechanger_BloodlinePower4|if((Bloodrager_CF_BloodlinePower4==0&&Bloodrager_Shapechanger_BloodlineProgressionLVL>=4),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Shapechanger_BloodlinePower8|if((Bloodrager_CF_BloodlinePower8==0&&Bloodrager_Shapechanger_BloodlineProgressionLVL>=8),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Shapechanger_BloodlinePower12|if((Bloodrager_CF_BloodlinePower12==0&&Bloodrager_Shapechanger_BloodlineProgressionLVL>=12),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Shapechanger_BloodlinePower16|if((Bloodrager_CF_BloodlinePower16==0&&Bloodrager_Shapechanger_BloodlineProgressionLVL>=16),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Shapechanger_BloodlinePower20|if((Bloodrager_CF_BloodlinePower20==0&&Bloodrager_Shapechanger_BloodlineProgressionLVL>=20),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Shapechanger_BloodlinePower1Times|BloodragerBloodlinePowerTimes+BloodlinePower1TimesBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 90,
+    "record_key": "Shapechanger Bloodline"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

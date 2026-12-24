@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Brewkeeper ~ Brew Reservoir",
+    "name": "Brew Reservoir",
+    "class": "Brewkeeper",
+    "description": "A brewkeeper gains a reservoir of brew points that she can use to apply helpful or harmful homebrews to her draughts, extracts, and spells. A brewkeeper can add only one such effect to a single draught, extract, or spell at a time. The number of points in a brew reservoir is %1. The brew reservoir is replenished whenever the brewkeeper prepares her spells or extracts.|BrewReservoir",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Brewkeeper ~ Brew Reservoir"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Brewkeeper Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BrewReservoir|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "DESC",
+        "value": "A brewkeeper gains a reservoir of brew points that she can use to apply helpful or harmful homebrews to her draughts, extracts, and spells. A brewkeeper can add only one such effect to a single draught, extract, or spell at a time. The number of points in a brew reservoir is %1. The brew reservoir is replenished whenever the brewkeeper prepares her spells or extracts.|BrewReservoir"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BrewReservoir|3+BrewkeeperLVL"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|BrewReservoir"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Rounds per days"
+      },
+      {
+        "key": "ASPECT",
+        "value": "MasterAbility|Brew Reservoir"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 30,
+    "record_key": "Brewkeeper ~ Brew Reservoir"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wizard Mage of the Veil ~ Master of the Veil",
+    "name": "Master of the Veil",
+    "class": "Wizard Mage of the Veil",
+    "description": "You can create an illusion that hides the appearance of yourself and any number of allies within 30 feet for %1 rounds. This ability otherwise functions like the spell Veil. The rounds do not need to be consecutive.|MageOfTheVeilMasterOfTheVeilRounds",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard Mage of the Veil ~ Master of the Veil"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WizardClassFeatures.SpecialQuality.SpellLike.WizardInvisibilityField"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MageOfTheVeilMasterOfTheVeilRounds|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can create an illusion that hides the appearance of yourself and any number of allies within 30 feet for %1 rounds. This ability otherwise functions like the spell Veil. The rounds do not need to be consecutive.|MageOfTheVeilMasterOfTheVeilRounds"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MageOfTheVeilMasterOfTheVeilRounds|IllusionSchoolLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|MageOfTheVeilMasterOfTheVeilRounds"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Rounds per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+    "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+    "line": 58,
+    "record_key": "Wizard Mage of the Veil ~ Master of the Veil"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

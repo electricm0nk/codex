@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Crimson Templar ~ Shield of Wings",
+    "name": "Shield of Wings",
+    "class": "Crimson Templar",
+    "description": "A crimson templar gains fire resistance %1.|CrimsonTemplarResistance|PREVARLT:CrimsonTemplarLVL,9",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Crimson Templar ~ Shield of Wings"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Crimson Templar Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CrimsonTemplarResistance|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "DESC",
+        "value": "A crimson templar gains fire resistance %1.|CrimsonTemplarResistance|PREVARLT:CrimsonTemplarLVL,9"
+      },
+      {
+        "key": "DESC",
+        "value": "A crimson templar gains immunity to fire.|PREVARGTEQ:CrimsonTemplarLVL,9"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, a crimson templar can manifest a set of five burning wings from his back to gain a fly speed of 40 feet (average maneuverability) for %1 minutes. He can dismiss these wings as a move action, but any remaining duration is lost.|CrimsonTemplarLVL"
+      },
+      {
+        "key": "DESC",
+        "value": "While the crimson templar has these wings, and for a number of minutes equal to the number of minutes the crimson templar had wings after the duration ends or the wings are dismissed, the crimson templar does not have"
+      },
+      {
+        "key": "DESC",
+        "value": "the fire resistance granted by shield of wings.|PREVARLT:CrimsonTemplarLVL,9"
+      },
+      {
+        "key": "DESC",
+        "value": "the fire immunity granted by shield of wings.|PREVARGTEQ:CrimsonTemplarLVL,9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrimsonTemplarResistance|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrimsonTemplarResistance|5|PREVARGTEQ:CrimsonTemplarLVL,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrimsonTemplarResistance|20|PREVARGTEQ:CrimsonTemplarLVL,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireResistanceBonus|CrimsonTemplarResistance|TYPE=Resistance|PREVARLT:CrimsonTemplarLVL,9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_isg.lst",
+    "sha256": "213e354019319737871643aeb338447b07d93ec1fd6f993b15ca2597492395f2",
+    "line": 9,
+    "record_key": "Crimson Templar ~ Shield of Wings"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

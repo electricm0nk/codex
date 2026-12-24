@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Hydroponic Adaptation",
+    "category": "General",
+    "name": "Hydroponic Adaptation",
+    "description": "You can change your wings to instead be effective underwater. Once per day as a full-round action, you can lose your fly speed to gain a swim speed of 30 feet as you reconfigure your symbiotic vines to help you move underwater. This effect lasts for 1 hour, or until you end it as a full-round action.",
+    "prerequisites": [
+      "PREFACT:1,TEMPLATES,IsGathlain=true",
+      "PREMOVE:1,Fly=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_feats.lst",
+    "sha256": "3941700591b4e2e0d560465f334a95eb0c677db42a8cd913d54255984b09549f",
+    "line": 8,
+    "record_key": "Hydroponic Adaptation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

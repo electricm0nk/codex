@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Streets Mystery ~ Keep to the Corners",
+    "name": "Keep to the Corners",
+    "class": "Oracle",
+    "description": "Once |!PRECLASS:1,Oracle=7 Twice |PRECLASS:1,Oracle=7|!PRECLASS:1,Oracle=15 Three times |PRECLASS:1,Oracle=15 per day when you fail a Reflex saving throw, you can reroll the saving throw with a +4 insight bonus. You must take the second result, even if it is worse.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Streets Mystery ~ Keep to the Corners"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.StreetsRevelation.Supernatural.PerDayOracleRevelation"
+      },
+      {
+        "key": "DESC",
+        "value": "Once |!PRECLASS:1,Oracle=7"
+      },
+      {
+        "key": "DESC",
+        "value": "Twice |PRECLASS:1,Oracle=7|!PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "DESC",
+        "value": "Three times |PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "DESC",
+        "value": "per day when you fail a Reflex saving throw, you can reroll the saving throw with a +4 insight bonus. You must take the second result, even if it is worse."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 132,
+    "record_key": "Streets Mystery ~ Keep to the Corners"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

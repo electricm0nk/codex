@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Adept Channel",
+    "category": "General",
+    "name": "Adept Channel",
+    "description": "Some orc adepts enjoy greater connection to their gods and can channel their faith through their unholy symbols. You gain the ability to channel energy as a cleric. You gain the channel energy class feature, as a cleric, usable 2 times per day. This ability otherwise functions like the cleric's channel energy ability, except that your effective cleric level is equal to your divine spellcasting class level -3. Unlike a cleric, however, the number of times per day you may channel energy is not affected by your Charisma modifier.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Arcane Bond ~ Familiar",
+      "PREMULT:1,[PRECLASS:1,SPELLCASTER.Divine=4],[PREVARGTEQ:Caster_Level_Highest__Divine,4]",
+      "PRESTAT:1,CHA=13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_feats.lst",
+    "sha256": "4ef80e84e20ff26d7c796a1c1d27cfafcbef170d3b1bff35fc55f318d3cd98e3",
+    "line": 17,
+    "record_key": "Adept Channel"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

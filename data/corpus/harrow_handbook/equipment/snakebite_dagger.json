@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": null,
+    "description": "DC of any injury poison coating this blade increases by 2; 1/day wielder can cause the dagger to seep neurotoxin (DC 16 Will save or be affected by modify memory)",
+    "key": "Snakebite Dagger",
+    "name": "Snakebite Dagger",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Snakebite Dagger"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Snakebite Dagger"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +1 ~ Weapon.Material ~ Living Steel ~ Weapon.Special Ability ~ Enhancement Cost|6958.Material ~ Steel"
+      },
+      {
+        "key": "SPROP",
+        "value": "DC of any injury poison coating this blade increases by 2; 1/day wielder can cause the dagger to seep neurotoxin (DC 16 Will save or be affected by modify memory)"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 10,
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_equip_arms_armor.lst",
+    "record_key": "Snakebite Dagger",
+    "sha256": "31aef8bd60e594fabae6f7df8f0965d3ddc8e0d8a6b9d9397d2db203c880f68c"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

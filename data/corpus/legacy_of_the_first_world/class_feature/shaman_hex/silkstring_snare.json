@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Shaman Hex ~ Silkstring Snare",
+    "name": "Silkstring Snare",
+    "class": "Shaman Hex",
+    "description": "The shaman causes ribbons of spider silk to erupt from the ground beneath a single creature. The target must succeed at a Reflex save (DC %1) or be entangled and anchored in place. The foe can escape the silk as a standard action with a successful Escape Artist or Strength check at the same DC, or by dealing %2 points of damage to the silk (the silk has hardness 0). This hex lasts %3 rounds. A creature affected by this hex cannot be affected by it again for 24 hours.|SilkstringSnareHexDC|ShamanHexLVL*2|SilkstringSnareHexDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shaman Hex ~ Silkstring Snare"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanHex.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Hex ~ Silkstring Snare"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SilkstringSnareHexDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SilkstringSnareHexDC|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman causes ribbons of spider silk to erupt from the ground beneath a single creature. The target must succeed at a Reflex save (DC %1) or be entangled and anchored in place. The foe can escape the silk as a standard action with a successful Escape Artist or Strength check at the same DC, or by dealing %2 points of damage to the silk (the silk has hardness 0). This hex lasts %3 rounds. A creature affected by this hex cannot be affected by it again for 24 hours.|SilkstringSnareHexDC|ShamanHexLVL*2|SilkstringSnareHexDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SilkstringSnareHexDuration|3+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SilkstringSnareHexDC|ShamanHexDC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 231,
+    "record_key": "Shaman Hex ~ Silkstring Snare"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

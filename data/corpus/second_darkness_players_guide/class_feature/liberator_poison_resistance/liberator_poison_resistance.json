@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Liberator Poison Resistance",
+    "name": "Liberator Poison Resistance",
+    "class": "Liberator",
+    "description": "A liberator purposefully exposes himself to a variety of venoms in order to build up a resistance to such toxins ~ +%1|LiberatorPoisonResistance",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Poison Resistance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LiberatorPoisonResistance|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A liberator purposefully exposes himself to a variety of venoms in order to build up a resistance to such toxins ~ +%1|LiberatorPoisonResistance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_abilities_class.lst",
+    "sha256": "8a1d140b3ff4221dc9fc7413c2ea6580bcbc19f988226f9a701fe3903bc12fcc",
+    "line": 9,
+    "record_key": "Liberator Poison Resistance"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

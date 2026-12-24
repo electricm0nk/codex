@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Eldritch Guardian ~ Steel Will",
+    "name": "Steel Will",
+    "class": "Fighter",
+    "description": "The eldritch guardian gains a +%1 bonus on Will saves against fear and mind-affecting effects.|EldritchGuardianWillBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Eldritch Guardian ~ Steel Will"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Features.EldritchGuardianClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EldritchGuardianWillBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The eldritch guardian gains a +%1 bonus on Will saves against fear and mind-affecting effects.|EldritchGuardianWillBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EldritchGuardianWillBonus|(FighterLVL+2)/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 on Will saves vs. fear and mind-affecting effects|EldritchGuardianWillBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 81,
+    "record_key": "Eldritch Guardian ~ Steel Will"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

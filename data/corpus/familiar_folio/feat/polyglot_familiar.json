@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
+    "key": "Polyglot Familiar",
+    "category": "Familiar",
+    "name": "Polyglot Familiar",
+    "description": "Your familiar can speak with animals other than those of its own kind. Choose a category of creature: amphibians, birds, felines, invertebrates, reptiles, rodents, simians, or vermin. Your familiar can speak with creatures of that kind. [Special] This feat can be taken multiple times, choosing a different category of creature each time. The first time you take this feat, if your familiar can't already speak with creatures of its kind, you must choose that category of creature. If your familiar later gains the ability to speak with creatures of its kind, you can choose to apply this feat's benefits to a different category of creature instead.",
+    "prerequisites": [
+      "PREVARGTEQ:FamiliarMasterLVL,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_feats.lst",
+    "sha256": "3cca217217b3d53892ebf12354b3750068d835a3a94f2ebbc6a20b5b53a24e43",
+    "line": 17,
+    "record_key": "Polyglot Familiar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

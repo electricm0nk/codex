@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Silksworn ~ Class Skills",
+    "name": "Class Skills",
+    "class": "Silksworn",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Silksworn ~ Class Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occultist Class Feature.SilkswornClassFeatures"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Appraise|Bluff|TYPE=Craft|Diplomacy|Disable Device|Disguise|Fly|Knowledge (arcana)|Knowledge (history)|Knowledge (nobility)|Knowledge (religion)|Linguistics|Perception|TYPE=Profession|Sense Motive|Sleight of Hand|Spellcraft|Use Magic Device"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/support/hothc_abilities_class_oa.lst",
+    "sha256": "00db55773fde2bea6e343bedffe88c3d9dc00d7d445f8d881b930dddc9c3d1d2",
+    "line": 9,
+    "record_key": "Silksworn ~ Class Skills"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

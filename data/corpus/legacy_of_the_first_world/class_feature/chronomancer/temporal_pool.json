@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Chronomancer ~ Temporal Pool",
+    "name": "Temporal Pool",
+    "class": "Wizard",
+    "description": "A chronomancer gains a reservoir of temporal energy to manipulate the time stream in a variety of ways listed below. This temporal pool has %1 points. This pool refreshes once per day when the chronomancer prepares his spells.|ChronomancerTemporalPool",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chronomancer ~ Temporal Pool"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wizard Class Features.ChronomancerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChronomancerTemporalPool|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "DESC",
+        "value": "A chronomancer gains a reservoir of temporal energy to manipulate the time stream in a variety of ways listed below. This temporal pool has %1 points. This pool refreshes once per day when the chronomancer prepares his spells.|ChronomancerTemporalPool"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChronomancerTemporalPool|max(1,WizardLVL/2+INT)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Temporal Pool"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|ChronomancerTemporalPool"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 322,
+    "record_key": "Chronomancer ~ Temporal Pool"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

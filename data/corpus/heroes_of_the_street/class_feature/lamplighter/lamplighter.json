@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Lamplighter ~ Lamplighter",
+    "name": "Lamplighter",
+    "class": "Investigator",
+    "description": "A lamplighter can take a move action to create a small flame that immediately ignites a lamp, torch, or similar flammable item he's holding.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lamplighter ~ Lamplighter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Features.LamplighterClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A lamplighter can take a move action to create a small flame that immediately ignites a lamp, torch, or similar flammable item he's holding."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 98,
+    "record_key": "Lamplighter ~ Lamplighter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

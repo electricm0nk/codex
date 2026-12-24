@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Spellblight ~ Harrow Vexed",
+    "name": "Harrow Vexed",
+    "class": "Spellblight",
+    "description": "Whenever a magic-user casts a spell, draw a harrow card. If the card is a true or partial match for the caster's alignment, the spell is cast at -2 caster levels (no added beneft for true matches). If the card is an opposite match for character's alignment, the spell is cast at +1 caster level. Otherwise, the spellblight has no effect. Restoration and lesser restoration cure this effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spellblight ~ Harrow Vexed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Afflictions"
+      },
+      {
+        "key": "TYPE",
+        "value": "MinorSpellblight.Spellblight.Curse.Affliction"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a magic-user casts a spell, draw a harrow card. If the card is a true or partial match for the caster's alignment, the spell is cast at -2 caster levels (no added beneft for true matches). If the card is an opposite match for character's alignment, the spell is cast at +1 caster level. Otherwise, the spellblight has no effect. Restoration and lesser restoration cure this effect."
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "!PRECHARACTERTYPE",
+        "value": "1,PC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 48,
+    "record_key": "Spellblight ~ Harrow Vexed"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

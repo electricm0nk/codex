@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Corpse Hunter ~ Incorporeal Armament",
+    "name": "Incorporeal Armament",
+    "class": "Monk",
+    "description": "A corpse hunter can channel his will into any weapon he wields, making it effective against incorporeal undead. A corpse hunter may imbue a single wielded weapon with the ghost touch special ability as a swift action, causing it to deal damage normally against incorporeal creatures. The corpse hunter may use this ability for %1 rounds per day; these rounds need not be consecutive. The corpse hunter can end this ability as a free action.|floor(RangerLVL/2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Corpse Hunter ~ Incorporeal Armament"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A corpse hunter can channel his will into any weapon he wields, making it effective against incorporeal undead. A corpse hunter may imbue a single wielded weapon with the ghost touch special ability as a swift action, causing it to deal damage normally against incorporeal creatures. The corpse hunter may use this ability for %1 rounds per day; these rounds need not be consecutive. The corpse hunter can end this ability as a free action.|floor(RangerLVL/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 59,
+    "record_key": "Corpse Hunter ~ Incorporeal Armament"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

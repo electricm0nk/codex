@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Helpful Homebrew ~ Intuitive Spell",
+    "name": "Intuitive Spell",
+    "class": "Helpful Homebrew",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Helpful Homebrew ~ Intuitive Spell"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HelpfulHomebrew.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "BrewkeeperLVL,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Intuitive Spell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_oa.lst",
+    "sha256": "4dde105d0f67489516120f9e543448e4299048f06731992e92a916e9aca75a0b",
+    "line": 6,
+    "record_key": "Helpful Homebrew ~ Intuitive Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

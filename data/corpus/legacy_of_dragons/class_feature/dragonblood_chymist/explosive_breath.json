@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Dragonblood Chymist ~ Explosive Breath",
+    "name": "Explosive Breath",
+    "class": "Alchemist",
+    "description": "A dragonblood chymist gains the ability to expel fire from his mouth in the same manner as a dragon. He gains the breath weapon bomb alchemist discovery but must apply this discovery to every bomb he creates.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragonblood Chymist ~ Explosive Breath"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.DragonbloodChymistClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A dragonblood chymist gains the ability to expel fire from his mouth in the same manner as a dragon. He gains the breath weapon bomb alchemist discovery but must apply this discovery to every bomb he creates."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Discovery ~ Breath Weapon Bomb"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 212,
+    "record_key": "Dragonblood Chymist ~ Explosive Breath"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

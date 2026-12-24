@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Firebrand ~ Big Boom!",
+    "name": "Big Boom!",
+    "class": "Gunslinger",
+    "description": "A firebrand can channel her explosive potential into a mighty blast. As a standard action, the firebrand shoots a 30-foot cone of fire from the barrel of her gun. The firebrand designates one creature in the squares affected by the cone to be the target and makes an attack roll with her firearm against that creature; on a hit, the target takes damage as if it were directly hit by both the firebrand's firearm and her bomb. Creatures in all other squares in the cone (as well as the target's square, if the gunslinger's attack missed) take splash damage as if they were in the area of the firebrand's bomb, with a Reflex saving throw for half damage(DC %1). Using this deed costs 2 grit points and expends one of the firebrand's daily uses of bombs (see the bombs ability on page 5), as well as the appropriate ammunition for the firearm attack; ammunition that does not require an attack roll cannot be used this way. When calculating the damage for a firebrand's Big Boom! ability, add any bonus damage to the attack once, rather than adding it to both the bomb damage and the firearm damage separately and gaining a double effect.|10+GunslingerLVL/2+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Firebrand ~ Big Boom!"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Gunslinger_Deed_LVL07"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gunslinger Class Features.FirebrandClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A firebrand can channel her explosive potential into a mighty blast. As a standard action, the firebrand shoots a 30-foot cone of fire from the barrel of her gun. The firebrand designates one creature in the squares affected by the cone to be the target and makes an attack roll with her firearm against that creature; on a hit, the target takes damage as if it were directly hit by both the firebrand's firearm and her bomb. Creatures in all other squares in the cone (as well as the target's square, if the gunslinger's attack missed) take splash damage as if they were in the area of the firebrand's bomb, with a Reflex saving throw for half damage(DC %1). Using this deed costs 2 grit points and expends one of the firebrand's daily uses of bombs (see the bombs ability on page 5), as well as the appropriate ammunition for the firearm attack; ammunition that does not require an attack roll cannot be used this way. When calculating the damage for a firebrand's Big Boom! ability, add any bonus damage to the attack once, rather than adding it to both the bomb damage and the firearm damage separately and gaining a double effect.|10+GunslingerLVL/2+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 117,
+    "record_key": "Firebrand ~ Big Boom!"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

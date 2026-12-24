@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Far Strike Monk ~ Invisible Blade",
+    "name": "Invisible Blade",
+    "class": "Monk",
+    "description": "At 3rd level, when a far strike monk uses the Stealth skill to maintain his obscured location after sniping, he takes a -10 penalty on his Stealth check instead of -20.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Far Strike Monk ~ Invisible Blade"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Monk Class Feature.SpecialQuality.Extraordinary.MonkStillMind"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level, when a far strike monk uses the Stealth skill to maintain his obscured location after sniping, he takes a -10 penalty on his Stealth check instead of -20."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+    "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+    "line": 66,
+    "record_key": "Far Strike Monk ~ Invisible Blade"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

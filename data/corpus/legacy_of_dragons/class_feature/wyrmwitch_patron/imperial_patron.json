@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wyrmwitch Patron ~ Imperial",
+    "name": "Imperial Patron",
+    "class": "Wyrmwitch Patron",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wyrmwitch Patron ~ Imperial"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WyrmwitchPatron.SpecialQuality"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=1|Endure Elements|PREVARGTEQ:WitchPatronLVL,2"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=2|Gust of Wind|PREVARGTEQ:WitchPatronLVL,4"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=3|Hydraulic Torrent|PREVARGTEQ:WitchPatronLVL,6"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=4|Obsidian Flow|PREVARGTEQ:WitchPatronLVL,8"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=5|Fickle Winds|PREVARGTEQ:WitchPatronLVL,10"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=6|Move Earth|PREVARGTEQ:WitchPatronLVL,12"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=7|Reverse Gravity|PREVARGTEQ:WitchPatronLVL,14"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=8|Wall of Lava|PREVARGTEQ:WitchPatronLVL,16"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=9|World Wave|PREVARGTEQ:WitchPatronLVL,18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 371,
+    "record_key": "Wyrmwitch Patron ~ Imperial"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

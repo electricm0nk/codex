@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Saga (Saga of the Witch Queen)",
+    "category": "Saga",
+    "name": "Saga (Saga of the Witch Queen)",
+    "description": "You learn the Saga of the Witch Queen",
+    "prerequisites": [
+      "PREVARGTEQ:MasterpieceLVL,1",
+      "PRESKILL:1,Knowledge (history)=7",
+      "PRESKILL:1,Perform (Oratory)=15,Perform (Sing)=15",
+      "PRETEXT:Knowledge (history) 7 ranks, Perform (oratory) or Perform (sing) 15 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 56,
+    "record_key": "Saga (Saga of the Witch Queen)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

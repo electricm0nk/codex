@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Eidolon Companion Progression ~ Standard",
+    "name": "Eidolon Companion Progression ~ Standard",
+    "class": "Eidolon Companion Progression",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "IsWildCallerEidolon|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Eidolon ~ Wild Caller|PREVAREQ:IsWildCallerEidolon,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|IsWildCallerEidolon|mastervar(\"IsWildCallerEidolon\")"
+      },
+      {
+        "key": "DEFINE",
+        "value": "IsWildCallerEidolon|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Eidolon ~ Wild Caller|PREVAREQ:IsWildCallerEidolon,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|IsWildCallerEidolon|mastervar(\"IsWildCallerEidolon\")"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 124,
+    "record_key": "Eidolon Companion Progression ~ Standard"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

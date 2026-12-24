@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Thundercaller ~ Incite Rage",
+    "name": "Incite Rage",
+    "class": "Thundercaller",
+    "description": "At 6th level, a Thundercaller can induce a furious rage in one creature within 30 feet. This effect functions as a rage spell that lasts as long as the target can hear the bard's performance; however, unwilling creatures can be affected if they fail a Will save DC %1 (DC 10 + 1/2 the bard's level + the bard's Cha modifier). Success renders the target immune to this power for 24 hours. The bard cannot target himself with this ability. If the target has the rage class feature, it can instead immediately rage and stay in this rage without consuming rounds of rage per day as long as the bard continues performing. This mind-affecting effect requires audible components. This performance replaces suggestion.|10+CHA+(BardLVL/2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Thundercaller ~ Incite Rage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BardClassFeatures.SpecialQuality.Supernatural.BardSuggestion.BardMassSuggestion"
+      },
+      {
+        "key": "DESC",
+        "value": "At 6th level, a Thundercaller can induce a furious rage in one creature within 30 feet. This effect functions as a rage spell that lasts as long as the target can hear the bard's performance; however, unwilling creatures can be affected if they fail a Will save DC %1 (DC 10 + 1/2 the bard's level + the bard's Cha modifier). Success renders the target immune to this power for 24 hours. The bard cannot target himself with this ability. If the target has the rage class feature, it can instead immediately rage and stay in this rage without consuming rounds of rage per day as long as the bard continues performing. This mind-affecting effect requires audible components. This performance replaces suggestion.|10+CHA+(BardLVL/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_abilities_class.lst",
+    "sha256": "297886494de334763fd7e7cbbcc8a335a7ae40023e29929c86fed0d355563dd5",
+    "line": 13,
+    "record_key": "Thundercaller ~ Incite Rage"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

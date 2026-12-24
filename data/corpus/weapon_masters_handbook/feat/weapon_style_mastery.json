@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Weapon Style Mastery",
+    "category": "Style",
+    "name": "Weapon Style Mastery",
+    "description": "You can combine multiple fighting styles together. Choose one weapon style (a style feat that lists Weapon Focus as a prerequisite) that you have. You can have the chosen style and a second style active at once. Starting a stance provided by a style feat is still a swift action, but you can assume both the chosen weapon style's stance and another style's stance simultaneously using this action. This ability doesn't stack with other abilities that allow you to have multiple styles active at the same time. Normal: You can have only one style active at once.",
+    "prerequisites": [
+      "PREMULT:2,[PREABILITY:2,CATEGORY=FEAT,TYPE=Style],[PREABILITY:1,CATEGORY=Special Ability,TYPE=WeaponTraining]",
+      "PRETEXT:Prerequisites: Any two style feats from different styles, base attack bonus +6, weapon training class feature with a melee weapon.",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 86,
+    "record_key": "Weapon Style Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

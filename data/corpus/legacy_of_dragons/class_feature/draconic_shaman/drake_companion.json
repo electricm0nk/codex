@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Draconic Shaman ~ Drake Companion",
+    "name": "Drake Companion",
+    "class": "Draconic Shaman",
+    "description": "A draconic shaman gains a drake companion instead of a spirit animal, and she communes with the drake to prepare her spells just as other shamans commune with their spirit animals. She doesn't gain a primary spirit, but she still gains wandering spirit at 4th level. She must select all her hexes (other than her wandering hexes) from the list of shaman hexes, and she can't select the witch hex shaman hex. She doesn't gain spirit magic slots until 4th level when she gains her wandering spirit. Any ability granted by a wandering spirit that would normally affect a spirit animal (such as nature's true spirit ability) has no effect for a draconic shaman.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Draconic Shaman ~ Drake Companion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeCompanionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeCompanionChargeLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeCompanionChargeLVL_Shaman|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A draconic shaman gains a drake companion instead of a spirit animal, and she communes with the drake to prepare her spells just as other shamans commune with their spirit animals. She doesn't gain a primary spirit, but she still gains wandering spirit at 4th level. She must select all her hexes (other than her wandering hexes) from the list of shaman hexes, and she can't select the witch hex shaman hex. She doesn't gain spirit magic slots until 4th level when she gains her wandering spirit. Any ability granted by a wandering spirit that would normally affect a spirit animal (such as nature's true spirit ability) has no effect for a draconic shaman."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Companion ~ Drake Companion"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DrakeCompanionChargeLVL|DrakeCompanionChargeLVL_Shaman"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DrakeCompanionChargeLVL_Shaman|ShamanLVL"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Drake Companion|RACESUBTYPE=DrakeCompanionBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 347,
+    "record_key": "Draconic Shaman ~ Drake Companion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

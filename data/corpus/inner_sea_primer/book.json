@@ -12,55 +12,19 @@
       "pcgen": 53
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "inner_sea_primer:class_feature:default",
-          "inner_sea_primer:class_feature:fighter_aldori_swordlord_counterattack",
-          "inner_sea_primer:class_feature:fighter_aldori_swordlord_defensive_parry",
-          "inner_sea_primer:class_feature:fighter_aldori_swordlord_disarming_strike",
-          "inner_sea_primer:class_feature:fighter_aldori_swordlord_steel_net",
-          "inner_sea_primer:class_feature:fighter_archetype_aldori_swordlord",
-          "inner_sea_primer:class_feature:fighter_archetype_dawnflower_dervish",
-          "inner_sea_primer:class_feature:fighter_archetype_rondelero_duelist",
-          "inner_sea_primer:class_feature:fighter_dawnflower_dervish_burst_of_speed",
-          "inner_sea_primer:class_feature:fighter_dawnflower_dervish_desert_stride",
-          "inner_sea_primer:class_feature:fighter_dawnflower_dervish_lightning_strike",
-          "inner_sea_primer:class_feature:fighter_dawnflower_dervish_rapid_attack",
-          "inner_sea_primer:class_feature:fighter_rondelero_duelist_armor_training",
-          "inner_sea_primer:class_feature:fighter_rondelero_duelist_buckler_bash",
-          "inner_sea_primer:class_feature:fighter_rondelero_duelist_buckler_catch",
-          "inner_sea_primer:class_feature:fighter_rondelero_duelist_chopping_blow",
-          "inner_sea_primer:class_feature:fighter_rondelero_duelist_strong_swing",
-          "inner_sea_primer:class_feature:focused_arcane_school_arcanamirium_crafter",
-          "inner_sea_primer:class_feature:focused_arcane_school_infernal_binder",
-          "inner_sea_primer:class_feature:focused_arcane_school_mage_of_the_veil",
-          "inner_sea_primer:class_feature:wizard_arcanamirium_crafter_metacharge",
-          "inner_sea_primer:class_feature:wizard_archetype_arcanamirium_crafter",
-          "inner_sea_primer:class_feature:wizard_archetype_egorian_academy_infernal_binder",
-          "inner_sea_primer:class_feature:wizard_archetype_mage_of_the_veil",
-          "inner_sea_primer:class_feature:wizard_egorian_academy_infernal_binder_assume_control",
-          "inner_sea_primer:class_feature:wizard_egorian_academy_infernal_binder_imp_familiar",
-          "inner_sea_primer:class_feature:wizard_egorian_academy_infernal_binder_planar_knowledge",
-          "inner_sea_primer:class_feature:wizard_mage_of_the_veil_face_in_the_crowd",
-          "inner_sea_primer:class_feature:wizard_mage_of_the_veil_master_of_the_veil"
-        ]
-      },
+      "excluded": {},
       "files": [
         "isp_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 29,
       "pcgen": 29
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "inner_sea_primer:equipment:shieldbash_buckler"
-        ]
-      },
+      "excluded": {},
       "files": [
         "isp_equip_arms_and_armor.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "language": {
@@ -99,8 +63,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 195,
-    "records_redacted": 173,
+    "records_processed": 225,
+    "records_redacted": 184,
     "third_party_copyright_lines": [
       3
     ]
@@ -130,6 +94,38 @@
         "file": "isp_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 87,
+        "code": "ISP"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 97
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 97
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 97
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 97,
+        "code": "ISP"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 97
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 93
@@ -138,16 +134,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id inner_sea_primer --pcgen-path pathfinder/paizo/player_companion/inner_sea_primer (after the join's generators), then check",
-      "what": "class_feature: 29 unit(s) not made in the lane",
-      "where": "data/corpus/inner_sea_primer/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id inner_sea_primer --pcgen-path pathfinder/paizo/player_companion/inner_sea_primer (after the join's generators), then check",
-      "what": "equipment: 1 unit(s) not made in the lane",
-      "where": "data/corpus/inner_sea_primer/equipment/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/inner_sea_primer\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

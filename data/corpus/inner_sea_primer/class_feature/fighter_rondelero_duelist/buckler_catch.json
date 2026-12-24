@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Fighter Rondelero Duelist ~ Buckler Catch",
+    "name": "Buckler Catch",
+    "class": "Fighter Rondelero Duelist",
+    "description": "You can catch you opponent's weapon between your buckler and your forearm, effectively wedging the hafts of polearms and hammers or the flats of blades. This functions as a disarm combat maneuver, and you gain a +4 bonus on the roll. If your attack fails by 10 or more, you suffer a -2 penalty to your AC until the start of your next turn.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fighter Rondelero Duelist ~ Buckler Catch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.FighterArmorTraining1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can catch you opponent's weapon between your buckler and your forearm, effectively wedging the hafts of polearms and hammers or the flats of blades. This functions as a disarm combat maneuver, and you gain a +4 bonus on the roll. If your attack fails by 10 or more, you suffer a -2 penalty to your AC until the start of your next turn."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+    "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+    "line": 28,
+    "record_key": "Fighter Rondelero Duelist ~ Buckler Catch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

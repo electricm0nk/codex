@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:05:01Z",
+  "data": {
+    "ability_keys": [
+      "familiar_folio:monster_ability:petrifern_petrify",
+      "familiar_folio:monster_ability:petrifern_toxic_secretion"
+    ],
+    "challenge_rating": "1/6",
+    "corpus_key": "Petrifern",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "familiar_folio:monster:petrifern",
+    "monster_class": "Plant:1",
+    "name": "Petrifern",
+    "natural_attacks": [],
+    "race_subtype": null,
+    "race_type": "Plant",
+    "size": "D",
+    "source_page": "p.31",
+    "speeds": [
+      {
+        "feet": 20,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": -8
+      },
+      {
+        "ability": "DEX",
+        "amount": -2
+      },
+      {
+        "ability": "CON",
+        "amount": 2
+      },
+      {
+        "ability": "WIS",
+        "amount": -4
+      },
+      {
+        "ability": "CHA",
+        "amount": -2
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_races.lst",
+    "sha256": "2620ac77fb54b70a342b027f65891fd984e57f42e17848290d7512d598ecc4af",
+    "line": 15,
+    "record_key": "Petrifern"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

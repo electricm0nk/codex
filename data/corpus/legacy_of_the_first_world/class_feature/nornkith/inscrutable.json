@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Nornkith ~ Inscrutable",
+    "name": "Inscrutable",
+    "class": "Monk",
+    "description": "The nornkith is protected by a constant mind blank effect with a caster level equal to her monk level. The nornkith can suppress or resume this protection as a standard action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nornkith ~ Inscrutable"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Features.NornkithClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "The nornkith is protected by a constant mind blank effect with a caster level equal to her monk level. The nornkith can suppress or resume this protection as a standard action."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 178,
+    "record_key": "Nornkith ~ Inscrutable"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

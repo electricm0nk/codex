@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_legacy_of_the_first_world_lotfw_abilities_class_lst_72)",
+    "name": "Codex-Named Unit (class_feature_legacy_of_the_first_world_lotfw_abilities_class_lst_72)",
+    "class": null,
+    "description": "Your expressive dance makes your allies much more limber. When you complete this performance, choose one target per bard level to gain the benefits of this masterpiece. An affected creature can move through areas at least half its width with no penalty for squeezing, and can move through a space at least one-quarter its width using the normal penalties for squeezing. This is a polymorph effect.  Use: 1 round of bardic performance per minute of the effect's duration.  Action: 1 minute.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_legacy_of_the_first_world_lotfw_abilities_class_lst_72)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.Codex-Named Unit (class_feature_legacy_of_the_first_world_lotfw_abilities_class_lst_72)"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "Your expressive dance makes your allies much more limber."
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 72,
+    "record_key": "Codex-Named Unit (class_feature_legacy_of_the_first_world_lotfw_abilities_class_lst_72)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "legacy_of_the_first_world:lotfw_abilities_class.lst:72"
+  }
+}

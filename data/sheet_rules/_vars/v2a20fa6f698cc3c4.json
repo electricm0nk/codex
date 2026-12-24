@@ -1,0 +1,1 @@
+{"var":"v2a20fa6f698cc3c4","label":"Dragon Mysteries Breath Weapon Dice","declared_by":["legacy_of_dragons:class_feature:dragon_mystery_breath_weapon"],"contributions":[{"rule_id":"legacy_of_dragons:class_feature:dragon_mystery_breath_weapon","expr":{"Min":[{"Const":1},{"Div":[{"Var":"v6d748c75963035d8"},{"Const":2}]}]},"when":"Always"}],"provenance":{}}

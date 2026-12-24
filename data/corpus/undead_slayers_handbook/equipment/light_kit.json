@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 170.0,
+    "description": "This small kit contains an ioun torch, flash powder, a pair of sunrods, four torches, and six tindertwigs",
+    "key": "Light Kit",
+    "name": "Light Kit",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Kit"
+      },
+      {
+        "key": "COST",
+        "value": "170"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "SPROP",
+        "value": "This small kit contains an ioun torch, flash powder, a pair of sunrods, four torches, and six tindertwigs"
+      }
+    ],
+    "weight_lbs": 6.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 19,
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_equip_general.lst",
+    "record_key": "Light Kit",
+    "sha256": "d73384e8548168ceffd65276b5f594333cf4bb9970d45e16a158f7080f01c346"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

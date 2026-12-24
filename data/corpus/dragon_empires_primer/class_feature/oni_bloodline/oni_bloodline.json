@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Oni Bloodline",
+    "name": "Oni Bloodline",
+    "class": "Sorcerer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Sorcerer Bloodline"
+      },
+      {
+        "key": "TYPE",
+        "value": "SorcererBloodlineChoice"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Oni Bloodline ~ Feat Tracker"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sorcerer Bloodline ~ Oni"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Sorcerer Bloodline Feat|BloodlineFeatCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Oni_BloodlineLVL|BloodlineLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Oni_BloodlineProgressionLVL|BloodlineProgressionLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Oni_BloodlineArcana1|if(Sorcerer_CF_BloodlineArcana==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Oni_BloodlineSpells1|if(Sorcerer_CF_BloodlineSpells==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Oni_BloodlineClassSkill1|if(Sorcerer_CF_BloodlineClassSkill==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Oni_BloodlinePowers|if(Sorcerer_CF_BloodlinePowers==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Oni_BloodlinePower1|if(Sorcerer_CF_BloodlinePower1==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Oni_BloodlinePower3|if((Sorcerer_CF_BloodlinePower3==0&&Sorcerer_Oni_BloodlineProgressionLVL>=3),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Oni_BloodlinePower9|if((Sorcerer_CF_BloodlinePower9==0&&Sorcerer_Oni_BloodlineProgressionLVL>=9),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Oni_BloodlinePower15|if((Sorcerer_CF_BloodlinePower15==0&&Sorcerer_Oni_BloodlineProgressionLVL>=15),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Oni_BloodlinePower20|if((Sorcerer_CF_BloodlinePower20==0&&Sorcerer_Oni_BloodlineProgressionLVL>=20),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Oni_BloodlinePower1Times|BloodlinePowerTimes+BloodlinePower1TimesBonus|TYPE=Base"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 86,
+    "record_key": "Oni Bloodline"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

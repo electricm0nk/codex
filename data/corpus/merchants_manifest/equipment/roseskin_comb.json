@@ -1,0 +1,84 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 37000.0,
+    "description": "A green copper comb holds this pink-hued alabaster headpiece in its wearer's hair, subtly infusing her skin with strength. In addition to providing an air of loveliness to its wearer, a roseskin comb grants a +2 enhancement bonus to its wearer's natural armor. In addition, three times per day as a standard action, the wearer of a roseskin comb can command barbs to protrude from her skin, as per thornbody, for 7 rounds.",
+    "key": "Roseskin Comb",
+    "name": "Roseskin Comb",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "2",
+          "TYPE=NaturalArmorEnhancement"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Head"
+      },
+      {
+        "key": "COST",
+        "value": "37000"
+      },
+      {
+        "key": "WT",
+        "value": ".5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Uses per Day / 3|CHARGES[3]"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|moderate transmutation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|7th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|head"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|18,500 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, barkskin, thorn body"
+      },
+      {
+        "key": "DESC",
+        "value": "A green copper comb holds this pink-hued alabaster headpiece in its wearer's hair, subtly infusing her skin with strength. In addition to providing an air of loveliness to its wearer, a roseskin comb grants a +2 enhancement bonus to its wearer's natural armor. In addition, three times per day as a standard action, the wearer of a roseskin comb can command barbs to protrude from her skin, as per thornbody, for 7 rounds. "
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 20,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Roseskin Comb",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

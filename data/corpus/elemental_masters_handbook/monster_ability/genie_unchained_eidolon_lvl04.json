@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:59Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Genie ~ Unchained Eidolon LVL04",
+    "delivery": null,
+    "description": "At 4th level, genie eidolons gain the ability to grow in size twice per day as a full-round action. This grants them the large evolution for 1 round per Hit Die they have, increases the size of their equipment for the duration, and does not stack with other size-changing effects. Genie eidolons who later purchase the large evolution lose this ability, but they add 1 point to their evolution pools.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "elemental_masters_handbook:monster_ability:genie_unchained_eidolon_lvl04",
+    "name": "Eidolon Progession Lv.4",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "GenieLVL4"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/support/emh_abilities_race_pu.lst",
+    "sha256": "f257340b4cc55d59766a9c3e17e0e3505a29875673d221c4a174e14adcd48a3b",
+    "line": 15,
+    "record_key": "Genie ~ Unchained Eidolon LVL04"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard"
+  ]
+}

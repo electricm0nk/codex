@@ -1,0 +1,83 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Ancestral Harbinger ~ Spirit Servants",
+    "name": "Spirit Servants",
+    "class": "Bloodrager",
+    "description": "An ancestral harbinger adds Summon Monster I and Summon Monster II|PRECLASS:1,Bloodrager=8|!PRECLASS:1,Bloodrager=11 , Summon Monster II, and Summon Monster III|PRECLASS:1,Bloodrager=11|!PRECLASS:1,Bloodrager=14 , Summon Monster II, Summon Monster III, and Summon Monster IV|PRECLASS:1,Bloodrager=14 to her class spell list and gains it as a bonus spell known. These spells can be used only to summon types of monsters with strong ties to the ancestral harbinger's family history, ranging from clan totems to monsters of the same type as those famously killed by her forebears. For each of these spells, the ancestral harbinger selects %1 monsters she can summon to represent these spirits. These monsters are selected from the options on the summon monster creature list or the expanded summoning list that are appropriate for the spell level. At 7th level and every 2 bloodrager levels thereafter, the ancestral harbinger can swap one selected monster from one of these spells for a new monster from the same level's summoning lists. The ancestral harbinger has a mystic tie to the spirit servants summoned with this ability. When the ancestral harbinger is in a bloodrage, all of her spirit servants gain a +%2 morale bonus to AC and on attack rolls, damage rolls, and saving throws. The spirit servants also gain %2 temporary hit points per Hit Die. The morale bonus and temporary hit points last until the bloodrage ends.|max(1,CHA)|2+(BloodragerLVL>=11)+(BloodragerLVL>=20)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ancestral Harbinger ~ Spirit Servants"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Features.AncestralHarbingerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "An ancestral harbinger adds Summon Monster I"
+      },
+      {
+        "key": "DESC",
+        "value": " and Summon Monster II|PRECLASS:1,Bloodrager=8|!PRECLASS:1,Bloodrager=11"
+      },
+      {
+        "key": "DESC",
+        "value": ", Summon Monster II, and Summon Monster III|PRECLASS:1,Bloodrager=11|!PRECLASS:1,Bloodrager=14"
+      },
+      {
+        "key": "DESC",
+        "value": ", Summon Monster II, Summon Monster III, and Summon Monster IV|PRECLASS:1,Bloodrager=14"
+      },
+      {
+        "key": "DESC",
+        "value": " to her class spell list and gains it as a bonus spell known. These spells can be used only to summon types of monsters with strong ties to the ancestral harbinger's family history, ranging from clan totems to monsters of the same type as those famously killed by her forebears. For each of these spells, the ancestral harbinger selects %1 monsters she can summon to represent these spirits. These monsters are selected from the options on the summon monster creature list or the expanded summoning list that are appropriate for the spell level. At 7th level and every 2 bloodrager levels thereafter, the ancestral harbinger can swap one selected monster from one of these spells for a new monster from the same level's summoning lists. The ancestral harbinger has a mystic tie to the spirit servants summoned with this ability. When the ancestral harbinger is in a bloodrage, all of her spirit servants gain a +%2 morale bonus to AC and on attack rolls, damage rolls, and saving throws. The spirit servants also gain %2 temporary hit points per Hit Die. The morale bonus and temporary hit points last until the bloodrage ends.|max(1,CHA)|2+(BloodragerLVL>=11)+(BloodragerLVL>=20)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Bloodrager=1|Summon Monster I|PREVARGTEQ:BloodlineCasterLVL,5"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Bloodrager=2|Summon Monster II|PREVARGTEQ:BloodlineCasterLVL,8"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Bloodrager=3|Summon Monster III|PREVARGTEQ:BloodlineCasterLVL,11"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Bloodrager=4|Summon Monster IV|PREVARGTEQ:BloodlineCasterLVL,14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+    "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+    "line": 20,
+    "record_key": "Ancestral Harbinger ~ Spirit Servants"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

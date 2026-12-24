@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Badlands Domain ~ Badlands Spirit",
+    "name": "Badlands Spirit",
+    "class": "Cleric",
+    "description": "Whenever you use wild shape to take on the form of an earth elemental, you also gain the following spell-like",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Badlands Domain ~ Badlands Spirit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.DomainPower.Badlands Domain"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Geyser|PREVARGTEQ:DomainBadlandsLVL,8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Sirocco|PREVARGTEQ:DomainBadlandsLVL,12"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Scouring Winds|PREVARGTEQ:DomainBadlandsLVL,15"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you use wild shape to take on the form of an earth elemental, you also gain the following spell-like"
+      },
+      {
+        "key": "DESC",
+        "value": " ability: Geyser. This spell-like ability is usable once per day.|PREVARLT:DomainBadlandsLVL,12"
+      },
+      {
+        "key": "DESC",
+        "value": " abilities: Geyser and Sirocco. Each spell-like ability is usable once per day.|PREVARGTEQ:DomainBadlandsLVL,12|PREVARLT:DomainBadlandsLVL,15"
+      },
+      {
+        "key": "DESC",
+        "value": " abilities: Geyser, Sirocco, Scouring Winds. Each spell-like ability is usable once per day.|PREVARGTEQ:DomainBadlandsLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 53,
+    "record_key": "Badlands Domain ~ Badlands Spirit"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

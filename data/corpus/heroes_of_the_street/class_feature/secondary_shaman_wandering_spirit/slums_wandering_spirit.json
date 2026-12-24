@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Secondary Shaman Wandering Spirit ~ Slums",
+    "name": "Slums (Wandering Spirit)",
+    "class": "Secondary Shaman Wandering Spirit",
+    "description": "Spirit Magic Spells: Charm person (1st), summon swarm (2nd), hold person (3rd), confusion (4th), wall of stone (5th), mislead (6th), mass hold person (7th), maze (8th), imprisonment (9th).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Secondary Shaman Wandering Spirit ~ Slums"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SecondaryShamanWanderingSpirit.SpecialQuality"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Shaman Wandering Spirit ~ Slums"
+      },
+      {
+        "key": "DESC",
+        "value": "Spirit Magic Spells: Charm person (1st), summon swarm (2nd), hold person (3rd), confusion (4th), wall of stone (5th), mislead (6th), mass hold person (7th), maze (8th), imprisonment (9th)."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Slums Spirit ~ Doors to Everywhere|PREVARGTEQ:ShamanWanderingSpiritBonus,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Slums Spirit ~ City's Shroud|PREVARGTEQ:ShamanWanderingSpiritGreater,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Slums Spirit ~ Paragon of the City|PREVARGTEQ:ShamanWanderingSpiritTrue,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Shaman Slums Wandering Hex|ShamanWanderingHexUses"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 172,
+    "record_key": "Secondary Shaman Wandering Spirit ~ Slums"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

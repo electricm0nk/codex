@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Wyvern Sting",
+    "category": "General",
+    "name": "Wyvern Sting",
+    "description": "You can use your whip like a wyvern's sting, forcing foes to give it their undivided attention. While using Wyvern Fury Style, if you successfully attack a foe with a whip or scorpion whip, as a swift action you can choose one ally. Until the beginning of your next turn, that ally can leave spaces threatened by that foe without provoking an attack of opportunity from the foe.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Flurry of Blows,Brawler ~ Brawler's Flurry",
+      "PREABILITY:1,CATEGORY=FEAT,Wyvern Fury Style",
+      "PRESKILL:1,Acrobatics=6",
+      "PRETEXT:Exotic Weapon Proficiency (whip), Wyvern Fury Style, Acrobatics 6 ranks, brawler's flurry class feature or flurry of blows class feature.",
+      "PREWEAPONPROF:1,Whip"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst",
+    "sha256": "fa75872701a7bce55e74407b9bca5440cf8e426e07a22ae35b20a1f86f690a30",
+    "line": 26,
+    "record_key": "Wyvern Sting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

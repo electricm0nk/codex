@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Brightness Seeker ~ Common Ground",
+    "name": "Common Ground",
+    "class": "Brightness Seeker",
+    "description": "At 3rd level, Brightness Seekers discover ways to make natural creatures accept them as kindred spirits. They gain the wild empathy ability; to use this ability they roll 1d20 and add their class level and Charisma bonus. This ability stacks with class levels from classes that also provide wild empathy.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Brightness Seeker ~ Common Ground"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Brightness Seeker Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level, Brightness Seekers discover ways to make natural creatures accept them as kindred spirits. They gain the wild empathy ability; to use this ability they roll 1d20 and add their class level and Charisma bonus. This ability stacks with class levels from classes that also provide wild empathy."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elves_of_golarion/eog_abilities_class.lst",
+    "sha256": "a7d4091c0ede011027cf1943d9c3a1fb7ac7473752fb8c47156af56ed4b8e736",
+    "line": 9,
+    "record_key": "Brightness Seeker ~ Common Ground"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

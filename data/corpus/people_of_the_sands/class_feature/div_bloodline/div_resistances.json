@@ -1,0 +1,89 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Div Bloodline ~ Div Resistances",
+    "name": "Div Resistances",
+    "class": "Sorcerer",
+    "description": "You gain fire resistance %1 and a +%2 bonus on saving throws against poison.|Sorcerer_DivDivResistances_ResistanceBonus|Sorcerer_DivDivResistances_SaveBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Div Bloodline ~ Div Resistances"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Div Bloodline ~ Power LVL 03.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Div"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Div_BloodlineProgressionLVL,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Div_BloodlinePower3LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_DivDivResistances_ResistanceBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_DivDivResistances_SaveBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain fire resistance %1 and a +%2 bonus on saving throws against poison.|Sorcerer_DivDivResistances_ResistanceBonus|Sorcerer_DivDivResistances_SaveBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_DivDivResistances_ResistanceBonus|min(floor((Sorcerer_Div_BloodlinePower3LVL+3)/6),2)*5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_DivDivResistances_SaveBonus|min(floor((Sorcerer_Div_BloodlinePower3LVL+3)/6),2)*2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireResistanceBonus|Sorcerer_DivDivResistances_ResistanceBonus|TYPE=Resistance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 vs. poison|Sorcerer_DivDivResistances_SaveBonus|!PREABILITY:1,CATEGORY=Special Ability,Immunity to Poison"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|DivBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 89,
+    "record_key": "Div Bloodline ~ Div Resistances"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

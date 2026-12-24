@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Firebrand ~ Dragon Fire",
+    "name": "Dragon Fire",
+    "class": "Gunslinger",
+    "description": "A firebrand is a master of the volatile substance known as dragon's breath. As a swift action, the firebrand can spend 1 grit point to add her Charisma modifier to the DCs of all dragon's breath cartridges (Ultimate Equipment 42) she fires until the end of her turn. Her attacks with dragon's breath cartridges misfire only if a 1 is rolled on two or more of the damage dice.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Firebrand ~ Dragon Fire"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Gunslinger_Deed_LVL01"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gunslinger Class Features.FirebrandClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A firebrand is a master of the volatile substance known as dragon's breath. As a swift action, the firebrand can spend 1 grit point to add her Charisma modifier to the DCs of all dragon's breath cartridges (Ultimate Equipment 42) she fires until the end of her turn. Her attacks with dragon's breath cartridges misfire only if a 1 is rolled on two or more of the damage dice."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 116,
+    "record_key": "Firebrand ~ Dragon Fire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

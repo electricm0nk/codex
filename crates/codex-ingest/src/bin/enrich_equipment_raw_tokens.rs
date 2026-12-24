@@ -625,7 +625,6 @@ fn main() {
         "ironfang_invasion_ap117",
         "ironfang_invasion_ap118",
         "shattered_star_ap61",
-        "shattered_star_shattered_star_players_guide",
         "skull_and_shackles_ap55",
         "wrath_of_the_righteous_ap73",
         "dragonslayers_handbook",

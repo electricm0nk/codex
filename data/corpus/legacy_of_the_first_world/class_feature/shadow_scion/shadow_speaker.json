@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Shadow Scion ~ Shadow Speaker",
+    "name": "Shadow Speaker",
+    "class": "Rogue",
+    "description": "A shadow scion can spend 1 minute meditating within a patch of dim light or darkness; at the end of the time, she can draw information from the shadows. This functions as commune with nature, except that it functions in any terrain to a radius of %1 feet, and it cannot reveal information about any object or subject that is not currently in dim light or darkness. The shadow scion can use this ability|100*RogueLVL once|!PRECLASS:1,Rogue=19 twice|PRECLASS:1,Rogue=19 per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadow Scion ~ Shadow Speaker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rogue Class Features.ShadowScionClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "A shadow scion can spend 1 minute meditating within a patch of dim light or darkness; at the end of the time, she can draw information from the shadows. This functions as commune with nature, except that it functions in any terrain to a radius of %1 feet, and it cannot reveal information about any object or subject that is not currently in dim light or darkness. The shadow scion can use this ability|100*RogueLVL"
+      },
+      {
+        "key": "DESC",
+        "value": "once|!PRECLASS:1,Rogue=19"
+      },
+      {
+        "key": "DESC",
+        "value": "twice|PRECLASS:1,Rogue=19"
+      },
+      {
+        "key": "DESC",
+        "value": "per day."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 213,
+    "record_key": "Shadow Scion ~ Shadow Speaker"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

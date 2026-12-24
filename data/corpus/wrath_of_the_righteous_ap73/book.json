@@ -14,29 +14,20 @@
     "equipment": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "wrath_of_the_righteous_ap73:equipment:bilious_bottle",
-          "wrath_of_the_righteous_ap73:equipment:brazen_head",
-          "wrath_of_the_righteous_ap73:equipment:radiance",
-          "wrath_of_the_righteous_ap73:equipment:ranseur_of_the_gargoyle",
-          "wrath_of_the_righteous_ap73:equipment:terendelev_s_scale",
-          "wrath_of_the_righteous_ap73:equipment:terendelev_s_scale_cloudwalking",
-          "wrath_of_the_righteous_ap73:equipment:terendelev_s_scale_disguise",
-          "wrath_of_the_righteous_ap73:equipment:terendelev_s_scale_resistance",
-          "wrath_of_the_righteous_ap73:equipment:terendelev_s_scale_sacred_weaponry",
-          "wrath_of_the_righteous_ap73:equipment:wardstone_shard"
+          "wrath_of_the_righteous_ap73:equipment:terendelev_s_scale"
         ]
       },
       "files": [
         "ap73_equip.lst"
       ],
-      "held": 0,
+      "held": 9,
       "pcgen": 10
     }
   },
   "license": {
     "copyright_lines": 12,
     "isogl": true,
-    "records_processed": 4,
+    "records_processed": 13,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3,
@@ -83,6 +74,38 @@
         "date": "2013-09"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 69,
+        "code": "AP73"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 79
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 79
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 79
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 79,
+        "code": "AP73"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 79
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 75
@@ -93,7 +116,7 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id wrath_of_the_righteous_ap73 --pcgen-path pathfinder/paizo/adventure_path/wrath_of_the_righteous/ap73 (after the join's generators), then check",
-      "what": "equipment: 10 unit(s) not made in the lane",
+      "what": "equipment: 1 unit(s) not made in the lane",
       "where": "data/corpus/wrath_of_the_righteous_ap73/equipment/"
     },
     {

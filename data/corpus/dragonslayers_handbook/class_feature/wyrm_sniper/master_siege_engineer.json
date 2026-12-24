@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wyrm Sniper ~ Master Siege Engineer",
+    "name": "Master Siege Engineer",
+    "class": "Gunslinger",
+    "description": "A wyrm sniper may select the Master Siege Engineer combat feat as her bonus feat, even if she does not meet the feat's prerequisites.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wyrm Sniper ~ Master Siege Engineer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wyrm Sniper Class Feature.Gunslinger Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "QUALIFY",
+        "value": "ABILITY=FEAT|Master Siege Engineer"
+      },
+      {
+        "key": "DESC",
+        "value": "A wyrm sniper may select the Master Siege Engineer combat feat as her bonus feat, even if she does not meet the feat's prerequisites."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_abilities_class.lst",
+    "sha256": "4b5cd150429a76968d453ae2cc570c187ea47f5b00c33b26f2af530f791eaf07",
+    "line": 21,
+    "record_key": "Wyrm Sniper ~ Master Siege Engineer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

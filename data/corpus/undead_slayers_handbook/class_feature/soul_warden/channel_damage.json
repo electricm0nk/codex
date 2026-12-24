@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Soul Warden ~ Channel Damage",
+    "name": "Channel Damage",
+    "class": "Soul Warden",
+    "description": "A soul warden gains the power to harm undead with positive energy. This ability functions exactly like a cleric's ability to channel positive energy to deal damage to undead (but not to heal living creatures), and counts as channel energy for the purposes of qualifying for feats or determining effects that rely on channel energy. A soul warden uses his class level as his effective cleric level when channeling damage. He can channel damage %1 times per day. Soul warden levels stack with levels in any class that grants channel energy for the purpose of determining the number of damage dice his channel energy ability deals to undead (if any).|SoulWardenChannelDamageTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Soul Warden ~ Channel Damage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Soul Warden Class Features.ClassFeatures.SpecialQuality.Channel Energy.Channel Positive Energy.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SoulWardenChannelDamageDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SoulWardenChannelDamageTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SoulWardenChannelDamageDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A soul warden gains the power to harm undead with positive energy. This ability functions exactly like a cleric's ability to channel positive energy to deal damage to undead (but not to heal living creatures), and counts as channel energy for the purposes of qualifying for feats or determining effects that rely on channel energy. A soul warden uses his class level as his effective cleric level when channeling damage. He can channel damage %1 times per day. Soul warden levels stack with levels in any class that grants channel energy for the purpose of determining the number of damage dice his channel energy ability deals to undead (if any).|SoulWardenChannelDamageTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SoulWardenChannelDamageDice|(SoulWardenLVL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SoulWardenChannelDamageTimes|3+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SoulWardenChannelDamageDC|10+(SoulWardenLVL/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|Channel Damage (%1d6, DC %2, %3/day)|SoulWardenChannelDamageDice|SoulWardenChannelDamageDC|SoulWardenChannelDamageTimes"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 83,
+    "record_key": "Soul Warden ~ Channel Damage"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Toxicologist ~ Expanded Repertoire",
+    "name": "Expanded Repertoire",
+    "class": "Druid",
+    "description": "A toxicologist adds the following extracts and spells to her druid spell list as druid spells of the listed spell level: poisoned egg (1st level), transmute potion to poison (2nd level), stinking cloud (3rd level), toxic gift (4th level), and cloudkill (5th level). A toxicologist can channel stored spell energy only into summoning spells she has prepared ahead of time. This ability alters spells and replaces spontaneous casting.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Toxicologist ~ Expanded Repertoire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.ToxicologistClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "A toxicologist adds the following extracts and spells to her druid spell list as druid spells of the listed spell level: poisoned egg (1st level), transmute potion to poison (2nd level), stinking cloud (3rd level), toxic gift (4th level), and cloudkill (5th level). A toxicologist can channel stored spell energy only into summoning spells she has prepared ahead of time. This ability alters spells and replaces spontaneous casting."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Druid=1|Poisoned Egg|Druid=2|Transmute Potion to Poison|Druid=3|Stinking Cloud|Druid=4|Toxic Gift|Druid=5|Cloudkill"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 83,
+    "record_key": "Toxicologist ~ Expanded Repertoire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

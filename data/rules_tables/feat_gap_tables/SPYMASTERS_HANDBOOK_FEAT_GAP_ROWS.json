@@ -1,0 +1,90 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/SPYMASTERS_HANDBOOK_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 8,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "key": "Ascendant",
+      "category": "Story",
+      "name": "Ascendant",
+      "description": "You seek unquestioning admiration and respect to escape from a shameful past. You and your apparent allies gain a +2 bonus on skill checks to gain influence (Ultimate Intrigue p.102) or request a favor. This bonus no longer applies on checks against a person or organization once you fail a skill check to gain influence over or request a favor from that person or organization. Additionally, the DC of Sense Motive checks to get hunches about you and your apparent allies increases by 2. [Goal] Achieve a position in a high social class (such as the nobility) or an esteemed military position (such as general) without any substantiated rumors impugning your reputation. If your secret is exposed, you can replace this feat with Redemption after 1 month without meeting that feat's prerequisite. [Completion Benefit] You no longer lose this feat's bonus for failing a skill check. Your Bluff checks to maintain a good reputation are always at worst unlikely (if not believable), and Bluff checks attempted by others to spoil your reputation are always at best unlikely (if not harder to believe)."
+    },
+    {
+      "key": "Conciliator",
+      "category": "Story",
+      "name": "Conciliator",
+      "description": "You have witnessed terrible violence and prefer a better way. You can attempt a Diplomacy check to make a request of an enemy even if he is unfriendly or hostile, but only to request a pause in combat (which requires you and your apparent allies to take no attacks or hostile actions for 1 round prior to the request) or to request that he uses only nonlethal attacks (which requires you and your apparent allies to have made no attacks or used only nonlethal attacks against him for the past 24 hours). The DC is equal to 15 + the target's CR + the target's Wisdom modifier; it is modified by any other factors that would impact a Diplomacy check to make a request. Additionally, your allies within 30 feet who can see or hear you gain a +2 bonus on skill checks to analyze individuals while attempting to gain influence (Ultimate Intrigue p.102) or assess an audience before a verbal duel (Ultimate Intrigue p.176). Once an ally benefits from this feat, that ally can't do so again for 1 day. [Goal] Thwart an appropriate number of challenging foes with dialogue, nonviolent favors, and verbal duels. [Completion Benefit] Your allies can benefit from this feat any number of times per day."
+    },
+    {
+      "key": "Inerrant Justice",
+      "category": "Story",
+      "name": "Inerrant Justice",
+      "description": "You will punish the guilty without letting any innocents be harmed as a result. Once per day, you can choose to take the maximum possible weapon damage die roll rather than rolling when you hit a foe that is unaware of you or considers you an ally. Bonus dice, including from sneak attack, surprise attack, and Vital Strike, are rolled normally. [Goal] Decisively defeat or slay the offender without killing any innocents in the process. You can complete the goal after killing innocents if you receive an atonement spell. [Completion Benefit] You can use this feat's benefit once per combat."
+    },
+    {
+      "key": "Infiltrator",
+      "category": "Story",
+      "name": "Infiltrator",
+      "description": "You have sacrificed your true identity in order to achieve your goal. Once per day when you succeed at a saving throw to negate a divination, you learn what the divination would have revealed and can spend an immediate action to cause the divination to return appropriate false information you imagine that would fit with your cover identity. [Goal] Thwart the organization you have infiltrated, defeating or turning to your cause an appropriate number of challenging foes in the process. [Completion Benefit] Whenever a spell or spell-like ability would reveal information about you, you can attempt a Will saving throw. If your saving throw is successful, the spell reveals nothing about you. You can use this feat's benefits to instead give false information, as detailed above."
+    },
+    {
+      "key": "Magical Enigma",
+      "category": "Story",
+      "name": "Magical Enigma",
+      "description": "A troubling mystery lurks around you, tied to the origin of your magic or your family's legacy, and you seek the truth at all costs. Select a class feature from the following list: one bloodline power, eidolon evolutions, one revelation, phantom abilities, spirit animal, or witch's familiar. The feature must be from a class you have at least 1 level in, and you must have the class feature. You can treat either your class level as being 1 higher, or your Intelligence, Wisdom, or Charisma score as 2 higher, for the purpose of calculating the effect of the selected power. This impacts only the calculations of your existing powers that are based on class level or the appropriate ability score. It does not grant you early access to abilities gained at higher levels. [Goal] Learn and verify the chosen magic secret for your family, defeating a challenging foe in the process. [Completion Benefit] Select one Knowledge skill or the Use Magic Device skill. This is now a class skill for you."
+    },
+    {
+      "key": "Puppet Master",
+      "category": "Story",
+      "name": "Puppet Master",
+      "description": "You crave power you can wield without drawing attention to yourself. If you succeed at a Diplomacy check to make a request of a creature by 5 or more, the DCs of additional requests you attempt increase by 1 per request, rather than 5. [Goal] Either thwart or decisively defeat an appropriate number of challenging foes as a direct result of bargains you have struck or control at least three leaders of settlements of at least 2,000 residents or similarly influential administrators for at least 6 months without being publicly exposed. [Completion Benefit] If you succeed at a Diplomacy check to make a request of a creature, the DCs of additional requests you attempt increase by 1 per request, rather than 5."
+    },
+    {
+      "key": "Rival",
+      "category": "Story",
+      "name": "Rival",
+      "description": "You have a rival, and the two of you try to sabotage, humiliate, or otherwise defeat each other without allowing anyone else to interfere. Your striving pushes you to become ever more skillful. When you gain this feat, and every 2 character levels thereafter, either you gain 1 skill point or your Fame score increases by 1 (if your game uses the reputation and Fame system from Ultimate Campaign). [Goal] Thwart your rival without anyone else directly interfering. Achieving your rival's goal before her in a manner that humiliates her or completely steals her glory through your direct actions also qualifies. [Completion Benefit] Once per day, you can take 20 on a single skill check as a standard action if the skill check is one that would allow you to take 20. [Special] Thwarting you becomes an all-consuming goal for your rival. Your rival gains a +2 bonus on initiative checks, saving throws, and skill checks against you. Your rival attempts to steal or undermine accomplishments which you strive to achieve."
+    },
+    {
+      "key": "Sense Loyalties",
+      "category": "General",
+      "name": "Sense Loyalties",
+      "description": "You can quickly sense a target's relationship to some specific god, patron, or government, and use that knowledge to manipulate them. After 1 hour or more of interaction, you can attempt a DC 20 Sense Motive check to get a hunch in order to intuit what god, government, leader, or patron a creature is loyal to or worships. You must understand the language the creature is speaking, and if it's of a different type than you, you take a -5 penalty on the check. If the creature is attempting to conceal its loyalties, it attempts a Bluff check. If the result of the Bluff check is higher than 20, that result becomes the DC of your Sense Motive check. On a success, you learn whether the creature has a patron god, a witch patron, or a government to which it is strongly loyal. You can attempt to name one specific god, patron, or government for every 2 ranks you have in Sense Motive by introducing them into the conversation as subjects, as noted below. You can use this ability only if you observe the creature in an environment where loyalty to a god, government, leader, or patron is being discussed. If this isn't already occurring, you can introduce the topic, but doing so may expose your interest. In this case, the creature you are observing and any other creatures able to hear you bring up the topic of loyalty to a god, government, leader, or patron can attempt Sense Motive checks (opposed by a Bluff check from you, which the GM rolls in secret). On a success, the creature realizes you are interested in determining the observed creature's specific loyalty. If you are attempting to determine whether the observed creature's loyalty is to a specific god, government, or leader as noted above, creatures who succeed at the Sense Motive check are aware of the specific god, government, leader, or patron about which you are interesting in learning."
+    },
+    {
+      "key": "Supernatural Spy",
+      "category": "Story",
+      "name": "Supernatural Spy",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Wily Warrior",
+      "category": "Story",
+      "name": "Wily Warrior",
+      "description": "Those who observe your imposing demeanor assume muscle is your sole advantage, but you prove them wrong every time. Once per day, you can use your ranks in Sense Motive in place of your total Will saving throw modifier when attempting a Will save. You must decide to use this ability prior to attempting the saving throw. [Goal] Thwart an appropriate number of challenging foes after getting a negative hunch about them when they attempted to deceive you or after ambushing them. [Completion Benefit] The DC of Bluff and Intimidate checks attempted against you increase by 5."
+    },
+    {
+      "key": "Discovery (Observant Illusion)",
+      "category": "Discovery",
+      "name": "Discovery (Observant Illusion)",
+      "description": "You can project your senses into any ongoing figment or shadow illusion you create with a spell of at least 3rd level. You can see through its eyes and hear through its ears as if you were standing where it is, and during your turn you can switch from using its senses to using your own, or back again, as a swift or move action. While you are using its senses, your body is considered blinded and deafened."
+    },
+    {
+      "key": "Obliviating Stare",
+      "category": "General",
+      "name": "Obliviating Stare",
+      "description": "Your stare can cause a target to lose track of someone. You can cause a target of your hypnotic stare to lose track of creatures other than yourself. If the target of your hypnotic stare is in an environment that would allow the target to take 10 on skill checks (if not in immediate danger or distracted), creatures can attempt Stealth checks opposed by the target's Perception check even if they lack cover or concealment. If the target of your hypnotic stare fails an opposed Perception check by 5 or more, it forgets the creature attempting the Stealth check was ever present, and acts as if it had failed a Will saving throw against a hidden presence spell cast by the creature using Stealth. If your hypnotic stare ends, the target takes damage, a creature using Stealth takes an action that would end a hidden presence spell, or the target's circumstances change so it would be unable to take 10 on a skill check, all effects of Obliviating Stare end and the target is immune to your Obliviating Stare for 24 hours."
+    }
+  ]
+}

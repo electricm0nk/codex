@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Hindrance Dismissal",
+    "category": "General",
+    "name": "Hindrance Dismissal",
+    "description": "You've mastered the art of dismissing certain spells when they become a problem for you or your allies. You can dismiss any pit spell (such as create pit (APG), hungry pit (APG), spiked pit (APG) , and similar spells with \"pit\" in their names) or wall spell (such as wall of fire, wall of ice, and similar spells with \"wall\" in their names) you cast. The spells must have a duration of at least 1 round. This ability follows the normal rules for dismissing spells, allowing you to dismiss conjured pits and walls as a standard action. [Normal] Several pit and wall spells cannot be dismissed without the use of this feat.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 35,
+    "record_key": "Hindrance Dismissal"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -4,76 +4,20 @@
   "id": "giant_hunters_handbook",
   "kinds": {
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "giant_hunters_handbook:class_feature:druid_archetype_goliath_druid",
-          "giant_hunters_handbook:class_feature:fighter_archetype_titan_fighter",
-          "giant_hunters_handbook:class_feature:goliath_druid_bonus_languages",
-          "giant_hunters_handbook:class_feature:goliath_druid_class_skills",
-          "giant_hunters_handbook:class_feature:goliath_druid_face_nature_s_might",
-          "giant_hunters_handbook:class_feature:goliath_druid_primal_bond",
-          "giant_hunters_handbook:class_feature:goliath_druid_primal_empathy",
-          "giant_hunters_handbook:class_feature:goliath_druid_primal_size",
-          "giant_hunters_handbook:class_feature:goliath_druid_primal_summons",
-          "giant_hunters_handbook:class_feature:goliath_druid_wild_shape",
-          "giant_hunters_handbook:class_feature:rogue_archetype_vexing_dodger",
-          "giant_hunters_handbook:class_feature:rogue_talent_improved_uncanny_dodge_vexing_dodger",
-          "giant_hunters_handbook:class_feature:rogue_talent_uncanny_dodge_vexing_dodger",
-          "giant_hunters_handbook:class_feature:titan_fighter_incredible_heft",
-          "giant_hunters_handbook:class_feature:titan_fighter_unstoppable_momentum",
-          "giant_hunters_handbook:class_feature:vexing_dodger_distracting_climber",
-          "giant_hunters_handbook:class_feature:vexing_dodger_improved_dirty_trick",
-          "giant_hunters_handbook:class_feature:vexing_dodger_limb_climber",
-          "giant_hunters_handbook:class_feature:vexing_dodger_rogue_talents",
-          "giant_hunters_handbook:class_feature:vexing_dodger_underfoot_agility",
-          "giant_hunters_handbook:class_feature:vexing_dodger_underfoot_trickster"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "giant_hunters_handbook:class_feature:titan_fighter_giant_weapon_wielder"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ghh_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 22,
       "pcgen": 22
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "giant_hunters_handbook:equipment:adamantine_chain_10_ft",
-          "giant_hunters_handbook:equipment:axe_of_felling",
-          "giant_hunters_handbook:equipment:barbed_spear",
-          "giant_hunters_handbook:equipment:dire_bolas",
-          "giant_hunters_handbook:equipment:earth_child_faceguard",
-          "giant_hunters_handbook:equipment:effortless_lace",
-          "giant_hunters_handbook:equipment:flask_pike",
-          "giant_hunters_handbook:equipment:gecko_gloves",
-          "giant_hunters_handbook:equipment:grasping_bolas",
-          "giant_hunters_handbook:equipment:gum_rope",
-          "giant_hunters_handbook:equipment:harp_of_slumber",
-          "giant_hunters_handbook:equipment:impact_gauntlets",
-          "giant_hunters_handbook:equipment:lodestone_boots",
-          "giant_hunters_handbook:equipment:manteau_of_the_mouse",
-          "giant_hunters_handbook:equipment:mithral_chain_10_ft",
-          "giant_hunters_handbook:equipment:ring_of_perfect_sizing",
-          "giant_hunters_handbook:equipment:sarissa",
-          "giant_hunters_handbook:equipment:shrivelblade",
-          "giant_hunters_handbook:equipment:smuggler_s_sling",
-          "giant_hunters_handbook:equipment:trollbane_blanch",
-          "giant_hunters_handbook:equipment:trollblood_elixir"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "giant_hunters_handbook:equipment:fire_giant_hunter_s_kit",
-          "giant_hunters_handbook:equipment:frost_giant_hunter_s_kit",
-          "giant_hunters_handbook:equipment:giant_lair_infiltrator_s_kit"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ghh_equip_arms_armor.lst",
         "ghh_equip_general.lst"
       ],
-      "held": 0,
+      "held": 24,
       "pcgen": 24
     },
     "equipment_modifier": {
@@ -92,50 +36,19 @@
       "pcgen": 4
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "giant_hunters_handbook:feat:arcing_lob",
-          "giant_hunters_handbook:feat:cry_challenge",
-          "giant_hunters_handbook:feat:darting_retrieval",
-          "giant_hunters_handbook:feat:ground_grabber",
-          "giant_hunters_handbook:feat:harder_they_fall",
-          "giant_hunters_handbook:feat:mountain_splitting_strike",
-          "giant_hunters_handbook:feat:pernicious_stab",
-          "giant_hunters_handbook:feat:scuttle",
-          "giant_hunters_handbook:feat:stone_dodger",
-          "giant_hunters_handbook:feat:suppress_regeneration",
-          "giant_hunters_handbook:feat:swing_about",
-          "giant_hunters_handbook:feat:yai_mimic_spell"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "giant_hunters_handbook:feat:giant_bane_caster",
-          "giant_hunters_handbook:feat:giant_killer_stance",
-          "giant_hunters_handbook:feat:giant_vendetta"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ghh_feats.lst"
       ],
-      "held": 0,
+      "held": 15,
       "pcgen": 15
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "giant_hunters_handbook:spell:burdened_thoughts",
-          "giant_hunters_handbook:spell:hollow_blades",
-          "giant_hunters_handbook:spell:resize_item",
-          "giant_hunters_handbook:spell:runic_overload",
-          "giant_hunters_handbook:spell:siphon_might",
-          "giant_hunters_handbook:spell:steal_size",
-          "giant_hunters_handbook:spell:stone_throwing",
-          "giant_hunters_handbook:spell:twisted_futures"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ghh_spells.lst"
       ],
-      "held": 0,
+      "held": 8,
       "pcgen": 8
     },
     "template": {
@@ -158,7 +71,7 @@
   "license": {
     "copyright_lines": 7,
     "isogl": true,
-    "records_processed": 18,
+    "records_processed": 87,
     "records_redacted": 1,
     "third_party_copyright_lines": [
       3,
@@ -207,9 +120,62 @@
         "file": "ghh_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 78,
+        "code": "GHH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 88
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 88
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 88
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 88,
+        "code": "GHH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 88
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 84
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 66,
+        "variant": "GiantHuntersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 66
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 66
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 66
       }
     ],
     "ingest_diagnostic_book": [
@@ -306,28 +272,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id giant_hunters_handbook --pcgen-path pathfinder/paizo/player_companion/giant_hunters_handbook (after the join's generators), then check",
-      "what": "class_feature: 21 unit(s) not made in the lane",
-      "where": "data/corpus/giant_hunters_handbook/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id giant_hunters_handbook --pcgen-path pathfinder/paizo/player_companion/giant_hunters_handbook (after the join's generators), then check",
-      "what": "equipment: 21 unit(s) not made in the lane",
-      "where": "data/corpus/giant_hunters_handbook/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id giant_hunters_handbook --pcgen-path pathfinder/paizo/player_companion/giant_hunters_handbook (after the join's generators), then check",
       "what": "equipment_modifier: 4 unit(s) not made in the lane",
       "where": "data/corpus/giant_hunters_handbook/equipment_modifier/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id giant_hunters_handbook --pcgen-path pathfinder/paizo/player_companion/giant_hunters_handbook (after the join's generators), then check",
-      "what": "feat: 12 unit(s) not made in the lane",
-      "where": "data/corpus/giant_hunters_handbook/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id giant_hunters_handbook --pcgen-path pathfinder/paizo/player_companion/giant_hunters_handbook (after the join's generators), then check",
-      "what": "spell: 8 unit(s) not made in the lane",
-      "where": "data/corpus/giant_hunters_handbook/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/giant_hunters_handbook\"/*.pcc",

@@ -1,0 +1,79 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 8.0,
+    "description": "Disruption, neutral, INT 12, WIS 16, CHA 10, EGO 13, Senses 60 ft, darkvision, Language speech (common, orc, skald), remove paralysis 3/day, death ward at will",
+    "key": "Skullduster",
+    "name": "Skullduster",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Morningstar"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Magic.Resizable.Melee.OneHanded.Simple.Specific.Bludgeoning.Piercing.Mace.Flail.Intelligent"
+      },
+      {
+        "key": "COST",
+        "value": "8"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Disruption ~ Weapon.Special Ability ~ Enhancement Cost|72200.Special Ability ~ +2 ~ Weapon.Material ~ Steel"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "SPROP",
+        "value": "Disruption, neutral, INT 12, WIS 16, CHA 10, EGO 13, Senses 60 ft, darkvision, Language speech (common, orc, skald), remove paralysis 3/day, death ward at will"
+      }
+    ],
+    "weight_lbs": 6.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 27,
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_equip_arms_armor.lst",
+    "record_key": "Skullduster",
+    "sha256": "68bfb2687b6fe7dbe2bc0a320bdc8208503df9884779016fd0a994f8616088be"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

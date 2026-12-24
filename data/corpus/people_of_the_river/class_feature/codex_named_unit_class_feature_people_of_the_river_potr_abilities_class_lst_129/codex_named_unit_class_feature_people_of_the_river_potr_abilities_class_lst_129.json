@@ -1,0 +1,152 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129)",
+    "name": "Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129)",
+    "class": null,
+    "description": "Only female witches dare dedicate themselves to the Angry Hag, and those who do so are feared for their ability to bend minds and sow discord. Some say these witches can watch their enemies from afar and can even corrupt the minds of the most innocent or loyal, including newborn babes and cherished pets.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129)"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.WitchArchetype"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Patron ~ Deception,Witch Patron ~ Trickery,Witch Patron ~ Vengance,Witch Patron ~ Water"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Witch=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129)_PatronSpell2=True,Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129)_PatronSpell6=True,Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129)_PatronSpell10=True,Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129)_PatronSpell14=True,Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129)_PatronSpell18=True,Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129)_Hex2=True,Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129)_Hex8=True,Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129)_Hex12=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Only female witches dare dedicate themselves to the Angry Hag, and those who do so are feared for their ability to bend minds and sow discord. Some say these witches can watch their enemies from afar and can even corrupt the minds of the most innocent or loyal, including newborn babes and cherished pets."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129) ~ Spells|PRECLASS:1,Witch=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129) ~ Curdle Thoughts|PRECLASS:1,Witch=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129) ~ Sunder Hope|PRECLASS:1,Witch=8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129) ~ Hag Crony|PRECLASS:1,Witch=12"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_PatronSpell2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_PatronSpell6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_PatronSpell10|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_PatronSpell14|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_PatronSpell18|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_Hex2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_Hex8|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_Hex12|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_PatronSpell2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_PatronSpell6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_PatronSpell10|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_PatronSpell14|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_PatronSpell18|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_Hex2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_Hex8|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_Hex12|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 129,
+    "record_key": "Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_129)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "people_of_the_river:potr_abilities_class.lst:129"
+  }
+}

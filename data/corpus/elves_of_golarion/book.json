@@ -24,52 +24,19 @@
       "pcgen": 1
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "elves_of_golarion:class_feature:brightness_seeker_channel_past_incarnation",
-          "elves_of_golarion:class_feature:brightness_seeker_common_ground",
-          "elves_of_golarion:class_feature:brightness_seeker_discover_omen",
-          "elves_of_golarion:class_feature:brightness_seeker_favored_pilgrim",
-          "elves_of_golarion:class_feature:brightness_seeker_one_with_nature",
-          "elves_of_golarion:class_feature:brightness_seeker_rebirth",
-          "elves_of_golarion:class_feature:brightness_seeker_tranquility",
-          "elves_of_golarion:class_feature:brightness_seeker_tranquility_aura",
-          "elves_of_golarion:class_feature:brightness_seeker_wild_shape"
-        ]
-      },
+      "excluded": {},
       "files": [
         "eog_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 9,
       "pcgen": 9
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "elves_of_golarion:equipment:bleeding_arrow",
-          "elves_of_golarion:equipment:buttered_sparrowfish_fillet",
-          "elves_of_golarion:equipment:cheya_dumplings",
-          "elves_of_golarion:equipment:durable_arrow",
-          "elves_of_golarion:equipment:dye_arrow",
-          "elves_of_golarion:equipment:leap_cake",
-          "elves_of_golarion:equipment:lodestone_arrow",
-          "elves_of_golarion:equipment:newlife_soup",
-          "elves_of_golarion:equipment:pheromone_arrow",
-          "elves_of_golarion:equipment:raining_arrow",
-          "elves_of_golarion:equipment:slow_burn_arrow",
-          "elves_of_golarion:equipment:snowberry_fire_peppers",
-          "elves_of_golarion:equipment:splintercloud_arrow",
-          "elves_of_golarion:equipment:sun_dried_lantern_lemons",
-          "elves_of_golarion:equipment:tangleshot_arrow",
-          "elves_of_golarion:equipment:the_viridian_crown",
-          "elves_of_golarion:equipment:trip_arrow",
-          "elves_of_golarion:equipment:waybread"
-        ]
-      },
+      "excluded": {},
       "files": [
         "eog_equip.lst"
       ],
-      "held": 0,
+      "held": 18,
       "pcgen": 18
     },
     "equipment_modifier": {
@@ -90,15 +57,11 @@
       "pcgen": 6
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "elves_of_golarion:feat:additional_traits"
-        ]
-      },
+      "excluded": {},
       "files": [
         "eog_abilities_feat.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "trait": {
@@ -113,8 +76,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 24,
-    "records_redacted": 14,
+    "records_processed": 52,
+    "records_redacted": 15,
     "third_party_copyright_lines": []
   },
   "needs": [],
@@ -141,9 +104,62 @@
         "file": "eog_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 74,
+        "code": "EOG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 84
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 84
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 84
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 84,
+        "code": "EOG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 84
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 80
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 60,
+        "variant": "Eog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 60
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 60
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 60
       }
     ],
     "rule_set_book_content_dump": [
@@ -174,23 +190,8 @@
     },
     {
       "command": "python3 scripts/book_lane.py run --id elves_of_golarion --pcgen-path pathfinder/paizo/player_companion/elves_of_golarion (after the join's generators), then check",
-      "what": "class_feature: 9 unit(s) not made in the lane",
-      "where": "data/corpus/elves_of_golarion/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id elves_of_golarion --pcgen-path pathfinder/paizo/player_companion/elves_of_golarion (after the join's generators), then check",
-      "what": "equipment: 18 unit(s) not made in the lane",
-      "where": "data/corpus/elves_of_golarion/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id elves_of_golarion --pcgen-path pathfinder/paizo/player_companion/elves_of_golarion (after the join's generators), then check",
       "what": "equipment_modifier: 6 unit(s) not made in the lane",
       "where": "data/corpus/elves_of_golarion/equipment_modifier/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id elves_of_golarion --pcgen-path pathfinder/paizo/player_companion/elves_of_golarion (after the join's generators), then check",
-      "what": "feat: 1 unit(s) not made in the lane",
-      "where": "data/corpus/elves_of_golarion/feat/"
     }
   ]
 }

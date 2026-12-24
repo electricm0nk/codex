@@ -1,0 +1,93 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Succor Mystery ~ Shell of Succor",
+    "name": "Shell of Succor",
+    "class": "Oracle",
+    "description": "You can surround an ally with bolstering energies that supplement its health and grant it extra vigor. With a touch from you (a standard action), one creature gains a ward of restorative energy, granting it %1 + %2d6 temporary hit points. These temporary hit points last %3 minutes. The target always loses these temporary hit points first, even before other temporary hit points (including those from, for example, the purify body spell on page 9 or a kineticist's force ward defense wild talent). If an attack deals fewer points of damage than the target has as temporary hit points from shell of succor, it still reduces those temporary hit points but otherwise counts as a miss for the purpose of abilities that trigger on a hit or a miss. You can use this revelation %4 times per day.|OracleShellOfSuccorBonus|OracleShellOfSuccorDiceBonus|OracleShellOfSuccorDuration|OracleShellOfSuccorTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Succor Mystery ~ Shell of Succor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.SuccorRevelation.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OracleShellOfSuccorBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OracleShellOfSuccorDiceBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OracleShellOfSuccorDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OracleShellOfSuccorTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can surround an ally with bolstering energies that supplement its health and grant it extra vigor. With a touch from you (a standard action), one creature gains a ward of restorative energy, granting it %1 + %2d6 temporary hit points. These temporary hit points last %3 minutes. The target always loses these temporary hit points first, even before other temporary hit points (including those from, for example, the purify body spell on page 9 or a kineticist's force ward defense wild talent). If an attack deals fewer points of damage than the target has as temporary hit points from shell of succor, it still reduces those temporary hit points but otherwise counts as a miss for the purpose of abilities that trigger on a hit or a miss. You can use this revelation %4 times per day.|OracleShellOfSuccorBonus|OracleShellOfSuccorDiceBonus|OracleShellOfSuccorDuration|OracleShellOfSuccorTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OracleShellOfSuccorBonus|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OracleShellOfSuccorDiceBonus|max(1,floor(classlevel(\"Oracle\")/2))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OracleShellOfSuccorDuration|classlevel(\"Oracle\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OracleShellOfSuccorTimes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OracleShellOfSuccorTimes|1|PREVARGTEQ:classlevel(\"Oracle\"),11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OracleShellOfSuccorTimes|1|PREVARGTEQ:classlevel(\"Oracle\"),19"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 70,
+    "record_key": "Succor Mystery ~ Shell of Succor"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Butterfly Blade ~ Bonus Feats",
+    "name": "Bonus Feats",
+    "class": "Slayer",
+    "description": "Whenever a butterfly blade would gain a slayer talent, he can instead select a feat from a select list. The butterfly blade does not need to meet the feat’s prerequisites. This alters slayer talents.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Butterfly Blade ~ Bonus Feats"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Slayer Class Feature.ButterflyBladeClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a butterfly blade would gain a slayer talent, he can instead select a feat from a select list. The butterfly blade does not need to meet the feat’s prerequisites. This alters slayer talents."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/support/hothc_abilities_class_ui.lst",
+    "sha256": "23772516d5688cd6be51b495fcbe7c3a4c7bc9b1157633c06104d2efe95db879",
+    "line": 10,
+    "record_key": "Butterfly Blade ~ Bonus Feats"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

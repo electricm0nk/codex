@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Rage Power ~ Gearbreaker",
+    "name": "Gearbreaker",
+    "class": "Barbarian",
+    "description": "Once per round while raging, whenever the barbarian makes an attack against a construct, she can ignore %1 points of that construct's hardness. This ability must be used before the attack roll is made. This power stacks with hard hitter.|BarbarianLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rage Power ~ Gearbreaker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BarbarianClassFeatures.RagePower.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rage Power ~ Smasher"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per round while raging, whenever the barbarian makes an attack against a construct, she can ignore %1 points of that construct's hardness. This ability must be used before the attack roll is made. This power stacks with hard hitter.|BarbarianLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 24,
+    "record_key": "Rage Power ~ Gearbreaker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

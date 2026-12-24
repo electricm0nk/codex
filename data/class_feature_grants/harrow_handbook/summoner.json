@@ -1,0 +1,47 @@
+[
+  {
+    "key": "Story Summoner ~ Evolve Base Form",
+    "class": "Summoner",
+    "level": 8,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+      "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+      "line": 117
+    }
+  },
+  {
+    "key": "Story Summoner ~ Storykin Eidolon",
+    "class": "Summoner",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+      "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+      "line": 117
+    }
+  },
+  {
+    "key": "Story Summoner ~ Summon Arcana",
+    "class": "Summoner",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+      "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+      "line": 117
+    }
+  }
+]

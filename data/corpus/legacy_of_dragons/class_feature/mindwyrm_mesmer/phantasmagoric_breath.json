@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Mindwyrm Mesmer ~ Phantasmagoric Breath",
+    "name": "Phantasmagoric Breath",
+    "class": "Mindwyrm Mesmer",
+    "description": "A mindwyrm mesmer has learned to mimic a true dragon's destructive breath using his psychic ability. A %1 times per day, a mindwyrm mesmer can unleash his phantasmagoric breath in either a 30-foot cone or a 60-foot line as a standard action. The breath induces a psychosomatic response in creatures caught in the area, dealing %2d6 points of|MAX(1,CHA)|(MesmeristLVL+1)/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mindwyrm Mesmer ~ Phantasmagoric Breath"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mesmerist Class Features.MindwyrmMesmerClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A mindwyrm mesmer has learned to mimic a true dragon's destructive breath using his psychic ability. A %1 times per day, a mindwyrm mesmer can unleash his phantasmagoric breath in either a 30-foot cone or a 60-foot line as a standard action. The breath induces a psychosomatic response in creatures caught in the area, dealing %2d6 points of|MAX(1,CHA)|(MesmeristLVL+1)/2"
+      },
+      {
+        "key": "DESC",
+        "value": " acid|PREVAREQ:MindwyrmMesmer_Acid,1"
+      },
+      {
+        "key": "DESC",
+        "value": " cold|PREVAREQ:MindwyrmMesmer_Cold,1"
+      },
+      {
+        "key": "DESC",
+        "value": " electricity|PREVAREQ:MindwyrmMesmer_Electricity,1"
+      },
+      {
+        "key": "DESC",
+        "value": " fire|PREVAREQ:MindwyrmMesmer_Fire,1"
+      },
+      {
+        "key": "DESC",
+        "value": " damage. Creatures affected can attempt a Will save (DC %1) to realize the true nature of the attack, which negates all damage. This is a mind-affecting effect.|10+MesmeristLVL/2+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/support/lod_abilities_class_oa.lst",
+    "sha256": "aa9b5faa6c5d00fd9b87a875c9fd49c0322b08ce27fe2e647a1850243811b313",
+    "line": 15,
+    "record_key": "Mindwyrm Mesmer ~ Phantasmagoric Breath"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

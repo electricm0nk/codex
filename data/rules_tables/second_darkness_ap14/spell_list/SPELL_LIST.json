@@ -14,13 +14,7 @@
       "name_pi_line": null,
       "school": "Conjuration",
       "level": 9,
-      "description": "This spell functions as teleport, save that there is truly no range limit and you do not need to have seen your destination.",
-      "domains": [
-        {
-          "domain": "Travel",
-          "level": 9
-        }
-      ]
+      "description": "This spell functions as teleport, save that there is truly no range limit and you do not need to have seen your destination."
     },
     {
       "key": "Drunkard's Breath",

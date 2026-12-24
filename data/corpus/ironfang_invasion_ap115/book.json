@@ -4,54 +4,34 @@
   "id": "ironfang_invasion_ap115",
   "kinds": {
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "ironfang_invasion_ap115:equipment:cloak_of_woodland_creatures",
-          "ironfang_invasion_ap115:equipment:incendiary_catalyst",
-          "ironfang_invasion_ap115:equipment:loping_ointment",
-          "ironfang_invasion_ap115:equipment:stench_gas_bladder",
-          "ironfang_invasion_ap115:equipment:sting_grenade"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap115_equip.lst"
       ],
-      "held": 0,
+      "held": 5,
       "pcgen": 5
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "ironfang_invasion_ap115:feat:distracting_explosion",
-          "ironfang_invasion_ap115:feat:elf_magic_defense",
-          "ironfang_invasion_ap115:feat:grenade_expert",
-          "ironfang_invasion_ap115:feat:recalcitrant"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap115_abilities_feat.lst"
       ],
-      "held": 0,
+      "held": 4,
       "pcgen": 4
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "ironfang_invasion_ap115:spell:ja_noi_aspect",
-          "ironfang_invasion_ap115:spell:opportunistic_loyalty"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap115_spells.lst"
       ],
-      "held": 0,
+      "held": 2,
       "pcgen": 2
     }
   },
   "license": {
     "copyright_lines": 12,
     "isogl": true,
-    "records_processed": 0,
+    "records_processed": 11,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3,
@@ -69,7 +49,7 @@
     {
       "campaign": "Ironfang Invasion Player's Guide",
       "path": "pathfinder/paizo/adventure_path/ironfang_invasion/players_guide",
-      "status": "lane:ironfang_invasion_players_guide"
+      "status": "held:ironfang_invasion_players_guide"
     }
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
@@ -90,9 +70,62 @@
         "module": "ironfang_invasion_ap115"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 62,
+        "code": "AP115"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 72
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 72
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 72
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 72,
+        "code": "AP115"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 72
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 68
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 53,
+        "variant": "IronfangInvasionAp115"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 53
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 53
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 53
       }
     ],
     "ingest_diagnostic_book": [
@@ -187,21 +220,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id ironfang_invasion_ap115 --pcgen-path pathfinder/paizo/adventure_path/ironfang_invasion/ap115 (after the join's generators), then check",
-      "what": "equipment: 5 unit(s) not made in the lane",
-      "where": "data/corpus/ironfang_invasion_ap115/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id ironfang_invasion_ap115 --pcgen-path pathfinder/paizo/adventure_path/ironfang_invasion/ap115 (after the join's generators), then check",
-      "what": "feat: 4 unit(s) not made in the lane",
-      "where": "data/corpus/ironfang_invasion_ap115/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id ironfang_invasion_ap115 --pcgen-path pathfinder/paizo/adventure_path/ironfang_invasion/ap115 (after the join's generators), then check",
-      "what": "spell: 2 unit(s) not made in the lane",
-      "where": "data/corpus/ironfang_invasion_ap115/spell/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/ironfang_invasion/ap115\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

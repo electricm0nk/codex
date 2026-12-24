@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Oni Bloodline ~ Oni Healing",
+    "name": "Oni Healing",
+    "class": "Sorcerer",
+    "description": "If your hit points drop below 0, you automatically stabilize and begin regenerating 2 hit points per round for %1 rounds per day. While regenerating in this way, you are not affected by spells or effects that would cause you to continue dying, such as bleed, but if you take any acid or fire damage, you stop regenerating for the rest of the day (but remain stabilized) and you are affected by such effects as normal. You still die if your hit points reach a negative number equal to your Constitution score, regardless of whether you are regenerating. This ability only works once per day--if you drop below 0 hit points a second time, you do not benefit from this ability.|Sorcerer_OniOniHealing_Duration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Oni Bloodline ~ Oni Healing"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Oni Bloodline ~ Power LVL 15.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Oni"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Oni_BloodlineProgressionLVL,15"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Oni_BloodlinePower15LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_OniOniHealing_Duration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "If your hit points drop below 0, you automatically stabilize and begin regenerating 2 hit points per round for %1 rounds per day. While regenerating in this way, you are not affected by spells or effects that would cause you to continue dying, such as bleed, but if you take any acid or fire damage, you stop regenerating for the rest of the day (but remain stabilized) and you are affected by such effects as normal. You still die if your hit points reach a negative number equal to your Constitution score, regardless of whether you are regenerating. This ability only works once per day--if you drop below 0 hit points a second time, you do not benefit from this ability.|Sorcerer_OniOniHealing_Duration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_OniOniHealing_Duration|Sorcerer_Oni_BloodlinePower15LVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1 rounds/day)|Sorcerer_OniOniHealing_Duration"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_OniOniHealing_Duration"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Rounds per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|OniBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 98,
+    "record_key": "Oni Bloodline ~ Oni Healing"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

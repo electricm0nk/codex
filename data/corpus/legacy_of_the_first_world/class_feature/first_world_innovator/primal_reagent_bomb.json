@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "First World Innovator ~ Bomb",
+    "name": "Primal Reagent (Bomb)",
+    "class": "Alchemist",
+    "description": "Expending 1 dose of primal reagents can change either the bomb's damage type or its damage dealt. When changing the damage type, the bomb deals acid, cold, electricity, or fire damage (determine the type randomly) instead of its normal damage. When changing the bomb's damage dealt, the bomb's die size increases by one step (for example, increasing 1d6 to 1d8), but it deals 1 less point of damage per die rolled.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "First World Innovator ~ Bomb"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.FirstWorldInnovatorClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Primal_Reagent_2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "DESC",
+        "value": "Expending 1 dose of primal reagents can change either the bomb's damage type or its damage dealt. When changing the damage type, the bomb deals acid, cold, electricity, or fire damage (determine the type randomly) instead of its normal damage. When changing the bomb's damage dealt, the bomb's die size increases by one step (for example, increasing 1d6 to 1d8), but it deals 1 less point of damage per die rolled."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 10,
+    "record_key": "First World Innovator ~ Bomb"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

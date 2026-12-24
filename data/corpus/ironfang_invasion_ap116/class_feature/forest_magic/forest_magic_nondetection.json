@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Forest Magic ~ Nondetection",
+    "name": "Forest Magic Nondetection",
+    "class": "Forest Magic",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Forest Magic ~ Nondetection"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Chernasardo Warden Forest Magic"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ChernasardoWardenLVL,7"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChernasardoNondetectionCount|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ChernasardoNondetectionCount|CASTERLEVEL=ChernasardoWardenLVL|Nondetection,13+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChernasardoNondetectionCount|1+(2*(ChernasardoWardenLVL>=9))"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_abilities_class.lst",
+    "sha256": "500526a634f2f2a8c3a128e2810255131df17805dd598e1378516ecde5cba210",
+    "line": 62,
+    "record_key": "Forest Magic ~ Nondetection"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

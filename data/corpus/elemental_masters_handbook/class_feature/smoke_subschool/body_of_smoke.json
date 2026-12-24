@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Smoke Subschool ~ Body of Smoke",
+    "name": "Body of Smoke",
+    "class": "Smoke Subschool",
+    "description": "You can assume a gaseous form (as per the spell of that name) as a swift action for %1 minutes per day. This duration does not need to be consecutive, but it must be used in 1-minute increments.|WizardLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Smoke Subschool ~ Body of Smoke"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WizardClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You can assume a gaseous form (as per the spell of that name) as a swift action for %1 minutes per day. This duration does not need to be consecutive, but it must be used in 1-minute increments.|WizardLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "Wizard_CF_SchoolPower8,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 326,
+    "record_key": "Smoke Subschool ~ Body of Smoke"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

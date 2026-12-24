@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Gunner Squire ~ Side Arm",
+    "name": "Side Arm",
+    "class": "Gunner Squire",
+    "description": "As a full-round action, a gunner squire can spend 1 grit point to reload a one-handed or two-handed firearm she is holding. If the firearm has multiple barrels, she can reload a number of barrels per round equal to her Dexterity modifier (minimum 1). A gunner squire equipped with alchemical cartridges can use this deed to reload multiple firearms at once, dividing the number of barrels she's able to reload among the firearms she is carrying however she wishes, even if this would mean stowing and retrieving multiple firearms from her equipment with one action. Abilities, deeds, and feats that decrease reloading time (such as Rapid Reload) do not improve this deed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gunner Squire ~ Side Arm"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Gunslinger_Deed_LVL03"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.GunslingerClassFeatures.SpecialQuality.Extraordinary.DeedsLVL3.DeedHasCost"
+      },
+      {
+        "key": "DESC",
+        "value": "As a full-round action, a gunner squire can spend 1 grit point to reload a one-handed or two-handed firearm she is holding. If the firearm has multiple barrels, she can reload a number of barrels per round equal to her Dexterity modifier (minimum 1). A gunner squire equipped with alchemical cartridges can use this deed to reload multiple firearms at once, dividing the number of barrels she's able to reload among the firearms she is carrying however she wishes, even if this would mean stowing and retrieving multiple firearms from her equipment with one action. Abilities, deeds, and feats that decrease reloading time (such as Rapid Reload) do not improve this deed."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities_class.lst",
+    "sha256": "2850b88ac63d14f9de097e498ea8fa2566cb615cf867a5a4bd568ff9a01f7b03",
+    "line": 31,
+    "record_key": "Gunner Squire ~ Side Arm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

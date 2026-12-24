@@ -12,48 +12,19 @@
       "pcgen": 5
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "orcs_of_golarion:class_feature:orc_bloodline",
-          "orcs_of_golarion:class_feature:orc_bloodline_bloodline_arcana",
-          "orcs_of_golarion:class_feature:orc_bloodline_bloodline_powers",
-          "orcs_of_golarion:class_feature:orc_bloodline_bonus_spells",
-          "orcs_of_golarion:class_feature:orc_bloodline_fearless",
-          "orcs_of_golarion:class_feature:orc_bloodline_feat_tracker",
-          "orcs_of_golarion:class_feature:orc_bloodline_orc_subtype",
-          "orcs_of_golarion:class_feature:orc_bloodline_power_of_giants",
-          "orcs_of_golarion:class_feature:orc_bloodline_strength_of_the_beast",
-          "orcs_of_golarion:class_feature:orc_bloodline_touch_of_rage",
-          "orcs_of_golarion:class_feature:orc_bloodline_warlord_reborn",
-          "orcs_of_golarion:class_feature:sorcerer_bloodline_orc"
-        ]
-      },
+      "excluded": {},
       "files": [
         "oog_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 12,
       "pcgen": 12
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "orcs_of_golarion:feat:adept_channel",
-          "orcs_of_golarion:feat:amplified_rage",
-          "orcs_of_golarion:feat:blood_vengeance",
-          "orcs_of_golarion:feat:brutal_grappler",
-          "orcs_of_golarion:feat:destroyer_s_blessing",
-          "orcs_of_golarion:feat:ferocious_tenacity",
-          "orcs_of_golarion:feat:fire_god_s_blessing",
-          "orcs_of_golarion:feat:gore_fiend",
-          "orcs_of_golarion:feat:sympathetic_rage",
-          "orcs_of_golarion:feat:thrill_of_the_kill",
-          "orcs_of_golarion:feat:warleader_s_rage"
-        ]
-      },
+      "excluded": {},
       "files": [
         "oog_feats.lst"
       ],
-      "held": 0,
+      "held": 11,
       "pcgen": 11
     },
     "race_trait": {
@@ -72,20 +43,11 @@
       "pcgen": 23
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "orcs_of_golarion:spell:blood_rage",
-          "orcs_of_golarion:spell:enemy_s_heart",
-          "orcs_of_golarion:spell:ghost_wolf",
-          "orcs_of_golarion:spell:shield_the_banner",
-          "orcs_of_golarion:spell:spontaneous_immolation",
-          "orcs_of_golarion:spell:vigor"
-        ]
-      },
+      "excluded": {},
       "files": [
         "oog_spells.lst"
       ],
-      "held": 0,
+      "held": 6,
       "pcgen": 6
     },
     "template": {
@@ -100,7 +62,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 28,
+    "records_processed": 57,
     "records_redacted": 6,
     "third_party_copyright_lines": [
       3
@@ -145,6 +107,27 @@
       {
         "at": 69,
         "file": "oog_abilities_class.lst"
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 83,
+        "variant": "Oog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 83
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 83
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 83
       }
     ],
     "ingest_diagnostic_book": [
@@ -241,23 +224,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id orcs_of_golarion --pcgen-path pathfinder/paizo/player_companion/orcs_of_golarion (after the join's generators), then check",
-      "what": "class_feature: 12 unit(s) not made in the lane",
-      "where": "data/corpus/orcs_of_golarion/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id orcs_of_golarion --pcgen-path pathfinder/paizo/player_companion/orcs_of_golarion (after the join's generators), then check",
-      "what": "feat: 11 unit(s) not made in the lane",
-      "where": "data/corpus/orcs_of_golarion/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id orcs_of_golarion --pcgen-path pathfinder/paizo/player_companion/orcs_of_golarion (after the join's generators), then check",
       "what": "race_trait: 4 unit(s) not made in the lane",
       "where": "data/corpus/orcs_of_golarion/race_trait/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id orcs_of_golarion --pcgen-path pathfinder/paizo/player_companion/orcs_of_golarion (after the join's generators), then check",
-      "what": "spell: 6 unit(s) not made in the lane",
-      "where": "data/corpus/orcs_of_golarion/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/orcs_of_golarion\"/*.pcc",

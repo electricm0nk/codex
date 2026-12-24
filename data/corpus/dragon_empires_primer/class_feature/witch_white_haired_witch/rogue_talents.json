@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Witch White-Haired Witch ~ Rogue Talents",
+    "name": "Rogue Talents",
+    "class": "Witch White-Haired Witch",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch White-Haired Witch ~ Rogue Talents"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Internal.WitchHex12.WitchHex14.WitchHex16.WitchHex18.WitchHex20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RogueTalentLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|White-Haired Witch Rogue Talent|(RogueTalentLVL-8)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RogueTalentLVL|WitchLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 38,
+    "record_key": "Witch White-Haired Witch ~ Rogue Talents"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

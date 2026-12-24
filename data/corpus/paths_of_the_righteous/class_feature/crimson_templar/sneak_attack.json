@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Crimson Templar ~ Sneak Attack",
+    "name": "Sneak Attack",
+    "class": "Crimson Templar",
+    "description": "This ability is like the rogue ability of the same name. The extra damage dealt is 1d6 at 2nd level and increases by 1d6 every 3 levels thereafter. If a crimson templar gains sneak attack from another source, the bonuses to damage stack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Crimson Templar ~ Sneak Attack"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Crimson Templar Class Feature.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SneakAttackDice|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "This ability is like the rogue ability of the same name. The extra damage dealt is 1d6 at 2nd level and increases by 1d6 every 3 levels thereafter. If a crimson templar gains sneak attack from another source, the bonuses to damage stack."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SneakAttackDice|1+(CrimsonTemplarLVL>=5)+(CrimsonTemplarLVL>=8)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sneak Attack"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_isg.lst",
+    "sha256": "213e354019319737871643aeb338447b07d93ec1fd6f993b15ca2597492395f2",
+    "line": 11,
+    "record_key": "Crimson Templar ~ Sneak Attack"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

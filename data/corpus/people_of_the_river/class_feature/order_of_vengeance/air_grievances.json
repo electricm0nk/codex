@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Order of Vengeance ~ Air Grievances",
+    "name": "Air Grievances",
+    "class": "Order of Vengeance",
+    "description": "When the cavalier attempts to demoralize an opponent using Intimidate, the cavalier gains a +%1 bonus on her Intimidate check.|CavalierLVL/2 The penalties a cavalier's target takes for being demoralized increase by %1.|(CavalierLVL-2)/6|PRECLASS:1,Cavalier=8",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of Vengeance ~ Air Grievances"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "When the cavalier attempts to demoralize an opponent using Intimidate, the cavalier gains a +%1 bonus on her Intimidate check.|CavalierLVL/2"
+      },
+      {
+        "key": "DESC",
+        "value": "The penalties a cavalier's target takes for being demoralized increase by %1.|(CavalierLVL-2)/6|PRECLASS:1,Cavalier=8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 42,
+    "record_key": "Order of Vengeance ~ Air Grievances"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

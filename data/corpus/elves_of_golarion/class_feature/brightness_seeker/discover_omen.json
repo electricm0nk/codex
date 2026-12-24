@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Brightness Seeker ~ Discover Omen",
+    "name": "Discover Omen",
+    "class": "Brightness Seeker",
+    "description": "All Brightness Seekers know how to interpret the omens the natural world presents to them in order to discover lucky or unlucky actions for themselves and others. Once per day per class level, a Brightness Seeker may attempt to forecast the future of herself or a creature within 30 ft. Searching for an omen takes 1 hour of uninterrupted meditation; the Brightness Seeker rolls 1d20 and adds her class level and Charisma modifier to determine the omen check result. She may add a +3 to her roll if she knows the target's birthday and birth month, the target's true name or birth name, or his city of birth (or similarly specific geographic area); these bonuses stack if she knows more than one of these things. If the check result is 20 or higher, she learns an omen regarding that creature's next 24 hours. She may perform multiple forecasts for the same creature if the initial check fails to reveal an omen, but once she achieves a result, she cannot forecast for that creature again until a day has passed. A creature who knows his omen may utilize a onetime insight bonus equal to the Brightness Seeker's class level. This bonus may be used on any single attack roll, ability check, skill check, or saving throw made by the creature. Alternatively, he can apply the insight bonus to his AC against a single attack targeting them (even if flat-footed). Activating the effect doesn't take an action; the character can even activate the bonus on another creature's turn if needed. The character must choose to use this bonus before making the roll it is to modify. Once used, the effect of the omen ends.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Brightness Seeker ~ Discover Omen"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Brightness Seeker Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "All Brightness Seekers know how to interpret the omens the natural world presents to them in order to discover lucky or unlucky actions for themselves and others. Once per day per class level, a Brightness Seeker may attempt to forecast the future of herself or a creature within 30 ft. Searching for an omen takes 1 hour of uninterrupted meditation; the Brightness Seeker rolls 1d20 and adds her class level and Charisma modifier to determine the omen check result. She may add a +3 to her roll if she knows the target's birthday and birth month, the target's true name or birth name, or his city of birth (or similarly specific geographic area); these bonuses stack if she knows more than one of these things. If the check result is 20 or higher, she learns an omen regarding that creature's next 24 hours. She may perform multiple forecasts for the same creature if the initial check fails to reveal an omen, but once she achieves a result, she cannot forecast for that creature again until a day has passed. A creature who knows his omen may utilize a onetime insight bonus equal to the Brightness Seeker's class level. This bonus may be used on any single attack roll, ability check, skill check, or saving throw made by the creature. Alternatively, he can apply the insight bonus to his AC against a single attack targeting them (even if flat-footed). Activating the effect doesn't take an action; the character can even activate the bonus on another creature's turn if needed. The character must choose to use this bonus before making the roll it is to modify. Once used, the effect of the omen ends."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elves_of_golarion/eog_abilities_class.lst",
+    "sha256": "a7d4091c0ede011027cf1943d9c3a1fb7ac7473752fb8c47156af56ed4b8e736",
+    "line": 5,
+    "record_key": "Brightness Seeker ~ Discover Omen"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

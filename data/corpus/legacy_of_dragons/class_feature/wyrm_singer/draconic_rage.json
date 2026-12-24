@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Wyrm Singer ~ Draconic Rage",
+    "name": "Draconic Rage",
+    "class": "Skald",
+    "description": "A wyrm singer can kindle an echo of ancient rage felt between warring dragon clans in his allies. This ability acts as inspired rage, except those affected gain a +%1 morale bonus on melee attack and damage rolls and a +%2 morale bonus on saving throws against paralysis and sleep effects (but they still take a 1 penalty to their AC), rather than inspired rage's normal bonuses.|WyrmSingerCombatBonus|WyrmSingerSaveBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wyrm Singer ~ Draconic Rage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Features.WyrmSingerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WyrmSingerSaveBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WyrmSingerCombatBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A wyrm singer can kindle an echo of ancient rage felt between warring dragon clans in his allies. This ability acts as inspired rage, except those affected gain a +%1 morale bonus on melee attack and damage rolls and a +%2 morale bonus on saving throws against paralysis and sleep effects (but they still take a 1 penalty to their AC), rather than inspired rage's normal bonuses.|WyrmSingerCombatBonus|WyrmSingerSaveBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WyrmSingerCombatBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WyrmSingerCombatBonus|SkaldLVL/8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WyrmSingerSaveBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WyrmSingerSaveBonus|SkaldLVL/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 357,
+    "record_key": "Wyrm Singer ~ Draconic Rage"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

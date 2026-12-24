@@ -12,29 +12,13 @@
       "pcgen": 22
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "curse_of_the_crimson_throne_ap10:equipment:bone_house",
-          "curse_of_the_crimson_throne_ap10:equipment:bracelet_bronze",
-          "curse_of_the_crimson_throne_ap10:equipment:elixir_of_shadewalking",
-          "curse_of_the_crimson_throne_ap10:equipment:necklace_copper",
-          "curse_of_the_crimson_throne_ap10:equipment:shoanti_war_paint_black",
-          "curse_of_the_crimson_throne_ap10:equipment:shoanti_war_paint_blue",
-          "curse_of_the_crimson_throne_ap10:equipment:shoanti_war_paint_green",
-          "curse_of_the_crimson_throne_ap10:equipment:shoanti_war_paint_orange",
-          "curse_of_the_crimson_throne_ap10:equipment:shoanti_war_paint_red",
-          "curse_of_the_crimson_throne_ap10:equipment:shoanti_war_paint_silver",
-          "curse_of_the_crimson_throne_ap10:equipment:shoanti_war_paint_white",
-          "curse_of_the_crimson_throne_ap10:equipment:shoanti_war_paint_yellow",
-          "curse_of_the_crimson_throne_ap10:equipment:totem_spear"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap10_equip_arms_armor.lst",
         "ap10_equip_general.lst",
         "ap10_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 13,
       "pcgen": 13
     },
     "equipment_modifier": {
@@ -51,18 +35,11 @@
       "pcgen": 2
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "curse_of_the_crimson_throne_ap10:monster:bonestorm",
-          "curse_of_the_crimson_throne_ap10:monster:cinder_wolf",
-          "curse_of_the_crimson_throne_ap10:monster:havero",
-          "curse_of_the_crimson_throne_ap10:monster:red_reaver"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap10_races.lst"
       ],
-      "held": 0,
+      "held": 4,
       "pcgen": 4
     },
     "template": {
@@ -82,7 +59,7 @@
   "license": {
     "copyright_lines": 6,
     "isogl": true,
-    "records_processed": 22,
+    "records_processed": 39,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3,
@@ -102,6 +79,38 @@
         "date": "2008-07"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 44,
+        "code": "AP10"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 54
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 54
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 54
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 54,
+        "code": "AP10"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 54
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 50
@@ -117,18 +126,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap10 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10 (after the join's generators), then check",
-      "what": "equipment: 13 unit(s) not made in the lane",
-      "where": "data/corpus/curse_of_the_crimson_throne_ap10/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap10 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10 (after the join's generators), then check",
       "what": "equipment_modifier: 2 unit(s) not made in the lane",
       "where": "data/corpus/curse_of_the_crimson_throne_ap10/equipment_modifier/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap10 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10 (after the join's generators), then check",
-      "what": "monster: 4 unit(s) not made in the lane",
-      "where": "data/corpus/curse_of_the_crimson_throne_ap10/monster/"
     },
     {
       "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap10 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10 (after the join's generators), then check",

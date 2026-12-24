@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Chivalry Domain ~ Faithful Steed",
+    "name": "Faithful Steed",
+    "class": "Cleric",
+    "description": "When you use your judgment ability, your mount gains the benefit of",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chivalry Domain ~ Faithful Steed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "When you use your judgment ability, your mount gains the benefit of"
+      },
+      {
+        "key": "DESC",
+        "value": " one of your selected judgments.|PREVARLT:DomainLVL,16"
+      },
+      {
+        "key": "DESC",
+        "value": " two of your selected judgments.|PREVARGTEQ:DomainLVL,16"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities_class.lst",
+    "sha256": "846127760d48ac05a4f56b030eabb02cf15ddb6c81d750860ae52df90f052fa8",
+    "line": 25,
+    "record_key": "Chivalry Domain ~ Faithful Steed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

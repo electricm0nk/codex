@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Masterpiece ~ Song of the Stonebearers",
+    "name": "Song of the Stonebearers",
+    "class": "Masterpiece",
+    "description": "This working song consists of a strong rhythm and bone-shaking drum beats. By singing or beating a drum, you set up a good rhythm for manual labor, helping those who hear it push against the limits of their strength more easily. Up to one creature per bard level that can see and hear you can ignore the effects of encumbrance and armor on its skill checks and movement while you engage in this performance. This does not allow affected creatures to exceed their maximum carrying capacity.  Use: 2 bardic performance rounds per creature for every 10 minutes of duration. Action: 1 minute.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Song of the Stonebearers"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Song of the Stonebearers"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DESC",
+        "value": "This working song consists of a strong rhythm and bone-shaking drum beats."
+      },
+      {
+        "key": "DESC",
+        "value": " By singing or beating a drum, you set up a good rhythm for manual labor, helping those who hear it push against the limits of their strength more easily. Up to one creature per bard level that can see and hear you can ignore the effects of encumbrance and armor on its skill checks and movement while you engage in this performance. This does not allow affected creatures to exceed their maximum carrying capacity.  Use: 2 bardic performance rounds per creature for every 10 minutes of duration. Action: 1 minute."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+    "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+    "line": 10,
+    "record_key": "Masterpiece ~ Song of the Stonebearers"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

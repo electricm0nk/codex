@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Leshy Familiar ~ Fungus Leshy",
+    "name": "Fungus Leshy Familiar",
+    "class": "Leshy Familiar",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Leshy Familiar ~ Fungus Leshy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "LeshyTenderChoice2"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FungusLeshyFamiliar|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FungusLeshyFamiliar|1"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Familiar (Fungus Leshy)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 66,
+    "record_key": "Leshy Familiar ~ Fungus Leshy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

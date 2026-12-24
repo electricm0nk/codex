@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Arcane Healer ~ Channel Energy",
+    "name": "Channel Energy",
+    "class": "Arcane Healer",
+    "description": "An arcane healer gains the ability to channel positive energy as a cleric of one level lower than his level. If a creature within the channeled energy's area of effect would be allowed a save against its effects, the DC is %1.An arcane healer can use this ability %2 times per day|10+(floor(BardLVL/2))+CHA|ArcaneHealerChannelEnergyTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Healer ~ Channel Energy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "BardClassFeatures.BardArchetype.SpecialQuality.Supernatural.BardVersatilePerformance"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArcaneHealerChannelLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArcaneHealerChannelEnergyTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "An arcane healer gains the ability to channel positive energy as a cleric of one level lower than his level. If a creature within the channeled energy's area of effect would be allowed a save against its effects, the DC is %1.An arcane healer can use this ability %2 times per day|10+(floor(BardLVL/2))+CHA|ArcaneHealerChannelEnergyTimes"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Channel Positive Energy"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArcaneHealerChannelLVL|BardLVL-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArcaneHealerChannelEnergyTimes|1+(BardLVL/4)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 13,
+    "record_key": "Arcane Healer ~ Channel Energy"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

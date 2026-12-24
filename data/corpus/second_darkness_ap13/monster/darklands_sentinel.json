@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:51Z",
+  "data": {
+    "ability_keys": [
+      "second_darkness_ap13:monster_ability:darklands_sentinel_flare",
+      "second_darkness_ap13:monster_ability:darklands_sentinel_no_breath",
+      "second_darkness_ap13:monster_ability:darklands_sentinel_shocking_arc"
+    ],
+    "challenge_rating": "2",
+    "corpus_key": "Darklands Sentinel",
+    "external_ability_refs": [
+      "Immunity To Electricity"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "second_darkness_ap13:monster:darklands_sentinel",
+    "monster_class": "Magical Beast:3",
+    "name": "Darklands Sentinel",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d4",
+        "name": "Bite"
+      },
+      {
+        "damage_dice": "1d6",
+        "name": "Shocking Arc"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Magical Beast",
+    "size": "S",
+    "source_page": "p.80",
+    "speeds": [
+      {
+        "feet": 10,
+        "mode": "Walk"
+      },
+      {
+        "feet": 10,
+        "mode": "Climb"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 2
+      },
+      {
+        "ability": "DEX",
+        "amount": 2
+      },
+      {
+        "ability": "INT",
+        "amount": -6
+      },
+      {
+        "ability": "CHA",
+        "amount": -8
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap13/ap13_races.lst",
+    "sha256": "6d64284458e78843f57e7ff031a2dd42415922ce8839f4ec0c6b258605b3af24",
+    "line": 7,
+    "record_key": "Darklands Sentinel"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

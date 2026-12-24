@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Recklessness",
+    "name": "Recklessness",
+    "class": null,
+    "description": "Sometimes hasty action proves more useful than even the best laid plans",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.AttackOption"
+      },
+      {
+        "key": "DESC",
+        "value": "Sometimes hasty action proves more useful than even the best laid plans"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_abilities_class.lst",
+    "sha256": "a359416fd5eaea9ef292cad4798d9c13f9f2f5d0b8a178acc5cac102e62b43df",
+    "line": 8,
+    "record_key": "Recklessness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:05:00Z",
+  "data": {
+    "ability_keys": [
+      "faiths_and_philosophies:monster_ability:dwarf_caiman_hold_breath",
+      "faiths_and_philosophies:monster_ability:dwarf_caiman_sprint"
+    ],
+    "challenge_rating": "1/3",
+    "corpus_key": "Dwarf Caiman",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "faiths_and_philosophies:monster:dwarf_caiman",
+    "monster_class": "Animal:1",
+    "name": "Dwarf Caiman",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d4",
+        "name": "Bite"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Animal",
+    "size": "S",
+    "source_page": null,
+    "speeds": [
+      {
+        "feet": 10,
+        "mode": "Walk"
+      },
+      {
+        "feet": 30,
+        "mode": "Swim"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "CON",
+        "amount": 4
+      },
+      {
+        "ability": "INT",
+        "amount": -8
+      },
+      {
+        "ability": "CHA",
+        "amount": -8
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_races.lst",
+    "sha256": "8e85d254005fdebceda0081d21220df66c0616720cf645f9396764b01c678e85",
+    "line": 14,
+    "record_key": "Dwarf Caiman"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

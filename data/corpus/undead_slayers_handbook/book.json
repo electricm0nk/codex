@@ -25,143 +25,36 @@
       "pcgen": 2
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "undead_slayers_handbook:class_feature:cleric_archetype_roaming_exorcist",
-          "undead_slayers_handbook:class_feature:corpse_hunter_class_skills",
-          "undead_slayers_handbook:class_feature:corpse_hunter_disrupt_control",
-          "undead_slayers_handbook:class_feature:corpse_hunter_graveyard_stride",
-          "undead_slayers_handbook:class_feature:corpse_hunter_incorporeal_armament",
-          "undead_slayers_handbook:class_feature:corpse_hunter_spells",
-          "undead_slayers_handbook:class_feature:corpse_hunter_undead_exterminator",
-          "undead_slayers_handbook:class_feature:discovery_boneshard_bomb",
-          "undead_slayers_handbook:class_feature:discovery_ectoplasmic_bomb",
-          "undead_slayers_handbook:class_feature:discovery_phantom_limb",
-          "undead_slayers_handbook:class_feature:discovery_psychokinetic_tincture",
-          "undead_slayers_handbook:class_feature:medium_ectoplasmic_aptitude",
-          "undead_slayers_handbook:class_feature:medium_medium_patron",
-          "undead_slayers_handbook:class_feature:medium_shared_subconscious",
-          "undead_slayers_handbook:class_feature:medium_soul_walker",
-          "undead_slayers_handbook:class_feature:monk_archetype_spirit_master",
-          "undead_slayers_handbook:class_feature:ranger_archetype_corpse_hunter",
-          "undead_slayers_handbook:class_feature:roaming_exorcist_channel_energy",
-          "undead_slayers_handbook:class_feature:roaming_exorcist_curse_eater",
-          "undead_slayers_handbook:class_feature:roaming_exorcist_curse_seeker",
-          "undead_slayers_handbook:class_feature:roaming_exorcist_dedicated_wanderer",
-          "undead_slayers_handbook:class_feature:roaming_exorcist_dispossession",
-          "undead_slayers_handbook:class_feature:roaming_exorcist_domain",
-          "undead_slayers_handbook:class_feature:roaming_exorcist_proficiencies",
-          "undead_slayers_handbook:class_feature:roaming_exorcist_skill_ranks",
-          "undead_slayers_handbook:class_feature:roaming_exorcist_spirit_sleuth",
-          "undead_slayers_handbook:class_feature:roaming_exorcist_unseen_revealed",
-          "undead_slayers_handbook:class_feature:soul_warden",
-          "undead_slayers_handbook:class_feature:soul_warden_bonus_feat_channel_smite",
-          "undead_slayers_handbook:class_feature:soul_warden_bonus_feat_ectoplasmic_spell",
-          "undead_slayers_handbook:class_feature:soul_warden_bonus_feat_greater_channel_smite",
-          "undead_slayers_handbook:class_feature:soul_warden_bonus_feat_quick_channel",
-          "undead_slayers_handbook:class_feature:soul_warden_bonus_feat_threnodic_spell",
-          "undead_slayers_handbook:class_feature:soul_warden_bonus_feat_turn_undead",
-          "undead_slayers_handbook:class_feature:soul_warden_bonus_feat_undead_master",
-          "undead_slayers_handbook:class_feature:soul_warden_bonus_feats",
-          "undead_slayers_handbook:class_feature:soul_warden_channel_casting",
-          "undead_slayers_handbook:class_feature:soul_warden_channel_damage",
-          "undead_slayers_handbook:class_feature:soul_warden_corpse_whisperer",
-          "undead_slayers_handbook:class_feature:soul_warden_focus_item",
-          "undead_slayers_handbook:class_feature:soul_warden_harvest",
-          "undead_slayers_handbook:class_feature:soul_warden_life_shell",
-          "undead_slayers_handbook:class_feature:soul_warden_necrotic_resistance",
-          "undead_slayers_handbook:class_feature:soul_warden_negative_energy_ward",
-          "undead_slayers_handbook:class_feature:soul_warden_undead_imposition",
-          "undead_slayers_handbook:class_feature:soul_warden_weapon_and_armor_proficiency",
-          "undead_slayers_handbook:class_feature:spirit_master_diamond_spirit",
-          "undead_slayers_handbook:class_feature:spirit_master_purifying_palm",
-          "undead_slayers_handbook:class_feature:spirit_master_resilient_soul",
-          "undead_slayers_handbook:class_feature:spirit_master_spirit_burst",
-          "undead_slayers_handbook:class_feature:spirit_master_spirit_combat",
-          "undead_slayers_handbook:class_feature:spirit_master_spirit_flow",
-          "undead_slayers_handbook:class_feature:spirit_master_spirit_mastery",
-          "undead_slayers_handbook:class_feature:witch_archetype_medium"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ush_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 54,
       "pcgen": 54
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "undead_slayers_handbook:equipment:axe_of_forced_life",
-          "undead_slayers_handbook:equipment:bottled_sunlight",
-          "undead_slayers_handbook:equipment:carrion_bait",
-          "undead_slayers_handbook:equipment:drug_synthetic_mumia",
-          "undead_slayers_handbook:equipment:ectoplasmic_tracer",
-          "undead_slayers_handbook:equipment:garlic_tablets",
-          "undead_slayers_handbook:equipment:ghost_hunter_s_kit",
-          "undead_slayers_handbook:equipment:gloves_of_stolen_unlife",
-          "undead_slayers_handbook:equipment:gravedigger_s_kit",
-          "undead_slayers_handbook:equipment:hood_of_the_living",
-          "undead_slayers_handbook:equipment:infiltrator_s_onyx",
-          "undead_slayers_handbook:equipment:lady_s_spiral",
-          "undead_slayers_handbook:equipment:lifecollar_coat",
-          "undead_slayers_handbook:equipment:light_kit",
-          "undead_slayers_handbook:equipment:master_s_woe_stiletto",
-          "undead_slayers_handbook:equipment:necrobane_formaldehyde",
-          "undead_slayers_handbook:equipment:necrosalt",
-          "undead_slayers_handbook:equipment:pyramid_buster_s_kit",
-          "undead_slayers_handbook:equipment:ring_of_protected_life",
-          "undead_slayers_handbook:equipment:seance_kit",
-          "undead_slayers_handbook:equipment:shield_of_sunrise",
-          "undead_slayers_handbook:equipment:skeleton_slayer_s_kit",
-          "undead_slayers_handbook:equipment:spiritbane_spike",
-          "undead_slayers_handbook:equipment:undeath_aid_kit",
-          "undead_slayers_handbook:equipment:warding_ash",
-          "undead_slayers_handbook:equipment:zombie_slayer_s_kit"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ush_equip_arms_armor.lst",
         "ush_equip_general.lst"
       ],
-      "held": 0,
+      "held": 26,
       "pcgen": 26
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "undead_slayers_handbook:feat:align_equipment",
-          "undead_slayers_handbook:feat:bless_equipment",
-          "undead_slayers_handbook:feat:greater_bless_equipment",
-          "undead_slayers_handbook:feat:holy_water_assault",
-          "undead_slayers_handbook:feat:improved_bless_equipment",
-          "undead_slayers_handbook:feat:lingering_smite",
-          "undead_slayers_handbook:feat:weapon_versatility"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ush_feats.lst"
       ],
-      "held": 0,
+      "held": 7,
       "pcgen": 7
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "undead_slayers_handbook:spell:carrion_compass",
-          "undead_slayers_handbook:spell:empower_holy_water",
-          "undead_slayers_handbook:spell:force_anchor",
-          "undead_slayers_handbook:spell:life_shield",
-          "undead_slayers_handbook:spell:necromantic_burden",
-          "undead_slayers_handbook:spell:possession_trap",
-          "undead_slayers_handbook:spell:sphere_of_warding",
-          "undead_slayers_handbook:spell:undeath_inversion"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ush_spells.lst"
       ],
-      "held": 0,
+      "held": 8,
       "pcgen": 8
     },
     "trait": {
@@ -176,7 +69,7 @@
   "license": {
     "copyright_lines": 5,
     "isogl": true,
-    "records_processed": 14,
+    "records_processed": 109,
     "records_redacted": 7,
     "third_party_copyright_lines": [
       3
@@ -238,9 +131,62 @@
         "file": "ush_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 109,
+        "code": "USH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 119
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 119
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 119
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 119,
+        "code": "USH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 119
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 115
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 96,
+        "variant": "UndeadSlayersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 96
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 96
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 96
       }
     ],
     "ingest_diagnostic_book": [
@@ -339,26 +285,6 @@
       "command": "python3 scripts/book_lane.py run --id undead_slayers_handbook --pcgen-path pathfinder/paizo/player_companion/undead_slayers_handbook (after the join's generators), then check",
       "what": "class: 2 unit(s) not made in the lane",
       "where": "data/corpus/undead_slayers_handbook/class/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id undead_slayers_handbook --pcgen-path pathfinder/paizo/player_companion/undead_slayers_handbook (after the join's generators), then check",
-      "what": "class_feature: 54 unit(s) not made in the lane",
-      "where": "data/corpus/undead_slayers_handbook/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id undead_slayers_handbook --pcgen-path pathfinder/paizo/player_companion/undead_slayers_handbook (after the join's generators), then check",
-      "what": "equipment: 26 unit(s) not made in the lane",
-      "where": "data/corpus/undead_slayers_handbook/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id undead_slayers_handbook --pcgen-path pathfinder/paizo/player_companion/undead_slayers_handbook (after the join's generators), then check",
-      "what": "feat: 7 unit(s) not made in the lane",
-      "where": "data/corpus/undead_slayers_handbook/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id undead_slayers_handbook --pcgen-path pathfinder/paizo/player_companion/undead_slayers_handbook (after the join's generators), then check",
-      "what": "spell: 8 unit(s) not made in the lane",
-      "where": "data/corpus/undead_slayers_handbook/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/undead_slayers_handbook\"/*.pcc",

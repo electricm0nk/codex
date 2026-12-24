@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Goliath Druid ~ Primal Summons",
+    "name": "Primal Summons",
+    "class": "Druid",
+    "description": "A goliath druid adds the following creatures to the list of creatures she can normally summon using summon nature's ally spells. Summon Nature's Ally I: Compsognathus; II: Dimorphodon; III: Velociraptor; IV: Ogre, parasaurolophus; V: Glyptodon, iguanodon; VI: Baluchitherium, megalania; VII: Cliff giant; VIII: Spinosaurus; IX: Diplodocus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Goliath Druid ~ Primal Summons"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goliath Druid Class Feature.Druid Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A goliath druid adds the following creatures to the list of creatures she can normally summon using summon nature's ally spells. Summon Nature's Ally I: Compsognathus; II: Dimorphodon; III: Velociraptor; IV: Ogre, parasaurolophus; V: Glyptodon, iguanodon; VI: Baluchitherium, megalania; VII: Cliff giant; VIII: Spinosaurus; IX: Diplodocus."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_abilities_class.lst",
+    "sha256": "c56ba23ca80b782d52b1e7dd4e5572662bbbbce990a4dc8ab19c97edcf7e3c68",
+    "line": 21,
+    "record_key": "Goliath Druid ~ Primal Summons"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

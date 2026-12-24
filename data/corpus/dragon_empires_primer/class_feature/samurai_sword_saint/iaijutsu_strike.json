@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Samurai Sword Saint ~ Iaijutsu Strike",
+    "name": "Iaijutsu Strike",
+    "class": "Samurai Sword Saint",
+    "description": "You can perform a lightning-quick iaijutsu strike against the target of your challenge to inflict devastating wounds while drawing your sword. After you have challenged a foe but before you have attacked the target of your challenge, you may choose to use your iaijutsu strike as a",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Samurai Sword Saint ~ Iaijutsu Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.SamuraiMount"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SwordSaintIaijutsuBonusDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SwordSaintIaijutsuPenalty|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can perform a lightning-quick iaijutsu strike against the target of your challenge to inflict devastating wounds while drawing your sword. After you have challenged a foe but before you have attacked the target of your challenge, you may choose to use your iaijutsu strike as a"
+      },
+      {
+        "key": "DESC",
+        "value": "full-round|PREVARLT:SamuraiLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "standard|PREVARGTEQ:SamuraiLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "action, making an attack roll with your weapon as normal. In order to use this ability, your weapon must be sheathed at the start of your turn. If you successfully hit your opponent with an iaijutsu strike, your attack deals an additional +%1d6 points of damage. Any extra damage as a result of a successful iaijutsu  strike is not multiplied by a critical hit. After making an iaijutsu strike, you take a %2 penalty to your AC until your next turn, but your weapon is now drawn and you may continue to fight normally. Regardless of whether you hit your opponent with the iaijutsu strike, you cannot use this ability on the same foe more than once per day. This ability replaces a samurai's mount.|SwordSaintIaijutsuBonusDice|SwordSaintIaijutsuPenalty"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SwordSaintIaijutsuPenalty|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SwordSaintIaijutsuBonusDice|min((SamuraiLVL+1)/2,10)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SwordSaintIaijutsuPenalty|2|PREVARGTEQ:SamuraiLVL,10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 27,
+    "record_key": "Samurai Sword Saint ~ Iaijutsu Strike"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

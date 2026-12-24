@@ -1,0 +1,121 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Nanite Bloodline ~ Nanite Strike",
+    "name": "Nanite Strike",
+    "class": "Sorcerer",
+    "description": "As a free action, you can cause nanites to flow from your body and coat the striking end of any manufactured melee weapon you wield. When you hit with a melee attack using this weapon,",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nanite Bloodline ~ Nanite Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Nanite Bloodline ~ Power LVL 01.Sorcerer Bloodline Power.SpecialAttack.Special Attack.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Nanite"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Nanite_BloodlineProgressionLVL,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Nanite_BloodlinePower1LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Nanite_BloodlinePower1Times|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_NaniteNaniteStrike_PoisonDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a free action, you can cause nanites to flow from your body and coat the striking end of any manufactured melee weapon you wield. When you hit with a melee attack using this weapon,"
+      },
+      {
+        "key": "DESC",
+        "value": "it is treated as magical for the purposes of overcoming DR, and|PREVARGTEQ:Sorcerer_Nanite_BloodlinePower1LVL,5"
+      },
+      {
+        "key": "DESC",
+        "value": "some of the nanites infect the blood of the victim"
+      },
+      {
+        "key": "DESC",
+        "value": "(Poison--injury; save Fort DC %1; frequency 1/round for 6 rounds; effect 1 Str damage; cure 1 save).|Sorcerer_NaniteNaniteStrike_PoisonDC|PREVARLT:Sorcerer_Nanite_BloodlinePower1LVL,5"
+      },
+      {
+        "key": "DESC",
+        "value": "(Poison--injury; save Fort DC %1; frequency 1/round for 6 rounds; effect 1 Str and 1 Con damage; cure 1 save).|Sorcerer_NaniteNaniteStrike_PoisonDC|PREVARGTEQ:Sorcerer_Nanite_BloodlinePower1LVL,5|PREVARLT:Sorcerer_Nanite_BloodlinePower1LVL,7"
+      },
+      {
+        "key": "DESC",
+        "value": "(Poison--injury; save Fort DC %1; frequency 1/round for 6 rounds; effect 1d2 Str and 1d2 Con damage; cure 1 save).|Sorcerer_NaniteNaniteStrike_PoisonDC|PREVARGTEQ:Sorcerer_Nanite_BloodlinePower1LVL,7|PREVARLT:Sorcerer_Nanite_BloodlinePower1LVL,11"
+      },
+      {
+        "key": "DESC",
+        "value": "(Poison--injury; save Fort DC %1; frequency 1/round for 6 rounds; effect 1d2 Str and 1d2 Con damage; cure 2 saves).|Sorcerer_NaniteNaniteStrike_PoisonDC|PREVARGTEQ:Sorcerer_Nanite_BloodlinePower1LVL,11"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability for %1 rounds per day; these rounds need not be consecutive.|Sorcerer_Nanite_BloodlinePower1Times"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_NaniteNaniteStrike_PoisonDC|10+(Sorcerer_Nanite_BloodlinePower1LVL/2)+CON"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(poison DC %1, %2 rounds/day)|Sorcerer_NaniteNaniteStrike_PoisonDC|Sorcerer_Nanite_BloodlinePower1Times|PREVARLT:Sorcerer_Nanite_BloodlinePower1LVL,5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(weapon treated as magic, poison DC %1, %2 rounds/day)|Sorcerer_NaniteNaniteStrike_PoisonDC|Sorcerer_Nanite_BloodlinePower1Times|PREVARGTEQ:Sorcerer_Nanite_BloodlinePower1LVL,5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_Nanite_BloodlinePower1Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Rounds per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|NaniteBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 107,
+    "record_key": "Nanite Bloodline ~ Nanite Strike"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_12)",
+    "name": "Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_12)",
+    "class": null,
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_12) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_30n Liberator"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.BarbarianArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Barbarian=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_12) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_30n Liberator],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_12)_ClassSkills=True,Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_12)_UncannyDodge=True,Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_12)_ImprovedUncannyDodge=True,Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_12)_IndomitableWill=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_30n Liberator ~ Class Skill|PRECLASS:1,Barbarian=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_30n Liberator ~ Hard Hitter|PRECLASS:1,Barbarian=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_30n Liberator ~ Disruptor|PRECLASS:1,Barbarian=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_30n Liberator ~ Hide from Constructs|PRECLASS:1,Barbarian=14"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "FACT",
+        "value": "Barbarian_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Barbarian_Archetype_UncannyDodge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Barbarian_Archetype_ImprovedUncannyDodge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Barbarian_Archetype_IndomitableWill|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Barbarian_CF_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Barbarian_CF_UncannyDodge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Barbarian_CF_ImprovedUncannyDodge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Barbarian_CF_IndomitableWill|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 12,
+    "record_key": "Codex-Named Unit (class_feature_people_of_the_river_potr_abilities_class_lst_12)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "people_of_the_river:potr_abilities_class.lst:12"
+  }
+}

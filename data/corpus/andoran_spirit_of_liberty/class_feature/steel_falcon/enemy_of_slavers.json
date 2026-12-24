@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures",
+      "Steel Falcon Class Feature",
+      "SpecialQuality"
+    ],
+    "key": "Steel Falcon ~ Enemy of Slavers",
+    "name": "Enemy of Slavers",
+    "class": "Steel Falcon",
+    "description": "You gain a +%1 bonus on Bluff, Knowledge, Perception, Sense Motive, and Survival checks against slavers and slave-owners. Likewise, you get a +%1 bonus on weapon attack and damage rolls against them. This is treated as a favored enemy bonus. If you have a favored enemy bonus from another class and your target is a slaver as well as a favored enemy of another type, the bonuses do not stack, and you simply use whichever bonus is higher.|EnemyOfSlaversSteelFalconBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Steel Falcon ~ Enemy of Slavers"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.AttackOption"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EnemyOfSlaversSteelFalconBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 bonus on Bluff, Knowledge, Perception, Sense Motive, and Survival checks against slavers and slave-owners. Likewise, you get a +%1 bonus on weapon attack and damage rolls against them. This is treated as a favored enemy bonus. If you have a favored enemy bonus from another class and your target is a slaver as well as a favored enemy of another type, the bonuses do not stack, and you simply use whichever bonus is higher.|EnemyOfSlaversSteelFalconBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_abilities_class.lst",
+    "sha256": "c4c794552447e103939d946ee7e64faaf4825d20aee0f20d45292e1d9f7e898c",
+    "line": 10,
+    "record_key": "Steel Falcon ~ Enemy of Slavers"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Virtuous Bravo ~ Panache and Deeds",
+    "name": "Panache and Deeds",
+    "class": "Paladin",
+    "description": "A virtuous bravo gains the swashbuckler’s panache class feature along with the following swashbuckler deeds; dodging panache, menacing swordplay, opportune parry and riposte, precise strike, and swashbuckler initiative. The virtuous bravo’s paladin levels stack with any swashbuckler levels when using these deeds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Virtuous Bravo ~ Panache and Deeds"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Feature.VirtuousBravoClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SwashbucklerDeedsLVL|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "DESC",
+        "value": "A virtuous bravo gains the swashbuckler’s panache class feature along with the following swashbuckler deeds; dodging panache, menacing swordplay, opportune parry and riposte, precise strike, and swashbuckler initiative. The virtuous bravo’s paladin levels stack with any swashbuckler levels when using these deeds."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|No Spellcasting ~ Paladin|Swashbuckler ~ Panache|Swashbuckler ~ Dodging Panache|Swashbuckler ~ Menacing Swordplay|Swashbuckler ~ Opportune Parry and Riposte|Swashbuckler ~ Precise Strike|Swashbuckler ~ Swashbuckler Initiative"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SwashbucklerDeedsLVL|PaladinLVL"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Panache Tracker"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 152,
+    "record_key": "Virtuous Bravo ~ Panache and Deeds"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

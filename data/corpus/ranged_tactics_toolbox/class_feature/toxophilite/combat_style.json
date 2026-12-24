@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Toxophilite ~ Combat Style",
+    "name": "Combat Style",
+    "class": "Ranger",
+    "description": "A toxophilite must select one of two ranged combat styles to pursue: archery or crossbow.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Toxophilite ~ Combat Style"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Ranger Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A toxophilite must select one of two ranged combat styles to pursue: archery or crossbow."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerCombatStyleNaturalWeaponAllowed,RangerCombatStyleTwoWeaponAllowed,RangerCombatStyleMountedCombatAllowed,RangerCombatStyleTwoHandedWeaponAllowed,RangerCombatStyleWeaponAndShieldAllowed|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+    "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+    "line": 89,
+    "record_key": "Toxophilite ~ Combat Style"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

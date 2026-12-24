@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Invigorator ~ Bestow Hope",
+    "name": "Bestow Hope",
+    "class": "Paladin",
+    "description": "As a swift action during combat, the invigorator can choose %1 nonevil allies within sight upon whom to bestow hope. Once activated, bestow hope grants the invigorator and these allies DR %2/- until the combat ends, at which point the damage reduction immediately ends. The invigorator can use this ability %3 times per day.|InvigoratorBestowHopeNumber|InvigoratorBestowHopeBonus|InvigoratorBestowHopeTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Invigorator ~ Bestow Hope"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.InvigoratorClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InvigoratorBestowHopeBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InvigoratorBestowHopeTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InvigoratorBestowHopeNumber|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action during combat, the invigorator can choose %1 nonevil allies within sight upon whom to bestow hope. Once activated, bestow hope grants the invigorator and these allies DR %2/- until the combat ends, at which point the damage reduction immediately ends. The invigorator can use this ability %3 times per day.|InvigoratorBestowHopeNumber|InvigoratorBestowHopeBonus|InvigoratorBestowHopeTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvigoratorBestowHopeNumber|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvigoratorBestowHopeNumber|1|PREVARGTEQ:classlevel(\"Paladin\"),7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvigoratorBestowHopeNumber|1|PREVARGTEQ:classlevel(\"Paladin\"),20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvigoratorBestowHopeBonus|1+min((classlevel(\"Paladin\")-1)/3,6)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvigoratorBestowHopeTimes|3+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 267,
+    "record_key": "Invigorator ~ Bestow Hope"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

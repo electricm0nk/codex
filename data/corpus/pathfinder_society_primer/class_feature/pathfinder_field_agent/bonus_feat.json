@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Pathfinder Field Agent ~ Bonus Feat",
+    "name": "Bonus Feat",
+    "class": "Pathfinder Field Agent",
+    "description": "At 2nd level and every 3 levels thereafter, a Pathfinder field agent can select a bonus feat. Each of these bonus feats must be Skill Focus or a teamwork feat. The Pathfinder field agent must meet the prerequisites of the selected bonus feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Field Agent ~ Bonus Feat"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pathfinder Field Agent Class Features.ClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PathfinderFieldAgentBonusFeatLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level and every 3 levels thereafter, a Pathfinder field agent can select a bonus feat. Each of these bonus feats must be Skill Focus or a teamwork feat. The Pathfinder field agent must meet the prerequisites of the selected bonus feat."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Pathfinder Field Agent Bonus Feat|PathfinderFieldAgentBonusFeatLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PathfinderFieldAgentBonusFeatLVL|floor((PathfinderFieldAgentLVL+1)/3)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities_class.lst",
+    "sha256": "d3370606e8a9daa497193f55bcee0dad143c7dd46881e086a1c9bed99c155251",
+    "line": 20,
+    "record_key": "Pathfinder Field Agent ~ Bonus Feat"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

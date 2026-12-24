@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Foundation of Faith ~ Bastion",
+    "name": "Bastion",
+    "class": "Cleric",
+    "description": "A foundation of faith is an unbreakable obstacle, unmoved by threats and violence alike. The foundation of faith adds her Constitution bonus to her CMD and to the DC of attempts to use the Intimidate skill against her.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Foundation of Faith ~ Bastion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cleric Class Features.FoundationOfFaithClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A foundation of faith is an unbreakable obstacle, unmoved by threats and violence alike. The foundation of faith adds her Constitution bonus to her CMD and to the DC of attempts to use the Intimidate skill against her."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CMD|CON"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 104,
+    "record_key": "Foundation of Faith ~ Bastion"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Groom ~ Hide the Horses",
+    "name": "Hide the Horses",
+    "class": "Groom",
+    "description": "A Groom finds the best place to stable and conceal a party's mounts while the group explores a dungeon. A Groom adds +%1 on Stealth skill checks for both herself and the mounts she's hiding while she is concealing a party's mounts.|max(1,RangerLVL/2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Groom ~ Hide the Horses"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ArchetypeAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A Groom finds the best place to stable and conceal a party's mounts while the group explores a dungeon. A Groom adds +%1 on Stealth skill checks for both herself and the mounts she's hiding while she is concealing a party's mounts.|max(1,RangerLVL/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities_class.lst",
+    "sha256": "9a1163c48c3c793d5e274e7e7d7582b63f0b9d0fce8d41e90ccebd64693f4976",
+    "line": 55,
+    "record_key": "Groom ~ Hide the Horses"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

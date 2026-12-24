@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Chronomancer ~ Accelerate",
+    "name": "Accelerate",
+    "class": "Wizard",
+    "description": "When casting a spell, the chronomancer can expend 2 points from his temporal pool to apply the effects of haste to one creature affected by the spell until the end of the chronomancer's next turn.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chronomancer ~ Accelerate"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wizard Class Features.ChronomancerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "DESC",
+        "value": "When casting a spell, the chronomancer can expend 2 points from his temporal pool to apply the effects of haste to one creature affected by the spell until the end of the chronomancer's next turn."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 325,
+    "record_key": "Chronomancer ~ Accelerate"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

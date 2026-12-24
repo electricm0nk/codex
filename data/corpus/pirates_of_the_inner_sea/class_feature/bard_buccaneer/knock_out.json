@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Bard Buccaneer ~ Knock Out",
+    "name": "Knock Out",
+    "class": "Bard Buccaneer",
+    "description": "You may focus your blows in an attempt to knock out an opponent. Once per day as a swift action, you can choose one target to attempt to knock out. You add +%1 on your attack roll and +%2 on any nonlethal damage rolls made against the target. The bonus lasts until you deal nonlethal damage to your target or until you choose a new target to attempt to knock out.|BuccaneerKnockOutAttackBonus|BuccaneerKnockOutDamageBonus|PREVAREQ:BuccaneerKnockOutTimes,1 You may focus your blows in an attempt to knock out an opponent. %1 times per day as a swift action, you can choose one target to attempt to knock out. You add +%2 on your attack roll and +%3 on any nonlethal damage rolls made against the target. The bonus lasts until you deal nonlethal damage to your target or until you choose a new target to attempt to knock out.|BuccaneerKnockOutTimes|BuccaneerKnockOutAttackBonus|BuccaneerKnockOutDamageBonus|PREVARGT:BuccaneerKnockOutTimes,1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bard Buccaneer ~ Knock Out"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.BardLoreMaster"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BuccaneerKnockOutTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BuccaneerKnockOutAttackBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BuccaneerKnockOutDamageBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You may focus your blows in an attempt to knock out an opponent. Once per day as a swift action, you can choose one target to attempt to knock out. You add +%1 on your attack roll and +%2 on any nonlethal damage rolls made against the target. The bonus lasts until you deal nonlethal damage to your target or until you choose a new target to attempt to knock out.|BuccaneerKnockOutAttackBonus|BuccaneerKnockOutDamageBonus|PREVAREQ:BuccaneerKnockOutTimes,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You may focus your blows in an attempt to knock out an opponent. %1 times per day as a swift action, you can choose one target to attempt to knock out. You add +%2 on your attack roll and +%3 on any nonlethal damage rolls made against the target. The bonus lasts until you deal nonlethal damage to your target or until you choose a new target to attempt to knock out.|BuccaneerKnockOutTimes|BuccaneerKnockOutAttackBonus|BuccaneerKnockOutDamageBonus|PREVARGT:BuccaneerKnockOutTimes,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BuccaneerKnockOutTimes|(BardLvl+1)/6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BuccaneerKnockOutAttackBonus|max(CHA,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BuccaneerKnockOutDamageBonus|BardLvl"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+    "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+    "line": 46,
+    "record_key": "Bard Buccaneer ~ Knock Out"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Succor Mystery ~ Perfect Aid",
+    "name": "Perfect Aid",
+    "class": "Oracle",
+    "description": "You can effortlessly give aid to your allies, whether that means providing them with help attacking or defending them in the heat of combat. You gain Bodyguard as a bonus feat, and whenever you use the aid another action to provide a bonus on attack rolls or to AC to one of your allies, the bonus you provide increases by %1. It doesn't stack with other feats or class features that improve the bonus you provide when using the aid another action. This revelation also counts as the Combat Expertise feat, but only for the purpose of meeting the prerequisites of the Swift Aid feat and any feat that lists Swift Aid as a prerequisite.|OraclePerfectAidBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Succor Mystery ~ Perfect Aid"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.SuccorRevelation.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OraclePerfectAidBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can effortlessly give aid to your allies, whether that means providing them with help attacking or defending them in the heat of combat. You gain Bodyguard as a bonus feat, and whenever you use the aid another action to provide a bonus on attack rolls or to AC to one of your allies, the bonus you provide increases by %1. It doesn't stack with other feats or class features that improve the bonus you provide when using the aid another action. This revelation also counts as the Combat Expertise feat, but only for the purpose of meeting the prerequisites of the Swift Aid feat and any feat that lists Swift Aid as a prerequisite.|OraclePerfectAidBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OraclePerfectAidBonus|1+(classlevel(\"Oracle\")-4)/5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Bodyguard"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 68,
+    "record_key": "Succor Mystery ~ Perfect Aid"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

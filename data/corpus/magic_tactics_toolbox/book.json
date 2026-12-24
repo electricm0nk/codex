@@ -4,246 +4,38 @@
   "id": "magic_tactics_toolbox",
   "kinds": {
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "magic_tactics_toolbox:class_feature:advanced_weapon_training_combat_competence",
-          "magic_tactics_toolbox:class_feature:advanced_weapon_training_warrior_spirit",
-          "magic_tactics_toolbox:class_feature:alchemist_archetype_dimensional_excavator",
-          "magic_tactics_toolbox:class_feature:blessings_curse_blessing",
-          "magic_tactics_toolbox:class_feature:bloodline_feat_blood_havoc",
-          "magic_tactics_toolbox:class_feature:bloodline_feat_blood_intensity",
-          "magic_tactics_toolbox:class_feature:bloodline_feat_blood_piercing",
-          "magic_tactics_toolbox:class_feature:bloodline_mutation_blood_havoc",
-          "magic_tactics_toolbox:class_feature:bloodline_mutation_blood_intensity",
-          "magic_tactics_toolbox:class_feature:bloodline_mutation_blood_piercing",
-          "magic_tactics_toolbox:class_feature:bloodrager_archetype_blood_havoc",
-          "magic_tactics_toolbox:class_feature:bloodrager_archetype_blood_intensity",
-          "magic_tactics_toolbox:class_feature:bloodrager_archetype_blood_piercing",
-          "magic_tactics_toolbox:class_feature:bold_stare_manifold_stare",
-          "magic_tactics_toolbox:class_feature:cleric_archetype_divine_scourge",
-          "magic_tactics_toolbox:class_feature:cryptid_scholar_intuitive_monster_lore",
-          "magic_tactics_toolbox:class_feature:cryptid_scholar_knowledgeable_strike",
-          "magic_tactics_toolbox:class_feature:cryptid_scholar_opportune_advice",
-          "magic_tactics_toolbox:class_feature:curse_blessing_hexing_attack",
-          "magic_tactics_toolbox:class_feature:curse_blessing_retributive_curse",
-          "magic_tactics_toolbox:class_feature:curse_subdomain",
-          "magic_tactics_toolbox:class_feature:dimensional_excavator_extradimensional_extract",
-          "magic_tactics_toolbox:class_feature:dimensional_excavator_precipitous_discoveries",
-          "magic_tactics_toolbox:class_feature:discovery_acid_pit",
-          "magic_tactics_toolbox:class_feature:discovery_alchemical_strike",
-          "magic_tactics_toolbox:class_feature:discovery_hungry_pit",
-          "magic_tactics_toolbox:class_feature:discovery_spiked_pit",
-          "magic_tactics_toolbox:class_feature:divine_scourge_agony",
-          "magic_tactics_toolbox:class_feature:divine_scourge_blight",
-          "magic_tactics_toolbox:class_feature:divine_scourge_cursed_wound",
-          "magic_tactics_toolbox:class_feature:divine_scourge_curser",
-          "magic_tactics_toolbox:class_feature:divine_scourge_divine_hexes",
-          "magic_tactics_toolbox:class_feature:divine_scourge_evil_eye",
-          "magic_tactics_toolbox:class_feature:divine_scourge_hoarfrost",
-          "magic_tactics_toolbox:class_feature:divine_scourge_infected_wounds",
-          "magic_tactics_toolbox:class_feature:divine_scourge_misfortune",
-          "magic_tactics_toolbox:class_feature:divine_scourge_nightmares",
-          "magic_tactics_toolbox:class_feature:divine_scourge_retribution",
-          "magic_tactics_toolbox:class_feature:divine_scourge_scar",
-          "magic_tactics_toolbox:class_feature:divine_scourge_slumber",
-          "magic_tactics_toolbox:class_feature:divine_scourge_unnerve_beasts",
-          "magic_tactics_toolbox:class_feature:drovier_communal_aspect",
-          "magic_tactics_toolbox:class_feature:drovier_nature_s_bond",
-          "magic_tactics_toolbox:class_feature:druid_archetype_drovier",
-          "magic_tactics_toolbox:class_feature:druid_archetype_toxicologist",
-          "magic_tactics_toolbox:class_feature:havocker_infusion",
-          "magic_tactics_toolbox:class_feature:havocker_patron_element",
-          "magic_tactics_toolbox:class_feature:havocker_spellburn",
-          "magic_tactics_toolbox:class_feature:hunter_archetype_patient_ambusher",
-          "magic_tactics_toolbox:class_feature:implement_school_focus_power_item_mastery_feat",
-          "magic_tactics_toolbox:class_feature:inquisitor_archetype_urban_infiltrator",
-          "magic_tactics_toolbox:class_feature:investigator_archetype_cryptid_scholar",
-          "magic_tactics_toolbox:class_feature:investigator_archetype_questioner",
-          "magic_tactics_toolbox:class_feature:investigator_rogue_talent_innocent_facade",
-          "magic_tactics_toolbox:class_feature:investigator_rogue_talent_rapid_perception",
-          "magic_tactics_toolbox:class_feature:investigator_rogue_talent_scry_slip",
-          "magic_tactics_toolbox:class_feature:magus_arcana_spell_trap",
-          "magic_tactics_toolbox:class_feature:magus_archetype_spell_trapper",
-          "magic_tactics_toolbox:class_feature:overseer_controlling_magic",
-          "magic_tactics_toolbox:class_feature:overseer_spirit_surge",
-          "magic_tactics_toolbox:class_feature:patient_ambusher_class_skills",
-          "magic_tactics_toolbox:class_feature:patient_ambusher_launch_trap",
-          "magic_tactics_toolbox:class_feature:patient_ambusher_learned_traps",
-          "magic_tactics_toolbox:class_feature:patient_ambusher_trap",
-          "magic_tactics_toolbox:class_feature:patient_ambusher_trapfinding",
-          "magic_tactics_toolbox:class_feature:questioner_inspiration_for_subterfuge",
-          "magic_tactics_toolbox:class_feature:questioner_know_it_all",
-          "magic_tactics_toolbox:class_feature:questioner_restricted_talents",
-          "magic_tactics_toolbox:class_feature:questioner_spells",
-          "magic_tactics_toolbox:class_feature:rogue_feat_expert_sniper",
-          "magic_tactics_toolbox:class_feature:rogue_feat_master_sniper",
-          "magic_tactics_toolbox:class_feature:rogue_talent_dampen_presence",
-          "magic_tactics_toolbox:class_feature:rogue_talent_eldritch_conduit",
-          "magic_tactics_toolbox:class_feature:rogue_talent_glib_facade",
-          "magic_tactics_toolbox:class_feature:rogue_talent_innocent_facade",
-          "magic_tactics_toolbox:class_feature:rogue_talent_just_a_face_in_the_crowd",
-          "magic_tactics_toolbox:class_feature:rogue_talent_occult_dungeoneer",
-          "magic_tactics_toolbox:class_feature:rogue_talent_rapid_perception",
-          "magic_tactics_toolbox:class_feature:rogue_talent_scry_slip",
-          "magic_tactics_toolbox:class_feature:rogue_talent_spell_storing",
-          "magic_tactics_toolbox:class_feature:rogue_talent_superior_sniper",
-          "magic_tactics_toolbox:class_feature:rogue_talent_the_whole_time",
-          "magic_tactics_toolbox:class_feature:rogue_talent_unlock_ki",
-          "magic_tactics_toolbox:class_feature:saga_lay_of_scholar_king",
-          "magic_tactics_toolbox:class_feature:saga_saga_of_the_witch_queen",
-          "magic_tactics_toolbox:class_feature:shaman_archetype_overseer",
-          "magic_tactics_toolbox:class_feature:shaman_hex_blood_hex",
-          "magic_tactics_toolbox:class_feature:sorcerer_archetype_blood_havoc",
-          "magic_tactics_toolbox:class_feature:sorcerer_archetype_blood_intensity",
-          "magic_tactics_toolbox:class_feature:sorcerer_archetype_blood_piercing",
-          "magic_tactics_toolbox:class_feature:spell_trapper_class_skills",
-          "magic_tactics_toolbox:class_feature:spell_trapper_diminished_arcana",
-          "magic_tactics_toolbox:class_feature:spell_trapper_distant_trapping",
-          "magic_tactics_toolbox:class_feature:spell_trapper_spell_traps",
-          "magic_tactics_toolbox:class_feature:toxicologist_expanded_repertoire",
-          "magic_tactics_toolbox:class_feature:toxicologist_expert_poisoner",
-          "magic_tactics_toolbox:class_feature:toxicologist_natural_poison_lore",
-          "magic_tactics_toolbox:class_feature:toxicologist_toxic_shaper",
-          "magic_tactics_toolbox:class_feature:urban_infiltrator_a_thousand_faces",
-          "magic_tactics_toolbox:class_feature:urban_infiltrator_class_skills",
-          "magic_tactics_toolbox:class_feature:urban_infiltrator_gifted_detective",
-          "magic_tactics_toolbox:class_feature:witch_archetype_havocker",
-          "magic_tactics_toolbox:class_feature:witch_hex_blood_hex"
-        ]
-      },
+      "excluded": {},
       "files": [
         "magtt_abilities_class.lst",
         "support/magtt_abilities_class_dh.lst",
         "support/magtt_abilities_class_dtt.lst",
         "support/magtt_abilities_class_oa.lst"
       ],
-      "held": 0,
+      "held": 103,
       "pcgen": 103
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "magic_tactics_toolbox:equipment:lore_needle",
-          "magic_tactics_toolbox:equipment:monster_killer_s_folio",
-          "magic_tactics_toolbox:equipment:rod_gravitic_force",
-          "magic_tactics_toolbox:equipment:rod_hindered_healing",
-          "magic_tactics_toolbox:equipment:rod_minor_curses",
-          "magic_tactics_toolbox:equipment:rod_perilous_pits",
-          "magic_tactics_toolbox:equipment:rod_spellsight",
-          "magic_tactics_toolbox:equipment:rod_subtle_menace",
-          "magic_tactics_toolbox:equipment:rod_tangling_ectoplasm",
-          "magic_tactics_toolbox:equipment:saccadic_focusing_prism",
-          "magic_tactics_toolbox:equipment:sigil_chalk"
-        ]
-      },
+      "excluded": {},
       "files": [
         "magtt_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 11,
       "pcgen": 11
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "magic_tactics_toolbox:feat:abeyance",
-          "magic_tactics_toolbox:feat:ability_mastery",
-          "magic_tactics_toolbox:feat:acute_shot",
-          "magic_tactics_toolbox:feat:alchemical_strike",
-          "magic_tactics_toolbox:feat:blunt_blade",
-          "magic_tactics_toolbox:feat:brisk_spell",
-          "magic_tactics_toolbox:feat:bull_s_eye",
-          "magic_tactics_toolbox:feat:burning_amplification",
-          "magic_tactics_toolbox:feat:cataract",
-          "magic_tactics_toolbox:feat:channeling_variance",
-          "magic_tactics_toolbox:feat:chilling_amplification",
-          "magic_tactics_toolbox:feat:concealment_mastery",
-          "magic_tactics_toolbox:feat:consumption",
-          "magic_tactics_toolbox:feat:disconcerting_stare",
-          "magic_tactics_toolbox:feat:discovery_faith_magic",
-          "magic_tactics_toolbox:feat:discovery_psychic_preparation",
-          "magic_tactics_toolbox:feat:eldritch_assault",
-          "magic_tactics_toolbox:feat:encouraging_spell",
-          "magic_tactics_toolbox:feat:expanded_metakinesis_disrupting_spell",
-          "magic_tactics_toolbox:feat:expanded_metakinesis_ectoplasmic_spell",
-          "magic_tactics_toolbox:feat:expanded_metakinesis_furious_spell",
-          "magic_tactics_toolbox:feat:expanded_metakinesis_merciful_spell",
-          "magic_tactics_toolbox:feat:expanded_metakinesis_piercing_spell",
-          "magic_tactics_toolbox:feat:extra_blood_hex",
-          "magic_tactics_toolbox:feat:extra_variance",
-          "magic_tactics_toolbox:feat:falter",
-          "magic_tactics_toolbox:feat:force_shield_mastery",
-          "magic_tactics_toolbox:feat:hinder",
-          "magic_tactics_toolbox:feat:hindrance_dismissal",
-          "magic_tactics_toolbox:feat:implement_mastery",
-          "magic_tactics_toolbox:feat:manifold_stare_1",
-          "magic_tactics_toolbox:feat:manifold_stare_2",
-          "magic_tactics_toolbox:feat:manifold_stare_3",
-          "magic_tactics_toolbox:feat:practiced_ritualist",
-          "magic_tactics_toolbox:feat:racial_item_mastery",
-          "magic_tactics_toolbox:feat:resistance_mastery",
-          "magic_tactics_toolbox:feat:restoration_mastery",
-          "magic_tactics_toolbox:feat:saga_lay_of_scholar_king",
-          "magic_tactics_toolbox:feat:saga_saga_of_the_witch_queen",
-          "magic_tactics_toolbox:feat:scale_and_skin",
-          "magic_tactics_toolbox:feat:shocking_amplification",
-          "magic_tactics_toolbox:feat:symbolic_mastery",
-          "magic_tactics_toolbox:feat:uncertainty",
-          "magic_tactics_toolbox:feat:vast_spell",
-          "magic_tactics_toolbox:feat:weapon_evoker_mastery"
-        ]
-      },
+      "excluded": {},
       "files": [
         "magtt_feats.lst"
       ],
-      "held": 0,
+      "held": 45,
       "pcgen": 45
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "magic_tactics_toolbox:spell:akashic_communion",
-          "magic_tactics_toolbox:spell:alaznist_s_jinx",
-          "magic_tactics_toolbox:spell:bind_sage",
-          "magic_tactics_toolbox:spell:biting_words",
-          "magic_tactics_toolbox:spell:bone_fists",
-          "magic_tactics_toolbox:spell:bouncing_bomb_admixture",
-          "magic_tactics_toolbox:spell:earsend",
-          "magic_tactics_toolbox:spell:flash_forward",
-          "magic_tactics_toolbox:spell:flexile_curse",
-          "magic_tactics_toolbox:spell:hidden_blades",
-          "magic_tactics_toolbox:spell:impenetrable_veil",
-          "magic_tactics_toolbox:spell:innocuous_shape",
-          "magic_tactics_toolbox:spell:irregular_size",
-          "magic_tactics_toolbox:spell:itching_curse",
-          "magic_tactics_toolbox:spell:kalistocrat_s_nightmare",
-          "magic_tactics_toolbox:spell:lost_legacy",
-          "magic_tactics_toolbox:spell:nondetection_lesser",
-          "magic_tactics_toolbox:spell:particulate_form",
-          "magic_tactics_toolbox:spell:phantasmal_reminder",
-          "magic_tactics_toolbox:spell:phasic_challenge",
-          "magic_tactics_toolbox:spell:poisoned_egg",
-          "magic_tactics_toolbox:spell:release_the_hounds",
-          "magic_tactics_toolbox:spell:roaming_pit",
-          "magic_tactics_toolbox:spell:saga_lay_of_scholar_king",
-          "magic_tactics_toolbox:spell:saga_saga_of_the_witch_queen",
-          "magic_tactics_toolbox:spell:secluded_grimoire",
-          "magic_tactics_toolbox:spell:spell_trap_i",
-          "magic_tactics_toolbox:spell:spell_trap_ii",
-          "magic_tactics_toolbox:spell:spell_trap_iii",
-          "magic_tactics_toolbox:spell:spell_trap_iv",
-          "magic_tactics_toolbox:spell:spell_trap_v",
-          "magic_tactics_toolbox:spell:spell_trap_vi",
-          "magic_tactics_toolbox:spell:spellcurse",
-          "magic_tactics_toolbox:spell:symbol_of_distraction",
-          "magic_tactics_toolbox:spell:touch_of_slumber",
-          "magic_tactics_toolbox:spell:wall_of_bone",
-          "magic_tactics_toolbox:spell:warp_metal"
-        ]
-      },
+      "excluded": {},
       "files": [
         "magtt_spells.lst"
       ],
-      "held": 0,
+      "held": 37,
       "pcgen": 37
     },
     "template": {
@@ -259,8 +51,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 3,
-    "records_redacted": 0,
+    "records_processed": 199,
+    "records_redacted": 16,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -292,7 +84,7 @@
     {
       "campaign": "Dungeoneer's Handbook",
       "path": "pathfinder/paizo/player_companion/dungeoneers_handbook",
-      "status": "lane:dungeoneers_handbook"
+      "status": "held:dungeoneers_handbook"
     },
     {
       "campaign": "Dirty Tactics Toolbox",
@@ -329,9 +121,62 @@
         "file": "magtt_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 91,
+        "code": "MagTT"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 101
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 101
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 101
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 101,
+        "code": "MagTT"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 101
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 97
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 79,
+        "variant": "MagicTacticsToolbox"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 79
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 79
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 79
       }
     ],
     "ingest_diagnostic_book": [
@@ -425,26 +270,5 @@
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id magic_tactics_toolbox --pcgen-path pathfinder/paizo/player_companion/magic_tactics_toolbox (after the join's generators), then check",
-      "what": "class_feature: 103 unit(s) not made in the lane",
-      "where": "data/corpus/magic_tactics_toolbox/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id magic_tactics_toolbox --pcgen-path pathfinder/paizo/player_companion/magic_tactics_toolbox (after the join's generators), then check",
-      "what": "equipment: 11 unit(s) not made in the lane",
-      "where": "data/corpus/magic_tactics_toolbox/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id magic_tactics_toolbox --pcgen-path pathfinder/paizo/player_companion/magic_tactics_toolbox (after the join's generators), then check",
-      "what": "feat: 45 unit(s) not made in the lane",
-      "where": "data/corpus/magic_tactics_toolbox/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id magic_tactics_toolbox --pcgen-path pathfinder/paizo/player_companion/magic_tactics_toolbox (after the join's generators), then check",
-      "what": "spell: 37 unit(s) not made in the lane",
-      "where": "data/corpus/magic_tactics_toolbox/spell/"
-    }
-  ]
+  "todo": []
 }

@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Qabarat Outrider ~ Maneuver Tactics",
+    "name": "Maneuver Tactics",
+    "class": "Cavalier",
+    "description": "At 1st level, a Qabarat Outrider receives an Improved combat maneuver feat (such as Improved Feint) as a bonus feat. He must meet the prerequisites for this feat. As a standard action, a Qabarat Outrider can grant this feat to all allies within 30 feet, regardless of whether they can see or hear him or they meet the feat's prerequisites. Allies retain this bonus feat for 3 rounds, plus 1 round for every 2 levels the Qabarat Outrider possesses. An outrider can use this ability once per day at 1st level, plus one additional time per day at 5th level and for every 5 levels thereafter. At 9th level, a Qabarat Outrider gains an Improved or Greater combat maneuver feat (such as Greater Overrun) for which he meets the prerequisites as a bonus feat. The outrider can grant this feat to his allies using the maneuver tactics ability. Using the maneuver tactics ability becomes a swift action. At 17th level, a Qabarat Outrider gains an Improved, Greater, or Strike combat maneuver feat (such as Tripping Strike; see Chapter 3 of the Pathfinder RPG Advanced Player's Guide for more details) as a bonus feat. He must meet the prerequisites for this feat. An outrider can grant this feat to his allies using the maneuver tactics ability. This ability replaces tactician, greater tactician, and master tactician.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Qabarat Outrider ~ Maneuver Tactics"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Feature.CavalierClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, a Qabarat Outrider receives an Improved combat maneuver feat (such as Improved Feint) as a bonus feat. He must meet the prerequisites for this feat. As a standard action, a Qabarat Outrider can grant this feat to all allies within 30 feet, regardless of whether they can see or hear him or they meet the feat's prerequisites. Allies retain this bonus feat for 3 rounds, plus 1 round for every 2 levels the Qabarat Outrider possesses. An outrider can use this ability once per day at 1st level, plus one additional time per day at 5th level and for every 5 levels thereafter. At 9th level, a Qabarat Outrider gains an Improved or Greater combat maneuver feat (such as Greater Overrun) for which he meets the prerequisites as a bonus feat. The outrider can grant this feat to his allies using the maneuver tactics ability. Using the maneuver tactics ability becomes a swift action. At 17th level, a Qabarat Outrider gains an Improved, Greater, or Strike combat maneuver feat (such as Tripping Strike; see Chapter 3 of the Pathfinder RPG Advanced Player's Guide for more details) as a bonus feat. He must meet the prerequisites for this feat. An outrider can grant this feat to his allies using the maneuver tactics ability. This ability replaces tactician, greater tactician, and master tactician."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_class.lst",
+    "sha256": "c0c809bf58d3c77d6e2f43c0421b45ac586e89ad97a6d78b0fb1f567bb1b0aa6",
+    "line": 28,
+    "record_key": "Qabarat Outrider ~ Maneuver Tactics"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

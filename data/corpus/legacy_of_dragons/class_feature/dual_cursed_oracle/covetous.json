@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Dual-Cursed Oracle ~ Covetous",
+    "name": "Covetous",
+    "class": "Dual-Cursed Oracle",
+    "description": "You find yourself drawn to the luster of wealthy living. You must wear fine nonmagical clothing and jewelry worth at least %1 gp. If you do not have sufficient wealth to purchase this additional equipment, you feel a strong desire (but are not compelled) to sell existing items or steal from others to obtain it. You are sickened whenever you do not meet this requirement; you are also sickened for 24 hours after anything worth %2 gp or more is taken from you against your will. Use Magic Device becomes a class skill for you.|50+((TL-1)*100)|25*TL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dual-Cursed Oracle ~ Covetous"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleSecondCurse"
+      },
+      {
+        "key": "DESC",
+        "value": "You find yourself drawn to the luster of wealthy living. You must wear fine nonmagical clothing and jewelry worth at least %1 gp. If you do not have sufficient wealth to purchase this additional equipment, you feel a strong desire (but are not compelled) to sell existing items or steal from others to obtain it. You are sickened whenever you do not meet this requirement; you are also sickened for 24 hours after anything worth %2 gp or more is taken from you against your will. Use Magic Device becomes a class skill for you.|50+((TL-1)*100)|25*TL"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Use Magic Device"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 165,
+    "record_key": "Dual-Cursed Oracle ~ Covetous"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

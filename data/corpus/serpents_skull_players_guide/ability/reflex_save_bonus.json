@@ -3,6 +3,9 @@
   "completeness": "chassis_only",
   "ingested_at": "2026-12-24T01:08:44Z",
   "data": {
+    "member_types": [
+      "SoulSearcherSaveBonus"
+    ],
     "key": "Reflex save bonus",
     "name": "Reflex save bonus",
     "description": null,

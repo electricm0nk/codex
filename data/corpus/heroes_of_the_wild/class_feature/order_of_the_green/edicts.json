@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Order of the Green ~ Edicts",
+    "name": "Edicts",
+    "class": "Order of the Green",
+    "description": "The cavalier must know his place in the natural order and strive to defend the balance of nature. He must be willing to allow nature to take its course without interference, as well as stop all those who would do harm to its delicate balance. He will not tolerate aberrant creatures, undead, or the irresponsible and greedy consumption of natural resources by \"civilized\" peoples. He may be farsighted and seek to establish agreements that lead to lasting protection of the natural world, but resorts to violence if it is the most effective way to enforce such protection.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Green ~ Edicts"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierOrderAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier must know his place in the natural order and strive to defend the balance of nature. He must be willing to allow nature to take its course without interference, as well as stop all those who would do harm to its delicate balance. He will not tolerate aberrant creatures, undead, or the irresponsible and greedy consumption of natural resources by \"civilized\" peoples. He may be farsighted and seek to establish agreements that lead to lasting protection of the natural world, but resorts to violence if it is the most effective way to enforce such protection."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 36,
+    "record_key": "Order of the Green ~ Edicts"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

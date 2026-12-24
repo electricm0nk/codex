@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Improved Learn Ranger Trap",
+    "category": "General",
+    "name": "Improved Learn Ranger Trap",
+    "description": "Your skill with traps is extensive. You learn one additional ranger trap and can now use both extraordinary and supernatural versions of any ranger traps you know.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Learn Ranger Trap",
+      "PRESKILL:1,Survival=8",
+      "PRETEXT:Learn Ranger Trap, Survival 8 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_feats.lst",
+    "sha256": "afe76b184a08ba8386e58a7b0d7b959eeea86d7bb9e387c8a0cf2d54a6041e3d",
+    "line": 14,
+    "record_key": "Improved Learn Ranger Trap"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

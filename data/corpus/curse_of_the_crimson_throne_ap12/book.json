@@ -4,57 +4,35 @@
   "id": "curse_of_the_crimson_throne_ap12",
   "kinds": {
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "curse_of_the_crimson_throne_ap12:equipment:armor_of_skulls",
-          "curse_of_the_crimson_throne_ap12:equipment:bound_blade",
-          "curse_of_the_crimson_throne_ap12:equipment:crown_of_fangs",
-          "curse_of_the_crimson_throne_ap12:equipment:howling_horn",
-          "curse_of_the_crimson_throne_ap12:equipment:ring_of_splendid_security",
-          "curse_of_the_crimson_throne_ap12:equipment:shredskin",
-          "curse_of_the_crimson_throne_ap12:equipment:staff_of_the_slain",
-          "curse_of_the_crimson_throne_ap12:equipment:throne_of_nalt"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap12_equip_arms_armor.lst",
         "ap12_equip_magic_items.lst"
       ],
-      "held": 0,
+      "held": 8,
       "pcgen": 8
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "curse_of_the_crimson_throne_ap12:monster:akaruzug"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap12_races.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "curse_of_the_crimson_throne_ap12:monster_ability:soul_engine",
-          "curse_of_the_crimson_throne_ap12:monster_ability:soul_slave",
-          "curse_of_the_crimson_throne_ap12:monster_ability:soul_steal",
-          "curse_of_the_crimson_throne_ap12:monster_ability:unhallow"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap12_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 4,
       "pcgen": 4
     }
   },
   "license": {
     "copyright_lines": 7,
     "isogl": true,
-    "records_processed": 0,
+    "records_processed": 13,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3,
@@ -75,6 +53,38 @@
         "date": "2008-08"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 46,
+        "code": "AP12"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 56
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 56
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 56
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 56,
+        "code": "AP12"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 56
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 52
@@ -88,21 +98,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap12 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12 (after the join's generators), then check",
-      "what": "equipment: 8 unit(s) not made in the lane",
-      "where": "data/corpus/curse_of_the_crimson_throne_ap12/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap12 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12 (after the join's generators), then check",
-      "what": "monster: 1 unit(s) not made in the lane",
-      "where": "data/corpus/curse_of_the_crimson_throne_ap12/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap12 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12 (after the join's generators), then check",
-      "what": "monster_ability: 4 unit(s) not made in the lane",
-      "where": "data/corpus/curse_of_the_crimson_throne_ap12/monster_ability/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3, 4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

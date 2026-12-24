@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Sovereign Blade ~ Dogmatic Denial",
+    "name": "Dogmatic Denial",
+    "class": "Samurai",
+    "description": "A sovereign blade gains a +2 bonus on saving throws against spells with any of the following descriptors that don't match part of the character's own alignment: chaotic, evil, good, or lawful.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sovereign Blade ~ Dogmatic Denial"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Samurai Class Features.SovereignBladeClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A sovereign blade gains a +2 bonus on saving throws against spells with any of the following descriptors that don't match part of the character's own alignment: chaotic, evil, good, or lawful."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 on saves vs. spells with the Evil, Good, Lawful or descriptors|PREALIGN:CN"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 on saves vs. spells with the Chaotic, Good, or Lawful descriptors|PREALIGN:NE"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 on saves vs. spells with the Chaotic, Evil, or Lawful descriptors|PREALIGN:NG"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 on saves vs. spells with the Chaotic, Evil, or Good descriptors|PREALIGN:LN"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 on saves vs. spells with the Chaotic, Evil, Good, or Lawful descriptors|PREALIGN:TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 337,
+    "record_key": "Sovereign Blade ~ Dogmatic Denial"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

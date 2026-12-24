@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Order of the Hammer ~ Mighty Bash",
+    "name": "Mighty Bash",
+    "class": "Order of the Hammer",
+    "description": "The cavalier does not provoke attacks of opportunity when she attacks foes while unarmed so long as she is dealing nonlethal damage. In addition, the cavalier's unarmed strikes deal more nonlethal damage than usual; she is treated as having a number of monk levels equal to her cavalier level for the purpose of determining how much nonlethal damage her unarmed strikes deal. For example, a 12th-level cavalier of the order of the hammer would deal 2d6 points of nonlethal damage with her unarmed strike. The cavalier must still select the Improved Unarmed Strike feat if she wants to deal lethal damage with her unarmed strike, and lethal damage dealt with her unarmed strike is not increased by this ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Hammer ~ Mighty Bash"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierOrderAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier does not provoke attacks of opportunity when she attacks foes while unarmed so long as she is dealing nonlethal damage. In addition, the cavalier's unarmed strikes deal more nonlethal damage than usual; she is treated as having a number of monk levels equal to her cavalier level for the purpose of determining how much nonlethal damage her unarmed strikes deal. For example, a 12th-level cavalier of the order of the hammer would deal 2d6 points of nonlethal damage with her unarmed strike. The cavalier must still select the Improved Unarmed Strike feat if she wants to deal lethal damage with her unarmed strike, and lethal damage dealt with her unarmed strike is not increased by this ability."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 60,
+    "record_key": "Order of the Hammer ~ Mighty Bash"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

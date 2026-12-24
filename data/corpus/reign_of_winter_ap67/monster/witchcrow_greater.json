@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:47Z",
+  "data": {
+    "ability_keys": [],
+    "challenge_rating": "3",
+    "corpus_key": "Witchcrow (Greater)",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": true,
+    "key": "reign_of_winter_ap67:monster:witchcrow_greater",
+    "monster_class": "Magical Beast:5",
+    "name": "Witchcrow (Greater)",
+    "natural_attacks": [],
+    "race_subtype": null,
+    "race_type": "Magical Beast",
+    "size": "S",
+    "source_page": "p.88",
+    "speeds": [
+      {
+        "feet": 20,
+        "mode": "Walk"
+      },
+      {
+        "feet": 60,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 2
+      },
+      {
+        "ability": "CON",
+        "amount": 2
+      },
+      {
+        "ability": "CHA",
+        "amount": 2
+      },
+      {
+        "ability": "DEX",
+        "amount": 6
+      },
+      {
+        "ability": "INT",
+        "amount": 6
+      },
+      {
+        "ability": "WIS",
+        "amount": 6
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_races.lst",
+    "sha256": "17a6a0f5365d962607c83c78a34cdb74fd584fff61863a472e999f3f7b1dff76",
+    "line": 16,
+    "record_key": "Witchcrow (Greater)"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

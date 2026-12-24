@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Energy Scientist ~ Attuned Resistance",
+    "name": "Attuned Resistance",
+    "class": "Alchemist",
+    "description": "An energy scientist gains a +%1 bonus on all saving throws against effects with descriptors that match his currently attuned element or its corresponding energy type, or that deal his currently attuned element's corresponding energy damage.|EnergyScientistResistanceBonus An energy scientist gains the effect of planar adaptation for the Elemental Plane tied to his currently attuned element.|PRECLASS:1,Alchemist=10",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Energy Scientist ~ Attuned Resistance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.EnergyScientistClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EnergyScientistResistanceBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "An energy scientist gains a +%1 bonus on all saving throws against effects with descriptors that match his currently attuned element or its corresponding energy type, or that deal his currently attuned element's corresponding energy damage.|EnergyScientistResistanceBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "An energy scientist gains the effect of planar adaptation for the Elemental Plane tied to his currently attuned element.|PRECLASS:1,Alchemist=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EnergyScientistResistanceBonus|2+(AlchemistLVL>=5)+(AlchemistLVL>=8)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 15,
+    "record_key": "Energy Scientist ~ Attuned Resistance"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

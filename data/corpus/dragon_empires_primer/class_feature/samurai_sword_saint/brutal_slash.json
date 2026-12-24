@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Samurai Sword Saint ~ Brutal Slash",
+    "name": "Brutal Slash",
+    "class": "Samurai Sword Saint",
+    "description": "If you threaten a critical hit with your iaijutsu strike, you gain a +%1 bonus to the attack roll to confirm a critical hit. This ability replaces mounted charge.|SwordSaintBrutalSlashBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Samurai Sword Saint ~ Brutal Slash"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.SamuraiMountedArcher"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SwordSaintBrutalSlashBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "If you threaten a critical hit with your iaijutsu strike, you gain a +%1 bonus to the attack roll to confirm a critical hit. This ability replaces mounted charge.|SwordSaintBrutalSlashBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SwordSaintBrutalSlashBonus|SamuraiLVL/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 28,
+    "record_key": "Samurai Sword Saint ~ Brutal Slash"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

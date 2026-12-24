@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 39050.0,
+    "description": "Speak with Animals (1 charge), Speak with Plants (1 charge), Command Plants (1 charge), Commune with Nature (2 charges), Stone Tell (2 Charges)",
+    "key": "Staff of Spirit-Talking",
+    "name": "Staff of Spirit-Talking",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Staff"
+      },
+      {
+        "key": "COST",
+        "value": "39050"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Staff Charges|CHARGES[10]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "SPROP",
+        "value": "Speak with Animals (1 charge), Speak with Plants (1 charge), Command Plants (1 charge), Commune with Nature (2 charges), Stone Tell (2 Charges)"
+      }
+    ],
+    "weight_lbs": 5.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_equip_magic_items.lst",
+    "record_key": "Staff of Spirit-Talking",
+    "sha256": "d1a40fc65f560d793e7ee504fc2c4f1e8dfe5b9881f7393751a2df1158896eda"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

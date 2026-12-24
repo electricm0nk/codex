@@ -3,6 +3,9 @@
   "completeness": "chassis_only",
   "ingested_at": "2026-12-23T09:42:49Z",
   "data": {
+    "member_types": [
+      "ShacklesSaveBonus"
+    ],
     "key": "Will save bonus",
     "name": "Will save bonus",
     "description": null,

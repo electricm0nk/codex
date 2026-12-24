@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Marksman's Utility",
+    "category": "Weapon Mastery",
+    "name": "Marksman's Utility",
+    "description": "Your mastery of ranged weapons enables you to use them to perform deeds that you would normally need a firearm to accomplish. You can perform the utility shotUC gunslinger deed with an appropriate ranged weapon with which you are proficient. If you have both the utility shot deed and this feat, you gain a +4 bonus on attack rolls made as part of a utility shot and you can use the utility shot deed while you have no grit points. Special: A gunslingerUC can ignore the weapon training class feature prerequisite of Marksman's Deed.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE=WeaponTraining",
+      "PRETEXT:Prerequisites: Base attack bonus +6, weapon training class feature with a ranged weapon.",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 73,
+    "record_key": "Marksman's Utility"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

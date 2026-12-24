@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Investigator ~ Rogue Talent ~ Extra Earthcraft",
+    "name": "Extra Earthcraft",
+    "class": "Investigator",
+    "description": "The investigator gains 2 additional earthcraft points each day. The investigator must have the earthcraft ability to select this talent.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Investigator ~ Rogue Talent ~ Extra Earthcraft"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RogueClassFeatures.SpecialQuality.InvestigatorRogueTalent"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.Earthcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "The investigator gains 2 additional earthcraft points each day. The investigator must have the earthcraft ability to select this talent."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EarthcraftPool|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 232,
+    "record_key": "Investigator ~ Rogue Talent ~ Extra Earthcraft"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

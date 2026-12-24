@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:52Z",
+  "data": {
+    "ability_keys": [
+      "second_darkness_ap14:monster_ability:armor_of_valor",
+      "second_darkness_ap14:monster_ability:aura_of_bravery",
+      "second_darkness_ap14:monster_ability:charmed_life",
+      "second_darkness_ap14:monster_ability:fortune_s_kiss",
+      "second_darkness_ap14:monster_ability:thais_change_shape",
+      "second_darkness_ap14:monster_ability:thais_piercing_gaze",
+      "second_darkness_ap14:monster_ability:thais_tongues"
+    ],
+    "challenge_rating": "15",
+    "corpus_key": "Thais",
+    "external_ability_refs": [
+      "Flight Maneuverability"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "second_darkness_ap14:monster:thais",
+    "monster_class": "Outsider (Fort/Ref):17",
+    "name": "Thais",
+    "natural_attacks": [],
+    "race_subtype": "Chaotic|Extraplanar|Good",
+    "race_type": "Outsider",
+    "size": "L",
+    "source_page": "p.86",
+    "speeds": [
+      {
+        "feet": 50,
+        "mode": "Walk"
+      },
+      {
+        "feet": 80,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 14
+      },
+      {
+        "ability": "DEX",
+        "amount": 16
+      },
+      {
+        "ability": "CON",
+        "amount": 14
+      },
+      {
+        "ability": "INT",
+        "amount": 10
+      },
+      {
+        "ability": "WIS",
+        "amount": 8
+      },
+      {
+        "ability": "CHA",
+        "amount": 14
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_races.lst",
+    "sha256": "a7cc3c71d4847f3d0b0dc9d5eb942051680d0a8bb035f3d8c8ba93d4c11f6bd5",
+    "line": 9,
+    "record_key": "Thais"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ]
+}

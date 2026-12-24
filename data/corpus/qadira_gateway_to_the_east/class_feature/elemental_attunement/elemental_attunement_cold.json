@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Elemental Attunement ~ Cold",
+    "name": "Elemental Attunement ~ Cold",
+    "class": "Elemental Attunement",
+    "description": "You gain energy resistance 5 against cold",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Elemental Attunement"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.ElementalAttunement"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Elemental Attunement,TYPE.ElementalAttunement],[PREABILITY:1,CATEGORY=Elemental Attunement,Elemental Attunement ~ Air]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain energy resistance 5 against cold"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Elemental Attunement ~ Cold Output|Resistance to Cold"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|5|TYPE=Resistance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_abilities_class.lst",
+    "sha256": "1bcab8f2aee3178a3301a2efe266c5b7624773c3184cb03b1f518f44278a8ea8",
+    "line": 45,
+    "record_key": "Elemental Attunement ~ Cold"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Ranger Trap ~ Quicksand Trap",
+    "name": "Quicksand Trap",
+    "class": "Ranger Trap",
+    "description": "The trap and all adjacent squares become quicksand (CRB p427) as long as they contain loose sand or soil. The Swim DC to move in this quicksand is equal to the trap's save DC, and the Swim DC to tread is equal to the trap's DC -5. The quicksand lasts for %1 rounds. When the effect ends, any creature still in the quicksand is returned to the surface prone.|RangerTrapLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger Trap ~ Quicksand Trap"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trap Quicksand"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RangerClassFeatures.SpecialAttack.RangerTrap.Extraordinary.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The trap and all adjacent squares become quicksand (CRB p427) as long as they contain loose sand or soil. The Swim DC to move in this quicksand is equal to the trap's save DC, and the Swim DC to tread is equal to the trap's DC -5. The quicksand lasts for %1 rounds. When the effect ends, any creature still in the quicksand is returned to the surface prone.|RangerTrapLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities_class.lst",
+    "sha256": "846127760d48ac05a4f56b030eabb02cf15ddb6c81d750860ae52df90f052fa8",
+    "line": 44,
+    "record_key": "Ranger Trap ~ Quicksand Trap"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

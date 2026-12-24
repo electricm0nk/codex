@@ -12,59 +12,11 @@
       "pcgen": 13
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faiths_and_philosophies:class_feature:arcane_healer_channel_energy",
-          "faiths_and_philosophies:class_feature:arcane_healer_extra_channel",
-          "faiths_and_philosophies:class_feature:arcane_healer_inspiring_healing",
-          "faiths_and_philosophies:class_feature:badlands_domain_badlands_spirit",
-          "faiths_and_philosophies:class_feature:badlands_domain_subsistence",
-          "faiths_and_philosophies:class_feature:badlands_domain_wasteland_stride",
-          "faiths_and_philosophies:class_feature:bard_archetype_arcane_healer",
-          "faiths_and_philosophies:class_feature:crocodile_domain_ambush",
-          "faiths_and_philosophies:class_feature:crocodile_domain_death_roll",
-          "faiths_and_philosophies:class_feature:crocodile_domain_familiar",
-          "faiths_and_philosophies:class_feature:default",
-          "faiths_and_philosophies:class_feature:druid_archetype_green_faith_initiate",
-          "faiths_and_philosophies:class_feature:druid_domain_badlands",
-          "faiths_and_philosophies:class_feature:druid_domain_crocodile",
-          "faiths_and_philosophies:class_feature:druid_domain_panther",
-          "faiths_and_philosophies:class_feature:druid_domain_vulture",
-          "faiths_and_philosophies:class_feature:excommunication_domain_excommunicate",
-          "faiths_and_philosophies:class_feature:excommunication_domain_touch_of_silence",
-          "faiths_and_philosophies:class_feature:green_faith_initiate_a_thousand_voices",
-          "faiths_and_philosophies:class_feature:green_faith_initiate_mediator_s_ear",
-          "faiths_and_philosophies:class_feature:green_faith_initiate_path_to_refuge",
-          "faiths_and_philosophies:class_feature:green_faith_initiate_secrets_across_lifetimes",
-          "faiths_and_philosophies:class_feature:green_faith_initiate_zephyr_message",
-          "faiths_and_philosophies:class_feature:inquisitor_domain_excommunication_inquisition",
-          "faiths_and_philosophies:class_feature:inquisitor_domain_redemption_inquisition",
-          "faiths_and_philosophies:class_feature:inquisitor_domain_reformation_inquisition",
-          "faiths_and_philosophies:class_feature:monk_bonus_feat_bend_with_the_wind",
-          "faiths_and_philosophies:class_feature:monk_bonus_feat_body_control",
-          "faiths_and_philosophies:class_feature:monk_bonus_feat_body_mastery",
-          "faiths_and_philosophies:class_feature:monk_bonus_feat_combat_meditation",
-          "faiths_and_philosophies:class_feature:monk_bonus_feat_meditation_master",
-          "faiths_and_philosophies:class_feature:monk_bonus_feat_meditative_concentration",
-          "faiths_and_philosophies:class_feature:monk_bonus_feat_perfect_awareness",
-          "faiths_and_philosophies:class_feature:monk_bonus_feat_perfect_center",
-          "faiths_and_philosophies:class_feature:monk_bonus_feat_slow_time",
-          "faiths_and_philosophies:class_feature:panther_domain_hunter_s_senses",
-          "faiths_and_philosophies:class_feature:panther_domain_move_in_darkness",
-          "faiths_and_philosophies:class_feature:redemption_domain_patient_sensibility",
-          "faiths_and_philosophies:class_feature:redemption_domain_redeemer_s_mercy",
-          "faiths_and_philosophies:class_feature:redemption_domain_second_chance",
-          "faiths_and_philosophies:class_feature:reformation_domain_awaken_discontent",
-          "faiths_and_philosophies:class_feature:reformation_domain_blessed_correction",
-          "faiths_and_philosophies:class_feature:reformation_domain_inspired_rhetoric",
-          "faiths_and_philosophies:class_feature:vulture_domain_agent_of_rebirth",
-          "faiths_and_philosophies:class_feature:vulture_domain_death_s_companion"
-        ]
-      },
+      "excluded": {},
       "files": [
         "fap_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 45,
       "pcgen": 45
     },
     "deity": {
@@ -84,103 +36,43 @@
       "pcgen": 4
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faiths_and_philosophies:equipment:gloves_of_personal_purity",
-          "faiths_and_philosophies:equipment:hand_wraps_of_blinding_ki",
-          "faiths_and_philosophies:equipment:kalistocrat_s_coins",
-          "faiths_and_philosophies:equipment:leshy_mulch_manual_fungus",
-          "faiths_and_philosophies:equipment:leshy_mulch_manual_gourd",
-          "faiths_and_philosophies:equipment:leshy_mulch_manual_leaf",
-          "faiths_and_philosophies:equipment:leshy_mulch_manual_seaweed",
-          "faiths_and_philosophies:equipment:pantheistic_clasp",
-          "faiths_and_philosophies:equipment:prophetic_paraphernalia",
-          "faiths_and_philosophies:equipment:propitious_metumbe",
-          "faiths_and_philosophies:equipment:shield_of_countless_causes",
-          "faiths_and_philosophies:equipment:tome_of_heretical_revelation",
-          "faiths_and_philosophies:equipment:vest_of_shed_servitude",
-          "faiths_and_philosophies:equipment:warden_s_cudgel"
-        ]
-      },
+      "excluded": {},
       "files": [
         "fap_equip_general.lst"
       ],
-      "held": 0,
+      "held": 14,
       "pcgen": 14
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faiths_and_philosophies:feat:animal_ally",
-          "faiths_and_philosophies:feat:atheist_abjurations",
-          "faiths_and_philosophies:feat:bend_with_the_wind",
-          "faiths_and_philosophies:feat:body_control",
-          "faiths_and_philosophies:feat:body_mastery",
-          "faiths_and_philosophies:feat:combat_meditation",
-          "faiths_and_philosophies:feat:divine_defiance",
-          "faiths_and_philosophies:feat:divine_denouncer",
-          "faiths_and_philosophies:feat:druidic_decoder",
-          "faiths_and_philosophies:feat:focused_disbelief",
-          "faiths_and_philosophies:feat:friend_to_animals",
-          "faiths_and_philosophies:feat:iconoclast",
-          "faiths_and_philosophies:feat:meditation_master",
-          "faiths_and_philosophies:feat:meditative_concentration",
-          "faiths_and_philosophies:feat:nature_soul",
-          "faiths_and_philosophies:feat:pantheistic_blessing",
-          "faiths_and_philosophies:feat:perfect_awareness",
-          "faiths_and_philosophies:feat:perfect_center",
-          "faiths_and_philosophies:feat:seeds_of_doubt",
-          "faiths_and_philosophies:feat:slow_time",
-          "faiths_and_philosophies:feat:weather_eye"
-        ]
-      },
+      "excluded": {},
       "files": [
         "fap_feats.lst"
       ],
-      "held": 0,
+      "held": 21,
       "pcgen": 21
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faiths_and_philosophies:monster:dwarf_caiman",
-          "faiths_and_philosophies:monster:familiar_dwarf_caiman"
-        ]
-      },
+      "excluded": {},
       "files": [
         "fap_races.lst"
       ],
-      "held": 0,
+      "held": 2,
       "pcgen": 2
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faiths_and_philosophies:monster_ability:dwarf_caiman_hold_breath",
-          "faiths_and_philosophies:monster_ability:dwarf_caiman_sprint"
-        ]
-      },
+      "excluded": {},
       "files": [
         "fap_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 2,
       "pcgen": 2
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faiths_and_philosophies:spell:blood_song",
-          "faiths_and_philosophies:spell:hallucinogenic_smoke",
-          "faiths_and_philosophies:spell:jungle_mind",
-          "faiths_and_philosophies:spell:lay_of_the_land",
-          "faiths_and_philosophies:spell:source_severance",
-          "faiths_and_philosophies:spell:tectonic_communion"
-        ]
-      },
+      "excluded": {},
       "files": [
         "fap_spells.lst"
       ],
-      "held": 0,
+      "held": 6,
       "pcgen": 6
     },
     "template": {
@@ -203,8 +95,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 35,
-    "records_redacted": 10,
+    "records_processed": 125,
+    "records_redacted": 11,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -248,9 +140,62 @@
         "file": "fap_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 75,
+        "code": "FAP"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 85
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 85
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 85
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 85,
+        "code": "FAP"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 85
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 81
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 61,
+        "variant": "FaithsAndPhilosophies"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 61
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 61
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 61
       }
     ],
     "ingest_diagnostic_book": [
@@ -349,36 +294,5 @@
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id faiths_and_philosophies --pcgen-path pathfinder/paizo/player_companion/faiths_and_philosophies (after the join's generators), then check",
-      "what": "class_feature: 45 unit(s) not made in the lane",
-      "where": "data/corpus/faiths_and_philosophies/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id faiths_and_philosophies --pcgen-path pathfinder/paizo/player_companion/faiths_and_philosophies (after the join's generators), then check",
-      "what": "equipment: 14 unit(s) not made in the lane",
-      "where": "data/corpus/faiths_and_philosophies/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id faiths_and_philosophies --pcgen-path pathfinder/paizo/player_companion/faiths_and_philosophies (after the join's generators), then check",
-      "what": "feat: 21 unit(s) not made in the lane",
-      "where": "data/corpus/faiths_and_philosophies/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id faiths_and_philosophies --pcgen-path pathfinder/paizo/player_companion/faiths_and_philosophies (after the join's generators), then check",
-      "what": "monster: 2 unit(s) not made in the lane",
-      "where": "data/corpus/faiths_and_philosophies/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id faiths_and_philosophies --pcgen-path pathfinder/paizo/player_companion/faiths_and_philosophies (after the join's generators), then check",
-      "what": "monster_ability: 2 unit(s) not made in the lane",
-      "where": "data/corpus/faiths_and_philosophies/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id faiths_and_philosophies --pcgen-path pathfinder/paizo/player_companion/faiths_and_philosophies (after the join's generators), then check",
-      "what": "spell: 6 unit(s) not made in the lane",
-      "where": "data/corpus/faiths_and_philosophies/spell/"
-    }
-  ]
+  "todo": []
 }

@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Shaman Archetype ~ Draconic Shaman",
+    "name": "Draconic Shaman",
+    "class": "Shaman Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shaman Archetype ~ Draconic Shaman"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.ShamanArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Shaman=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Shaman Archetype ~ Draconic Shaman],[!PREFACT:1,ABILITIES,Shaman_Archetype_Spirit=True,Shaman_Archetype_SpiritAnimal=True,Shaman_Archetype_Hex4=True,Shaman_Archetype_Hex10=True,Shaman_Archetype_SpiritMagic=True]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Draconic Shaman ~ Drake Companion|PRECLASS:1,Shaman=1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_Archetype_Spirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_Archetype_SpiritAnimal|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_Archetype_Hex4|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_Archetype_Hex10|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_Archetype_SpiritMagic|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_CF_Spirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_CF_SpiritAnimal|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_CF_Hex4|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_CF_Hex10|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 345,
+    "record_key": "Shaman Archetype ~ Draconic Shaman"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

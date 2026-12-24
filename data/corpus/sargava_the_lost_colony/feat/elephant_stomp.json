@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Elephant Stomp",
+    "category": "Combat",
+    "name": "Elephant Stomp",
+    "description": "You deliver a crushing blow to downed enemies.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Improved Overrun,Power Attack",
+      "PRESTAT:1,STR=13",
+      "PRETOTALAB:1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_feats.lst",
+    "sha256": "da281ae315c02403cf6ded790c7b1d82dd702d45b56d0c752aebcdbeaffc89c3",
+    "line": 9,
+    "record_key": "Elephant Stomp"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

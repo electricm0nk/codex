@@ -1,0 +1,25 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/IRONFANG_INVASION_AP116_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Delayed Spell",
+      "category": "Metamagic",
+      "name": "Delayed Spell",
+      "description": "You can set a spell to trigger on a delay. A delayed spell can be activated as a standard action anytime within 1 minute per spell level of being cast. Only spells that target one or more squares or grid intersections can be affected by Delayed Spell, and the target (as well as any other variables determined at the time of casting) cannot be changed once the delayed spell is cast. You can have as many delayed spells as you wish at any given time, but only one spell can be triggered in a single standard action. Though a delayed spell does not manifest until it is triggered, it emits a magical aura as normal and can be identified with Knowledge (arcana) as a spell effect in place. A delayed spell uses up a spell slot 1 level higher than the spells actual level."
+    },
+    {
+      "key": "Quick Trapper",
+      "category": "General",
+      "name": "Quick Trapper",
+      "description": "Your trap-making proficiency improves greatly. When setting a ranger trap, you can do so as a standard action rather than a full-round action. If you do so, the trap DC is reduced by 5."
+    }
+  ]
+}

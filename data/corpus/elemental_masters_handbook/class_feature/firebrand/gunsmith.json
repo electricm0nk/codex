@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Firebrand ~ Gunsmith",
+    "name": "Gunsmith",
+    "class": "Gunslinger",
+    "description": "At 1st level, a firebrand gains a dragon pistol (Pathfinder RPG Ultimate Equipment 45) as her battered firearm. This ability alters gunsmith.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Firebrand ~ Gunsmith"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gunslinger Class Features.FirebrandClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, a firebrand gains a dragon pistol (Pathfinder RPG Ultimate Equipment 45) as her battered firearm. This ability alters gunsmith."
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|Battered Pistol (Dragon)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Gunslinger Battered Gun|-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 114,
+    "record_key": "Firebrand ~ Gunsmith"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

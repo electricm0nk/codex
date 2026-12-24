@@ -260,7 +260,6 @@ const EQUIPMENT_BOOK_IRONFANG_INVASION_AP116: &str = "AP116";
 const EQUIPMENT_BOOK_IRONFANG_INVASION_AP117: &str = "AP117";
 const EQUIPMENT_BOOK_IRONFANG_INVASION_AP118: &str = "AP118";
 const EQUIPMENT_BOOK_SHATTERED_STAR_AP61: &str = "AP61";
-const EQUIPMENT_BOOK_SHATTERED_STAR_SHATTERED_STAR_PLAYERS_GUIDE: &str = "SSPG";
 const EQUIPMENT_BOOK_SKULL_AND_SHACKLES_AP55: &str = "AP55";
 const EQUIPMENT_BOOK_WRATH_OF_THE_RIGHTEOUS_AP73: &str = "AP73";
 const EQUIPMENT_BOOK_DRAGONSLAYERS_HANDBOOK: &str = "DSH";
@@ -1191,11 +1190,6 @@ const BOOK_INPUTS: &[BookInput] = &[
         code: EQUIPMENT_BOOK_SHATTERED_STAR_AP61,
         slug: "shattered_star_ap61",
         files: &["pathfinder/paizo/adventure_path/shattered_star/ap61/ap61_equip.lst"],
-    },
-    BookInput {
-        code: EQUIPMENT_BOOK_SHATTERED_STAR_SHATTERED_STAR_PLAYERS_GUIDE,
-        slug: "shattered_star_shattered_star_players_guide",
-        files: &["pathfinder/paizo/adventure_path/shattered_star/shattered_star_players_guide/sspg_equipment.lst"],
     },
     BookInput {
         code: EQUIPMENT_BOOK_SKULL_AND_SHACKLES_AP55,

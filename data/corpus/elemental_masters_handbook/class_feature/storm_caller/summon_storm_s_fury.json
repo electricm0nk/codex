@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Storm Caller ~ Summon Storm's Fury",
+    "name": "Summon Storm's Fury",
+    "class": "Summoner",
+    "description": "A storm caller can summon creatures infused with the power of the storm to help him. This functions as the summoner's summon monster I-IX abilities, except the storm caller can summon only the following creatures at the indicated spell levels. I-eagle; II-small air elemental, small lightning elemental; III-dire bat; IV-medium air elemental, medium lightning elemental, pteranodon; V-large air elemental, large lightning elemental; VI-huge air elemental, huge lightning elemental; VII-roc; VIII-elder air elemental, elder lightning elemental; IX-advanced elder air elemental, advanced elder lightning elemental. Any creatures summoned with this ability gain immunity to electricity. Alternatively, whenever his eidolon is not summoned, a storm caller can expend a daily use of this ability to summon a magical storm as a standard action. This functions as call lightning with a caster level equal to his summoner level, except as noted below. Each bolt of lightning deals %1d6 points of electricity damage. The prevailing weather has no effect on the damage of the lightning bolts. The Reflex save DC is %2. If the storm caller uses this ability again before he has used all of his available bolts of lightning (to summon another magical storm, to summon a monster, or to use the gate spell), any unused bolts are expended with no effect. The storm caller adds call lightning to his summoner spell list as a 3rd-level spell and call lightning storm to his summoner spell list as a 5th-level spell, but he does not automatically add them to his list of spells known. This alters the summoner's summon monster I-IX abilities.|min(10,(SummonerLVL+1)/2)|10+SummonerLVL+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Storm Caller ~ Summon Storm's Fury"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Summoner Class Features.StormCallerClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "A storm caller can summon creatures infused with the power of the storm to help him. This functions as the summoner's summon monster I-IX abilities, except the storm caller can summon only the following creatures at the indicated spell levels. I-eagle; II-small air elemental, small lightning elemental; III-dire bat; IV-medium air elemental, medium lightning elemental, pteranodon; V-large air elemental, large lightning elemental; VI-huge air elemental, huge lightning elemental; VII-roc; VIII-elder air elemental, elder lightning elemental; IX-advanced elder air elemental, advanced elder lightning elemental. Any creatures summoned with this ability gain immunity to electricity. Alternatively, whenever his eidolon is not summoned, a storm caller can expend a daily use of this ability to summon a magical storm as a standard action. This functions as call lightning with a caster level equal to his summoner level, except as noted below. Each bolt of lightning deals %1d6 points of electricity damage. The prevailing weather has no effect on the damage of the lightning bolts. The Reflex save DC is %2. If the storm caller uses this ability again before he has used all of his available bolts of lightning (to summon another magical storm, to summon a monster, or to use the gate spell), any unused bolts are expended with no effect. The storm caller adds call lightning to his summoner spell list as a 3rd-level spell and call lightning storm to his summoner spell list as a 5th-level spell, but he does not automatically add them to his list of spells known. This alters the summoner's summon monster I-IX abilities.|min(10,(SummonerLVL+1)/2)|10+SummonerLVL+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Summoner=3|Call Lightning|Summoner=5|Call Lightning Storm"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 274,
+    "record_key": "Storm Caller ~ Summon Storm's Fury"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

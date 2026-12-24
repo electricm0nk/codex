@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Brightness Seeker ~ One With Nature",
+    "name": "One With Nature",
+    "class": "Brightness Seeker",
+    "description": "At 4th level, a Brightness Seeker forms a personal relationship with the living world. Brightness Seekers may cast commune with nature as a spell-like ability usable at will (though it still requires 10 minutes of uninterrupted concentration to activate, just like the spell).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Brightness Seeker ~ One With Nature"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Brightness Seeker Class Feature.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "At 4th level, a Brightness Seeker forms a personal relationship with the living world. Brightness Seekers may cast commune with nature as a spell-like ability usable at will (though it still requires 10 minutes of uninterrupted concentration to activate, just like the spell)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elves_of_golarion/eog_abilities_class.lst",
+    "sha256": "a7d4091c0ede011027cf1943d9c3a1fb7ac7473752fb8c47156af56ed4b8e736",
+    "line": 11,
+    "record_key": "Brightness Seeker ~ One With Nature"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

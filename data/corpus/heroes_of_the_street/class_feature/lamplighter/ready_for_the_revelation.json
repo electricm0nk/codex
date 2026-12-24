@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Lamplighter ~ Ready for the Revelation",
+    "name": "Ready for the Revelation",
+    "class": "Investigator",
+    "description": "A lamplighter can use inspiration on initiative checks without spending a use of inspiration. He can use his Intelligence modifier in place of his Dexterity modifier on initiative checks.|!PRECLASS:1,Investigator=12 He adds his Intelligence bonus as well as his Dexterity bonus to initiative checks.|PRECLASS:1,Investigator=12 The lamplighter can draw a weapon as part of his initiative check.|PRECLASS:1,Investigator=6|PREABILITY:1,CATEGORY=FEAT,Quick Draw He isn't flat-footed before he acts in the first round of combat.|PRECLASS:1,Investigator=9 The lamplighter can act last during the surprise round even if he is otherwise unaware combat has started.|PRECLASS:1,Investigator=15 He is not limited to just a move or standard action during the surprise round-he can act normally.|PRECLASS:1,Investigator=18",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lamplighter ~ Ready for the Revelation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Features.LamplighterClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A lamplighter can use inspiration on initiative checks without spending a use of inspiration."
+      },
+      {
+        "key": "DESC",
+        "value": " He can use his Intelligence modifier in place of his Dexterity modifier on initiative checks.|!PRECLASS:1,Investigator=12"
+      },
+      {
+        "key": "DESC",
+        "value": " He adds his Intelligence bonus as well as his Dexterity bonus to initiative checks.|PRECLASS:1,Investigator=12"
+      },
+      {
+        "key": "DESC",
+        "value": " The lamplighter can draw a weapon as part of his initiative check.|PRECLASS:1,Investigator=6|PREABILITY:1,CATEGORY=FEAT,Quick Draw"
+      },
+      {
+        "key": "DESC",
+        "value": " He isn't flat-footed before he acts in the first round of combat.|PRECLASS:1,Investigator=9"
+      },
+      {
+        "key": "DESC",
+        "value": " The lamplighter can act last during the surprise round even if he is otherwise unaware combat has started.|PRECLASS:1,Investigator=15"
+      },
+      {
+        "key": "DESC",
+        "value": " He is not limited to just a move or standard action during the surprise round-he can act normally.|PRECLASS:1,Investigator=18"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|INT-DEX|PREVARGT:INT,DEX|!PRECLASS:1,Investigator=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|max(0,INT)|PRECLASS:1,Investigator=12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 100,
+    "record_key": "Lamplighter ~ Ready for the Revelation"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Darechaser ~ Adrenaline Deed",
+    "name": "Adrenaline Deed",
+    "class": "Darechaser",
+    "description": "As a darechaser gains experience, she learns to leverage her adrenaline in new ways. At 2nd level and every 2 levels thereafter, she gains an adrenaline deed that grants her additional benefits while she is using her adrenaline rush ability. She can't choose an individual adrenaline deed more than once.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Darechaser ~ Adrenaline Deed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Darechaser Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "As a darechaser gains experience, she learns to leverage her adrenaline in new ways. At 2nd level and every 2 levels thereafter, she gains an adrenaline deed that grants her additional benefits while she is using her adrenaline rush ability. She can't choose an individual adrenaline deed more than once."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Adrenaline Deed Choice|DarechaserLVL/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 49,
+    "record_key": "Darechaser ~ Adrenaline Deed"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

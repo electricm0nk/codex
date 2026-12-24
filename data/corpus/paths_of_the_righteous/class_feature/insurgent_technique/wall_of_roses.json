@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Insurgent Technique ~ Wall of Roses",
+    "name": "Wall of Roses",
+    "class": "Insurgent Technique",
+    "description": "Once per day, the rose warden can cast wall of thorns as a spell-like ability. The wall consists of a dense tangle of roses through which worshipers of Milani can pass with ease. The wall of roses heals at a rate of 5 hit points per round; it is immune to fire damage; and all piercing damage it deals bypasses damage reduction as if it were a good, magic, and silver weapon. Evil and lawful creatures damaged by a wall of roses automatically become sickened for the next minute (this is a poison effect).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Insurgent Technique ~ Wall of Roses"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InsurgentTechnique"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "RoseWardenLVL,5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, the rose warden can cast wall of thorns as a spell-like ability. The wall consists of a dense tangle of roses through which worshipers of Milani can pass with ease. The wall of roses heals at a rate of 5 hit points per round; it is immune to fire damage; and all piercing damage it deals bypasses damage reduction as if it were a good, magic, and silver weapon. Evil and lawful creatures damaged by a wall of roses automatically become sickened for the next minute (this is a poison effect)."
+      },
+      {
+        "key": "SPELLS",
+        "value": "Insurgent Technique|TIMES=1|CASTERLEVEL=RoseWardenLVL|Wall of Thorns,15+INT"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 163,
+    "record_key": "Insurgent Technique ~ Wall of Roses"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

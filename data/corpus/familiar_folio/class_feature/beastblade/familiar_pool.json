@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Beastblade ~ Familiar Pool",
+    "name": "Familiar Pool",
+    "class": "Beastblade",
+    "description": "When a beastblade prepares his magus spells, he can expend points from his arcane pool (up to %1) to empower his familiar. For each point expended in this way, the familiar can cast one magus spell as a spell-like ability once that day. Each spell selected must be 3 spell levels lower than the highest spell level the beastblade can cast, and can't require a material component that costs more than 1 gp.|INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Beastblade ~ Familiar Pool"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magus Class Features.BeastbladeClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "When a beastblade prepares his magus spells, he can expend points from his arcane pool (up to %1) to empower his familiar. For each point expended in this way, the familiar can cast one magus spell as a spell-like ability once that day. Each spell selected must be 3 spell levels lower than the highest spell level the beastblade can cast, and can't require a material component that costs more than 1 gp.|INT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 90,
+    "record_key": "Beastblade ~ Familiar Pool"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

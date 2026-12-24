@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Winter Mystery ~ Icy Skin",
+    "name": "Icy Skin",
+    "class": "Oracle",
+    "description": "You gain cold resistance %1|IcySkinResist|PREVARLT:OracleLVL,17",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Winter Mystery ~ Icy Skin"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WinterRevelation.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "IcySkinResist|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain cold resistance %1|IcySkinResist|PREVARLT:OracleLVL,17"
+      },
+      {
+        "key": "DESC",
+        "value": "You are immune to cold.|PREVARGTEQ:OracleLVL,17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|IcySkinResist|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|IcySkinResist|5|PRECLASS:1,Oracle=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|IcySkinResist|10|PRECLASS:1,Oracle=11"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities_class.lst",
+    "sha256": "047d587c19d2ae9de6917e6f67cadc4e2ecce197dad2bb81a157d78bce93965d",
+    "line": 22,
+    "record_key": "Winter Mystery ~ Icy Skin"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

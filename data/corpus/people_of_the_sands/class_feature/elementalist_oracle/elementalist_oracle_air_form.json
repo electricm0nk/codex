@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Elementalist Oracle ~ Air Form",
+    "name": "Elementalist Oracle Air Form",
+    "class": "Elementalist Oracle",
+    "description": "You gain a fly speed of 30 feet with perfect maneuverability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elementalist Oracle ~ Air Form"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ElementalistOracleElementalForm"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Maneuverability|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a fly speed of 30 feet with perfect maneuverability."
+      },
+      {
+        "key": "MOVE",
+        "value": "Fly,30"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 67,
+    "record_key": "Elementalist Oracle ~ Air Form"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Unconquerable Resolve",
+    "category": "Combat",
+    "name": "Unconquerable Resolve",
+    "description": "Each time you tap into your inner strength, your bodily strength is renewed, making you much more resilient than you might look. Whenever you spend a daily use of the resolve class feature, you gain 1 temporary hit point per Hit Die you have. These temporary hit points are lost first when you take damage, disappear after 1 minute, and are replenished each time you use the resolve class feature. Temporary hit points gained in this way persist for 24 hours and then, if you haven't lost them, they disappear. Special: This feat can be taken multiple times. Each time you take it, the number of temporary hit points you gain each time you spend a daily use of the resolve class feature increases by 1 per Hit Die you have.",
+    "prerequisites": [
+      "PREVARGTEQ:PreStatScore_CON,13",
+      "PREABILITY:1,CATEGORY=Special Ability,Samurai ~ Resolve",
+      "PRECLASS:1,Samurai=1",
+      "PRETEXT:Resolve class feature, samurai level 1st."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_feats.lst",
+    "sha256": "d3fed3da033503d90e2afb6e1e732c322107a28df606678ef852e1229148b934",
+    "line": 32,
+    "record_key": "Unconquerable Resolve"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

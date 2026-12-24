@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Viking ~ Shield Defense",
+    "name": "Shield Defense",
+    "class": "Viking",
+    "description": "A viking learns the art of fighting with a shield. Whenever she is wearing medium, light, or no armor and wielding a shield, the viking's shield bonus to AC increases by %1.|VikingACBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Viking ~ Shield Defense"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FighterClassFeatures.ArchetypeAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "VikingACBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A viking learns the art of fighting with a shield. Whenever she is wearing medium, light, or no armor and wielding a shield, the viking's shield bonus to AC increases by %1.|VikingACBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|VikingACBonus|TYPE=Shield.STACK|PREVARLT:var(\"COUNT[EQTYPE.ARMOR.EQUIPPED.IS.HEAVY]\"),1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VikingACBonus|1+(FighterLVL>=7)+(FighterLVL>=11)+(FighterLVL>=15)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities_class.lst",
+    "sha256": "047d587c19d2ae9de6917e6f67cadc4e2ecce197dad2bb81a157d78bce93965d",
+    "line": 36,
+    "record_key": "Viking ~ Shield Defense"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

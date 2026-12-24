@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Soul Warden ~ Channel Casting",
+    "name": "Channel Casting",
+    "class": "Soul Warden",
+    "description": "[NOT IMPLEMENTED] A soul warden can expend a use of his channel damage ability to spontaneously cast from a select group of spells. The spells he can cast in this manner are: Decompose Corpse, Detect Undead, Hide from Undead, Sanctify Corpse",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Soul Warden ~ Channel Casting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Soul Warden Class Features.ClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "[NOT IMPLEMENTED] A soul warden can expend a use of his channel damage ability to spontaneously cast from a select group of spells. The spells he can cast in this manner are: Decompose Corpse, Detect Undead, Hide from Undead, Sanctify Corpse"
+      },
+      {
+        "key": "DESC",
+        "value": ", Command Undead, Necromantic Burden|PREVARGTEQ:SoulWardenLVL,4"
+      },
+      {
+        "key": "DESC",
+        "value": ", Disrupting Weapon, Halt Undead, Searing Light|PREVARGTEQ:SoulWardenLVL,6"
+      },
+      {
+        "key": "DESC",
+        "value": ", Death Ward, Undeath Inversion, Wall of Fire|PREVARGTEQ:SoulWardenLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": ", Breath of Life, Heal, and Undeath to Death|PREVARGTEQ:SoulWardenLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "."
+      },
+      {
+        "key": "DESC",
+        "value": " A soul warden adds his channel casting spells to the class spell list of a class he belonged to before adding the prestige class."
+      },
+      {
+        "key": "DESC",
+        "value": "1st level spells - Decompose Corpse, Detect Undead, Hide from Undead, Sanctify Corpse|PREVARGTEQ:SoulWardenLVL,3"
+      },
+      {
+        "key": "DESC",
+        "value": "2nd level spells - Command Undead, Necromantic Burden|PREVARGTEQ:SoulWardenLVL,5"
+      },
+      {
+        "key": "DESC",
+        "value": "3rd level spells - Disrupting Weapon, Halt Undead, Searing Light|PREVARGTEQ:SoulWardenLVL,7"
+      },
+      {
+        "key": "DESC",
+        "value": "4th level spells - Death Ward, Undeath Inversion, Wall of Fire|PREVARGTEQ:SoulWardenLVL,9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 85,
+    "record_key": "Soul Warden ~ Channel Casting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

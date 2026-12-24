@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Elemental Mystery ~ Elemental Resistance",
+    "name": "Elemental Resistance",
+    "class": "Oracle",
+    "description": "The forces of the Elemental Planes envelop and inure your flesh against hostile energy. You gain resistance %1 to acid, cold, electricity, and fire (this stacks with any other resistance you have of that type).|ElementalMysteryResistance",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Mystery ~ Elemental Resistance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.ElementalRevelation.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ElementalMysteryResistance|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The forces of the Elemental Planes envelop and inure your flesh against hostile energy. You gain resistance %1 to acid, cold, electricity, and fire (this stacks with any other resistance you have of that type).|ElementalMysteryResistance"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance to Acid|Resistance to Cold|Resistance to Electricity|Resistance to Fire|Resistance to Sonic"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElementalMysteryResistance|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElementalMysteryResistance|3|PRECLASS:1,Oracle=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElementalMysteryResistance|5|PRECLASS:1,Oracle=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElementalMysteryResistance|10|PRECLASS:1,Oracle=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus,ColdResistanceBonus,ElectricityResistanceBonus,FireResistanceBonus,SonicResistanceBonus|ElementalMysteryResistance|TYPE=Resistance.STACK"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 177,
+    "record_key": "Elemental Mystery ~ Elemental Resistance"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

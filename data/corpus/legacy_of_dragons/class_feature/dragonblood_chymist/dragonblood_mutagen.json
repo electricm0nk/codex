@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Dragonblood Chymist ~ Dragonblood Mutagen",
+    "name": "Dragonblood Mutagen",
+    "class": "Alchemist",
+    "description": "A dragonblood chymist discovers how to create a mutagen that he can imbibe in order to mimic the might of a dragon. While he maintains his original form, his features take on a draconic appearance, becoming scaly and lizard-like. He gains a +%1 natural armor bonus and a +%1 alchemical bonus to his Strength for %2 minutes.|DragonbloodMutagenBonus|AlchemistLVL*10 The dragonblood chymist has learned to concentrate the potency of his dragonblood mutagen such that it grants him two claw attacks and a bite attack. If these are the only attacks the dragonblood chymist makes in a round, they are primary attacks and are made using his full base attack bonus. Otherwise, these natural attacks are treated as secondary attacks. The claw attacks deal 1d4 points of damage (1d3 if he is Small) and the bite attack deals 1d6 points of damage (1d4 if he is Small). While the mutagen is in effect, he gains a +2 competence bonus on Intimidate checks.|PRECLASS:1,Alchemist=2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragonblood Chymist ~ Dragonblood Mutagen"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.DragonbloodChymistClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonbloodMutagenDiscovery|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonbloodMutagenBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonBloodMutagenActive|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A dragonblood chymist discovers how to create a mutagen that he can imbibe in order to mimic the might of a dragon. While he maintains his original form, his features take on a draconic appearance, becoming scaly and lizard-like. He gains a +%1 natural armor bonus and a +%1 alchemical bonus to his Strength for %2 minutes.|DragonbloodMutagenBonus|AlchemistLVL*10"
+      },
+      {
+        "key": "DESC",
+        "value": " The dragonblood chymist has learned to concentrate the potency of his dragonblood mutagen such that it grants him two claw attacks and a bite attack. If these are the only attacks the dragonblood chymist makes in a round, they are primary attacks and are made using his full base attack bonus. Otherwise, these natural attacks are treated as secondary attacks. The claw attacks deal 1d4 points of damage (1d3 if he is Small) and the bite attack deals 1d6 points of damage (1d4 if he is Small). While the mutagen is in effect, he gains a +2 competence bonus on Intimidate checks.|PRECLASS:1,Alchemist=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Claw|PREVAREQ:DragonBloodMutagenActive,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite|PREVAREQ:DragonBloodMutagenActive,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonbloodMutagenBonus|(1+(AlchemistLVL>=12)+(AlchemistLVL>=16))*2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonbloodMutagenDiscovery|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|DragonbloodMutagenBonus|TYPE=NaturalArmorEnhancement"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|DragonbloodMutagenBonus|TYPE=Alchemical"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Intimidate|2|TYPE=Competence"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|DragonBloodMutagenActive|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 211,
+    "record_key": "Dragonblood Chymist ~ Dragonblood Mutagen"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:bonus",
+    "derived:prose_formula_segment",
+    "derived:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

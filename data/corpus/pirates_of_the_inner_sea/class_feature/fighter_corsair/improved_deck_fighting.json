@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Fighter Corsair ~ Improved Deck Fighting",
+    "name": "Improved Deck Fighting",
+    "class": "Fighter Corsair",
+    "description": "You gain Great Cleave as a bonus feat. You may use this feat  even if you do not meet the prerequisites. You do not take the normal -2 penalty to your AC when using the Great Cleave feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fighter Corsair ~ Improved Deck Fighting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.FighterBonusFeat6"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain Great Cleave as a bonus feat. You may use this feat  even if you do not meet the prerequisites. You do not take the normal -2 penalty to your AC when using the Great Cleave feat."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Great Cleave"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Fighter Bonus Feat|-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+    "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+    "line": 54,
+    "record_key": "Fighter Corsair ~ Improved Deck Fighting"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

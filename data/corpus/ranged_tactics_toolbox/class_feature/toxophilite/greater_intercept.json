@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Toxophilite ~ Greater Intercept",
+    "name": "Greater Intercept",
+    "class": "Ranger",
+    "description": "Whenever a toxophilite successfully deflects an attack with her intercept arrow ability, she can redirect the attack against a target within 30 feet, using the intercepted attack's attack roll against the new target's AC.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Toxophilite ~ Greater Intercept"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Ranger Class Feature.SpecialQuality.Extraordinary.RangerImprovedQuarry"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a toxophilite successfully deflects an attack with her intercept arrow ability, she can redirect the attack against a target within 30 feet, using the intercepted attack's attack roll against the new target's AC."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+    "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+    "line": 92,
+    "record_key": "Toxophilite ~ Greater Intercept"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

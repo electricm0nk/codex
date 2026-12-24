@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Runeguard ~ Rune Focus",
+    "name": "Rune Focus",
+    "class": "Runeguard",
+    "description": "The runeguard adds %1 to the DCs of saving throws against glyph or symbol spells (any spell with “glyph” or “symbol” in its name) and spells that are language dependent that he casts. This bonus stacks with the bonuses from the Spell Focus and Greater Spell Focus feats.|RuneguardRuneFocus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Runeguard ~ Rune Focus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Runeguard Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RuneguardRuneFocus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "The runeguard adds %1 to the DCs of saving throws against glyph or symbol spells (any spell with “glyph” or “symbol” in its name) and spells that are language dependent that he casts. This bonus stacks with the bonuses from the Spell Focus and Greater Spell Focus feats.|RuneguardRuneFocus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RuneguardRuneFocus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RuneguardRuneFocus|1|PREVARGTEQ:RuneguardLVL,7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ism.lst",
+    "sha256": "64a75dac80154fb6c198c1941bb3a32e39cd420fd67e8f396c3e5390eed0b3c3",
+    "line": 9,
+    "record_key": "Runeguard ~ Rune Focus"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

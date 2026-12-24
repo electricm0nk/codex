@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
+    "key": "Discovery (Observant Illusion)",
+    "category": "Discovery",
+    "name": "Discovery (Observant Illusion)",
+    "description": "You can project your senses into any ongoing figment or shadow illusion you create with a spell of at least 3rd level. You can see through its eyes and hear through its ears as if you were standing where it is, and during your turn you can switch from using its senses to using your own, or back again, as a swift or move action. While you are using its senses, your body is considered blinded and deafened.",
+    "prerequisites": [
+      "PREVARGTEQ:FeatQualifier_WizardLVL,9"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/smh_feats.lst",
+    "sha256": "24a22a40566dda1b4b2e9097e94df41e0be76a51ef47414e585eb474f0368286",
+    "line": 18,
+    "record_key": "Discovery (Observant Illusion)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

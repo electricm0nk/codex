@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:11Z",
+  "data": {
+    "corpus_key": "Drake Companion ~ Glide",
+    "delivery": null,
+    "description": "The drake is able to take ranks in Fly. It can slow its fall to 60 feet per round, and it takes no falling damage as long as it can take actions and succeeds at a DC 15 Fly check each round. As it falls, it can take a move action to move up to 30 feet laterally in a straight line, or two move actions to move up to 60 feet laterally in a straight line. The drake can't gain height while gliding.",
+    "description_variables": [],
+    "description_variants": [],
+    "facet": "SpecialQuality",
+    "key": "legacy_of_dragons:companion:drake_companion_glide",
+    "name": "Glide",
+    "owners": [
+      "legacy_of_dragons:companion:companion_air_drake"
+    ],
+    "record_type": "ability",
+    "source_page": "p.24",
+    "stat_adjustments": [],
+    "type_segments": [
+      "DrakeCompanionPower",
+      "SpecialQuality"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_companion.lst",
+    "sha256": "96568643f02b9f109e3b4e85e3eeb9b5630a3e0b085dea88325dfbcfcfb6c7fc",
+    "line": 37,
+    "record_key": "Drake Companion ~ Glide"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

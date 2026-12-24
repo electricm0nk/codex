@@ -1,0 +1,123 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Hinterlander ~ Favored Enemy",
+    "name": "Favored Enemy",
+    "class": "Hinterlander",
+    "description": "A hinterlander chooses a favored enemy. This functions like the ranger class feature of the same name, except that the hinterlander gains an additional ability corresponding with the favored enemy chosen. Additionally, at 8th level, he can select a new favored enemy and the bonus for one such enemy increases by 2 (rather than at 5th and 10th levels).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hinterlander ~ Favored Enemy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Hinterlander Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HinterlanderFavoredEnemyCount|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HinterlanderFavoredBonusCount|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "A hinterlander chooses a favored enemy. This functions like the ranger class feature of the same name, except that the hinterlander gains an additional ability corresponding with the favored enemy chosen. Additionally, at 8th level, he can select a new favored enemy and the bonus for one such enemy increases by 2 (rather than at 5th and 10th levels)."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Basic Favored Enemy"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Hinterlander Favored Enemy|HinterlanderFavoredEnemyCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Hinterlander Favored Bonus|HinterlanderFavoredBonusCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HinterlanderFavoredEnemyCount|1+(HinterlanderLVL>=8)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HinterlanderFavoredBonusCount|1|PREVARGTEQ:HinterlanderLVL,8"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|TOHIT|%CHOICE"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|DAMAGE.Melee,DAMAGE.Ranged|%CHOICE"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Bluff,Perception,Sense Motive,Survival|%CHOICE"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|TYPE=Knowledge|%CHOICE"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=2|MAX=10|TITLE=Choose favored enemy bonus"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; [Aberrations] The hinterlander gains a +2 bonus on all saves against spells, spell-like abilities, and supernatural abilities used by aberrations.|PREVARGTEQ:FavoredAberration,2"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; [Constructs] The hinterlander's ranged attacks ignore the first 10 points of a construct's DR or hardness.|PREVARGTEQ:FavoredConstruct,2"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; [Evil Outsiders] The hinterlander's ranged attacks are treated as good weapons for the purposes of overcoming damage reduction.|PREVARGTEQ:FavoredOutsiderEvil,2"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; [Magical Beasts] The hinterlander can improve the attitude of a magical beast regardless of its Intelligence score. This ability functions like wild empathy, except the hinterlander takes no penalty for attempting this check.|PREVARGTEQ:FavoredMagicalBeast,2"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; [Monstrous Humanoids] The hinterlander gains a +2 bonus on all saves against spells, spell-like abilities, and supernatural abilities used by monstrous humanoids.|PREVARGTEQ:FavoredMonstrousHumanoid,2"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; [Undead] Arrows loosed from a hinterlander's bow are infused with divine power and deal full damage to any undead that are incorporeal, as if the arrows had the ghost touch weapon special ability.|PREVARGTEQ:FavoredUndead,2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 109,
+    "record_key": "Hinterlander ~ Favored Enemy"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

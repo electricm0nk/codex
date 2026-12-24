@@ -1,0 +1,101 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Questioner ~ Know-It-All",
+    "name": "Know-It-All",
+    "class": "Investigator",
+    "description": "A questioner receives a +%1 bonus on skill checks for all Knowledge skills in which he is trained. If he has the perceptive tracking investigator talent, he also adds this bonus on Perception checks to find and follow tracks.|QuestionerKnowItAllBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Questioner ~ Know-It-All"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Features.QuestionerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "QuestionerKnowItAllBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "DESC",
+        "value": "A questioner receives a +%1 bonus on skill checks for all Knowledge skills in which he is trained. If he has the perceptive tracking investigator talent, he also adds this bonus on Perception checks to find and follow tracks.|QuestionerKnowItAllBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|QuestionerKnowItAllBonus|min(6,(InvestigatorLVL+1)/3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Arcana)|QuestionerKnowItAllBonus|PRESKILL:1,Knowledge (Arcana)=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Dungeoneering)|QuestionerKnowItAllBonus|PRESKILL:1,Knowledge (Dungeoneering)=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Engineering)|QuestionerKnowItAllBonus|PRESKILL:1,Knowledge (Engineering)=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Geography)|QuestionerKnowItAllBonus|PRESKILL:1,Knowledge (Geography)=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (History)|QuestionerKnowItAllBonus|PRESKILL:1,Knowledge (History)=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Local)|QuestionerKnowItAllBonus|PRESKILL:1,Knowledge (Local)=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Nature)|QuestionerKnowItAllBonus|PRESKILL:1,Knowledge (Nature)=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Nobility)|QuestionerKnowItAllBonus|PRESKILL:1,Knowledge (Nobility)=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Planes)|QuestionerKnowItAllBonus|PRESKILL:1,Knowledge (Planes)=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Religion)|QuestionerKnowItAllBonus|PRESKILL:1,Knowledge (Religion)=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Investigator ~ Eidetic Recollection|PRECLASS:1,Investigator=5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 115,
+    "record_key": "Questioner ~ Know-It-All"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Court Poet ~ Raging Song",
+    "name": "Raging Song",
+    "class": "Skald",
+    "description": "A court poet gains specialized raging songs, allowing her to use oratory, music, and other performances to elevate the aesthetic sensibilities of her allies.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Court Poet ~ Raging Song"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Feature.CourtPoetClassFeatures.SpecialQuality.SkaldRagingSong.Bardic Performance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "DESC",
+        "value": "A court poet gains specialized raging songs, allowing her to use oratory, music, and other performances to elevate the aesthetic sensibilities of her allies."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 174,
+    "record_key": "Court Poet ~ Raging Song"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Genie Binder ~ Elemental Seal",
+    "name": "Elemental Seal",
+    "class": "Genie Binder",
+    "description": "By expending 1 point from her binding pool, a genie binder can touch a creature or solid surface to create a powerful rune known as an elemental seal. At 1st level, a genie binder can create a seal of air. At 2nd, 3rd, and 4th levels, she learns how to create seals of earth, fire, and water, respectively. Creating an elemental seal requires a standard action, and placing it on an unwilling target requires a successful melee touch attack. An elemental seal is a writing-based magical effect whose caster level is equal to the genie binder's character level, and any associated saving throw is %1. At 1st level, a genie binder can maintain only one elemental seal at a time. If she creates another seal beyond that limit, she chooses one of her seals to end immediately. Otherwise, an elemental seal lasts for 24 hours, and a genie binder can expend 1 point from her binding pool each day to extend the duration of an existing seal by 24 hours. An elemental seal has a different effect depending on whether it's placed on a genie, a non-genie creature, or a solid surface. If a genie binder places an elemental seal on a genie with a matching subtype (such as a seal of air on a djinni), the genie must succeed at a Will save or be affected by charm monster as long as the seal lasts. If a genie binder places an elemental seal on a non-genie creature, that creature gains several constant benefits, including resistance %2 to one energy type based on the seal's element. A seal of air grants electricity resistance and feather fall. A seal of earth grants acid resistance and barkskin. A seal of fire grants fire resistance and causes one weapon the creature wields to gain the flaming weapon special ability. A seal of water grants cold resistance, freedom of movement, and water breathing. When placed on a solid surface, an elemental seal functions as a glyph of warding. The seal can duplicate only the effects of a blast glyph and deals a specific type of damage based on the seal: acid (seal of earth), cold (seal of water), electricity (seal of air), or fire (seal of fire).|10+GenieBinderLVL/2+CHA|10*(1+(GenieBinderLVL>=5))",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Genie Binder ~ Elemental Seal"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Genie Binder Class Features.ClassFeatures.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "By expending 1 point from her binding pool, a genie binder can touch a creature or solid surface to create a powerful rune known as an elemental seal. At 1st level, a genie binder can create a seal of air. At 2nd, 3rd, and 4th levels, she learns how to create seals of earth, fire, and water, respectively. Creating an elemental seal requires a standard action, and placing it on an unwilling target requires a successful melee touch attack. An elemental seal is a writing-based magical effect whose caster level is equal to the genie binder's character level, and any associated saving throw is %1. At 1st level, a genie binder can maintain only one elemental seal at a time. If she creates another seal beyond that limit, she chooses one of her seals to end immediately. Otherwise, an elemental seal lasts for 24 hours, and a genie binder can expend 1 point from her binding pool each day to extend the duration of an existing seal by 24 hours. An elemental seal has a different effect depending on whether it's placed on a genie, a non-genie creature, or a solid surface. If a genie binder places an elemental seal on a genie with a matching subtype (such as a seal of air on a djinni), the genie must succeed at a Will save or be affected by charm monster as long as the seal lasts. If a genie binder places an elemental seal on a non-genie creature, that creature gains several constant benefits, including resistance %2 to one energy type based on the seal's element. A seal of air grants electricity resistance and feather fall. A seal of earth grants acid resistance and barkskin. A seal of fire grants fire resistance and causes one weapon the creature wields to gain the flaming weapon special ability. A seal of water grants cold resistance, freedom of movement, and water breathing. When placed on a solid surface, an elemental seal functions as a glyph of warding. The seal can duplicate only the effects of a blast glyph and deals a specific type of damage based on the seal: acid (seal of earth), cold (seal of water), electricity (seal of air), or fire (seal of fire).|10+GenieBinderLVL/2+CHA|10*(1+(GenieBinderLVL>=5))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/support/emh_abilities_class_pu.lst",
+    "sha256": "f5409c0a69e663532c605c71a6a48177d2a1b8698ff613d78ccf7bb52be85cf1",
+    "line": 11,
+    "record_key": "Genie Binder ~ Elemental Seal"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

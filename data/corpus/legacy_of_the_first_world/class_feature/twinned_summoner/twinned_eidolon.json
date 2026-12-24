@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Twinned Summoner ~ Twinned Eidolon",
+    "name": "Twinned Eidolon",
+    "class": "Summoner",
+    "description": "The twinned summoner's eidolon is restricted to the biped base form. If the summoner's natural size is smaller than Medium, the twinned summoner's eidolon must be Small. This ability may require a different base form or subtype to match the twinned summoner's natural form, at the GM's discretion, if the twinned summoner is not a bipedal creature.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Twinned Summoner ~ Twinned Eidolon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Summoner Class Features.TwinnedSummonerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TwinnedEidolonMasterIsSmall|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EidolonIsTwinned|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "The twinned summoner's eidolon is restricted to the biped base form. If the summoner's natural size is smaller than Medium, the twinned summoner's eidolon must be Small. This ability may require a different base form or subtype to match the twinned summoner's natural form, at the GM's discretion, if the twinned summoner is not a bipedal creature."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TwinnedEidolonMasterIsSmall|1|PRESIZEEQ:S"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EidolonIsTwinned|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 284,
+    "record_key": "Twinned Summoner ~ Twinned Eidolon"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

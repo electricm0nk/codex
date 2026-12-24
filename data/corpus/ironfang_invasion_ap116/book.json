@@ -24,105 +24,42 @@
       "pcgen": 1
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "ironfang_invasion_ap116:class_feature:chernasardo_warden_advanced_tactics",
-          "ironfang_invasion_ap116:class_feature:chernasardo_warden_aligned_class__cf3b283911cda018",
-          "ironfang_invasion_ap116:class_feature:chernasardo_warden_aligned_class__e5b56690e6068de6",
-          "ironfang_invasion_ap116:class_feature:chernasardo_warden_exploit_weakness",
-          "ironfang_invasion_ap116:class_feature:chernasardo_warden_forest_magic",
-          "ironfang_invasion_ap116:class_feature:chernasardo_warden_guerrilla_tactics",
-          "ironfang_invasion_ap116:class_feature:chernasardo_warden_phantom_strike",
-          "ironfang_invasion_ap116:class_feature:chernasardo_warden_preemptive_strike",
-          "ironfang_invasion_ap116:class_feature:chernasardo_warden_second_tactic",
-          "ironfang_invasion_ap116:class_feature:chernasardo_warden_sneak_attack",
-          "ironfang_invasion_ap116:class_feature:chernasardo_warden_sniping_prowess",
-          "ironfang_invasion_ap116:class_feature:chernasardo_warden_sprite_step",
-          "ironfang_invasion_ap116:class_feature:chernasardo_warden_trick_shot",
-          "ironfang_invasion_ap116:class_feature:chernasardo_warden_unchained_heart",
-          "ironfang_invasion_ap116:class_feature:chernasardo_warden_weapon_and_armor_proficiency",
-          "ironfang_invasion_ap116:class_feature:forest_magic_alarm",
-          "ironfang_invasion_ap116:class_feature:forest_magic_barkskin",
-          "ironfang_invasion_ap116:class_feature:forest_magic_commune_with_nature",
-          "ironfang_invasion_ap116:class_feature:forest_magic_cure_light_wounds",
-          "ironfang_invasion_ap116:class_feature:forest_magic_cure_moderate_wounds",
-          "ironfang_invasion_ap116:class_feature:forest_magic_cure_serious_wounds",
-          "ironfang_invasion_ap116:class_feature:forest_magic_darkvision",
-          "ironfang_invasion_ap116:class_feature:forest_magic_detect_snares_and_pits",
-          "ironfang_invasion_ap116:class_feature:forest_magic_discern_lies",
-          "ironfang_invasion_ap116:class_feature:forest_magic_endure_elements",
-          "ironfang_invasion_ap116:class_feature:forest_magic_entangle",
-          "ironfang_invasion_ap116:class_feature:forest_magic_fog_cloud",
-          "ironfang_invasion_ap116:class_feature:forest_magic_freedom_of_movement",
-          "ironfang_invasion_ap116:class_feature:forest_magic_gravity_bow",
-          "ironfang_invasion_ap116:class_feature:forest_magic_jump",
-          "ironfang_invasion_ap116:class_feature:forest_magic_lead_blades",
-          "ironfang_invasion_ap116:class_feature:forest_magic_longstrider",
-          "ironfang_invasion_ap116:class_feature:forest_magic_nondetection",
-          "ironfang_invasion_ap116:class_feature:forest_magic_pass_without_trace",
-          "ironfang_invasion_ap116:class_feature:forest_magic_plant_growth",
-          "ironfang_invasion_ap116:class_feature:forest_magic_snare",
-          "ironfang_invasion_ap116:class_feature:forest_magic_spectral_scout",
-          "ironfang_invasion_ap116:class_feature:forest_magic_spider_climb",
-          "ironfang_invasion_ap116:class_feature:forest_magic_spike_growth",
-          "ironfang_invasion_ap116:class_feature:forest_magic_sylvan_hideaway",
-          "ironfang_invasion_ap116:class_feature:forest_magic_tree_shape",
-          "ironfang_invasion_ap116:class_feature:forest_magic_tree_stride"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap116_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 42,
       "pcgen": 42
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "ironfang_invasion_ap116:equipment:korrigan_club",
-          "ironfang_invasion_ap116:equipment:lidless_charm_bracelet",
-          "ironfang_invasion_ap116:equipment:periapt_of_placebos"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap116_equip.lst"
       ],
-      "held": 0,
+      "held": 3,
       "pcgen": 3
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "ironfang_invasion_ap116:feat:delayed_spell"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "ironfang_invasion_ap116:feat:quick_trapper"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap116_abilities_feat.lst"
       ],
-      "held": 0,
+      "held": 2,
       "pcgen": 2
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "ironfang_invasion_ap116:spell:spectral_scout",
-          "ironfang_invasion_ap116:spell:sylvan_hideaway"
-        ]
-      },
+      "excluded": {},
       "files": [
         "ap116_spells.lst"
       ],
-      "held": 0,
+      "held": 2,
       "pcgen": 2
     }
   },
   "license": {
     "copyright_lines": 16,
     "isogl": true,
-    "records_processed": 15,
+    "records_processed": 64,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3,
@@ -144,7 +81,7 @@
     {
       "campaign": "Ironfang Invasion Player's Guide",
       "path": "pathfinder/paizo/adventure_path/ironfang_invasion/players_guide",
-      "status": "lane:ironfang_invasion_players_guide"
+      "status": "held:ironfang_invasion_players_guide"
     },
     {
       "campaign": "Ultimate Combat",
@@ -154,7 +91,7 @@
     {
       "campaign": "Weapon Master's Handbook",
       "path": "pathfinder/paizo/player_companion/weapon_masters_handbook",
-      "status": "lane:weapon_masters_handbook"
+      "status": "held:weapon_masters_handbook"
     }
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
@@ -186,9 +123,62 @@
         "file": "ap116_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 63,
+        "code": "AP116"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 73
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 73
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 73
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 73,
+        "code": "AP116"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 73
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 69
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 54,
+        "variant": "IronfangInvasionAp116"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 54
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 54
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 54
       }
     ],
     "ingest_diagnostic_book": [
@@ -287,26 +277,6 @@
       "command": "python3 scripts/book_lane.py run --id ironfang_invasion_ap116 --pcgen-path pathfinder/paizo/adventure_path/ironfang_invasion/ap116 (after the join's generators), then check",
       "what": "class: 1 unit(s) not made in the lane",
       "where": "data/corpus/ironfang_invasion_ap116/class/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id ironfang_invasion_ap116 --pcgen-path pathfinder/paizo/adventure_path/ironfang_invasion/ap116 (after the join's generators), then check",
-      "what": "class_feature: 42 unit(s) not made in the lane",
-      "where": "data/corpus/ironfang_invasion_ap116/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id ironfang_invasion_ap116 --pcgen-path pathfinder/paizo/adventure_path/ironfang_invasion/ap116 (after the join's generators), then check",
-      "what": "equipment: 3 unit(s) not made in the lane",
-      "where": "data/corpus/ironfang_invasion_ap116/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id ironfang_invasion_ap116 --pcgen-path pathfinder/paizo/adventure_path/ironfang_invasion/ap116 (after the join's generators), then check",
-      "what": "feat: 1 unit(s) not made in the lane",
-      "where": "data/corpus/ironfang_invasion_ap116/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id ironfang_invasion_ap116 --pcgen-path pathfinder/paizo/adventure_path/ironfang_invasion/ap116 (after the join's generators), then check",
-      "what": "spell: 2 unit(s) not made in the lane",
-      "where": "data/corpus/ironfang_invasion_ap116/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/ironfang_invasion/ap116\"/*.pcc",

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Besmara Cleric may Gain Familiar in exchange for a Domain",
+    "name": "Besmara Cleric may Gain Familiar in exchange for a Domain",
+    "class": "Cleric",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PREDEITY",
+        "value": "1,Besmara"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Cleric=1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "ACF"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "BONUS",
+        "value": "DOMAIN|NUMBER|-1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FamiliarMasterLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FamiliarMasterLVL|ClericLVL|TYPE=Base"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Familiar|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Standard Familiar List"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/ap55_abilities_class.lst",
+    "sha256": "35297c651be3e60c44740925a339e4e0aaa90ea74ca4878597f093206a7d7b7b",
+    "line": 6,
+    "record_key": "Besmara Cleric may Gain Familiar in exchange for a Domain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

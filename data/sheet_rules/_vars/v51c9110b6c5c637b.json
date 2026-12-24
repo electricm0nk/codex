@@ -1,0 +1,1 @@
+{"var":"v51c9110b6c5c637b","label":"Sorcerer Bloodline Feat Exotic Weapon Proficiency Katana","declared_by":["dragon_empires_primer:class_feature:bloodline_tracker"],"contributions":[{"rule_id":"dragon_empires_primer:class_feature:oni_bloodline_feat_tracker","expr":{"Const":1},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Benefactor Hex ~ Suppress Curse",
+    "name": "Suppress Curse",
+    "class": "Witch",
+    "description": "As a standard action, a benefactor can attempt to suppress one curse effect that is affecting a creature or object with a touch. This functions as per remove curse, except the curse's effects are suppressed for 1 hour, even if it is a cursed shield, weapon, or suit of armor. This allows a creature afflicted with any such cursed item to remove or get rid of it. The benefactor uses her shaman level as her caster level for the purpose of this hex.|BenefactorBoonReservoirNumber|BenefactorBoonReservoirBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Benefactor Hex ~ Suppress Curse"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanHex.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Shaman Archetype ~ Benefactor"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, a benefactor can attempt to suppress one curse effect that is affecting a creature or object with a touch. This functions as per remove curse, except the curse's effects are suppressed for 1 hour, even if it is a cursed shield, weapon, or suit of armor. This allows a creature afflicted with any such cursed item to remove or get rid of it. The benefactor uses her shaman level as her caster level for the purpose of this hex.|BenefactorBoonReservoirNumber|BenefactorBoonReservoirBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 298,
+    "record_key": "Benefactor Hex ~ Suppress Curse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

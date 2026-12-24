@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Ashavic Dancer ~ Soothing Performance",
+    "name": "Soothing Performance",
+    "class": "Ashavic Dancer",
+    "description": "An Ashavic dancer gains the soothing performance bardic performance.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ashavic Dancer ~ Soothing Performance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Ashavic Dancer Class Feature.SpecialQuality.Supernatural.BardicPerformance.Bardic Performance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "DESC",
+        "value": "An Ashavic dancer gains the soothing performance bardic performance."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bardic Performance ~ Soothing Performance"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SoothingPerformanceLVL|AshavicDancerLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 14,
+    "record_key": "Ashavic Dancer ~ Soothing Performance"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

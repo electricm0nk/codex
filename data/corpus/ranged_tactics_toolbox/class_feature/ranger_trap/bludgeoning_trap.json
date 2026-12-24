@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Ranger Trap ~ Bludgeoning Trap",
+    "name": "Bludgeoning Trap",
+    "class": "Ranger Trap",
+    "description": "The trap bludgeons the creature that triggers it. The trap makes an attack with a bonus of +%1. The triggering creature is denied its Dexterity bonus to AC if it was unaware of the trap. If the trap hits, it deals %2d6 points of bludgeoning damage.|RangerLVL+WIS|max(1,floor(RangerLVL/4))",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger Trap ~ Bludgeoning Trap"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RangerClassFeatures.SpecialAttack.RangerTrap.Extraordinary.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The trap bludgeons the creature that triggers it. The trap makes an attack with a bonus of +%1. The triggering creature is denied its Dexterity bonus to AC if it was unaware of the trap. If the trap hits, it deals %2d6 points of bludgeoning damage.|RangerLVL+WIS|max(1,floor(RangerLVL/4))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+    "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+    "line": 22,
+    "record_key": "Ranger Trap ~ Bludgeoning Trap"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

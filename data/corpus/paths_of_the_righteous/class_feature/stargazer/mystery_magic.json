@@ -1,0 +1,261 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Stargazer ~ Mystery Magic",
+    "name": "Mystery Magic",
+    "class": "Stargazer",
+    "description": "At 1st and 9th levels, the stargazer gains a hex from the witch's list of hexes. His stargazer levels count as (and stack with) witch levels when determining the effects of hexes. In addition, the stargazer adds all hexes available to a shaman with the heavens spirit (Pathfinder RPG Advanced Class Guide 40) to the witch list.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Stargazer ~ Mystery Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Stargazer Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st and 9th levels, the stargazer gains a hex from the witch's list of hexes. His stargazer levels count as (and stack with) witch levels when determining the effects of hexes. In addition, the stargazer adds all hexes available to a shaman with the heavens spirit (Pathfinder RPG Advanced Class Guide 40) to the witch list."
+      },
+      {
+        "key": "DESC",
+        "value": "The stargazer gains the Stars subdomain in addition to any domains he already has. His stargazer levels count as (and stack with) cleric levels when determining which domain abilities he gains and their effects. If he isn't a cleric, the subdomain's spells are added to his class spell list (if necessary) and to his spells known, spellbook, familiar, or similar source. Spells added this way may be cast only once per day, unless using the stars are right ability. He can use the stars are right ability regardless of his spellcasting class.|PREVARGTEQ:StargazerLVL,3"
+      },
+      {
+        "key": "DESC",
+        "value": "A stargazer gains certain abilities from the heavens oracle mystery (Pathfinder Roleplaying Game Advanced Player's Guide 48) as he gains levels as well. At 5th level, the stargazer gains the coat of many stars oracle revelation.|PREVARGTEQ:StargazerLVL,5"
+      },
+      {
+        "key": "DESC",
+        "value": "He also gains the star chart revelation.|PREVARGTEQ:StargazerLVL,7"
+      },
+      {
+        "key": "DESC",
+        "value": "His stargazer levels and cleric levels count as (and stack with) oracle levels when he is determining the effects of these revelations.|PREVARGTEQ:StargazerLVL,5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domains"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Stargazer Mystery Magic|1+(StargazerLVL>=9)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainLVL|StargazerLVL"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Heavens Mystery ~ Coat of Many Stars|PREVARGTEQ:StargazerLVL,5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Heavens Mystery ~ Star Chart|PREVARGTEQ:StargazerLVL,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OracleCoatofManyStarsACBonus|4+2*max(0,floor((StargazerLVL-3)/4))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OracleCoatofManyStarsDuration|StargazerLVL"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Psychic=1|Feather Fall"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Psychic=2|Hypnotic Pattern"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Psychic=3|Fly"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Psychic=4|Planar Binding (Lesser)"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Psychic=5|Overland Flight"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Psychic=6|Planar Binding"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Psychic=7|Sunbeam"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Psychic=8|Planar Binding (Greater)"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Psychic=9|Meteor Swarm"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanHeavensSpirit|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanHeavensSpirit|1|TYPE=Base"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexStat|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexAbilityLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchMinorHexQualify|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchMajorHexQualify|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchGrandHexQualify|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexStat|INT|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexAbilityLVL|StargazerLVL|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC|10+WitchHexStat+(WitchHexAbilityLVL/2)|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus (Witch Hex)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchMinorHexQualify|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchMajorHexQualify|(StargazerLVL>=10)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchGrandHexQualify|(StargazerLVL>=18)"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Arcane=1|Feather Fall"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Arcane=2|Hypnotic Pattern"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Arcane=3|Fly"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Arcane=4|Planar Binding (Lesser)"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Arcane=5|Overland Flight"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Arcane=6|Planar Binding"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Arcane=7|Sunbeam"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Arcane=8|Planar Binding (Greater)"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Arcane=9|Meteor Swarm"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Divine=1|Feather Fall"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Divine=2|Hypnotic Pattern"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Divine=3|Fly"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Divine=4|Planar Binding (Lesser)"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Divine=5|Overland Flight"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Divine=6|Planar Binding"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Divine=7|Sunbeam"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Divine=8|Planar Binding (Greater)"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|SPELLCASTER.Divine=9|Meteor Swarm"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ui.lst",
+    "sha256": "ed99190703d917f7a40ac1092c74c4f04c4f6421069d6990ec77852dd0ba58e2",
+    "line": 14,
+    "record_key": "Stargazer ~ Mystery Magic"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

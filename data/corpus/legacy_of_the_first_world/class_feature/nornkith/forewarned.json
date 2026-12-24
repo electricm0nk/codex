@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Nornkith ~ Forewarned",
+    "name": "Forewarned",
+    "class": "Monk",
+    "description": "A nornkith can always act in the surprise round, even if he does not notice her enemies, though she remains flat-footed until she takes an action. In addition, she gains a +%1 bonus on initiative rolls.|max(1,MonkLVL/2) A nornkith's initiative roll is automatically a natural 20.|PRECLASS:1,Monk=20",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nornkith ~ Forewarned"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Features.NornkithClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "A nornkith can always act in the surprise round, even if he does not notice her enemies, though she remains flat-footed until she takes an action. In addition, she gains a +%1 bonus on initiative rolls.|max(1,MonkLVL/2)"
+      },
+      {
+        "key": "DESC",
+        "value": "A nornkith's initiative roll is automatically a natural 20.|PRECLASS:1,Monk=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|max(1,MonkLVL/2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 173,
+    "record_key": "Nornkith ~ Forewarned"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

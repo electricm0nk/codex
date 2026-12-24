@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Osyluth Guile",
+    "category": "Combat",
+    "name": "Osyluth Guile",
+    "description": "You are skilled at misdirecting an opponent's attack.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Dodge",
+      "PRESKILL:1,Bluff=8"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_feats.lst",
+    "sha256": "af1881fb06744584d01557c864452018486fee41d801f1bd5f240a39cb66ab73",
+    "line": 20,
+    "record_key": "Osyluth Guile"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

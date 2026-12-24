@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Align Equipment",
+    "category": "General",
+    "name": "Align Equipment",
+    "description": "You gain the ability to bless equipment with abilities that make them more effective against outsiders. You can imbue weapons, shields, and suits of armor with special abilities. See page 7 for a chart of powers and costs.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Channel Positive Energy,TYPE.Channel Negative Energy",
+      "PREABILITY:2,CATEGORY=FEAT,Alignment Channel,Bless Equipment",
+      "PRESPELLTYPE:1,ANY=3",
+      "PRETEXT:Alignment Channel, Bless Equipment, caster level 3rd, channel energy class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_feats.lst",
+    "sha256": "28cb3a5af5678fc96dc0de9d9b4a76baee7a5ac6427cbd92d97281c995a4ad71",
+    "line": 12,
+    "record_key": "Align Equipment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Order of the Reins ~ Control the Herd",
+    "name": "Control the Herd",
+    "class": "Order of the Reins",
+    "description": "The cavalier can direct multiple animals with one forceful command. The cavalier can handle a number of nonhostile, riderless animals equal to his cavalier level with a single use of the Handle Animal skill, so long as the commanded animals can see or hear the cavalier. The handled animals must all be ordered to perform the same trick. If an animal in the group does not know the trick the cavalier is commanding them to perform, the cavalier is considered to be pushing that animal. The cavalier cannot use this ability on animals more than two size categories smaller than he is. Using this ability requires a move action, though if the cavalier is pushing any animal as described above, it requires a full-round action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Reins ~ Control the Herd"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier can direct multiple animals with one forceful command. The cavalier can handle a number of nonhostile, riderless animals equal to his cavalier level with a single use of the Handle Animal skill, so long as the commanded animals can see or hear the cavalier. The handled animals must all be ordered to perform the same trick. If an animal in the group does not know the trick the cavalier is commanding them to perform, the cavalier is considered to be pushing that animal. The cavalier cannot use this ability on animals more than two size categories smaller than he is. Using this ability requires a move action, though if the cavalier is pushing any animal as described above, it requires a full-round action."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+    "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+    "line": 65,
+    "record_key": "Order of the Reins ~ Control the Herd"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

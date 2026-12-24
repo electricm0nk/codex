@@ -4,160 +4,22 @@
   "id": "merchants_manifest",
   "kinds": {
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "merchants_manifest:class_feature:inquisitor_archetype_oathkeeper",
-          "merchants_manifest:class_feature:knight_blessing_blessing_of_affiliation",
-          "merchants_manifest:class_feature:knight_blessing_blessing_of_appraisal",
-          "merchants_manifest:class_feature:knight_blessing_blessing_of_awareness",
-          "merchants_manifest:class_feature:knight_blessing_blessing_of_bounty",
-          "merchants_manifest:class_feature:knight_blessing_blessing_of_industry",
-          "merchants_manifest:class_feature:knight_blessing_blessing_of_investigation",
-          "merchants_manifest:class_feature:knight_blessing_blessing_of_persuasion",
-          "merchants_manifest:class_feature:knight_of_coins_blessing_of_prosperity",
-          "merchants_manifest:class_feature:knight_of_coins_class_skills",
-          "merchants_manifest:class_feature:knight_of_coins_extra_blessing_choice",
-          "merchants_manifest:class_feature:knight_of_coins_extra_mercy_choice",
-          "merchants_manifest:class_feature:knight_of_coins_eye_for_forgeries",
-          "merchants_manifest:class_feature:masterpiece_lingering_leitmotif",
-          "merchants_manifest:class_feature:masterpiece_song_of_the_stonebearers",
-          "merchants_manifest:class_feature:nameless_shadow_dual_identity",
-          "merchants_manifest:class_feature:nameless_shadow_face_in_the_crowd",
-          "merchants_manifest:class_feature:nameless_shadow_harmless_guise",
-          "merchants_manifest:class_feature:nameless_shadow_seamless_guise",
-          "merchants_manifest:class_feature:oathkeeper_class_skills",
-          "merchants_manifest:class_feature:oathkeeper_divine_witness",
-          "merchants_manifest:class_feature:oathkeeper_oathbreaker_s_scourge",
-          "merchants_manifest:class_feature:order_of_the_reins",
-          "merchants_manifest:class_feature:order_of_the_reins_control_the_herd",
-          "merchants_manifest:class_feature:order_of_the_reins_edicts",
-          "merchants_manifest:class_feature:order_of_the_reins_stampede",
-          "merchants_manifest:class_feature:order_of_the_reins_teamwork_tricks",
-          "merchants_manifest:class_feature:paladin_archetype_knight_of_coins",
-          "merchants_manifest:class_feature:rogue_archetype_nameless_shadow"
-        ]
-      },
+      "excluded": {},
       "files": [
         "mmf_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 29,
       "pcgen": 29
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "merchants_manifest:equipment:alabaster_trapping",
-          "merchants_manifest:equipment:amulet_of_water_parting",
-          "merchants_manifest:equipment:andoren_emancipation_hammer",
-          "merchants_manifest:equipment:anulite_paprika",
-          "merchants_manifest:equipment:armguards_of_waning_hope",
-          "merchants_manifest:equipment:badge_of_veiled_authority",
-          "merchants_manifest:equipment:badger_plush",
-          "merchants_manifest:equipment:banner_of_piracy",
-          "merchants_manifest:equipment:barding_poh_armor",
-          "merchants_manifest:equipment:baston_fighting_stick",
-          "merchants_manifest:equipment:bilgewater_coat",
-          "merchants_manifest:equipment:blackwood_figurehead",
-          "merchants_manifest:equipment:blade_of_life_s_defense",
-          "merchants_manifest:equipment:blight_siphoner",
-          "merchants_manifest:equipment:bogwalking_sandals",
-          "merchants_manifest:equipment:boots_of_flawless_resolve",
-          "merchants_manifest:equipment:bounteous_bath_suffusion",
-          "merchants_manifest:equipment:candlefish",
-          "merchants_manifest:equipment:captain_s_eye_patch",
-          "merchants_manifest:equipment:caravan_guardian",
-          "merchants_manifest:equipment:cathedral_pit_stone",
-          "merchants_manifest:equipment:celwynvian_stone_fruit",
-          "merchants_manifest:equipment:channeler_s_scarf",
-          "merchants_manifest:equipment:charda_claws",
-          "merchants_manifest:equipment:clicking_blade",
-          "merchants_manifest:equipment:clockwork_dial",
-          "merchants_manifest:equipment:clockwork_oar",
-          "merchants_manifest:equipment:commissioned_broadsheet_print_run_per_day",
-          "merchants_manifest:equipment:commissioned_broadsheet_setup",
-          "merchants_manifest:equipment:covenant_rings",
-          "merchants_manifest:equipment:crackling_tassel",
-          "merchants_manifest:equipment:dagger_of_black_sands",
-          "merchants_manifest:equipment:darkwood_ancestry_plank",
-          "merchants_manifest:equipment:desert_veil",
-          "merchants_manifest:equipment:dianxue_gloves",
-          "merchants_manifest:equipment:dragon_s_blend_coffee_cup",
-          "merchants_manifest:equipment:dress_uniform_iadaran",
-          "merchants_manifest:equipment:emerald_eyed_blade",
-          "merchants_manifest:equipment:exorcist_ofuda",
-          "merchants_manifest:equipment:fervent_searcher_s_gloves",
-          "merchants_manifest:equipment:founderflame_torch",
-          "merchants_manifest:equipment:gloves_of_the_keen_evaluator",
-          "merchants_manifest:equipment:gorget_of_umbral_hunger",
-          "merchants_manifest:equipment:gown_of_graceful_petiteness",
-          "merchants_manifest:equipment:guardian_figurehead",
-          "merchants_manifest:equipment:harborwing_cloak",
-          "merchants_manifest:equipment:harp_darkwood_mwangi",
-          "merchants_manifest:equipment:heat_packets",
-          "merchants_manifest:equipment:heated_gloves",
-          "merchants_manifest:equipment:heatstone",
-          "merchants_manifest:equipment:heatstone_desalinator",
-          "merchants_manifest:equipment:hexbiter_charm",
-          "merchants_manifest:equipment:hireling_masterful_crier",
-          "merchants_manifest:equipment:hireling_skilled_crier",
-          "merchants_manifest:equipment:hireling_trained_crier",
-          "merchants_manifest:equipment:hireling_untrained_crier",
-          "merchants_manifest:equipment:horse_bow",
-          "merchants_manifest:equipment:horse_caller_flute",
-          "merchants_manifest:equipment:horse_whip",
-          "merchants_manifest:equipment:incense_of_golden_embers",
-          "merchants_manifest:equipment:jungle_seeker_s_monocle",
-          "merchants_manifest:equipment:karazhica_coffee_cup",
-          "merchants_manifest:equipment:khangarad_scabbard",
-          "merchants_manifest:equipment:lantern_of_the_shining_truth",
-          "merchants_manifest:equipment:lonoma_eel",
-          "merchants_manifest:equipment:looter_s_satchel",
-          "merchants_manifest:equipment:lynx_eye_charm",
-          "merchants_manifest:equipment:magnate_s_miter",
-          "merchants_manifest:equipment:mantra_wheel",
-          "merchants_manifest:equipment:martial_arts_training_gear",
-          "merchants_manifest:equipment:mazludeh_s_shield_token",
-          "merchants_manifest:equipment:mekainae",
-          "merchants_manifest:equipment:monkey_statue",
-          "merchants_manifest:equipment:mother_sphinx_token",
-          "merchants_manifest:equipment:necklace_of_bloody_incisors",
-          "merchants_manifest:equipment:necklace_of_ensured_return",
-          "merchants_manifest:equipment:neili_robes",
-          "merchants_manifest:equipment:poison_might_blight",
-          "merchants_manifest:equipment:protective_ruff",
-          "merchants_manifest:equipment:quill_of_passage",
-          "merchants_manifest:equipment:reagent_extractor",
-          "merchants_manifest:equipment:rebuilder_s_boots",
-          "merchants_manifest:equipment:reflex_bow",
-          "merchants_manifest:equipment:remora_pad",
-          "merchants_manifest:equipment:rimeshaper_gloves",
-          "merchants_manifest:equipment:ring_of_austere_majesty",
-          "merchants_manifest:equipment:ring_of_starlight",
-          "merchants_manifest:equipment:roseskin_comb",
-          "merchants_manifest:equipment:sangwine",
-          "merchants_manifest:equipment:scarves_of_the_stinging_dancer",
-          "merchants_manifest:equipment:sea_silk_shell",
-          "merchants_manifest:equipment:seafarer_s_waders",
-          "merchants_manifest:equipment:siphon_ray",
-          "merchants_manifest:equipment:skyspirit_stone",
-          "merchants_manifest:equipment:spirit_offering",
-          "merchants_manifest:equipment:sylirican_lemons",
-          "merchants_manifest:equipment:veil_of_attentiveness",
-          "merchants_manifest:equipment:warka_jar",
-          "merchants_manifest:equipment:wasp_metheglin",
-          "merchants_manifest:equipment:waterblight_scepter",
-          "merchants_manifest:equipment:whisper_safe",
-          "merchants_manifest:equipment:wine_of_concordance",
-          "merchants_manifest:equipment:yenchaburian_hybrid_coffee_cup"
-        ]
-      },
+      "excluded": {},
       "files": [
         "mmf_equip_arms_armor.lst",
         "mmf_equip_general.lst",
         "mmf_equip_magic_items.lst",
         "support/mmf_equip_arms_armor_iswg.lst"
       ],
-      "held": 0,
+      "held": 103,
       "pcgen": 103
     },
     "equipment_modifier": {
@@ -178,29 +40,19 @@
       "pcgen": 6
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "merchants_manifest:feat:masterpiece_lingering_leitmotif",
-          "merchants_manifest:feat:masterpiece_song_of_the_stonebearers"
-        ]
-      },
+      "excluded": {},
       "files": [
         "mmf_feats.lst"
       ],
-      "held": 0,
+      "held": 2,
       "pcgen": 2
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "merchants_manifest:spell:masterpiece_lingering_leitmotif",
-          "merchants_manifest:spell:masterpiece_song_of_the_stonebearers"
-        ]
-      },
+      "excluded": {},
       "files": [
         "mmf_spells.lst"
       ],
-      "held": 0,
+      "held": 2,
       "pcgen": 2
     },
     "template": {
@@ -215,8 +67,8 @@
   "license": {
     "copyright_lines": 6,
     "isogl": true,
-    "records_processed": 4,
-    "records_redacted": 0,
+    "records_processed": 140,
+    "records_redacted": 42,
     "third_party_copyright_lines": [
       3,
       4
@@ -268,9 +120,62 @@
         "file": "mmf_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 93,
+        "code": "MMF"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 103
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 103
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 103
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 103,
+        "code": "MMF"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 103
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 99
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 81,
+        "variant": "MerchantsManifest"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 81
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 81
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 81
       }
     ],
     "ingest_diagnostic_book": [
@@ -367,28 +272,8 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id merchants_manifest --pcgen-path pathfinder/paizo/player_companion/merchants_manifest (after the join's generators), then check",
-      "what": "class_feature: 29 unit(s) not made in the lane",
-      "where": "data/corpus/merchants_manifest/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id merchants_manifest --pcgen-path pathfinder/paizo/player_companion/merchants_manifest (after the join's generators), then check",
-      "what": "equipment: 103 unit(s) not made in the lane",
-      "where": "data/corpus/merchants_manifest/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id merchants_manifest --pcgen-path pathfinder/paizo/player_companion/merchants_manifest (after the join's generators), then check",
       "what": "equipment_modifier: 6 unit(s) not made in the lane",
       "where": "data/corpus/merchants_manifest/equipment_modifier/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id merchants_manifest --pcgen-path pathfinder/paizo/player_companion/merchants_manifest (after the join's generators), then check",
-      "what": "feat: 2 unit(s) not made in the lane",
-      "where": "data/corpus/merchants_manifest/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id merchants_manifest --pcgen-path pathfinder/paizo/player_companion/merchants_manifest (after the join's generators), then check",
-      "what": "spell: 2 unit(s) not made in the lane",
-      "where": "data/corpus/merchants_manifest/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/merchants_manifest\"/*.pcc",

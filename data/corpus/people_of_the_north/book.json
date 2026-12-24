@@ -12,85 +12,27 @@
       "pcgen": 9
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "people_of_the_north:class_feature:fighter_archetype_viking",
-          "people_of_the_north:class_feature:oracle_winter_mystery",
-          "people_of_the_north:class_feature:ranger_archetype_witchguard",
-          "people_of_the_north:class_feature:viking_berserker",
-          "people_of_the_north:class_feature:viking_fearsome",
-          "people_of_the_north:class_feature:viking_rage_powers",
-          "people_of_the_north:class_feature:viking_shield_defense",
-          "people_of_the_north:class_feature:viking_viking_bonus_feat",
-          "people_of_the_north:class_feature:viking_viking_rage_power",
-          "people_of_the_north:class_feature:viking_weapon_and_armor_proficiency",
-          "people_of_the_north:class_feature:winter_mysteries_class_skills",
-          "people_of_the_north:class_feature:winter_mystery_blizzard",
-          "people_of_the_north:class_feature:winter_mystery_child_of_winter",
-          "people_of_the_north:class_feature:winter_mystery_cold_aura",
-          "people_of_the_north:class_feature:winter_mystery_final_revelation",
-          "people_of_the_north:class_feature:winter_mystery_freezing_spells",
-          "people_of_the_north:class_feature:winter_mystery_ice_armor",
-          "people_of_the_north:class_feature:winter_mystery_ice_shape",
-          "people_of_the_north:class_feature:winter_mystery_icy_skin",
-          "people_of_the_north:class_feature:winter_mystery_servant_of_winter",
-          "people_of_the_north:class_feature:winter_mystery_snow_sight",
-          "people_of_the_north:class_feature:winter_mystery_wintry_touch",
-          "people_of_the_north:class_feature:witchguard_bodyguard",
-          "people_of_the_north:class_feature:witchguard_class_skills",
-          "people_of_the_north:class_feature:witchguard_defend_charge",
-          "people_of_the_north:class_feature:witchguard_patron",
-          "people_of_the_north:class_feature:witchguard_sworn_defender"
-        ]
-      },
+      "excluded": {},
       "files": [
         "potn_abilities_class.lst"
       ],
-      "held": 0,
+      "held": 27,
       "pcgen": 27
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "people_of_the_north:equipment:buoyant_harpoon",
-          "people_of_the_north:equipment:cloak_of_the_saga_keeper",
-          "people_of_the_north:equipment:ember_pot",
-          "people_of_the_north:equipment:helm_of_the_mammoth",
-          "people_of_the_north:equipment:hex_nail",
-          "people_of_the_north:equipment:mammoth",
-          "people_of_the_north:equipment:mammoth_combat_trained",
-          "people_of_the_north:equipment:mammoth_goad",
-          "people_of_the_north:equipment:mammoth_lance",
-          "people_of_the_north:equipment:pelt_of_primal_power",
-          "people_of_the_north:equipment:reindeer",
-          "people_of_the_north:equipment:saga_of_the_linnorm_kings",
-          "people_of_the_north:equipment:shard_of_winter",
-          "people_of_the_north:equipment:whale_oil_1_pint_flask"
-        ]
-      },
+      "excluded": {},
       "files": [
         "potn_equip_general.lst"
       ],
-      "held": 0,
+      "held": 14,
       "pcgen": 14
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "people_of_the_north:feat:cold_celerity",
-          "people_of_the_north:feat:trlbal_scars_bearpelt",
-          "people_of_the_north:feat:trlbal_scars_greattusk",
-          "people_of_the_north:feat:trlbal_scars_ice_chasm",
-          "people_of_the_north:feat:trlbal_scars_night_hunt",
-          "people_of_the_north:feat:trlbal_scars_raptorscale",
-          "people_of_the_north:feat:trlbal_scars_slothjaw",
-          "people_of_the_north:feat:witchbreaker"
-        ]
-      },
+      "excluded": {},
       "files": [
         "potn_feats.lst"
       ],
-      "held": 0,
+      "held": 8,
       "pcgen": 8
     },
     "language": {
@@ -102,18 +44,11 @@
       "pcgen": 3
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "people_of_the_north:spell:flurry_of_snowballs",
-          "people_of_the_north:spell:frost_mammoth",
-          "people_of_the_north:spell:snowball",
-          "people_of_the_north:spell:winter_s_grasp"
-        ]
-      },
+      "excluded": {},
       "files": [
         "potn_spells.lst"
       ],
-      "held": 0,
+      "held": 4,
       "pcgen": 4
     },
     "template": {
@@ -136,8 +71,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 41,
-    "records_redacted": 31,
+    "records_processed": 94,
+    "records_redacted": 32,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -181,9 +116,62 @@
         "file": "potn_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 98,
+        "code": "POTN"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 108
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 108
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 108
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 108,
+        "code": "POTN"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 108
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 104
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 86,
+        "variant": "PeopleOfTheNorth"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 86
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 86
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 86
       }
     ],
     "ingest_diagnostic_book": [
@@ -277,26 +265,5 @@
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id people_of_the_north --pcgen-path pathfinder/paizo/player_companion/people_of_the_north (after the join's generators), then check",
-      "what": "class_feature: 27 unit(s) not made in the lane",
-      "where": "data/corpus/people_of_the_north/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id people_of_the_north --pcgen-path pathfinder/paizo/player_companion/people_of_the_north (after the join's generators), then check",
-      "what": "equipment: 14 unit(s) not made in the lane",
-      "where": "data/corpus/people_of_the_north/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id people_of_the_north --pcgen-path pathfinder/paizo/player_companion/people_of_the_north (after the join's generators), then check",
-      "what": "feat: 8 unit(s) not made in the lane",
-      "where": "data/corpus/people_of_the_north/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id people_of_the_north --pcgen-path pathfinder/paizo/player_companion/people_of_the_north (after the join's generators), then check",
-      "what": "spell: 4 unit(s) not made in the lane",
-      "where": "data/corpus/people_of_the_north/spell/"
-    }
-  ]
+  "todo": []
 }

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Patron Familiar ~ Distracting",
+    "name": "Distracting",
+    "class": "Patron Familiar",
+    "description": "The familiar gains Bluff and Sense Motive as class skills. The familiar can throw its voice at will, as if using ventriloquism.|PRECLASS:1,Witch=10",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Patron Familiar ~ Distracting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DeceptionPatronFamiliar|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The familiar gains Bluff and Sense Motive as class skills."
+      },
+      {
+        "key": "DESC",
+        "value": "The familiar can throw its voice at will, as if using ventriloquism.|PRECLASS:1,Witch=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DeceptionPatronFamiliar|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 123,
+    "record_key": "Patron Familiar ~ Distracting"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

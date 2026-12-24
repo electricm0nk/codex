@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Sovereign Blade ~ Golden Armor",
+    "name": "Golden Armor",
+    "class": "Samurai",
+    "description": "A sovereign blade can spend one use of her resolve to cause her armor to become golden for %1 rounds, gaining energy resistance %2 against one energy type of her choice.|SamuraiLVL|SamuraiLVL/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sovereign Blade ~ Golden Armor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Samurai Class Features.SovereignBladeClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A sovereign blade can spend one use of her resolve to cause her armor to become golden for %1 rounds, gaining energy resistance %2 against one energy type of her choice.|SamuraiLVL|SamuraiLVL/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 338,
+    "record_key": "Sovereign Blade ~ Golden Armor"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

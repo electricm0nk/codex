@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Inerrant Voice ~ Vigilant Protector",
+    "name": "Vigilant Protector",
+    "class": "Oracle",
+    "description": "Each day when you recover your spells, you can select a specific person you know other than yourself as your ward. When your ward becomes the target of an attack or spell and you are aware of the attack, you can cast an abjuration spell you know on the ally as an immediate action. You must expend the appropriate spell slot and be able to target the ally as normal for the spell. As an immediate action when you know your ward is targeted, you can transpose yourself with your ward, teleporting into the original target’s square (and becoming the new target of the attack or spell) while your ally is teleported into yours; this is a teleportation effect that doesn’t provoke attacks of opportunity.|PRECLASS:1,Oracle=11 You can use this revelation %1 times per day.|(OracleLVL+1)/4",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inerrant Voice ~ Vigilant Protector"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Oracle Class Feature.InerrantVoiceClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "Each day when you recover your spells, you can select a specific person you know other than yourself as your ward. When your ward becomes the target of an attack or spell and you are aware of the attack, you can cast an abjuration spell you know on the ally as an immediate action. You must expend the appropriate spell slot and be able to target the ally as normal for the spell."
+      },
+      {
+        "key": "DESC",
+        "value": "As an immediate action when you know your ward is targeted, you can transpose yourself with your ward, teleporting into the original target’s square (and becoming the new target of the attack or spell) while your ally is teleported into yours; this is a teleportation effect that doesn’t provoke attacks of opportunity.|PRECLASS:1,Oracle=11"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this revelation %1 times per day.|(OracleLVL+1)/4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 140,
+    "record_key": "Inerrant Voice ~ Vigilant Protector"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

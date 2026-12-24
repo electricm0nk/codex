@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Rogue Talent ~ Bomber's Discovery",
+    "name": "Bomber's Discovery",
+    "class": "Rogue",
+    "description": "A rogue with this talent gains an alchemist's discovery that modifies a bomb.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rogue Talent ~ Bomber's Discovery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RogueTalent.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rogue Talent ~ Bomber"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DiscoveryQualifyLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AlchemistDiscoveryLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A rogue with this talent gains an alchemist's discovery that modifies a bomb."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Rogue Bomber Discovery|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DiscoveryQualifyLVL,AlchemistDiscoveryLVL|RogueTalentLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+    "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+    "line": 32,
+    "record_key": "Rogue Talent ~ Bomber's Discovery"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

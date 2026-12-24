@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:48:05Z",
+  "data": {
+    "key": "Feykiller Animal Focus ~ Shark",
+    "name": "Shark",
+    "class": "Hunter",
+    "description": "Get +%1 competence bonus on Survival checks to track a creature that has taken damage from the hunter or her animal companion in the past 24 hours.|HunterAnimalFocusSharkBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Feykiller Animal Focus ~ Shark"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FeykillerAnimalFocusAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HunterAnimalFocusSharkBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "DESC",
+        "value": "Get +%1 competence bonus on Survival checks to track a creature that has taken damage from the hunter or her animal companion in the past 24 hours.|HunterAnimalFocusSharkBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusSharkBonus|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusSharkBonus|2|PREVARGTEQ:HunterAnimalFocusLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusSharkBonus|2|PREVARGTEQ:HunterAnimalFocusLVL,15"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+%1 bonus on Survival checks to track a creature that has taken damage from the hunter or her animal companion in the past 24 hours.|HunterAnimalFocusSharkBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 154,
+    "record_key": "Feykiller Animal Focus ~ Shark"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}
