@@ -1260,7 +1260,8 @@ mod tests {
             // (the per-book rows `catalog_spans_every_ingested_book_with_their_real_counts` pins).
             // 9414 -> 9775: the first book lane batch's 361 equipment gap rows (gap table 3268 -> 3629).
             // 9775 -> 10556: the book lane batches 2 to 4, 781 equipment gap rows (gap table 3629 -> 4410).
-            10556,
+            // 10556 -> 11603: the big join's books; 7094 rows described, over the floor below (the assertion's own `left`, fix round 4 of the big join).
+            11603,
             "the equipment catalog's served-row count moved; re-derive the floor below before \
              changing it"
         );
@@ -1635,7 +1636,9 @@ mod tests {
             // 595 -> 598, the assertion's own `left`. The first book lane batch changes no UE file; the likely
             // source is a reprint's prose served on UE rows (the staffs of courage, radiance and understanding
             // carry no prose in UE and do in pathfinder_society_field_guide). Not checked row by row.
-            ("UE", 598),
+            // 598 -> 597, the assertion's own `left`, fix round 4 of the big join: a big-join book serves a same-named record, so one UE row now meets two
+            // and answers none (the shape of UI 105 -> 104 below); not attributed by key.
+            ("UE", 597),
             // 24 of UM's 26 (both Scrollmaster Gear ArmsArmor rows carry no
             // description; all 24 General spellbooks do).
             ("UM", 24),
@@ -1710,7 +1713,8 @@ mod tests {
             // ingested_book_with_their_real_counts`) contribute 4 more real
             // descriptions (14 -> 18).
             // 19 -> 20, same re-derivation as CRB above.
-            ("AG", 20),
+            // 20 -> 22, the assertion's own `left`, fix round 4 of the big join.
+            ("AG", 22),
             // SD-32 desktop count re-sweep: `BB` (`beginner_box`) -- 13 of its
             // 19 rows state real descriptive or special-property text (6 `description:
             // None`), re-derived directly against the regenerated
@@ -1771,7 +1775,9 @@ mod tests {
             // 6219 -> 6625: the book lane batches 2 to 4, same print: AoE 28, AM 15, PCFG 16, GTTRK 6, HOTJ 1,
             // RG 12, SOS 127 (205); ArcA 17, AMH 48, BM 13, BOS 16, BOTE 1, BotM 20 (115); COB 1, COC 4, COP 9,
             // CAC 26, DHH 1, DTT 26, DD 17, DA 2 (86). 6219 + 406 = 6625.
-            6625
+            // 6625 -> 7094: `AG` +2 and `UE` -1 (pinned above) and the big join's books' described rows (the assertion's
+            // own `left`; `converted_equipment_prose_population` prints them per book). Not attributed per book here.
+            7094
         );
     }
 
@@ -1969,7 +1975,8 @@ mod tests {
         // MHH 140, ACO 43, HHH 13, MAH 15, HEOG 8, OO 1, BOTB 1 = 948), - ACG's two `.FORGET` rows.
         // 9414 -> 9775: the first book lane batch's 361 gap rows (equipment gap table 3268 -> 3629).
         // 9775 -> 10556: the book lane batches 2 to 4, 781 gap rows (equipment gap table 3629 -> 4410).
-        assert_eq!(response.entries.len(), 10556);
+        // 10556 -> 11603: the big join's books (the assertion's own `left`, fix round 4 of the big join).
+        assert_eq!(response.entries.len(), 11603);
     }
 
     #[test]
@@ -2381,7 +2388,8 @@ mod tests {
         // 384 -> 412 (+28): the first book lane batch's keys shared with an earlier book, each checked by
         // the loop below to involve a gap row (the assertion's own `left`).
         // 412 -> 435 (+23): the book lane batches 2 to 4, the same way (the assertion's own `left`).
-        assert_eq!(cross_book.len(), 435);
+        // 435 -> 520 (+85): the big join's books, each checked by the loop below to involve a gap row (the assertion's own `left`, fix round 4 of the big join).
+        assert_eq!(cross_book.len(), 520);
         for key in cross_book.difference(&expected_cross_book) {
             assert!(
                 gap_pairs.iter().any(|(_, gap_key)| gap_key == key),
@@ -2498,7 +2506,8 @@ mod tests {
         // dark_markets 10, chronicle_of_the_righteous 3, classic_treasures_revisited 3; same command).
         // 1294 -> 1333 (+39): batches 2 to 4 (armor_masters_handbook 19, dirty_tactics_toolbox 7, agents_of_evil 5,
         // blood_of_shadows 4, faction_guide 2, seekers_of_secrets 1, divine_anthology 1; same command).
-        assert_eq!(response.entries.len(), 1333);
+        // 1333 -> 1528 (+195): the big join's `ArmsArmor` gap rows (the assertion's own `left`, fix round 4 of the big join).
+        assert_eq!(response.entries.len(), 1528);
         for entry in &response.entries {
             assert_eq!(entry.category, "ArmsArmor");
         }

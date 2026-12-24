@@ -11672,7 +11672,8 @@ mod tests {
         // `load_generic_class_progressions` count `class_catalog_generic`'s own test pins at 126).
         // 126 -> 129: the first book lane batch's 3 books joined `CLASS_FAMILY_BOOKS`, one prestige class each.
         // 129 -> 130: champions_of_balance joined with its Envoy of Balance (the land of batches 2 to 4).
-        assert_eq!(names.len(), 130, "must cover all 130, not a partial sweep");
+        // 130 -> 164: the big join's books joined `CLASS_FAMILY_BOOKS` with their prestige classes (the assertion's own `left`, fix round 4 of the big join).
+        assert_eq!(names.len(), 164, "must cover every generic class, not a partial sweep");
 
         let mut checked = 0usize;
         for (name, slug) in &names {
@@ -11687,8 +11688,8 @@ mod tests {
             checked += 1;
         }
         assert_eq!(
-            checked, 130,
-            "must have exercised all 130 conventional class records, not a partial sweep"
+            checked, names.len(),
+            "must have exercised every conventional class record, not a partial sweep"
         );
     }
 
@@ -16746,7 +16747,8 @@ mod tests {
         // table since (E1.x), re-derived from this assertion's own `left` (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none`).
         // (597, 525, 72) -> (660, 548, 112): the weapon and ammunition gap rows of book lane batches 2 to 4, from
         // this assertion's own `left` (the same command).
-        assert_eq!((rows.len(), weapons.len(), others.len()), (660, 548, 112));
+        // (660, 548, 112) -> (744, 612, 132): the big join's weapon and ammunition gap rows (the assertion's own `left`, fix round 4 of the big join).
+        assert_eq!((rows.len(), weapons.len(), others.len()), (744, 612, 132));
         let (dir, root) = enhancement_rows_aldric("nrg-shelf");
         let keys: Vec<&str> = rows.iter().map(|row| row.entry.key.as_str()).collect();
         let loaded = no_required_gear_hold_alone(&root, &keys);
