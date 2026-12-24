@@ -65,7 +65,7 @@ use crate::rules_core::game_system::{BookRegistry, GameSystem};
 /// Their base classes also have their own, earlier dispatch arms in
 /// `compute_class_chassis`, so what the append newly reaches is their 18
 /// prestige classes' converted chassis rows.
-const CLASS_FAMILY_BOOKS: [&str; 21] = [
+const CLASS_FAMILY_BOOKS: [&str; 22] = [
     "adventurers_guide",
     "book_of_the_damned_volume_1",
     "book_of_the_damned_volume_2",
@@ -87,6 +87,8 @@ const CLASS_FAMILY_BOOKS: [&str; 21] = [
     "chronicle_of_the_righteous",
     "city_of_strangers",
     "dark_markets",
+    // A Player Companion book of the fourth book lane batch: one prestige class (Envoy of Balance).
+    "champions_of_balance",
     // Its class lines only modify other books' classes (no class record of its own today).
     "melee_tactics_toolbox",
     "core_rulebook",

@@ -91,7 +91,7 @@ use crate::class_catalog::ClassCatalogEntryDto;
 /// CRB's NPC and `Ex-*` classes and APG's base and `Ex-*` classes join the
 /// browser; the ten CRB base classes the tabled catalog already prints are not
 /// re-listed (see [`generic_class_catalog_entries`]).
-const CLASS_FAMILY_BOOKS: [&str; 21] = [
+const CLASS_FAMILY_BOOKS: [&str; 22] = [
     "adventurers_guide",
     "book_of_the_damned_volume_1",
     "book_of_the_damned_volume_2",
@@ -113,6 +113,8 @@ const CLASS_FAMILY_BOOKS: [&str; 21] = [
     "chronicle_of_the_righteous",
     "city_of_strangers",
     "dark_markets",
+    // A Player Companion book of the fourth book lane batch: one prestige class (Envoy of Balance).
+    "champions_of_balance",
     // Its class lines only modify other books' classes (no class record of its own today).
     "melee_tactics_toolbox",
     "core_rulebook",
