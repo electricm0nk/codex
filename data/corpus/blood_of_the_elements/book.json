@@ -1,0 +1,227 @@
+{
+  "campaign": "Blood of the Elements",
+  "generated_by": "scripts/book_lane.py",
+  "id": "blood_of_the_elements",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 24,
+      "pcgen": 24
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "feat": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "blood_of_the_elements:spell:enshroud_thoughts",
+          "blood_of_the_elements:spell:storm_step"
+        ]
+      },
+      "held": 0,
+      "pcgen": 2
+    },
+    "template": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "blood_of_the_elements:trait:trait_abendego_pilot",
+          "blood_of_the_elements:trait:trait_agent_of_the_sultana",
+          "blood_of_the_elements:trait:trait_airship_captain",
+          "blood_of_the_elements:trait:trait_alabaster_odalisque",
+          "blood_of_the_elements:trait:trait_aquatic_survivalist",
+          "blood_of_the_elements:trait:trait_armun_kelisk_scholar",
+          "blood_of_the_elements:trait:trait_betrayed_ex_noble",
+          "blood_of_the_elements:trait:trait_channel_the_earth",
+          "blood_of_the_elements:trait:trait_dualborn",
+          "blood_of_the_elements:trait:trait_earthsense",
+          "blood_of_the_elements:trait:trait_expert_distractor",
+          "blood_of_the_elements:trait:trait_fiery_dominance",
+          "blood_of_the_elements:trait:trait_instant_friendship",
+          "blood_of_the_elements:trait:trait_merabian_mentorship",
+          "blood_of_the_elements:trait:trait_nightstalls_escapee",
+          "blood_of_the_elements:trait:trait_outsea_native",
+          "blood_of_the_elements:trait:trait_solidarity",
+          "blood_of_the_elements:trait:trait_statuesque",
+          "blood_of_the_elements:trait:trait_thoughtful_wish_maker",
+          "blood_of_the_elements:trait:trait_thunderborn",
+          "blood_of_the_elements:trait:trait_unflappable_arrogance",
+          "blood_of_the_elements:trait:trait_vialesk_historian",
+          "blood_of_the_elements:trait:trait_whiteout",
+          "blood_of_the_elements:trait:trait_wind_carried_voices"
+        ],
+        "third-party COPYRIGHT line of the .pcc names it": [
+          "blood_of_the_elements:trait:trait_marid_s_fury"
+        ]
+      },
+      "held": 0,
+      "pcgen": 25
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 54,
+    "records_redacted": 2,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/blood_of_the_elements",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 72,
+        "date": "2014-06"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 47,
+        "file": "bote_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 52,
+        "code": "BOTE"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 62
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 62
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 62
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 62,
+        "code": "BOTE"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 62
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 59
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 53,
+        "variant": "BloodOfTheElements"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 53
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 53
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 53
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 71,
+        "variant": "BloodOfTheElements"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 71,
+        "variant": "BloodOfTheElements"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 71,
+        "variant": "BloodOfTheElements"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id blood_of_the_elements --pcgen-path pathfinder/paizo/player_companion/blood_of_the_elements (after the join's generators), then check",
+      "what": "spell: 2 unit(s) not made in the lane",
+      "where": "data/corpus/blood_of_the_elements/spell/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id blood_of_the_elements --pcgen-path pathfinder/paizo/player_companion/blood_of_the_elements (after the join's generators), then check",
+      "what": "trait: 24 unit(s) not made in the lane",
+      "where": "data/corpus/blood_of_the_elements/trait/"
+    },
+    {
+      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id blood_of_the_elements --pcgen-path pathfinder/paizo/player_companion/blood_of_the_elements",
+      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+      "where": "data/corpus/blood_of_the_elements/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/blood_of_the_elements\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/blood_of_the_elements/*.pcc"
+    }
+  ]
+}

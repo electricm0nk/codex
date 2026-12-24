@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Arcanotoxin ~ Damage Die",
+    "name": "Bigger Damage Die",
+    "class": "Arcanotoxin",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcanotoxin ~ Damage Die"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "ArcanotoxinImprovement"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=2|NOCHOICE"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArcanotoxinDamageDie|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArcanotoxinDamageDie|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 25,
+    "record_key": "Arcanotoxin ~ Damage Die"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Masterpiece ~ Rheumy Refrain",
+    "name": "Rheumy Refrain",
+    "class": "Masterpiece",
+    "description": "Your song emulates the sounds of a terrible illness, causing one creature you are aware of who can hear your song to develop a psychosomatic flu. If the target fails its Will save (DC %1), whenever it attempts any action other than moving up to its base speed or making a single melee attack (but not both) in a single round, it must succeed at a concentration check (DC %2) to avoid wasting its action because of a fit of coughing and sneezing. Use: 1 bardic performance round per round. Action: 1 standard action.|RheumyRefrainDC|RheumyRefrainConcentrationDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Rheumy Refrain"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Rheumy Refrain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RheumyRefrainDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RheumyRefrainConcentrationDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your song emulates the sounds of a terrible illness, causing one creature you are aware of who can hear your song to develop a psychosomatic flu. If the target fails its Will save (DC %1), whenever it attempts any action other than moving up to its base speed or making a single melee attack (but not both) in a single round, it must succeed at a concentration check (DC %2) to avoid wasting its action because of a fit of coughing and sneezing. Use: 1 bardic performance round per round. Action: 1 standard action.|RheumyRefrainDC|RheumyRefrainConcentrationDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RheumyRefrainDC|10+(MasterpieceLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RheumyRefrainConcentrationDC|10+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_class.lst",
+    "sha256": "94984de2f3c368542b812a91e69c55b738a1c41f7856dfebd02c8a95abd09c26",
+    "line": 11,
+    "record_key": "Masterpiece ~ Rheumy Refrain"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

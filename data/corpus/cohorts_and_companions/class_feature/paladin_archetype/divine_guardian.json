@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Paladin Archetype ~ Divine Guardian",
+    "name": "Divine Guardian",
+    "class": "Paladin Archetype",
+    "description": "The divine guardian devotes herself to the protection and guardianship of one creature at a time, be that her liege lord, an allied cleric, or an innocent facing overwhelming danger at the hands of evil.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Paladin Archetype ~ Divine Guardian"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.PaladinArchetype"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "The divine guardian devotes herself to the protection and guardianship of one creature at a time, be that her liege lord, an allied cleric, or an innocent facing overwhelming danger at the hands of evil."
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Paladin=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Paladin Archetype ~ Divine Guardian],[!PREFACT:1,ABILITIES,Paladin_Archetype_Spells=True,Paladin_Archetype_DetectEvil=True,Paladin_Archetype_LayOnHands=True,Paladin_Archetype_AuraOfCourage=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Divine Guardian ~ Martial Focus|PRECLASS:1,Paladin=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Divine Guardian ~ Divine Troth|PRECLASS:1,Paladin=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Divine Guardian ~ Guarding Hands|PRECLASS:1,Paladin=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Divine Guardian ~ Courageous Defense|PRECLASS:1,Paladin=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Divine Guardian ~ Bonus Feat|PRECLASS:1,Paladin=7"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_Spells|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_DetectEvil|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_LayOnHands|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_AuraOfCourage|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_CF_Spells|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_CF_DetectEvil|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 60,
+    "record_key": "Paladin Archetype ~ Divine Guardian"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

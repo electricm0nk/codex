@@ -1,0 +1,62 @@
+[
+  {
+    "key": "Reaper of Secrets ~ Bound by Secrecy",
+    "class": "Inquisitor",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+      "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+      "line": 110
+    }
+  },
+  {
+    "key": "Reaper of Secrets ~ Deceitful Lore",
+    "class": "Inquisitor",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+      "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+      "line": 110
+    }
+  },
+  {
+    "key": "Reaper of Secrets ~ Mind-Game Tactics",
+    "class": "Inquisitor",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+      "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+      "line": 110
+    }
+  },
+  {
+    "key": "Reaper of Secrets ~ Soul-Piercing Gaze",
+    "class": "Inquisitor",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+      "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+      "line": 110
+    }
+  }
+]

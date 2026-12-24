@@ -1,0 +1,56 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 16000.0,
+    "description": "Wearer may take a 5-foot step even in difficult terrain. If wearer has 5 or more ranks in Perform (dance), may use dimension door on self 1/day (up to 700 ft.)",
+    "key": "Daring Dancers",
+    "name": "Daring Dancers",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "SKILL",
+          "Perform (dance)",
+          "5",
+          "TYPE=Competence"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Boot"
+      },
+      {
+        "key": "COST",
+        "value": "16000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wearer may take a 5-foot step even in difficult terrain. If wearer has 5 or more ranks in Perform (dance), may use dimension door on self 1/day (up to 700 ft.)"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 26,
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_equip_general.lst",
+    "record_key": "Daring Dancers",
+    "sha256": "5bfb0c4810dda96ca975c5c4a5698c783101b2cbf1c8e2fa96ea091b0b90013e"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

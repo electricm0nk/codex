@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 1600.0,
+    "description": "3/day [swift action], instantly slice through any nonmagical bond currently restraining the wearer, except manacles or chains.",
+    "key": "Bondbreaker's Boots",
+    "name": "Bondbreaker's Boots",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Feet.Boot.Footwear"
+      },
+      {
+        "key": "COST",
+        "value": "1600"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "SPROP",
+        "value": "3/day [swift action], instantly slice through any nonmagical bond currently restraining the wearer, except manacles or chains."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 14,
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_equip.lst",
+    "record_key": "Bondbreaker's Boots",
+    "sha256": "bc30432d4df42413eeeb9a1b28c71af2cc9c4d98ffda96def735dd5786ffa4ef"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

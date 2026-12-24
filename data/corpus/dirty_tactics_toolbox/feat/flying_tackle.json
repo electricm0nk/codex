@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Flying Tackle",
+    "category": "General",
+    "name": "Flying Tackle",
+    "description": "You quickly bring down an off-balanced opponent. When attempting an overrun combat maneuver check against a flat-footed opponent, if the attempt knocks the creature prone, you can also fall prone in order to attempt a grapple combat maneuver check against the creature as a free action. Doing so does not provoke an attack of opportunity from the target of your grapple.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Improved Overrun",
+      "PRETEXT:Improved Overrun."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 28,
+    "record_key": "Flying Tackle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

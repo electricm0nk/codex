@@ -1,0 +1,91 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:53Z",
+  "data": {
+    "key": "Hatred Subdomain",
+    "name": "Hatred Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Hatred Subdomain],[PREVARLT:DestructionDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Destructive Smite|PREVARGTEQ:DomainDestructionAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Hateful Aura|PREVARGTEQ:DomainDestructionAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DestructionDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDestructionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDestructionDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDestructionTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDestructionAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DestructionDomain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDestructionLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDestructionDC|10+(DomainDestructionLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDestructionTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDestructionAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Hatred Subdomain=1|Murderous Command|Hatred Subdomain=2|Wrathful Mantle|Hatred Subdomain=3|Rage|Hatred Subdomain=4|Inflict Critical Wounds|Hatred Subdomain=5|Shout|Hatred Subdomain=6|Harm|Hatred Subdomain=7|Disintegrate|Hatred Subdomain=8|Earthquake|Hatred Subdomain=9|Implosion"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Destruction"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_domains.lst",
+    "sha256": "9f132a1651f229b5e15e95498819cba812407247dea39145cc4e0677c2266a28",
+    "line": 16,
+    "record_key": "Hatred Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

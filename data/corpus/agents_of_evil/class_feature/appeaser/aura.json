@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "key": "Appeaser ~ Aura",
+    "name": "Aura",
+    "class": "Cleric",
+    "description": "An appeaser always has an evil aura regardless of his actual alignment. This alters aura.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Appeaser ~ Aura"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cleric Class Feature.AppeaserClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "An appeaser always has an evil aura regardless of his actual alignment. This alters aura."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+    "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+    "line": 44,
+    "record_key": "Appeaser ~ Aura"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

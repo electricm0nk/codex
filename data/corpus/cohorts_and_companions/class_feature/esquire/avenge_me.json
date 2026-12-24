@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Esquire ~ Avenge Me",
+    "name": "Avenge Me",
+    "class": "Cavalier",
+    "description": "Whenever the esquire is killed, dying, stunned, dazed, or otherwise unable to take actions, his aide-de-camp gains the full benefits of the esquire's challenge and order abilities against all creatures that attacked the esquire in the previous round. If the aide-de-camp is also a cavalier and challenges the same target, these bonuses do not stack. These benefits last until the esquire regains the ability to take actions, or until the aide-de-camp or the triggering opponents are killed. If his aide-de-camp is killed, dying, or otherwise unable to take actions the esquire may declare one creature of his choice that attacked the aide-de-camp in the past round as his quarry; this functions identically to the ranger class ability. These bonuses last until the aide-de-camp recovers or until the cavalier or the triggering opponents are killed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Esquire ~ Avenge Me"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Feature.EsquireClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever the esquire is killed, dying, stunned, dazed, or otherwise unable to take actions, his aide-de-camp gains the full benefits of the esquire's challenge and order abilities against all creatures that attacked the esquire in the previous round. If the aide-de-camp is also a cavalier and challenges the same target, these bonuses do not stack. These benefits last until the esquire regains the ability to take actions, or until the aide-de-camp or the triggering opponents are killed. If his aide-de-camp is killed, dying, or otherwise unable to take actions the esquire may declare one creature of his choice that attacked the aide-de-camp in the past round as his quarry; this functions identically to the ranger class ability. These bonuses last until the aide-de-camp recovers or until the cavalier or the triggering opponents are killed."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 38,
+    "record_key": "Esquire ~ Avenge Me"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

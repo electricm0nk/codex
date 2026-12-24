@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Daemon Bloodline ~ Age Out",
+    "name": "Age Out",
+    "class": "Sorcerer",
+    "description": "You gain the ability to instantly recover from most harmful effects by temporarily aging yourself decades in a matter of moments. As a standard action, you can shift your effective age to the next highest aging step (for example, from adulthood to middle age). Each time you do this, any debilitating condition or effect currently affecting you that initially allowed a Will or Fortitude saving throw immediately ends. When you age yourself in this way, you take the normal penalties associated with growing older but gain none of the benefits. You cannot use this power to age beyond venerable, recover hit point damage, or remove effects that did not or do not allow a Will or Fortitude saving throw to negate. You return to your actual age 24 hours after the last time you used this ability, and all penalties to ability scores as a result of advanced age are then removed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Daemon Bloodline ~ Age Out"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Daemon Bloodline ~ Power LVL 09.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Daemon"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Daemon_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Daemon_BloodlinePower9LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain the ability to instantly recover from most harmful effects by temporarily aging yourself decades in a matter of moments. As a standard action, you can shift your effective age to the next highest aging step (for example, from adulthood to middle age). Each time you do this, any debilitating condition or effect currently affecting you that initially allowed a Will or Fortitude saving throw immediately ends. When you age yourself in this way, you take the normal penalties associated with growing older but gain none of the benefits. You cannot use this power to age beyond venerable, recover hit point damage, or remove effects that did not or do not allow a Will or Fortitude saving throw to negate. You return to your actual age 24 hours after the last time you used this ability, and all penalties to ability scores as a result of advanced age are then removed."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|DaemonBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_class.lst",
+    "sha256": "94984de2f3c368542b812a91e69c55b738a1c41f7856dfebd02c8a95abd09c26",
+    "line": 66,
+    "record_key": "Daemon Bloodline ~ Age Out"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

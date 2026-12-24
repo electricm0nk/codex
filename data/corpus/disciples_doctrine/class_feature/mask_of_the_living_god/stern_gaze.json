@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Mask of the Living God ~ Stern Gaze",
+    "name": "Stern Gaze",
+    "class": "Mask of the Living God",
+    "description": "A mask of the Living God is trained to sense deception and strike fear into the hearts of his foes. He gains a +%1 morale bonus on Intimidate and Sense Motive checks.|NinjaLvl/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mask of the Living God ~ Stern Gaze"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "NinjaClassFeatures.MaskOfTheLivingGodClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A mask of the Living God is trained to sense deception and strike fear into the hearts of his foes. He gains a +%1 morale bonus on Intimidate and Sense Motive checks.|NinjaLvl/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate,Sense Motive|NinjaLvl/2|TYPE=Morale"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 69,
+    "record_key": "Mask of the Living God ~ Stern Gaze"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

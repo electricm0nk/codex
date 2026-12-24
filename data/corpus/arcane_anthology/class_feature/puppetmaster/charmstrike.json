@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Puppetmaster ~ Charmstrike",
+    "name": "Charmstrike",
+    "class": "Puppetmaster",
+    "description": "At 2nd level, as a swift action when a foe fails a saving throw against a spell (but not a spelllike or supernatural ability) cast by a puppetmaster, the puppetmaster can expend 1 point from his arcane pool to cast a prepared 1st-level enchantment on the foe. The foe must be one that the spell can target, and is the only creature affected (even if the spell can normally target multiple creatures). At 10th level, the puppetmaster can instead cast a 2nd-level enchantment spell on the foe, and at 16th level, a 3rd-level enchantment spell. The prepared spell is expended, as if cast normally. This ability replaces spellstrike, fighter training, and counterstrike.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Puppetmaster ~ Charmstrike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.MagusClassFeatures.SpecialQuality.MagusSpellStrike.MagusFighterTraining.MagusCounterstrike"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, as a swift action when a foe fails a saving throw against a spell (but not a spelllike or supernatural ability) cast by a puppetmaster, the puppetmaster can expend 1 point from his arcane pool to cast a prepared 1st-level enchantment on the foe. The foe must be one that the spell can target, and is the only creature affected (even if the spell can normally target multiple creatures). At 10th level, the puppetmaster can instead cast a 2nd-level enchantment spell on the foe, and at 16th level, a 3rd-level enchantment spell. The prepared spell is expended, as if cast normally. This ability replaces spellstrike, fighter training, and counterstrike."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 86,
+    "record_key": "Puppetmaster ~ Charmstrike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

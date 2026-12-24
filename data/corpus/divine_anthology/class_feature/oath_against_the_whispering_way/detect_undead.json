@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Oath against the Whispering Way ~ Detect Undead",
+    "name": "Detect Undead",
+    "class": "Paladin",
+    "description": "This ability works like the standard paladin ability to detect evil, except as detect undead instead of detect evil.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Oath against the Whispering Way ~ Detect Undead"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "This ability works like the standard paladin ability to detect evil, except as detect undead instead of detect evil."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities_class.lst",
+    "sha256": "36f4c7dd53c5704a832b2aaf3356908e42c6928febc7370ca5deab5b877696d2",
+    "line": 94,
+    "record_key": "Oath against the Whispering Way ~ Detect Undead"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

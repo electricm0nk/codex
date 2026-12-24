@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Relic Raider ~ Disable Curse",
+    "name": "Disable Curse",
+    "class": "Rogue",
+    "description": "A relic raider can attempt to disable a curse as she would a magical trap. This ability acts as remove curse, except instead of a caster level check, the relic raider attempts a Disable Device check (DC = 15 + the DC of the curse). Disabling a curse takes 2d4 rounds, and the relic raider cannot take 10 or 20 on this check. A relic raider can use this ability %1 times per day.|(RogueLVL-4)/4",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Relic Raider ~ Disable Curse"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rogue Class Feature.RelicRaiderClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "DESC",
+        "value": "A relic raider can attempt to disable a curse as she would a magical trap. This ability acts as remove curse, except instead of a caster level check, the relic raider attempts a Disable Device check (DC = 15 + the DC of the curse). Disabling a curse takes 2d4 rounds, and the relic raider cannot take 10 or 20 on this check. A relic raider can use this ability %1 times per day.|(RogueLVL-4)/4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 101,
+    "record_key": "Relic Raider ~ Disable Curse"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

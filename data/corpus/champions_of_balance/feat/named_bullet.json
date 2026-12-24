@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Named Bullet",
+    "category": "Grit",
+    "name": "Named Bullet",
+    "description": "You can craft ammunition intended to kill specific foes. Whenever you craft ammunition using Gunsmithing, you may inscribe a bullet or alchemical cartridge with the name of its intended target. The ammunition gains the bane weapon special ability against the chosen creature only. If the ammunition is used to attack any other target, the attack roll is instead made with a -2 penalty. Crafting a named bullet costs 1 grit point and reduces your maximum grit points by 1 until the named bullet is fired or destroyed.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Gunsmithing",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=Special Ability,Gunslinger ~ Grit],[PREABILITY:1,CATEGORY=FEAT,Amateur Gunslinger]",
+      "PRETEXT:Amateur Gunslingeruc feat or grit class feature.",
+      "PRETOTALAB:5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_feats.lst",
+    "sha256": "0ba88e206d721185b8d99a304e1b57a25741a1009a694d2d2692c9c914ddb8ed",
+    "line": 22,
+    "record_key": "Named Bullet"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

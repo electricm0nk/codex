@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:17Z",
+  "data": {
+    "key": "Martyred Bloodline ~ Rallying Cry",
+    "name": "Rallying Cry",
+    "description": "As a standard action once per day, you can shout a cry instilled with the noble sacrifices of your ancestor. You and any allies within 30 feet who can hear you gain a +%1 morale bonus on attack and damage rolls for %2 rounds.|Sorcerer_MartyredRallyingCry_Bonus|Sorcerer_MartyredRallyingCry_Duration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martyred Bloodline ~ Rallying Cry"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Martyred Bloodline ~ Power LVL 03.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Martyred"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Martyred_BloodlineProgressionLVL,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Martyred_BloodlinePower3LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_MartyredRallyingCry_Times|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_MartyredRallyingCry_Bonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_MartyredRallyingCry_Duration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action once per day, you can shout a cry instilled with the noble sacrifices of your ancestor. You and any allies within 30 feet who can hear you gain a +%1 morale bonus on attack and damage rolls for %2 rounds.|Sorcerer_MartyredRallyingCry_Bonus|Sorcerer_MartyredRallyingCry_Duration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_MartyredRallyingCry_Times|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_MartyredRallyingCry_Bonus|floor((Sorcerer_Martyred_BloodlinePower3LVL+1)/4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_MartyredRallyingCry_Duration|max((Sorcerer_Martyred_BloodlinePower3LVL/2),1)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(+%1, %2 rounds)|Sorcerer_MartyredRallyingCry_Bonus|Sorcerer_MartyredRallyingCry_Duration"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_MartyredRallyingCry_Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|MartyredBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_abilities.lst",
+    "sha256": "afff69d81c3cc28e56cc123168c660c11b6ff88421e51e4c143308aa6a2c7f65",
+    "line": 110,
+    "record_key": "Martyred Bloodline ~ Rallying Cry"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

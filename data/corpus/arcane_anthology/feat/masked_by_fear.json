@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Masked by Fear",
+    "category": "General",
+    "name": "Masked by Fear",
+    "description": "By donning a mask etched with your greatest terrors and forgoing your identity in favor of a title that evokes what you most dread, you are able to eschew fear completely. While benefiting from the Nameless One feat, when you suffer the cowering, frightened, or panicked condition, that condition causes you to act as if shaken instead of imposing its normal effects. In addition, whenever you attempt a skill check (normally Intimidate) to demoralize an opponent, you gain a +3 bonus on the check. You embody all that you fear while wearing your mask, rendering you untouched by doubt.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Nameless One",
+      "PREMULT:1,[PRECHECKBASE:1,Will=6],[PREABILITY:1,CATEGORY=Special Ability,Fighter ~ Bravery]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_feats.lst",
+    "sha256": "ff135a19a689fb0a25a2cc47dd491e6c76a94270fad2ceaedec8b60827d8ea73",
+    "line": 12,
+    "record_key": "Masked by Fear"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

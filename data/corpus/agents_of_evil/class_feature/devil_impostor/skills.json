@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "key": "Devil Impostor ~ Skills",
+    "name": "Skills",
+    "class": "Summoner",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Devil Impostor ~ Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Summoner Class Feature.DevilImpostorClassFeatures"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Bluff|Intimidate"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/support/aoe_abilities_class_pu.lst",
+    "sha256": "d5a54422ce99b2c07eab3686e021f9e0e173949a85ffa8939f864e585ca6c7de",
+    "line": 9,
+    "record_key": "Devil Impostor ~ Skills"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

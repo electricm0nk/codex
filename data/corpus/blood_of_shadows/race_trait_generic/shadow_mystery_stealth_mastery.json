@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Shadow Mystery ~ Stealth Mastery",
+    "name": "Shadow Mystery ~ Stealth Mastery",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Skill unlock ~ Stealth"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/support/bos_abilities_race_pu.lst",
+    "sha256": "877ef35262b2dc0ea9e1f686fda7cb633ddf4f2660ea798abac75cab0ba3ae10",
+    "line": 25,
+    "record_key": "Shadow Mystery ~ Stealth Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

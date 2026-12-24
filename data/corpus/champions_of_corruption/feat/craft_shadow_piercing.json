@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Craft Shadow Piercing",
+    "category": "ItemCreation",
+    "name": "Craft Shadow Piercing",
+    "description": "You can craft magical piercings infused with the power of shadow. You can create special wondrous items that adorn piercings in the wearer's flesh and grant magical abilities. Both you and the recipient of the piercing (if not yourself) must be present for the entire piercing process.",
+    "prerequisites": [
+      "PRECLASS:1,SPELLCASTER=5",
+      "PRESKILL:1,Craft (Jewelry)=1",
+      "PRETEXT:Craft (jewelry) 5 ranks, caster level 5th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_feats.lst",
+    "sha256": "8c192ddaa64e9a89fafcba66210d233a1ab0a29f5fa9bb24881b636843588e2b",
+    "line": 15,
+    "record_key": "Craft Shadow Piercing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

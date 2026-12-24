@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 80.0,
+    "description": "Inhaled; Fort DC 18; Freq 1 min (2); Effect Staggered 1 min/Become highly suggestible; Cure 1 save",
+    "key": "Poison (Confabulation Powder)",
+    "name": "Poison (Confabulation Powder)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "80"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "SPROP",
+        "value": "Inhaled; Fort DC 18; Freq 1 min (2); Effect Staggered 1 min/Become highly suggestible; Cure 1 save"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 192,
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_equip.lst",
+    "record_key": "Poison (Confabulation Powder)",
+    "sha256": "7f8135a78c69f0607e3754d2abecaf5272fc1be92b1aaae0582474e0a8973025"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

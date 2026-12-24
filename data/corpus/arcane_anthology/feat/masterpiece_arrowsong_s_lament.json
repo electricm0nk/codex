@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Masterpiece (Arrowsong's Lament)",
+    "category": "Masterpiece",
+    "name": "Masterpiece (Arrowsong's Lament)",
+    "description": "You learn the masterpiece Arrowsong's Lament.",
+    "prerequisites": [
+      "PRESKILL:1,Perform (Oratory)=3",
+      "PREVARGTEQ:MasterpieceLVL,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_feats.lst",
+    "sha256": "ff135a19a689fb0a25a2cc47dd491e6c76a94270fad2ceaedec8b60827d8ea73",
+    "line": 21,
+    "record_key": "Masterpiece (Arrowsong's Lament)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

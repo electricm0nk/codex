@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Masterpiece (Kaminari Drums)",
+    "category": "Masterpiece",
+    "name": "Masterpiece (Kaminari Drums)",
+    "description": "You learn the masterpiece Kaminari Drums",
+    "prerequisites": [
+      "PRESKILL:1,Perform (Percussion Instruments)=10",
+      "PRETEXT:Perform (Percussion Instruments) 10 ranks.",
+      "PREVARGTEQ:MasterpieceLVL,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_feats.lst",
+    "sha256": "b137bdbc80a780da7fc39ff7c2e4c2d38444a9364b8f3121647b6c63656437e3",
+    "line": 9,
+    "record_key": "Masterpiece (Kaminari Drums)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

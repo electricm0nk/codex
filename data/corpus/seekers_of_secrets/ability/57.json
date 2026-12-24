@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:02Z",
+  "data": {
+    "key": "Slotted Ioun Stone Resonant Power ~ 57",
+    "name": "57",
+    "description": "+2 resistance bonus on Will saves.*",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slotted Ioun Stone Resonant Power ~ 57"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Slotted Ioun Stone Resonant Power.SpecialQuality.Dynamic"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 resistance bonus on Will saves.*"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Equipment Bonus ~ Ioun Stone Save Bonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|IounStoneWillSaveResonantBonus|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities.lst",
+    "sha256": "21338f2b486b931ebd0dedb895a673792152feac04ccf000a6d5ed3d9e4178d1",
+    "line": 371,
+    "record_key": "Slotted Ioun Stone Resonant Power ~ 57"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Half-Elf ~ Flexible Half-Breed",
+    "name": "Flexible Half-Breed",
+    "description": "Once per day, half-elves with this trait can use alter self as a spell-like ability to appear as humans, drow, or elves. The half-elf can change the race of this form each time she uses this ability, but the specific form for each race is static. She gains a +10 bonus to Disguise checks to appear as a member of the chosen race. The caster level for this ability is equal to the character's Hit Dice.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Elf ~ Flexible Half-Breed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Elf Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Flexible Half-Breed],[!PREFACT:1,ABILITIES,HalfElf_ReplaceMultitalented=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, half-elves with this trait can use alter self as a spell-like ability to appear as humans, drow, or elves. The half-elf can change the race of this form each time she uses this ability, but the specific form for each race is static. She gains a +10 bonus to Disguise checks to appear as a member of the chosen race. The caster level for this ability is equal to the character's Hit Dice."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces multitalented.|!PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Flexible Half-Breed"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceMultitalented|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 51,
+    "record_key": "Half-Elf ~ Flexible Half-Breed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

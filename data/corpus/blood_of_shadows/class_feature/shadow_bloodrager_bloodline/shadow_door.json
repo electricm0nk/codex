@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Shadow Bloodrager Bloodline ~ Shadow Door",
+    "name": "Shadow Door",
+    "class": "Bloodrager",
+    "description": "You can take any part of your movement through shadows, teleporting to another location within 60 feet. This ability functions as dimension door, except you can't use shadow door in brightly lit areas. You can teleport in this manner a total of %1 feet each day.|BloodragerLVL*10",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadow Bloodrager Bloodline ~ Shadow Door"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Shadow Bloodrager Bloodline ~ Power LVL 16.Bloodrager Bloodline Power.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Shadow"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Shadow_BloodlineProgressionLVL,16"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Shadow_BloodlinePower16LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can take any part of your movement through shadows, teleporting to another location within 60 feet. This ability functions as dimension door, except you can't use shadow door in brightly lit areas. You can teleport in this manner a total of %1 feet each day.|BloodragerLVL*10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|ShadowBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 57,
+    "record_key": "Shadow Bloodrager Bloodline ~ Shadow Door"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

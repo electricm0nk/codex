@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:38:58Z",
+  "data": {
+    "key": "Boot Trick ~ Heel Crush",
+    "name": "Heel Crush",
+    "description": "When you succeed at a successful dirty trick combat maneuver check against an opponent within melee range, you can crush the target's foot or similar appendage with your boot heel. Instead of inflicting one of the conditions that can normally be imposed by a dirty trick, you reduce the target's movement speed by half (to a minimum of 5 feet). You can't use a dirty trick combat maneuver in this manner against an opponent that is using a movement type other than its land speed, and movement types other than land speeds aren't affected by this equipment trick.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Boot Trick ~ Heel Crush"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "When you succeed at a successful dirty trick combat maneuver check against an opponent within melee range, you can crush the target's foot or similar appendage with your boot heel. Instead of inflicting one of the conditions that can normally be imposed by a dirty trick, you reduce the target's movement speed by half (to a minimum of 5 feet). You can't use a dirty trick combat maneuver in this manner against an opponent that is using a movement type other than its land speed, and movement types other than land speeds aren't affected by this equipment trick."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities.lst",
+    "sha256": "715bba890b379fc6ed46fb46d333a524c26fd694dd1c8295cbcc5f6ef7f408ed",
+    "line": 20,
+    "record_key": "Boot Trick ~ Heel Crush"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

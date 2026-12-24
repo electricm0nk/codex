@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Deep Marshal ~ Miner's Focus",
+    "name": "Miner's Focus",
+    "class": "Deep Marshal",
+    "description": "A deep marshal can use the magical properties of her weapon in order to augment her spellcasting. Whenever she casts a magus spell while wielding a magic battleaxe, heavy pick, warhammer, or weapon with the word dwarven in its name, she adds half the weapon's enhancement bonus to the her caster level (minimum +1). When attempting a caster level check to overcome spell resistance, she instead adds her weapon's full enhancement bonus. In addition, she is treated as having a number of ranks in Knowledge (dungeoneering) and Profession (miner) equal to her magus level, and she attempts Profession (miner) checks using her Intelligence modifier instead of her Wisdom modifier.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deep Marshal ~ Miner's Focus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.MagusClassFeatures.SpecialQuality.Supernatural.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A deep marshal can use the magical properties of her weapon in order to augment her spellcasting. Whenever she casts a magus spell while wielding a magic battleaxe, heavy pick, warhammer, or weapon with the word dwarven in its name, she adds half the weapon's enhancement bonus to the her caster level (minimum +1). When attempting a caster level check to overcome spell resistance, she instead adds her weapon's full enhancement bonus. In addition, she is treated as having a number of ranks in Knowledge (dungeoneering) and Profession (miner) equal to her magus level, and she attempts Profession (miner) checks using her Intelligence modifier instead of her Wisdom modifier."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 43,
+    "record_key": "Deep Marshal ~ Miner's Focus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

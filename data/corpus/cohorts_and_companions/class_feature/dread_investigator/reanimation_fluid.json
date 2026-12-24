@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Dread Investigator ~ Reanimation Fluid",
+    "name": "Reanimation Fluid",
+    "class": "Investigator",
+    "description": "A dread investigator adds undead anatomy I to his formula book, and he can share this extract with an unconscious creature as if he had the infusion discovery. If the creature is dying when it receives the infusion, it stabilizes and gains %1 temporary hit points. Rather than having the extract take effect immediately, the dread investigator may choose for the extract to remain latent for up to %2 minutes. He can trigger the extract's effect at any point by touching the creature as a standard action, and it automatically triggers if the creature using it is reduced to 0 or fewer hit points. The dread investigator can also amplify the effect of the extract, allowing it to function as undead anatomy II, but this reduces the extract's duration to %3 rounds and at the end of its duration the creature using the extract is reduced to -1 hit points.|InvestigatorLVL*2|InvestigatorLVL*10|InvestigatorLVL A dread investigator adds undead anatomy II|PRECLASS:1,Investigator=13 and undead anatomy III|PRECLASS:1,Investigator=19 to his formula book, which he can use in the same way, including amplifying the effect of the extract to the next-higher-level undead anatomy spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dread Investigator ~ Reanimation Fluid"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Feature.DreadInvestigatorClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "A dread investigator adds undead anatomy I to his formula book, and he can share this extract with an unconscious creature as if he had the infusion discovery. If the creature is dying when it receives the infusion, it stabilizes and gains %1 temporary hit points. Rather than having the extract take effect immediately, the dread investigator may choose for the extract to remain latent for up to %2 minutes. He can trigger the extract's effect at any point by touching the creature as a standard action, and it automatically triggers if the creature using it is reduced to 0 or fewer hit points. The dread investigator can also amplify the effect of the extract, allowing it to function as undead anatomy II, but this reduces the extract's duration to %3 rounds and at the end of its duration the creature using the extract is reduced to -1 hit points.|InvestigatorLVL*2|InvestigatorLVL*10|InvestigatorLVL"
+      },
+      {
+        "key": "DESC",
+        "value": "A dread investigator adds undead anatomy II|PRECLASS:1,Investigator=13"
+      },
+      {
+        "key": "DESC",
+        "value": "and undead anatomy III|PRECLASS:1,Investigator=19"
+      },
+      {
+        "key": "DESC",
+        "value": "to his formula book, which he can use in the same way, including amplifying the effect of the extract to the next-higher-level undead anatomy spell."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Alchemist=3|Undead Anatomy I"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Alchemist=5|Undead Anatomy II|PRECLASS:1,Investigator=13"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Alchemist=6|Undead Anatomy III|PRECLASS:1,Investigator=19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 50,
+    "record_key": "Dread Investigator ~ Reanimation Fluid"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Oath of the Skyseeker ~ Smite Evil Hordes",
+    "name": "Smite Evil Hordes",
+    "class": "Paladin",
+    "description": "When the paladin or an ally defeats the target of the paladin's smite evil ability, the paladin can change the target of her smite to a different target within 30 feet of the previously defeated target without using an action. The new target must be of the same creature type and subtype as the previous target. If no applicable target is within 30 feet, then the smite evil effect ends. The paladin's smite does not deal more damage to evil outsiders, dragons, or undead than to other evil creatures. This ability alters smite evil.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Oath of the Skyseeker ~ Smite Evil Hordes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.SpecialQuality.SpecialAttack"
+      },
+      {
+        "key": "DESC",
+        "value": "When the paladin or an ally defeats the target of the paladin's smite evil ability, the paladin can change the target of her smite to a different target within 30 feet of the previously defeated target without using an action. The new target must be of the same creature type and subtype as the previous target. If no applicable target is within 30 feet, then the smite evil effect ends. The paladin's smite does not deal more damage to evil outsiders, dragons, or undead than to other evil creatures. This ability alters smite evil."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities_class.lst",
+    "sha256": "36f4c7dd53c5704a832b2aaf3356908e42c6928febc7370ca5deab5b877696d2",
+    "line": 119,
+    "record_key": "Oath of the Skyseeker ~ Smite Evil Hordes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

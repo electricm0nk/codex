@@ -1,0 +1,92 @@
+[
+  {
+    "key": "Knight of Arnisant ~ Defensive Challenge",
+    "class": "Cavalier",
+    "level": 12,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+      "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+      "line": 20
+    }
+  },
+  {
+    "key": "Knight of Arnisant ~ Deflective Shield",
+    "class": "Cavalier",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+      "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+      "line": 20
+    }
+  },
+  {
+    "key": "Knight of Arnisant ~ Heart Shield",
+    "class": "Cavalier",
+    "level": 17,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+      "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+      "line": 20
+    }
+  },
+  {
+    "key": "Knight of Arnisant ~ Heraldic Banner",
+    "class": "Cavalier",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+      "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+      "line": 20
+    }
+  },
+  {
+    "key": "Knight of Arnisant ~ Shield Expertise",
+    "class": "Cavalier",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+      "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+      "line": 20
+    }
+  },
+  {
+    "key": "Knight of Arnisant ~ Soul Shield",
+    "class": "Cavalier",
+    "level": 9,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+      "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+      "line": 20
+    }
+  }
+]

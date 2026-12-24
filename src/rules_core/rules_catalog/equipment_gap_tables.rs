@@ -89,6 +89,28 @@ pub fn equipment_gap_rows() -> impl Iterator<Item = &'static EquipmentGapRow> {
         &*DISTANT_WORLDS_GAP_ROWS,
         &*PATHFINDER_SOCIETY_FIELD_GUIDE_GAP_ROWS,
         &*DARK_MARKETS_GAP_ROWS,
+        &*FACTION_GUIDE_GAP_ROWS,
+        &*GUIDE_TO_THE_RIVER_KINGDOMS_GAP_ROWS,
+        &*HEART_OF_THE_JUNGLE_GAP_ROWS,
+        &*RIVAL_GUIDE_GAP_ROWS,
+        &*SEEKERS_OF_SECRETS_GAP_ROWS,
+        &*AGENTS_OF_EVIL_GAP_ROWS,
+        &*ALCHEMY_MANUAL_GAP_ROWS,
+        &*ARCANE_ANTHOLOGY_GAP_ROWS,
+        &*ARMOR_MASTERS_HANDBOOK_GAP_ROWS,
+        &*BLACK_MARKETS_GAP_ROWS,
+        &*BLOOD_OF_SHADOWS_GAP_ROWS,
+        &*BLOOD_OF_THE_ELEMENTS_GAP_ROWS,
+        &*BLOOD_OF_THE_MOON_GAP_ROWS,
+        &*BLOOD_OF_THE_NIGHT_GAP_ROWS,
+        &*CHAMPIONS_OF_BALANCE_GAP_ROWS,
+        &*CHAMPIONS_OF_CORRUPTION_GAP_ROWS,
+        &*CHAMPIONS_OF_PURITY_GAP_ROWS,
+        &*COHORTS_AND_COMPANIONS_GAP_ROWS,
+        &*DEMON_HUNTERS_HANDBOOK_GAP_ROWS,
+        &*DIRTY_TACTICS_TOOLBOX_GAP_ROWS,
+        &*DISCIPLES_DOCTRINE_GAP_ROWS,
+        &*DIVINE_ANTHOLOGY_GAP_ROWS,
         // END GENERATED book_registry equipment_gap_chain
     ]
     .into_iter()
@@ -212,4 +234,48 @@ pub static PATHFINDER_SOCIETY_FIELD_GUIDE_GAP_ROWS: crate::rules_core::rules_cat
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/PATHFINDER_SOCIETY_FIELD_GUIDE_GAP_ROWS");
 pub static DARK_MARKETS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/DARK_MARKETS_GAP_ROWS");
+pub static FACTION_GUIDE_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/FACTION_GUIDE_GAP_ROWS");
+pub static GUIDE_TO_THE_RIVER_KINGDOMS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/GUIDE_TO_THE_RIVER_KINGDOMS_GAP_ROWS");
+pub static HEART_OF_THE_JUNGLE_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/HEART_OF_THE_JUNGLE_GAP_ROWS");
+pub static RIVAL_GUIDE_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/RIVAL_GUIDE_GAP_ROWS");
+pub static SEEKERS_OF_SECRETS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/SEEKERS_OF_SECRETS_GAP_ROWS");
+pub static AGENTS_OF_EVIL_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/AGENTS_OF_EVIL_GAP_ROWS");
+pub static ALCHEMY_MANUAL_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/ALCHEMY_MANUAL_GAP_ROWS");
+pub static ARCANE_ANTHOLOGY_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/ARCANE_ANTHOLOGY_GAP_ROWS");
+pub static ARMOR_MASTERS_HANDBOOK_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/ARMOR_MASTERS_HANDBOOK_GAP_ROWS");
+pub static BLACK_MARKETS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/BLACK_MARKETS_GAP_ROWS");
+pub static BLOOD_OF_SHADOWS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/BLOOD_OF_SHADOWS_GAP_ROWS");
+pub static BLOOD_OF_THE_ELEMENTS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/BLOOD_OF_THE_ELEMENTS_GAP_ROWS");
+pub static BLOOD_OF_THE_MOON_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/BLOOD_OF_THE_MOON_GAP_ROWS");
+pub static BLOOD_OF_THE_NIGHT_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/BLOOD_OF_THE_NIGHT_GAP_ROWS");
+pub static CHAMPIONS_OF_BALANCE_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/CHAMPIONS_OF_BALANCE_GAP_ROWS");
+pub static CHAMPIONS_OF_CORRUPTION_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/CHAMPIONS_OF_CORRUPTION_GAP_ROWS");
+pub static CHAMPIONS_OF_PURITY_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/CHAMPIONS_OF_PURITY_GAP_ROWS");
+pub static COHORTS_AND_COMPANIONS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/COHORTS_AND_COMPANIONS_GAP_ROWS");
+pub static DEMON_HUNTERS_HANDBOOK_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/DEMON_HUNTERS_HANDBOOK_GAP_ROWS");
+pub static DIRTY_TACTICS_TOOLBOX_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/DIRTY_TACTICS_TOOLBOX_GAP_ROWS");
+pub static DISCIPLES_DOCTRINE_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/DISCIPLES_DOCTRINE_GAP_ROWS");
+pub static DIVINE_ANTHOLOGY_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/DIVINE_ANTHOLOGY_GAP_ROWS");
 // END GENERATED book_registry equipment_gap_static

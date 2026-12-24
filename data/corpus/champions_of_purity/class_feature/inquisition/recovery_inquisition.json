@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Inquisition ~ Recovery",
+    "name": "Recovery Inquisition",
+    "class": "Inquisitor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisition ~ Recovery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InquisitorDomain.Inquisition"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainRecoveryLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainRecoveryDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainRecoveryTimes|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Recovery Inquisition ~ Focused Search"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Recovery Inquisition ~ Locate Focus|PREVARGTEQ:DomainRecoveryLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainRecoveryLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainRecoveryDC|10+(DomainRecoveryLVL/2)+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainRecoveryTimes|DomainPowerTimes"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_abilities_class.lst",
+    "sha256": "d0b571d6765b2455ccd038a6096114b9c926d10d58f9d43c8c1acd60aeb7b212",
+    "line": 38,
+    "record_key": "Inquisition ~ Recovery"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Ritualistic Preparation",
+    "category": "General",
+    "name": "Ritualistic Preparation",
+    "description": "You can treat spellbooks with preparation rituals as if they were prayer books or meditation books. You have learned to access preparation rituals from spellbooks from which you can't otherwise benefit.",
+    "prerequisites": [
+      "PRESKILL:3,Knowledge (Arcana)=1,Linguistics=1,Spellcraft=1",
+      "PRESPELL:1,Read Magic"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_feats.lst",
+    "sha256": "ff135a19a689fb0a25a2cc47dd491e6c76a94270fad2ceaedec8b60827d8ea73",
+    "line": 8,
+    "record_key": "Ritualistic Preparation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

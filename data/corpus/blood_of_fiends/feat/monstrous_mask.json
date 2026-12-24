@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Monstrous Mask",
+    "category": "General",
+    "name": "Monstrous Mask",
+    "description": "Your fiendish physical traits give you a twisted and fearsome appearance that strikes fear into others' hearts. You get a +5 racial bonus on Intimidate checks made against all creatures of the humanoid type.",
+    "prerequisites": [
+      "PRELEVEL:MAX=2",
+      "PRERACE:1,Tiefling%,RACESUBTYPE=Tiefling"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_feats.lst",
+    "sha256": "a7901fb330fba1c5eafff5f166b5bec676885066b29375df8c6ab974534cd231",
+    "line": 22,
+    "record_key": "Monstrous Mask"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

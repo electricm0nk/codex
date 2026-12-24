@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Pesh Rejuvenation",
+    "category": "General",
+    "name": "Pesh Rejuvenation",
+    "description": "When you are close to death, your body can convert pesh into lifesaving medicine. If you are brought to 0 or fewer hit points while under the initial effect of pesh, you can end the drug’s initial effect as an immediate action. If you do, you gain a number of temporary hit points equal to your Constitution score. These temporary hit points last 1 hour. Upon using this feat, you are sickened for 1d6 hours.",
+    "prerequisites": [
+      "PREMULT:1,[PRETEMPLATE:1,Pesh Addict],[PREABILITY:1,CATEGORY=FEAT,Sahir-Afiyun]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_feats.lst",
+    "sha256": "f23977e3470a42fdd507ebbf267b336174acae250117290531ba48050207cdbb",
+    "line": 9,
+    "record_key": "Pesh Rejuvenation"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

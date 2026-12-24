@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:17Z",
+  "data": {
+    "key": "Dual-Oracle ~ Blackened",
+    "name": "Blackened",
+    "description": "Your hands and forearms are shriveled and blackened, as if you had plunged your arms into a blazing fire, and your thin, papery skin is sensitive to the touch.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dual-Oracle ~ Blackened"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleSecondCurse"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Oracle ~ Blackened"
+      },
+      {
+        "key": "DESC",
+        "value": "Your hands and forearms are shriveled and blackened, as if you had plunged your arms into a blazing fire, and your thin, papery skin is sensitive to the touch."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CMB|-4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Oracle=1|Burning Hands"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Cleric=1|Burning Hands"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_abilities.lst",
+    "sha256": "afff69d81c3cc28e56cc123168c660c11b6ff88421e51e4c143308aa6a2c7f65",
+    "line": 89,
+    "record_key": "Dual-Oracle ~ Blackened"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

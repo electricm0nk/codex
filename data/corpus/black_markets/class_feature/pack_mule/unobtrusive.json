@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Pack Mule ~ Unobtrusive",
+    "name": "Unobtrusive",
+    "class": "Fighter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pack Mule ~ Unobtrusive"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Feature.PackMuleClassFeatures"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Bluff|Disguise|Sleight of Hand|Stealth"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=1|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=2|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=3|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=4|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=5|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=6|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=7|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=8|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=9|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=10|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=11|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=12|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=13|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=14|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=15|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=16|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=17|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=18|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=19|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Fighter;LEVEL=20|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 88,
+    "record_key": "Pack Mule ~ Unobtrusive"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

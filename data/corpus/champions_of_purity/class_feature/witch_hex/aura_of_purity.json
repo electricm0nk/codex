@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Witch Hex ~ Aura of Purity",
+    "name": "Aura of Purity",
+    "class": "Witch",
+    "description": "The witch's aura purifies the air around her. Diseases, inhaled poisons, and noxious gaseous effects (such as stinking cloud) are negated in a 10-foot aura around the witch for a number of minutes equal to her level. This duration does not need to be consecutive, but it must be spent in 1-minute increments. Effects caused by spells whose level is more than half the witch's class level are unaffected.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Hex ~ Aura of Purity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.Supernatural.WitchHex.MinorHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchMinorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,1]"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch's aura purifies the air around her. Diseases, inhaled poisons, and noxious gaseous effects (such as stinking cloud) are negated in a 10-foot aura around the witch for a number of minutes equal to her level. This duration does not need to be consecutive, but it must be spent in 1-minute increments. Effects caused by spells whose level is more than half the witch's class level are unaffected."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_abilities_class.lst",
+    "sha256": "d0b571d6765b2455ccd038a6096114b9c926d10d58f9d43c8c1acd60aeb7b212",
+    "line": 73,
+    "record_key": "Witch Hex ~ Aura of Purity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

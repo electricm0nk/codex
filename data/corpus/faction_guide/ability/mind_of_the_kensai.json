@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:04Z",
+  "data": {
+    "key": "Ki Diversity ~ Mind of the Kensai",
+    "name": "Mind of the Kensai",
+    "description": "You may spend 1 point from your ki pool as a swift action to imbue a single melee weapon in your hands with the ki focus weapon special ability until your next turn.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ki Diversity ~ Mind of the Kensai"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "KiDiversityAbility"
+      },
+      {
+        "key": "DESC",
+        "value": "You may spend 1 point from your ki pool as a swift action to imbue a single melee weapon in your hands with the ki focus weapon special ability until your next turn."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_abilities.lst",
+    "sha256": "d3458cce32b7a5f6de7df4b4d4fcd3a06cf44d29ce9402e0813b3a1a443c2224",
+    "line": 54,
+    "record_key": "Ki Diversity ~ Mind of the Kensai"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

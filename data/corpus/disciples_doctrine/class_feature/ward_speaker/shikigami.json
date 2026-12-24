@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Ward Speaker ~ Shikigami",
+    "name": "Shikigami",
+    "class": "Ward Speaker",
+    "description": "The ward speaker gains Catch Off-Guard and Throw Anything as bonus feats.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ward Speaker ~ Shikigami"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WardSpeakerKami.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PREABILITY:1,CATEGORY=Archetype,Samurai Archetype ~ Ward Speaker],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.WardSpeakerKami]"
+      },
+      {
+        "key": "DESC",
+        "value": "The ward speaker gains Catch Off-Guard and Throw Anything as bonus feats."
+      },
+      {
+        "key": "DESC",
+        "value": "He also gains Toughness and Step Up.|PREVARGTEQ:SamuraiLvl,9"
+      },
+      {
+        "key": "DESC",
+        "value": "In addition, he gains Following Step and Step Up and Strike.|PREVARGTEQ:SamuraiLvl,17"
+      },
+      {
+        "key": "DESC",
+        "value": "He gains these even if he does not meet the prerequisites."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Catch Off-Guard|Throw Anything"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Toughness|Step Up|PREVARGTEQ:SamuraiLvl,9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Following Step|Step Up and Strike|PREVARGTEQ:SamuraiLvl,17"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 196,
+    "record_key": "Ward Speaker ~ Shikigami"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Survivor ~ Nature Bond",
+    "name": "Survivor's Nature Bond",
+    "class": "Survivor",
+    "description": "A survivor must select an animal companion as her nature bond.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Survivor ~ Nature Bond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DruidClassFeatures.ArchetypeDruid.SpecialQuality.Extraordinary.NaturesBondAnimalCompanion.NaturesBondDruidDomain"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DruidDomainNotAllowed|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A survivor must select an animal companion as her nature bond."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DruidDomainNotAllowed|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 51,
+    "record_key": "Survivor ~ Nature Bond"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

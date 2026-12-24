@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Endowment ~ Planar Parity",
+    "name": "Planar Parity",
+    "class": "Endowment",
+    "description": "Protection from chaos/evil/good/law and similar effects no longer prevent bodily contact from creatures summoned by the envoy of balance. Neutral creatures summoned by the envoy of balance also gain the counterpoised simple creature template.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Endowment ~ Planar Parity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.EoBEndowment"
+      },
+      {
+        "key": "DESC",
+        "value": "Protection from chaos/evil/good/law and similar effects no longer prevent bodily contact from creatures summoned by the envoy of balance. Neutral creatures summoned by the envoy of balance also gain the counterpoised simple creature template."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 69,
+    "record_key": "Endowment ~ Planar Parity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

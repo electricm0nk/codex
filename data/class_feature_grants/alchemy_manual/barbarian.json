@@ -1,0 +1,77 @@
+[
+  {
+    "key": "Drunken Rager ~ Drunken Rage",
+    "class": "Barbarian",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/alchemy_manual/am_abilities_class.lst",
+      "sha256": "2d8c5d7c2ae919a1697aa50f8db6fcf81506b9e54c27d9c81aab1e6e7a55aff2",
+      "line": 10
+    }
+  },
+  {
+    "key": "Drunken Rager ~ Drunken Swing",
+    "class": "Barbarian",
+    "level": 12,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/alchemy_manual/am_abilities_class.lst",
+      "sha256": "2d8c5d7c2ae919a1697aa50f8db6fcf81506b9e54c27d9c81aab1e6e7a55aff2",
+      "line": 10
+    }
+  },
+  {
+    "key": "Drunken Rager ~ Improved Staggering Evasion",
+    "class": "Barbarian",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/alchemy_manual/am_abilities_class.lst",
+      "sha256": "2d8c5d7c2ae919a1697aa50f8db6fcf81506b9e54c27d9c81aab1e6e7a55aff2",
+      "line": 10
+    }
+  },
+  {
+    "key": "Drunken Rager ~ Staggering Evasion",
+    "class": "Barbarian",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/alchemy_manual/am_abilities_class.lst",
+      "sha256": "2d8c5d7c2ae919a1697aa50f8db6fcf81506b9e54c27d9c81aab1e6e7a55aff2",
+      "line": 10
+    }
+  },
+  {
+    "key": "Drunken Rager ~ Tolerance",
+    "class": "Barbarian",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/alchemy_manual/am_abilities_class.lst",
+      "sha256": "2d8c5d7c2ae919a1697aa50f8db6fcf81506b9e54c27d9c81aab1e6e7a55aff2",
+      "line": 10
+    }
+  }
+]

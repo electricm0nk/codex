@@ -1,0 +1,219 @@
+{
+  "campaign": "Champions of Purity",
+  "generated_by": "scripts/book_lane.py",
+  "id": "champions_of_purity",
+  "kinds": {
+    "class_feature": {
+      "excluded": {},
+      "held": 34,
+      "pcgen": 34
+    },
+    "companion": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "champions_of_purity:companion:eidolon_evolution_alignment_smite",
+          "champions_of_purity:companion:eidolon_evolution_celestial_appearance",
+          "champions_of_purity:companion:eidolon_evolution_sacrifice"
+        ]
+      },
+      "held": 0,
+      "pcgen": 3
+    },
+    "domain": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "champions_of_purity:feat:discovery_steward_of_the_great_beyond",
+          "champions_of_purity:feat:discovery_yuelral_s_blessing",
+          "champions_of_purity:feat:golden_legion_s_stayed_blade",
+          "champions_of_purity:feat:last_wall_phalanx",
+          "champions_of_purity:feat:legacy_of_ozem",
+          "champions_of_purity:feat:masterpiece_clamor_of_the_heavens",
+          "champions_of_purity:feat:masterpiece_life_budding_in_salted_earth",
+          "champions_of_purity:feat:peacemaker",
+          "champions_of_purity:feat:siphon_poison",
+          "champions_of_purity:feat:summon_good_monster",
+          "champions_of_purity:feat:virtuous_creed",
+          "champions_of_purity:feat:virtuous_creed_freedom",
+          "champions_of_purity:feat:virtuous_creed_humility",
+          "champions_of_purity:feat:virtuous_creed_mercy",
+          "champions_of_purity:feat:virtuous_creed_protection",
+          "champions_of_purity:feat:virtuous_creed_purity",
+          "champions_of_purity:feat:worldwound_walker"
+        ]
+      },
+      "held": 0,
+      "pcgen": 17
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "champions_of_purity:spell:accept_affliction",
+          "champions_of_purity:spell:angelic_aspect",
+          "champions_of_purity:spell:angelic_aspect_greater",
+          "champions_of_purity:spell:angelic_aspect_lesser",
+          "champions_of_purity:spell:archon_s_trumpet",
+          "champions_of_purity:spell:burst_of_radiance",
+          "champions_of_purity:spell:chains_of_light",
+          "champions_of_purity:spell:hymn_of_mercy",
+          "champions_of_purity:spell:hymn_of_peace",
+          "champions_of_purity:spell:martyr_s_bargain",
+          "champions_of_purity:spell:touch_of_mercy"
+        ]
+      },
+      "held": 0,
+      "pcgen": 11
+    },
+    "trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "champions_of_purity:trait:trait_affable",
+          "champions_of_purity:trait:trait_blessed_touch",
+          "champions_of_purity:trait:trait_careful_combatant",
+          "champions_of_purity:trait:trait_chosen_of_lomedae",
+          "champions_of_purity:trait:trait_demon_smiter",
+          "champions_of_purity:trait:trait_hard_to_kill",
+          "champions_of_purity:trait:trait_hardly_a_fool",
+          "champions_of_purity:trait:trait_helpful",
+          "champions_of_purity:trait:trait_mediator",
+          "champions_of_purity:trait:trait_redeemer",
+          "champions_of_purity:trait:trait_spark_of_creation",
+          "champions_of_purity:trait:trait_transmuter_of_korada",
+          "champions_of_purity:trait:trait_weapon_of_peace"
+        ]
+      },
+      "held": 0,
+      "pcgen": 13
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 54,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/champions_of_purity",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_purity --pcgen-path pathfinder/paizo/player_companion/champions_of_purity (after the join's generators), then check",
+      "what": "companion: 3 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_purity/companion/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_purity --pcgen-path pathfinder/paizo/player_companion/champions_of_purity (after the join's generators), then check",
+      "what": "feat: 17 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_purity/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_purity --pcgen-path pathfinder/paizo/player_companion/champions_of_purity (after the join's generators), then check",
+      "what": "spell: 11 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_purity/spell/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_purity --pcgen-path pathfinder/paizo/player_companion/champions_of_purity (after the join's generators), then check",
+      "what": "trait: 13 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_purity/trait/"
+    },
+    {
+      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id champions_of_purity --pcgen-path pathfinder/paizo/player_companion/champions_of_purity",
+      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+      "where": "data/corpus/champions_of_purity/"
+    }
+  ],
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 77,
+        "date": "2013-04"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 51,
+        "file": "cop_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 57,
+        "code": "COP"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 67
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 67
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 67
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 67,
+        "code": "COP"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 67
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 64
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 76,
+        "variant": "ChampionsOfPurity"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 76,
+        "variant": "ChampionsOfPurity"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 76,
+        "variant": "ChampionsOfPurity"
+      }
+    ]
+  }
+}

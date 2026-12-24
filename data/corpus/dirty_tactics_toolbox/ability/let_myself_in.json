@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:38:58Z",
+  "data": {
+    "key": "Thieves' Tools Trick ~ Let Myself In",
+    "name": "Let Myself In",
+    "description": "Whenever you succeed at a Disable Device check to unlock an object that requires a move action to open, such as a door, you can immediately open that object as a free action instead.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Thieves' Tools Trick ~ Let Myself In"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you succeed at a Disable Device check to unlock an object that requires a move action to open, such as a door, you can immediately open that object as a free action instead."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities.lst",
+    "sha256": "715bba890b379fc6ed46fb46d333a524c26fd694dd1c8295cbcc5f6ef7f408ed",
+    "line": 35,
+    "record_key": "Thieves' Tools Trick ~ Let Myself In"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

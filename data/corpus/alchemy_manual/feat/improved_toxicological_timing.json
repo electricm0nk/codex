@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Improved Toxicological Timing",
+    "category": "General",
+    "name": "Improved Toxicological Timing",
+    "description": "You know how to adjust the amount of time required for a poison to take effect. Wheneven you craft a poison with the Craft (alchemy) skill, you can add or subtract up to 1 day from its onset time (to a minimum onset period of 1 round).",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Toxicological Timing",
+      "PRESKILL:1,Craft (Alchemy)=11",
+      "PRETEXT:Craft (alchemy) 11 ranks, Toxicological Timing."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_feats.lst",
+    "sha256": "5e4af5b4894781559e38893e404f8d6edc1312891de3fc110e18106496b74077",
+    "line": 11,
+    "record_key": "Improved Toxicological Timing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

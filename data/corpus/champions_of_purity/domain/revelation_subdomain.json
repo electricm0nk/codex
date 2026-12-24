@@ -1,0 +1,95 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:37:02Z",
+  "data": {
+    "key": "Revelation Subdomain",
+    "name": "Revelation Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Revelation Subdomain],[PREVARLT:SunDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Guided Eyes|!PREABILITY:1,CATEGORY=Internal,DisableDomainLVL1 (Sun)|PREVARGTEQ:DomainSunAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Nimbus of Light|PREVARGTEQ:DomainSunAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SunDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainSunLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainSunDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainSunTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainSunAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SunDomain|1|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainSunLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainSunDC|10+(DomainSunLVL/2)+WIS|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainSunTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainSunAbilityTriggerLVL|DomainAbilityTriggerLVL|TYPE=Domain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Revelation Subdomain=1|Detect Secret Doors|Revelation Subdomain=2|See Invisibility|Revelation Subdomain=3|Banish Seeming|Revelation Subdomain=4|Fire Shield|Revelation Subdomain=5|True Seeing|Revelation Subdomain=6|Fire Seeds|Revelation Subdomain=7|Sunbeam|Revelation Subdomain=8|Sunburst|Revelation Subdomain=9|Prismatic Sphere"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Sun"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_domains.lst",
+    "sha256": "fe06c0e9323defeaf613f068ccf40ff24d8ca3e6b32752ed2ea9d484ff6e6dfb",
+    "line": 13,
+    "record_key": "Revelation Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

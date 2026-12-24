@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Upsetting Strike",
+    "category": "Combat",
+    "name": "Upsetting Strike",
+    "description": "You can turn the tables on disoriented opponents. While you are using Upsetting Shield Style, if a foe is taking a penalty on attack rolls against you as a result of Upsetting Shield Style, and that foe makes a melee attack roll against you that misses your AC by 5 or more, that foe provokes an attack of opportunity from you. You can only make one attack of opportunity against an opponent in this manner each round.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Combat Reflexes,Improved Shield Bash,Upsetting Shield Style",
+      "PREABILITY:1,CATEGORY=FEAT,Shield Proficiency",
+      "PREVARGTEQ:PreStatScore_DEX,15"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 37,
+    "record_key": "Upsetting Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

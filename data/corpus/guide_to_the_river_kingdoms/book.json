@@ -1,0 +1,154 @@
+{
+  "campaign": "Guide to the River Kingdoms",
+  "generated_by": "scripts/book_lane.py",
+  "id": "guide_to_the_river_kingdoms",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 23,
+      "pcgen": 23
+    },
+    "deity": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "feat": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "guide_to_the_river_kingdoms:spell:silverlight"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "template": {
+      "excluded": {},
+      "held": 22,
+      "pcgen": 22
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 54,
+    "records_redacted": 46,
+    "third_party_copyright_lines": [
+      4,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id guide_to_the_river_kingdoms --pcgen-path pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms (after the join's generators), then check",
+      "what": "spell: 1 unit(s) not made in the lane",
+      "where": "data/corpus/guide_to_the_river_kingdoms/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/*.pcc"
+    }
+  ],
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 58,
+        "date": "2010-03"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 42,
+        "code": "GTTRK"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 52
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 52
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 52
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 52,
+        "code": "GTTRK"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 52
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 48
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 42,
+        "variant": "GuideToTheRiverKingdoms"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 42
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 42
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 42
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 59,
+        "variant": "GuideToTheRiverKingdoms"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 59,
+        "variant": "GuideToTheRiverKingdoms"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 59,
+        "variant": "GuideToTheRiverKingdoms"
+      }
+    ]
+  }
+}

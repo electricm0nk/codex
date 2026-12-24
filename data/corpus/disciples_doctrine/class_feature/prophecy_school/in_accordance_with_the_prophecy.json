@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Prophecy School ~ In Accordance with the Prophecy",
+    "name": "In Accordance with the Prophecy",
+    "class": "Prophecy School",
+    "description": "%1 times per day, you can publicly declare that your next spell is guided by prophecy. When you do, the next spell you cast has a %2%% chance of fizzling (1-%2 on a d%%). If the spell does not fail, treat the spell as if it had been modified by the Empower Spell feat, even if you do not have that feat.|AccordanceProphecyTimes|AccordanceProphecyPct",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prophecy School ~ In Accordance with the Prophecy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WizardClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AccordanceProphecyPct|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AccordanceProphecyTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 times per day, you can publicly declare that your next spell is guided by prophecy. When you do, the next spell you cast has a %2%% chance of fizzling (1-%2 on a d%%). If the spell does not fail, treat the spell as if it had been modified by the Empower Spell feat, even if you do not have that feat.|AccordanceProphecyTimes|AccordanceProphecyPct"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AccordanceProphecyTimes|INT"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AccordanceProphecyPct|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AccordanceProphecyPct|-5|PREVARGTEQ:DivinationSchoolLVL,12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AccordanceProphecyPct|-5|PREVARGTEQ:DivinationSchoolLVL,16"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|AccordanceProphecyTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 143,
+    "record_key": "Prophecy School ~ In Accordance with the Prophecy"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

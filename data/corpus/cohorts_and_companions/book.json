@@ -1,0 +1,238 @@
+{
+  "campaign": "Cohorts and Companions",
+  "generated_by": "scripts/book_lane.py",
+  "id": "cohorts_and_companions",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 83,
+      "pcgen": 83
+    },
+    "companion": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "cohorts_and_companions:companion:evolution_remove_small_base_form",
+          "cohorts_and_companions:companion:evolution_rider_bond"
+        ]
+      },
+      "held": 0,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 34,
+      "pcgen": 34
+    },
+    "feat": {
+      "excluded": {},
+      "held": 14,
+      "pcgen": 14
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "cohorts_and_companions:spell:daywalker",
+          "cohorts_and_companions:spell:plant_voice",
+          "cohorts_and_companions:spell:spore_burst"
+        ]
+      },
+      "held": 0,
+      "pcgen": 3
+    },
+    "template": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "cohorts_and_companions:trait:trait_betrayal_of_trust",
+          "cohorts_and_companions:trait:trait_blood_resonance",
+          "cohorts_and_companions:trait:trait_family_resemblance",
+          "cohorts_and_companions:trait:trait_family_trade",
+          "cohorts_and_companions:trait:trait_honor_bound",
+          "cohorts_and_companions:trait:trait_rivalry",
+          "cohorts_and_companions:trait:trait_tight_bonds"
+        ]
+      },
+      "held": 0,
+      "pcgen": 7
+    }
+  },
+  "license": {
+    "copyright_lines": 16,
+    "isogl": true,
+    "records_processed": 134,
+    "records_redacted": 1,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Mythic Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/mythic_adventures",
+      "status": "held:mythic_adventures"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/cohorts_and_companions",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id cohorts_and_companions --pcgen-path pathfinder/paizo/player_companion/cohorts_and_companions (after the join's generators), then check",
+      "what": "companion: 2 unit(s) not made in the lane",
+      "where": "data/corpus/cohorts_and_companions/companion/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id cohorts_and_companions --pcgen-path pathfinder/paizo/player_companion/cohorts_and_companions (after the join's generators), then check",
+      "what": "spell: 3 unit(s) not made in the lane",
+      "where": "data/corpus/cohorts_and_companions/spell/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id cohorts_and_companions --pcgen-path pathfinder/paizo/player_companion/cohorts_and_companions (after the join's generators), then check",
+      "what": "trait: 7 unit(s) not made in the lane",
+      "where": "data/corpus/cohorts_and_companions/trait/"
+    },
+    {
+      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id cohorts_and_companions --pcgen-path pathfinder/paizo/player_companion/cohorts_and_companions",
+      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+      "where": "data/corpus/cohorts_and_companions/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/cohorts_and_companions\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/cohorts_and_companions/*.pcc"
+    }
+  ],
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 78,
+        "date": "2015-06"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 52,
+        "file": "cac_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 58,
+        "code": "CAC"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 68
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 68
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 68
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 68,
+        "code": "CAC"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 68
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 65
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 58,
+        "variant": "CohortsAndCompanions"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 58
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 58
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 58
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 77,
+        "variant": "CohortsAndCompanions"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 77,
+        "variant": "CohortsAndCompanions"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 77,
+        "variant": "CohortsAndCompanions"
+      }
+    ]
+  }
+}

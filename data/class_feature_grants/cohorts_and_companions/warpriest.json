@@ -1,0 +1,77 @@
+[
+  {
+    "key": "Proselytizer ~ Blessing of Conversion",
+    "class": "Warpriest",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 127
+    }
+  },
+  {
+    "key": "Proselytizer ~ Emotional Appeal",
+    "class": "Warpriest",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 127
+    }
+  },
+  {
+    "key": "Proselytizer ~ Proficiencies",
+    "class": "Warpriest",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 127
+    }
+  },
+  {
+    "key": "Proselytizer ~ Sacred Subdual",
+    "class": "Warpriest",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 127
+    }
+  },
+  {
+    "key": "Proselytizer ~ Voice of the Faithful",
+    "class": "Warpriest",
+    "level": 10,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 127
+    }
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Negotiator ~ Rogue Talents",
+    "name": "Rogue Talents",
+    "class": "Negotiator",
+    "description": "A negotiator gains a rogue talent, as the rogue class feature of the same name. At 6th level and every 4 levels thereafter, the negotiator gains an additional rogue talent. A negotiator cannot select a rogue talent that modifies the sneak attack ability. At 10th level and every 4 levels thereafter, a negotiator can select an advanced rogue talent in place of a rogue talent.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Negotiator ~ Rogue Talents"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BardClassFeatures.SpecialQuality.Extraordinary.BardVersatilePerformance"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RogueTalentLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A negotiator gains a rogue talent, as the rogue class feature of the same name. At 6th level and every 4 levels thereafter, the negotiator gains an additional rogue talent. A negotiator cannot select a rogue talent that modifies the sneak attack ability. At 10th level and every 4 levels thereafter, a negotiator can select an advanced rogue talent in place of a rogue talent."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Rogue Talent|(RogueTalentLVL+2)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RogueTalentLVL|BardLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 26,
+    "record_key": "Negotiator ~ Rogue Talents"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

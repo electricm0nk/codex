@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Archon Diversion",
+    "category": "Combat",
+    "name": "Archon Diversion",
+    "description": "You are able to throw yourself in front of danger to protect your friends. You are able to throw yourself in front of danger to protect your friends. The penalty to AC for using Archon Style to grant nearby allies a bonus to AC against a single opponent decreases to -1, and you can spend a move action instead of a standard action to use this ability.  Once per round while using Archon Style, when you have at least one hand free, you can divert one melee weapon attack that would have struck an adjacent ally and take the blow in your ally's stead, using your own AC to determine whether the attack hits you. Whether or not a diverted attack actually hits you, the ally you protected can make an attack of opportunity against the diverted opponent. You expend no action to divert the attack, but you must be aware of it and must not be flat-footed.  You must declare that you are using this feat after your opponent has declared the target of its melee attack but before it makes its attack roll.",
+    "prerequisites": [
+      "PREMULT:2,[PREABILITY:3,CATEGORY=FEAT,Archon Style,Combat Expertise,Improved Unarmed Strike],[PREMULT:1,[PRETOTALAB:4],[PREVARGTEQ:MonkFeatQualify,4]]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_feats.lst",
+    "sha256": "6adb6498049441bfbcfe0be0b218ba14bd03abfe2016ac11ad4792d4de4fccce",
+    "line": 9,
+    "record_key": "Archon Diversion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

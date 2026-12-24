@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Slayer Talent ~ Cloying Shades",
+    "name": "Cloying Shades",
+    "class": "Slayer",
+    "description": "When a slayer with this talent uses dimension door as a spell or spell-like ability, including the abundant step or shadow jump class feature, then all creatures adjacent to the slayer at the start and end of her teleportation are entangled by grasping shadows for 1 round (although the creatures are not anchored in place). A successful Reflex saving throw negates this effect. The DC is %1 + the slayer's Intelligence or Charisma modifier (whichever is higher). The slayer must have dimension door as a spell or spell-like ability (including the abundant step or shadow jump class feature) before choosing this talent.|10+floor(SlayerTalentLVL/2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slayer Talent ~ Cloying Shades"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpecialQuality.Supernatural.SlayerTalent"
+      },
+      {
+        "key": "DESC",
+        "value": "When a slayer with this talent uses dimension door as a spell or spell-like ability, including the abundant step or shadow jump class feature, then all creatures adjacent to the slayer at the start and end of her teleportation are entangled by grasping shadows for 1 round (although the creatures are not anchored in place). A successful Reflex saving throw negates this effect. The DC is %1 + the slayer's Intelligence or Charisma modifier (whichever is higher). The slayer must have dimension door as a spell or spell-like ability (including the abundant step or shadow jump class feature) before choosing this talent.|10+floor(SlayerTalentLVL/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 166,
+    "record_key": "Slayer Talent ~ Cloying Shades"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

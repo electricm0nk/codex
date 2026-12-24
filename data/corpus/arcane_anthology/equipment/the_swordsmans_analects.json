@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 400.0,
+    "description": "Level 3 Universalist",
+    "key": "The Swordsmans Analects",
+    "name": "The Swordsmans Analects",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "COST",
+        "value": "400"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Preparation Ritual ~ Shielding Weapon"
+      },
+      {
+        "key": "SPROP",
+        "value": "Level 3 Universalist"
+      },
+      {
+        "key": "SPROP",
+        "value": "Spells - 2.force sword, human potential; 1.expeditious construction, identify, magic weapon, mirror strike, protection from evil, unerring weapon"
+      },
+      {
+        "key": "SPROP",
+        "value": "Preparation Ritual - Shielding Weapon"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 23,
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_equip_general.lst",
+    "record_key": "The Swordsmans Analects",
+    "sha256": "75b51f8531c5cb866ca67ecb39448402ada0ca0607a3a7abb67c66a0ea1bcc35"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

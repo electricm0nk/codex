@@ -1,0 +1,67 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 6500.0,
+    "description": "Produces masterwork thieves' tools at will. Armor's enhancement bonus can be added to Disable Device checks.",
+    "key": "Special Ability ~ Locksmith ~ Armor",
+    "name": "Locksmith",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "SKILL",
+          "Disable Device",
+          "-ACCHECK"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Locksmith ~ Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Light"
+      },
+      {
+        "key": "COST",
+        "value": "6500"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,ArmorEnhancement,Armor,Light"
+      },
+      {
+        "key": "SPROP",
+        "value": "Produces masterwork thieves' tools at will. Armor's enhancement bonus can be added to Disable Device checks."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 22,
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_equipmods.lst",
+    "record_key": "Special Ability ~ Locksmith ~ Armor",
+    "sha256": "ad514f5c8003f2ce60b00dd8fb4d102fbaae29a105cda521dcad96e5d40669f6"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

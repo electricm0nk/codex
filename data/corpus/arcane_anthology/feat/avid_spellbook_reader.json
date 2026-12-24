@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Avid Spellbook Reader",
+    "category": "General",
+    "name": "Avid Spellbook Reader",
+    "description": "You gain a +2 bonus on Spellcraft checks to decipher arcane magical writing (such as a single spell in another's spellbook or on a scroll). Additionally, you can gain the boons from up to two preparation rituals at once. You must have access to both preparation rituals while preparing your spells, and must prepare at least three spells or formulae (discounting 0-level spells) from each book. If the rituals are both in the same book, you must prepare at least three spells from the spellbook of 1st level or higher for each preparation ritual from which you benefit. You are skilled at using others' spellbooks.",
+    "prerequisites": [
+      "PREMULT:1,[PREMULT:2,[PRESPELLCAST:MEMORIZE=Y],[PRESPELLCAST:TYPE=Arcane]],[PREABILITY:1,CATEGORY=FEAT,Ritualistic Preparation]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_feats.lst",
+    "sha256": "ff135a19a689fb0a25a2cc47dd491e6c76a94270fad2ceaedec8b60827d8ea73",
+    "line": 7,
+    "record_key": "Avid Spellbook Reader"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

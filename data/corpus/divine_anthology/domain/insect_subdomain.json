@@ -1,0 +1,47 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Insect Subdomain",
+    "name": "Insect Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Insect Subdomain],[PREVARLT:AnimalDomain,1]"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Nature)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Core Domain ~ Insect Subdomain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Insect Subdomain=1|Calm Animals (vermin only)|Insect Subdomain=2|Hold Animal (vermin only)|Insect Subdomain=3|Dominate Animal (vermin only)|Insect Subdomain=4|Giant Vermin|Insect Subdomain=5|Vermin Shape II|Insect Subdomain=6|Antilife Shell|Insect Subdomain=7|Animal Shapes|Insect Subdomain=8|Summon Nature's Ally VIII (1d3 goliath stag beetles - Bestiary 2 44)|Insect Subdomain=9|Shapechange"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_domains.lst",
+    "sha256": "0c242ba51790e129964f4169510f574efbaf738e72c56b4950eea1f18156d23e",
+    "line": 8,
+    "record_key": "Insect Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

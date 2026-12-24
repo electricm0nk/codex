@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 24000.0,
+    "description": null,
+    "key": "Ioun Stone (Crimson Sphere)",
+    "name": "Ioun Stone (Crimson Sphere)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ioun Stone, [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Ioun"
+      },
+      {
+        "key": "COST",
+        "value": "24000"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CrimsonStoneStack|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ioun Stone / Crimson Sphere"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 17,
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_equip_magic_items.lst",
+    "record_key": "Ioun Stone (Crimson Sphere)",
+    "sha256": "f0303bb12970bb5db8b27a2a4822884aa7aef1507c1271d95b949d6332e641fb"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

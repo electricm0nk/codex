@@ -1,0 +1,553 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/DIRTY_TACTICS_TOOLBOX_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "DTT",
+      "key": "Arachnid's Fang",
+      "name": "Arachnid's Fang",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Constrictor's Gauntlets",
+      "name": "Constrictor's Gauntlets",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Doppelganger's Sword",
+      "name": "Doppelganger's Sword",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Nimble Whip",
+      "name": "Nimble Whip",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Shade Bow",
+      "name": "Shade Bow",
+      "category": "ArmsArmor",
+      "cost_gp": 35.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Stirge Dart",
+      "name": "Stirge Dart",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Traitor's Blade",
+      "name": "Traitor's Blade",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Alchemical Candle Wax",
+      "name": "Alchemical Candle Wax",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Alchemical Pheromones (Aggression)",
+      "name": "Alchemical Pheromones (Aggression)",
+      "category": "General",
+      "cost_gp": 1400.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Alchemical Pheromones (Arousal)",
+      "name": "Alchemical Pheromones (Arousal)",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Alchemical Pheromones (Susceptibility)",
+      "name": "Alchemical Pheromones (Susceptibility)",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Angry Jack",
+      "name": "Angry Jack",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Burglar's Torc",
+      "name": "Burglar's Torc",
+      "category": "General",
+      "cost_gp": 2102.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Hollow Caltrops",
+      "name": "Hollow Caltrops",
+      "category": "General",
+      "cost_gp": 451.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Mithralbane Sap",
+      "name": "Mithralbane Sap",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Serrated Caltrops",
+      "name": "Serrated Caltrops",
+      "category": "General",
+      "cost_gp": 451.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Shrapnel Caltrops",
+      "name": "Shrapnel Caltrops",
+      "category": "General",
+      "cost_gp": 401.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Spike Hilt",
+      "name": "Spike Hilt",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Venom Trap",
+      "name": "Venom Trap",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": 10.0,
+      "description": "Type mechanical; Perception DC 15; Disable Device DC 21; Trigger location; Reset manual; Effect Atk +11 melee (2d6+4 plus poison) and half base speed, DC 20 Disable Device, DC 22 Escape Artist, or DC 26 Strength to escape.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Ashes of Unluck",
+      "name": "Ashes of Unluck",
+      "category": "General",
+      "cost_gp": 2400.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Bag of Rust",
+      "name": "Bag of Rust",
+      "category": "General",
+      "cost_gp": 1400.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Burdenstone",
+      "name": "Burdenstone",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Circlet of Petty Discord",
+      "name": "Circlet of Petty Discord",
+      "category": "General",
+      "cost_gp": 84000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Gloves of Pulverizing Disruption",
+      "name": "Gloves of Pulverizing Disruption",
+      "category": "General",
+      "cost_gp": 9400.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Rime-Stride Boots",
+      "name": "Rime-Stride Boots",
+      "category": "General",
+      "cost_gp": 27000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Shadow Jumper's Tunic",
+      "name": "Shadow Jumper's Tunic",
+      "category": "General",
+      "cost_gp": 16200.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Radiant Tattoo",
+      "name": "Radiant Tattoo",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Viper Tattoo",
+      "name": "Viper Tattoo",
+      "category": "General",
+      "cost_gp": 18000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Weapon Tattoo",
+      "name": "Weapon Tattoo",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Poison (Addlemind)",
+      "name": "Poison (Addlemind)",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 0.0,
+      "description": "Ingested; Fort DC 15; Onset 1 minute; Freq 1 min (10); Effect 1d2 Wis damage, -5 penalty on all Knowledge and Perception checks until Wisdom damage is healed; Cure 2 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Poison (Laughing Gas)",
+      "name": "Poison (Laughing Gas)",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 0.5,
+      "description": "Inhaled; Fort DC 12; Onset immediate; Freq 1 rnd (5); Effect uncontrollable laughter and dazed for 1 round; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Poison (Red Tears)",
+      "name": "Poison (Red Tears)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.0,
+      "description": "Injury; Fort DC 15; Freq 1 rnd (10); Effect 1d6 damage (immune to this damage if immune to bleed effects); Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Poison (Snap Will)",
+      "name": "Poison (Snap Will)",
+      "category": "General",
+      "cost_gp": 2500.0,
+      "weight_lbs": 0.0,
+      "description": "Ingested; Fort DC 18; Onset 5 minutes; Freq 1 min (10); Effect -4 penalty on Will saves and Wisdom-based skill checks for 1 minute; Cure 2 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Poison (Whisperwound)",
+      "name": "Poison (Whisperwound)",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 0.0,
+      "description": "Ingested; Fort DC 20; Onset 1 minute; Freq 1 rnd (1); Effect 1d6 Con damage, speaking (even spellcasting) deals 2d6 damage until Con damage is healed; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Adamant ~ Armor",
+      "name": "Adamant",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Once per day grants DR 3/- for 9 rounds as a swift action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Ghost Spike ~ Armor",
+      "name": "Ghost Spike",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Once per day as a standard action, grows +1 ghost touch armor spikes for 10 rounds.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Spellsink ~ Armor",
+      "name": "Spellsink",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Once per day can absorb targeted spell if caster fails DC 14 Will save.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Bewildering ~ Weapon",
+      "name": "Bewildering",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "3/day struck enemy confused 1d6 rounds, Will 17 to end effect.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Dazzling Radiance ~ Melee",
+      "name": "Dazzling Radiance",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "When used with the Dazzling Display feat, creatures within 15 feet are blinded for 2 rounds, dazzled for an additional 1d4 rounds; Fort DC 17 to avoid blindness.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Gory ~ Melee",
+      "name": "Gory",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Deals 1d2 points stackable of bleed damage, Intimidate to demoralize as immediate action with bonus equal to character level.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Sapping ~ Weapon",
+      "name": "Sapping",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Deals an additional 2d6 of nonlethal damage, target becomes fatigued for 5 rounds on a confirmed critical hit.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Bewildering ~ Amulet of Mighty Fists",
+      "name": "Bewildering",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "3/day struck enemy confused 1d6 rounds, Will 17 to end effect.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Dazzling Radiance ~ Amulet of Mighty Fists",
+      "name": "Dazzling Radiance",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "When used with the Dazzling Display feat, creatures within 15 feet are blinded for 2 rounds, dazzled for an additional 1d4 rounds; Fort DC 17 to avoid blindness.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Gory ~ Amulet of Mighty Fists",
+      "name": "Gory",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Deals 1d2 points stackable of bleed damage, Intimidate to demoralize as immediate action with bonus equal to character level.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "ADMNT_ABILITY",
+      "name": "ADMNT_ABILITY",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Once per day grants DR 3/- for 9 rounds as a swift action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "GHOST_SPIKE",
+      "name": "GHOST_SPIKE",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Once per day as a standard action, grows +1 ghost touch armor spikes for 10 rounds.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "SPELLSINK",
+      "name": "SPELLSINK",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Once per day can absorb targeted spell if caster fails DC 14 Will save.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "BEWILDER",
+      "name": "BEWILDER",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "3/day struck enemy confused 1d6 rounds, Will 17 to end effect.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "DAZZL_RAD",
+      "name": "DAZZL_RAD",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "When used with the Dazzling Display feat, creatures within 15 feet are blinded for 2 rounds, dazzled for an additional 1d4 rounds; Fort DC 17 to avoid blindness.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "GORY",
+      "name": "GORY",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Deals 1d2 points stackable of bleed damage, Intimidate to demoralize as immediate action with bonus equal to character level.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "SAPPING",
+      "name": "SAPPING",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Deals an additional 2d6 of nonlethal damage, target becomes fatigued for 5 rounds on a confirmed critical hit.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "BEWILDER_AMF",
+      "name": "BEWILDER_AMF",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "3/day struck enemy confused 1d6 rounds, Will 17 to end effect.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "DAZZL_RAD_AMF",
+      "name": "DAZZL_RAD_AMF",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "When used with the Dazzling Display feat, creatures within 15 feet are blinded for 2 rounds, dazzled for an additional 1d4 rounds; Fort DC 17 to avoid blindness.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DTT",
+      "key": "GORY_AMF",
+      "name": "GORY_AMF",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Deals 1d2 points stackable of bleed damage, Intimidate to demoralize as immediate action with bonus equal to character level.",
+      "name_pi_citation": null
+    }
+  ]
+}

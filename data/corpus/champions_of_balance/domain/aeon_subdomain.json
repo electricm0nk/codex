@@ -1,0 +1,91 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:49Z",
+  "data": {
+    "key": "Aeon Subdomain",
+    "name": "Aeon Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Aeon Subdomain],[PREVARLT:KnowledgeDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Lore Keeper|PREVARGTEQ:DomainKnowledgeAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Void Form|PREVARGTEQ:DomainKnowledgeAbilityTriggerLVL,6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KnowledgeDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainKnowledgeLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainKnowledgeDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainKnowledgeTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainKnowledgeAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KnowledgeDomain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainKnowledgeLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainKnowledgeDC|10+(DomainKnowledgeLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainKnowledgeTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainKnowledgeAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Aeon Subdomain=1|Sanctuary|Aeon Subdomain=2|Detect Thoughts|Aeon Subdomain=3|Speak with Dead|Aeon Subdomain=4|Divination|Aeon Subdomain=5|Telepathic Bond|Aeon Subdomain=6|Planar Binding (Aeons only)|Aeon Subdomain=7|Legend Lore|Aeon Subdomain=8|Discern Location|Aeon Subdomain=9|Foresight"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Knowledge"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_domains.lst",
+    "sha256": "9bd6f3bfc46b9881a378da6850c5b8f63b82ecc2596d3604fef5478f4819f5e4",
+    "line": 12,
+    "record_key": "Aeon Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

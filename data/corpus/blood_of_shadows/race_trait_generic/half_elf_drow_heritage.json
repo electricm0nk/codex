@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Half-Elf ~ Drow Heritage",
+    "name": "Drow Heritage",
+    "description": "Half-elves with this trait count as drow for the purposes of any effect related to race, including prerequisites.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Elf ~ Drow Heritage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Elf Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Drow Heritage],[!PREFACT:1,ABILITIES,HalfElf_ReplaceLanguages=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Half-elves with this trait count as drow for the purposes of any effect related to race, including prerequisites."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the ability to choose any language as a bonus language, instead limiting the character to the bonus languages offered to drow.|!PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Drow Heritage"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Racial Heritage ~ Drow"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Bonus Language ~ Abyssal|Bonus Language ~ Aklo|Bonus Language ~ Aquan|Bonus Language ~ Common|Bonus Language ~ Draconic|Bonus Language ~ Drow Sign Language|Bonus Language ~ Gnome|Bonus Language ~ Goblin"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Elven"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceLanguages|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 50,
+    "record_key": "Half-Elf ~ Drow Heritage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

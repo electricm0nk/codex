@@ -1,0 +1,95 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:37:02Z",
+  "data": {
+    "key": "Judgment Subdomain",
+    "name": "Judgment Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREALIGN",
+        "value": "LG,LE,LN"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Judgment Subdomain],[PREVARLT:LawDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Chastisement|!PREABILITY:1,CATEGORY=Internal,DisableDomainLVL1 (Law)|PREVARGTEQ:DomainLawAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Staff of Order|PREVARGTEQ:DomainLawAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LawDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainLawLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainLawDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainLawTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainLawAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LawDomain|1|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainLawLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainLawDC|10+(DomainLawLVL/2)+WIS|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainLawTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainLawAbilityTriggerLVL|DomainAbilityTriggerLVL|TYPE=Domain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Judgment Subdomain=1|Protection from Chaos|Judgment Subdomain=2|Castigate|Judgment Subdomain=3|Magic Circle Against Chaos|Judgment Subdomain=4|Rebuke|Judgment Subdomain=5|Mark of Justice|Judgment Subdomain=6|Hold Monster|Judgment Subdomain=7|Dictum|Judgment Subdomain=8|Shield of Law|Judgment Subdomain=9|Summon Monster IX (Law Spell Only)"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Law"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_domains.lst",
+    "sha256": "fe06c0e9323defeaf613f068ccf40ff24d8ca3e6b32752ed2ea9d484ff6e6dfb",
+    "line": 11,
+    "record_key": "Judgment Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

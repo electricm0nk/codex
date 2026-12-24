@@ -1,0 +1,1 @@
+{"var":"v6f6e14303f72fa95","label":"Arcanotoxin Intelligence","declared_by":["black_markets:class_feature:arcanotoxin_intelligence_damage"],"contributions":[{"rule_id":"black_markets:class_feature:arcanotoxin_intelligence_damage","expr":{"Const":1},"when":"Always"}],"provenance":{}}

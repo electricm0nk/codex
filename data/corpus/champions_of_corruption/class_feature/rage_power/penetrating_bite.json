@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Rage Power ~ Penetrating Bite",
+    "name": "Penetrating Bite",
+    "class": "Barbarian",
+    "description": "When using the animal fury rage power while raging, the barbarian's bite is able to overcoming damage reduction. At 4th level, her bite is treated as a magic weapon. At 7th level, it is treated as cold iron and silver, and at 10th level, as a chaotic weapon. At 16th level, her bite is treated as an adamantine weapon for the purpose of overcoming damage reduction and bypassing hardness.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rage Power ~ Penetrating Bite"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BarbarianClassFeatures.RagePower.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rage Power ~ Animal Fury"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "RagePowersPrereqLVL,4"
+      },
+      {
+        "key": "DESC",
+        "value": "When using the animal fury rage power while raging, the barbarian's bite is able to overcoming damage reduction. At 4th level, her bite is treated as a magic weapon. At 7th level, it is treated as cold iron and silver, and at 10th level, as a chaotic weapon. At 16th level, her bite is treated as an adamantine weapon for the purpose of overcoming damage reduction and bypassing hardness."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Rage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+    "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+    "line": 68,
+    "record_key": "Rage Power ~ Penetrating Bite"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

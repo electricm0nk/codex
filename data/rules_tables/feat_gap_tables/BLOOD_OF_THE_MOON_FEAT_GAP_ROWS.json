@@ -1,0 +1,109 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/BLOOD_OF_THE_MOON_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Extra Feature",
+      "category": "General",
+      "name": "Extra Feature",
+      "description": null
+    },
+    {
+      "key": "Fast Change",
+      "category": "General",
+      "name": "Fast Change",
+      "description": null
+    },
+    {
+      "key": "Bat Shape",
+      "category": "General",
+      "name": "Bat Shape",
+      "description": null
+    },
+    {
+      "key": "Bloodmarked Flight",
+      "category": "General",
+      "name": "Bloodmarked Flight",
+      "description": null
+    },
+    {
+      "key": "Dire Bat Shape",
+      "category": "General",
+      "name": "Dire Bat Shape",
+      "description": null
+    },
+    {
+      "key": "Bear Hug",
+      "category": "Combat",
+      "name": "Bear Hug",
+      "description": null
+    },
+    {
+      "key": "Beartrap Bite",
+      "category": "Combat",
+      "name": "Beartrap Bite",
+      "description": null
+    },
+    {
+      "key": "Ferocious Loyalty",
+      "category": "Teamwork",
+      "name": "Ferocious Loyalty",
+      "description": null
+    },
+    {
+      "key": "Swarm Scatter",
+      "category": "Teamwork",
+      "name": "Swarm Scatter",
+      "description": null
+    },
+    {
+      "key": "Swarm Strike",
+      "category": "Teamwork",
+      "name": "Swarm Strike",
+      "description": null
+    },
+    {
+      "key": "Motivating Display",
+      "category": "Combat",
+      "name": "Motivating Display",
+      "description": null
+    },
+    {
+      "key": "Surprising Combatant",
+      "category": "Combat",
+      "name": "Surprising Combatant",
+      "description": null
+    },
+    {
+      "key": "Violent Display",
+      "category": "Combat",
+      "name": "Violent Display",
+      "description": null
+    },
+    {
+      "key": "Wolf Savage",
+      "category": "Combat",
+      "name": "Wolf Savage",
+      "description": null
+    },
+    {
+      "key": "Wolf Style",
+      "category": "Combat",
+      "name": "Wolf Style",
+      "description": null
+    },
+    {
+      "key": "Wolf Trip",
+      "category": "Combat",
+      "name": "Wolf Trip",
+      "description": null
+    }
+  ]
+}

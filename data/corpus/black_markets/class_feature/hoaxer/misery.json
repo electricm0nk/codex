@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Hoaxer ~ Misery",
+    "name": "Misery",
+    "class": "Bard",
+    "description": "A hoaxer learns to take joy in the misfortune of others. He gains a +%1 morale bonus on attack rolls and damage rolls against creatures suffering from a curse, hex, or harmful mind-affecting effect, as well as a +%1 morale bonus on Will saving throws against spells from such creatures.|HoaxerMiseryBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hoaxer ~ Misery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Feature.HoaxerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HoaxerMiseryBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "A hoaxer learns to take joy in the misfortune of others. He gains a +%1 morale bonus on attack rolls and damage rolls against creatures suffering from a curse, hex, or harmful mind-affecting effect, as well as a +%1 morale bonus on Will saving throws against spells from such creatures.|HoaxerMiseryBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HoaxerMiseryBonus|1+(BardLVL+1)/6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 61,
+    "record_key": "Hoaxer ~ Misery"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

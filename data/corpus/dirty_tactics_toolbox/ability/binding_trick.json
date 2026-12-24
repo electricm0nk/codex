@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:38:58Z",
+  "data": {
+    "key": "Net Trick ~ Binding Trick",
+    "name": "Binding Trick",
+    "description": "When you succeed at a dirty trick combat maneuver check against a target entangled by a net whose trailing rope you control, the target cannot take an action to remove the condition imposed by the dirty trick until it escapes from or bursts free of the net.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Net Trick ~ Binding Trick"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "When you succeed at a dirty trick combat maneuver check against a target entangled by a net whose trailing rope you control, the target cannot take an action to remove the condition imposed by the dirty trick until it escapes from or bursts free of the net."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities.lst",
+    "sha256": "715bba890b379fc6ed46fb46d333a524c26fd694dd1c8295cbcc5f6ef7f408ed",
+    "line": 30,
+    "record_key": "Net Trick ~ Binding Trick"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

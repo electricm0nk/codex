@@ -185,6 +185,30 @@ const EXPECTED_PER_BOOK: &[(&str, usize)] = &[
     ("DM", 44),
     ("DW", 3),
     ("PFSFG", 68),
+    ("AM", 145),
+    ("ASoL", 0),
+    ("AoE", 29),
+    ("DUNG", 0),
+    ("GTTRK", 6),
+    ("HOTJ", 2),
+    ("PCFG", 31),
+    ("RG", 26),
+    ("SOS", 179),
+    ("AMH", 49),
+    ("ArcA", 17),
+    ("BM", 40),
+    ("BOS", 36),
+    ("BOTE", 13),
+    ("BotM", 21),
+    ("BOTN", 6),
+    ("CAC", 34),
+    ("COB", 11),
+    ("COC", 27),
+    ("COP", 13),
+    ("DA", 4),
+    ("DD", 17),
+    ("DHH", 21),
+    ("DTT", 54),
 ];
 
 #[test]
@@ -197,7 +221,7 @@ fn the_gap_lane_carries_one_row_per_previously_engine_does_not_hold_unit() {
          re-derive the per-book figures from docs/work-inventory.json before changing them"
     );
     assert_eq!(
-        total, 3629,
+        total, 4410,
         "3268 = 3270 - 2 (advanced_class_guide: the two `.FORGET` directive rows dropped, `cargo run --bin gen_equipment_gap_tables` stdout). 3270 = 3269 + 1 (blood_of_the_beast, BOTB: 1 equipment_modifier row, `cargo run --bin gen_equipment_gap_tables` stdout). 3269 = 3261 + 8 (heroes_of_golarion, HEOG: 8 equipment rows, `cargo run --bin gen_equipment_gap_tables` stdout). 3261 = 3248 + 13 (haunted_heroes_handbook, HHH: 13 equipment rows, `cargo run --bin gen_equipment_gap_tables` stdout). 3248 = 3247 + 1 (occult_origins, OO: 1 equipment row, `cargo run --bin gen_equipment_gap_tables` stdout). 3247 = 3204 + 43 (advanced_class_origins, ACO: 37 equipment + 6 equipment_modifier rows, `cargo run --bin gen_equipment_gap_tables` stdout). 3204 = 3189 + 15 (martial_arts_handbook, MAH: 13 equipment + 2 equipment_modifier rows, `cargo run --bin gen_equipment_gap_tables` stdout). 3189 = 3054 + 135 (animal_archive, ANAR: 133 equipment + 2 equipment_modifier rows, `cargo run --bin gen_equipment_gap_tables` stdout). 3054 = 2914 + 140 (monster_hunters_handbook, MHH: 140 rows, `cargo run --bin gen_equipment_gap_tables` stdout). 2914 = 2633 + 281 (technology_guide, TG: 283 rows less the base its `.FORGET` row drops and that `.FORGET` line). 2633 = 2322 + 311 (adventurers_armory, AA). 2322 = 1973 + 349 (the two added Player Companion books: AA2 258 + MTT 91, see \
          EXPECTED_PER_BOOK). 1973 = 1954 + 19 (`decisions.md §27b`: `beginner_box` \
          had no BOOK_INPUT entry at all -- see EXPECTED_PER_BOOK's `BB` entry above). \

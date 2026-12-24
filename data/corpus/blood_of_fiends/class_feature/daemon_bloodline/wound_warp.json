@@ -1,0 +1,117 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Daemon Bloodline ~ Wound Warp",
+    "name": "Wound Warp",
+    "class": "Sorcerer",
+    "description": "You gain the ability to travel across the battlefield by literally erupting from the fatal wounds of deceased creatures. As a standard action",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Daemon Bloodline ~ Wound Warp"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Daemon Bloodline ~ Power LVL 15.Sorcerer Bloodline Power.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Daemon"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Daemon_BloodlineProgressionLVL,15"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Daemon_BloodlinePower15LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_DaemonWoundWarp_Times|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_DaemonWoundWarp_Range|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_DaemonWoundWarp_DC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain the ability to travel across the battlefield by literally erupting from the fatal wounds of deceased creatures. As a standard action"
+      },
+      {
+        "key": "DESC",
+        "value": "once per day,|PREVAREQ:Sorcerer_DaemonWoundWarp_Times,1"
+      },
+      {
+        "key": "DESC",
+        "value": "twice per day,|PREVAREQ:Sorcerer_DaemonWoundWarp_Times,2"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 times per day,|Sorcerer_DaemonWoundWarp_Times|PREVARGTEQ:Sorcerer_DaemonWoundWarp_Times,3"
+      },
+      {
+        "key": "DESC",
+        "value": "you can teleport to an unoccupied square adjacent to any dead creature within %1 feet. Any creatures adjacent to the square you teleport to take 4d6 points of acid damage as you burst into being and shower them with acidic bile. Creatures that make successful Reflex saves (DC %2) take half damage. This ability otherwise functions like dimension door.|Sorcerer_DaemonWoundWarp_Range|Sorcerer_DaemonWoundWarp_DC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_DaemonWoundWarp_Times|floor((Sorcerer_Daemon_BloodlinePower15LVL-10)/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_DaemonWoundWarp_Range|Sorcerer_Daemon_BloodlinePower15LVL*10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_DaemonWoundWarp_DC|10+(Sorcerer_Daemon_BloodlinePower15LVL/2)+Sorcerer_Spells_StatBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|%1/day (4d6 acid, DC %2, %3 feet)|Sorcerer_DaemonWoundWarp_Times|Sorcerer_DaemonWoundWarp_DC|Sorcerer_DaemonWoundWarp_Range"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_DaemonWoundWarp_Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|DaemonBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_class.lst",
+    "sha256": "94984de2f3c368542b812a91e69c55b738a1c41f7856dfebd02c8a95abd09c26",
+    "line": 67,
+    "record_key": "Daemon Bloodline ~ Wound Warp"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

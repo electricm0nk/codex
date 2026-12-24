@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Shadow Mystery ~ Stealth Mastery",
+    "name": "Stealth Mastery",
+    "class": "Oracle",
+    "description": "You gain Skill Focus with the Stealth skill.|PRECLASS:1,Oracle=8 You also gain Signature Skill (see Pathfinder Unchained) with the Stealth skill, even if you don't meet the feat's prerequisites.|PRECLASS:1,Oracle=16 You gain the hide in plain sight class feature. You can use the Stealth skill even while being observed. As long as you are within 10 feet of an area of dim light, you can hide yourself from view in the open without anything to actually hide behind. You cannot, however, hide in your own shadow.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadow Mystery ~ Stealth Mastery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialAttack.OracleRevelation.ShadowRevelation.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain Skill Focus with the Stealth skill.|PRECLASS:1,Oracle=8"
+      },
+      {
+        "key": "DESC",
+        "value": " You also gain Signature Skill (see Pathfinder Unchained) with the Stealth skill, even if you don't meet the feat's prerequisites.|PRECLASS:1,Oracle=16"
+      },
+      {
+        "key": "DESC",
+        "value": " You gain the hide in plain sight class feature. You can use the Stealth skill even while being observed. As long as you are within 10 feet of an area of dim light, you can hide yourself from view in the open without anything to actually hide behind. You cannot, however, hide in your own shadow."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Skill Focus(Stealth)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Skill unlock ~ Stealth"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 98,
+    "record_key": "Shadow Mystery ~ Stealth Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

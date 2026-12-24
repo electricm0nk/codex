@@ -1,0 +1,47 @@
+[
+  {
+    "key": "Yojimbo ~ Armor Expertise",
+    "class": "Samurai",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+      "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+      "line": 69
+    }
+  },
+  {
+    "key": "Yojimbo ~ Intercept",
+    "class": "Samurai",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+      "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+      "line": 69
+    }
+  },
+  {
+    "key": "Yojimbo ~ Resolute Defense",
+    "class": "Samurai",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+      "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+      "line": 69
+    }
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures"
+    ],
+    "key": "Pathfinder Delver ~ Thrilling Escape",
+    "name": "Thrilling Escape",
+    "class": "Pathfinder Delver",
+    "description": "You can attempt to delay a trap immediately after triggering it. You make a Disable Device check as an immediate action against the trap's Disable Device DC; if you are successful, the trap's activation is delayed until the end of your next turn. You can attempt this check even if the trap was triggered by a failed Disable Device check, or if it is not your turn. You can do this %1/day.|PaDEscapeTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Delver ~ Thrilling Escape"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PaDEscapeTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can attempt to delay a trap immediately after triggering it. You make a Disable Device check as an immediate action against the trap's Disable Device DC; if you are successful, the trap's activation is delayed until the end of your next turn. You can attempt this check even if the trap was triggered by a failed Disable Device check, or if it is not your turn. You can do this %1/day.|PaDEscapeTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities_class.lst",
+    "sha256": "d90675e84213530db91416393815972a2a7aa60969584556b43add8202431fcc",
+    "line": 9,
+    "record_key": "Pathfinder Delver ~ Thrilling Escape"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Slayer Talent ~ Greater Gloom Magic",
+    "name": "Greater Gloom Magic",
+    "class": "Slayer",
+    "description": "A slayer with this talent gains the ability to cast deeper darkness once each day as a spell-like ability. The darkness created by this ability does not impair the slayer's vision. The caster level for this ability is equal to the slayer's level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slayer Talent ~ Greater Gloom Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpecialQuality.SpellLike.SlayerTalent"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Rogue Talent ~ Minor Magic,Slayer Talent ~ Greater Gloom Magic"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=13"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=SlayerTalentLVL|Deeper Darkness"
+      },
+      {
+        "key": "DESC",
+        "value": "A slayer with this talent gains the ability to cast deeper darkness once each day as a spell-like ability. The darkness created by this ability does not impair the slayer's vision. The caster level for this ability is equal to the slayer's level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 172,
+    "record_key": "Slayer Talent ~ Greater Gloom Magic"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Augur ~ Predictive Strike",
+    "name": "Predictive Strike",
+    "class": "Skald",
+    "description": "The augur accurately divines the possible movements of his enemies in combat. Once|!PRECLASS:1,Skald=11 Twice|PRECLASS:1,Skald=11|!PRECLASS:1,Skald=17 Three times|PRECLASS:1,Skald=17 per day as a free action, he can declare one of his melee attacks to be a predictive strike. Against the augur's attack, the target is flat-footed and gains no benefits from concealment or cover. Attacks from other creatures are treated normally. The target still benefits from total concealment and total cover normally.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Augur ~ Predictive Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Skald Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The augur accurately divines the possible movements of his enemies in combat."
+      },
+      {
+        "key": "DESC",
+        "value": "Once|!PRECLASS:1,Skald=11"
+      },
+      {
+        "key": "DESC",
+        "value": "Twice|PRECLASS:1,Skald=11|!PRECLASS:1,Skald=17"
+      },
+      {
+        "key": "DESC",
+        "value": "Three times|PRECLASS:1,Skald=17"
+      },
+      {
+        "key": "DESC",
+        "value": "per day as a free action, he can declare one of his melee attacks to be a predictive strike. Against the augur's attack, the target is flat-footed and gains no benefits from concealment or cover. Attacks from other creatures are treated normally. The target still benefits from total concealment and total cover normally."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 30,
+    "record_key": "Augur ~ Predictive Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

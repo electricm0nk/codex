@@ -1,0 +1,47 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Hubris Subdomain (Nobility)",
+    "name": "Hubris Subdomain (Nobility)",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "2,[PREMULT:1,[PREDOMAIN:1,Hubris Subdomain (Nobility)],[PREVARLT:NobilityDomain,1]],[!PREDOMAIN:1,Hubris Subdomain (Glory)]"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Intimidate"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Core Domain ~ Hubris Subdomain (Nobility)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Hubris Subdomain (Nobility)=1|Divine Favor|Hubris Subdomain (Nobility)=2|Enthrall|Hubris Subdomain (Nobility)=3|Magic Vestment|Hubris Subdomain (Nobility)=4|Discern Lies|Hubris Subdomain (Nobility)=5|Command (Greater)|Hubris Subdomain (Nobility)=6|Geas/Quest|Hubris Subdomain (Nobility)=7|Repulsion|Hubris Subdomain (Nobility)=8|Demand|Hubris Subdomain (Nobility)=9|Storm of Vengeance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/support/da_domains_ui.lst",
+    "sha256": "6a72a59d1005f377063391204e8594c73cc7a21e6f08f80feaf76f54b62a9084",
+    "line": 6,
+    "record_key": "Hubris Subdomain (Nobility)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

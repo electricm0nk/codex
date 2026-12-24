@@ -814,9 +814,9 @@
         "reason": null
       },
       "casterLevel": {
-        "status": "notACaster",
-        "value": null,
-        "source": "`rogue` at level 1 declares no SpellType and holds no rule naming a caster level"
+        "status": "caster",
+        "value": 1,
+        "source": "core_rulebook:class:rogue#bonus4"
       },
       "classSkills": {
         "status": "known",
@@ -873,9 +873,9 @@
         "reason": null
       },
       "casterLevel": {
-        "status": "notACaster",
-        "value": null,
-        "source": "`rogue` at level 7 declares no SpellType and holds no rule naming a caster level"
+        "status": "caster",
+        "value": 7,
+        "source": "core_rulebook:class:rogue#bonus4"
       },
       "classSkills": {
         "status": "known",
@@ -2540,9 +2540,9 @@
         "reason": null
       },
       "casterLevel": {
-        "status": "notACaster",
-        "value": null,
-        "source": "`unchained_rogue` at level 1 declares no SpellType and holds no rule naming a caster level"
+        "status": "caster",
+        "value": 1,
+        "source": "core_rulebook:class:rogue#bonus4"
       },
       "classSkills": {
         "status": "known",
@@ -2599,9 +2599,9 @@
         "reason": null
       },
       "casterLevel": {
-        "status": "notACaster",
-        "value": null,
-        "source": "`unchained_rogue` at level 7 declares no SpellType and holds no rule naming a caster level"
+        "status": "caster",
+        "value": 7,
+        "source": "core_rulebook:class:rogue#bonus4"
       },
       "classSkills": {
         "status": "known",

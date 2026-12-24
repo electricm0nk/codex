@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:38:58Z",
+  "data": {
+    "key": "Boot Trick ~ Sharp Veer",
+    "name": "Sharp Veer",
+    "description": "Whenever you use the charge or run action, you can make one 90-degree turn during your movement. You must move at least 10 feet in a straight line after this turn if you are charging.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Boot Trick ~ Sharp Veer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you use the charge or run action, you can make one 90-degree turn during your movement. You must move at least 10 feet in a straight line after this turn if you are charging."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities.lst",
+    "sha256": "715bba890b379fc6ed46fb46d333a524c26fd694dd1c8295cbcc5f6ef7f408ed",
+    "line": 21,
+    "record_key": "Boot Trick ~ Sharp Veer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

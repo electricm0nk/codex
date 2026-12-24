@@ -402,7 +402,8 @@ pub fn row_for_head(head: &str, value: &str) -> Option<&'static Row> {
         "NAMEOPT" | "ITYPE" | "REPLACES" | "FORMATCAT" | "ASSIGNTOALL" => {
             "NAMEOPT / ITYPE / REPLACES / FORMATCAT / ASSIGNTOALL"
         }
-        "REGION" | "REMOVABLE" | "VARIANTS" | "INFO" | "EXCLUSIVE" | "ALLOWBASECLASS" | "EXCLASS"
+        // SUBREGION (a regional template's sub-region, guide_to_the_river_kingdoms) reads under the REGION row.
+        "REGION" | "SUBREGION" | "REMOVABLE" | "VARIANTS" | "INFO" | "EXCLUSIVE" | "ALLOWBASECLASS" | "EXCLASS"
         | "WEAPONBONUS" | "ACHECK" | "CHANGEPROF" | "ADDSPELLLEVEL" => {
             "REGION / REMOVABLE / VARIANTS / INFO / EXCLUSIVE / ALLOWBASECLASS / EXCLASS / WEAPONBONUS / ACHECK / CHANGEPROF / ADDSPELLLEVEL"
         }

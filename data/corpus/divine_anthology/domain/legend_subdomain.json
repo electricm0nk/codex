@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Legend Subdomain",
+    "name": "Legend Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Legend Subdomain],[PREVARLT:GloryDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Core Domain ~ Legend Subdomain"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Hero's Fortune|PREVAREQ:Heroic,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Marked for Glory|PREVARLT:Heroic,1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Legend Subdomain=1|Shield of Faith|Legend Subdomain=2|Aid|Legend Subdomain=3|Contagious Zeal|Legend Subdomain=4|Righteous Vigor|Legend Subdomain=5|Righteous Might|Legend Subdomain=6|Unshakable Zeal|Legend Subdomain=7|Holy Sword|Legend Subdomain=8|Holy Aura|Legend Subdomain=9|Gate|PREALIGN:LG,NG,CG,LN,TN,CN"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Legend Subdomain=1|Shield of Faith|Legend Subdomain=2|Aid|Legend Subdomain=3|Contagious Zeal|Legend Subdomain=4|Righteous Vigor|Legend Subdomain=5|Righteous Might|Legend Subdomain=6|Unshakable Zeal|Legend Subdomain=7|Unholy Sword|Legend Subdomain=8|Unholy Aura|Legend Subdomain=9|Gate|PREALIGN:LE,NE,CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/support/da_domains_oa_ma.lst",
+    "sha256": "a08e797ad089287c11ae79161155dee589f8ecc64a9c7a5472db9d9fbffc54a0",
+    "line": 5,
+    "record_key": "Legend Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

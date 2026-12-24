@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Domain Power ~ Refreshing Rain",
+    "name": "Refreshing Rain",
+    "class": "Domain Power",
+    "classes": [
+      "Cleric",
+      "Inquisitor",
+      "Paladin"
+    ],
+    "description": "As a standard action, you can call a brief shower of rain in a 30-foot radius. Creatures in the area are healed of %1 nonlethal damage and are no longer exhausted, fatigued, nauseated, or sickened. You can use this ability %2 time per day.|DomainWeatherLVL*2|(DomainWeatherLVL-4)/4",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Refreshing Rain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.DomainPower"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can call a brief shower of rain in a 30-foot radius. Creatures in the area are healed of %1 nonlethal damage and are no longer exhausted, fatigued, nauseated, or sickened. You can use this ability %2 time per day.|DomainWeatherLVL*2|(DomainWeatherLVL-4)/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities_class.lst",
+    "sha256": "36f4c7dd53c5704a832b2aaf3356908e42c6928febc7370ca5deab5b877696d2",
+    "line": 65,
+    "record_key": "Domain Power ~ Refreshing Rain"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

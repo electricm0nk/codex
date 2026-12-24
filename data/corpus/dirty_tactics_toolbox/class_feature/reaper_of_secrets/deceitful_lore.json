@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Reaper of Secrets ~ Deceitful Lore",
+    "name": "Deceitful Lore",
+    "class": "Inquisitor",
+    "description": "A reaper of secrets adds her Wisdom modifier on Bluff and Disguise skill checks in addition to her Charisma modifier.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Reaper of Secrets ~ Deceitful Lore"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A reaper of secrets adds her Wisdom modifier on Bluff and Disguise skill checks in addition to her Charisma modifier."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Disguise|WIS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+    "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+    "line": 113,
+    "record_key": "Reaper of Secrets ~ Deceitful Lore"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

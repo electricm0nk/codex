@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Sword Binder ~ Arcane Bond",
+    "name": "Arcane Bond",
+    "class": "Sword Binder",
+    "description": "A sword binder must choose a sword as his bonded item. He gains proficiency with it. This alters arcane bond.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sword Binder ~ Arcane Bond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.WizardClassFeatures.SpecialQuality.WizardArcaneBond"
+      },
+      {
+        "key": "DESC",
+        "value": "A sword binder must choose a sword as his bonded item. He gains proficiency with it. This alters arcane bond."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Arcane Bond Sword Binder Selection|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 101,
+    "record_key": "Sword Binder ~ Arcane Bond"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

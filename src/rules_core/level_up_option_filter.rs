@@ -323,7 +323,12 @@ fn describe_weapon_set(label: &str, members: &[String]) -> String {
 /// (this crate cannot read the corpus -- SD-36 Epic A's wall) re-derives the measurement above
 /// from a fresh in-process conversion, so a future selector addition cannot reopen this without
 /// a test failure naming the new family.
+///
+/// A fourth family arrived with the book lane batches (arcane_anthology's `Martial.Light`, the
+/// 23-member set every other book tags `Light.Martial`): the same two segments in the other order,
+/// so the label is read in the order the other books use before the split.
 fn pretty_weapon_set_label(label: &str) -> String {
+    let label = if label == "Martial.Light" { "Light.Martial" } else { label };
     label
         .split('.')
         .map(|segment| {
@@ -931,6 +936,14 @@ mod tests {
     #[test]
     fn describe_prof_prints_a_dotted_weapon_set_label_as_words() {
         let words = describe_prof(&ProfRef::WeaponSet { label: "Light.Martial".to_owned(), members: vec!["Dagger".to_owned()] });
+
+        assert_eq!(words, "light martial weapons");
+    }
+
+    /// The fourth multi-label family: arcane_anthology's `Martial.Light` prints as every other book's `Light.Martial`.
+    #[test]
+    fn describe_prof_prints_the_reversed_light_martial_label_as_the_other_books_do() {
+        let words = describe_prof(&ProfRef::WeaponSet { label: "Martial.Light".to_owned(), members: vec!["Dagger".to_owned()] });
 
         assert_eq!(words, "light martial weapons");
     }

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Ward Speaker ~ Jinushigami",
+    "name": "Jinushigami",
+    "class": "Ward Speaker",
+    "description": "The ward speaker (and his mount, if he has one) gains a %1-foot enhancement bonus to base speed.|JinushigamiSpeed",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ward Speaker ~ Jinushigami"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WardSpeakerKami.SpecialQuality.Extraordinary.SpellLike"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PREABILITY:1,CATEGORY=Archetype,Samurai Archetype ~ Ward Speaker],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.WardSpeakerKami]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "JinushigamiSpeed|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The ward speaker (and his mount, if he has one) gains a %1-foot enhancement bonus to base speed.|JinushigamiSpeed"
+      },
+      {
+        "key": "DESC",
+        "value": " Once per day, he can dismiss this fortune as an immediate action to cast earthquake as a spell-like ability at caster level %1.|SamuraiLvl|PREVARGTEQ:SamuraiLvl,17"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|JinushigamiSpeed"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|JinushigamiSpeed|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|JinushigamiSpeed|10|PREVARGTEQ:SamuraiLvl,9"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 194,
+    "record_key": "Ward Speaker ~ Jinushigami"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

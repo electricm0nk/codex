@@ -407,6 +407,111 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "pathfinder_society_field_guide",
         files: &["pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_feats.lst"],
     },
+    BookInput {
+        rule_set: RuleSetId::FactionGuide,
+        slug: "faction_guide",
+        files: &["pathfinder/paizo/campaign_setting/faction_guide/pcfg_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::GuideToTheRiverKingdoms,
+        slug: "guide_to_the_river_kingdoms",
+        files: &["pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/gttrk_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::RivalGuide,
+        slug: "rival_guide",
+        files: &["pathfinder/paizo/campaign_setting/rival_guide/rg_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::SeekersOfSecrets,
+        slug: "seekers_of_secrets",
+        files: &["pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::AgentsOfEvil,
+        slug: "agents_of_evil",
+        files: &["pathfinder/paizo/player_companion/agents_of_evil/aoe_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::AlchemyManual,
+        slug: "alchemy_manual",
+        files: &["pathfinder/paizo/player_companion/alchemy_manual/am_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::ArcaneAnthology,
+        slug: "arcane_anthology",
+        files: &["pathfinder/paizo/player_companion/arcane_anthology/arca_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::ArmorMastersHandbook,
+        slug: "armor_masters_handbook",
+        files: &["pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::BlackMarkets,
+        slug: "black_markets",
+        files: &["pathfinder/paizo/player_companion/black_markets/bm_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::BloodOfAngels,
+        slug: "blood_of_angels",
+        files: &["pathfinder/paizo/player_companion/blood_of_angels/boa_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::BloodOfFiends,
+        slug: "blood_of_fiends",
+        files: &["pathfinder/paizo/player_companion/blood_of_fiends/bof_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::BloodOfShadows,
+        slug: "blood_of_shadows",
+        files: &["pathfinder/paizo/player_companion/blood_of_shadows/bos_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::BloodOfTheElements,
+        slug: "blood_of_the_elements",
+        files: &["pathfinder/paizo/player_companion/blood_of_the_elements/bote_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::BloodOfTheMoon,
+        slug: "blood_of_the_moon",
+        files: &["pathfinder/paizo/player_companion/blood_of_the_moon/botm_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::BloodOfTheNight,
+        slug: "blood_of_the_night",
+        files: &["pathfinder/paizo/player_companion/blood_of_the_night/botn_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::ChampionsOfBalance,
+        slug: "champions_of_balance",
+        files: &["pathfinder/paizo/player_companion/champions_of_balance/cob_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::ChampionsOfCorruption,
+        slug: "champions_of_corruption",
+        files: &["pathfinder/paizo/player_companion/champions_of_corruption/coc_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::CohortsAndCompanions,
+        slug: "cohorts_and_companions",
+        files: &["pathfinder/paizo/player_companion/cohorts_and_companions/cac_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::DemonHuntersHandbook,
+        slug: "demon_hunters_handbook",
+        files: &["pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::DirtyTacticsToolbox,
+        slug: "dirty_tactics_toolbox",
+        files: &["pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::DisciplesDoctrine,
+        slug: "disciples_doctrine",
+        files: &["pathfinder/paizo/player_companion/disciples_doctrine/dd_feats.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

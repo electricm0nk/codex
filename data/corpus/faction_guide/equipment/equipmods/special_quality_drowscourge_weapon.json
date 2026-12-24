@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "Against driders, creatures of drow subtype, the weapon's enhancement bonus is +1 better. The bearer is able to detect drow 1/day and gain darkvision (as the spell) 1/day.",
+    "key": "Special Quality ~ Drowscourge ~ Weapon",
+    "name": "Drowscourge",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Quality ~ Drowscourge ~ Weapon"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,WeaponEnhancement,Weapon"
+      },
+      {
+        "key": "SPROP",
+        "value": "Against driders, creatures of drow subtype, the weapon's enhancement bonus is +1 better. The bearer is able to detect drow 1/day and gain darkvision (as the spell) 1/day."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 19,
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_equipmods.lst",
+    "record_key": "Special Quality ~ Drowscourge ~ Weapon",
+    "sha256": "9561efbf97c4c24bce988dbce2bd0bc8005843880164082c111764aa8c68692e"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

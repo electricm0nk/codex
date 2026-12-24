@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:33:02Z",
+  "data": {
+    "key": "Boon Companion ~ Cavalier Mount",
+    "name": "Cavalier Mount",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Boon Companion ~ Cavalier Mount"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "BoonCompanionSelection"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGT:CavalierMountLVL,0],[PREABILITY:1,CATEGORY=Special Ability,TYPE.Cavalier Mount]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CavalierMountLVL|BoonCompanionBonus_CavalierMount|TYPE=NoStack|PREVARGTEQ:CavalierMountLVL,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities.lst",
+    "sha256": "21338f2b486b931ebd0dedb895a673792152feac04ccf000a6d5ed3d9e4178d1",
+    "line": 31,
+    "record_key": "Boon Companion ~ Cavalier Mount"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

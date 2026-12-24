@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Witch Patron ~ Peace",
+    "name": "Peace Patron",
+    "class": "Witch Patron",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Patron ~ Peace"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchPatron.SpecialQuality"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,NG,CG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=1|Sanctuary|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,2],[PREVAREQ:Witch_CF_PatronSpell2,0]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=2|Calm Emotions|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,4],[PREVAREQ:Witch_CF_PatronSpell4,0]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=3|Wind Wall|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,6],[PREVAREQ:Witch_CF_PatronSpell6,0]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=4|Dismissal|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,8],[PREVAREQ:Witch_CF_PatronSpell8,0]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=5|Serenity|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,10],[PREVAREQ:Witch_CF_PatronSpell10,0]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=6|Word of Recall|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,12],[PREVAREQ:Witch_CF_PatronSpell12,0]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=7|Forcecage|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,14],[PREVAREQ:Witch_CF_PatronSpell14,0]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=8|Euphoric Tranquility|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,16],[PREVAREQ:Witch_CF_PatronSpell16,0]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=9|Antipathy|PREMULT:2,[PREVARGTEQ:WitchPatronLVL,18],[PREVAREQ:Witch_CF_PatronSpell18,0]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_abilities_class.lst",
+    "sha256": "d0b571d6765b2455ccd038a6096114b9c926d10d58f9d43c8c1acd60aeb7b212",
+    "line": 69,
+    "record_key": "Witch Patron ~ Peace"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

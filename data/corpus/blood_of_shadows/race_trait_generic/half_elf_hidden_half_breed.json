@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Half-Elf ~ Hidden Half-Breed",
+    "name": "Hidden Half-Breed",
+    "description": "In benign communities, half-elves endure assumptions and bigotry based on ignorance and suspicion. In drow society, public knowledge of one's mixed ancestry can mean a cruel death. Half-elves with this trait gain a +2 bonus on Bluff and Disguise checks to pass as full-blooded drow, elves, or humans.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Elf ~ Hidden Half-Breed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Elf Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Hidden Half-Breed],[!PREFACT:1,ABILITIES,HalfElf_ReplaceLanguages=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "In benign communities, half-elves endure assumptions and bigotry based on ignorance and suspicion. In drow society, public knowledge of one's mixed ancestry can mean a cruel death. Half-elves with this trait gain a +2 bonus on Bluff and Disguise checks to pass as full-blooded drow, elves, or humans."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the ability to choose any language as a bonus language, instead limiting the character to the bonus languages offered to drow.|!PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Hidden Half-Breed"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Bonus Language ~ Abyssal|Bonus Language ~ Aklo|Bonus Language ~ Aquan|Bonus Language ~ Common|Bonus Language ~ Draconic|Bonus Language ~ Drow Sign Language|Bonus Language ~ Gnome|Bonus Language ~ Goblin"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Elven"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Bluff=to pass as full-blooded drow, elf, or human,Disguise=to pass as full-blooded drow, elf, or human|2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceLanguages|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 52,
+    "record_key": "Half-Elf ~ Hidden Half-Breed"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

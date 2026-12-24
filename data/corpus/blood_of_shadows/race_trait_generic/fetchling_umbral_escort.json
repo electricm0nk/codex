@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Fetchling ~ Umbral Escort",
+    "name": "Umbral Escort",
+    "description": "Some fetchlings descend from talented planar travelers who dwelled in the dark places between worlds and could conduct others across the planes. A fetchling with this racial trait loses the disguise self spell-like ability, but his shadow walk and plane shift spell-like abilities need not affect himself only.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fetchling ~ Umbral Escort"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Fetchling Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Fetchling ~ Umbral Escort],[!PREFACT:1,ABILITIES,Fetchling_ReplaceLowLightVision=True,Fetchling_ReplaceSpellLikeAbilities=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Some fetchlings descend from talented planar travelers who dwelled in the dark places between worlds and could conduct others across the planes. A fetchling with this racial trait loses the disguise self spell-like ability, but his shadow walk and plane shift spell-like abilities need not affect himself only."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the low-light vision racial trait and modifies the spell-like abilities racial trait.|!PREABILITY:1,CATEGORY=Special Ability,Fetchling ~ Umbral Escort"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fetchling Racial Trait|AUTOMATIC|Umbral Escort ~ Spell-Like Abilities"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "FACT",
+        "value": "Fetchling_ReplaceLowLightVision|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Fetchling_ReplaceSpellLikeAbilities|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 33,
+    "record_key": "Fetchling ~ Umbral Escort"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

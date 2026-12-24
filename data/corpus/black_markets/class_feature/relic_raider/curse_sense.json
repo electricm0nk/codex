@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Relic Raider ~ Curse Sense",
+    "name": "Curse Sense",
+    "class": "Rogue",
+    "description": "A relic raider adds +%1 on Perception checks to notice haunts and on Spellcraft checks to identify cursed items (using detect magic or similar effects). In addition, the relic raider gains a +%2 bonus on saving throws against curses and haunts and a +%2 dodge bonus to AC against attacks by haunts.|RogueLVL/2|RelicRaiderCurseSense",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Relic Raider ~ Curse Sense"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rogue Class Feature.RelicRaiderClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RelicRaiderCurseSense|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "DESC",
+        "value": "A relic raider adds +%1 on Perception checks to notice haunts and on Spellcraft checks to identify cursed items (using detect magic or similar effects). In addition, the relic raider gains a +%2 bonus on saving throws against curses and haunts and a +%2 dodge bonus to AC against attacks by haunts.|RogueLVL/2|RelicRaiderCurseSense"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RelicRaiderCurseSense|min(6,RogueLVL/3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Perception=Notice haunt|RogueLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Spellcraft=Identify cursed item|RogueLVL/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 100,
+    "record_key": "Relic Raider ~ Curse Sense"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

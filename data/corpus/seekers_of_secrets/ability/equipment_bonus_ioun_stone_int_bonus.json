@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:33:02Z",
+  "data": {
+    "key": "Equipment Bonus ~ Ioun Stone INT Bonus",
+    "name": "Equipment Bonus ~ Ioun Stone INT Bonus",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "NonDisplayed.StackingBonus.Ioun Stone INT Enhancement Bonus.Equipment"
+      },
+      {
+        "key": "DEFINE",
+        "value": "IounStoneINTBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "IounStoneINTResonantBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|min(6,IounStoneINTBonus)+IounStoneINTResonantBonus|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities.lst",
+    "sha256": "21338f2b486b931ebd0dedb895a673792152feac04ccf000a6d5ed3d9e4178d1",
+    "line": 425,
+    "record_key": "Equipment Bonus ~ Ioun Stone INT Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 20.0,
+    "description": null,
+    "key": "Adventurer's Sash",
+    "name": "Adventurer's Sash",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Sash, Adventurer's"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.General.Container.Resizable"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|ANY"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      }
+    ],
+    "weight_lbs": 3.0
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_equip_general.lst",
+    "record_key": "Adventurer's Sash",
+    "sha256": "6e5a69dc733a4c63ca5bf59948d85649119b6c912d055f4ca7fce57f7991965a"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

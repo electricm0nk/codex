@@ -356,7 +356,11 @@ fn admitted_sets(tags: &[String]) -> Vec<Vec<String>> {
 /// `-1` line of `fighter_bonus_feats` repeats too. The offer's own id names the line, not the grant.
 pub(crate) fn repeats_the_line(rule: &SheetRule, earlier: &SheetRule) -> bool {
     let offered = |r: &SheetRule| r.offers.as_ref().map(|offer| (offer.count.clone(), offer.from.clone()));
-    split_rule_id(&rule.id) == split_rule_id(&earlier.id)
+    let (book, kind, slug) = split_rule_id(&rule.id);
+    let (earlier_book, earlier_kind, earlier_slug) = split_rule_id(&earlier.id);
+    // A record every character holds is one PCGen object (`Default`) that each book `.MOD`s: the book does not name it.
+    let same_record = (kind, slug) == (earlier_kind, earlier_slug) && (book == earlier_book || (rule.always_held && earlier.always_held));
+    same_record
         && rule.target == earlier.target
         && rule.value == earlier.value
         && rule.applies == earlier.applies
@@ -882,6 +886,16 @@ mod tests {
         // A line of another record, with another gate, is not a repeat either.
         let fighter = |n: u8| package().rule(&format!("core_rulebook:class_feature:fighter_bonus_feats#bonus{n}")).unwrap();
         assert!(!repeats_the_line(fighter(11), other_record), "another level's gate");
+    }
+
+    /// Two books `.MOD` the one PCGen object `Default` with the same line (`iswg_abilities.lst:6`,
+    /// `gttrk_abilities.lst:6`: `BONUS:ABILITYPOOL|Region of Origin|1|TYPE=Background`): one region of origin, not two.
+    #[test]
+    fn feat_budget_an_always_held_line_two_books_modify_repeats_and_counts_once() {
+        let world = package().rule("inner_sea_world_guide:ability:default").unwrap();
+        let river = package().rule("guide_to_the_river_kingdoms:ability:default").unwrap();
+        assert!(repeats_the_line(river, world));
+        assert!(repeats_the_line(world, river));
     }
 
     #[test]

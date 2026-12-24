@@ -1,0 +1,1 @@
+{"var":"v88eedd6496b353be","label":"Arcanotoxin Damage Die","declared_by":["black_markets:class_feature:arcanotoxin_damage_die"],"contributions":[{"rule_id":"black_markets:class_feature:arcanotoxin_damage_die","expr":{"Const":2},"when":"Always"}],"provenance":{}}

@@ -207,6 +207,23 @@ pub const BOOK_PRIMARY_FILES: &[(&str, &str, &str)] = &[
     ("city_of_strangers", "pathfinder/paizo/campaign_setting/city_of_strangers", "cos_abilities_class.lst"),
     ("dark_markets", "pathfinder/paizo/campaign_setting/dark_markets", "dm_abilities_class.lst"),
     ("pathfinder_society_field_guide", "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide", "pfsfg_abilities_class.lst"),
+    ("seekers_of_secrets", "pathfinder/paizo/campaign_setting/seekers_of_secrets", "sos_abilities_class.lst"),
+    ("agents_of_evil", "pathfinder/paizo/player_companion/agents_of_evil", "aoe_abilities_class.lst"),
+    ("alchemy_manual", "pathfinder/paizo/player_companion/alchemy_manual", "am_abilities_class.lst"),
+    ("arcane_anthology", "pathfinder/paizo/player_companion/arcane_anthology", "arca_abilities_class.lst"),
+    ("armor_masters_handbook", "pathfinder/paizo/player_companion/armor_masters_handbook", "amh_abilities_class.lst"),
+    ("black_markets", "pathfinder/paizo/player_companion/black_markets", "bm_abilities_class.lst"),
+    ("blood_of_fiends", "pathfinder/paizo/player_companion/blood_of_fiends", "bof_abilities_class.lst"),
+    ("blood_of_shadows", "pathfinder/paizo/player_companion/blood_of_shadows", "bos_abilities_class.lst"),
+    ("blood_of_the_elements", "pathfinder/paizo/player_companion/blood_of_the_elements", "bote_abilities_class.lst"),
+    ("blood_of_the_moon", "pathfinder/paizo/player_companion/blood_of_the_moon", "botm_abilities_class.lst"),
+    ("champions_of_balance", "pathfinder/paizo/player_companion/champions_of_balance", "cob_abilities_class.lst"),
+    ("champions_of_corruption", "pathfinder/paizo/player_companion/champions_of_corruption", "coc_abilities_class.lst"),
+    ("champions_of_purity", "pathfinder/paizo/player_companion/champions_of_purity", "cop_abilities_class.lst"),
+    ("cohorts_and_companions", "pathfinder/paizo/player_companion/cohorts_and_companions", "cac_abilities_class.lst"),
+    ("dirty_tactics_toolbox", "pathfinder/paizo/player_companion/dirty_tactics_toolbox", "dtt_abilities_class.lst"),
+    ("disciples_doctrine", "pathfinder/paizo/player_companion/disciples_doctrine", "dd_abilities_class.lst"),
+    ("divine_anthology", "pathfinder/paizo/player_companion/divine_anthology", "da_abilities_class.lst"),
     // END GENERATED book_registry class_feature_primary_files
 ];
 
@@ -1797,7 +1814,8 @@ mod tests {
         // technology_guide, a Campaign Setting book added the same way, and monster_hunters_handbook,
         // a Player Companion book, and animal_archive and martial_arts_handbook, two more, and advanced_class_origins
         // and occult_origins and haunted_heroes_handbook and heroes_of_golarion.
-        assert_eq!(BOOK_PRIMARY_FILES.len(), 38); // + blood_of_the_beast + 5 STC-50 batch 1 books
+        // + 7 batch 3 books, + 7 batch 4 books.
+        assert_eq!(BOOK_PRIMARY_FILES.len(), 55); // + blood_of_the_beast + 5 STC-50 batch 1 books + 3 batch 2 books
         // `ultimate_psionics` is back in scope this cycle -- the
         // `book_dir_of` 5-segment-path finding that excluded it went stale
         // once `book_dir_of` gained a 4-segment `dreamscarred_press`

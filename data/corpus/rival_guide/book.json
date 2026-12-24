@@ -1,0 +1,180 @@
+{
+  "campaign": "Rival Guide",
+  "generated_by": "scripts/book_lane.py",
+  "id": "rival_guide",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 26,
+      "pcgen": 26
+    },
+    "feat": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    },
+    "monster_ability": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "rival_guide:monster_ability:alchemically_invisible_creature_alchemical_invisibility",
+          "rival_guide:monster_ability:haunted_one_alignment",
+          "rival_guide:monster_ability:haunted_one_haunted",
+          "rival_guide:monster_ability:haunted_one_languages",
+          "rival_guide:monster_ability:haunted_one_true_lore",
+          "rival_guide:monster_ability:haunted_one_vision",
+          "rival_guide:monster_ability:vampire_companion_dominate",
+          "rival_guide:monster_ability:vampire_companion_energy_drain"
+        ]
+      },
+      "held": 0,
+      "pcgen": 8
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "rival_guide:spell:dazzling_blade",
+          "rival_guide:spell:dazzling_blade_mass",
+          "rival_guide:spell:echean_s_excellent_enclosure",
+          "rival_guide:spell:greensight",
+          "rival_guide:spell:sheet_lightning",
+          "rival_guide:spell:staggering_fall",
+          "rival_guide:spell:summon_accuser",
+          "rival_guide:spell:summon_infernal_host"
+        ]
+      },
+      "held": 0,
+      "pcgen": 8
+    },
+    "template": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 39,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/rival_guide",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id rival_guide --pcgen-path pathfinder/paizo/campaign_setting/rival_guide (after the join's generators), then check",
+      "what": "monster_ability: 8 unit(s) not made in the lane",
+      "where": "data/corpus/rival_guide/monster_ability/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id rival_guide --pcgen-path pathfinder/paizo/campaign_setting/rival_guide (after the join's generators), then check",
+      "what": "spell: 8 unit(s) not made in the lane",
+      "where": "data/corpus/rival_guide/spell/"
+    }
+  ],
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 60,
+        "date": "2011-05"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 44,
+        "code": "RG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 54
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 54
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 54
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 54,
+        "code": "RG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 54
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 50
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 43,
+        "variant": "RivalGuide"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 43
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 43
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 43
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 60,
+        "variant": "RivalGuide"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 60,
+        "variant": "RivalGuide"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 60,
+        "variant": "RivalGuide"
+      }
+    ]
+  }
+}

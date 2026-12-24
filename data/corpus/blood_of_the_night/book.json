@@ -1,0 +1,162 @@
+{
+  "campaign": "Blood of the Night",
+  "generated_by": "scripts/book_lane.py",
+  "id": "blood_of_the_night",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "feat": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 32,
+      "pcgen": 32
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "blood_of_the_night:spell:display_aversion",
+          "blood_of_the_night:spell:domination_link",
+          "blood_of_the_night:spell:project_weakness",
+          "blood_of_the_night:spell:steal_years",
+          "blood_of_the_night:spell:steal_years_greater",
+          "blood_of_the_night:spell:transmute_wine_to_blood"
+        ]
+      },
+      "held": 0,
+      "pcgen": 6
+    },
+    "template": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 45,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/blood_of_the_night",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id blood_of_the_night --pcgen-path pathfinder/paizo/player_companion/blood_of_the_night (after the join's generators), then check",
+      "what": "spell: 6 unit(s) not made in the lane",
+      "where": "data/corpus/blood_of_the_night/spell/"
+    },
+    {
+      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id blood_of_the_night --pcgen-path pathfinder/paizo/player_companion/blood_of_the_night",
+      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+      "where": "data/corpus/blood_of_the_night/"
+    }
+  ],
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 74,
+        "date": "2012-02"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 54,
+        "code": "BOTN"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 64
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 64
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 64
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 64,
+        "code": "BOTN"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 64
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 61
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 55,
+        "variant": "BloodOfTheNight"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 55
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 55
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 55
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 73,
+        "variant": "BloodOfTheNight"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 73,
+        "variant": "BloodOfTheNight"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 73,
+        "variant": "BloodOfTheNight"
+      }
+    ]
+  }
+}

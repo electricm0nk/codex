@@ -1,0 +1,91 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Shadow Subdomain (Darkness)",
+    "name": "Shadow Subdomain (Darkness)",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Shadow Subdomain (Darkness)],[PREVARLT:DarknessDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Whispering Shadows|PREVARGTEQ:DomainDarknessAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Eyes of Darkness|PREVARGTEQ:DomainDarknessAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DarknessDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDarknessLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDarknessDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDarknessTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDarknessAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarknessDomain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDarknessLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDarknessDC|10+(DomainDarknessLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDarknessTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDarknessAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Shadow Subdomain (Darkness)=1|Ray of Enfeeblement|Shadow Subdomain (Darkness)=2|Blindness/Deafness (Blindness Only)|Shadow Subdomain (Darkness)=3|Deeper Darkness|Shadow Subdomain (Darkness)=4|Phantasmal Killer|Shadow Subdomain (Darkness)=5|Summon Monster V (1d3 Shadows)|Shadow Subdomain (Darkness)=6|Shadow Walk|Shadow Subdomain (Darkness)=7|Power Word Blind|Shadow Subdomain (Darkness)=8|Orb of the Void|Shadow Subdomain (Darkness)=9|Shades"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Darkness"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_domains.lst",
+    "sha256": "e7d2929f6708dcd0e889e3fe41a4e95bcdc716cb5fa514f89d3be153a6454b54",
+    "line": 12,
+    "record_key": "Shadow Subdomain (Darkness)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

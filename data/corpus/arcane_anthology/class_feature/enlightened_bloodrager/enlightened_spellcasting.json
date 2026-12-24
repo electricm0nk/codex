@@ -1,0 +1,45 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Enlightened Bloodrager ~ Enlightened Spellcasting",
+    "name": "Enlightened Spellcasting",
+    "class": "Bloodrager",
+    "description": "An enlightened bloodrager's sophisticated outlook allows him to cast an expanded array of spells. Instead of his normal spells per day and spells known for his bloodrager level, an enlightened bloodrager uses the spells per day from the medium class (Pathfinder RPG Occult Adventures 30). This grants him the ability to learn a number of 0-level spells, which are cast like any other spells, but don't consume spell slots and can be used again.&nl;The enlightened bloodrager adds all 0-level spells from the sorcerer/wizard spell list to his bloodrager spell list. He also adds all druid spells of 4th level and lower (including 0-level spells). If a spell appears on both the bloodrager spell list and the druid spell list, the enlightened bloodrager uses the lower of the two spell levels listed for the spell. The bloodrager treats any druid spells he takes with this ability as bloodrager spells for the purposes of other abilities (such as greater bloodrage).&nl;At 5th level and every 3 levels thereafter, the enlightened bloodrager can choose to learn a new spell in place of one he already knows. In effect, he loses the old spell in exchange for the new one. The new spell's level must be the same as that of the spell being exchanged, and it must be at least 1 level lower than the highest-level spell the enlightened bloodrager can cast. The enlightened bloodrager can swap only a single spell at any given level, and must choose whether or not to swap the spell at the same time that he gains new spells known for the level.&nl;This ability alters spellcasting and replaces the bloodline power gained at 1st level and all bonus spells gained as part of a bloodline.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Enlightened Bloodrager ~ Enlightened Spellcasting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Bloodrager Class Feature.SpecialQuality.BloodragerBloodlinePower1.BloodragerBloodlineSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "An enlightened bloodrager's sophisticated outlook allows him to cast an expanded array of spells. Instead of his normal spells per day and spells known for his bloodrager level, an enlightened bloodrager uses the spells per day from the medium class (Pathfinder RPG Occult Adventures 30). This grants him the ability to learn a number of 0-level spells, which are cast like any other spells, but don't consume spell slots and can be used again.&nl;The enlightened bloodrager adds all 0-level spells from the sorcerer/wizard spell list to his bloodrager spell list. He also adds all druid spells of 4th level and lower (including 0-level spells). If a spell appears on both the bloodrager spell list and the druid spell list, the enlightened bloodrager uses the lower of the two spell levels listed for the spell. The bloodrager treats any druid spells he takes with this ability as bloodrager spells for the purposes of other abilities (such as greater bloodrage).&nl;At 5th level and every 3 levels thereafter, the enlightened bloodrager can choose to learn a new spell in place of one he already knows. In effect, he loses the old spell in exchange for the new one. The new spell's level must be the same as that of the spell being exchanged, and it must be at least 1 level lower than the highest-level spell the enlightened bloodrager can cast. The enlightened bloodrager can swap only a single spell at any given level, and must choose whether or not to swap the spell at the same time that he gains new spells known for the level.&nl;This ability alters spellcasting and replaces the bloodline power gained at 1st level and all bonus spells gained as part of a bloodline."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 71,
+    "record_key": "Enlightened Bloodrager ~ Enlightened Spellcasting"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

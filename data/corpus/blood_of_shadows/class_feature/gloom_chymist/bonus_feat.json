@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Gloom Chymist ~ Bonus Feat",
+    "name": "Bonus Feat",
+    "class": "Gloom Chymist",
+    "description": "A gloom chymist receives their choice of Skill Focus (Craft (alchemy)) or Skill Focus (Knowledge (planes)) as a bonus feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gloom Chymist ~ Bonus Feat"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClass Feature.Gloom Chymist Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A gloom chymist receives their choice of Skill Focus (Craft (alchemy)) or Skill Focus (Knowledge (planes)) as a bonus feat."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|PFS Gloom Chymist Feat Choice|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/_pfs/pfs_bos_abilities_class.lst",
+    "sha256": "04fd46ad4972d9165cc99fcda7656bcc8cd2d9dde273b0224c40c2b71b559535",
+    "line": 14,
+    "record_key": "Gloom Chymist ~ Bonus Feat"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

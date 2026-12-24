@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Skald Archetype ~ Augur",
+    "name": "Augur",
+    "class": "Skald Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Skald Archetype ~ Augur"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SkaldArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Skald=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Skald Archetype ~ Augur],[!PREFACT:1,ABILITIES,Skald_Archetype_WellVersed=True,Skald_Archetype_VersatilePerformance=True,Skald_Archetype_SpellKenning=True]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Skald Class Feature|AUTOMATIC|Augur ~ Monster Insight|PRECLASS:1,Skald=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Skald Class Feature|AUTOMATIC|Augur ~ Signs and Portents|PRECLASS:1,Skald=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Skald Class Feature|AUTOMATIC|Augur ~ Predictive Strike|PRECLASS:1,Skald=5"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Skald"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_WellVersed|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_VersatilePerformance|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_SpellKenning|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_WellVersed|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_VersatilePerformance|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_SpellKenning|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 9,
+    "record_key": "Skald Archetype ~ Augur"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

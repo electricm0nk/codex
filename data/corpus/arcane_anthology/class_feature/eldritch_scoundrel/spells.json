@@ -1,0 +1,137 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Eldritch Scoundrel ~ Spells",
+    "name": "Spells",
+    "class": "Eldritch Scoundrel",
+    "description": "An eldritch scoundrel casts arcane spells drawn from the wizard spell list. An eldritch scoundrel must choose and prepare her spells ahead of time. She learns, prepares, and casts spells exactly as a wizard does, including adding new spells to her spellbook and gaining two additional spells known (of any level she can cast) each time she gains a rogue level with this archetype.&nl;An eldritch scoundrel can cast only a certain number of spells of each spell level per day. Her base daily spell allotment is the same as the magus class (Pathfinder RPG Ultimate Magic 10).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Eldritch Scoundrel ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.RogueClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An eldritch scoundrel casts arcane spells drawn from the wizard spell list. An eldritch scoundrel must choose and prepare her spells ahead of time. She learns, prepares, and casts spells exactly as a wizard does, including adding new spells to her spellbook and gaining two additional spells known (of any level she can cast) each time she gains a rogue level with this archetype.&nl;An eldritch scoundrel can cast only a certain number of spells of each spell level per day. Her base daily spell allotment is the same as the magus class (Pathfinder RPG Ultimate Magic 10)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RogueCast0|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RogueSpellCaster|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RogueSpellCaster|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RogueCast0|3+(RogueLVL>=2)+(RogueLVL>=6)|PREVARGTEQ:INTSCORE,10"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RogueCast1|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RogueCast1|1+(RogueLVL>=2)+(RogueLVL>=3)+(RogueLVL>=5)+(RogueLVL>=9)|PREVARGTEQ:INTSCORE,11"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RogueCast2|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Rogue;LEVEL=2|-(max(floor((INTSCORE-6)/8),0))|PREVARLT:RogueLVL,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RogueCast2|(RogueLVL>=4)+(RogueLVL>=5)+(RogueLVL>=6)+(RogueLVL>=8)+(RogueLVL>=12)|PREVARGTEQ:INTSCORE,12"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RogueCast3|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Rogue;LEVEL=3|-(max(floor((INTSCORE-8)/8),0))|PREVARLT:RogueLVL,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RogueCast3|(RogueLVL>=7)+(RogueLVL>=8)+(RogueLVL>=9)+(RogueLVL>=11)+(RogueLVL>=14)+(RogueLVL>=18)|PREVARGTEQ:INTSCORE,13"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RogueCast4|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Rogue;LEVEL=4|-(max(floor((INTSCORE-10)/8),0))|PREVARLT:RogueLVL,10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RogueCast4|(RogueLVL>=10)+(RogueLVL>=11)+(RogueLVL>=12)+(RogueLVL>=14)+(RogueLVL>=18)|PREVARGTEQ:INTSCORE,14"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RogueCast5|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Rogue;LEVEL=5|-(max(floor((INTSCORE-12)/8),0))|PREVARLT:RogueLVL,13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RogueCast5|(RogueLVL>=13)+(RogueLVL>=14)+(RogueLVL>=15)+(RogueLVL>=17)+(RogueLVL>=19)|PREVARGTEQ:INTSCORE,15"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RogueCast6|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Rogue;LEVEL=6|-(max(floor((INTSCORE-14)/8),0))|PREVARLT:RogueLVL,16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RogueCast6|(RogueLVL>=16)+(RogueLVL>=17)+(RogueLVL>=18)+(RogueLVL>=19)+(RogueLVL>=20)|PREVARGTEQ:INTSCORE,16"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Eldritch Rogue Starting Gear"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 48,
+    "record_key": "Eldritch Scoundrel ~ Spells"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

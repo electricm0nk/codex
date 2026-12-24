@@ -5043,5 +5043,253 @@
       "converter",
       "d20pfsrd:https://www.d20pfsrd.com/?s=gray+render+hide"
     ]
+  },
+  {
+    "key": "Gloom",
+    "reason": "the PCGen row (blood_of_shadows/bos_equip_arms_armor.lst:22) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=gloom"
+    ]
+  },
+  {
+    "key": "Poison (Spider Vine Posion)",
+    "reason": "the PCGen row (heart_of_the_jungle/hotj_equip_general.lst:6) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=poison+%28spider+vine+posion%29"
+    ]
+  },
+  {
+    "key": "Closing Offer",
+    "reason": "the PCGen row (agents_of_evil/aoe_equip_arms_armor.lst:3) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/closing-offer/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=closing+offer"
+    ]
+  },
+  {
+    "key": "Fiend's Relief",
+    "reason": "the PCGen row (agents_of_evil/aoe_equip_arms_armor.lst:4) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/fiend-s-relief/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=fiend%27s+relief"
+    ]
+  },
+  {
+    "key": "Grave Marker Arrow",
+    "reason": "the PCGen row (agents_of_evil/aoe_equip_arms_armor.lst:5) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/grave-marker-arrow/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=grave+marker+arrow"
+    ]
+  },
+  {
+    "key": "Snakebite",
+    "reason": "the PCGen row (agents_of_evil/aoe_equip_arms_armor.lst:6) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/eroeme-intelligent-monstrous-humanoid-bane-greatsword/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=snakebite"
+    ]
+  },
+  {
+    "key": "Withershot",
+    "reason": "the PCGen row (agents_of_evil/aoe_equip_arms_armor.lst:7) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/withershot/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=withershot"
+    ]
+  },
+  {
+    "key": "Legion Armor",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:7) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/legion-armor/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=legion+armor"
+    ]
+  },
+  {
+    "key": "Trained Barding",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:8) carries no COST token and prices the item only through eqmods (an Enhancement Cost) that the Market does not sum; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/trained-barding/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=trained+barding"
+    ]
+  },
+  {
+    "key": "Elemental Bulwark (Acid)",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:9) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=elemental+bulwark+%28acid%29"
+    ]
+  },
+  {
+    "key": "Elemental Bulwark (Cold)",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:10) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=elemental+bulwark+%28cold%29"
+    ]
+  },
+  {
+    "key": "Elemental Bulwark (Electricity)",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:11) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=elemental+bulwark+%28electricity%29"
+    ]
+  },
+  {
+    "key": "Elemental Bulwark (Fire)",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:12) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=elemental+bulwark+%28fire%29"
+    ]
+  },
+  {
+    "key": "Raiment of the Shining Crusade",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:13) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/raiment-of-the-shining-crusade/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=raiment+of+the+shining+crusade"
+    ]
+  },
+  {
+    "key": "Arachnid Harness",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:14) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/arachnid-harness/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=arachnid+harness"
+    ]
+  },
+  {
+    "key": "Armor of the Pure Legion",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:15) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/armor-of-the-pure-legion/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=armor+of+the+pure+legion"
+    ]
+  },
+  {
+    "key": "Shifting Jerkin",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:16) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/shifting-jerkin/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=shifting+jerkin"
+    ]
+  },
+  {
+    "key": "Stone-Eater Armor",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:17) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/stone-eater-armor/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=stone-eater+armor"
+    ]
+  },
+  {
+    "key": "Gunner's Buckler",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:36) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=gunner%27s+buckler"
+    ]
+  },
+  {
+    "key": "Challenging Shield",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:37) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-shields/challenging-shield/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=challenging+shield"
+    ]
+  },
+  {
+    "key": "Lens of the Dark Tapestry",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:38) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=lens+of+the+dark+tapestry"
+    ]
+  },
+  {
+    "key": "Phalanx Shield",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:39) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-shields/phalanx-shield/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=phalanx+shield"
+    ]
+  },
+  {
+    "key": "Storval's Fang",
+    "reason": "the PCGen row (disciples_doctrine/dd_equip_general.lst:30) carries no COST token and prices the item only through eqmods (an Enhancement Cost) that the Market does not sum; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=storval%27s+fang"
+    ]
+  },
+  {
+    "key": "Icon of Order",
+    "reason": "the PCGen row (divine_anthology/da_equip_arms_armor.lst:5) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-shields/icon-of-order/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=icon+of+order"
+    ]
+  },
+  {
+    "key": "Chomper",
+    "reason": "the PCGen row (rival_guide/rg_equip_magic.lst:20) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=chomper"
+    ]
+  },
+  {
+    "key": "Seraphic Pistol",
+    "reason": "the PCGen row (champions_of_purity/cop_equip.lst:9) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/seraphic-pistol/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=seraphic+pistol"
+    ]
+  },
+  {
+    "key": "Drug (Euphoric Healing)",
+    "reason": "the PCGen row (champions_of_corruption/coc_equip_general.lst:16) states COST:0; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=drug+%28euphoric+healing%29"
+    ]
+  },
+  {
+    "key": "Blade of the Willing Martyr",
+    "reason": "the PCGen row (seekers_of_secrets/sos_equip_arms_armor.lst:7) states COST:0 and prices the item only through eqmods (an Enhancement Cost) that the Market does not sum; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=blade+of+the+willing+martyr"
+    ]
+  },
+  {
+    "key": "Feast of Rats",
+    "reason": "the PCGen row (blood_of_shadows/bos_equip_arms_armor.lst:19) states COST:0 and prices the item only through eqmods (an Enhancement Cost) that the Market does not sum; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/shadowcraft-weapon/divine-shadowcraft-weapons/feast-of-rats/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=feast+of+rats"
+    ]
+  },
+  {
+    "key": "Torment of the Midnight Lord",
+    "reason": "the PCGen row (blood_of_shadows/bos_equip_arms_armor.lst:20) states COST:0 and prices the item only through eqmods (an Enhancement Cost) that the Market does not sum; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/shadowcraft-weapon/divine-shadowcraft-weapons/torment-of-the-midnight-lord/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=torment+of+the+midnight+lord"
+    ]
+  },
+  {
+    "key": "Stake of the Righteous",
+    "reason": "the PCGen row (blood_of_the_night/botn_equip_general.lst:18) states COST:0 and prices the item only through eqmods (an Enhancement Cost) that the Market does not sum; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=stake+of+the+righteous"
+    ]
   }
 ]

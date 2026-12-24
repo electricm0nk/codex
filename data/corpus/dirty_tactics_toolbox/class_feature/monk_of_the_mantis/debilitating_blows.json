@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Monk of the Mantis ~ Debilitating Blows",
+    "name": "Debilitating Blows",
+    "class": "Monk",
+    "description": "A monk of the mantis's knowledge of anatomy allows her to deal blows that both deal damage and impose debilitating conditions. If a monk of the mantis stuns a target with Stunning Fist, for 1 round after the Stunning Fist effect ends, the target is also entangled|PREVARLT:MonkLVL,11",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Monk of the Mantis ~ Debilitating Blows"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A monk of the mantis's knowledge of anatomy allows her to deal blows that both deal damage and impose debilitating conditions. If a monk of the mantis stuns a target with Stunning Fist, for 1 round after the Stunning Fist effect ends, the target is also entangled|PREVARLT:MonkLVL,11"
+      },
+      {
+        "key": "DESC",
+        "value": " and exhausted|PREVARGTEQ:MonkLVL,11"
+      },
+      {
+        "key": "DESC",
+        "value": "."
+      },
+      {
+        "key": "DESC",
+        "value": " The monk can spend 1 point from her ki pool as part of her Stunning Fist attack to increase the duration of these additional effects to %1 rounds.|max(2,WIS)|PREVARGTEQ:MonkLVL,13"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+    "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+    "line": 124,
+    "record_key": "Monk of the Mantis ~ Debilitating Blows"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

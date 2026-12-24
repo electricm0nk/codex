@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Dread Vanguard ~ Dark Emissary",
+    "name": "Dark Emissary",
+    "class": "Dread Vanguard",
+    "description": "A dread vanguard is a true messenger of the forces of darkness he serves. He dread vanguard can use his touch of corruption ability to mark a location with the stain of evil. This location can be any point in space, but the ability works best if placed on an altar, shrine, or other site important to a community. The location is affected as if by a desecrate spell and possibly other horrific effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dread Vanguard ~ Dark Emissary"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.AntipaladinClassFeatures.SpecialQuality.SpellLike.PaladinAuraOfSin"
+      },
+      {
+        "key": "DESC",
+        "value": "A dread vanguard is a true messenger of the forces of darkness he serves. He dread vanguard can use his touch of corruption ability to mark a location with the stain of evil. This location can be any point in space, but the ability works best if placed on an altar, shrine, or other site important to a community. The location is affected as if by a desecrate spell and possibly other horrific effects."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+    "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+    "line": 14,
+    "record_key": "Dread Vanguard ~ Dark Emissary"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

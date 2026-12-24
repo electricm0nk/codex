@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Masterpiece ~ Spirit of the Horse",
+    "name": "Spirit of the Horse",
+    "class": "Masterpiece",
+    "description": "This mournful song, which is typically played upon a traditional instrument known as a morin khuur, empowers animal companions. You play a soulful melody inspired by the legend in which a boy's prized horse, slain by a wicked lord, returns in spirit form and instructs the boy to construct an instrument from its body so that neither boy nor horse would be lonely. Upon the completion of this performance, you inspire the animal (or similar) companions, familiars, and mounts of allies who can hear the performance to avoid a similar fate, granting them the benefits of greater magic fang with a caster level of %1.  Use: 1 bardic performance round per creature affected. Action: 1 round.|MasterpieceLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Spirit of the Horse"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Spirit of the Horse"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DESC",
+        "value": "This mournful song, which is typically played upon a traditional instrument known as a morin khuur, empowers animal companions."
+      },
+      {
+        "key": "DESC",
+        "value": " You play a soulful melody inspired by the legend in which a boy's prized horse, slain by a wicked lord, returns in spirit form and instructs the boy to construct an instrument from its body so that neither boy nor horse would be lonely. Upon the completion of this performance, you inspire the animal (or similar) companions, familiars, and mounts of allies who can hear the performance to avoid a similar fate, granting them the benefits of greater magic fang with a caster level of %1.  Use: 1 bardic performance round per creature affected. Action: 1 round.|MasterpieceLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 206,
+    "record_key": "Masterpiece ~ Spirit of the Horse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

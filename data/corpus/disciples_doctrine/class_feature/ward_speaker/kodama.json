@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Ward Speaker ~ Kodama",
+    "name": "Kodama",
+    "class": "Ward Speaker",
+    "description": "As a standard action, the ward speaker can afflict one target that can see him with a distracting gaze. If the target fails a Will save (DC %1), it is staggered for|KodamaDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ward Speaker ~ Kodama"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WardSpeakerKami.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PREABILITY:1,CATEGORY=Archetype,Samurai Archetype ~ Ward Speaker],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.WardSpeakerKami]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KodamaDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, the ward speaker can afflict one target that can see him with a distracting gaze. If the target fails a Will save (DC %1), it is staggered for|KodamaDC"
+      },
+      {
+        "key": "DESC",
+        "value": "1d4 rounds.|PREVARLT:SamuraiLvl,9"
+      },
+      {
+        "key": "DESC",
+        "value": "2d4 rounds.|PREMULT:2,[PREVARGTEQ:SamuraiLvl,9],[PREVARLT:SamuraiLvl,17]"
+      },
+      {
+        "key": "DESC",
+        "value": "1 minute.|PREVARGTEQ:SamuraiLvl,17"
+      },
+      {
+        "key": "DESC",
+        "value": "Once a creature has been targeted by this ability, it cannot be targeted by it again for 24 hours."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KodamaDC|10+(SamuraiLvl/2)"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 195,
+    "record_key": "Ward Speaker ~ Kodama"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

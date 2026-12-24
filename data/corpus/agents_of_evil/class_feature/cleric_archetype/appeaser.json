@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "key": "Cleric Archetype ~ Appeaser",
+    "name": "Appeaser",
+    "class": "Cleric Archetype",
+    "description": "A rare few seek the power of dark forces for brighter ends by focusing on the utilitarian aspects of a god’s portfolio, appeasing their deities through high praise and glorifying their chosen gods’ unaligned aspects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cleric Archetype ~ Appeaser"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.ClericArchetype"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LN,TN,CN"
+      },
+      {
+        "key": "PREDEITYALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "A rare few seek the power of dark forces for brighter ends by focusing on the utilitarian aspects of a god’s portfolio, appeasing their deities through high praise and glorifying their chosen gods’ unaligned aspects."
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Cleric=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Cleric Archetype ~ Appeaser],[!PREFACT:1,ABILITIES,Cleric_Archetype_Aura=True,Cleric_Archetype_ChannelEnergy=True,Cleric_Archetype_ChannelEnergy=True,Cleric_Archetype_Domains=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Appeaser ~ Aura|PRECLASS:1,Cleric=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Appeaser ~ Channel Utility|PRECLASS:1,Cleric=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Appeaser ~ Divine Apologist|PRECLASS:1,Cleric=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Appeaser ~ Mollified Domain|PRECLASS:1,Cleric=1"
+      },
+      {
+        "key": "FACT",
+        "value": "Cleric_Archetype_Aura|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cleric_Archetype_ChannelEnergy|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cleric_Archetype_ChannelEnergy|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cleric_Archetype_Domains|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cleric_CF_Domains|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+    "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+    "line": 42,
+    "record_key": "Cleric Archetype ~ Appeaser"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

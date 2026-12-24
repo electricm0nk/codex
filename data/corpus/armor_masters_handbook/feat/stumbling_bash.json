@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Stumbling Bash",
+    "category": "Combat",
+    "name": "Stumbling Bash",
+    "description": "Your shield bash causes your enemies to falter. Creatures struck by your shield bash take a -2 penalty to their AC until the end of your next turn.",
+    "prerequisites": [
+      "PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Improved Shield Bash],[PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Shield Focus],[PREABILITY:1,CATEGORY=Special Ability,Fighter ~ Armor Training]]",
+      "PREMULT:1,[PRETOTALAB:6],[PRECLASS:1,Fighter=4],[PREVARGTEQ:ImprovedShieldFocusBonus,6]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 52,
+    "record_key": "Stumbling Bash"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

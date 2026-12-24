@@ -1,0 +1,62 @@
+[
+  {
+    "key": "Fist of the Godclaw ~ Alignment Channel",
+    "class": "Warpriest",
+    "level": 6,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+      "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+      "line": 36
+    }
+  },
+  {
+    "key": "Fist of the Godclaw ~ Aspect of Law",
+    "class": "Warpriest",
+    "level": 20,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+      "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+      "line": 36
+    }
+  },
+  {
+    "key": "Fist of the Godclaw ~ Blessings of the Godclaw",
+    "class": "Warpriest",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+      "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+      "line": 36
+    }
+  },
+  {
+    "key": "Fist of the Godclaw ~ Detect Chaos",
+    "class": "Warpriest",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+      "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+      "line": 36
+    }
+  }
+]

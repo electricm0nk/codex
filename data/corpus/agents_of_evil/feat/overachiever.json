@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Overachiever",
+    "category": "Story",
+    "name": "Overachiever",
+    "description": "Others made you feel small for too long, and now you drive yourself hard and never settle for second place. You take only half the normal penalties from exhaustion. Choose one skill upon selecting this feat. Once per day, you can forgo rest to study or practice, gaining a +3 bonus on all checks attempted with your selected skill for 24 hours but becoming fatigued in the process. If you rest to recover from this fatigue, this bonus ends (but not if you recover from your fatigue in other ways, such as via lesser restoration). Forgoing rest for this purpose does not interfere with a spellcaster’s ability to prepare spells. [Goal] You must utterly humiliate a member of your hated group by besting that creature at an activity for which it is known or in which it takes pride. This opponent’s Hit Dice must exceed your current character level by at least 1. [Completion Benefit] Each time you forgo rest to study or practice, you can apply this feat’s +3 bonus to a different skill. If you have 10 or more ranks in the skill selected, this bonus increases to +6.",
+    "prerequisites": [
+      "PRETEXT:You must have been defeated by the same individual, organization, or creature type at least four times, or have the Boarding School or Humiliated background."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_feats.lst",
+    "sha256": "5dc104f35a0309d87f35a4fb23340b18f0ea533a9ad75d9c1edaed87e5acaa75",
+    "line": 22,
+    "record_key": "Overachiever"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

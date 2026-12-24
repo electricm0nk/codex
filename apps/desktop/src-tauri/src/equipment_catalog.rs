@@ -245,6 +245,28 @@ fn corpus_book_dir_opt(short_code: &str) -> Option<&'static str> {
         "DW" => "distant_worlds",
         "PFSFG" => "pathfinder_society_field_guide",
         "DM" => "dark_markets",
+        "PCFG" => "faction_guide",
+        "GTTRK" => "guide_to_the_river_kingdoms",
+        "HOTJ" => "heart_of_the_jungle",
+        "RG" => "rival_guide",
+        "SOS" => "seekers_of_secrets",
+        "AoE" => "agents_of_evil",
+        "AM" => "alchemy_manual",
+        "ArcA" => "arcane_anthology",
+        "AMH" => "armor_masters_handbook",
+        "BM" => "black_markets",
+        "BOS" => "blood_of_shadows",
+        "BOTE" => "blood_of_the_elements",
+        "BotM" => "blood_of_the_moon",
+        "BOTN" => "blood_of_the_night",
+        "COB" => "champions_of_balance",
+        "COC" => "champions_of_corruption",
+        "COP" => "champions_of_purity",
+        "CAC" => "cohorts_and_companions",
+        "DHH" => "demon_hunters_handbook",
+        "DTT" => "dirty_tactics_toolbox",
+        "DD" => "disciples_doctrine",
+        "DA" => "divine_anthology",
         // END GENERATED book_registry equipment_catalog_book
         _ => return None,
     })
@@ -1166,7 +1188,8 @@ mod tests {
             // 8468 -> 9414: the books added to the book table since, less ACG's two `.FORGET` rows
             // (the per-book rows `catalog_spans_every_ingested_book_with_their_real_counts` pins).
             // 9414 -> 9775: the first book lane batch's 361 equipment gap rows (gap table 3268 -> 3629).
-            9775,
+            // 9775 -> 10556: the book lane batches 2 to 4, 781 equipment gap rows (gap table 3629 -> 4410).
+            10556,
             "the equipment catalog's served-row count moved; re-derive the floor below before \
              changing it"
         );
@@ -1674,7 +1697,10 @@ mod tests {
             // 6022 -> 6219: `UE` +3 (pinned above) and the first book lane batch's described rows, as
             // `converted_equipment_prose_population` prints them: AandL 98, AquA 21, CTR 7, CoG 1, CoS 5,
             // DM 13, DW 3, PFSFG 46 (194). 6022 + 3 + 194 = 6219.
-            6219
+            // 6219 -> 6625: the book lane batches 2 to 4, same print: AoE 28, AM 15, PCFG 16, GTTRK 6, HOTJ 1,
+            // RG 12, SOS 127 (205); ArcA 17, AMH 48, BM 13, BOS 16, BOTE 1, BotM 20 (115); COB 1, COC 4, COP 9,
+            // CAC 26, DHH 1, DTT 26, DD 17, DA 2 (86). 6219 + 406 = 6625.
+            6625
         );
     }
 
@@ -1871,7 +1897,8 @@ mod tests {
         // 8468 -> 9414: + the gap rows of the books added to the book table (AA 311, TG 281, ANAR 135,
         // MHH 140, ACO 43, HHH 13, MAH 15, HEOG 8, OO 1, BOTB 1 = 948), - ACG's two `.FORGET` rows.
         // 9414 -> 9775: the first book lane batch's 361 gap rows (equipment gap table 3268 -> 3629).
-        assert_eq!(response.entries.len(), 9775);
+        // 9775 -> 10556: the book lane batches 2 to 4, 781 gap rows (equipment gap table 3629 -> 4410).
+        assert_eq!(response.entries.len(), 10556);
     }
 
     #[test]
@@ -2282,7 +2309,8 @@ mod tests {
         // assertion's own `left` (`cargo test --locked --bins -- --include-ignored keys_do_not_collide`).
         // 384 -> 412 (+28): the first book lane batch's keys shared with an earlier book, each checked by
         // the loop below to involve a gap row (the assertion's own `left`).
-        assert_eq!(cross_book.len(), 412);
+        // 412 -> 435 (+23): the book lane batches 2 to 4, the same way (the assertion's own `left`).
+        assert_eq!(cross_book.len(), 435);
         for key in cross_book.difference(&expected_cross_book) {
             assert!(
                 gap_pairs.iter().any(|(_, gap_key)| gap_key == key),
@@ -2397,7 +2425,9 @@ mod tests {
         // advanced_class_origins 2, monster_hunters_handbook 1; per file: `python3 -c "import json,glob;print({f.split('/')[-1]:sum(r.get('category')=='ArmsArmor' for r in json.load(open(f))['rows']) for f in glob.glob('data/rules_tables/equipment_gap_tables/*.json')})"`).
         // 1251 -> 1294 (+43): the first book lane batch's `ArmsArmor` gap rows (artifacts_and_legends 27,
         // dark_markets 10, chronicle_of_the_righteous 3, classic_treasures_revisited 3; same command).
-        assert_eq!(response.entries.len(), 1294);
+        // 1294 -> 1333 (+39): batches 2 to 4 (armor_masters_handbook 19, dirty_tactics_toolbox 7, agents_of_evil 5,
+        // blood_of_shadows 4, faction_guide 2, seekers_of_secrets 1, divine_anthology 1; same command).
+        assert_eq!(response.entries.len(), 1333);
         for entry in &response.entries {
             assert_eq!(entry.category, "ArmsArmor");
         }
@@ -2612,8 +2642,18 @@ mod tests {
 
         let listed_keys: BTreeSet<&str> = seen.keys().map(String::as_str).collect();
         let lost: Vec<&str> = all_keys.difference(&listed_keys).copied().collect();
+        // A key whose first catalog row is a modifier: the Market and the buy read that first row, so the
+        // item under the same key is not sold. Pinned, so a new one fails here (STC-50 batch 2: two
+        // alchemy_manual reagents share the core rulebook's material modifier keys; listed as open work in the J2 receipt).
+        let shadowed: BTreeSet<&str> = lost
+            .iter()
+            .copied()
+            .filter(|key| catalog.entries.iter().find(|e| e.key == *key).is_some_and(|first| first.category == "Equipmods"))
+            .collect();
+        assert_eq!(shadowed, BTreeSet::from(["Cold Iron", "Darkwood"]), "items shadowed by a same-key modifier");
         let unexplained: Vec<&&str> = lost
             .iter()
+            .filter(|key| !shadowed.contains(**key))
             .filter(|key| {
                 !items.iter().find(|e| e.key == **key).is_some_and(|first| hidden_from_market(first))
             })
@@ -2623,7 +2663,7 @@ mod tests {
 
         // A hidden template names its twin, and the twin is on sale (a retirement row has none). An item of its own that only
         // shares the base's name stays on the shelf.
-        for key in lost.iter().filter(|key| !key.starts_with("Codex-Named Unit") && !key.ends_with(".FORGET")) {
+        for key in lost.iter().filter(|key| !key.starts_with("Codex-Named Unit") && !key.ends_with(".FORGET") && !shadowed.contains(**key)) {
             let twin = format!("{key} (Base)");
             assert!(listed_keys.contains(twin.as_str()), "{key}'s twin {twin} is not listed");
         }

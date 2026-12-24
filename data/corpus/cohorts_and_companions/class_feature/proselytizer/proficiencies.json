@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Proselytizer ~ Proficiencies",
+    "name": "Proficiencies",
+    "class": "Warpriest",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Proselytizer ~ Proficiencies"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Warpriest Class Feature.ProselytizerClassFeatures"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|DEITYWEAPONS"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Weapon Prof ~ Deity Weapons|Weapon Prof ~ Simple"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Warpriest Unarmed Strike|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 129,
+    "record_key": "Proselytizer ~ Proficiencies"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

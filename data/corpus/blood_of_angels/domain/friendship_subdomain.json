@@ -1,0 +1,91 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:35:17Z",
+  "data": {
+    "key": "Friendship Subdomain",
+    "name": "Friendship Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREALIGN",
+        "value": "LG,NG,CG"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Friendship Subdomain],[PREVARLT:GoodDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Powerful Bond|PREVARGTEQ:DomainGoodAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Holy Lance|PREVARGTEQ:DomainGoodAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GoodDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainGoodLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainGoodDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainGoodTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainGoodAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GoodDomain|1|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainGoodLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainGoodDC|10+(DomainGoodLVL/2)+WIS|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainGoodTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainGoodAbilityTriggerLVL|DomainAbilityTriggerLVL|TYPE=Domain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Friendship Subdomain=1|Protection From Evil|Friendship Subdomain=2|Shield Other|Friendship Subdomain=3|Magic Circle Against Evil|Friendship Subdomain=4|Holy Smite|Friendship Subdomain=5|Telepathic Bond|Friendship Subdomain=6|Blade Barrier|Friendship Subdomain=7|Holy Word|Friendship Subdomain=8|Holy Aura|Friendship Subdomain=9|Summon Monster IX (Good Spell Only)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_domains.lst",
+    "sha256": "c5169a8f0056ed5c80ef73d099928180dc9f0c40b313c02e37a25fba546df57a",
+    "line": 9,
+    "record_key": "Friendship Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
