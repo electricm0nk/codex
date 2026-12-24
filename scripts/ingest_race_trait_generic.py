@@ -361,7 +361,7 @@ def remediate(root: str, book_filter: str | None, dry_run: bool, out_path: str |
         desc_hit = pi_term_hit(free_text) if free_text else None
         pi_redacted = desc_declared or bool(desc_hit)
         stored_description = description
-        if pi_redacted and description is not None:
+        if pi_redacted:  # the marker also when the row has no DESC token (the shipping audit wants it)
             stored_description = REDACTED_PI_MARKER
             for t in tokens:
                 if t["key"] == "DESC":
@@ -602,7 +602,7 @@ def main() -> int:
         desc_hit = pi_term_hit(free_text) if free_text else None
         pi_redacted = desc_declared or bool(desc_hit)
         stored_description = description
-        if pi_redacted and description is not None:
+        if pi_redacted:  # the marker also when the row has no DESC token (the shipping audit wants it)
             stored_description = REDACTED_PI_MARKER
             for t in tokens:
                 if t["key"] == "DESC":

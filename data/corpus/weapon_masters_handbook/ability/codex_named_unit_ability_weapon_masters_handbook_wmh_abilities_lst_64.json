@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
-  "completeness": "chassis_only",
-  "ingested_at": "2026-12-24T04:53:44Z",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T05:53:25Z",
   "data": {
     "key": "Codex-Named Unit (ability_weapon_masters_handbook_wmh_abilities_lst_64)",
     "name": "Codex-Named Unit (ability_weapon_masters_handbook_wmh_abilities_lst_64)",
-    "description": null,
+    "description": "[redacted PI]",
     "raw_tokens": [
       {
         "key": "KEY",

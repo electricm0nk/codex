@@ -261,6 +261,14 @@ def desc_value(tokens: list[dict[str, str]]) -> str | None:
     return None
 
 
+def stored_description(description: str | None, pi_redacted: bool) -> str | None:
+    """The marker for a redacted row, also one with no `DESC:` token (the shipping audit wants it there)."""
+    return REDACTED_PI_MARKER if pi_redacted else description
+
+
+stored_description_of = stored_description
+
+
 def declared_pi(tokens: list[dict[str, str]]) -> tuple[bool, bool]:
     name_declared = False
     desc_declared = False
@@ -373,9 +381,8 @@ def main() -> int:
         free_text = extract_free_text(raw_line)
         desc_hit = pi_term_hit(free_text) if free_text else None
         pi_redacted = desc_declared or bool(desc_hit)
-        stored_description = description
-        if pi_redacted and description is not None:
-            stored_description = REDACTED_PI_MARKER
+        stored_description = stored_description_of(description, pi_redacted)
+        if pi_redacted:
             for t in tokens:
                 if t["key"] == "DESC":
                     t["value"] = REDACTED_PI_MARKER
