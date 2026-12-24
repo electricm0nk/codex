@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:17Z",
+  "data": {
+    "key": "Trait ~ Scouting for Fiends",
+    "name": "Scouting for Fiends",
+    "description": "Your near-obsessive hatred of all things fiendish grants you a +1 trait bonus on all attack rolls made against foes you know to be evil outsiders.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Scouting for Fiends"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait"
+      },
+      {
+        "key": "DESC",
+        "value": "Your near-obsessive hatred of all things fiendish grants you a +1 trait bonus on all attack rolls made against foes you know to be evil outsiders."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_abilities.lst",
+    "sha256": "b62a8ed9d3918e55e3fe14315031edbcdcb022638f17fea12c777a3e4ff2c1dd",
+    "line": 63,
+    "record_key": "Trait ~ Scouting for Fiends"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

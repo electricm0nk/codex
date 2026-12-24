@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:17Z",
+  "data": {
+    "key": "Trait ~ Researching the Blot",
+    "name": "Researching the Blot",
+    "description": "You can use Spellcraft to identify magic items in the same way you can use Spellcraft to identify a potion. The DC to identify a magic item is equal to 20 + the item's caster level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Researching the Blot"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use Spellcraft to identify magic items in the same way you can use Spellcraft to identify a potion. The DC to identify a magic item is equal to 20 + the item's caster level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_abilities.lst",
+    "sha256": "b62a8ed9d3918e55e3fe14315031edbcdcb022638f17fea12c777a3e4ff2c1dd",
+    "line": 62,
+    "record_key": "Trait ~ Researching the Blot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

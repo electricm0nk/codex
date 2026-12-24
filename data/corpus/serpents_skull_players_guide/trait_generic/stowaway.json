@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:44Z",
+  "data": {
+    "key": "Stowaway",
+    "name": "Stowaway",
+    "description": "Not all passengers on seafaring vessels are legal or even known to the captain and crew, and the Jenivere is no exception. Whether too poor to book legal passage on the ship or fearing discovery by customs officials in your home port, you or an ally stowed away on the ship in secret. This may mean that the crew doesn't know you're on board, or perhaps they do now but didn't when the ship set sail. You gain a +1 trait bonus on Stealth checks and Survival checks to find food.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Stowaway],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "Not all passengers on seafaring vessels are legal or even known to the captain and crew, and the Jenivere is no exception. Whether too poor to book legal passage on the ship or fearing discovery by customs officials in your home port, you or an ally stowed away on the ship in secret. This may mean that the crew doesn't know you're on board, or perhaps they do now but didn't when the ship set sail. You gain a +1 trait bonus on Stealth checks and Survival checks to find food."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Stealth,Survival (Find Food)|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/serpents_skull/players_guide/sspg_abilities.lst",
+    "sha256": "557e9b113c81c8c91555ad9e2695a4a06a4016b7a8783864f3b1d007560d4cf6",
+    "line": 17,
+    "record_key": "Stowaway"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

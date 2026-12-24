@@ -1,0 +1,206 @@
+{
+  "campaign": "Second Darkness, Chapter 3 - The Armageddon Echo (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "second_darkness_ap15",
+  "kinds": {
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap15:class:demonic_initiate",
+          "second_darkness_ap15:class:pain_taster"
+        ]
+      },
+      "files": [
+        "ap15_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    },
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap15:class_feature:abyssal_resistance",
+          "second_darkness_ap15:class_feature:abyssal_tongue",
+          "second_darkness_ap15:class_feature:blood_control",
+          "second_darkness_ap15:class_feature:cruelty",
+          "second_darkness_ap15:class_feature:damnation",
+          "second_darkness_ap15:class_feature:dark_mark",
+          "second_darkness_ap15:class_feature:demonic_boon_greater",
+          "second_darkness_ap15:class_feature:demonic_boon_lesser",
+          "second_darkness_ap15:class_feature:disciple_of_acuity",
+          "second_darkness_ap15:class_feature:disciple_of_flexibility",
+          "second_darkness_ap15:class_feature:disciple_of_insight",
+          "second_darkness_ap15:class_feature:disciple_of_pain",
+          "second_darkness_ap15:class_feature:disciple_of_spirit",
+          "second_darkness_ap15:class_feature:disciple_of_torment",
+          "second_darkness_ap15:class_feature:disciple_of_vigor",
+          "second_darkness_ap15:class_feature:masochism",
+          "second_darkness_ap15:class_feature:pain_mastery",
+          "second_darkness_ap15:class_feature:summon_demonic_ally"
+        ]
+      },
+      "files": [
+        "ap15_abilities_class.lst"
+      ],
+      "held": 0,
+      "pcgen": 18
+    },
+    "deity": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap15:deity:abraxas",
+          "second_darkness_ap15:deity:andirifkhu",
+          "second_darkness_ap15:deity:areshkagal",
+          "second_darkness_ap15:deity:cyth_v_sug",
+          "second_darkness_ap15:deity:flauros",
+          "second_darkness_ap15:deity:haagenti",
+          "second_darkness_ap15:deity:jubilex",
+          "second_darkness_ap15:deity:mazmezz",
+          "second_darkness_ap15:deity:nocticula",
+          "second_darkness_ap15:deity:shax",
+          "second_darkness_ap15:deity:socothbenoth",
+          "second_darkness_ap15:deity:zura"
+        ]
+      },
+      "files": [
+        "ap15_deities.lst"
+      ],
+      "held": 0,
+      "pcgen": 12
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap15:equipment:bolt_acid",
+          "second_darkness_ap15:equipment:bolt_drow_poison",
+          "second_darkness_ap15:equipment:bolt_fire"
+        ]
+      },
+      "files": [
+        "ap15_equip_arms_armor.lst"
+      ],
+      "held": 0,
+      "pcgen": 3
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap15:feat:umbral_scion"
+        ]
+      },
+      "files": [
+        "ap15_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap15:monster:blast_shadow",
+          "second_darkness_ap15:monster:cutlass_spider",
+          "second_darkness_ap15:monster:forest_drake",
+          "second_darkness_ap15:monster:maftet"
+        ]
+      },
+      "files": [
+        "ap15_races.lst"
+      ],
+      "held": 0,
+      "pcgen": 4
+    },
+    "monster_ability": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap15:monster_ability:acidic_cloud_breath",
+          "second_darkness_ap15:monster_ability:aerial_pounce",
+          "second_darkness_ap15:monster_ability:blast_shadow_claws",
+          "second_darkness_ap15:monster_ability:cloud_of_smoke_and_fire",
+          "second_darkness_ap15:monster_ability:collapse",
+          "second_darkness_ap15:monster_ability:cutlass_spider_all_around_vision",
+          "second_darkness_ap15:monster_ability:cutlass_spider_hide",
+          "second_darkness_ap15:monster_ability:death_burst",
+          "second_darkness_ap15:monster_ability:forest_drake_bite",
+          "second_darkness_ap15:monster_ability:forest_drake_hide",
+          "second_darkness_ap15:monster_ability:forest_drake_immunities",
+          "second_darkness_ap15:monster_ability:forest_drake_water_breathing",
+          "second_darkness_ap15:monster_ability:paired_weapons",
+          "second_darkness_ap15:monster_ability:raptor_dive",
+          "second_darkness_ap15:monster_ability:runic_tattoos",
+          "second_darkness_ap15:monster_ability:shared_enhancement",
+          "second_darkness_ap15:monster_ability:speed_surge",
+          "second_darkness_ap15:monster_ability:weapon_thief"
+        ]
+      },
+      "files": [
+        "ap15_abilities_race.lst"
+      ],
+      "held": 0,
+      "pcgen": 18
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "ap15_abilities_race.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 3,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/second_darkness/ap15",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap15 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap15 (after the join's generators), then check",
+      "what": "class: 2 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap15/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap15 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap15 (after the join's generators), then check",
+      "what": "class_feature: 18 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap15/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap15 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap15 (after the join's generators), then check",
+      "what": "deity: 12 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap15/deity/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap15 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap15 (after the join's generators), then check",
+      "what": "equipment: 3 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap15/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap15 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap15 (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap15/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap15 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap15 (after the join's generators), then check",
+      "what": "monster: 4 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap15/monster/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap15 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap15 (after the join's generators), then check",
+      "what": "monster_ability: 18 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap15/monster_ability/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/second_darkness/ap15\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/second_darkness/ap15/*.pcc"
+    }
+  ]
+}

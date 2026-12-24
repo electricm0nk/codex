@@ -1,0 +1,114 @@
+{
+  "campaign": "Second Darkness, Chapter 1 - Shadow in the Sky (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "second_darkness_ap13",
+  "kinds": {
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap13:equipment:key_stump"
+        ]
+      },
+      "files": [
+        "ap13_equip_arms_armor.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap13:monster:darklands_sentinel",
+          "second_darkness_ap13:monster:flesh_eating_cockroach_swarm",
+          "second_darkness_ap13:monster:fungal_crawler",
+          "second_darkness_ap13:monster:monstrous_cockroach",
+          "second_darkness_ap13:monster:swamp_barracuda"
+        ]
+      },
+      "files": [
+        "ap13_races.lst"
+      ],
+      "held": 0,
+      "pcgen": 5
+    },
+    "monster_ability": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap13:monster_ability:cockroach_swarm_distraction",
+          "second_darkness_ap13:monster_ability:cockroach_swarm_light_sensitivity",
+          "second_darkness_ap13:monster_ability:darklands_sentinel_flare",
+          "second_darkness_ap13:monster_ability:darklands_sentinel_no_breath",
+          "second_darkness_ap13:monster_ability:darklands_sentinel_shocking_arc",
+          "second_darkness_ap13:monster_ability:fighting_hiss",
+          "second_darkness_ap13:monster_ability:fungal_crawler_leap",
+          "second_darkness_ap13:monster_ability:fungal_crawler_plant_traits",
+          "second_darkness_ap13:monster_ability:fungal_crawler_poison",
+          "second_darkness_ap13:monster_ability:monstrous_cockroach_hold_breath",
+          "second_darkness_ap13:monster_ability:monstrous_cockroach_light_sensitivity",
+          "second_darkness_ap13:monster_ability:swamp_barracuda_amphibious",
+          "second_darkness_ap13:monster_ability:swamp_barracuda_keen_scent",
+          "second_darkness_ap13:monster_ability:venomroach_poison"
+        ]
+      },
+      "files": [
+        "ap13_abilities_race.lst"
+      ],
+      "held": 0,
+      "pcgen": 14
+    },
+    "template": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap13:template:angvar_thestlecrit",
+          "second_darkness_ap13:template:cockroach_variant_keleshite_venomroach",
+          "second_darkness_ap13:template:cockroach_variant_mwangi_hissing"
+        ]
+      },
+      "files": [
+        "ap13_templates.lst"
+      ],
+      "held": 0,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 0,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/second_darkness/ap13",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap13 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap13 (after the join's generators), then check",
+      "what": "equipment: 1 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap13/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap13 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap13 (after the join's generators), then check",
+      "what": "monster: 5 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap13/monster/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap13 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap13 (after the join's generators), then check",
+      "what": "monster_ability: 14 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap13/monster_ability/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap13 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap13 (after the join's generators), then check",
+      "what": "template: 3 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap13/template/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/second_darkness/ap13\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/second_darkness/ap13/*.pcc"
+    }
+  ]
+}

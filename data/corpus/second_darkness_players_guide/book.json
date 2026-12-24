@@ -1,0 +1,182 @@
+{
+  "campaign": "Second Darkness Player's Guide (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "second_darkness_players_guide",
+  "kinds": {
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_players_guide:class:liberator"
+        ]
+      },
+      "files": [
+        "sdpg_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_players_guide:class_feature:freedom_of_movement_liberator",
+          "second_darkness_players_guide:class_feature:greater_sunder",
+          "second_darkness_players_guide:class_feature:liberator_poison_resistance",
+          "second_darkness_players_guide:class_feature:lockbreaker",
+          "second_darkness_players_guide:class_feature:quick_pick",
+          "second_darkness_players_guide:class_feature:silent_sunder",
+          "second_darkness_players_guide:class_feature:slaver_s_ruin",
+          "second_darkness_players_guide:class_feature:steely_resolve",
+          "second_darkness_players_guide:class_feature:to_the_rescue"
+        ]
+      },
+      "files": [
+        "sdpg_abilities_class.lst"
+      ],
+      "held": 0,
+      "pcgen": 9
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_players_guide:equipment:boots_trackless",
+          "second_darkness_players_guide:equipment:caver_s_hammock",
+          "second_darkness_players_guide:equipment:luthier_s_rapier",
+          "second_darkness_players_guide:equipment:mushroom_vest",
+          "second_darkness_players_guide:equipment:poison_indigo_dreams",
+          "second_darkness_players_guide:equipment:poison_riddleport_tea",
+          "second_darkness_players_guide:equipment:portable_stalactite",
+          "second_darkness_players_guide:equipment:potion_hero_s_brew",
+          "second_darkness_players_guide:equipment:ring_of_emancipation",
+          "second_darkness_players_guide:equipment:ring_of_the_stone_sibling",
+          "second_darkness_players_guide:equipment:salt_lamp",
+          "second_darkness_players_guide:equipment:spelunker_s_mail",
+          "second_darkness_players_guide:equipment:sporeblade"
+        ]
+      },
+      "files": [
+        "sdpg_equip_arms_armor.lst",
+        "sdpg_equip_general.lst",
+        "sdpg_equip_magic_items.lst"
+      ],
+      "held": 0,
+      "pcgen": 13
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_players_guide:feat:cypher_magic",
+          "second_darkness_players_guide:feat:cypher_script",
+          "second_darkness_players_guide:feat:dark_adept"
+        ]
+      },
+      "files": [
+        "sdpg_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 3
+    },
+    "language": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_players_guide:language:varisian"
+        ]
+      },
+      "files": [
+        "sdpg_languages.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_players_guide:spell:codespeak",
+          "second_darkness_players_guide:spell:hidden_knowledge",
+          "second_darkness_players_guide:spell:impede_speech",
+          "second_darkness_players_guide:spell:pattern_recognition"
+        ]
+      },
+      "files": [
+        "sdpg_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 4
+    },
+    "template": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_players_guide:template:liberator_bonus_darkvision",
+          "second_darkness_players_guide:template:liberator_darkvision",
+          "second_darkness_players_guide:template:liberator_new_darkvision"
+        ]
+      },
+      "files": [
+        "sdpg_templates.lst"
+      ],
+      "held": 0,
+      "pcgen": 3
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "sdpg_abilities.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 6,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/second_darkness/players_guide",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_players_guide --pcgen-path pathfinder/paizo/adventure_path/second_darkness/players_guide (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_players_guide/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_players_guide --pcgen-path pathfinder/paizo/adventure_path/second_darkness/players_guide (after the join's generators), then check",
+      "what": "class_feature: 9 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_players_guide/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_players_guide --pcgen-path pathfinder/paizo/adventure_path/second_darkness/players_guide (after the join's generators), then check",
+      "what": "equipment: 13 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_players_guide/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_players_guide --pcgen-path pathfinder/paizo/adventure_path/second_darkness/players_guide (after the join's generators), then check",
+      "what": "feat: 3 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_players_guide/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_players_guide --pcgen-path pathfinder/paizo/adventure_path/second_darkness/players_guide (after the join's generators), then check",
+      "what": "language: 1 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_players_guide/language/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_players_guide --pcgen-path pathfinder/paizo/adventure_path/second_darkness/players_guide (after the join's generators), then check",
+      "what": "spell: 4 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_players_guide/spell/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_players_guide --pcgen-path pathfinder/paizo/adventure_path/second_darkness/players_guide (after the join's generators), then check",
+      "what": "template: 3 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_players_guide/template/"
+    }
+  ]
+}
