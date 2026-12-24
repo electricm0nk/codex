@@ -249,7 +249,9 @@ fn every_bloodline_prints_the_class_skill_bonus_its_record_grants() {
         records.len() - blocked,
         mismatches.len()
     );
-    // 32 + heroes_of_golarion 2 + haunted_heroes_handbook 1 + blood_of_the_beast 1 (Naga) = 36 (`ls data/sheet_rules/*/class_feature | grep -c ^sorcerer_bloodline_`, less `_feat_`).
-    assert_eq!(records.len(), 36);
+    // 32 + heroes_of_golarion 2 + haunted_heroes_handbook 1 + blood_of_the_beast 1 (Naga)
+    // + blood_of_fiends 1 (Daemon, bof_abilities_class.lst:54) + champions_of_balance 1 (Impossible,
+    // cob_abilities_class.lst:98) = 38 (`ls data/sheet_rules/*/class_feature | grep -c ^sorcerer_bloodline_`, less `_feat_`).
+    assert_eq!(records.len(), 38);
     assert!(mismatches.is_empty(), "{mismatches:#?}");
 }
