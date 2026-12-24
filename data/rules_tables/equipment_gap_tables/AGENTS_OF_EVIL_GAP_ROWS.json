@@ -19,7 +19,7 @@
       "key": "Closing Offer",
       "name": "Closing Offer",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 10.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -29,7 +29,7 @@
       "key": "Fiend's Relief",
       "name": "Fiend's Relief",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 5.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -39,7 +39,7 @@
       "key": "Grave Marker Arrow",
       "name": "Grave Marker Arrow",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 0.05,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -49,7 +49,7 @@
       "key": "Snakebite",
       "name": "Snakebite",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 20.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -59,7 +59,7 @@
       "key": "Withershot",
       "name": "Withershot",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 1500.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null

@@ -8,7 +8,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": null,
+        "cost_gp": 6308.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,

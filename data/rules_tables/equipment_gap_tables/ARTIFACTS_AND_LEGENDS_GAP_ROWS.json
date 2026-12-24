@@ -19,7 +19,7 @@
       "key": "Armor of Skulls ~ AandL",
       "name": "Armor of Skulls",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 82150.0,
       "weight_lbs": 35.0,
       "description": "Intelligent; LE; Ego 10; Int 10, Wis 12, Cha 10; Senses 30 ft; Empathy; 1/day unleash either a 120-ft. line of electricity (24d8 dmg, Ref DC 37 for half) or 30 ft. burst of electricity (6d8 dmg, Ref DC 37 for half)",
       "name_pi_citation": null
@@ -39,7 +39,7 @@
       "key": "Blackaxe ~ AandL",
       "name": "Blackaxe",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 75000.0,
       "weight_lbs": 50.0,
       "description": "Epic weapon, +1d6 acid (additional +2d10 on crit), Heal 1/min by striking living tree",
       "name_pi_citation": null
@@ -49,7 +49,7 @@
       "key": "Bound Blade ~ AandL",
       "name": "Bound Blade",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 53000.0,
       "weight_lbs": 6.0,
       "description": "Intelligent; LE; Ego 10; Int 10, Wis 10, Cha 12; Senses 30 ft; Empathy; When reducing target to 0 hp, weilder may cast soul bind (DC 25) to trap target's soul",
       "name_pi_citation": null
@@ -69,7 +69,7 @@
       "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_14)",
       "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_14)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 242300.0,
       "weight_lbs": 8.0,
       "description": "Evil wielders damaged by Searing Light every round they hold the weapon; Every year on the 20th of Pharast, the mace disappears to aid another",
       "name_pi_citation": [
@@ -82,7 +82,7 @@
       "key": "Scepter of Ages ~ AandL",
       "name": "Scepter of Ages",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 50300.0,
       "weight_lbs": 8.0,
       "description": "Creatues struck age 1 year/point of dmg (x2 on a crit), constructs, outsiders, and undead are immune to this, this effect does not affect mental abilities due to new age, only physical abilities; wielder can open a portal in time (see text)",
       "name_pi_citation": null
@@ -92,7 +92,7 @@
       "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_16)",
       "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_16)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 100150.0,
       "weight_lbs": 10.0,
       "description": "1/day can invoke a modified version of fire shield; wielder can redirect one melee or ranged attack against adjacent ally to himself; Allies within 100 ft gain effects of bless and prayer as well as status regarding wielder; Shield absorcs any attack that would kill the wielder, shattering itself to protect them",
       "name_pi_citation": [
@@ -105,7 +105,7 @@
       "key": "Staff of the Slain ~ AandL",
       "name": "Staff of the Slain",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 98300.0,
       "weight_lbs": 6.0,
       "description": "Dual Intelligent; NG and LE; Ego 10; Senses 30 ft; Int 12, Wis 10, Cha 10; Empathy; Wielder may change energy type of spells he casts to electricity",
       "name_pi_citation": null
@@ -115,7 +115,7 @@
       "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_18)",
       "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_18)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 72300.0,
       "weight_lbs": 4.0,
       "description": "Wielder is immune to all enchantment effects, caster not aware effect failed; creatures struck affected by Charm Monster (DC 20, 25 on a crit), only one creature may be charmed at a time",
       "name_pi_citation": [
@@ -128,7 +128,7 @@
       "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_19)",
       "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_19)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 162300.0,
       "weight_lbs": 2.0,
       "description": "Blade (but not hilt) is invisible, grants +5 on Bluff to fient if opponent cannot see through invisibility; on critical hit casts Weird on target and target's allies within 30 ft",
       "name_pi_citation": [
@@ -141,7 +141,7 @@
       "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_20)",
       "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_20)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 75000.0,
       "weight_lbs": 4.0,
       "description": "Foes struck are affected by Slow (DC 20 Fort negates), or on a critical hit, transformed into a crystalline statue as by flesh to stone (DC 25 Fort to negate)",
       "name_pi_citation": [
@@ -154,7 +154,7 @@
       "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_21)",
       "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_21)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 98300.0,
       "weight_lbs": 8.0,
       "description": "Deals additional 5d6 fire dmg on a hit (DC 20 Ref to negate); On a critical hit, explodes into a fireball, 10d6 dmg to all within 20 ft (DC 25 Ref for half)",
       "name_pi_citation": [
@@ -167,7 +167,7 @@
       "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_22)",
       "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_22)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 50300.0,
       "weight_lbs": 2.0,
       "description": "After striking a creature, gains the Bane weapon special ability matching creature struck, persists until end of day or different creature type is struck; Casts Dimension Door on Large or smaller foes when struck (DC 20 Will negates), or Teleport on a critical hit (DC 25 Will negates), wielder determines where foe is sent",
       "name_pi_citation": [
@@ -180,7 +180,7 @@
       "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_23)",
       "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_23)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 72300.0,
       "weight_lbs": 6.0,
       "description": "When used to augment Armor Class, the sword does not cease augmenting attacks and damage [AC added automatically by PCGen]; Creatures struck must save (DC 20 Will) or lose highest level active spell effect (if any); On critical hit save (DC 25 WILL) or target loses all active spell effects",
       "name_pi_citation": [
@@ -193,7 +193,7 @@
       "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_24)",
       "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_24)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 98300.0,
       "weight_lbs": 8.0,
       "description": "Glows green when within 50 feet of an undead creature; anytime the wielder takes damage from the vicious special ability he adds an amount equal to that damage to his next attack roll; Targets struck must save (DC 20 Fort) or take an additional 1d6 dmg, which wielder gains as bonus hp for 1 hour; on a critical, target must save (DC 25 Fort) or be slain, half of remaining hp gained by wielder; Creatures killed by sword rise as juju zombies (Bestiary 2) 1d4 rounds later, sword can control 32 HD of zombies",
       "name_pi_citation": [
@@ -206,7 +206,7 @@
       "key": "Sword of Lust ~ Dormant ~ AandL",
       "name": "Sword of Lust (Dormant)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 18300.0,
       "weight_lbs": 4.0,
       "description": "This weapon is dormant until while there is no active Runelord of Lust",
       "name_pi_citation": null
@@ -216,7 +216,7 @@
       "key": "Sword of Pride ~ Dormant ~ AandL",
       "name": "Sword of Pride (Dormant)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 72300.0,
       "weight_lbs": 2.0,
       "description": "Blade (but not hilt) is invisible, grants +5 on Bluff to fient if opponent cannot see through invisibility; This weapon is dormant until while there is no active Runelord of Pride",
       "name_pi_citation": null
@@ -226,7 +226,7 @@
       "key": "Sword of Greed ~ Dormant ~ AandL",
       "name": "Sword of Greed (Dormant)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 21000.0,
       "weight_lbs": 4.0,
       "description": "This weapon is dormant until while there is no active Runelord of Greed",
       "name_pi_citation": null
@@ -236,7 +236,7 @@
       "key": "Sword of Wrath ~ Dormant ~ AandL",
       "name": "Sword of Wrath (Dormant)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 32300.0,
       "weight_lbs": 8.0,
       "description": "This weapon is dormant until while there is no active Runelord of Wrath",
       "name_pi_citation": null
@@ -246,7 +246,7 @@
       "key": "Sword of Sloth ~ Dormant ~ AandL",
       "name": "Sword of Sloth (Dormant)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 8300.0,
       "weight_lbs": 2.0,
       "description": "This weapon is dormant until while there is no active Runelord of Sloth",
       "name_pi_citation": null
@@ -256,7 +256,7 @@
       "key": "Sword of Envy ~ Dormant ~ AandL",
       "name": "Sword of Envy (Dormant)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 18300.0,
       "weight_lbs": 6.0,
       "description": "This weapon is dormant until while there is no active Runelord of Envy",
       "name_pi_citation": null
@@ -266,7 +266,7 @@
       "key": "Sword of Gluttony ~ Dormant ~ AandL",
       "name": "Sword of Gluttony (Dormant)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 32300.0,
       "weight_lbs": 8.0,
       "description": "This weapon is dormant until while there is no active Runelord of Gluttony",
       "name_pi_citation": null
@@ -276,7 +276,7 @@
       "key": "Mantis Blade ~ AandL",
       "name": "Mantis Blade",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 32300.0,
       "weight_lbs": 2.0,
       "description": "Intelligent; LE; Ego 16; Int 10, Wis 12, Cha 14; Senses 60 ft, darkvision; Telepathy; Special Purpose-slay all; 1/day when wounding a creature, the wielder can activate the Bane special ability as a swift action (only against the creature type wounded, lasts 10 min)",
       "name_pi_citation": null
@@ -286,7 +286,7 @@
       "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_37)",
       "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_37)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 50300.0,
       "weight_lbs": 8.0,
       "description": "Intelligent; CN; Ego 25; Int 11, Wis 12, Cha 15; Senses 60 ft; Empathy; Special Purpose-defeat/slay all; Dedicated Power-wielder gains freedom of movement and dispel magic (CL 20th) against opposing attacks and effects; After winning a contest of will, it uses modify memory to mislead its wielder into believing he's a barbarian warlord and slowly changes the features of the wielder to match",
       "name_pi_citation": [
@@ -299,7 +299,7 @@
       "key": "Raven's Head ~ AandL",
       "name": "Raven's Head",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 32300.0,
       "weight_lbs": 8.0,
       "description": "Undead hit must make Will save (DC 14) or be destroyed; The wielder can use the Channel Smite feat as if she were a cleric of four levels higher (+2 on the DC and +2d6 damage) and an extra three times per day",
       "name_pi_citation": null
@@ -309,7 +309,7 @@
       "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_39)",
       "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_39)",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 72300.0,
       "weight_lbs": 6.0,
       "description": "[redacted PI]",
       "name_pi_citation": [

@@ -3,7 +3,7 @@
   "completeness": "full",
   "data": {
     "category": "ArmsArmor",
-    "cost_gp": 0.0,
+    "cost_gp": 32300.0,
     "description": "Undead hit must make Will save (DC 14) or be destroyed; The wielder can use the Channel Smite feat as if she were a cleric of four levels higher (+2 on the DC and +2d6 damage) and an extra three times per day",
     "key": "Raven's Head ~ AandL",
     "name": "Raven's Head",

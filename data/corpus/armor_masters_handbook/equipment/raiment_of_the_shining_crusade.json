@@ -3,7 +3,7 @@
   "completeness": "chassis_only",
   "data": {
     "category": "ArmsArmor",
-    "cost_gp": null,
+    "cost_gp": 600.0,
     "description": null,
     "key": "Raiment of the Shining Crusade",
     "name": "Raiment of the Shining Crusade",

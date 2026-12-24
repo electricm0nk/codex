@@ -94,7 +94,7 @@
       "key": "Deck of Slivering Fate",
       "name": "Deck of Slivering Fate",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 13000.5,
       "weight_lbs": null,
       "description": "When this 54 card harrow deck's wielder uses the Deadly Dealer feat, the cards deal slashing damage instead of piercing,and the bonus damage from the Arcane Strike feat is doubled.",
       "name_pi_citation": null
@@ -114,7 +114,7 @@
       "key": "Snakebite Dagger",
       "name": "Snakebite Dagger",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 9760.0,
       "weight_lbs": null,
       "description": "DC of any injury poison coating this blade increases by 2; 1/day wielder can cause the dagger to seep neurotoxin (DC 16 Will save or be affected by modify memory)",
       "name_pi_citation": null
@@ -124,7 +124,7 @@
       "key": "Man Mountain Armor",
       "name": "Man Mountain Armor",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 44350.0,
       "weight_lbs": null,
       "description": "3 times/day, can turn area around wearer into difficult terrain when struck in melee combat, may knock adjacent opponents prone.",
       "name_pi_citation": null

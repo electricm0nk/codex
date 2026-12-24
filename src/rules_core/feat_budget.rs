@@ -359,7 +359,12 @@ pub(crate) fn repeats_the_line(rule: &SheetRule, earlier: &SheetRule) -> bool {
     let (book, kind, slug) = split_rule_id(&rule.id);
     let (earlier_book, earlier_kind, earlier_slug) = split_rule_id(&earlier.id);
     // A record every character holds is one PCGen object (`Default`) that each book `.MOD`s: the book does not name it.
-    let same_record = (kind, slug) == (earlier_kind, earlier_slug) && (book == earlier_book || (rule.always_held && earlier.always_held));
+    // Its `.MOD` in a class abilities file is filed as a class feature by the file's name: still that object.
+    let same_record = if rule.always_held && earlier.always_held {
+        slug == earlier_slug
+    } else {
+        (book, kind, slug) == (earlier_book, earlier_kind, earlier_slug)
+    };
     same_record
         && rule.target == earlier.target
         && rule.value == earlier.value

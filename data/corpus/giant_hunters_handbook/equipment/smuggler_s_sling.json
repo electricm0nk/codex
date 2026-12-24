@@ -3,7 +3,7 @@
   "completeness": "full",
   "data": {
     "category": "ArmsArmor",
-    "cost_gp": 0.0,
+    "cost_gp": 5300.0,
     "description": "+5 Slight of Hand to conceal. 5/day load with a conjured, magical bullet.",
     "key": "Smuggler's Sling",
     "name": "Smuggler's Sling",

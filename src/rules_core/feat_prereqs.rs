@@ -998,7 +998,9 @@ mod prerequisite_tests {
         // **544 -> 567** with the STC-50 batch 2 feat gap rows (J2, this test's failing-run count).
         // **567 -> 593** with the batch 3 feat gap rows (J3, this test's failing-run count).
         // **593 -> 621** with the batch 4 feat gap rows (J4, this test's failing-run count).
-        assert_eq!(eligible, 770, "a starting Fighter's real eligible-feat count");
+        // **770 -> 771** when the index kept Torch Bearer (inner_sea_gods, no `PRE`) apart from Torchbearer
+        // (dungeoneers_handbook, `PRELEVEL:MIN=5`): both had read the second one's gate.
+        assert_eq!(eligible, 771, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine

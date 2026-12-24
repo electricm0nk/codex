@@ -6,7 +6,7 @@
     "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_23)",
     "category": "ArmsArmor",
     "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_23)",
-    "cost_gp": 0.0,
+    "cost_gp": 72300.0,
     "weight_lbs": 6.0,
     "description": "When used to augment Armor Class, the sword does not cease augmenting attacks and damage [AC added automatically by PCGen]; Creatures struck must save (DC 20 Will) or lose highest level active spell effect (if any); On critical hit save (DC 25 WILL) or target loses all active spell effects"
   },

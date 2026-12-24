@@ -3,7 +3,7 @@
   "completeness": "full",
   "data": {
     "category": "ArmsArmor",
-    "cost_gp": 0.0,
+    "cost_gp": 50300.0,
     "description": "Creatues struck age 1 year/point of dmg (x2 on a crit), constructs, outsiders, and undead are immune to this, this effect does not affect mental abilities due to new age, only physical abilities; wielder can open a portal in time (see text)",
     "key": "Scepter of Ages ~ AandL",
     "name": "Scepter of Ages",

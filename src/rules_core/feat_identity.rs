@@ -176,6 +176,9 @@ mod tests {
         // none), and the prerequisite gate keeps them apart by their words before the fold
         // (`feat_prereqs` `two_feats_whose_names_fold_together_keep_their_own_records`).
         const KNOWN_DISTINCT_COLLISION: (&str, &str) = ("Torch Bearer", "Torchbearer");
+        // One feat in two printings, one slug: inner_sea_gods `Charge Of The Righteous`
+        // (isg_abilities_feat.lst:26) and faiths_of_purity `Charge of the Righteous` (fop_feats.lst:14).
+        const KNOWN_CASE_REPRINT: (&str, &str) = ("Charge Of The Righteous", "Charge of the Righteous");
         let mut by_identity: HashMap<String, &'static str> = HashMap::new();
         let mut checked = 0;
         for book in all_feat_tables() {
@@ -183,7 +186,7 @@ mod tests {
                 checked += 1;
                 let identity = fold(entry.key);
                 if let Some(previous) = by_identity.insert(identity.clone(), entry.key) {
-                    let pair_is_known = [KNOWN_TYPO_COLLISION, KNOWN_DISTINCT_COLLISION]
+                    let pair_is_known = [KNOWN_TYPO_COLLISION, KNOWN_DISTINCT_COLLISION, KNOWN_CASE_REPRINT]
                         .iter()
                         .any(|pair| (previous, entry.key) == *pair || (entry.key, previous) == *pair);
                     assert!(

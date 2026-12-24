@@ -194,7 +194,7 @@
       "key": "Dizzying Bullet",
       "name": "Dizzying Bullet",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 496.0,
       "weight_lbs": 0.5,
       "description": "Target shaken, DC 13 Fortitude.",
       "name_pi_citation": null
@@ -204,7 +204,7 @@
       "key": "Mute Dart",
       "name": "Mute Dart",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 566.0,
       "weight_lbs": 0.0,
       "description": "Silence 20-ft.radius, DC 13 Will if individual struck.",
       "name_pi_citation": null
@@ -214,7 +214,7 @@
       "key": "Phase Arrow",
       "name": "Phase Arrow",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 916.0,
       "weight_lbs": 0.05,
       "description": "Ignores all cover.",
       "name_pi_citation": null
@@ -224,7 +224,7 @@
       "key": "Reporting Cartridge",
       "name": "Reporting Cartridge",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 566.0,
       "weight_lbs": 0.0,
       "description": "Wielder uses clairaudience from location bullet lands.",
       "name_pi_citation": null
@@ -234,7 +234,7 @@
       "key": "Scouting Cartridge",
       "name": "Scouting Cartridge",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 566.0,
       "weight_lbs": 0.0,
       "description": "Wielder uses clairvoyance from location bullet lands.",
       "name_pi_citation": null
@@ -244,7 +244,7 @@
       "key": "Splitting Bolt",
       "name": "Splitting Bolt",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 346.0,
       "weight_lbs": 0.1,
       "description": "Attacks two additional targets after first target is hit.",
       "name_pi_citation": null
@@ -264,7 +264,7 @@
       "key": "Venomous Whisper Dart",
       "name": "Venomous Whisper Dart",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 1466.0,
       "weight_lbs": 0.0,
       "description": "Suggestion, DC 14 Will.",
       "name_pi_citation": null
@@ -274,7 +274,7 @@
       "key": "Vulnerability Bolt",
       "name": "Vulnerability Bolt",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 496.0,
       "weight_lbs": 0.0,
       "description": "Poisons are more effective if applies to this bolt.",
       "name_pi_citation": null

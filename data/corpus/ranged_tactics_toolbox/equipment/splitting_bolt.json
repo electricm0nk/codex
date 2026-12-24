@@ -3,7 +3,7 @@
   "completeness": "full",
   "data": {
     "category": "ArmsArmor",
-    "cost_gp": 0.0,
+    "cost_gp": 346.0,
     "description": "Attacks two additional targets after first target is hit.",
     "key": "Splitting Bolt",
     "name": "Splitting Bolt",

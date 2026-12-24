@@ -382,7 +382,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": "Padded Armor (Base)",
-        "cost_gp": null,
+        "cost_gp": 11665.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -849,7 +849,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": 4.0,
+        "weight_lbs": 2.0,
         "wield_category": null
       },
       "source_ref": {
@@ -1050,7 +1050,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": 10.0,
+        "weight_lbs": 5.0,
         "wield_category": null
       },
       "source_ref": {

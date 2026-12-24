@@ -23,7 +23,7 @@
       "key": "Codex-Named Unit (equipment_dungeons_of_pi_dung_equip_arms_armor_lst_6)",
       "name": "Codex-Named Unit (equipment_dungeons_of_pi_dung_equip_arms_armor_lst_6)",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 91712.0,
       "weight_lbs": null,
       "description": "Intelligent; LE; Ego 13; Int 12, Wis 5, Cha 16; Senses 60 ft, darkvision 60 ft.; Speech - Dwarven, Undercommon;Knowledge (dungeoneering) +14;Purpose Defeat dwarves (Norgir's Ruin can detect dwarves within 60 feet, and can cast earthquake once per day in any area that includes structures built by dwarves)",
       "name_pi_citation": [
@@ -36,8 +36,8 @@
       "key": "Deadflesh Waraxe",
       "name": "Deadflesh Waraxe",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
-      "weight_lbs": null,
+      "cost_gp": 12000.0,
+      "weight_lbs": 4.0,
       "description": "Whenever an undead creature is slain with a deadflesh waraxe, the axe allows a portion of the destroyed undead's necromantic energy to flow through the axe and into the wielder's body, causing the wielder to become shaken for 1 minute if he fails a DC 15 Will save. These effects stack with each other-the second time the victim succumbs, he becomes frightened. The third time, he is panicked and drops the deadflesh waraxe in his attempt to flee.",
       "name_pi_citation": null
     },

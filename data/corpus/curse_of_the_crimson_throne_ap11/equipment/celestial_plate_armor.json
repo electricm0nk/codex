@@ -3,7 +3,7 @@
   "completeness": "full",
   "data": {
     "category": "ArmsArmor",
-    "cost_gp": 0.0,
+    "cost_gp": 28650.0,
     "description": "Allows the wearer to fly on command once per day. Aura faint transmutation (Good).  Celestial plate armor is a sturdier version of the standard celestial armor. This bright silver suit of +3 full plate is remarkably light, and is treated as medium armor. It has a maximum Dexterity bonus of +6, an armor check penalty of -3, and an arcane spell failure chance of 20%. It allows the wearer to use fly on command (as the spell) once per day.",
     "key": "Celestial Plate Armor",
     "name": "Celestial Plate Armor",

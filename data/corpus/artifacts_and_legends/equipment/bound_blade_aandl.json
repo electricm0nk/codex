@@ -3,7 +3,7 @@
   "completeness": "full",
   "data": {
     "category": "ArmsArmor",
-    "cost_gp": 0.0,
+    "cost_gp": 53000.0,
     "description": "Intelligent; LE; Ego 10; Int 10, Wis 10, Cha 12; Senses 30 ft; Empathy; When reducing target to 0 hp, weilder may cast soul bind (DC 25) to trap target's soul",
     "key": "Bound Blade ~ AandL",
     "name": "Bound Blade",

@@ -3,7 +3,7 @@
   "completeness": "full",
   "data": {
     "category": "ArmsArmor",
-    "cost_gp": 0.0,
+    "cost_gp": 45425.0,
     "description": "Damage and crit as by specific weapon form used. Can be thrown on ground to create a damaging fog cloud.",
     "key": "Feast of Rats",
     "name": "Feast of Rats",

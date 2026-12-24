@@ -14,7 +14,7 @@
       "key": "Codex-Named Unit (equipment_armor_masters_handbook_amh_equip_arms_armor_lst_6)",
       "name": "Codex-Named Unit (equipment_armor_masters_handbook_amh_equip_arms_armor_lst_6)",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 50.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": [
@@ -27,7 +27,7 @@
       "key": "Legion Armor",
       "name": "Legion Armor",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 250.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -47,7 +47,7 @@
       "key": "Elemental Bulwark (Acid)",
       "name": "Elemental Bulwark (Acid)",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 150.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -57,7 +57,7 @@
       "key": "Elemental Bulwark (Cold)",
       "name": "Elemental Bulwark (Cold)",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 150.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -67,7 +67,7 @@
       "key": "Elemental Bulwark (Electricity)",
       "name": "Elemental Bulwark (Electricity)",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 150.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -77,7 +77,7 @@
       "key": "Elemental Bulwark (Fire)",
       "name": "Elemental Bulwark (Fire)",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 150.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -87,7 +87,7 @@
       "key": "Raiment of the Shining Crusade",
       "name": "Raiment of the Shining Crusade",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 600.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -97,7 +97,7 @@
       "key": "Arachnid Harness",
       "name": "Arachnid Harness",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 10.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -107,7 +107,7 @@
       "key": "Armor of the Pure Legion",
       "name": "Armor of the Pure Legion",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 150.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -117,7 +117,7 @@
       "key": "Shifting Jerkin",
       "name": "Shifting Jerkin",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 15.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -127,7 +127,7 @@
       "key": "Stone-Eater Armor",
       "name": "Stone-Eater Armor",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 1800.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -167,7 +167,7 @@
       "key": "Gunner's Buckler",
       "name": "Gunner's Buckler",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 5.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -177,7 +177,7 @@
       "key": "Challenging Shield",
       "name": "Challenging Shield",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 20.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -187,7 +187,7 @@
       "key": "Lens of the Dark Tapestry",
       "name": "Lens of the Dark Tapestry",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 20.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -197,7 +197,7 @@
       "key": "Phalanx Shield",
       "name": "Phalanx Shield",
       "category": "ArmsArmor",
-      "cost_gp": null,
+      "cost_gp": 30.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null

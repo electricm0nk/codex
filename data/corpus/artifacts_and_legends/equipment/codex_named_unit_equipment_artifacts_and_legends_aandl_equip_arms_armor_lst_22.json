@@ -6,7 +6,7 @@
     "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_22)",
     "category": "ArmsArmor",
     "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_22)",
-    "cost_gp": 0.0,
+    "cost_gp": 50300.0,
     "weight_lbs": 2.0,
     "description": "After striking a creature, gains the Bane weapon special ability matching creature struck, persists until end of day or different creature type is struck; Casts Dimension Door on Large or smaller foes when struck (DC 20 Will negates), or Teleport on a critical hit (DC 25 Will negates), wielder determines where foe is sent"
   },

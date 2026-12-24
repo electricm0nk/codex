@@ -3,7 +3,7 @@
   "completeness": "chassis_only",
   "data": {
     "category": "ArmsArmor",
-    "cost_gp": 0.0,
+    "cost_gp": 25.0,
     "description": null,
     "key": "Blink Dog Hide",
     "name": "Blink Dog Hide",

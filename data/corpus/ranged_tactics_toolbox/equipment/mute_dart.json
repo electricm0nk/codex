@@ -3,7 +3,7 @@
   "completeness": "full",
   "data": {
     "category": "ArmsArmor",
-    "cost_gp": 0.0,
+    "cost_gp": 566.0,
     "description": "Silence 20-ft.radius, DC 13 Will if individual struck.",
     "key": "Mute Dart",
     "name": "Mute Dart",

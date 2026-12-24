@@ -14,7 +14,7 @@
       "key": "Shieldmarshal's Ward",
       "name": "Shieldmarshal's Ward",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 5.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null

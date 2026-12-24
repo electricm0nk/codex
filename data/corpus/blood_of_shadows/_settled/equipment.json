@@ -635,7 +635,7 @@
           "die_size": 4
         },
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 45425.0,
         "critical_multiplier": 2,
         "critical_threat_range": [
           19,
@@ -1412,7 +1412,7 @@
           "die_size": 8
         },
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 64300.0,
         "critical_multiplier": 3,
         "critical_threat_range": [
           20,

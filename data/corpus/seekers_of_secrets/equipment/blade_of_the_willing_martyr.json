@@ -3,7 +3,7 @@
   "completeness": "full",
   "data": {
     "category": "ArmsArmor",
-    "cost_gp": 0.0,
+    "cost_gp": 60300.0,
     "description": "Forge life link between you and target by spilling blood on significant item (DC23 Will save)",
     "key": "Blade of the Willing Martyr",
     "name": "Blade of the Willing Martyr",
