@@ -881,7 +881,7 @@ mod tests {
         // + 29 SD31-E6-F8-002 gap rows (Isr 26, MonsterCodex 3).
         // + 1 with SD-32 Gate 0 book-onboarding precondition's 9
         // inner_sea_taverns rows joined on (`Drinking Buddy`, `TYPE:Teamwork`).
-        assert_eq!(counts("Teamwork"), 62); // + 4 batch 3 gap rows (J3), + 5 batch 4 (J4)
+        assert_eq!(counts("Teamwork"), 80); // + 4 batch 3 gap rows (J3), + 5 batch 4 (J4)
         assert_eq!(counts("Panache"), 4);
         // PU's three `###Block:`-derived categories; no other book has them.
         assert_eq!(counts("Alignment"), 9);
@@ -891,7 +891,7 @@ mod tests {
         // `TYPE:Story`.
         // + 4 SD31-E6-F8-002 gap rows (horror_adventures, its own
         // `TYPE:Story` feats).
-        assert_eq!(counts("Story"), 37); // + 1 STC-50 batch 1 gap row, + 7 batch 2 (J2), + 2 batch 4 (J4)
+        assert_eq!(counts("Story"), 66); // + 1 STC-50 batch 1 gap row, + 7 batch 2 (J2), + 2 batch 4 (J4)
         // `SD31-E6-F8-002` -- two brand-new categories, present ONLY as gap
         // rows (`category` is the corpus `TYPE:` token's first dot-segment
         // verbatim, never remapped to an existing book's enum spelling, so

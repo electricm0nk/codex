@@ -884,6 +884,80 @@
     },
     {
       "blocker": null,
+      "book": "paths_of_the_righteous",
+      "classId": "class:brewkeeper",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment NG or CG"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: Craft (Alchemy) ranks at least 5, Profession (Brewer) ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Brew Potion"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest spell level at least 2"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Brewkeeper",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "elves_of_golarion",
+      "classId": "class:brightness_seeker",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Iron Will"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: at least 2 of: Knowledge (Nature) ranks at least 4, Knowledge (Religion) ranks at least 8, at least 2 of: Knowledge (Nature) ranks at least 8, Knowledge (Religion) ranks at least 4"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires IsElf"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Perception ranks at least 4, Survival ranks at least 4"
+        },
+        {
+          "condition": "Feat: Iron Will; Race: Elf; Skills: Perception 4 ranks, Survival 4 ranks, Knowledge (nature) 4 ranks and Knowledge (religion) 8 ranks (or vice versa).",
+          "status": "situational",
+          "text": "Feat: Iron Will; Race: Elf; Skills: Perception 4 ranks, Survival 4 ranks, Knowledge (nature) 4 ranks and Knowledge (religion) 8 ranks (or vice versa)."
+        }
+      ],
+      "hitDie": 6,
+      "label": "Brightness Seeker",
+      "maxLevel": 5,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
       "book": "ultimate_psionics",
       "classId": "class:cerebremancer",
       "entryRequirements": [
@@ -906,6 +980,38 @@
       "hitDie": 6,
       "label": "Cerebremancer",
       "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "second_darkness_ap14",
+      "classId": "class:chevalier",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG or NG or CG"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Diplomacy ranks at least 1, Knowledge (Local) ranks at least 1"
+        },
+        {
+          "condition": "A would-be chevalier must have succeeded at a challenge requiring great heroism",
+          "status": "situational",
+          "text": "A would-be chevalier must have succeeded at a challenge requiring great heroism"
+        },
+        {
+          "condition": null,
+          "status": "met",
+          "text": "base attack bonus at least 6"
+        }
+      ],
+      "hitDie": 10,
+      "label": "Chevalier",
+      "maxLevel": 3,
       "nextLevel": 1,
       "requirementsAllMet": false
     },
@@ -1477,6 +1583,250 @@
     },
     {
       "blocker": null,
+      "book": "ironfang_invasion_ap116",
+      "classId": "class:codex_named_unit_class_ironfang_invasion_ap116_ap116_classes_lst_7",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment CG or CN or NG or TN"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Stealth ranks at least 5, Survival ranks at least 5"
+        },
+        {
+          "condition": "You must defeat an evil enemy of a CR 5 levels higher than your character level. This victory must be witnessed by a Chernasardo Ranger.",
+          "status": "situational",
+          "text": "You must defeat an evil enemy of a CR 5 levels higher than your character level. This victory must be witnessed by a Chernasardo Ranger."
+        },
+        {
+          "condition": null,
+          "status": "met",
+          "text": "base attack bonus at least 5"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Codex Named Unit Class Ironfang Invasion Ap116 Ap116 Classes Lst 7",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "paths_of_the_righteous",
+      "classId": "class:codex_named_unit_class_paths_of_the_righteous_pathr_classes_iswg_lst_5",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment NG"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: Knowledge (Nature) ranks at least 5, Knowledge (Religion) ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest spell level at least 2"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Codex Named Unit Class Paths Of The Righteous Pathr Classes Iswg Lst 5",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "paths_of_the_righteous",
+      "classId": "class:codex_named_unit_class_paths_of_the_righteous_pathr_classes_lst_5",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Ghost Whisperer"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Knowledge (Religion) ranks at least 3, Perform (Dance) ranks at least 6"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment NG or CG"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest spell level at least 2"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Codex Named Unit Class Paths Of The Righteous Pathr Classes Lst 5",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "people_of_the_sands",
+      "classId": "class:codex_named_unit_class_people_of_the_sands_psand_classes_lst_35",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Brew Potion"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 4 of: Craft (Alchemy) ranks at least 5, Knowledge (Nature) ranks at least 5, Profession (Herbalist) ranks at least 5, Spellcraft ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest arcane spell level at least 2"
+        }
+      ],
+      "hitDie": 6,
+      "label": "Codex Named Unit Class People Of The Sands Psand Classes Lst 35",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "paths_of_the_righteous",
+      "classId": "class:crimson_templar",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "met",
+          "text": "base attack bonus at least 6"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: requires Exotic Weapon Proficiency and requires Bastard sword chosen for Exotic Weapon Proficiency, requires Power Attack, requires Vital Strike"
+        }
+      ],
+      "hitDie": 10,
+      "label": "Crimson Templar",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "qadira_gateway_to_the_east",
+      "classId": "class:daivrat",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Spell Focus"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Conjuration chosen for Spell Focus"
+        },
+        {
+          "condition": null,
+          "status": "met",
+          "text": "not requires alignment NE or LE or CE"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: requires the Aquan language, requires the Auran language, requires the Ignan language, requires the Terran language"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Knowledge (Arcana) ranks at least 7, Knowledge (Planes) ranks at least 7, Spellcraft ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest spell level at least 3"
+        },
+        {
+          "condition": "Must have had peaceful contact with a true genie (djinni, efreeti, marid, or shaitan).",
+          "status": "situational",
+          "text": "Must have had peaceful contact with a true genie (djinni, efreeti, marid, or shaitan)."
+        }
+      ],
+      "hitDie": 6,
+      "label": "Daivrat",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "paths_of_the_righteous",
+      "classId": "class:darechaser",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "met",
+          "text": "base attack bonus at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG or NG or CG"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Athletic (Climb)"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Acrobatics ranks at least 5, Climb ranks at least 5, Swim ranks at least 5"
+        }
+      ],
+      "hitDie": 10,
+      "label": "Darechaser",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
       "book": "ultimate_psionics",
       "classId": "class:dark_tempest",
       "entryRequirements": [
@@ -1572,6 +1922,75 @@
       ],
       "hitDie": 8,
       "label": "Demoniac",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "second_darkness_ap15",
+      "classId": "class:demonic_initiate",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Iron Will"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment CE"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Knowledge (Planes) ranks at least 5, Spellcraft ranks at least 1"
+        },
+        {
+          "condition": "Foresworn to a demonic patron",
+          "status": "situational",
+          "text": "Foresworn to a demonic patron"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Demonic Initiate",
+      "maxLevel": 5,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "paths_of_the_righteous",
+      "classId": "class:devoted_muse",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "met",
+          "text": "base attack bonus at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG or NG or CG"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Bluff ranks at least 3, Knowledge (History) ranks at least 3, Perform (Dance) ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: requires Combat Expertise (AC), requires Improved Feint, requires Weapon Finesse from feat (no record in the corpus)"
+        }
+      ],
+      "hitDie": 10,
+      "label": "Devoted Muse",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false
@@ -1923,6 +2342,38 @@
     },
     {
       "blocker": null,
+      "book": "elemental_masters_handbook",
+      "classId": "class:genie_binder",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: requires Persuasive (Diplomacy), requires Spell Focus and requires Conjuration chosen for Spell Focus"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LE or NE or CE or LN or TN or CN"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Diplomacy ranks at least 4, Knowledge (Nobility) ranks at least 4, Knowledge (Planes) ranks at least 11"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: requires Planar Ally, requires Planar Binding, requires Summon Monster VI"
+        }
+      ],
+      "hitDie": 6,
+      "label": "Genie Binder",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
       "book": "adventurers_guide",
       "classId": "class:gray_corsair",
       "entryRequirements": [
@@ -1944,6 +2395,80 @@
       ],
       "hitDie": 8,
       "label": "Gray Corsair",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "paths_of_the_righteous",
+      "classId": "class:heritor_knight",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "met",
+          "text": "base attack bonus at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG or NG or LN"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "Knowledge (Religion) ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: requires Iron Will, requires Skill Focus and requires Knowledge religion chosen for Skill Focus, requires Weapon Focus and requires Longsword chosen for Weapon Focus"
+        }
+      ],
+      "hitDie": 10,
+      "label": "Heritor Knight",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "paths_of_the_righteous",
+      "classId": "class:hinterlander",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG or NG"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Knowledge (Nature) ranks at least 5, Survival ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: requires Endurance, requires Weapon Focus and requires Longbow chosen for Weapon Focus"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest spell level at least 1"
+        }
+      ],
+      "hitDie": 10,
+      "label": "Hinterlander",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false
@@ -2009,6 +2534,60 @@
     },
     {
       "blocker": null,
+      "book": "pirates_of_the_inner_sea",
+      "classId": "class:inner_sea_pirate",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "met",
+          "text": "not requires alignment LG or LN or LE"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Appraise ranks at least 5, Profession (Sailor) ranks at least 5, Swim ranks at least 5"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Inner Sea Pirate",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "second_darkness_players_guide",
+      "classId": "class:liberator",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: requires Improved Sunder, requires Power Attack, requires Stealthy (Escape Artist)"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment NG or CG or TN or CN or NE or CE"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Escape Artist ranks at least 3, Disable Device ranks at least 3"
+        },
+        {
+          "condition": null,
+          "status": "met",
+          "text": "base attack bonus at least 5"
+        }
+      ],
+      "hitDie": 10,
+      "label": "Liberator",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
       "book": "inner_sea_intrigue",
       "classId": "class:lion_blade",
       "entryRequirements": [
@@ -2045,6 +2624,38 @@
       ],
       "hitDie": 8,
       "label": "Lion Blade",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "people_of_the_sands",
+      "classId": "class:living_monolith",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: requires Endurance, requires Iron Will"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: requires the Ancient Osiriani language, requires the Sphinx language"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Knowledge (Engineering) ranks at least 4, Knowledge (History) ranks at least 4, Knowledge (Religion) ranks at least 2"
+        },
+        {
+          "condition": null,
+          "status": "met",
+          "text": "base attack bonus at least 5"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Living Monolith",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false
@@ -2405,6 +3016,65 @@
     },
     {
       "blocker": null,
+      "book": "halflings_of_golarion",
+      "classId": "class:opportunist",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Defensive Combat Training"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires IsHalfling"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Stealth ranks at least 5, Perception ranks at least 5"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Opportunist",
+      "maxLevel": 5,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "second_darkness_ap15",
+      "classId": "class:pain_taster",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: requires Diehard, requires Endurance, requires Great Fortitude"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LN or TN or CN or LE or NE or CE"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "Intimidate ranks at least 5"
+        },
+        {
+          "condition": "Must survive a special ritual designed to inure him to pain.",
+          "status": "situational",
+          "text": "Must survive a special ritual designed to inure him to pain."
+        }
+      ],
+      "hitDie": 10,
+      "label": "Pain Taster",
+      "maxLevel": 5,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
       "book": "core_rulebook",
       "classId": "class:pathfinder_chronicler",
       "entryRequirements": [
@@ -2416,6 +3086,28 @@
       ],
       "hitDie": 8,
       "label": "Pathfinder Chronicler",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "pathfinder_society_primer",
+      "classId": "class:pathfinder_field_agent",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Skill Focus"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: requires 5 ranks in a knowledge skill, Linguistics ranks at least 1, Perception ranks at least 1"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Pathfinder Field Agent",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false
@@ -2656,6 +3348,112 @@
     },
     {
       "blocker": null,
+      "book": "paths_of_the_righteous",
+      "classId": "class:rose_warden",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Iron Will"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Disguise ranks at least 5, Stealth ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment CG"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Rose Warden",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "paths_of_the_righteous",
+      "classId": "class:runeguard",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG or NG or LN"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Linguistics ranks at least 5, Spellcraft ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Scribe Scroll"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires the Thassilonian language"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest spell level at least 3"
+        }
+      ],
+      "hitDie": 6,
+      "label": "Runeguard",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "paths_of_the_righteous",
+      "classId": "class:sacred_sentinel",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "met",
+          "text": "base attack bonus at least 6"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 6 of: requires Endurance, requires Toughness, requires Armor Proficiency, Light, requires Armor Proficiency, Medium, requires Armor Proficiency, Heavy, requires Shield Proficiency"
+        }
+      ],
+      "hitDie": 10,
+      "label": "Sacred Sentinel",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
       "book": "adventurers_guide",
       "classId": "class:sanguine_angel",
       "entryRequirements": [
@@ -2692,6 +3490,43 @@
       ],
       "hitDie": 10,
       "label": "Sanguine Angel",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "paths_of_the_righteous",
+      "classId": "class:scar_seeker",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "met",
+          "text": "base attack bonus at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG or NG"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Toughness"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Heal ranks at least 3, Intimidate ranks at least 3, Knowledge (Religion) ranks at least 3"
+        }
+      ],
+      "hitDie": 10,
+      "label": "Scar Seeker",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false
@@ -2811,6 +3646,75 @@
     },
     {
       "blocker": null,
+      "book": "undead_slayers_handbook",
+      "classId": "class:soul_warden",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: requires alignment LG or NG or CG or LN or TN or CN, not available to a character"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "Knowledge (Religion) ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: requires Command Undead, requires Consecrate"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Soul Warden",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "paths_of_the_righteous",
+      "classId": "class:sphere_singer",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment NG or CG or CN"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Knowledge (Geography) ranks at least 3, Perform (Sing) ranks at least 6"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "Has Weapon Finesse Feat exactly 1"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest spell level at least 2"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires proficiency with Starknife"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Sphere Singer",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
       "book": "advanced_players_guide",
       "classId": "class:stalwart_defender",
       "entryRequirements": [
@@ -2827,6 +3731,38 @@
       ],
       "hitDie": 12,
       "label": "Stalwart Defender",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "paths_of_the_righteous",
+      "classId": "class:stargazer",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment NG or CG or CN"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Knowledge (Geography) ranks at least 5, Knowledge (Planes) ranks at least 5, Survival ranks at least 3"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest spell level at least 3"
+        }
+      ],
+      "hitDie": 6,
+      "label": "Stargazer",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false
@@ -3056,6 +3992,28 @@
       ],
       "hitDie": 10,
       "label": "War Mind",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "reign_of_winter_players_guide",
+      "classId": "class:winter_witch",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Knowledge (Arcana) ranks at least 5, Spellcraft ranks at least 5"
+        },
+        {
+          "condition": "Skills: Knowledge (arcana) 5 ranks, Spellcraft 5 ranks. Spells: Able to cast at least three different spells with the cold descriptor, one of which must be of 3rd level or higher. Special: Must have a patron and the ice magic class feature (Inner Sea Magic 43).",
+          "status": "situational",
+          "text": "Skills: Knowledge (arcana) 5 ranks, Spellcraft 5 ranks. Spells: Able to cast at least three different spells with the cold descriptor, one of which must be of 3rd level or higher. Special: Must have a patron and the ice magic class feature (Inner Sea Magic 43)."
+        }
+      ],
+      "hitDie": 6,
+      "label": "Winter Witch",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false

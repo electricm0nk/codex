@@ -2215,6 +2215,8 @@ mod tests {
             vec![
                 "Oversized Goblin",
                 "Nagaji ~ Hypnotic Gaze",
+                // orcs_of_golarion (the land): its row states `DESC:.CLEAR` then its DESC; the collapse keeps `.CLEAR`.
+                "Orc ~ Weapon Familiarity",
                 "Suli ~ Energy Strike",
                 "Undine ~ Nereid Fascination"
             ],

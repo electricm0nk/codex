@@ -2453,7 +2453,8 @@ mod tests {
         assert_eq!(book_entries(BOOK_OO).len(), 17);
         assert_eq!(book_entries(BOOK_ANAR).len(), 4);
         assert_eq!(book_entries(BOOK_ACO).len(), 10);
-        assert_eq!(book_entries(BOOK_UP).len(), 403);
+        // 403 -> 402: orcs_of_golarion's spell Vigor takes the key of the power Vigor (the land; a todo entry).
+        assert_eq!(book_entries(BOOK_UP).len(), 402);
         assert_eq!(book_entries(BOOK_CRB).len(), 664);
         assert_eq!(book_entries(BOOK_APG).len(), 297);
         assert_eq!(book_entries(BOOK_ACG).len(), 144);
