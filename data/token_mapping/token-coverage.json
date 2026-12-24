@@ -15,12 +15,11 @@
   "refused_records": 3,
   "refused_non_done": 3,
   "token_less_non_done": 3,
-  "token_types": 237,
+  "token_types": 236,
   "refusal_shapes": 1
  },
  "unmapped_token_types": [
-  "BONUS:LOADMULT",
-  "unmapped:SUBREGION"
+  "BONUS:LOADMULT"
  ],
  "token_types": {
   "TYPE": {
@@ -1342,16 +1341,6 @@
     "maps_to": "Metadata(ignored-by-sheet)"
    },
    "carrying": 1093,
-   "carrying_non_done": 22,
-   "converted_non_done": 22,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "unmapped:SUBREGION": {
-   "mapping_row": null,
-   "carrying": 22,
    "carrying_non_done": 22,
    "converted_non_done": 22,
    "refused_non_done": 0,
@@ -3136,7 +3125,7 @@
    "ok": true
   },
   "partition": {
-   "token_types": 237,
+   "token_types": 236,
    "ok": true
   },
   "rule_files": {

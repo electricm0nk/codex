@@ -104,7 +104,7 @@
   "refused_by_token_type": {
     "no_corpus_record": 3
   },
-  "degraded_records": 481,
+  "degraded_records": 459,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
@@ -167,8 +167,7 @@
     "HITDIE (\u0025-step\u003a \u0025+1, \u0025/4)": 8,
     "NATURALATTACKS (die shape)": 7,
     "SIZE (formula)": 1,
-    "SPELLS (PI-redacted token)": 79,
-    "unmapped\u003aSUBREGION": 22
+    "SPELLS (PI-redacted token)": 79
   },
   "oracle_pin": "7f818006e371188e5717fd18d74d18a420747fc6",
   "converter_version": "sheet_rule_convert/0.16.0"

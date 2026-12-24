@@ -2420,7 +2420,9 @@ mod term_level_refusal_gate {
         // records join (12 of the batch 3 books, core_rulebook Survival through a batch 3 `.MOD` reading `SKILL.<name>.MISC`).
         // 476 -> 481 with batch 4 (J4): `degraded_by_token_type` of `_report.json` moves `FORMULA:malformed` 117 -> 121 and
         // `SPELLS (PI-redacted token)` 78 -> 79 (this test's failing run).
-        assert_eq!(degraded.len(), 481, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 481 -> 459 (land of batches 2 to 4): the 22 guide_to_the_river_kingdoms templates leave degraded, their
+        // `SUBREGION` now reads under the REGION metadata row (`unmapped:SUBREGION` 22 in `_report.json` before).
+        assert_eq!(degraded.len(), 459, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);
