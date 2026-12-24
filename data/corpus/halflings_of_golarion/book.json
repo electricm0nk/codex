@@ -161,19 +161,19 @@
     "rule_set_book_content_dump": [
       {
         "at": 86,
-        "variant": "HalflingsOfGolarion"
+        "variant": "Haog"
       }
     ],
     "rule_set_book_feat_catalog": [
       {
         "at": 86,
-        "variant": "HalflingsOfGolarion"
+        "variant": "Haog"
       }
     ],
     "rule_set_variant": [
       {
         "at": 86,
-        "variant": "HalflingsOfGolarion"
+        "variant": "Haog"
       }
     ]
   },

@@ -1,0 +1,76 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "quests_and_campaigns/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "quests_and_campaigns",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Ceremony",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": null
+    },
+    {
+      "key": "Detect Relations",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 2,
+      "description": null
+    },
+    {
+      "key": "Business Booms",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 3,
+      "description": null
+    },
+    {
+      "key": "Prosperous Room",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 3,
+      "description": null
+    },
+    {
+      "key": "Renovation",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 4,
+      "description": null
+    },
+    {
+      "key": "Teleport Structure",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 6,
+      "description": null
+    },
+    {
+      "key": "Bless Army",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 6,
+      "description": null
+    },
+    {
+      "key": "Imbue Army Special Ability",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 9,
+      "description": null
+    },
+    {
+      "key": "Tactical Insight",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 6,
+      "description": null
+    }
+  ]
+}

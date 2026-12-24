@@ -1,0 +1,339 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/HEROES_OF_THE_WILD_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "HOTW",
+      "key": "Arboreal Armor",
+      "name": "Arboreal Armor",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Shatterstone Hammer",
+      "name": "Shatterstone Hammer",
+      "category": "ArmsArmor",
+      "cost_gp": 12.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Arctic Kit",
+      "name": "Arctic Kit",
+      "category": "General",
+      "cost_gp": 27.0,
+      "weight_lbs": 30.0,
+      "description": "This kit includes 10 candles, a candle lamp, cleats, a cold-weather outfit, a handaxe, a shovel, a signal whistle, a small iron pot, snowshoes, and five tindertwigs, all wrapped in a winter blanket.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Blain Bane",
+      "name": "Blain Bane",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Desert Kit",
+      "name": "Desert Kit",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 20.0,
+      "description": "This kit contains a 10-foot-by-10-foot piece of canvas, 3 doses of blain bane, a hot weather outfit, a signal whistle, a scarf, and four waterskins.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Duskeye",
+      "name": "Duskeye",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Forecast Station",
+      "name": "Forecast Station",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Forest Kit",
+      "name": "Forest Kit",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 29.0,
+      "description": "This kit contains a bear trap, camouflage netting, five fishhooks, a handaxe, 50 feet of hemp rope, and 100 feet of twine.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Scent Blocker",
+      "name": "Scent Blocker",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Track-Obscuring Soles",
+      "name": "Track-Obscuring Soles",
+      "category": "General",
+      "cost_gp": 8.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Tropical Kit",
+      "name": "Tropical Kit",
+      "category": "General",
+      "cost_gp": 120.0,
+      "weight_lbs": 6.0,
+      "description": "This kit includes 1 dose each of antiplague and antitoxin, five fishhooks, a hammock, a kukri, 1 dose of vermin repellent, and a water purification sponge",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Codex-Named Unit (equipment_heroes_of_the_wild_hotw_equip_general_lst_26)",
+      "name": "Codex-Named Unit (equipment_heroes_of_the_wild_hotw_equip_general_lst_26)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.0,
+      "description": "Profession (Herbalist) DC 13; Terrain - forests or plains",
+      "name_pi_citation": [
+        "hotw_equip_general",
+        26
+      ]
+    },
+    {
+      "book": "HOTW",
+      "key": "Goblinvine",
+      "name": "Goblinvine",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 1.0,
+      "description": "Profession (Herbalist) DC 16; Terrain - forests, jungles, mountains, plains, or swamps",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Leechwort",
+      "name": "Leechwort",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 1.0,
+      "description": "Profession (Herbalist) DC 15; Terrain - jungles or swamps",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Codex-Named Unit (equipment_heroes_of_the_wild_hotw_equip_general_lst_29)",
+      "name": "Codex-Named Unit (equipment_heroes_of_the_wild_hotw_equip_general_lst_29)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.0,
+      "description": "Profession (Herbalist) DC 18; Terrain - deserts",
+      "name_pi_citation": [
+        "hotw_equip_general",
+        29
+      ]
+    },
+    {
+      "book": "HOTW",
+      "key": "Nightsage",
+      "name": "Nightsage",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": "Profession (Herbalist) DC 14; Terrain - jungles",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Winterbite",
+      "name": "Winterbite",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": "Profession (Herbalist) DC 11; Terrain - cold forests or mountains",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Bogstrider Boots",
+      "name": "Bogstrider Boots",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Fan of Autumn",
+      "name": "Fan of Autumn",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Frostwild Bridle",
+      "name": "Frostwild Bridle",
+      "category": "General",
+      "cost_gp": 48000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Gauntlets of Twisting Vines",
+      "name": "Gauntlets of Twisting Vines",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 2.0,
+      "description": "1/day tie up pinned opponent",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Greensurge Bomb",
+      "name": "Greensurge Bomb",
+      "category": "General",
+      "cost_gp": 750.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Moss Cloak",
+      "name": "Moss Cloak",
+      "category": "General",
+      "cost_gp": 18700.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Storm Goggles",
+      "name": "Storm Goggles",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Thunder Strap",
+      "name": "Thunder Strap",
+      "category": "General",
+      "cost_gp": 60000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Oaken Staff",
+      "name": "Oaken Staff",
+      "category": "General",
+      "cost_gp": 27800.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Poison (Blistercap Spore)",
+      "name": "Poison (Blistercap Spore)",
+      "category": "General",
+      "cost_gp": 1125.0,
+      "weight_lbs": 1.0,
+      "description": "Contact; Fort DC 20; Freq 1 rnd (6); Effect 1d2 Dex, 1 Con drain/sickened for 1 min; Cure 2 saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Poison (Brinestump Special)",
+      "name": "Poison (Brinestump Special)",
+      "category": "General",
+      "cost_gp": 400.0,
+      "weight_lbs": 0.0,
+      "description": "Ingested; Fort DC 15; Onset 1 rnd; Effect nauseated 5 rnd; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Poison (Goblinvine Oil)",
+      "name": "Poison (Goblinvine Oil)",
+      "category": "General",
+      "cost_gp": 125.0,
+      "weight_lbs": 0.0,
+      "description": "Contact; Fort DC 10; Onset 1 rnd; Effect sickened; Cure 2 saves or 1 min washing affected area",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Poison (Jackalroot Essence)",
+      "name": "Poison (Jackalroot Essence)",
+      "category": "General",
+      "cost_gp": 600.0,
+      "weight_lbs": 0.0,
+      "description": "Injury; Fort DC 18; Freq 1 rnd (1d6); Effect uncontrollable laughter (as hideous laughter); Cure 2 saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Poison (Red Bedlam)",
+      "name": "Poison (Red Bedlam)",
+      "category": "General",
+      "cost_gp": 1200.0,
+      "weight_lbs": 1.0,
+      "description": "Ingested; Fort DC 15; Onset 10 min; Freq 1 min (10); Effect confusion; Cure 2 saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTW",
+      "key": "Poison (Violet Venom)",
+      "name": "Poison (Violet Venom)",
+      "category": "General",
+      "cost_gp": 800.0,
+      "weight_lbs": 0.0,
+      "description": "Contact; Fort DC 13; Freq 1 min (6); Effect 1d2 Con and 1d2 Str dmg; Cure 1 save",
+      "name_pi_citation": null
+    }
+  ]
+}

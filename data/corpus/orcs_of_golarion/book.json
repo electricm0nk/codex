@@ -160,19 +160,19 @@
     "rule_set_book_content_dump": [
       {
         "at": 100,
-        "variant": "OrcsOfGolarion"
+        "variant": "Oog"
       }
     ],
     "rule_set_book_feat_catalog": [
       {
         "at": 100,
-        "variant": "OrcsOfGolarion"
+        "variant": "Oog"
       }
     ],
     "rule_set_variant": [
       {
         "at": 100,
-        "variant": "OrcsOfGolarion"
+        "variant": "Oog"
       }
     ],
     "spell_catalog_book": [

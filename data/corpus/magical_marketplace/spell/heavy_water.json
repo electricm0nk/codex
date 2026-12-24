@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Heavy Water",
+    "school": "Transmutation",
+    "level": 4,
+    "description": "You cause a volume of water to become heavier than normal. Swimming in such water requires a Swim check (DC same as this spell). Success allows a creature to swim at half its speed as a full-round action; one cannot swim as a move action in heavy water. If a creature fails its check by 4 or less, it makes no progress. If it fails by 5 or more, it goes underwater. Perception checks to see through the affected water take a -10 penalty. Ships sailing through the area move at half speed."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_spells.lst",
+    "sha256": "72fd4f31c0cc1f5bd05dc6a6c067d100f3bd00b66ad38fae34b2a3cd42a7f466",
+    "line": 12,
+    "record_key": "Heavy Water"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

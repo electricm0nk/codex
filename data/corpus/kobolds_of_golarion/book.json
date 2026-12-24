@@ -303,19 +303,19 @@
     "rule_set_book_content_dump": [
       {
         "at": 93,
-        "variant": "KoboldsOfGolarion"
+        "variant": "Kog"
       }
     ],
     "rule_set_book_feat_catalog": [
       {
         "at": 93,
-        "variant": "KoboldsOfGolarion"
+        "variant": "Kog"
       }
     ],
     "rule_set_variant": [
       {
         "at": 93,
-        "variant": "KoboldsOfGolarion"
+        "variant": "Kog"
       }
     ],
     "spell_catalog_book": [

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_magic_tactics_toolbox_magtt_spells_lst_17)",
+    "school": "Transmutation",
+    "level": 2,
+    "description": "You temporarily curse a creature so its touch lessens the value of coins it touches. While under the effects of this curse, whenever the target touches a coin of higher value than copper piece, that coin changes into a copper piece. The change takes place over the course of the following minute, allowing the target to interact with multiple coins before the effect of the curse becomes apparent. The affected coins are permanently transmuted from their previous material (typically gold or silver) into copper coins, though remove curse (which can affect up to 50 coins with a single casting) or a similar spell can restore them to their previous material. [Material Components] a copper piece"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_spells.lst",
+    "sha256": "f1472b9a8ef45d6d60e38293fa3dec7b711f052bc302bff5635a7745743fc640",
+    "line": 17,
+    "record_key": "Codex-Named Unit (spell_magic_tactics_toolbox_magtt_spells_lst_17)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "magic_tactics_toolbox:magtt_spells.lst:17"
+  }
+}

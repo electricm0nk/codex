@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Dragon Turtle Shell",
+    "school": "Abjuration",
+    "level": 2,
+    "description": "When you are struck by an opponent's natural attacks, the damage is resolved as if the attack came from a creature %1 size smaller. Refer to Table 3-1 in the  Pathfinder RPG Bestiary to determine an attack's altered base damage. If the creature's natural attack deals non-standard damage, refer instead to the Improved Natural Attack feat on page 315 of the  Bestiary.  It is not possible to reduce the base damage of a creature's natural attack below 1d2 with this spell."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_spells.lst",
+    "sha256": "e70c3547c809ab10706ff1a90668ebcfed848a273916cfa6d1b3224bdfaf79a6",
+    "line": 12,
+    "record_key": "Dragon Turtle Shell"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

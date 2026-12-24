@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Shared Sacrifice",
+    "school": "Necromancy",
+    "level": 2,
+    "description": "You create a link between yourself and your target, and you can direct pain and damage through this link."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_corruption/foc_spells.lst",
+    "sha256": "f6f7ddac086589dfaf27611ec3de4f6be2fbf76b184cc5eaeb488cdd06aa92ea",
+    "line": 8,
+    "record_key": "Shared Sacrifice"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Bloody Arrows",
+    "school": "Necromancy",
+    "level": 3,
+    "description": "When the spell's target hits a creature with a ranged weapon that deals piercing or slashing damage, the struck creature takes 1 point of bleed damage. The bleed damage dealt by this spell is cumulative up to a maximum of %1 points of bleed damage."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_spells.lst",
+    "sha256": "4316b7d77465e35f2a55fc617301544f0569b32f96d35452eff771240d2e4c0c",
+    "line": 13,
+    "record_key": "Bloody Arrows"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

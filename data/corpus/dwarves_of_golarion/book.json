@@ -140,19 +140,19 @@
     "rule_set_book_content_dump": [
       {
         "at": 75,
-        "variant": "DwarvesOfGolarion"
+        "variant": "Dog"
       }
     ],
     "rule_set_book_feat_catalog": [
       {
         "at": 75,
-        "variant": "DwarvesOfGolarion"
+        "variant": "Dog"
       }
     ],
     "rule_set_variant": [
       {
         "at": 75,
-        "variant": "DwarvesOfGolarion"
+        "variant": "Dog"
       }
     ],
     "spell_catalog_book": [

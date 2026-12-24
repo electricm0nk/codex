@@ -1,0 +1,103 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/WRATH_OF_THE_RIGHTEOUS_AP73_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AP73",
+      "key": "Bilious Bottle",
+      "name": "Bilious Bottle",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 2.0,
+      "description": "A bilious bottle appears to be a tightly stoppered container of water. It can be thrown as a splash weapon. When a bilious bottle is opened or shatters, the foul fluid inside immediately expands into a 30-foot-radius cloud of noxious vapors. These vapors are invisible, but any creature within the area of effect of the cloud must succeed at a DC 14 Fortitude saving throw at the start of its turn or suffer one of the following random effects. The vapors created by a bilious bottle dissipate after 1 minute, or automatically if exposed to anything more than a moderate wind. The vapors created by a bilious bottle are a poison effect.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP73",
+      "key": "Brazen Head",
+      "name": "Brazen Head",
+      "category": "General",
+      "cost_gp": 6500.0,
+      "weight_lbs": 10.0,
+      "description": "A brazen head is an object sacred to the cult of Baphomet. Most brazen heads appear to be the head of a minotaur, but others in the shape of humans, animals, or multi-faced demons exist.\nWhen mounted on a wall in an area sacred to Baphomet, the brazen head constantly breathes out invisible vapors that fill a 60-foot spread. Any evil creature in this area gains the benefit of a bless spell.\nWhen in the area of an unhallow spell cast by a worshiper of Baphomet, a brazen head can be used once per month to perform an augury. Rumors exist of more powerful brazen heads capable of casting divination or even commune.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP73",
+      "key": "Radiance",
+      "name": "Radiance",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Radiance was once a powerful weapon, yet since Yaniel's death the blade has become inert. When handled by a paladin, however, the blade suddenly glows with golden light and functions as a +1 cold iron longsword that radiates light as a torch on command. The weapon shifts and changes its form to match the paladin's deity's favored weapon (in the hands of a paladin who doesn't worship a deity, the weapon remains a +1 longsword). Certain events and tasks can awaken Radiance's latent powers, eventually transforming it into a full-fledged holy avenger--these events are noted in the following adventures in Wrath of the Righteous as they occur.\nIn addition, Radiance is a legendary item that bonds with a mythic paladin as soon as it is wielded in combat--in this adventure, Radiance bonds if a paladin uses it in the final encounter against Vorlesh's babaus. The weapon has two daily uses of legendary power that recharge each day, but does not currently possess any legendary attributes, for it has yet to be wielded by a mythic paladin. As Radiance has its own ability to grow in power, it cannot be given the upgradable legendary item ability.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP73",
+      "key": "Ranseur of the Gargoyle",
+      "name": "Ranseur of the Gargoyle",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "A ranseur of the gargoyle appears to have a head crafted of obsidian, but is in fact as hard and resilient as steel. This weapon functions as a +1 ranseur that grants a +4 bonus on disarm checks rather than the typical +2 bonus a ranseur grants. Up to 5 times per day as a swift action, the wielder of a ranseur of the gargoyle can cause its skin to harden for 1 round, gaining a +2 enhancement bonus to its natural armor score. +4 bonus on disarm checks, 5/day as a swift action +2 enhancement bonus to natural armor for 1 round",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP73",
+      "key": "Terendelev's Scale (Cloudwalking)",
+      "name": "Terendelev's Scale (Cloudwalking)",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "These palm-sized silver dragon scales are unique items--essentially minor artifacts resulting from Terendelev's death on the Storm King's blade.&nl;Each of Terendelev's scales grants a different power to the person who carries them. The powers granted do not function at all if more than one scale is carried. The powers of the four scales are listed below--any nonevil creature that handles a scale immediately understands its use.&nl;Cloudwalking: Three times per day as a standard action, a scale can be used to cast levitate. A pillar of roiling clouds rises below the levitating object or creature, growing and shrinking with the target's altitude. This pillar is 5 feet in diameter (regardless of the target's size) and provides concealment (20%% miss chance) to any creature or object wholly contained within. A 5 foot in diameter pillar of clouds rises below the levitating object or creature and provides concealment (20% miss chance) to any creature or object wholly contained within.|PREVARLTEQ:TerendelevsScaleCount,1",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP73",
+      "key": "Terendelev's Scale (Disguise)",
+      "name": "Terendelev's Scale (Disguise)",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "These palm-sized silver dragon scales are unique items--essentially minor artifacts resulting from Terendelev's death on the Storm King's blade.\nEach of Terendelev's scales grants a different power to the person who carries them. The powers granted do not function at all if more than one scale is carried. The powers of the four scales are listed below--any nonevil creature that handles a scale immediately understands its use.\nDisguise: Three times per day as a standard action, a scale can be used to cast alter self. While disguised, the target gains a +4 bonus on all Bluff checks made against evil creatures. While disguised, the target gains a +4 bonus on all Bluff checks made against evil creatures.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP73",
+      "key": "Terendelev's Scale (Resistance)",
+      "name": "Terendelev's Scale (Resistance)",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "These palm-sized silver dragon scales are unique items--essentially minor artifacts resulting from Terendelev's death on the Storm King's blade.\nEach of Terendelev's scales grants a different power to the person who carries them. The powers granted do not function at all if more than one scale is carried. The powers of the four scales are listed below--any nonevil creature that handles a scale immediately understands its use.\nResistance: Three times per day as a standard action, a scale can be used to cast resist energy--but only against electricity or cold. Resist energy only against electricity or cold.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP73",
+      "key": "Terendelev's Scale (Sacred Weaponry)",
+      "name": "Terendelev's Scale (Sacred Weaponry)",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "These palm-sized silver dragon scales are unique items--essentially minor artifacts resulting from Terendelev's death on the Storm King's blade.\nEach of Terendelev's scales grants a different power to the person who carries them. The powers granted do not function at all if more than one scale is carried. The powers of the four scales are listed below--any nonevil creature that handles a scale immediately understands its use.\nSacred Weaponry: Three times per day as a standard action, a scale can be used to cast align weapon, but only to make a weapon lawful or good. Unlike a normal align weapon spell, this effect can be cast on an unarmed strike or natural weapon. Align weapon only for lawful or good, can be cast on an unarmed strike or natural weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP73",
+      "key": "Wardstone Shard",
+      "name": "Wardstone Shard",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.5,
+      "description": "When the final fragment of the Kenabres wardstone shatters, a few tiny shards of the stone remain behind. The magic remaining in these fragments is fleeting, usable only once before the shard becomes an inert sliver of stone. As a standard action, a wardstone shard may be rubbed along a weapon or a suit of armor to transfer the shard's magic to the weapon or armor for 1 day.\nWeapon: A weapon enhanced by a wardstone shard gains the evil outsider bane quality, and is treated as being made of cold iron and as a good weapon for the purposes of overcoming a demon's damage reduction. The shard cannot be used to enhance ammunition in this manner, but can be used to enhance a weapon that fires ammunition; doing so causes the weapon to impart these qualities to the ammunition as it is fired.\nArmor: A suit of armor enhanced by a wardstone shard gains the spell resistance (13) armor special ability, but only against evil outsiders. Against demons, this spell resistance increases to 17. A nonmagical suit of armor also gains a +1 enhancement bonus as well.",
+      "name_pi_citation": null
+    }
+  ]
+}

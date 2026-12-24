@@ -1,0 +1,62 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "faiths_of_corruption/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "faiths_of_corruption",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Shared Sacrifice",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 2,
+      "description": "You create a link between yourself and your target, and you can direct pain and damage through this link."
+    },
+    {
+      "key": "Monstrous Extremities",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 3,
+      "description": "Change one of the extremities of target into a tentacle, a hoof, or a wing."
+    },
+    {
+      "key": "Lose the Trail",
+      "name_pi_line": null,
+      "school": "Illusion",
+      "level": 1,
+      "description": "Obscure your tracks when fleeing from a pursuer."
+    },
+    {
+      "key": "Night of Blades",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 3,
+      "description": "Summon an immobile wall of tiny black blades that deals (min(CASTERLEVEL,10))d4 points of damage to anyone who enters its space."
+    },
+    {
+      "key": "Brittle Portal",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": "Reduce the hardness of any nonmagical surface by (CASTERLEVEL*2)."
+    },
+    {
+      "key": "Vampiric Hunger",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 3,
+      "description": "Target grows fangs of a vampire, as well as a thirst for blood."
+    },
+    {
+      "key": "Touch of Bloodletting",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 1,
+      "description": "Causes existing wounds to bleed profusely."
+    }
+  ]
+}

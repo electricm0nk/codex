@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Reveal Emotions",
+    "school": "Divination",
+    "level": 3,
+    "description": "You create an area that draws out a creature’s emotion aura (Pathfinder RPG Occult Adventures 198). Creatures within this area constantly glow with colors that represent their current overall emotional state and continue to do so for 1d4 rounds after leaving the area. This glow is clearly visible to any creature that can see the creature. Emotionless creatures or creatures unaffected by this spell glow with a dull purple hue while within the area."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_spells.lst",
+    "sha256": "d8f458d6b9b3b37efe6144d56cd78a1b3ab7d3641b66f3972c8a8f1ab4c8be7d",
+    "line": 7,
+    "record_key": "Reveal Emotions"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

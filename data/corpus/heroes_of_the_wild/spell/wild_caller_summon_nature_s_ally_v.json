@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Wild Caller Summon Nature's Ally V",
+    "school": "Conjuration",
+    "level": null,
+    "description": "This spell summons an extraplanar creature."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_spells.lst",
+    "sha256": "953c9843c985b97a34dcdbada8fc94d85fcd94b521f3a8aad955743dfa3cb44d",
+    "line": 28,
+    "record_key": "Wild Caller Summon Nature's Ally V"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

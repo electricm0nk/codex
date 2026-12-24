@@ -401,19 +401,19 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         files: &["pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_feats.lst"],
     },
     BookSpec {
-        rule_set: RuleSetId::AndoranSpiritOfLiberty,
+        rule_set: RuleSetId::Asol,
         book_id: "andoran_spirit_of_liberty",
         dir: "pathfinder/paizo/player_companion/andoran_spirit_of_liberty",
         files: &["pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_feats.lst"],
     },
     BookSpec {
-        rule_set: RuleSetId::BastardsOfGolarion,
+        rule_set: RuleSetId::Bog,
         book_id: "bastards_of_golarion",
         dir: "pathfinder/paizo/player_companion/bastards_of_golarion",
         files: &["pathfinder/paizo/player_companion/bastards_of_golarion/bog_feats.lst"],
     },
     BookSpec {
-        rule_set: RuleSetId::CheliaxEmpireOfDevils,
+        rule_set: RuleSetId::Ceod,
         book_id: "cheliax_empire_of_devils",
         dir: "pathfinder/paizo/player_companion/cheliax_empire_of_devils",
         files: &["pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_feats.lst"],
@@ -503,7 +503,7 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         files: &["pathfinder/paizo/player_companion/dungeoneers_handbook/dh_feats.lst"],
     },
     BookSpec {
-        rule_set: RuleSetId::DwarvesOfGolarion,
+        rule_set: RuleSetId::Dog,
         book_id: "dwarves_of_golarion",
         dir: "pathfinder/paizo/player_companion/dwarves_of_golarion",
         files: &["pathfinder/paizo/player_companion/dwarves_of_golarion/dog_feats.lst"],
@@ -515,7 +515,7 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         files: &["pathfinder/paizo/player_companion/elemental_masters_handbook/emh_feats.lst"],
     },
     BookSpec {
-        rule_set: RuleSetId::ElvesOfGolarion,
+        rule_set: RuleSetId::Eog,
         book_id: "elves_of_golarion",
         dir: "pathfinder/paizo/player_companion/elves_of_golarion",
         files: &["pathfinder/paizo/player_companion/elves_of_golarion/eog_abilities_feat.lst"],
@@ -557,19 +557,19 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         files: &["pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_feats.lst"],
     },
     BookSpec {
-        rule_set: RuleSetId::GnomesOfGolarion,
+        rule_set: RuleSetId::Gnog,
         book_id: "gnomes_of_golarion",
         dir: "pathfinder/paizo/player_companion/gnomes_of_golarion",
         files: &["pathfinder/paizo/player_companion/gnomes_of_golarion/gnog_feats.lst"],
     },
     BookSpec {
-        rule_set: RuleSetId::GoblinsOfGolarion,
+        rule_set: RuleSetId::Goog,
         book_id: "goblins_of_golarion",
         dir: "pathfinder/paizo/player_companion/goblins_of_golarion",
         files: &["pathfinder/paizo/player_companion/goblins_of_golarion/goog_feats.lst"],
     },
     BookSpec {
-        rule_set: RuleSetId::HalflingsOfGolarion,
+        rule_set: RuleSetId::Haog,
         book_id: "halflings_of_golarion",
         dir: "pathfinder/paizo/player_companion/halflings_of_golarion",
         files: &["pathfinder/paizo/player_companion/halflings_of_golarion/haog_feats.lst"],
@@ -611,7 +611,7 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         files: &["pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_feats.lst"],
     },
     BookSpec {
-        rule_set: RuleSetId::KoboldsOfGolarion,
+        rule_set: RuleSetId::Kog,
         book_id: "kobolds_of_golarion",
         dir: "pathfinder/paizo/player_companion/kobolds_of_golarion",
         files: &["pathfinder/paizo/player_companion/kobolds_of_golarion/kog_feats.lst"],
@@ -653,7 +653,7 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         files: &["pathfinder/paizo/player_companion/monster_summoners_handbook/msh_feats.lst"],
     },
     BookSpec {
-        rule_set: RuleSetId::OrcsOfGolarion,
+        rule_set: RuleSetId::Oog,
         book_id: "orcs_of_golarion",
         dir: "pathfinder/paizo/player_companion/orcs_of_golarion",
         files: &["pathfinder/paizo/player_companion/orcs_of_golarion/oog_feats.lst"],
@@ -686,7 +686,7 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         files: &["pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_feat.lst"],
     },
     BookSpec {
-        rule_set: RuleSetId::QadiraGatewayToTheEast,
+        rule_set: RuleSetId::Qgtte,
         book_id: "qadira_gateway_to_the_east",
         dir: "pathfinder/paizo/player_companion/qadira_gateway_to_the_east",
         files: &["pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_feats.lst"],
@@ -731,7 +731,7 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         ],
     },
     BookSpec {
-        rule_set: RuleSetId::TaldorEchoesOfGlory,
+        rule_set: RuleSetId::Teog,
         book_id: "taldor_echoes_of_glory",
         dir: "pathfinder/paizo/player_companion/taldor_echoes_of_glory",
         files: &["pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_feats.lst"],
@@ -743,7 +743,7 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         files: &["pathfinder/paizo/player_companion/undead_slayers_handbook/ush_feats.lst"],
     },
     BookSpec {
-        rule_set: RuleSetId::VarisiaBirthplaceOfLegends,
+        rule_set: RuleSetId::Vbol,
         book_id: "varisia_birthplace_of_legends",
         dir: "pathfinder/paizo/player_companion/varisia_birthplace_of_legends",
         files: &["pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_feats.lst"],

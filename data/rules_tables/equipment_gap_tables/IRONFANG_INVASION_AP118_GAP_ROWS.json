@@ -1,0 +1,43 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/IRONFANG_INVASION_AP118_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AP118",
+      "key": "Poison (Bloodbrain Venom)",
+      "name": "Poison (Bloodbrain Venom)",
+      "category": "General",
+      "cost_gp": 400.0,
+      "weight_lbs": 0.0,
+      "description": "Injury; Fort DC 17; Freq 1 rnd. (6); Effect 1d6 Str dmg and scented for 10 minutes/1d3 Str dmg; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP118",
+      "key": "Sigil Of Kraggodan",
+      "name": "Sigil Of Kraggodan",
+      "category": "General",
+      "cost_gp": 16000.0,
+      "weight_lbs": null,
+      "description": "This ring grants Acid Resistance 10. In addition, three times per day as a swift action, the wearer can make himself undetectable by crafted and magical traps and creatures of the construct type for the following minute. This functions like greater invisibility within these limits and also prevents the character's weight or presence from triggering traps.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP118",
+      "key": "The Enthroned King",
+      "name": "The Enthroned King",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 2.0,
+      "description": "Neutral good, INT 16, WIS 16, CHA 19, EGO 13, Senses 60 ft, darkvision, Language speech (common, dwarven, terran, undercommon), worn openly it grants its carrier a +1 Luck bonus on all ability checks, saving throws, and skill checks, 1d10+10 temporary hit points 3/day",
+      "name_pi_citation": null
+    }
+  ]
+}

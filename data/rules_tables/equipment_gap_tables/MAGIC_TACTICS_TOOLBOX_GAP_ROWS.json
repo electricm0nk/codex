@@ -1,0 +1,123 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/MAGIC_TACTICS_TOOLBOX_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "MagTT",
+      "key": "Rod (Gravitic Force)",
+      "name": "Rod (Gravitic Force)",
+      "category": "MagicItems",
+      "cost_gp": 60000.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MagTT",
+      "key": "Rod (Hindered Healing)",
+      "name": "Rod (Hindered Healing)",
+      "category": "MagicItems",
+      "cost_gp": 30000.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MagTT",
+      "key": "Rod (Minor Curses)",
+      "name": "Rod (Minor Curses)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": 6.0,
+      "description": "3/day, when the wielder damages a creature with the rod, wielder can force the target to attempt a DC 14 Will save or suffer a minor curse.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MagTT",
+      "key": "Rod (Perilous Pits)",
+      "name": "Rod (Perilous Pits)",
+      "category": "MagicItems",
+      "cost_gp": 25000.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MagTT",
+      "key": "Rod (Spellsight)",
+      "name": "Rod (Spellsight)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MagTT",
+      "key": "Rod (Subtle Menace)",
+      "name": "Rod (Subtle Menace)",
+      "category": "MagicItems",
+      "cost_gp": 85000.0,
+      "weight_lbs": 4.0,
+      "description": "The wielder can attempt an Intimidate check in place of a Diplomacy check when gathering information and always counts as larger than its target for the purpose of Intimidate checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MagTT",
+      "key": "Rod (Tangling Ectoplasm)",
+      "name": "Rod (Tangling Ectoplasm)",
+      "category": "MagicItems",
+      "cost_gp": 18000.0,
+      "weight_lbs": 5.0,
+      "description": "3/day, wielder can designate a target within 60 feet. Ectoplasm surrounds the target in a 5-foot radius. Creatures within radius must succeed at a DC 14 Reflex save or be entangled.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MagTT",
+      "key": "Lore Needle",
+      "name": "Lore Needle",
+      "category": "MagicItems",
+      "cost_gp": 4000.0,
+      "weight_lbs": null,
+      "description": "Up to three times per day when attempting a Knowledge check, apply bonus from another single Knowledge skill wearer is trained in.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MagTT",
+      "key": "Monster Killer's Folio",
+      "name": "Monster Killer's Folio",
+      "category": "MagicItems",
+      "cost_gp": 60000.0,
+      "weight_lbs": 4.0,
+      "description": "+5 on Knowledge checks to identify a creature's special powers or vulnerabilities.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MagTT",
+      "key": "Saccadic Focusing Prism",
+      "name": "Saccadic Focusing Prism",
+      "category": "MagicItems",
+      "cost_gp": 2400.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MagTT",
+      "key": "Sigil Chalk",
+      "name": "Sigil Chalk",
+      "category": "MagicItems",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "5 uses, houur duration; +1 on attacks and skill rolls vs. specific monster type. May discharge after a failure for a +2d6 bonus added to failed roll for possible retroactive success.",
+      "name_pi_citation": null
+    }
+  ]
+}

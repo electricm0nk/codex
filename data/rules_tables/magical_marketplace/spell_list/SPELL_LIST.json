@@ -1,0 +1,55 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "magical_marketplace/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "magical_marketplace",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Heavy Water",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 4,
+      "description": "You cause a volume of water to become heavier than normal. Swimming in such water requires a Swim check (DC same as this spell). Success allows a creature to swim at half its speed as a full-round action; one cannot swim as a move action in heavy water. If a creature fails its check by 4 or less, it makes no progress. If it fails by 5 or more, it goes underwater. Perception checks to see through the affected water take a -10 penalty. Ships sailing through the area move at half speed."
+    },
+    {
+      "key": "Hydrophobia",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 2,
+      "description": "Targets in the area must succeed at a Will save or become deathly afraid of drowning. If the target is swimming or submerged in water, it must attempt to escape from the water. As long as an affected target remains in water, it takes 1d6 points of nonlethal damage each round. Even out of water, targets cannot imbibe potions or willingly interact with any fluids for the duration of this spell."
+    },
+    {
+      "key": "Blood Boil",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 5,
+      "description": "The temperature of the target's blood begins to rise over the next 3 rounds. Each round starting with the first, the target attempts a new saving throw at the start of the caster's turn. A successful save does not end the spell effect, but does prevent that round's effect. On the round that this spell is cast, the target becomes fatigued. On the next round, the target takes 1d6 points of Constitution damage. On the third and final round, the spell deals (min(15,CASTERLEVEL))d6 points of damage, and the target becomes exhausted rather than fatigued."
+    },
+    {
+      "key": "Imbue with Addiction",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": "The target immediately becomes addicted to the drug used as the material component during the casting of the spell. If the target was ever addicted to the drug at any point in the past, it takes a -4 penalty on its saving throw."
+    },
+    {
+      "key": "Masterpiece (Rat Quadrille)",
+      "name_pi_line": null,
+      "school": null,
+      "level": 2,
+      "description": null
+    },
+    {
+      "key": "Masterpiece (Vindictive Soliloquy)",
+      "name_pi_line": null,
+      "school": null,
+      "level": 4,
+      "description": null
+    }
+  ]
+}

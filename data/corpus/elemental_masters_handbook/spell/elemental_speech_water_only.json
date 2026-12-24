@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Elemental Speech (water only)",
+    "school": "Divination",
+    "level": null,
+    "description": "Enables you to speak to water elementals and some creatures."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_spells.lst",
+    "sha256": "265a25313db09e734ceb9bff270c759bf02e2cae4c6dd9e042d3c436b7abdb0e",
+    "line": 42,
+    "record_key": "Elemental Speech (water only)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

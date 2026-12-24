@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_legacy_of_dragons_lod_spells_lst_17)",
+    "school": "Enchantment",
+    "level": 1,
+    "description": "You gift the target with the ability to perfect its actions via mental clarity. On the next attack roll, saving throw, ability check, or skill check the target attempts, it rolls twice and takes the more favorable result. For every 5 caster levels you have, the target can roll twice on an additional attack roll, saving throw, ability check, or skill check (to a maximum of 5 rolls at 20th level). Hermean potential is countered and dispelled by ill omen, but does not itself counter or dispel ill omen."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_spells.lst",
+    "sha256": "1c25d09bd29e1d37dfa970ca3bf3b8a0655f9cfe43033ef2c9772f12c03bc1be",
+    "line": 17,
+    "record_key": "Codex-Named Unit (spell_legacy_of_dragons_lod_spells_lst_17)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "legacy_of_dragons:lod_spells.lst:17"
+  }
+}

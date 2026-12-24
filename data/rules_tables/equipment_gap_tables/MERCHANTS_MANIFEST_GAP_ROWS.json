@@ -1,0 +1,1232 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/MERCHANTS_MANIFEST_GAP_ROWS",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 0,
+        "field": "description"
+      },
+      {
+        "row": 1,
+        "field": "description"
+      },
+      {
+        "row": 2,
+        "field": "description"
+      },
+      {
+        "row": 3,
+        "field": "description"
+      },
+      {
+        "row": 6,
+        "field": "description"
+      },
+      {
+        "row": 7,
+        "field": "description"
+      },
+      {
+        "row": 8,
+        "field": "description"
+      },
+      {
+        "row": 14,
+        "field": "description"
+      },
+      {
+        "row": 23,
+        "field": "description"
+      },
+      {
+        "row": 24,
+        "field": "description"
+      },
+      {
+        "row": 28,
+        "field": "description"
+      },
+      {
+        "row": 29,
+        "field": "description"
+      },
+      {
+        "row": 31,
+        "field": "description"
+      },
+      {
+        "row": 32,
+        "field": "description"
+      },
+      {
+        "row": 39,
+        "field": "description"
+      },
+      {
+        "row": 40,
+        "field": "description"
+      },
+      {
+        "row": 41,
+        "field": "description"
+      },
+      {
+        "row": 42,
+        "field": "description"
+      },
+      {
+        "row": 43,
+        "field": "description"
+      },
+      {
+        "row": 44,
+        "field": "description"
+      },
+      {
+        "row": 50,
+        "field": "description"
+      },
+      {
+        "row": 52,
+        "field": "description"
+      },
+      {
+        "row": 54,
+        "field": "description"
+      },
+      {
+        "row": 55,
+        "field": "description"
+      },
+      {
+        "row": 56,
+        "field": "description"
+      },
+      {
+        "row": 57,
+        "field": "description"
+      },
+      {
+        "row": 58,
+        "field": "description"
+      },
+      {
+        "row": 61,
+        "field": "description"
+      },
+      {
+        "row": 63,
+        "field": "description"
+      },
+      {
+        "row": 64,
+        "field": "description"
+      },
+      {
+        "row": 66,
+        "field": "description"
+      },
+      {
+        "row": 68,
+        "field": "description"
+      },
+      {
+        "row": 81,
+        "field": "description"
+      },
+      {
+        "row": 84,
+        "field": "description"
+      },
+      {
+        "row": 85,
+        "field": "description"
+      },
+      {
+        "row": 88,
+        "field": "description"
+      },
+      {
+        "row": 89,
+        "field": "description"
+      },
+      {
+        "row": 90,
+        "field": "description"
+      },
+      {
+        "row": 91,
+        "field": "description"
+      },
+      {
+        "row": 100,
+        "field": "description"
+      },
+      {
+        "row": 102,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "book": "MMF",
+      "key": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_arms_armor_lst_10)",
+      "name": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_arms_armor_lst_10)",
+      "category": "ArmsArmor",
+      "cost_gp": 12.0,
+      "weight_lbs": 5.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": [
+        "mmf_equip_arms_armor",
+        10
+      ]
+    },
+    {
+      "book": "MMF",
+      "key": "Cathedral Pit Stone",
+      "name": "Cathedral Pit Stone",
+      "category": "ArmsArmor",
+      "cost_gp": 600.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Blade of Life's Defense",
+      "name": "Blade of Life's Defense",
+      "category": "ArmsArmor",
+      "cost_gp": 170.0,
+      "weight_lbs": 6.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Waterblight Scepter",
+      "name": "Waterblight Scepter",
+      "category": "ArmsArmor",
+      "cost_gp": 12.0,
+      "weight_lbs": 8.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Martial Arts Training Gear",
+      "name": "Martial Arts Training Gear",
+      "category": "ArmsArmor",
+      "cost_gp": 45.0,
+      "weight_lbs": 5.0,
+      "description": "This armor consists of several sections of curved padding held together by an assembly of leather straps. Meant to be worn during martial arts sparring contests, the armor absorbs blows from training weapons and unarmed strikes. The wearer reduces nonlethal damage caused by physical attacks, including natural attacks, by 2 points of damage. The wearer also ignores the first point of lethal bludgeoning damage from natural attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Baston Fighting Stick",
+      "name": "Baston Fighting Stick",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 2.0,
+      "description": "These weapons are treated sticks of wood, either left bare or covered in elaborate decorative designs. Baston fighting sticks vary in length from 2 to 4 feet, with thicknesses varying between 1 to 3 inches. In most applications, these weapons are similar to clubs or quarterstaffs, but in the hands of a trained expert, they truly shine. A creature with the Combat Reflexes feat treats the weapon as having the blocking and performance weapon special features.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Reflex Bow",
+      "name": "Reflex Bow",
+      "category": "ArmsArmor",
+      "cost_gp": 125.0,
+      "weight_lbs": 2.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Clicking Blade",
+      "name": "Clicking Blade",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 3.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_arms_armor_lst_26)",
+      "name": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_arms_armor_lst_26)",
+      "category": "ArmsArmor",
+      "cost_gp": 625.0,
+      "weight_lbs": 10.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": [
+        "mmf_equip_arms_armor",
+        26
+      ]
+    },
+    {
+      "book": "MMF",
+      "key": "Dagger of Black Sands",
+      "name": "Dagger of Black Sands",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 1.0,
+      "description": "This +1 dagger is jet black and appears to drip grains of sand from its blade. Once per day as an immediate action when the wielder unsuccessfully attacks, he can activate the dagger to disappear in a whirlwind of black sand. The wielder teleports as per dimension door to any unoccupied square within 30 feet and can attempt a Stealth check to hide as if he were not being observed. The wielder cannot take any other creatures with him when he activates the dagger. Activating the dagger does not provoke attacks of opportunity.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Emerald-Eyed Blade",
+      "name": "Emerald-Eyed Blade",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 4.0,
+      "description": "This +3 scimitar has an emerald gem set into its hilt. When the wielder confirms a critical hit with the emerald-eyed blade, as a free action the wielder can cause the weapon to inflict a terrible curse upon the foe. The affected creature cannot benefit from spells, potions, or other magic items with the word “cure” in their names until the curse is lifted with a remove curse or break enchantment spell (DC 20) or a limited wish, wish, or miracle.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Horse Bow",
+      "name": "Horse Bow",
+      "category": "ArmsArmor",
+      "cost_gp": 150.0,
+      "weight_lbs": 3.0,
+      "description": "The horse bow functions like a composite longbow, but it is designed to be used on horseback. A rider using a horse bow can make ranged attacks while mounted; furthermore, she does not take a penalty to attack rolls when her mount is taking a double move action, and she takes only a –4 penalty on attack rolls when her mount is running.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Barding (Poh Armor)",
+      "name": "Barding, Poh Armor",
+      "category": "ArmsArmor",
+      "cost_gp": 250.0,
+      "weight_lbs": 35.0,
+      "description": "Named after a ferocious unicorn-tiger hybrid, this suit of scale mail barding bears a vicious horn on the forehead plate and metal tiger claws protruding from the poitrel. The armor is heavily reinforced to protect a horse's chest and neck. A horse wearing poh armor gains a gore attack as a secondary natural attack that deals 1d8 points of damage. Additionally, a horse wearing poh armor deals 2d6 points of damage to any foe it knocks prone when using an overrun combat maneuver. Poh armor otherwise functions like barding",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Bilgewater Coat",
+      "name": "Bilgewater Coat",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "This +1 putrid UE padded armor is made up of colorful silks, complete with a ruffled collar that is accented with a brass button. Whenever a creature that is adjacent to the wearer confirms a critical hit against her, slimy bilgewater gushes from inside the coat onto the ground, landing in the attacking creature's space. Each creature touching the ground in this space when this effect activates must succeed at a DC 13 Reflex saving throw or fall prone. For the next 5 minutes, the bilgewater replicates the effects of grease in that square, and any creatures that move through it, including the wearer of the coat, must attempt Acrobatics checks as the grease spell requires.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Badger Plush",
+      "name": "Badger Plush",
+      "category": "General",
+      "cost_gp": 45.0,
+      "weight_lbs": 2.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Clockwork Dial",
+      "name": "Clockwork Dial",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 0.5,
+      "description": "This brass timepiece can be wound with a small key, causing it to count down until it reaches the end of its duration, at which point it emits a small chime. Most dials have a maximum duration of 60 minutes, with each turn of a key adding 10 minutes, though some are crafted with longer or shorter durations and intervals.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Wasp Metheglin",
+      "name": "Wasp Metheglin",
+      "category": "General",
+      "cost_gp": 400.0,
+      "weight_lbs": 2.0,
+      "description": "A rare breed of wasp produces the honey used to make this spiced, mead-like drink. For 1 hour after consuming a glass of wasp metheglin (this takes 1 round), the drinker is quick to respond to harm, gaining a +1 alchemical bonus on attack rolls against any creature that has damaged her with an attack within the previous round. This bonus does not stack with itself. A typical bottle holds four glasses' worth of metheglin.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Commissioned Broadsheet (Setup)",
+      "name": "Commissioned Broadsheet (Setup)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": "It takes 2 to 4 weeks for printers reproducing large images or those who have only engraved-plate printing presses to prepare the plate for a commissioned broadsheet. Printers with movable-type printing presses can prepare a text-only broadsheet in as little as 4 hours.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Commissioned Broadsheet (Print Run/Per Day)",
+      "name": "Commissioned Broadsheet (Print Run/Per Day)",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": null,
+      "description": "Once the setup is complete (which includes a proof print), the printer can produce up to 500 copies of the broadsheet daily (about 60 per hour). A commissioned broadsheet can be used to spread a rumor requiring the author to attempt any necessary skill checks. The author takes a –8 penalty on these checks because the broadsheet cannot provide vocal or nonverbal cues, but if he's successful, spreading the rumor takes only 1d4 days (or 1 day, if smaller than a small town). If the broadsheets are delivered by trained criers or others attempting to spread the rumor, use the propaganda check result of either the author or the crier (whichever is higher) with a +2 bonus.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Hireling (Untrained Crier)",
+      "name": "Untrained Crier",
+      "category": "General",
+      "cost_gp": 0.3,
+      "weight_lbs": null,
+      "description": "A crier can be hired to spread a rumor. An untrained crier usually has a +0 bonus on propaganda checks. If they are available, multiple criers can be hired to spread a single rumor; they attempt a single propaganda check together and gain a +1 bonus for every doubling of their numbers (+1 for two, +2 for four, +3 for eight, +4 for 16, or a maximum of +5 for 32 criers).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Hireling (Trained Crier)",
+      "name": "Trained Crier",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": null,
+      "description": "A crier can be hired to spread a rumor. A trained crier usually has a +5 bonus on propaganda checks. If they are available, multiple criers can be hired to spread a single rumor; they attempt a single propaganda check together and gain a +1 bonus for every doubling of their numbers (+1 for two, +2 for four, +3 for eight, +4 for 16, or a maximum of +5 for 32 criers).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Hireling (Skilled Crier)",
+      "name": "Skilled Crier",
+      "category": "General",
+      "cost_gp": 3.0,
+      "weight_lbs": null,
+      "description": "A crier can be hired to spread a rumor. A skilled crier usually has a +10 bonus on propaganda checks. If they are available, multiple criers can be hired to spread a single rumor; they attempt a single propaganda check together and gain a +1 bonus for every doubling of their numbers (+1 for two, +2 for four, +3 for eight, +4 for 16, or a maximum of +5 for 32 criers).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Hireling (Masterful Crier)",
+      "name": "Masterful Crier",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": null,
+      "description": "A crier can be hired to spread a rumor. A masterful crier is rare and usually has a +12 bonus on propaganda checks. If they are available, multiple criers can be hired to spread a single rumor; they attempt a single propaganda check together and gain a +1 bonus for every doubling of their numbers (+1 for two, +2 for four, +3 for eight, +4 for 16, or a maximum of +5 for 32 criers).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Lonoma Eel",
+      "name": "Lonoma Eel",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.5,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Mekainae",
+      "name": "Mekainae",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Sylirican Lemons",
+      "name": "Sylirican Lemons",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 1.0,
+      "description": "Sylirican lemons make prized preserves when ground, salted, and sealed in jars, adding an intense citrus flavor when sprinkled atop other foods. If, within 8 hours of consuming a meal seasoned with Sylirican lemons, you gain the confused condition, you can roll 1d6 and subtract the result from the result of your d% roll to determine what action you take for the first round in which you are confused. This benefit does not stack with itself. The price and weight listed represent a jar containing enough preserved lemons to season 10 meals.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Remora Pad",
+      "name": "Remora Pad",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.5,
+      "description": "This foot-long strip of double-sided alchemical adhesive is sealed with waxed paper. When unsealed (this requires a move action) and pressed between two surfaces (this also requires a move action), a remora pad creates a firm and waterproof bond between two creatures or objects for up to 24 hours. If two creatures connect themselves in this way, both gain the grappled condition. However, if they are different size categories, only the smaller creature gains this condition. This bond survives light buffeting and movement, such as that created by incoming tides or by one attached surface dragging the other along underwater. Sharp tugs can break theseal fairly easily, and a willingly attached creature can pull free of the pad with a successful DC 5 Strength check as a standard action (DC 10 as a swift action). This weakness makes remora pads fairly ineffective when attempting to grapple a target, though a grappling creature that sticks itself to a target with a remora pad receives a +6 circumstance bonus on grapple combat maneuver checks to sustain the grapple in subsequent rounds (instead of the normal +5 bonus). A remora pad's bond is strong enough to support 200 pounds of material, so bonding two heavier objects together requires multiple pads. Underwater travelers often use remora pads to attach themselves to trained aquatic animals for long journeys.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Siphon Ray",
+      "name": "Siphon Ray",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 2.0,
+      "description": "This parasitic, hand-sized, cartilaginous fish attaches to a creature and filters nutrients directly from its host's bloodstream. However, a siphon ray reoxygenates the blood in the process, allowing the host to hold her breath for twice as long while underwater. A siphon ray must be attached for at least 1 minute before providing this benefit, and every hour a ray remains attached per day, the host must succeed at a DC 15 Fortitude saving throw or become fatigued. While attached, a siphon ray avoids most attacks as though it were a piece of equipment unless specifically targeted. A siphon ray must be kept in at least 1 gallon of salt water when not in use. If it is out of salt water for 1 hour, the siphon ray expires.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Anulite Paprika",
+      "name": "Anulite Paprika",
+      "category": "General",
+      "cost_gp": 3.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Sangwine",
+      "name": "Sangwine",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 2.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Blackwood Figurehead",
+      "name": "Blackwood Figurehead",
+      "category": "General",
+      "cost_gp": 650.0,
+      "weight_lbs": 25.0,
+      "description": "Carved in the likeness of a sea creature or another form desired by the one commissioning it, this item grants its ship's crew a +2 morale bonus on Profession (sailor) checks while on board.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Bogwalking Sandals",
+      "name": "Bogwalking Sandals",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 0.5,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Poison (Might Blight)",
+      "name": "Poison, Might Blight",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Heated Gloves",
+      "name": "Heated Gloves",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 1.0,
+      "description": "These thick, fur-lined gloves have several internal pockets containing segmented packets of alchemical reagents that produce heat for 4 hours when broken and mixed. The wearer can massage the gloves to activate these heat packets as a full-round action. While the heat packets last, the wearer ignores the Strength and Dexterity penalties from the fatigued condition when performing Climb, Disable Device, and Sleight of Hand checks. Replacement heat packets cost 1 gp, and the heat packets in the gloves can be replaced with 1 minute of uninterrupted work.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Heat Packets",
+      "name": "Heat Packets",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": "These alchemical packets can be used in heated gloves.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Heatstone",
+      "name": "Heatstone",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": "Alchemically treated to enhance their natural heat-generating properties, these round or ovoid stones of volcanic glass provide enough heat to keep chambers warm in the coldest winter. One heatstone keeps a 20-foot-square area comfortably warm even in extreme cold (below –20° F), or a 40-foot-square area in severe cold (between 0° F and –20° F). A single heatstone is activated by striking it against any hard surface, after which point it continues to provide heat for 24 hours. An active heatstone does not give off enough heat to cook food or cause damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Clockwork Oar",
+      "name": "Clockwork Oar",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 50.0,
+      "description": "This clockwork device is powered by heatstones and seawater and can turn a ship's oar with tireless mechanical strokes. When installed on a water vehicle that uses muscle as a means of propulsion, a clockwork oar performs the function of one Medium rower. A broken clockwork oar functions only half as well as an unbroken one, so two broken clockwork oars are required to perform the function of one Medium rower. For driving checks with a water vehicle powered with only clockwork oars, the driver must attempt Disable Device or Knowledge (engineering) checks instead of the skill checks listed in the vehicle's driving check entry in its stat block. (These checks represent the sailor ensuring that all of the oars are moving in unison and without impediment.) If a water vehicle is powered with one or more clockwork oars but not solely with clockwork oars, the skills used for driving checks remain unchanged.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Heatstone Desalinator",
+      "name": "Heatstone Desalinator",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 2.0,
+      "description": "Most desalination equipment is rare, slow, and energy-intensive enough that magic is the preferred method for turning salt water into fresh drinking water. The power provided by this device's heatstones accelerates the desalination process considerably. The user of a heatstone desalinator can place 1 gallon of salt water into the device and receive a gallon of fresh water in 1 minute, with no additional effort required on her own part.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Reagent Extractor",
+      "name": "Reagent Extractor",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 10.0,
+      "description": "These connected glass-and-copper apparatuses have heatstones and other components installed at the base of each container to break down magic liquids placed within. Any potion placed within the extractor is distilled down to its component parts over the course of 4 hours; this destroys the potion. The extracted essences can then be used to brew a new potion as long as the new potion is of the same spell level or lower than the distilled potion. Using the extractor in this way does not change the requirements for brewing a potion, but it does remove the need to use fresh and unused ingredients and materials to brew the new potion, and this waives the new potion's base cost (but not the requirement to provide any costly material component or focus that the new potion's spell requires). Essences extracted from a potion using a reagent extractor must be used to create a new potion within 24 hours; after this time, they become inert.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Darkwood Ancestry Plank",
+      "name": "Darkwood Ancestry Plank",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 0.5,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_general_lst_53)",
+      "name": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_general_lst_53)",
+      "category": "General",
+      "cost_gp": 130.0,
+      "weight_lbs": 1.5,
+      "description": "[redacted PI]",
+      "name_pi_citation": [
+        "mmf_equip_general",
+        53
+      ]
+    },
+    {
+      "book": "MMF",
+      "key": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_general_lst_56)",
+      "name": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_general_lst_56)",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 1.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": [
+        "mmf_equip_general",
+        56
+      ]
+    },
+    {
+      "book": "MMF",
+      "key": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_general_lst_57)",
+      "name": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_general_lst_57)",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": [
+        "mmf_equip_general",
+        57
+      ]
+    },
+    {
+      "book": "MMF",
+      "key": "Covenant Rings",
+      "name": "Covenant Rings",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_general_lst_59)",
+      "name": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_general_lst_59)",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 1.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": [
+        "mmf_equip_general",
+        59
+      ]
+    },
+    {
+      "book": "MMF",
+      "key": "Mantra Wheel",
+      "name": "Mantra Wheel",
+      "category": "General",
+      "cost_gp": 450.0,
+      "weight_lbs": 0.5,
+      "description": "This handheld metal cylinder is embossed with traditional symbols tied to protectiveness and has a handle that can be used to spin it. Mantra wheels are often used by divine spellcasters who are blind or have difficulty with fine gestures, or who simply enjoy using this traditional device. As a move action, a scroll of a divine spell can be placed inside the wheel. The handle is then spun, activating the scroll without the use of verbal or somatic components. If the wheel's user would need to attempt a caster level check to activate the scroll successfully, the wheel provides a +3 bonus on that check. Spinning the wheel is part of the normal action required to activate the scroll (usually a standard action or the spell's casting time, whichever is longer). Using the wheel to activate a scroll provokes attacks of opportunity exactly as activating a scroll (or casting the spell) normally would. The wheel can hold only one divine scroll at a time. Removing an expended scroll from a mantra wheel is a swift action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Monkey Statue",
+      "name": "Monkey Statue",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 0.5,
+      "description": "For some unknown reason, this finely crafted but mundane monkey statue repulses oni. Any creature with the oni subtype that is within 30 feet of a monkey statue takes a –1 penalty on all d20 rolls. The monkey statue can be unattended or presented by its wielder as a swift action to cause this effect; the statue has no effect on oni if it is simply stored on a wielder's person. A wielder must have a free hand available to present the statue and gain its effect. This penalty does not stack with that from other monkey statues.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Spirit Offering",
+      "name": "Spirit Offering",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 0.5,
+      "description": "These offerings take many forms, such as food, incense, pinwheels, rare teas, perfectly smooth white pebbles, or stone tablets, but they are always kept in pouches tied with ribbon. Travelers leave these offerings at the small shrines or holy sites that can be found scattered along roads. For 1 hour after a traveler leaves a spirit offering, any kami the traveler encounters has its initial attitude improved by one step. This attitude adjustment reverts to normal after 10 minutes unless the creature's attitude is adjusted further during that time, such as via the Diplomacy skill, in which case the kami's attitude does not revert after the offering's effect expires. Once a spirit offering has been used to improved a kami's attitude, it cannot be reused.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Horse Whip",
+      "name": "Horse Whip",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 1.0,
+      "description": "A short whip with a leather loop at the end, this whip can be felt through a horse's armor but does not deal damage to the horse. A rider who uses a horse whip while using the Ride skill to spur her mount does not deal damage to the mount, as opposed to the 1d3 points of damage normally dealt by this action. Using a horse whip does not negate the fatigue that spurring a mount can cause.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Candlefish",
+      "name": "Candlefish",
+      "category": "General",
+      "cost_gp": 0.7,
+      "weight_lbs": 1.0,
+      "description": "This long, oily, salted fish comes strung on a wick similar to that found in a candle. The fish can be cooked and eaten as a tasty trail ration, with the listed price buying a fish big enough for one day's worth of food for a single creature. As long as the fish stays dry, it can go for months without spoiling. Sections of the candlefish can also be burned as a candle. One day's worth of candlefish is equivalent to six candles. Once used as a candle, a candlefish can no longer be eaten.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Warka Jar",
+      "name": "Warka Jar",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 0.5,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Dragon's Blend Coffee (Cup)",
+      "name": "Dragon's Blend Coffee (Cup)",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": "This aromatic blend fills the belly with the sensation of fire, warming the drinker's body. By drinking two cups of dragon's blend coffee, you gain cold resistance 5 for 1 hour. Once the coffee has prevented 5 points of cold damage, the effect ends. You can benefit from dragon's blend coffee only once per day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Karazhica Coffee (Cup)",
+      "name": "Karazhica Coffee (Cup)",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Yenchaburian Hybrid Coffee (Cup)",
+      "name": "Yenchaburian Hybrid Coffee (Cup)",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": "This bitter coffee cultivar increases the drinker's alertness to nearby threats. For 1 hour after drinking two cups of Yenchaburian hybrid coffee, you gain a +2 competence bonus on Perception checks to notice a creature that is using Stealth. You can benefit from yenchaburian hybrid coffee only once per day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Desert Veil",
+      "name": "Desert Veil",
+      "category": "MagicItems",
+      "cost_gp": 11000.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Mother-Sphinx Token",
+      "name": "Mother-Sphinx Token",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Whisper Safe",
+      "name": "Whisper Safe",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": 0.5,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_magic_items_lst_15)",
+      "name": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_magic_items_lst_15)",
+      "category": "MagicItems",
+      "cost_gp": 22000.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": [
+        "mmf_equip_magic_items",
+        15
+      ]
+    },
+    {
+      "book": "MMF",
+      "key": "Rebuilder's Boots",
+      "name": "Rebuilder's Boots",
+      "category": "MagicItems",
+      "cost_gp": 14500.0,
+      "weight_lbs": 2.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Protective Ruff",
+      "name": "Protective Ruff",
+      "category": "MagicItems",
+      "cost_gp": 1000.0,
+      "weight_lbs": 0.5,
+      "description": "This lace collar fits snugly around the wearer's neck. When an effect would damage an item worn in any of the wearer's item slots, up to 10 points of damage are redirected to the ruff. (Damaging effects that do not involve hit points, such as rusting grasp, are not affected.) A protective ruff has 10 hit points and hardness 5. When the ruff is reduced to 0 hit points, it stops functioning; if reduced to less than 0 hit points, it is destroyed as normal. While worn, a protective ruff with 1 or more hit points regenerates at the rate of 1 hit point per hour.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Roseskin Comb",
+      "name": "Roseskin Comb",
+      "category": "MagicItems",
+      "cost_gp": 37000.0,
+      "weight_lbs": 0.5,
+      "description": "A green copper comb holds this pink-hued alabaster headpiece in its wearer's hair, subtly infusing her skin with strength. In addition to providing an air of loveliness to its wearer, a roseskin comb grants a +2 enhancement bonus to its wearer's natural armor. In addition, three times per day as a standard action, the wearer of a roseskin comb can command barbs to protrude from her skin, as per thornbody, for 7 rounds.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Wine of Concordance",
+      "name": "Wine of Concordance",
+      "category": "MagicItems",
+      "cost_gp": 1200.0,
+      "weight_lbs": 2.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Amulet of Water Parting",
+      "name": "Amulet of Water Parting",
+      "category": "MagicItems",
+      "cost_gp": 10000.0,
+      "weight_lbs": 0.0,
+      "description": "This amulet of natural armor +2 is carved from blackwood and often takes abstract artistic forms that incorporate motifs of waves or moving water. When worn, an amulet of water parting confers additional protection from damaging water effects, providing a +2 resistance bonus on saving throws against spells or effects with the water descriptor as well as a +2 deflection bonus to AC against any such spells or effects that require an attack roll.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Crackling Tassel",
+      "name": "Crackling Tassel",
+      "category": "MagicItems",
+      "cost_gp": 2500.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Dianxue Gloves",
+      "name": "Dianxue Gloves",
+      "category": "MagicItems",
+      "cost_gp": 3000.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Neili Robes",
+      "name": "Neili Robes",
+      "category": "MagicItems",
+      "cost_gp": 10000.0,
+      "weight_lbs": 1.0,
+      "description": "This black-and-white robe is specially crafted to help the wearer regulate the flow of ki in his body, allowing for the generation of internal strength. Once per round when the wearer spends a ki point, he gains a +1 natural armor bonus to AC and a +1 enhancement bonus to Strength for 1 round. If the wearer spends another ki point before the end of his next turn, the duration is extended by 1 round and the natural armor and enhancement bonuses are increased by 1 (to a maximum of +4). The bonuses to AC and Strength last for only 1 round following the expenditure of the last ki point.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Gown of Graceful Petiteness",
+      "name": "Gown of Graceful Petiteness",
+      "category": "MagicItems",
+      "cost_gp": 3500.0,
+      "weight_lbs": 1.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Ring of Starlight",
+      "name": "Ring of Starlight",
+      "category": "MagicItems",
+      "cost_gp": 1600.0,
+      "weight_lbs": null,
+      "description": "This smooth mithral ring glimmers with light, and a close look reveals the reflection of a starry night sky within the silvery metal. The wearer of a ring of starlight can cause portions of her body or items in her possession to glow with colorful light, as per faerie fire, by waving the hand adorned with the ring over the item or body part as a swift action. This glow lasts for 1 hour, until dismissed as a free action, or until the ring is removed. This duration need not be used all at once, but must be used in 10-minute increments. (Each time an increment of duration is used, the wearer can choose the portion of her body or item in her possession that glows.) In addition, wearing the ring allows the caster to use dancing lights on command three times per day as a standard action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Veil of Attentiveness",
+      "name": "Veil of Attentiveness",
+      "category": "MagicItems",
+      "cost_gp": 750.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Hexbiter Charm",
+      "name": "Hexbiter Charm",
+      "category": "MagicItems",
+      "cost_gp": 180.0,
+      "weight_lbs": null,
+      "description": "This walrus-shaped charm is typically carved from ivory or bone. When targeted by a witch's hex or an effect with the curse descriptor, the wearer can activate this charm as an immediate action to gain a +3 resistance bonus on the saving throw to resist the curse effect. If the wearer is affected by the curse effect, he gains a +2 bonus on any subsequent saving throws to resist the effect for up to 1 week, and he gains a +3 bonus on any caster level checks he attempts to remove the effect (such as with remove curse) during this time. a charm can occupy either the neck or shoulder slot and can share with a single other magic item in that slot, but can only be used once",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Lynx Eye Charm",
+      "name": "Lynx Eye Charm",
+      "category": "MagicItems",
+      "cost_gp": 350.0,
+      "weight_lbs": null,
+      "description": "This charm is typically spherical in shape and a mottled amber in color. A natural inclusion in this amber charm gives it the appearance of an eye. When activated as a swift action, the lynx eye charm grants its wearer low-light vision for 3 minutes. If activated as a standard action, the charm instead grants its wearer the benefits of darkvision or see invisibility for 3 rounds. a charm can occupy either the neck or shoulder slot and can share with a single other magic item in that slot, but can only be used once",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Rimeshaper Gloves",
+      "name": "Rimeshaper Gloves",
+      "category": "MagicItems",
+      "cost_gp": 3000.0,
+      "weight_lbs": 1.0,
+      "description": "These sleek gloves bear a faint scaled pattern and shimmer slightly, as if they were covered in ice crystals. While in cold or colder weather, rimeshaper gloves allow the wearer to solidify nearby snow or ice into a light or one-handed weapon of normal quality with a hardness of 2. Creating such a weapon takes the same amount of time that it would take to draw it from a sheath - a move action for most, but faster for a wearer with the Quick Draw feat or a similar ability, for example. These weapons evaporate if left unattended for 1 round; otherwise, they last for 1 minute, after which they melt into pure liquid. Alternatively, as a move action, the wearer can cause actual ice crystals to form over the gloves, causing them to act as masterwork spiked gauntlets that also grant a +2 competence bonus on Climb checks. This effect lasts until it is dismissed as a standard action. Finally, the gloves grant the wearer cold resistance 5.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Armguards of Waning Hope",
+      "name": "Armguards of Waning Hope",
+      "category": "MagicItems",
+      "cost_gp": 25000.0,
+      "weight_lbs": 1.0,
+      "description": "Runes spiral and skitter across these leather bracers, which are adorned with small spikes. Twice per day, as a swift action after making a successful attack against a creature, the wearer can say the command word to steal all morale bonuses from which the creature is benefiting (this includes morale bonuses on attack rolls, on checks, to AC, or to any other statistics). These bonuses affect the wearer instead of the creature for 9 rounds. After this duration, if the morale bonuses' durations haven't elapsed, the bonuses cease affecting the wearer and resume affecting the original creature as normal. If the wearer attempts to activate this effect against a creature not benefiting from any morale bonuses, a daily use of the item is wasted.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Badge of Veiled Authority",
+      "name": "Badge of Veiled Authority",
+      "category": "MagicItems",
+      "cost_gp": 3500.0,
+      "weight_lbs": 0.0,
+      "description": "This golden badge has a snake etched onto it that shimmers slightly in the sunlight. Twice per day as a standard action, the wearer can tap the badge. When she does, the badge transforms into one identical to those worn by the local law enforcement of the city or town in which the wearer is located. This effect lasts for 3 hours each time it is activated, though the wearer can dismiss the effect as a free action. Additionally, while this badge's magic is active, it provides the wearer with a +5 competence bonus on Bluff checks. Once the badge's magic has been activated, any creature can wear it in its transformed form and receive the bonus on Bluff checks, though only the original wearer can end the effect before its duration has elapsed. If members of the town or city's law enforcement do not wear badges, activating this item has no physical effect, but the wearer still receives the bonus on Bluff checks while the effect lasts. A creature that interacts with the badge while its magic is active (such as by examining it closely or touching it) can recognize that the badge is fake with a successful DC 14 Will saving throw.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Looter's Satchel",
+      "name": "Looter's Satchel",
+      "category": "MagicItems",
+      "cost_gp": 3200.0,
+      "weight_lbs": 15.0,
+      "description": "This maroon satchel is embroidered with slightly glowing runes. The satchel functions as a bag of holding (type I). Additionally, as long as the satchel is not overloaded, the bearer can hold it over an adjacent creature that is dead or unconscious and speak a command word. When the command word is spoken, the satchel removes any magic items from the creature's person (such as magic weapons and armor, potions, scrolls, and wondrous items) and deposits them into the bag. This process takes 1 uninterrupted round. If the bearer moves into a different space while the satchel is gathering items in this way, no items are moved into the satchel and the bearer must start the process over. If the satchel would become overloaded from the creature's magic items, it transports as many magic items as it can, from smallest to largest, until it would become overloaded, at which point it stops gathering items.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Necklace of Bloody Incisors",
+      "name": "Necklace of Bloody Incisors",
+      "category": "MagicItems",
+      "cost_gp": 1850.0,
+      "weight_lbs": 0.0,
+      "description": "This thin iron chain holds up to 10 extracted teeth of common predatory animals strung along it. As a move action, the wearer can place up to three teeth into a thrown splash weapon or an alchemist's bomb. When such a splash weapon or bomb hits a target, it deals an additional 1d4 points of slashing damage per tooth used. Each tooth used in such a splash weapon or bomb also increases its splash damage by 2 points of slashing damage per tooth. Once all of the necklace's teeth are used in this way, the necklace's magic is expended. A newly purchased necklace of bloody incisors contains 10 extracted teeth.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Fervent Searcher's Gloves",
+      "name": "Fervent Searcher's Gloves",
+      "category": "MagicItems",
+      "cost_gp": 7400.0,
+      "weight_lbs": 0.0,
+      "description": "These dark blue, silken gloves are fingerless. Twice per day as a move action, the wearer can touch the ground or any other solid surface and say the command word to visibly reveal all footprints within 20 feet. When the gloves reveal footprints in this way, the wearer gains a +5 bonus on Survival checks to follow those tracks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Gorget of Umbral Hunger",
+      "name": "Gorget of Umbral Hunger",
+      "category": "MagicItems",
+      "cost_gp": 6500.0,
+      "weight_lbs": 0.0,
+      "description": "This intricately decorated bronze necklace fits tightly across the neck and houses a ruby in its center. Whenever the wearer of the necklace is in an area of dim light or darkness, including magical darkness, the ruby begins to glow and grants the wearer fast healing 1. The necklace can restore up to 20 hit points per day, after which its fast healing effect ends and the gorget becomes inert until its magic resets the next day. This fast healing can restore hit points regardless of the source of the damage, but the wearer detects as an evil creature while the gorget's fast healing ability is active. This has no long-term effect on the wearer's alignment.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Lantern of the Shining Truth",
+      "name": "Lantern of the Shining Truth",
+      "category": "MagicItems",
+      "cost_gp": 5400.0,
+      "weight_lbs": 2.0,
+      "description": "This lightweight iron lantern houses a citrine gemstone that shines brightly with arcane energy as if affected by a permanent light spell. The bearer can suppress the lantern's light or cause it to resume with a command word. Additionally, once per day by saying a different command word, the bearer can use the lantern to cast glitterdust n a 10-foot-radius spread. Any creature caught in the effect must succeed at a DC 15 Will saving throw or be blinded for 3 rounds.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Quill of Passage",
+      "name": "Quill of Passage",
+      "category": "MagicItems",
+      "cost_gp": 5000.0,
+      "weight_lbs": 0.0,
+      "description": "This black-feathered quill has a glowing nib with a small amount of glowing ink inside it. Three times per day, the bearer can place the quill's nib against a wall and say a command word to cause the ink to flow from the pen and draw a doorway onto the wall. The doorway persists for 10 minutes, during which any number of creatures can spend a move action to walk through the door as if it were real. Doorways can be created in this way only on walls that are no more than 6 inches thick. Additionally, a doorway cannot be created if the space on the other side of the targeted wall is blocked (such as by solid stone or dirt, furniture, or another impediment). If the bearer attempts to create a doorway in such an impossible place, the quill's ink simply doesn't flow and a daily use of this item is not expended.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Incense of Golden Embers",
+      "name": "Incense of Golden Embers",
+      "category": "MagicItems",
+      "cost_gp": 2800.0,
+      "weight_lbs": 0.0,
+      "description": "When burned, this stick of incense releases a sharp smell and fills the surrounding air with bright orange and golden motes. A creature that lights this incense (a standard action that does not provoke attacks of opportunity) and breathes the smoke for 1 minute gains the fire subtype for 1 hour. This grants the creature immunity to fire and vulnerability to cold for the duration of the effect. The price listed is for a single stick of incense, which is enough for only one creature to use and benefit from as described.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Alabaster Trapping",
+      "name": "Alabaster Trapping",
+      "category": "MagicItems",
+      "cost_gp": 3500.0,
+      "weight_lbs": 1.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Boots of Flawless Resolve",
+      "name": "Boots of Flawless Resolve",
+      "category": "MagicItems",
+      "cost_gp": 6500.0,
+      "weight_lbs": 2.0,
+      "description": "These knee-high white leather boots are covered in delicate lines of gemstones and precious metals that are almost imperceptible to the average human eye. Three times per day as a move action, the wearer can declare a single creature within 30 feet as his target. The wearer gains a +2 insight bonus to AC against the target's attacks and a +4 bonus to CMD against combat maneuvers the target attempts against him. This effect lasts for up to 7 rounds, but it ends immediately if the wearer takes any move action that would move him out of his square (not including a 5-foot step, but including movement such as flying) or if he is moved out of his square involuntarily, such as by a successful bull rush combat maneuver that pushes him backward. If the target dies, the effect immediately ends, and declaring a new target requires expending another use. If the wearer declares a new target before the effect on the previous target ends, the effect on the previous target ends immediately, and declaring the new target expends another use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Gloves of the Keen Evaluator",
+      "name": "Gloves of the Keen Evaluator",
+      "category": "MagicItems",
+      "cost_gp": 1200.0,
+      "weight_lbs": 0.0,
+      "description": "While worn, these white latex gloves provide an impressive grip for studying intricate objects. The wearer gains a +4 competence bonus on Appraise checks to determine the value of an item. While involved in negotiations regarding the studied item, the wearer can use the result of her Appraise check as the result of Diplomacy checks to haggle over the price of the item.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Magnate's Miter",
+      "name": "Magnate's Miter",
+      "category": "MagicItems",
+      "cost_gp": 90000.0,
+      "weight_lbs": 1.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Bounteous Bath Suffusion",
+      "name": "Bounteous Bath Suffusion",
+      "category": "MagicItems",
+      "cost_gp": 1200.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Necklace of Ensured Return",
+      "name": "Necklace of Ensured Return",
+      "category": "MagicItems",
+      "cost_gp": 120000.0,
+      "weight_lbs": 1.0,
+      "description": "This lavish necklace is crafted from gold and interwoven bands of silver. The coils of precious metal end in a receptacle bearing a pristine opal gemstone. The necklace does not radiate a magic aura unless viewed with true seeing or a similarly powerful spell. If the wearer is slain, her soul is immediately moved into the gemstone on the necklace, as per trap the soul. At the time of her death while wearing this necklace, the wearer whose soul is moved into its gemstone must choose a period of time ranging from 1 to 14 days. (The period of time selected can be more specific but must be measured in an increment no smaller than an hour; for example, 3 days and 6 hours.) After the selected amount of time passes, the gemstone shatters, releasing the dead wearer's soul. Her body then immediately re-forms in a space within 60 feet of where the gem shattered, regardless of the condition of her body at the time of her death, as per true resurrection. If the gem is destroyed prior to the elapsing of the specified time, the dead wearer's body re-forms immediately. The individual whose soul is released from the necklace can choose where her body re-forms at the time the gem shatters. Once the former wearer is resurrected, the necklace turns to lead and becomes worthless.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Ring of Austere Majesty",
+      "name": "Ring of Austere Majesty",
+      "category": "MagicItems",
+      "cost_gp": 3000.0,
+      "weight_lbs": null,
+      "description": "A dozen tiny gemstones line the outer edges of this golden ring. As long as one or more creatures can see it, the ring grants its wearer a +2 circumstance bonus on Diplomacy and Intimidate checks to influence those creatures. In addition, the wearer can allow a willing creature to inspect the ring as a full-round action. If she does, for the following 3 rounds the creature and the wearer can speak while the ring's power obfuscates the details of the conversation. To every other creature able to hear the creature and the wearer's words during this time, the conversation sounds like a continued back-and-forth exchange of exaltations about the ring's artistry.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Blight Siphoner",
+      "name": "Blight Siphoner",
+      "category": "MagicItems",
+      "cost_gp": 2200.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Jungle Seeker's Monocle",
+      "name": "Jungle Seeker's Monocle",
+      "category": "MagicItems",
+      "cost_gp": 12400.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_magic_items_lst_68)",
+      "name": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_magic_items_lst_68)",
+      "category": "MagicItems",
+      "cost_gp": 5200.0,
+      "weight_lbs": 1.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": [
+        "mmf_equip_magic_items",
+        68
+      ]
+    },
+    {
+      "book": "MMF",
+      "key": "Scarves of the Stinging Dancer",
+      "name": "Scarves of the Stinging Dancer",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Exorcist Ofuda",
+      "name": "Exorcist Ofuda",
+      "category": "MagicItems",
+      "cost_gp": 650.0,
+      "weight_lbs": 0.0,
+      "description": "This paper slip covered with holy writings can be used to protect against lingering evil. A creature holding an exorcist ofuda gains a +3 bonus on Perception checks to notice a haunt when the haunt's effects manifest. Additionally, as a standard action the exorcist ofuda can be triggered to grant all allies within 30 feet a +2 sacred bonus on saving throws and a +2 deflection bonus to AC against a haunt's effects for 1 round. Triggering the ofuda this way destroys it in a gout of flame.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Khangarad Scabbard",
+      "name": "Khangarad Scabbard",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": 2.0,
+      "description": "This belt-and-scabbard set is decorated with golden depictions of garudas. The scabbard automatically reshapes itself to fit the weapon that the wielder is currently using. If the wielder is not using a weapon that would fit into a scabbard, as a free action the wielder can command the khangarad scabbard to take the shape of any weapon with which she has proficiency. Once per day as a standard action, the wielder can speak the scabbard's command word to blast nearby creatures with gale-force winds. As part of activating the scabbard, the wielder can attempt a special trip combat maneuver check against all creatures within 10 feet using her normal CMB; this does not provoke attacks of opportunity. Creatures whose CMD is lower than the result are tripped. The wielder is not knocked down if the trip attempt fails by 10 or more.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Skyspirit Stone",
+      "name": "Skyspirit Stone",
+      "category": "MagicItems",
+      "cost_gp": 2000.0,
+      "weight_lbs": 0.5,
+      "description": "This object was naturally struck by lightning and imbued with a spirit of the sky. Despite the name, this object does not have to be a stone, though small objects made into skyspirit stones are the most common, convenient, and prized. Once per day, the stone can be placed in liquor or milk for 1 minute to infuse the liquid with the spirit's power. A kineticist with the air elemental focus (aerokineticist) can drink this liquid as a move action to gain assistance from the spirit's power. For 1 hour after drinking the liquid, the kineticist can negate a single point of burn gained from using her kineticist abilities (this does not heal the associated nonlethal damage from the point of burn). This effect does not stack with itself.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Banner of Piracy",
+      "name": "Banner of Piracy",
+      "category": "MagicItems",
+      "cost_gp": 2500.0,
+      "weight_lbs": 10.0,
+      "description": "Three small metal rings adorn one side of this long, rectangular piece of black fabric, which shimmers with magic. Once per day, if the banner is attached to the mast of a ship or other water- faring vessel, a passenger on board who has line of sight to the banner can say its command word and the name of a port of her choice to transform the banner into one of that port for the next 24 hours, complete with the correct colors and heraldry, as appropriate. When the banner transforms, it also transforms all flags and labels identifying the ship or vessel, including any on the ship's cargo if that cargo is labeled with a place of origin or destination. If the banner is removed from the mast of the ship at any time while it is obscuring its port of call, the banner and all identifying flags and labels on the ship revert to their original state. Flags and labels affected in this way all radiate a faint aura of transmutation magic, and if the magic affecting one flag or label (or the banner of piracy itself) is suppressed, such as with dispel magic, all of the banner's magic is suppressed. Creatures that interact with banners, cargo, flags, or similar labels affected by this banner (such as by examining them very closely or touching them) can see through the banner's magic with a successful DC 14 Will saving throw.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Captain's Eye Patch",
+      "name": "Captain's Eye Patch",
+      "category": "MagicItems",
+      "cost_gp": 46000.0,
+      "weight_lbs": 0.0,
+      "description": "This black velvet eye patch is attached to an onyx chain that is worn around the head. The eye patch grants its wearer darkvision with a range of 60 feet. Additionally, as a standard action, the wearer can speak the eye patch's command word to see through powerful magical darkness, such as an area of deeper darkness, for up to 11 minutes per day. This duration need not be used all at once, but it must be used in 1-minute increments. Ending this effect is a free action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Seafarer's Waders",
+      "name": "Seafarer's Waders",
+      "category": "MagicItems",
+      "cost_gp": 3350.0,
+      "weight_lbs": 1.0,
+      "description": "These slightly discolored leather boots come up to the wearer's knees and are covered with small barnacles. When they are worn, the boots grant their wearer a +2 competence bonus on Acrobatics, Climb, and Swim checks. In addition, once per day, the wearer can say a command word to gain the effects of spider climb for up to 30 minutes. This effect can be dismissed as a free action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Guardian Figurehead",
+      "name": "Guardian Figurehead",
+      "category": "MagicItems",
+      "cost_gp": 1350.0,
+      "weight_lbs": 50.0,
+      "description": "This elegantly carved figurehead typically depicts a fantastic magical creature, divine figure, or local hero, and it is either attached to the prow of a sailing vessel or carved into the hull of the ship. Once per day, the figurehead can be activated by speaking its command word as a swift action, awakening its protective power for 1 minute. While the figurehead is active, all ranged attacks originating from anywhere other than the ship have a 20% miss chance against the vessel and anyone aboard it. This ability has no effect on melee attacks, rays, or ranged attacks that do not require an attack roll to hit (such as magic missile).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Sea Silk Shell",
+      "name": "Sea Silk Shell",
+      "category": "MagicItems",
+      "cost_gp": 4500.0,
+      "weight_lbs": 0.5,
+      "description": "This small clamshell magically contains a 300-square-foot sheet of sea silk, which is an extremely fine, valuable, and strong fabric woven from the filaments of pen shells. The sea silk has hardness 10 and 15 hit points, and it cannot be ruined by exposure to water or other mundane means (though spells that target it still work as normal). As a standard action the shell's user can speak a command word and pull the silk sheet from the shell in one of three different forms chosen at that time. The silk can emerge as 60 squares of sails ready to be installed (enough to propel most Colossal or smaller water vehicles), which can be magically treated as normal. Alternatively, the silk can emerge as up to 15 total noble's outfits or royal's outfits in any style and color the user wishes. As a third option, the silk can emerge as an unaltered sheet that can be cut and sewn as normal into any objects that could be made from cloth, except that the silk cannot be used to create weapons or functional armor. Once the silk has been pulled from the shell, the shell remains empty until the silk is returned to it or destroyed. Once adjacent to the shell, the outfits, sheet of silk, or sails can be placed back into the shell with a second command word. (If the sheet was cut into pieces, all pieces must be adjacent to the shell before the silk can be returned.) Any damage to the silk or items made from it are undone by returning the cloth to the shell. If the silk or any items made from it are destroyed, the sea silk shell remains inert for a week as it regenerates the cloth from scratch, after which the shell can be used again as normal.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Caravan Guardian",
+      "name": "Caravan Guardian",
+      "category": "MagicItems",
+      "cost_gp": 16000.0,
+      "weight_lbs": 1.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Horse-Caller Flute",
+      "name": "Horse-Caller Flute",
+      "category": "MagicItems",
+      "cost_gp": 4200.0,
+      "weight_lbs": 0.0,
+      "description": "The body of this wooden flute is elaborately decorated with carved motifs of horses running across grassy plains. Once per day, the user of a horse-caller flute can play a lilting melody with the flute, and while doing so can attempt a DC 10 Perform (wind) check. On a success, a light riding horse appears in an appropriate space adjacent to the player to serve as her mount for 2 hours, plus an additional 2 hours for every 5 points by which the result exceeds the Perform (wind) check DC. The horse does not appear if the terrain cannot support it; in this case, if the user succeeds at the Perform (wind) check, the horse simply does not appear and the item's daily use is not wasted.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MMF",
+      "key": "Channeler's Scarf",
+      "name": "Channeler's Scarf",
+      "category": "ArmsArmor",
+      "cost_gp": 12.0,
+      "weight_lbs": 4.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    }
+  ]
+}

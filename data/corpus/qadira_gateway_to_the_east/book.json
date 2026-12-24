@@ -238,19 +238,19 @@
     "rule_set_book_content_dump": [
       {
         "at": 105,
-        "variant": "QadiraGatewayToTheEast"
+        "variant": "Qgtte"
       }
     ],
     "rule_set_book_feat_catalog": [
       {
         "at": 105,
-        "variant": "QadiraGatewayToTheEast"
+        "variant": "Qgtte"
       }
     ],
     "rule_set_variant": [
       {
         "at": 105,
-        "variant": "QadiraGatewayToTheEast"
+        "variant": "Qgtte"
       }
     ]
   },

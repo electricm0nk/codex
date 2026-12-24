@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Symbol of Distraction",
+    "school": "Enchantment",
+    "level": 4,
+    "description": "This spell functions like symbol of death, except that all creatures within the radius of a symbol of distraction instead become fascinated by the symbol for (10*CASTERLEVEL) minutes. Unlike symbol of death, symbol of distraction has no hit point limit; once triggered, a symbol of distraction simply remains active for a duration of (10*CASTERLEVEL) minutes. All fascinated creatures move toward the symbol of distraction, trying to remain within the symbol's area of effect. If the symbol leads affected creatures into a dangerous area, each fascinated creature can attempt an additional Will saving throw, with success indicating it is no longer fascinated. If a creature's view of the symbol is completely blocked, it is immediately freed of the symbol's effect. [Material Components] mercury and phosphorus, plus powdered diamond and opal worth a total of 5,000 gp"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_spells.lst",
+    "sha256": "f1472b9a8ef45d6d60e38293fa3dec7b711f052bc302bff5635a7745743fc640",
+    "line": 27,
+    "record_key": "Symbol of Distraction"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

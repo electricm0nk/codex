@@ -1,0 +1,103 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/WEAPON_MASTERS_HANDBOOK_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "WMH",
+      "key": "Gnome Flick-Mace",
+      "name": "Gnome Flick-Mace",
+      "category": "General",
+      "cost_gp": 54.0,
+      "weight_lbs": 12.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "WMH",
+      "key": "Khakkhara",
+      "name": "Khakkhara",
+      "category": "General",
+      "cost_gp": 7.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "WMH",
+      "key": "War Flute",
+      "name": "War Flute",
+      "category": "General",
+      "cost_gp": 16.0,
+      "weight_lbs": 7.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "WMH",
+      "key": "Cailean Fighting Tankard",
+      "name": "Cailean Fighting Tankard",
+      "category": "General",
+      "cost_gp": 10301.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "WMH",
+      "key": "Crusader's Longsword",
+      "name": "Crusader's Longsword",
+      "category": "General",
+      "cost_gp": 47315.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "WMH",
+      "key": "Shieldmarshal's Pistol",
+      "name": "Shieldmarshal's Pistol",
+      "category": "General",
+      "cost_gp": 20050.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "WMH",
+      "key": "Valorous Blade",
+      "name": "Valorous Blade",
+      "category": "General",
+      "cost_gp": 20315.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "WMH",
+      "key": "Windreader's Bow",
+      "name": "Windreader's Bow",
+      "category": "General",
+      "cost_gp": 54400.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "WMH",
+      "key": "Spear of the Honored Ancestors",
+      "name": "Spear of the Honored Ancestors",
+      "category": "General",
+      "cost_gp": 15302.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

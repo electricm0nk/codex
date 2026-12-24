@@ -149,19 +149,19 @@
     "rule_set_book_content_dump": [
       {
         "at": 77,
-        "variant": "ElvesOfGolarion"
+        "variant": "Eog"
       }
     ],
     "rule_set_book_feat_catalog": [
       {
         "at": 77,
-        "variant": "ElvesOfGolarion"
+        "variant": "Eog"
       }
     ],
     "rule_set_variant": [
       {
         "at": 77,
-        "variant": "ElvesOfGolarion"
+        "variant": "Eog"
       }
     ]
   },

@@ -1,0 +1,20 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "dragon_empires_primer/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "dragon_empires_primer",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Call the Void",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 3,
+      "description": "Surrounds you with an aura of nothingness that channels the mysterious energies of the Dark Tapestry."
+    }
+  ]
+}

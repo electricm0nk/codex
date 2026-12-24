@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Storm of Blades",
+    "school": "Conjuration",
+    "level": 2,
+    "description": "You create floating swords of the type used as the material component for this spell (such as a rapier or scimitar) and magically propel them at your target. You can create %1 swords. You must have line of effect between you and the target, and the target must be within the spell's range. You make a ranged attack roll for each sword (with no penalties for range increments or using melee weapons as ranged weapons); each attack has the same threat range and critical modifier and deals the same damage as a standard sword of the type expended. Swords created by this spell disappear after striking (or missing) their targets."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_spells.lst",
+    "sha256": "815fbe4eca692eca7f98f7c21bb0577f8fa201102b0bdf58f79e5d5129cbd18f",
+    "line": 13,
+    "record_key": "Storm of Blades"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

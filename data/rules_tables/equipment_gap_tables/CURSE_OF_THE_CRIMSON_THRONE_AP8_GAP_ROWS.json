@@ -1,0 +1,93 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/CURSE_OF_THE_CRIMSON_THRONE_AP8_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AP8",
+      "key": "Wand of Misery",
+      "name": "Wand of Misery",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP8",
+      "key": "Plaguebringer's Mask",
+      "name": "Plaguebringer's Mask",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 2.0,
+      "description": "+2 resistance bonus on saving throws against nauseating scents and immunity to one specific disease",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP8",
+      "key": "Lavender's Luxuriant Liniment",
+      "name": "Lavender's Luxuriant Liniment",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP8",
+      "key": "Outfit (Doctor's)",
+      "name": "Outfit (Doctor's)",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP8",
+      "key": "Mortician's Tools",
+      "name": "Mortician's Tools",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP8",
+      "key": "Surgeons' Tools",
+      "name": "Surgeons' Tools",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP8",
+      "key": "Thurible",
+      "name": "Thurible",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP8",
+      "key": "Death's Head Coffer",
+      "name": "Death's Head Coffer",
+      "category": "MagicItems",
+      "cost_gp": 1000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

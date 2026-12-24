@@ -1,0 +1,20 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "gnomes_of_golarion/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "gnomes_of_golarion",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Illusory Poison",
+      "name_pi_line": null,
+      "school": "Illusion",
+      "level": 4,
+      "description": "You create a phantasm of an oily green phantasmal poison on the target weapon.[Phantasmal Poison - Type poison, injury; Save Fortitude DC as the spell; Frequency 1/round for 6 rounds; Effect 1d3 Str damage; Cure 1 save]"
+    }
+  ]
+}

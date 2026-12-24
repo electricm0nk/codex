@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Callback (Greater)",
+    "school": "Conjuration",
+    "level": 5,
+    "description": "If your familiar takes hit point damage while within range of this spell, it immediately teleports to your space after the damage is applied. If it's killed, its corpse teleports instead. Optionally, you can specify a number of points of damage for your familiar to take before the spell takes effect. Once the familiar has teleported back to you, the spell ends."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_spells.lst",
+    "sha256": "6c11ad26f89965cc6bac6b5050148dfdd3844bddb73dfc648c421d3f54fdf5f0",
+    "line": 7,
+    "record_key": "Callback (Greater)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

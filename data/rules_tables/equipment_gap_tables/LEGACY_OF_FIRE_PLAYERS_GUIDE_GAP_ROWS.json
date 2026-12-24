@@ -1,0 +1,93 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/LEGACY_OF_FIRE_PLAYERS_GUIDE_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "LOFPG",
+      "key": "Battle Poi",
+      "name": "Battle Poi",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOFPG",
+      "key": "Madu (Shield Bash)",
+      "name": "Madu (Shield Bash)",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOFPG",
+      "key": "Rope Gauntlets",
+      "name": "Rope Gauntlets",
+      "category": "General",
+      "cost_gp": 0.02,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOFPG",
+      "key": "Scorpion Whip",
+      "name": "Scorpion Whip",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOFPG",
+      "key": "Meteor Hammer",
+      "name": "Meteor Hammer",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOFPG",
+      "key": "Sling Glove",
+      "name": "Sling Glove",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOFPG",
+      "key": "Madu (Leather)",
+      "name": "Madu (Leather)",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOFPG",
+      "key": "Madu (Steel)",
+      "name": "Madu (Steel)",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

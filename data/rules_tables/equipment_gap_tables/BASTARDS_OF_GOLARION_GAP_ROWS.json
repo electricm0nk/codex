@@ -1,0 +1,43 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/BASTARDS_OF_GOLARION_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "BOG",
+      "key": "Kin's Face Tattoo",
+      "name": "Kin's Face Tattoo",
+      "category": "General",
+      "cost_gp": 1600.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOG",
+      "key": "Drug (Felwil)",
+      "name": "Drug (Felwil)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": null,
+      "description": "Inhaled; Addiction minor, Fortitude DC 13; Effect 1 hr; +1d2 to Charisma, -2 on saves against illusions; Effect 1 hour; 75% chance to become sickened for 1d4 hours; 1d2 Wis damage",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOG",
+      "key": "Drug (Silvertongue)",
+      "name": "Drug (Silvertongue)",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": null,
+      "description": "Ingested; Addiction moderate, Fortitude DC 16; Effect 1 hr; +1d2 to Charisma; Effect 1d4 hours; +2 on saves against mind-affecting effects; 1d4 Con damage",
+      "name_pi_citation": null
+    }
+  ]
+}

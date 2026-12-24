@@ -1,0 +1,73 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/SPYMASTERS_HANDBOOK_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "SMH",
+      "key": "Biting Bracelet",
+      "name": "Biting Bracelet",
+      "category": "MagicItems",
+      "cost_gp": 250.0,
+      "weight_lbs": 2.0,
+      "description": "Full-round action to reloaded, Sleight of Hand check to keep concealed after firing. Appears to be a lavish, gold bracelet. Functions like the glamered weapon special ability.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "SMH",
+      "key": "Grafting Blade",
+      "name": "Grafting Blade",
+      "category": "MagicItems",
+      "cost_gp": 70.0,
+      "weight_lbs": 1.0,
+      "description": "Free action to release the blade, move action to reset. DC 20 Perception check to spot when closed, +4 Sleight of Hand to conceal. Can magically merge into a larger wood handle, transforming the infused item into either a +1 shortspear, +1 spear, or +1 siangham (depending on the handle's size).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "SMH",
+      "key": "Stirge Lancet",
+      "name": "Stirge Lancet",
+      "category": "MagicItems",
+      "cost_gp": 1.0,
+      "weight_lbs": null,
+      "description": "Used in blowguns and wrist launchers to deliver poison. Any DR, hardness, etc., negates poison delivery. Transforms into an insect-sized stirge when fired. If no poison is applied it instead draws 1 ounce of blood from the target.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "SMH",
+      "key": "Mask of Anonymous Mien",
+      "name": "Mask of Anonymous Mien",
+      "category": "MagicItems",
+      "cost_gp": 25000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "SMH",
+      "key": "Torc of Innocuous Gems",
+      "name": "Torc of Innocuous Gems",
+      "category": "MagicItems",
+      "cost_gp": 1800.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "SMH",
+      "key": "Untouchable Jacket",
+      "name": "Untouchable Jacket",
+      "category": "MagicItems",
+      "cost_gp": 18000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

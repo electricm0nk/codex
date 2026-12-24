@@ -1,0 +1,123 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/SKULL_AND_SHACKLES_AP55_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AP55",
+      "key": "Boarding Pike of Repelling",
+      "name": "Boarding Pike of Repelling",
+      "category": "ArmsArmor",
+      "cost_gp": 2308.0,
+      "weight_lbs": 9.0,
+      "description": "Extend as a swift action giving reach of 20 feet for 1 round.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP55",
+      "key": "Tidewater Cutlass",
+      "name": "Tidewater Cutlass",
+      "category": "ArmsArmor",
+      "cost_gp": 1395.0,
+      "weight_lbs": 4.0,
+      "description": "Cast hydraulic push once per day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP55",
+      "key": "Vindictive Harpoon",
+      "name": "Vindictive Harpoon",
+      "category": "ArmsArmor",
+      "cost_gp": 2305.0,
+      "weight_lbs": 16.0,
+      "description": "Wielder takes no penalties on attack rolls underwater.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP55",
+      "key": "Masterwork Cat-O'-Nine-Tails",
+      "name": "Masterwork Cat-O'-Nine-Tails",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP55",
+      "key": "Frying Pan",
+      "name": "Frying Pan",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP55",
+      "key": "Masterwork Handaxe",
+      "name": "Masterwork Handaxe",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP55",
+      "key": "Masterwork Rapier",
+      "name": "Masterwork Rapier",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP55",
+      "key": "Besmara's Tricorne",
+      "name": "Besmara's Tricorne",
+      "category": "MagicItems",
+      "cost_gp": 2600.0,
+      "weight_lbs": 1.0,
+      "description": "Transform once per day on command into a small ship's boat.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP55",
+      "key": "Hospitality's Hammock",
+      "name": "Hospitality's Hammock",
+      "category": "MagicItems",
+      "cost_gp": 5000.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP55",
+      "key": "Shackles of Compliance",
+      "name": "Shackles of Compliance",
+      "category": "MagicItems",
+      "cost_gp": 2810.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP55",
+      "key": "Steadfast Grapple",
+      "name": "Steadfast Grapple",
+      "category": "MagicItems",
+      "cost_gp": 5000.0,
+      "weight_lbs": 9.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

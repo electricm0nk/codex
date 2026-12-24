@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Barghest Feast",
+    "school": "Transmutation",
+    "level": 1,
+    "description": "The target gains the ability to absorb power from devouring a humanoid corpse."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap117/ap117_spells.lst",
+    "sha256": "3ef4886c6e2f61df9fffe5484084484ce976f04de9e72e5ea881d762e81436bc",
+    "line": 11,
+    "record_key": "Barghest Feast"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard",
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

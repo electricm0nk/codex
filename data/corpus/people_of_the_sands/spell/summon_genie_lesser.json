@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Summon Genie (Lesser)",
+    "school": "Conjuration",
+    "level": 3,
+    "description": "This spell functions like a summon monster spell, except you can summon one janni."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_spells.lst",
+    "sha256": "815fbe4eca692eca7f98f7c21bb0577f8fa201102b0bdf58f79e5d5129cbd18f",
+    "line": 16,
+    "record_key": "Summon Genie (Lesser)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

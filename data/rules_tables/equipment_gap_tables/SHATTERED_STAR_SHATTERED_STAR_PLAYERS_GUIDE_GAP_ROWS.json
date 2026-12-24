@@ -1,0 +1,23 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/SHATTERED_STAR_SHATTERED_STAR_PLAYERS_GUIDE_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "SSPG",
+      "key": "Wayfinder",
+      "name": "Wayfinder",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

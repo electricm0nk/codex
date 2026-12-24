@@ -192,19 +192,19 @@
     "rule_set_book_content_dump": [
       {
         "at": 59,
-        "variant": "BastardsOfGolarion"
+        "variant": "Bog"
       }
     ],
     "rule_set_book_feat_catalog": [
       {
         "at": 59,
-        "variant": "BastardsOfGolarion"
+        "variant": "Bog"
       }
     ],
     "rule_set_variant": [
       {
         "at": 59,
-        "variant": "BastardsOfGolarion"
+        "variant": "Bog"
       }
     ],
     "spell_catalog_book": [
