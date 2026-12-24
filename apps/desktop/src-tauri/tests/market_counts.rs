@@ -6,6 +6,7 @@
 //! `market_price_census.rs` does); the shown side is the app's own `list_market`. Their own
 //! `#[cfg(test)]` suites compile here too; `cargo test --test market_counts market_counts` runs
 //! only this one.
+#![recursion_limit = "512"] // the per-book spell row chains of the catalog modules compiled in by path
 #![allow(dead_code, unused_imports)]
 
 #[path = "../src/authoring_workbench.rs"]

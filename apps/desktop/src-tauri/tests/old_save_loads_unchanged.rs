@@ -9,6 +9,7 @@
 //! `harness = false`): `cfg(test)` is off, so the modules' own suites, which the bin target runs,
 //! are neither compiled nor run a second time here. `main` runs the one check and exits non-zero on
 //! a failed assertion.
+#![recursion_limit = "512"] // the per-book spell row chains of the catalog modules compiled in by path
 #![allow(dead_code, unused_imports, non_snake_case)]
 
 #[path = "../src/abilities.rs"]
