@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:00Z",
+  "data": {
+    "key": "Sentinel Boon ~ Hadregash ~ Form of Wolf!",
+    "name": "Form of Wolf!",
+    "description": "If you have performed your daily obedience, as a standard action, you take the form of a wolf as per beast shape I. You can remain in this shape for %1 minutes per day. These minutes dont need to be used consecutively but must be used in 1-minute increments. You can return to your normal form as a move action.|CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sentinel Boon ~ Hadregash ~ Form of Wolf!"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, as a standard action, you take the form of a wolf as per beast shape I. You can remain in this shape for %1 minutes per day. These minutes dont need to be used consecutively but must be used in 1-minute increments. You can return to your normal form as a move action.|CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.77"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap117/ap117_abilities_faith.lst",
+    "sha256": "97dd6f9a149094e278a4c9d1946bbc26ff49e1bda65ff7040f264eeab424a8cd",
+    "line": 29,
+    "record_key": "Sentinel Boon ~ Hadregash ~ Form of Wolf!"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

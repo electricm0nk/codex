@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:07Z",
+  "data": {
+    "key": "Touched by the Sea",
+    "name": "Touched by the Sea",
+    "description": "You gain a +1 trait bonus on Swim checks and Swim is a class skill for you. In addition, penalties on attack rolls made underwater are lessened by 1.|!PRERULE:1,DisplayFullAbility",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Touched by the Sea],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 trait bonus on Swim checks and Swim is a class skill for you. In addition, penalties on attack rolls made underwater are lessened by 1.|!PRERULE:1,DisplayFullAbility"
+      },
+      {
+        "key": "DESC",
+        "value": "You've always felt the call of the sea and your blood surges with the ebb and flow of the tides. Perhaps one of your parents was a sailor or pirate, or maybe one of your ancestors had a bit of aquatic elf or undine blood in them. Whatever the reason, you're as comfortable in the water as you are on land. You gain a +1 trait bonus on Swim checks and Swim is a class skill for you. In addition, penalties on attack rolls made underwater are lessened by 1. You came to Port Peril in search of your destiny, and after a few drinks at a tavern called the Formidably Maid, you went down to the docks to take in a view of the sea. The last thing you remember is a blow to the back of your head and the waves rushing up to meet you.|PRERULE:1,DisplayFullAbility"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Swim|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Swim"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Effect|Penalties on atk rolls underwater reduced by 1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/skull_and_shackles/players_guide/saspg_abilities.lst",
+    "sha256": "f4f222dd24a373e281f5c1779113737f50fb7492565cccb054066bdae7950337",
+    "line": 19,
+    "record_key": "Touched by the Sea"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

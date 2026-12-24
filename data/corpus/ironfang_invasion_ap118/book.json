@@ -1,0 +1,68 @@
+{
+  "campaign": "Ironfang Invasion, Chapter 4 - Siege of Stone",
+  "generated_by": "scripts/book_lane.py",
+  "id": "ironfang_invasion_ap118",
+  "kinds": {
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "ironfang_invasion_ap118:equipment:poison_bloodbrain_venom",
+          "ironfang_invasion_ap118:equipment:sigil_of_kraggodan",
+          "ironfang_invasion_ap118:equipment:the_enthroned_king"
+        ]
+      },
+      "files": [
+        "ap118_equip.lst"
+      ],
+      "held": 0,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 8,
+    "isogl": true,
+    "records_processed": 0,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Ironfang Invasion Player's Guide",
+      "path": "pathfinder/paizo/adventure_path/ironfang_invasion/players_guide",
+      "status": "lane:ironfang_invasion_players_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Weapon Master's Handbook",
+      "path": "pathfinder/paizo/player_companion/weapon_masters_handbook",
+      "status": "lane:weapon_masters_handbook"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap118",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id ironfang_invasion_ap118 --pcgen-path pathfinder/paizo/adventure_path/ironfang_invasion/ap118 (after the join's generators), then check",
+      "what": "equipment: 3 unit(s) not made in the lane",
+      "where": "data/corpus/ironfang_invasion_ap118/equipment/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/ironfang_invasion/ap118\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [1, 2, 3, 4, 5, 6, 7] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/ironfang_invasion/ap118/*.pcc"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:36Z",
+  "data": {
+    "key": "Trait ~ Ritualistic",
+    "name": "Ritualistic",
+    "description": "You awake with a sense of purpose and a tingle of magical power. Though it's unsettling that you can't recall your past, you have a hunch that if you and your companions do everything just right follow the correct steps and order the answers will reveal themselves and you will be free of your condition. You get the feeling that you've always fallen back on careful planning and time-tested evidence in the past, but a nagging sensation also tells you that you used these skills in less-than-kind ways all too recently. Choose one 0-level spell. You can cast this spell once per day as a spell-like ability with a caster level equal to your character level. The spell-like ability's save DC is Charisma-based. In addition, you gain a +2 trait bonus on all skill checks when performing occult rituals.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Ritualistic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Ritualistic],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You awake with a sense of purpose and a tingle of magical power. Though it's unsettling that you can't recall your past, you have a hunch that if you and your companions do everything just right follow the correct steps and order the answers will reveal themselves and you will be free of your condition. You get the feeling that you've always fallen back on careful planning and time-tested evidence in the past, but a nagging sensation also tells you that you used these skills in less-than-kind ways all too recently. Choose one 0-level spell. You can cast this spell once per day as a spell-like ability with a caster level equal to your character level. The spell-like ability's save DC is Charisma-based. In addition, you gain a +2 trait bonus on all skill checks when performing occult rituals."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/strange_aeons/players_guide/sa_abilities.lst",
+    "sha256": "4410c54fbf55c9fd4b84ba55ab235f56f6bada9698f3b7ba2301dbc0e48f083c",
+    "line": 11,
+    "record_key": "Trait ~ Ritualistic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

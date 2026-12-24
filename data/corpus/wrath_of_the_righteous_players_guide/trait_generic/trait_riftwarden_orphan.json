@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:31Z",
+  "data": {
+    "key": "Trait ~ Riftwarden Orphan",
+    "name": "Riftwarden Orphan",
+    "description": "You gain a +2 trait bonus on all concentration checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Riftwarden Orphan"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Riftwarden Orphan],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 trait bonus on all concentration checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "CONCENTRATION|ALLSPELLS|2|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "ASPECT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Associated Mythic Path|Archmage."
+      },
+      {
+        "key": "ASPECT",
+        "value": "Multiple Characters|You should be siblings with any other character that takes this trait, so that you share the same missing parents. Your parents could even be foster parents."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/players_guide/wotr_abilities.lst",
+    "sha256": "bfef2ed0562d395057fb82a16497b81096d42d48e631fc23cd909bcf1bac76c0",
+    "line": 9,
+    "record_key": "Trait ~ Riftwarden Orphan"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

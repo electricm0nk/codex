@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:08:00Z",
+  "data": {
+    "key": "Deific Obedience Benefits",
+    "name": "Deific Obedience Benefits",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deific Obedience Benefits"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DeificObedienceActive|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DeificBoonLvl|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DeificBoonLVL|TL"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|DeificObedienceActive|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap117/ap117_abilities_faith.lst",
+    "sha256": "97dd6f9a149094e278a4c9d1946bbc26ff49e1bda65ff7040f264eeab424a8cd",
+    "line": 9,
+    "record_key": "Deific Obedience Benefits"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
