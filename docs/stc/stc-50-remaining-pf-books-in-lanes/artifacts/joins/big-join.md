@@ -1,0 +1,202 @@
+# Big join: batches 5 to 13 and the re-added books (CODEX-213 to CODEX-221)
+
+Tree `.worktrees/stc50-big`, branch `stc50/big-join` from `origin/stc50/tools` (7c49a22397). Race ruling D-2: narrow
+tests only. No count pin is set here (recipe steps 11 and 12 wait for batches 2 to 4). Decisions made without the
+operator are marked **Decision**.
+
+A figure here without its own command is a line that the named tool printed. The logs are in
+`/tmp/claude-1000/s/494601503006/scratchpad/big/` (`phase-try1.log`, `phase2.log` to `phase4.log`, `lease-*.log`), and
+rerunning that tool on the head derives the figure again (`git status --porcelain data/sheet_rules | awk '$1=="D"' | wc -l`
+at 58d266a601 gave the 235 deletions).
+
+## Books
+
+**In: 93 of 93.** The ten prep branches merged with `git merge --no-ff` without a conflict:
+`for b in 0 5 6 7 8 9 10 11 12 13; do git diff --name-only origin/stc50/tools origin/stc50/prep-b$b | grep ^data/corpus/ | cut -d/ -f3 | sort -u; done | wc -l`
+prints 93 (b0 4, b5 10, b6 10, b7 10, b8 10, b9 8, b10 10, b11 10, b12 10, b13 11).
+Every one is lane-check green after the join:
+`for id in <the 93>; do python3 scripts/book_lane.py check --id $id --after-join; done` (0 red).
+
+**Dropped: none.** Two kinds stay todo for one book each (below).
+
+## What the join made, per kind (the 93 books only)
+
+Counts: `python3` over `data/corpus/<id>/<kind>/` (class features: `find data/corpus/<id>/class_feature -name '*.json'`)
+and the `rows` of each book's table under `data/rules_tables/`.
+
+| kind | records | books |
+|---|---:|---:|
+| equipment (corpus records; gap table rows 1,046) | 1,046 | 71 |
+| feat (corpus records = feat gap rows) | 652 | 57 |
+| class feature | 2,397 | 44 |
+| spell | 406 | 57 |
+| trait (`trait_generic`) | 1,038 | 61 |
+| ability | 923 | 57 |
+| race trait (`race_trait_generic`) | 209 | 15 |
+| template | 280 | 28 |
+| deity / domain / language / skill | 109 / 29 / 62 / 5 | 12 / 7 / 13 / 2 |
+| monster (table rows; corpus records) | 102; 102 | 25; 21 |
+| monster ability (table rows; corpus records) | 192; 192 | 25; 17 |
+| companion (table rows; corpus records) | 64; 77 | 5; 5 |
+
+Sheet rules: `sheet_rule_convert --write` converts 63,602 of 63,603 records (`data/sheet_rules/_refused.json`).
+8,120 sheet-rule files belong to the 93 books.
+
+Kinds that stay todo:
+- `legacy_of_the_first_world` companion: its companion units have no creature row
+  (`python3 scripts/transcribe_companion_tables.py legacy_of_the_first_world --no-normalise`: "carries no companion
+  creature rows"), so no table and no cache.
+- `shattered_star_shattered_star_players_guide` equipment (1 row, `Wayfinder`): its `SOURCESHORT:SSPG` is also
+  `serpents_skull_players_guide`'s, and the gap routing keys by that code (`equipment_gap.rs` gave
+  `unreachable pattern` for the second `"SSPG"` arm). **Decision**: the book leaves the equipment gap lists (its
+  by-hand row, its table, its `equipment_*` registry rows removed); its other kinds stay.
+- `skull_and_shackles_ap55` spell `Freedom of Movement (self only)`: refused `no_corpus_record`
+  (`ap55_spells.lst` holds it only as a `.COPY=`; `copy_variants` is false, fix-spells).
+
+## Tool fixes (each with its test; all in this branch)
+
+| commit | what broke, on which books | fix | test |
+|---|---|---|---|
+| b11623fb13 | the book table reader (`supersession_register_gate.read_book_table`) and the converter's book map (`closure.rs`) keyed a row by its last folder: 19 adventure-path parts are `players_guide` ("book id players_guide twice") | `system_books::pathfinder_book_id` and the reader use the D-7 rule `<path>_<part>` | `test_an_adventure_path_part_is_keyed_by_path_and_part_folder`; `an_adventure_path_part_is_named_by_its_path_and_part_folder` |
+| 3d1b981d24 | a release build of `codex` stopped: "queries overflow the depth limit" (about 100 chained spell books in `spell_resolver.rs`) | `#![recursion_limit = "512"]` in `src/lib.rs` and the desktop `main.rs` | the release build itself |
+| 19bf7a6439 | `gen_feat_gap_tables`: PI screen stop, 105 hits: `--join` named `RuleSetId` variants from the id (`BastardsOfGolarion`) | a book whose id holds a term takes its book code (`Bog`), as the held `Heog`; 13 variants renamed in book.json and the by-hand rows | `VariantOfABookWhoseIdHoldsATerm` (2); the class family join test now takes the last three joined books |
+| 413be95c7e | `declared_pi_shipping_audit`: 63 violations, 42 files, 14 books: the trait, ability and race trait writers screened word-bounded (`Varisian`, `Osirionologist`, `Ex-Iomedaean`), and `gen_book_cache` wrote monster keys with the raw id (`dungeons_of_golarion:monster:...`) | the writers use `blacklist_term_hit_including_concatenated` (the audit's scan); a monster record key names its book by its neutral id (`dungeons_of_pi:monster:shriezyx`) | `TheWritersScreenAsTheShippingAuditDoes`; `a_record_key_names_its_book_without_a_blacklisted_term` |
+| d3c13b113c | corpus sweep: 2 records (healers_handbook trait, mythic_origins ability) shipped a DESC trimmed of its trailing space | the writers keep a value's trailing spaces (the sweep's own test pins byte equality; my first try at the sweep, 3ffd5b3351, is reverted in d2f717c6c2) | `test_a_value_keeps_the_spaces_that_end_it` |
+| 588354a34f | full residue gate: `PRE[A-Z]+:` 1 hit, wrath_of_the_righteous_ap73 gap row `...within.\|PREVARLTEQ:...` (a bare `%` sends the raw SPROP) | the raw description is cut before its `\|PRE` tail | in `none_stays_none` |
+| 2cfae8a486 | `sheet_rule_convert --check`: 4 heroes_of_the_street domain rules carried `PREALIGN:` (`hots_deities_isg.lst:191` lacks a `\|`) | a missing-rule name loses a glued `PRE...:` token | `a_name_with_a_glued_prerequisite_token_loses_the_token` |
+
+Recipe steps that needed a change (made in my phase scripts, not in section 5; for the landing to copy):
+- step 3 (added inventory) before step 5 fails: `book_inventory_producer.py` refuses a book that is no `BOOK_DIRS`
+  row. Run `book_registry.py --join <ids> && --write` first.
+- step 7 `gen_book_cache -- companion:<id>` panics for a book with companion units and no table: take `C` (and `M`)
+  from the tables on disk (`data/rules_tables/<id>/companion_data/COMPANIONS.json`), not from book.json.
+- the by-hand gap rows: a script appended `book_lane.py files` output (58 feat books, 71 equipment books), with
+  `SOURCESHORT` as the code (`/tmp/claude-1000/s/494601503006/scratchpad/big/add_gap_rows.py`).
+
+What the generators changed outside the 93 books (all by design, none reverted):
+- `docs/work-inventory.pathfinder-1e-added.json`: 8 `blood_of_the_beast` units of origin `mod_only` are gone: their
+  base rows are now declared in dragon_empires_primer and bastards_of_golarion.
+- `data/sheet_rules`: 235 held files deleted, about 6,850 changed. The changes are `granted_by` rows from the new
+  books. The deletions are the PI rename's rule (`rename_declared_pi_names`): every printing of one PI-named object
+  takes the slug of the first book id; a new book earlier in the alphabet (dwarves_of_golarion before inner_sea_gods)
+  moves it, and `_id_aliases.json` maps the old id. Steel Falcon (fix-classes newest printing): `printing.newest` is
+  `adventurers_guide` (2017-06) over `andoran_spirit_of_liberty` (2009-11), proven.
+- `data/rules_tables/{monster,companion}_chassis` book lists, the held equipment and feat gap tables (unchanged
+  bytes), `scripts/oracle_harness/var_names.json`, the generated lists in Rust files.
+
+## Stage results
+
+All on the test broker (`~/.local/bin/stc50-lease env RETRO_EVENTS_DIR=/tmp/retro-scratch bash scripts/verify.sh --local --only <stage> ...`).
+The first run on 09a32257e9 lost its connection after `missing-engine-tables`. The remaining stages and
+`declared-pi-audit` ran again on 4a0a70587a (the no-DESC writer fix), where the result was PASS.
+
+| stage | result | head |
+|---|---|---|
+| preflight-oracle | PASS (pin 7f818006e3) | 09a32257e9 |
+| declared-pi-audit | PASS (clean). It failed twice before that: 63 violations at 58d266a601, 1 at 09a32257e9; both fixed above | 4a0a70587a |
+| pi-sweep | PASS (17 hits, 16 baseline rows, 0 stamps disagree) | 09a32257e9 |
+| corpus-sweep | PASS (59,915 records, 499,948 tokens, 0 findings) | 09a32257e9 |
+| corpus-bundle | PASS (`scoped_residue_hits=0`, `live_hits=0`) | 09a32257e9 |
+| supersession-gate | PASS (116 objects) | 09a32257e9 |
+| sheet-rules-check | PASS (63,602 of 63,603 converted) | 09a32257e9 |
+| token-coverage | **FAIL_STALE_ARTIFACT** (`tokened=14152`, `token_less=1`): pin-dependent, `book_counts.py --write` writes it (step 11) | 09a32257e9 |
+| missing-engine-tables | PASS (population 0) | 09a32257e9 |
+| pcgen-residue-gate | PASS (`live_hits=0`) | 4a0a70587a |
+| reachability-audit | PASS (100.00 %) | 4a0a70587a |
+| shape-coverage-standing-gate | PASS (2,485, 0 unclassified) | 4a0a70587a |
+| name-terms | PASS (0 hits) | 4a0a70587a |
+| doc-links | PASS (0 broken) | 4a0a70587a |
+| book-registry | PASS (33 of 33) | 4a0a70587a |
+| package-name-guard | PASS | 4a0a70587a |
+| test-inventory | PASS (1,452 = 1,452) | 4a0a70587a |
+
+Run locally too: `book_registry.py --check` (33 of 33), `package_name_guard.py --baseline ...` (PASS),
+`test_inventory.py check` (1,452 = 1,452).
+
+Cargo check: `stc50-lease cargo check --locked --workspace --all-targets` passed (0 errors) at 09a32257e9.
+`LEASE_TARGET=desktop stc50-lease cargo check --locked --manifest-path apps/desktop/src-tauri/Cargo.toml --all-targets`
+passed (0 errors) at aee80f5b42.
+
+Narrow tests on the broker, at aee80f5b42:
+`cargo test -p codex-ingest --bin gen_book_cache --bin gen_equipment_gap_tables --lib -- <the fixed modules>` gave
+85 passed and 1 failed. The failure is `the_book_subtree_is_keyed_by_game_system`, the 61 pin, which is step 11.
+Python, locally: `test_ingest_generic_kind`, `test_ingest_ability_pi_rename`, `test_ingest_ability_raw_tokens_pi_screen`,
+`test_ingest_race_trait_generic`, `test_race_trait_remediation`, `test_book_lane`, `test_book_registry`,
+`test_supersession_register_gate` all OK. `test_book_counts`: 3 failures, all pins (step 11).
+
+## Samples
+
+One book per batch by `shuf -n1 --random-source=<(yes 1)` of the batch's list; 5 records each, compared with the
+PCGen row they cite (script `/tmp/claude-1000/s/494601503006/scratchpad/big/sample.py`: 2 records of a new kind, 3
+others, seeded).
+
+| batch | book | records compared (kind: what was checked) | verdict |
+|---|---|---|---|
+| 5 | faiths_of_purity | spell Sun Metal (school, level 1 = `CLASSES:...=1`, DESC); trait Good Natured (DESC, type); 3 deities, `NAMEISPI:YES` rows 9, 15, 16 (neutral name, DOMAINS, DESC) | match |
+| 6 | heroes_of_the_wild | spell Cheetah's Sprint (level 1, school, DESC); trait Wild Stride (DESC); feats Tribal Hunter, Stag Submission (TYPE, DESC); equipment Bogstrider Boots (COST 10000) | match |
+| 7 | monster_summoners_handbook | spell Master's Escape (level 3, the lowest of `Summoner=3\|...=4`); trait row 11 (`NAMEISPI:YES`, neutral name, DESC kept); equipment Armor of Fragmenting Stone (COST 1500), Summoner's Robe (50000); feat Tattoo Transformation | match (price: base COST, see Not covered) |
+| 8 | ranged_tactics_toolbox | spells Bloody Arrows (level 3), Rain of Arrows (level 8); equipment Barbed Bolt (2), Mage's Crossbow (35), Cavalryman's Bow (30) | match (same price note) |
+| 9 | people_of_the_sands | traits row 18 (`NAMEISPI:YES`, neutral), Undead Crusader (DESC); equipment Burner (3), Ring of the Godless +1 (8000), Burrower's Bridle (6000) | match |
+| 10 | hells_rebels_players_guide | traits Ex-Asmodean (DESC redacted), Diva in Training (DESC); abilities Rebellion Rank 04, 09, 16 (DESC) | match |
+| 11 | rise_of_the_runelords_players_guide_ae | traits Family Ties, Eager Performer, Monster Hunter, Student of Faith (`DESCISPI:YES`, DESC redacted); ability Eager Performer Spell (tokens) | match |
+| 12 | serpents_skull_players_guide | traits rows 11, 12 (`NAMEISPI:YES`, neutral, DESC redacted); abilities Immunity to Medium Spider Venom (DESC), Fortitude and Reflex save bonus (`BONUS:SAVE\|...\|1`) | match |
+| 13 | shattered_star_shattered_star_players_guide | traits Blade of the Society, Beast of the Society (DESC); abilities Demoralize Bonus, Armor Check Penalty, Two-Weapon Fighting (KEY, BONUS) | match |
+| 0 | bastards_of_golarion | race trait Snowcaster Half-Elf; trait Iron Control; equipment Drug (Felwil) (COST 20, `75%%` read as 75%); language row 14 (`NAMEISPI:YES`, neutral); feat Betraying Blow | match |
+
+New kinds outside `data/corpus`: monster `Zhyen ~ Air` (qadira_gateway_to_the_east `qgtte_races.lst:20`: size T, Walk 10 and Fly 30,
+STR -4, DEX +4, WIS +4, INT -2) and companion `Companion (Thylacine)` (kingmaker_players_guide `kmpg_races_companion.lst:8`:
+size S, Walk 30, reach 5, STR +2, DEX +4, CON +6): match.
+
+## Not covered
+
+- No count pin, no `book_counts.py --write`: the stages that read pins (`token-coverage`, the pin tests of
+  `test_book_counts.py`, `the_book_subtree_is_keyed_by_game_system`'s 61) are red by design until the landing.
+- No full set, no slow tier, no frontend test, no desktop test (D-2). Of the Rust tests, only the modules the fixes
+  touched ran.
+- The neutral-name rename of a feat whose name holds a term did not run on a real row: no feat file of the 93 books
+  has such a name without `NAMEISPI:YES` (checked over the `book_lane.py files` feat list).
+- The writers' screen change and the trailing-space change apply to records made after them; only the 20 records the
+  gates named were re-made. A held record is unchanged.
+- `serpents_skull_players_guide` and `shattered_star_..._players_guide` share code `SSPG`; other code collisions are
+  not checked beyond the gap list (`grep -oE '^const EQUIPMENT_BOOK_...' | sort | uniq -d` printed only SSPG).
+- An adventure-path gap row for a file in a sub-folder loses its sub-folder in `book_relative_path` (the slug is not
+  a folder name); all AP equipment files of the 93 sit at the book's top level.
+- The ap73 `|PREVARLTEQ` text stays in its corpus records' `raw_tokens` only (byte-exact PCGen, which the residue gate
+  allows); only the gap table's description was cut.
+- Equipment prices of specific magic items show the base `COST` (Mage's Crossbow 35 gp with an enhancement EQMOD):
+  the held books ship the same shape; not judged here.
+
+## Next steps (the landing, after batches 2 to 4 are merged in)
+
+1. Merge `stc50/batch-2-4` and the tip of `tranche-50` into this branch. Expect conflicts only in generated files
+   (registry lists, `book.json` variants, the by-hand gap rows of `gen_equipment_gap_tables.rs`,
+   `gen_feat_gap_tables.rs` and `cache_gen/feat_gap.rs`, `data/sheet_rules`, `data/rules_tables`). Take both
+   sides' by-hand rows, then regenerate; never hand-merge a generated file.
+2. Batches 2 to 4 were made with the old tools. Re-make their traits, abilities and race traits with
+   `book_lane.py make --id <id> --kind trait|ability` (the screen, trailing-space and no-DESC fixes above). Re-key
+   their monster records: remove `data/corpus/<id>/monster*` and run `gen_book_cache -- <id>` for each monster book.
+   Give the `--join` variant by code to any book whose id holds a term.
+3. Rerun the whole-tree generators once, in the recipe's order (steps 6 to 10). Use
+   `/tmp/claude-1000/s/494601503006/scratchpad/big/phase.sh` as written, with `C` and `M` taken from the tables on disk:
+   the feat gap and equipment gap tables, `gen_cache_class_feature`, `gen_book_cache`, the enrichers,
+   `gen_class_feature_grants`, `gen_settled_corpus`, `rules_tables_package --write` and `--check`,
+   `book_lane.py check --after-join` per book, `sheet_rule_convert --write` and `--check`.
+4. Step 11:
+   - `python3 scripts/book_counts.py --write`
+   - `python3 scripts/book_counts.py --pins-from-tests`
+   - `python3 scripts/book_counts.py --check`
+   - `python3 scripts/book_registry.py --check`
+
+   These pins are known to move:
+   - `closure.rs` `the_book_subtree_is_keyed_by_game_system` (`table.len() == 61`)
+   - `scripts/tests/test_book_counts.py` (`equipment_gap_total` and two others)
+   - `token-coverage` (FAIL_STALE_ARTIFACT)
+5. Step 12, the judgment rows that `--pins-from-tests` prints, each worked by hand and recorded in the receipt.
+   Also:
+   - the code collision `SSPG` (serpents_skull and shattered_star players' guides): decide whether the routing
+     keys by book id, or whether shattered_star's 1 equipment row stays out;
+   - the 235 held sheet-rule ids now behind `_id_aliases.json` (the first-book slug rule): confirm that no save
+     file or test names an old id.
+6. Section 6 stages in full, with pins (the one command), then the samples of batches 2 to 4.
+7. Todo entries to file: legacy_of_the_first_world companion; shattered_star equipment; skull_and_shackles_ap55
+   `Freedom of Movement (self only)` (copy variant).
