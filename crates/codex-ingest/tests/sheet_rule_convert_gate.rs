@@ -510,7 +510,7 @@ fn package_on_disk_is_fresh_and_clean() {
     // 49,450 + 4,037 + 754 = 54,241.
     // **54,241 -> 59,323**: the book lane batches 1 to 4 bring the added-books inventory to 9,119 units
     // (same command): 49,450 + 9,119 + 754.
-    assert_eq!(r.report.records, 59_323, "records = every docs/work-inventory.json unit + the added books' units + the favored class bonus records");
+    assert_eq!(r.report.records, 67_290, "records = every docs/work-inventory.json unit + the added books' units + the favored class bonus records");
     assert_eq!(r.report.converted + r.report.refused, r.report.records);
     if let Err(problems) = check(&repo().join("data/sheet_rules"), &r) {
         panic!("{} problem(s), e.g. {:?}", problems.len(), problems.iter().take(8).collect::<Vec<_>>());

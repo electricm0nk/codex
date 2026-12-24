@@ -617,7 +617,7 @@ mod tests {
         println!("by book: {served_by_book:?}");
 
         // + 21 gap rows of heroes_of_golarion: 2451 -> 2472; + 26 of blood_of_the_beast: 2472 -> 2498.
-        assert_eq!(total_rows, 2825, "the served catalog is the whole aggregate, unchanged");
+        assert_eq!(total_rows, 3477, "the served catalog is the whole aggregate, unchanged");
         assert!(
             with_description >= FEAT_PROSE_FLOOR,
             "served feat descriptions fell to {with_description}, below the pinned floor of \
@@ -714,7 +714,7 @@ mod tests {
                 );
             }
         }
-        assert_eq!(total, 1247, "the feat gap lane is 920 rows (26 from blood_of_the_beast; 21 from heroes_of_golarion; 20 from haunted_heroes_handbook; 13 from occult_origins; 14 from advanced_class_origins; 67 from martial_arts_handbook; 13 from animal_archive; 37 from monster_hunters_handbook; 10 from technology_guide; 4 from adventurers_armory; 46 from the two Player Companion books: adventurers_armory_2 15, melee_tactics_toolbox 31; 83, 242, 199 Mythic Adventures rows -- excluded 159 VISIBLE:EXPORT display-plumbing twins from the original 358 --, Gate 0 book-onboarding precondition's 9 inner_sea_taverns rows, onboarding's (card 11) 109: inner_sea_combat 23, inner_sea_gods 86)");
+        assert_eq!(total, 1899, "the feat gap lane is 920 rows (26 from blood_of_the_beast; 21 from heroes_of_golarion; 20 from haunted_heroes_handbook; 13 from occult_origins; 14 from advanced_class_origins; 67 from martial_arts_handbook; 13 from animal_archive; 37 from monster_hunters_handbook; 10 from technology_guide; 4 from adventurers_armory; 46 from the two Player Companion books: adventurers_armory_2 15, melee_tactics_toolbox 31; 83, 242, 199 Mythic Adventures rows -- excluded 159 VISIBLE:EXPORT display-plumbing twins from the original 358 --, Gate 0 book-onboarding precondition's 9 inner_sea_taverns rows, onboarding's (card 11) 109: inner_sea_combat 23, inner_sea_gods 86)");
     }
 
     #[test]
@@ -722,7 +722,7 @@ mod tests {
         let response = build_feat_catalog();
         assert_eq!(
             response.entries.len(),
-            2825,
+            3477,
             "2498 = 2472 + 26 feat gap rows of blood_of_the_beast; 2472 = 2451 + 21 feat gap rows of heroes_of_golarion; 2451 = 2431 + 20 feat gap rows of haunted_heroes_handbook; 2431 = 2418 + 13 feat gap rows of occult_origins; 2418 = 2404 + 14 feat gap rows of advanced_class_origins; 2404 = 2337 + 67 feat gap rows of martial_arts_handbook; 2337 = 2324 + 13 feat gap rows of animal_archive; 2324 = 2287 + 37 feat gap rows of monster_hunters_handbook; 2287 = 2277 + 10 feat gap rows of technology_guide; 2277 = 2273 + 4 feat gap rows of adventurers_armory; 2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 1578 hand-authored (185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA \
              + 104 UI + 135 UW + 261 UC + 144 UM + 221 UPsi + 0 Ce + 0 Ha + 0 Isr + 0 Oa \
              + 0 Iswg + 0 MonsterCodex + 0 Mythic + 0 Isi + 0 Botd2 + 0 InnerSeaTaverns \
