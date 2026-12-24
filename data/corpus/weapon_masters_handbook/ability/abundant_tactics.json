@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:50:42Z",
+  "data": {
+    "key": "Advanced Weapon Training ~ Abundant Tactics",
+    "name": "Abundant Tactics",
+    "description": "The fighter adds his weapon training bonus to the number of times per day he can use a combat feat he has that allows a limited number of daily uses, such as the Stunning Fist feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Advanced Weapon Training ~ Abundant Tactics"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WeaponTraining.Advanced Weapon Training.WeaponTraining2.WeaponTraining3.WeaponTraining4.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:FighterLVL,9],[PREVARGTEQ:AdvancedWeaponTrainingQualify,1]"
+      },
+      {
+        "key": "DESC",
+        "value": "The fighter adds his weapon training bonus to the number of times per day he can use a combat feat he has that allows a limited number of daily uses, such as the Stunning Fist feat."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "ABILITYSELECTION|Special Ability|PC,TYPE=Fighter Weapon Training"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_abilities.lst",
+    "sha256": "9ce6b11fbf4374c28cbed4da7a91d353503ddfb54a74a01cdd0c691b1a267d64",
+    "line": 130,
+    "record_key": "Advanced Weapon Training ~ Abundant Tactics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

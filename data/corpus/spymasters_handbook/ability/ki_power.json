@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:49:16Z",
+  "data": {
+    "key": "Vigilante Talent ~ Ki Power",
+    "name": "Ki Power",
+    "description": "The teisatsu gains a single ki power of his choice from the list available to the unchained monk class (Pathfinder Unchained p.14).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vigilante Talent ~ Ki Power"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vigilante Talent.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Archetype,Vigilante Archetype ~ Teisatsu"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Vigilante Talent ~ Ki Power"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KiPowerLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The teisatsu gains a single ki power of his choice from the list available to the unchained monk class (Pathfinder Unchained p.14)."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KiPowerLVL|VigilanteTalentLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Unchained Monk Ki Power|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/support/smh_abilities_pu.lst",
+    "sha256": "8854ab52b0a238f1fd314253de09436e050ce4d66301562fe66853b03f5f225e",
+    "line": 9,
+    "record_key": "Vigilante Talent ~ Ki Power"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,71 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:44Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_people_of_the_sands_psand_abilities_lst_55)",
+    "name": "Codex-Named Unit (trait_people_of_the_sands_psand_abilities_lst_55)",
+    "description": "You gain a +2 trait bonus on saves against fear effects. In addition, you gain a +1 trait bonus on Knowledge (local) checks, and that skill is always a class skill for you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 trait bonus on saves against fear effects. In addition, you gain a +1 trait bonus on Knowledge (local) checks, and that skill is always a class skill for you."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (local)|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (local)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 bonus on saves vs. fear effects"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities.lst",
+    "sha256": "50cbba18dffb66d208142aece1ad42ac23cee1670e1f7b3f64fcf803792cdfbf",
+    "line": 55,
+    "record_key": "Codex-Named Unit (trait_people_of_the_sands_psand_abilities_lst_55)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "people_of_the_sands:psand_abilities.lst:55"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:44Z",
+  "data": {
+    "key": "Trait ~ Sphinx Riddler",
+    "name": "Sphinx Riddler",
+    "description": "You gain a +1 trait bonus on Bluff and Diplomacy checks against sphinxes, and a +1 trait bonus on any skill check to decipher a puzzle or riddle. In addition, you may choose Sphinx as one of your bonus languages.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Sphinx Riddler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Sphinx Riddler],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 trait bonus on Bluff and Diplomacy checks against sphinxes, and a +1 trait bonus on any skill check to decipher a puzzle or riddle. In addition, you may choose Sphinx as one of your bonus languages."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Sphinx Riddler Language"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Bluff=Against sphinxes|1|TYPE=Trait"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Diplomacy=To influence sphinxes|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities.lst",
+    "sha256": "50cbba18dffb66d208142aece1ad42ac23cee1670e1f7b3f64fcf803792cdfbf",
+    "line": 52,
+    "record_key": "Trait ~ Sphinx Riddler"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

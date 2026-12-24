@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:50:46Z",
+  "data": {
+    "key": "Masterpiece Activation River",
+    "name": "Masterpiece Activation River",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Bear's Jig|PREMULT:1,[PRESPELL:1,Masterpiece (Bear's Jig)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Bear's Jig)]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_templates.lst",
+    "sha256": "e65fc11481bbd335add7cba4b752d8d98b28c39e80178a17d4755eec37a5e9b0",
+    "line": 21,
+    "record_key": "Masterpiece Activation River"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

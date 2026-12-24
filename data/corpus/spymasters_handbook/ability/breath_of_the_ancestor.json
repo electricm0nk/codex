@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:49:16Z",
+  "data": {
+    "key": "Ninja Trick ~ Breath of the Ancestor",
+    "name": "Breath of the Ancestor",
+    "description": "The ninja chooses one imperial dragon type (Forest, Sea, Sky, Sovereign, or Underworld; Pathfinder RPG Bestiary 3 92-103) when she gains this trick, and the choice can't be changed. She can use supplies similar to those used for ninja smoke bombs to produce an alchemical breath weapon that deals the same kind of damage as the selected dragon (piercing damage for forest dragons, fire for sea dragons, and so on).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ninja Trick ~ Breath of the Ancestor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "NinjaClassFeatures.SpecialAttack.Supernatural.NinjaTrick.NinjaTrickOnly"
+      },
+      {
+        "key": "DESC",
+        "value": "The ninja chooses one imperial dragon type (Forest, Sea, Sky, Sovereign, or Underworld; Pathfinder RPG Bestiary 3 92-103) when she gains this trick, and the choice can't be changed. She can use supplies similar to those used for ninja smoke bombs to produce an alchemical breath weapon that deals the same kind of damage as the selected dragon (piercing damage for forest dragons, fire for sea dragons, and so on)."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Breath of the Ancestor Type|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/smh_abilities.lst",
+    "sha256": "1ece96e9956121eed5f3d2437716760b3f5a164c4c2e65aa448983fba69fa6b1",
+    "line": 57,
+    "record_key": "Ninja Trick ~ Breath of the Ancestor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

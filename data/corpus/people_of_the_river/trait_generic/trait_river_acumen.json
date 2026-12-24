@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:16Z",
+  "data": {
+    "key": "Trait ~ River Acumen",
+    "name": "River Acumen",
+    "description": "You gain a +2 trait bonus on Swim checks in rivers or streams, and a +2 trait bonus on Survival checks to forage for food in or near a river or stream.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ River Acumen"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.FaithTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.FaithTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ River Acumen]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 trait bonus on Swim checks in rivers or streams, and a +2 trait bonus on Survival checks to forage for food in or near a river or stream."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Swim=In rivers and streams,Survival=Forage in or near rivers and streams|2|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities.lst",
+    "sha256": "b1cca9e3ef8affec3b624c31d662a386c31ec3f07a349a24117baaefe2f2cef1",
+    "line": 37,
+    "record_key": "Trait ~ River Acumen"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

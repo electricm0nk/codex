@@ -1,0 +1,256 @@
+{
+  "campaign": "People of the River",
+  "generated_by": "scripts/book_lane.py",
+  "id": "people_of_the_river",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "potr_abilities.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    },
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "people_of_the_river:class_feature:barbarian_archetype_numerian_liberator",
+          "people_of_the_river:class_feature:bloodline_tracker",
+          "people_of_the_river:class_feature:dark_fey_bloodline_bloodline_arcana",
+          "people_of_the_river:class_feature:dark_fey_bloodline_bloodline_powers",
+          "people_of_the_river:class_feature:dark_fey_bloodline_fey_fascination",
+          "people_of_the_river:class_feature:druid_archetype_river_druid",
+          "people_of_the_river:class_feature:galvanic_saboteur_class_skills",
+          "people_of_the_river:class_feature:galvanic_saboteur_favored_enemy",
+          "people_of_the_river:class_feature:galvanic_saboteur_lucky_dodge",
+          "people_of_the_river:class_feature:galvanic_saboteur_reprogram",
+          "people_of_the_river:class_feature:galvanic_saboteur_sensor_evasion",
+          "people_of_the_river:class_feature:galvanic_saboteur_static_strike",
+          "people_of_the_river:class_feature:galvanic_saboteur_technological_trapsmith",
+          "people_of_the_river:class_feature:hag_of_gyronna_curdle_thoughts",
+          "people_of_the_river:class_feature:hag_of_gyronna_hag_crony",
+          "people_of_the_river:class_feature:hag_of_gyronna_spells",
+          "people_of_the_river:class_feature:hag_of_gyronna_sunder_hope",
+          "people_of_the_river:class_feature:masterpiece_bear_s_jig",
+          "people_of_the_river:class_feature:nanite_bloodline",
+          "people_of_the_river:class_feature:nanite_bloodline_bloodline_arcana",
+          "people_of_the_river:class_feature:nanite_bloodline_bloodline_powers",
+          "people_of_the_river:class_feature:nanite_bloodline_bonus_spells",
+          "people_of_the_river:class_feature:nanite_bloodline_distributed_body",
+          "people_of_the_river:class_feature:nanite_bloodline_feat_tracker",
+          "people_of_the_river:class_feature:nanite_bloodline_living_swarm",
+          "people_of_the_river:class_feature:nanite_bloodline_nanite_resurgence",
+          "people_of_the_river:class_feature:nanite_bloodline_nanite_strike",
+          "people_of_the_river:class_feature:nanite_bloodline_nanite_surge",
+          "people_of_the_river:class_feature:numerian_liberator_class_skill",
+          "people_of_the_river:class_feature:numerian_liberator_disruptor",
+          "people_of_the_river:class_feature:numerian_liberator_hard_hitter",
+          "people_of_the_river:class_feature:numerian_liberator_hide_from_constructs",
+          "people_of_the_river:class_feature:order_of_vengeance",
+          "people_of_the_river:class_feature:order_of_vengeance_air_grievances",
+          "people_of_the_river:class_feature:order_of_vengeance_edicts",
+          "people_of_the_river:class_feature:order_of_vengeance_eye_for_an_eye",
+          "people_of_the_river:class_feature:order_of_vengeance_retribution",
+          "people_of_the_river:class_feature:rage_power_breathtaker",
+          "people_of_the_river:class_feature:rage_power_gearbreaker",
+          "people_of_the_river:class_feature:rage_power_raging_grappler",
+          "people_of_the_river:class_feature:rage_power_water_sense",
+          "people_of_the_river:class_feature:ranger_archetype_galvanic_saboteur",
+          "people_of_the_river:class_feature:retribution_bloodline_bloodline_arcana",
+          "people_of_the_river:class_feature:retribution_bloodline_bloodline_powers",
+          "people_of_the_river:class_feature:retribution_bloodline_vengeful_strike",
+          "people_of_the_river:class_feature:river_druid_countercurrent",
+          "people_of_the_river:class_feature:river_druid_deep_breath",
+          "people_of_the_river:class_feature:river_druid_ferrier",
+          "people_of_the_river:class_feature:river_druid_read_the_currents",
+          "people_of_the_river:class_feature:river_druid_tongue_of_the_sun_and_moon",
+          "people_of_the_river:class_feature:river_rat_class_skills",
+          "people_of_the_river:class_feature:river_rat_rat_s_resilience",
+          "people_of_the_river:class_feature:river_rat_swamper",
+          "people_of_the_river:class_feature:rogue_archetype_river_rat",
+          "people_of_the_river:class_feature:sorcerer_bloodline_martyred",
+          "people_of_the_river:class_feature:sorcerer_bloodline_nanite",
+          "people_of_the_river:class_feature:sorcerer_bonus_spell_l7_magnetic_field",
+          "people_of_the_river:class_feature:veneficus_witch_poison_use",
+          "people_of_the_river:class_feature:veneficus_witch_poisoner",
+          "people_of_the_river:class_feature:veneficus_witch_toxic_words",
+          "people_of_the_river:class_feature:wildblooded_dark_fey",
+          "people_of_the_river:class_feature:wildblooded_retribution",
+          "people_of_the_river:class_feature:witch_archetype_hag_of_gyronna",
+          "people_of_the_river:class_feature:witch_archetype_veneficus_witch",
+          "people_of_the_river:class_feature:witch_grand_hex_poison_touch",
+          "people_of_the_river:class_feature:witch_hex_concentrate_poison",
+          "people_of_the_river:class_feature:witch_hex_malignant_poison",
+          "people_of_the_river:class_feature:witch_hex_nauseating_flesh",
+          "people_of_the_river:class_feature:witch_hex_poison_conversion",
+          "people_of_the_river:class_feature:witch_hex_poison_touch",
+          "people_of_the_river:class_feature:witch_hex_sticky_poison",
+          "people_of_the_river:class_feature:witch_major_hex_malignant_poison",
+          "people_of_the_river:class_feature:witch_major_hex_nauseating_flesh"
+        ]
+      },
+      "files": [
+        "potr_abilities_class.lst",
+        "support/potr_abilities_class_boa.lst"
+      ],
+      "held": 0,
+      "pcgen": 73
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "people_of_the_river:equipment:black_eagle_s_blade",
+          "people_of_the_river:equipment:drowning_medallion",
+          "people_of_the_river:equipment:metalseeker_swarm",
+          "people_of_the_river:equipment:oakstewards_favor",
+          "people_of_the_river:equipment:oath_breaker_s_brand",
+          "people_of_the_river:equipment:player_s_prize",
+          "people_of_the_river:equipment:riverclub_ring",
+          "people_of_the_river:equipment:riverseer_plate",
+          "people_of_the_river:equipment:shield_of_hags",
+          "people_of_the_river:equipment:steelbone_frame"
+        ]
+      },
+      "files": [
+        "potr_equip_arms_armor.lst",
+        "potr_equip_magic_items.lst"
+      ],
+      "held": 0,
+      "pcgen": 10
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "people_of_the_river:feat:call_out",
+          "people_of_the_river:feat:discovery_ioun_bond",
+          "people_of_the_river:feat:discovery_knowledge_is_power",
+          "people_of_the_river:feat:discovery_time_stutter",
+          "people_of_the_river:feat:improved_parry",
+          "people_of_the_river:feat:leapfrog",
+          "people_of_the_river:feat:masterpiece_bear_s_jig",
+          "people_of_the_river:feat:river_raider",
+          "people_of_the_river:feat:second_wind",
+          "people_of_the_river:feat:sweeping_dodge",
+          "people_of_the_river:feat:waterway_caster"
+        ]
+      },
+      "files": [
+        "potr_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 11
+    },
+    "language": {
+      "excluded": {},
+      "files": [
+        "potr_languages.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "people_of_the_river:spell:alter_river",
+          "people_of_the_river:spell:detect_metal",
+          "people_of_the_river:spell:hanspur_s_flotsam_vessel",
+          "people_of_the_river:spell:magnetic_field",
+          "people_of_the_river:spell:masterpiece_bear_s_jig",
+          "people_of_the_river:spell:resounding_clang",
+          "people_of_the_river:spell:riversight",
+          "people_of_the_river:spell:sabotage_construct"
+        ]
+      },
+      "files": [
+        "potr_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 8
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "potr_templates.lst"
+      ],
+      "held": 12,
+      "pcgen": 12
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "potr_abilities.lst"
+      ],
+      "held": 29,
+      "pcgen": 29
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 53,
+    "records_redacted": 35,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Inner Sea Primer",
+      "path": "pathfinder/paizo/player_companion/inner_sea_primer",
+      "status": "lane:inner_sea_primer"
+    },
+    {
+      "campaign": "Blood of Angels",
+      "path": "pathfinder/paizo/player_companion/blood_of_angels",
+      "status": "lane:blood_of_angels"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/people_of_the_river",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id people_of_the_river --pcgen-path pathfinder/paizo/player_companion/people_of_the_river (after the join's generators), then check",
+      "what": "class_feature: 73 unit(s) not made in the lane",
+      "where": "data/corpus/people_of_the_river/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id people_of_the_river --pcgen-path pathfinder/paizo/player_companion/people_of_the_river (after the join's generators), then check",
+      "what": "equipment: 10 unit(s) not made in the lane",
+      "where": "data/corpus/people_of_the_river/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id people_of_the_river --pcgen-path pathfinder/paizo/player_companion/people_of_the_river (after the join's generators), then check",
+      "what": "feat: 11 unit(s) not made in the lane",
+      "where": "data/corpus/people_of_the_river/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id people_of_the_river --pcgen-path pathfinder/paizo/player_companion/people_of_the_river (after the join's generators), then check",
+      "what": "spell: 8 unit(s) not made in the lane",
+      "where": "data/corpus/people_of_the_river/spell/"
+    }
+  ]
+}

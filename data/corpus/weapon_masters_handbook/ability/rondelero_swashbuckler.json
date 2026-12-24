@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:50:42Z",
+  "data": {
+    "key": "Swashbuckler Archetype ~ Rondelero Swashbuckler",
+    "name": "Rondelero Swashbuckler",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Swashbuckler Archetype ~ Rondelero Swashbuckler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SwashbucklerArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Swashbuckler=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Swashbuckler Archetype ~ Rondelero Swashbuckler],[!PREFACT:1,ABILITIES,Swashbuckler_Archetype_DerringDoDeed=True,Swashbuckler_Archetype_KipUpDeed=True,Swashbuckler_Archetype_BleedingWoundDeed=True,Swashbuckler_Archetype_PerfectThrustDeed=True,Swashbuckler_Archetype_CharmedLife=True]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Rondelero Swashbuckler ~ Falcata Emphasis|PRECLASS:1,Swashbuckler=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Rondelero Swashbuckler ~ Shield Catch|PRECLASS:1,Swashbuckler=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Rondelero Swashbuckler ~ Rondelero Chop|PRECLASS:1,Swashbuckler=11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Rondelero Swashbuckler ~ Shattering Chop|PRECLASS:1,Swashbuckler=15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Rondelero Swashbuckler ~ Buckler Bash|PRECLASS:1,Swashbuckler=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Rondelero Swashbuckler ~ Rondelero Flexibility|PRECLASS:1,Swashbuckler=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Rondelero Swashbuckler ~ Charmed Life|PRECLASS:1,Swashbuckler=10"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "FACT",
+        "value": "Swashbuckler_Archetype_DerringDoDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Swashbuckler_Archetype_KipUpDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Swashbuckler_Archetype_BleedingWoundDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Swashbuckler_Archetype_PerfectThrustDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Swashbuckler_Archetype_CharmedLife|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Swashbuckler_CF_DerringDoDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Swashbuckler_CF_KipUpDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Swashbuckler_CF_BleedingWoundDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Swashbuckler_CF_PerfectThrustDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Swashbuckler_CF_CharmedLife|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_abilities.lst",
+    "sha256": "9ce6b11fbf4374c28cbed4da7a91d353503ddfb54a74a01cdd0c691b1a267d64",
+    "line": 38,
+    "record_key": "Swashbuckler Archetype ~ Rondelero Swashbuckler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

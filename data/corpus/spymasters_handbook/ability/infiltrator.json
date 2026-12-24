@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:49:16Z",
+  "data": {
+    "key": "Teisatsu ~ Infiltrator",
+    "name": "Infiltrator",
+    "description": "A teisatsu is required to choose stalker as his specialization. This alters vigilante specialization.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Teisatsu ~ Infiltrator"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vigilante Class Features.TeisatsuClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "VigilanteIsStalker|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A teisatsu is required to choose stalker as his specialization. This alters vigilante specialization."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Vigilante Specialization ~ Stalker"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/smh_abilities.lst",
+    "sha256": "1ece96e9956121eed5f3d2437716760b3f5a164c4c2e65aa448983fba69fa6b1",
+    "line": 92,
+    "record_key": "Teisatsu ~ Infiltrator"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

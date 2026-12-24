@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:50:56Z",
+  "data": {
+    "key": "Sphinx Riddler Language",
+    "name": "Sphinx Riddler Language",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Sphinx"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_templates.lst",
+    "sha256": "2ac2d3174cfd20a7b2f490d42d021d981cf65678f767be9ba9e3d870f28dc404",
+    "line": 9,
+    "record_key": "Sphinx Riddler Language"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

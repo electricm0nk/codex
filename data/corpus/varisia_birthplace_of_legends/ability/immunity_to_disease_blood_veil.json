@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:50:10Z",
+  "data": {
+    "key": "Immunity to Disease (Blood Veil)",
+    "name": "Immunity to Disease (Blood Veil)",
+    "description": "You can immune to the Blood Veil disease.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.Immunity"
+      },
+      {
+        "key": "DESC",
+        "value": "You can immune to the Blood Veil disease."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Immunity|Disease"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_abilities.lst",
+    "sha256": "807d0d7405744c9b5c61ccb6044ff158dd4b7f11ec6e5ae21bfca79cce3f1766",
+    "line": 87,
+    "record_key": "Immunity to Disease (Blood Veil)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
