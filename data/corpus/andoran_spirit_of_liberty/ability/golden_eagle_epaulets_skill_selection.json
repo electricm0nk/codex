@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:33:37Z",
+  "data": {
+    "key": "Golden Eagle Epaulets Skill Selection",
+    "name": "Golden Eagle Epaulets Skill Selection",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpauletsSkill"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|ANY|TITLE=Golden Eagle Epaulets Enhanced Skill"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|%LIST|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_abilities.lst",
+    "sha256": "5acbde28f4d4c8d6d206ae4db1d59d54615b219df8188e89391a944c1a9ccb0e",
+    "line": 29,
+    "record_key": "Golden Eagle Epaulets Skill Selection"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

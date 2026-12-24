@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:03:12Z",
+  "data": {
+    "key": "Codex-Named Unit (template_bastards_of_pi_bog_templates_lst_27)",
+    "name": "Codex-Named Unit (template_bastards_of_pi_bog_templates_lst_27)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "Wildborn"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_templates.lst",
+    "sha256": "4b8cd3ebfd0327d23a3bb357244bf112ca3422379af13ea991024b376e6f71eb",
+    "line": 27,
+    "record_key": "Codex-Named Unit (template_bastards_of_pi_bog_templates_lst_27)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "bastards_of_golarion:bog_templates.lst:27"
+  }
+}

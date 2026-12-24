@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:33:37Z",
+  "data": {
+    "key": "Regional Affinity (City of Carpenden)",
+    "name": "Regional Affinity (City of Carpenden)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "REGION",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SUBREGION",
+        "value": "City of Carpenden"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_templates.lst",
+    "sha256": "d86f0e24b6eb2c20546270eb4130b4116475f1a709a9290ada8f95a3a8e0649c",
+    "line": 11,
+    "record_key": "Regional Affinity (City of Carpenden)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:35:13Z",
+  "data": {
+    "key": "Half-Elf ~ Snowcaster",
+    "name": "Snowcaster Half-Elf",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Elf ~ Snowcaster"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "Snowborn"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_templates.lst",
+    "sha256": "4b8cd3ebfd0327d23a3bb357244bf112ca3422379af13ea991024b376e6f71eb",
+    "line": 29,
+    "record_key": "Half-Elf ~ Snowcaster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

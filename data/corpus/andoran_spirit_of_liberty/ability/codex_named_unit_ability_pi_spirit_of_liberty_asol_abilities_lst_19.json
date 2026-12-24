@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:02:12Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_pi_spirit_of_liberty_asol_abilities_lst_19)",
+    "name": "Codex-Named Unit (ability_pi_spirit_of_liberty_asol_abilities_lst_19)",
+    "description": "Birthplace of Freedom",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Background"
+      },
+      {
+        "key": "TYPE",
+        "value": "Region"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "Birthplace of Freedom"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_abilities.lst",
+    "sha256": "5acbde28f4d4c8d6d206ae4db1d59d54615b219df8188e89391a944c1a9ccb0e",
+    "line": 19,
+    "record_key": "Codex-Named Unit (ability_pi_spirit_of_liberty_asol_abilities_lst_19)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "andoran_spirit_of_liberty:asol_abilities.lst:19"
+  }
+}
