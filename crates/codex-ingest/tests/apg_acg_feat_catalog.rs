@@ -328,6 +328,30 @@ fn cross_book_feat_key_repeats_are_exactly_the_known_set() {
             ("Equipment Trick", RuleSetId::AdventurersArmory2, RuleSetId::PathfinderSocietyFieldGuide),
             // STC-50 batch 2: seekers_of_secrets carries a feat under the same key (sos_feats.lst).
             ("Boon Companion", RuleSetId::Uw, RuleSetId::SeekersOfSecrets),
+            // Land of batches 2 to 4, each checked against both PCGen rows (all tokens but SOURCE*, DESC and BENEFIT):
+            // black_markets reprints dark_markets' Pesh Euphoria, Pesh Healing, Pesh Rejuvenation (dm_feats.lst:10-12 vs
+            // bm_feats.lst:7-9, the same tokens) and Sahir-Afiyun (dm_feats.lst:13 vs bm_feats.lst:10: one feat, the later row
+            // carries its spell pool and no PRE line); blood_of_shadows reprints Psychic Sensitivity (oa_feats.lst:58 vs
+            // bos_feats.lst:38, the same tokens and DESC); blood_of_the_moon restates the Wolf style feats of
+            // uw_feats.lst:119-121 (botm_feats.lst:19-21, the same names without the PRE lines); blood_of_the_night reprints
+            // Vampiric Companion (mc_feats.lst:35 vs botn_feats.lst:17, the same DESC plus a PRETEXT); dirty_tactics_toolbox
+            // reprints Equipment Trick (aa2_feats.lst:17 vs dtt_feats.lst:24, the same tokens) and Ambush Awareness
+            // (uw_feats.lst:10 vs dtt_feats.lst:14, the same feat; the later row gates on Awareness). DIFFERENT feats under
+            // one name: Inner Light (uw_feats.lst:139, the ghoran feat, vs boa_feats.lst:15, the aasimar daylight feat) and
+            // Battle Cry (acg_feats.lst:19, uses per day off CHA, vs dtt_feats.lst:15, a bardic performance feat).
+            ("Pesh Euphoria", RuleSetId::DarkMarkets, RuleSetId::BlackMarkets),
+            ("Pesh Healing", RuleSetId::DarkMarkets, RuleSetId::BlackMarkets),
+            ("Pesh Rejuvenation", RuleSetId::DarkMarkets, RuleSetId::BlackMarkets),
+            ("Sahir-Afiyun", RuleSetId::DarkMarkets, RuleSetId::BlackMarkets),
+            ("Inner Light", RuleSetId::Uw, RuleSetId::BloodOfAngels),
+            ("Psychic Sensitivity", RuleSetId::Oa, RuleSetId::BloodOfShadows),
+            ("Wolf Savage", RuleSetId::Uw, RuleSetId::BloodOfTheMoon),
+            ("Wolf Style", RuleSetId::Uw, RuleSetId::BloodOfTheMoon),
+            ("Wolf Trip", RuleSetId::Uw, RuleSetId::BloodOfTheMoon),
+            ("Vampiric Companion", RuleSetId::MonsterCodex, RuleSetId::BloodOfTheNight),
+            ("Ambush Awareness", RuleSetId::Uw, RuleSetId::DirtyTacticsToolbox),
+            ("Battle Cry", RuleSetId::Acg, RuleSetId::DirtyTacticsToolbox),
+            ("Equipment Trick", RuleSetId::AdventurersArmory2, RuleSetId::DirtyTacticsToolbox),
         ]
     );
 
