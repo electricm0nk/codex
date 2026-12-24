@@ -18564,7 +18564,10 @@ mod tests {
         // (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::every_equipmods_row_the_picker_offers_is_recognized_by_the_attach_gate`).
         // 2086 -> 2105: the first book lane batch's 19 Equipmods rows (aquatic_adventures 4, artifacts_and_legends 1,
         // pathfinder_society_field_guide 14).
-        assert_eq!(offered.len(), 2105, "the picker's real offered-row count");
+        // 2105 -> 2270: the book lane batches 2 to 4, 165 Equipmods rows (seekers_of_secrets 82, armor_masters_handbook 30,
+        // dirty_tactics_toolbox 20, blood_of_shadows 12, faction_guide 10, agents_of_evil 7, champions_of_purity 4;
+        // `ls data/corpus/<book>/equipment/equipmods/*.json | wc -l`).
+        assert_eq!(offered.len(), 2270, "the picker's real offered-row count");
 
         let refused: Vec<&str> = offered
             .iter()
@@ -18662,8 +18665,11 @@ mod tests {
         // from this assertion's own `left` (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::every_offered_modifier_row_charges_the_price_the_picker_displayed`).
         // 417 -> 424: the first book lane batch's priced Equipmods rows (the assertion's own `left`); the
         // divergence set above is unchanged.
+        // 424 -> 451: batches 2 to 4, the assertion's own `left` (the books' Equipmods files with `cost_gp` above 0
+        // count 28: armor_masters_handbook 12, blood_of_shadows 8, faction_guide 6, agents_of_evil 2; the picker prices
+        // one fewer); the divergence set above is unchanged.
         assert_eq!(
-            priced_non_crb, 424,
+            priced_non_crb, 451,
             "RAISED 181 -> 258, 2026-08-17: 5 further already-compiled books \
              extended into the corpus gap lane, re-derived fresh from the built picker, not \
              adjusted by delta. The divergence-set assertion above is unchanged (still exactly \
