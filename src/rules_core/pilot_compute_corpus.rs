@@ -819,6 +819,16 @@ pub fn armor_class_parts_from_corpus(
 fn is_weapon_in_hand(record_key: &str, corpus: &SourcePackageContent) -> bool {
     (resolve_base_damage_dice(record_key, corpus).is_some() || weapon_entry_of(record_key, corpus).is_some())
         && !is_shield(record_key, corpus)
+        && !is_ammunition_alone(record_key, corpus)
+}
+
+/// Ammunition that is not also a weapon: it is fired, not swung, though its record may state a damage die
+/// (`haog_equip_arms_armor.lst:17` Sharpstones, `TYPE:Ammunition...` with `DAMAGE:1d4`). A Shuriken is both.
+fn is_ammunition_alone(record_key: &str, corpus: &SourcePackageContent) -> bool {
+    let Ok(types) = crate::rules_core::equipment_types::equipment_types().as_ref() else { return false };
+    let key = record_key.strip_prefix("item:").unwrap_or(record_key);
+    let tags = types.get(key).or_else(|| equipment_converted_resolve(record_key, corpus).and_then(|record| types.get(&record.identity)));
+    tags.is_some_and(|tags| tags.iter().any(|t| t == "Ammunition") && !tags.iter().any(|t| t == "Weapon"))
 }
 
 /// A worn shield whose record (or its base item) states a damage die is swung as a weapon, its bash
@@ -2011,6 +2021,20 @@ mod weapon_line_per_copy_tests {
             assert_eq!(line(&after, id), line(&before, id) + 1, "{id}");
         }
         assert_eq!(line(&after, "shortbow"), line(&before, "shortbow"));
+    }
+
+    /// Ammunition that states a damage die (`haog_equip_arms_armor.lst:17` Sharpstones, `TYPE:Ammunition...`,
+    /// `DAMAGE:1d4`) is fired from a sling, not swung: no attack line. A weapon beside it keeps its line.
+    #[test]
+    fn ammunition_with_a_damage_die_has_no_attack_line() {
+        let input = fighter(1, &[("Sharpstones", IN_HAND, &[]), ("Sharpstones (10)", IN_HAND, &[]), ("Dagger (Adamantine)", IN_HAND, &[])]);
+        let corpus = load_equipment_corpus(&[
+            BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
+            BookCorpusRoot { book_id: "halflings_of_golarion", dir: Path::new("data/corpus/halflings_of_golarion") },
+        ]);
+        let rows = corpus_weapon_attack_rows(&compute_pilot_base_chassis(&input), &input, &corpus);
+        let lines: Vec<&str> = rows.iter().filter(|row| row.id.starts_with("combat.weapon_attack_bonus.")).map(|row| row.id.as_str()).collect();
+        assert_eq!(lines, ["combat.weapon_attack_bonus.daggeradamantine", "combat.weapon_attack_bonus.daggeradamantinethrown"]);
     }
 
     #[test]

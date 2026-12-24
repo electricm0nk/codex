@@ -2977,6 +2977,13 @@
     ],
     "rules": []
   },
+  "viking_bonus_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "VikingBonusFeatChoice"
+    ],
+    "rules": []
+  },
   "volley_marksman_bonus_feat": {
     "member_pool": "feat",
     "any_tags": [

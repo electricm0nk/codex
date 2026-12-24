@@ -19,8 +19,7 @@
   "refusal_shapes": 1
  },
  "unmapped_token_types": [
-  "BONUS:LOADMULT",
-  "FAVCLASS"
+  "BONUS:LOADMULT"
  ],
  "token_types": {
   "TYPE": {
@@ -2116,7 +2115,10 @@
    "refusal_shapes": {}
   },
   "FAVCLASS": {
-   "mapping_row": null,
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
    "carrying": 4,
    "carrying_non_done": 4,
    "converted_non_done": 4,
