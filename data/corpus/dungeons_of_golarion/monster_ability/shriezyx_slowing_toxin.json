@@ -1,7 +1,7 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T03:04:39Z",
+  "ingested_at": "2026-12-24T05:02:50Z",
   "data": {
     "codex_generated_name": false,
     "corpus_key": "Shriezyx ~ Slowing Toxin",
@@ -11,10 +11,10 @@
       "10+HD/2+CON"
     ],
     "facet": "SpecialAttack",
-    "key": "dungeons_of_golarion:monster_ability:shriezyx_slowing_toxin",
+    "key": "dungeons_of_pi:monster_ability:shriezyx_slowing_toxin",
     "name": "Slowing Toxin",
     "owners": [
-      "dungeons_of_golarion:monster:shriezyx"
+      "dungeons_of_pi:monster:shriezyx"
     ],
     "rename": null,
     "source_page": "p.32",

@@ -1,10 +1,10 @@
 {
   "population": "in_scope",
   "completeness": "chassis_only",
-  "ingested_at": "2026-12-24T03:05:05Z",
+  "ingested_at": "2026-12-24T05:02:52Z",
   "data": {
     "ability_keys": [
-      "qadira_gateway_to_the_east:monster_ability:jocta_size_change"
+      "pi_gateway_to_the_east:monster_ability:jocta_size_change"
     ],
     "challenge_rating": "1/2",
     "corpus_key": "Jocta ~ Water",
@@ -16,7 +16,7 @@
       "Resistance to Fire"
     ],
     "has_spell_like_abilities": false,
-    "key": "qadira_gateway_to_the_east:monster:jocta_water",
+    "key": "pi_gateway_to_the_east:monster:jocta_water",
     "monster_class": "Outsider (Zhyen):2",
     "name": "Jocta ~ Water",
     "natural_attacks": [

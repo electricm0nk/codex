@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T09:46:46Z",
+  "ingested_at": "2026-12-24T05:22:34Z",
   "data": {
     "key": "Mythic Path Ability ~ Endless Bounty",
     "name": "Endless Bounty",
-    "description": "Whenever you cast Create Food and Water, you can continue to cast it indefinitely (subject to fatigue and other physical constraints) after the initial 10-minute casting time. For every extra 10 minutes you spend casting the spell, you create enough food to sustain an additional number of humans equal to your caster level for 24 hours.|PREVARLTEQ:MythicTierLevel,5",
+    "description": "Whenever you cast Create Food and Water, you can continue to cast it indefinitely (subject to fatigue and other physical constraints) after the initial 10-minute casting time. For every extra 10 minutes you spend casting the spell, you create enough food to sustain an additional number of humans equal to your caster level for 24 hours.|PREVARLTEQ:MythicTierLevel,5 ",
     "raw_tokens": [
       {
         "key": "KEY",
@@ -29,7 +29,7 @@
       },
       {
         "key": "DESC",
-        "value": "Whenever you cast Create Food and Water, you can continue to cast it indefinitely (subject to fatigue and other physical constraints) after the initial 10-minute casting time. For every extra 10 minutes you spend casting the spell, you create enough food to sustain an additional number of humans equal to your caster level for 24 hours.|PREVARLTEQ:MythicTierLevel,5"
+        "value": "Whenever you cast Create Food and Water, you can continue to cast it indefinitely (subject to fatigue and other physical constraints) after the initial 10-minute casting time. For every extra 10 minutes you spend casting the spell, you create enough food to sustain an additional number of humans equal to your caster level for 24 hours.|PREVARLTEQ:MythicTierLevel,5 "
       },
       {
         "key": "DESC",

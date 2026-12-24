@@ -1,7 +1,7 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T03:04:39Z",
+  "ingested_at": "2026-12-24T05:02:50Z",
   "data": {
     "codex_generated_name": false,
     "corpus_key": "Gallowdead ~ Chain of the Dead",
@@ -11,7 +11,7 @@
       "min(10,HD/2)"
     ],
     "facet": "SpecialAttack",
-    "key": "dungeons_of_golarion:monster_ability:gallowdead_chain_of_the_dead",
+    "key": "dungeons_of_pi:monster_ability:gallowdead_chain_of_the_dead",
     "name": "Chain of the Dead",
     "owners": [],
     "rename": null,

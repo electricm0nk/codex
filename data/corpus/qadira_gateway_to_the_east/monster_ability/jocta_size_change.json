@@ -1,7 +1,7 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T03:05:05Z",
+  "ingested_at": "2026-12-24T05:02:52Z",
   "data": {
     "codex_generated_name": false,
     "corpus_key": "Jocta ~ Size Change",
@@ -9,13 +9,13 @@
     "description": "Can change from Tiny to Small size or back at will as a free action.",
     "description_variables": [],
     "facet": "SpecialQuality",
-    "key": "qadira_gateway_to_the_east:monster_ability:jocta_size_change",
+    "key": "pi_gateway_to_the_east:monster_ability:jocta_size_change",
     "name": "Size Change",
     "owners": [
-      "qadira_gateway_to_the_east:monster:jocta_air",
-      "qadira_gateway_to_the_east:monster:jocta_earth",
-      "qadira_gateway_to_the_east:monster:jocta_fire",
-      "qadira_gateway_to_the_east:monster:jocta_water"
+      "pi_gateway_to_the_east:monster:jocta_air",
+      "pi_gateway_to_the_east:monster:jocta_earth",
+      "pi_gateway_to_the_east:monster:jocta_fire",
+      "pi_gateway_to_the_east:monster:jocta_water"
     ],
     "rename": null,
     "source_page": null,

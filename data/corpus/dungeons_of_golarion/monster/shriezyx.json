@@ -1,18 +1,18 @@
 {
   "population": "in_scope",
   "completeness": "chassis_only",
-  "ingested_at": "2026-12-24T03:04:39Z",
+  "ingested_at": "2026-12-24T05:02:50Z",
   "data": {
     "ability_keys": [
-      "dungeons_of_golarion:monster_ability:shriezyx_fear_of_fire",
-      "dungeons_of_golarion:monster_ability:shriezyx_poison",
-      "dungeons_of_golarion:monster_ability:shriezyx_slowing_toxin"
+      "dungeons_of_pi:monster_ability:shriezyx_fear_of_fire",
+      "dungeons_of_pi:monster_ability:shriezyx_poison",
+      "dungeons_of_pi:monster_ability:shriezyx_slowing_toxin"
     ],
     "challenge_rating": "4",
     "corpus_key": "Shriezyx",
     "external_ability_refs": [],
     "has_spell_like_abilities": false,
-    "key": "dungeons_of_golarion:monster:shriezyx",
+    "key": "dungeons_of_pi:monster:shriezyx",
     "monster_class": "Aberration:7",
     "name": "Shriezyx",
     "natural_attacks": [

@@ -1,7 +1,7 @@
 {
   "population": "in_scope",
   "completeness": "chassis_only",
-  "ingested_at": "2026-12-24T03:05:05Z",
+  "ingested_at": "2026-12-24T05:02:52Z",
   "data": {
     "ability_keys": [],
     "challenge_rating": "1/2",
@@ -14,7 +14,7 @@
       "Resistance to Fire"
     ],
     "has_spell_like_abilities": false,
-    "key": "qadira_gateway_to_the_east:monster:zhyen_earth",
+    "key": "pi_gateway_to_the_east:monster:zhyen_earth",
     "monster_class": "Outsider (Zhyen):2",
     "name": "Zhyen ~ Earth",
     "natural_attacks": [

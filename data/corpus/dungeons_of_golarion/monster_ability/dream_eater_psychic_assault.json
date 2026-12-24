@@ -1,7 +1,7 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T03:04:39Z",
+  "ingested_at": "2026-12-24T05:02:50Z",
   "data": {
     "codex_generated_name": false,
     "corpus_key": "Dream Eater ~ Psychic Assault",
@@ -11,7 +11,7 @@
       "10+HD/2+CHA"
     ],
     "facet": "SpecialAttack",
-    "key": "dungeons_of_golarion:monster_ability:dream_eater_psychic_assault",
+    "key": "dungeons_of_pi:monster_ability:dream_eater_psychic_assault",
     "name": "Psychic Assault",
     "owners": [],
     "rename": null,

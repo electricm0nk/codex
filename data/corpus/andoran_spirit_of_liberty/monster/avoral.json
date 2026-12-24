@@ -1,7 +1,7 @@
 {
   "population": "in_scope",
   "completeness": "chassis_only",
-  "ingested_at": "2026-12-24T03:04:38Z",
+  "ingested_at": "2026-12-24T05:02:50Z",
   "data": {
     "ability_keys": [],
     "challenge_rating": "9",
@@ -15,7 +15,7 @@
       "See Invisibility ~ Constant"
     ],
     "has_spell_like_abilities": true,
-    "key": "andoran_spirit_of_liberty:monster:avoral",
+    "key": "pi_spirit_of_liberty:monster:avoral",
     "monster_class": "Outsider (Fort/Ref):9",
     "name": "Avoral",
     "natural_attacks": [

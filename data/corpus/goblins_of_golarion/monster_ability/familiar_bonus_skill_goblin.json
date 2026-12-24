@@ -1,7 +1,7 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T03:05:02Z",
+  "ingested_at": "2026-12-24T05:02:51Z",
   "data": {
     "codex_generated_name": false,
     "corpus_key": "Familiar Bonus Skill ~ Goblin",
@@ -9,7 +9,7 @@
     "description": "Add +1 skill rank.",
     "description_variables": [],
     "facet": "SpecialQuality",
-    "key": "goblins_of_golarion:monster_ability:familiar_bonus_skill_goblin",
+    "key": "goblins_of_pi:monster_ability:familiar_bonus_skill_goblin",
     "name": "Familiar Bonus Skill",
     "owners": [],
     "rename": null,
