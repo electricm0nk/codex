@@ -338,3 +338,108 @@ rules_core_feats_all_via_converter --test corpus_trap_report_matches_baseline` 2
 Red on the final head, left to the todo list: `the_prerequisite_index_keeps_the_printing_find_resolves`
 (`cargo test --locked -p codex --lib -- rules_core::feat_prereqs::prerequisite_tests::the_prerequisite_index_keeps_the_printing_find_resolves`)
 and `market_price_census` (above). Not run here: the full workspace and desktop suites and the slow tier (the PR check).
+
+## Land, fix round (CODEX-213)
+
+Tree `.worktrees/stc50-big`, branch `stc50/big-join`, from 2e30a41459. Logs in
+`/tmp/claude-1000/s/494601503006/scratchpad/land2/`. Commits `git log --oneline 2e30a41459..HEAD`.
+
+### Merge of the #462 fix round
+
+`git merge --no-ff origin/stc50/batch-2-4` (482989b24a) into 2e30a41459: commit e453935f65, no conflict. Then, on
+this tree's books:
+
+- Bloodline pin 38 -> **46** (`ls data/sheet_rules/*/class_feature | awk '/^sorcerer_bloodline_/ && !/_feat_/{n++} END{print n}'`):
+  the big join's 8 are dragon_empires_primer Oni, elemental_masters_handbook Salamander, harrow_handbook Harrow,
+  legacy_of_the_first_world Shapechanger, orcs_of_golarion Orc, people_of_the_river Martyred and Nanite,
+  people_of_the_sands Div. `cargo test --locked -p codex --test class_levels -- sorcerer_bloodline`: 13 passed (broker).
+- Class facts wire rewritten (`cd apps/desktop/src-tauri && CODEX_WRITE_F6A_WIRE=1 cargo test --locked --bin codex-desktop --
+  class_facts::tests::class_facts_wire_for_every_roster_class_matches_the_committed_artifact`, local, passed). The diff
+  (`git show a7665fb908 -- tests/fixtures/desktop_wire/class-facts-wire.json`): a weapon proficiency choice 42 -> 51
+  options, among them Axe (Boarding) of pirates_of_the_inner_sea, Hurlbat and Throwing Arrow Cord of
+  ranged_tactics_toolbox: books of the land. Frontend readers: `cd apps/desktop && npm test -- classFactsModel skillsModel` 2 of 2.
+- One region of origin: the same run failed `abilities_background_one_region_of_origin_then_refused_and_misc_lists_the_gm_awards`
+  (granted 2, not 1). Cause: inner_sea_primer files its `CATEGORY=Internal|Default.MOD` row of
+  `isp_abilities_class.lst:33` as `class_feature:default`, so the #462 rule (an always-held line of `Default` two books
+  `.MOD` counts once) did not see it as the same object (same kind was required). Fix in `feat_budget.rs`
+  `repeats_the_line`: two always-held records repeat by slug, whatever kind the file name gave them. Failing test first
+  (7036b6e3f5, `feat_budget_an_always_held_line_two_books_modify_repeats_and_counts_once`, red on the broker), then green.
+  Callers: `feat_budget.rs` and `ability_budget.rs` (`grep -rn 'repeats_the_line(' src`). Desktop
+  `cargo test --locked --bin codex-desktop -- abilities::tests` on the broker (LEASE_TARGET=desktop): 10 passed.
+
+### RED 1: two feats, one folded identity
+
+Torch Bearer (inner_sea_gods `isg_abilities_feat.lst:91`, a combat feat, no `PRE`) and Torchbearer
+(dungeoneers_handbook `dh_feats.lst:16`, a hireling, `PRELEVEL:MIN=5`) are different feats; `feat_identity::fold`
+makes both `torchbearer`. Only pair of distinct feat slugs that fold together (a python walk over
+`data/sheet_rules/*/feat/*.json`, grouping slugs by their fold: one group). Fix: the prerequisite index also keys every
+feat slug by its words (`sheet_rule::slug`, `torch_bearer`; a fold key holds no `_`), and `PrereqFacts::feat_rule_id`
+reads the words first, the fold second. Callers moved to it: `feat_alignment_unmet`, `converted_feat_rule` and the
+test (`grep -n 'feat_index' src/rules_core/feat_prereqs.rs`). New test
+`two_feats_whose_names_fold_together_keep_their_own_records`. Moved by it: a starting Fighter's eligible feats
+770 -> 771 (Torch Bearer now reads its own gate; the test's failing output).
+
+`folding_never_merges_two_distinct_catalog_feats` was red too (not named by the last agent): it records the pairs the
+repo knows, as it did Blind-Fight. Added: Torch Bearer / Torchbearer (distinct; no producer keys off either,
+`grep -rni 'torch.\?bearer' src apps/desktop/src-tauri/src`) and Charge Of The Righteous / Charge of the Righteous
+(one feat, one slug, inner_sea_gods and faiths_of_purity; a case-only reprint). The same walk over the corpus feat keys
+finds these three pairs and no fourth. **Not covered:** `feat_identity::same` and `holds` still fold, so a character
+holding Torchbearer "holds" Torch Bearer for a producer; none exists today, the test above stops a new one.
+
+`cargo test --locked -p codex --lib -- rules_core::feat rules_core::ability_budget` (broker, head a7665fb908): 265
+passed, 0 failed, 29 ignored. `cargo test --locked -p codex-ingest --test feat_prerequisite_enforcement`: 9 passed.
+
+### RED 2: prices
+
+(a) The negative price was not a misread token: `Luthier's Rapier` states `COST:-13280` and prices itself through
+its eqmods (`sdpg_equip_arms_armor.lst:6`). The land never ran `settle_equipment_prices` (phase.sh holds no such step),
+so the 128 books' unpriced records kept their raw `COST`. Run now, then `gen_settled_corpus`, `rules_tables_package
+--write` and `--check` (PASS), `sheet_rule_convert --check` (rc 0): 78 records priced by the converter, 4 weighed
+(`settle_equipment_prices` output, `land2/settle.log`); 81 corpus record files in 22 books
+(`git show --name-only --format= a7665fb908 | awk '/^data\/corpus\/[^/]+\/equipment\//{n++} END{print n}'`).
+Luthier's Rapier -13280 -> 5020 gp. Before, the census's one negative row was this one; no other row was negative.
+`settle_equipment_prices -- --check` after: 0 files.
+
+(b) After the settle, `market_price_census` lists no unpriced or zero row outside `price-unknown.json`:
+`cd apps/desktop/src-tauri && cargo test --locked --test market_price_census market_price` (broker): 3 passed. So no
+row was added to `data/price_overrides/price-unknown.json`; the 77 rows of the Land section were priced by the settle.
+`cargo test --locked --test market_counts` (local): 120 passed, fixtures unchanged.
+
+Moved by the prices: the golden digest of `lookup:equipment_gap_rows` (the test's own printed line,
+`src/rules_core/rules_catalog/golden_digests.txt`).
+
+### Pins the last agent did not rerun
+
+- `body_slots` `slot_of_counts_over_the_equipment_corpus`: principals 2686 -> 3044 (the test's print: `principals 3044
+  of 9337`), and two lines it cannot read, `Slot: neck or shoulder` (merchants_manifest Hexbiter Charm, Lynx Eye
+  Charm): a named either-slot pair in the test; the item takes no slot (as before) until a wearer can pick one (todo).
+- `cargo test --locked -p codex --lib -- rules_core::rules_catalog::golden_tests:: rules_core::body_slots::
+  rules_core::equipment_resolver:: rules_core::equipment_record::` (broker, acb7577f25): 37 passed.
+
+### Gates
+
+`python3 scripts/book_counts.py --pins-only --check`: rc 0 (pins 14, stale 0). `python3 scripts/book_registry.py
+--check`: 20 of 20 lists current. `python3 scripts/package_name_guard.py --baseline
+scripts/package_name_guard_baseline.json`: PASS. `python3 scripts/test_inventory.py render` and `check`: 1448 units =
+1448 rows. Stages on the broker (`stc50-lease env RETRO_EVENTS_DIR=/tmp/retro-scratch bash scripts/verify.sh --local
+--only <stage> ...`, head acb7577f25): corpus-sweep (62,997 records, 0 findings), sheet-rules-check (67,290 records,
+67,286 converted, 4 refused), rules-schema-check, corpus-bundle, pi-sweep, declared-pi-audit, tauri-resources-tracked,
+supersession-gate, token-coverage, pcgen-residue-gate, missing-engine-tables: PASS. corpus-trap-audit (not in the
+section 6 list): **FAIL**, key-differs-from-name 1,089 over its pin 650, mod-record 2,290 over 2,124, and
+wiring-class-mismatch 1,626 (zero-tolerance) in `scripts/corpus_trap_audit_baseline.py`; the land's books move these
+counts, the settle does not (the same 1,089 and 2,290 are in the Land section); todo.
+
+`cargo test --locked -p codex-ingest --lib` (local, `scripts/run_tests.sh`, no guest configured; the broker run was cut
+at the lease end, rc 255): 849 passed, 14 ignored, 0 failed of 864 when this section was written; three
+`pcg_import::fixtures_tests` tests (`pcg_import_fixtures_a_file_of_held_classes_computes`,
+`pcg_import_fixtures_a_spell_is_kept_or_custom_and_most_are_kept`, `pcg_import_fixtures_every_file_converts_and_every_line_is_reported`)
+had run over 30 minutes without a result (`land2/ingest-lib.log`).
+
+### Not covered, red or not run on the final head
+
+- corpus-trap-audit (above): red, todo.
+- The three pcg_import fixtures tests above: no result.
+- Not rerun on the final head: the desktop class facts wire test in check mode (it ran in write mode on e453935f65 plus
+  the wire; the later commits change prices and feat pins, which it does not read), the slow tier, the full workspace and
+  desktop suites, the frontend beyond the two wire readers: the PR check.
+- No row was added to `price-unknown.json`, so no d20pfsrd search was run in this round.
