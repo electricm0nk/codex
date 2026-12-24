@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:10Z",
+  "data": {
+    "key": "Trait ~ Searing Beacon",
+    "name": "Searing Beacon",
+    "description": "You deal additional precision damage equal to your Wisdom modifier when you score a critical hit with a melee weapon against an undead opponent.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Searing Beacon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Searing Beacon],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ReligionTrait]"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Associated with the Knights of Ozem"
+      },
+      {
+        "key": "DESC",
+        "value": "You deal additional precision damage equal to your Wisdom modifier when you score a critical hit with a melee weapon against an undead opponent."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": " p.10"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+%1 damage on melee critial hits againgst undead|WIS"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities.lst",
+    "sha256": "2b1f6abb7bd7deafff5503145acaa1c8ae1968f639a530a19376d1eb3e3c97f3",
+    "line": 16,
+    "record_key": "Trait ~ Searing Beacon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

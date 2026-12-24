@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:12Z",
+  "data": {
+    "key": "Kobold ~ Prehensile Tail",
+    "name": "Prehensile Tail",
+    "description": "Your tail is especially flexible and strong, so you've learned to use it for both movement and simple tricks. You gain a +2 racial bonus on Acrobatics and Climb checks, and you can use your tail to draw a hidden weapon as a move action instead of as a standard action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kobold ~ Prehensile Tail"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Kobold Racial Trait.SpecialQuality.Special Quality.Applied Bonus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Prehensile Tail],[!PREFACT:1,ABILITIES,Kobold_ReplaceArmor=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your tail is especially flexible and strong, so you've learned to use it for both movement and simple tricks. You gain a +2 racial bonus on Acrobatics and Climb checks, and you can use your tail to draw a hidden weapon as a move action instead of as a standard action."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the armor racial trait.|!PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Prehensile Tail"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Acrobatics,Climb|2|TYPE=Racial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "ASPECT",
+        "value": "RacialSkillModifier|+2 Acrobatics, +2 Climb"
+      },
+      {
+        "key": "FACT",
+        "value": "Kobold_ReplaceArmor|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities_race.lst",
+    "sha256": "aa8e06b0e5542aa40299e2e9af2238af405a83bea1c0070427e4693d3b98168e",
+    "line": 31,
+    "record_key": "Kobold ~ Prehensile Tail"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

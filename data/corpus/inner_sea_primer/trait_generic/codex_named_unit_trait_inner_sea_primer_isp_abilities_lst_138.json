@@ -1,0 +1,71 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:40Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_inner_sea_primer_isp_abilities_lst_138)",
+    "name": "Codex-Named Unit (trait_inner_sea_primer_isp_abilities_lst_138)",
+    "description": "You have served the Umbral Court, discreetly following interlopers through the twilit city streets of Pangolais to pinpoint their locations for the authorities. You gain a +1 trait bonus on Stealth checks, and Stealth is always a class skill for you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You have served the Umbral Court, discreetly following interlopers through the twilit city streets of Pangolais to pinpoint their locations for the authorities. You gain a +1 trait bonus on Stealth checks, and Stealth is always a class skill for you."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Stealth|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Stealth"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities.lst",
+    "sha256": "c6d8aff27c34f63b8b00b90e1314de175557fc2f7775d86e664d54fc07e2749d",
+    "line": 138,
+    "record_key": "Codex-Named Unit (trait_inner_sea_primer_isp_abilities_lst_138)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "inner_sea_primer:isp_abilities.lst:138"
+  }
+}

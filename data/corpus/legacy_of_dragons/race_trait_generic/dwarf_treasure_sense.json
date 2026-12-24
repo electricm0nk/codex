@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:34Z",
+  "data": {
+    "key": "Dwarf ~ Treasure Sense",
+    "name": "Treasure Sense",
+    "description": "Some dwarves have learned to sense the presence of material wealth with dragonlike precision. This ability functions as scent, except it can detect only precious metals (copper, silver, and gold) and creatures primarily made of such materials.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dwarf ~ Treasure Sense"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Dwarf Racial Trait.SpecialQuality.BuilderSensesTrait.Sense"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Dwarf ~ Treasure Sense],[!PREFACT:1,ABILITIES,Dwarf_ReplaceStability=true,Dwarf_ReplaceStonecunning=true]"
+      },
+      {
+        "key": "DESC",
+        "value": "Some dwarves have learned to sense the presence of material wealth with dragonlike precision. This ability functions as scent, except it can detect only precious metals (copper, silver, and gold) and creatures primarily made of such materials."
+      },
+      {
+        "key": "DESC",
+        "value": "This trait replaces stability and stonecutting.|!PREABILITY:1,CATEGORY=Special Ability,Dwarf ~ Treasure Sense"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Racial Points|2"
+      },
+      {
+        "key": "FACT",
+        "value": "Dwarf_ReplaceStability|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Dwarf_ReplaceStonecunning|true"
+      },
+      {
+        "key": "INFO",
+        "value": "Racial Points|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_race.lst",
+    "sha256": "327c5d61a9e66825400e7576b800d5ceadd6e5c1f75c00d3e86653414aecfff9",
+    "line": 13,
+    "record_key": "Dwarf ~ Treasure Sense"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

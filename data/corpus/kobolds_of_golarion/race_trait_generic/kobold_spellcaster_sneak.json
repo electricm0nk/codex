@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:12Z",
+  "data": {
+    "key": "Kobold ~ Spellcaster Sneak",
+    "name": "Spellcaster Sneak",
+    "description": "Traversing the tunnels near big, nasty, hungry creatures, you learned to keep quiet--and to keep your spells quiet too. You gain a +2 racial bonus on Stealth checks, and once per day you can gain the benefit of the Silent Spell feat on a spell you cast.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kobold ~ Spellcaster Sneak"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Kobold Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Spellcaster Sneak],[!PREFACT:1,ABILITIES,Kobold_ReplaceCrafty=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Traversing the tunnels near big, nasty, hungry creatures, you learned to keep quiet--and to keep your spells quiet too. You gain a +2 racial bonus on Stealth checks, and once per day you can gain the benefit of the Silent Spell feat on a spell you cast."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces crafty.|!PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Spellcaster Sneak"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Stealth|2|TYPE=Racial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "ASPECT",
+        "value": "RacialSkillModifier|+2 Stealth"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|1"
+      },
+      {
+        "key": "FACT",
+        "value": "Kobold_ReplaceCrafty|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities_race.lst",
+    "sha256": "aa8e06b0e5542aa40299e2e9af2238af405a83bea1c0070427e4693d3b98168e",
+    "line": 34,
+    "record_key": "Kobold ~ Spellcaster Sneak"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Elf ~ Vigilance",
+    "name": "Vigilance",
+    "description": "Some elves train to fight against demons and evil fey with a zeal that leaves them little time to hone their magic traditions. Elves with this racial trait gain a +2 dodge bonus to AC against attacks by chaotic creatures.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elf ~ Vigilance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Elf Racial Trait.SpecialQuality.Special Quality.Elven Magic"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Elf ~ Vigilance],[!PREFACT:1,ABILITIES,Elf_ReplaceElvenMagic=true]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialDefensiveTrainingBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Some elves train to fight against demons and evil fey with a zeal that leaves them little time to hone their magic traditions. Elves with this racial trait gain a +2 dodge bonus to AC against attacks by chaotic creatures."
+      },
+      {
+        "key": "DESC",
+        "value": "This trait replaces elven magic.|!PREABILITY:1,CATEGORY=Special Ability,Elf ~ Vigilance"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RacialDefensiveTrainingBonus|2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(+%1 dodge bonus to AC vs. chaotic creatures)|RacialDefensiveTrainingBonus"
+      },
+      {
+        "key": "FACT",
+        "value": "Elf_ReplaceElvenMagic|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_race.lst",
+    "sha256": "e9527e642d5d4913098b3d856a6feabd9cc1a9cdd0f750ffde1c6ecf3a2ba5ed",
+    "line": 14,
+    "record_key": "Elf ~ Vigilance"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

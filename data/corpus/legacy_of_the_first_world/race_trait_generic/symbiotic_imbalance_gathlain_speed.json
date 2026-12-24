@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Symbiotic Imbalance ~ Gathlain ~ Speed",
+    "name": "Slow Speed",
+    "description": "Gathlains with a symbiotic imbalance have a base speed of 20 feet and a fly speed of 40 feet (average maneuverability).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Symbiotic Imbalance ~ Gathlain ~ Speed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Gathlain Racial Trait.SpecialQuality.Racial Speed"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,ABILITIES,Gathlain_ReplaceSpeed=True"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MOVEBASE|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Gathlains with a symbiotic imbalance have a base speed of 20 feet and a fly speed of 40 feet (average maneuverability)."
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20,Fly,40"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MOVEBASE|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|3|TYPE=Base"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_race_uw.lst",
+    "sha256": "24d6a275e739f011671c84510bbf32814fe9070d7e26fa6911890908a29b9fd5",
+    "line": 22,
+    "record_key": "Symbiotic Imbalance ~ Gathlain ~ Speed"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

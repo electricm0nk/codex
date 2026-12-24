@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:33Z",
+  "data": {
+    "key": "Builder Racial Trait ~ Dragon Soul",
+    "name": "Dragon Soul",
+    "description": "Half-elves with this trait choose to count as either elves or humans for any effect regarding race. Additionally, half-elves with this trait also count as dragons for the purposes of effects targeting creatures by type, and gain a +2 racial bonus on all saving throws against fear, sleep and paralysis effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Builder Racial Trait ~ Dragon Soul"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTrait.SpecialQuality.Extraordinary.BuilderFeatSkillTrait.Standard"
+      },
+      {
+        "key": "DESC",
+        "value": "Half-elves with this trait choose to count as either elves or humans for any effect regarding race. Additionally, half-elves with this trait also count as dragons for the purposes of effects targeting creatures by type, and gain a +2 racial bonus on all saving throws against fear, sleep and paralysis effects."
+      },
+      {
+        "key": "DESC",
+        "value": "[Cost: %1]|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-4"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 on saves vs. fear, sleep, and paralysis effects."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_builder.lst",
+    "sha256": "4952bfab2642dbd0066f3bcb9cb727af0f206d7fa5caa97722c0bed7fe372d34",
+    "line": 17,
+    "record_key": "Builder Racial Trait ~ Dragon Soul"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

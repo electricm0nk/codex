@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:45:42Z",
+  "data": {
+    "key": "Guardian Spirit Level 6",
+    "name": "Guardian Spirit Level 6",
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "VAR|GuardianSpiritSummonsLVL|6"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Guardian Spirit Level"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,DEX,CON,INT,WIS|4"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Guardian Spirit ~ Fey HD +06|Guardian Spirit ~ Outsider HD +06"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_templates.lst",
+    "sha256": "debf2e788a4b5c9e6f51a64640790f0b23c5f37705bb09276028808ba8f08fc1",
+    "line": 23,
+    "record_key": "Guardian Spirit Level 6"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

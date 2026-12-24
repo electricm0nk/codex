@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:03:03Z",
+  "data": {
+    "key": "Codex-Named Unit (template_humans_of_pi_hog_templates_lst_51)",
+    "name": "Codex-Named Unit (template_humans_of_pi_hog_templates_lst_51)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.150"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Kelish"
+      },
+      {
+        "key": "REGION",
+        "value": "[redacted PI]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/humans_of_golarion/hog_templates.lst",
+    "sha256": "3e780c0ffd0c4ca8140f2de897b530281b22b458bb2f52d6501d60c2ac1046dd",
+    "line": 51,
+    "record_key": "Codex-Named Unit (template_humans_of_pi_hog_templates_lst_51)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "humans_of_golarion:hog_templates.lst:51"
+  }
+}

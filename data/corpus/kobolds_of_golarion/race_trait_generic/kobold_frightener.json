@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:12Z",
+  "data": {
+    "key": "Kobold ~ Frightener",
+    "name": "Frightener",
+    "description": "Like the great dragons, you can strike fear in the hearts of your foes with your majestic presence. Few enemies suspect that you make yourself look more dangerous with simple tricks you learned back when you were newly hatched. You gain a +1 racial bonus to the DC of saving throws against spells you cast with the fear descriptor.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kobold ~ Frightener"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Kobold Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Frightener],[!PREFACT:1,ABILITIES,Kobold_ReplaceArmor=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Like the great dragons, you can strike fear in the hearts of your foes with your majestic presence. Few enemies suspect that you make yourself look more dangerous with simple tricks you learned back when you were newly hatched. You gain a +1 racial bonus to the DC of saving throws against spells you cast with the fear descriptor."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the armor racial trait.|!PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Frightener"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|DESCRIPTOR.Fear|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "FACT",
+        "value": "Kobold_ReplaceArmor|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities_race.lst",
+    "sha256": "aa8e06b0e5542aa40299e2e9af2238af405a83bea1c0070427e4693d3b98168e",
+    "line": 30,
+    "record_key": "Kobold ~ Frightener"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

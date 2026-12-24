@@ -1,0 +1,272 @@
+{
+  "campaign": "Magical Marketplace",
+  "generated_by": "scripts/book_lane.py",
+  "id": "magical_marketplace",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "mm_abilities.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "magical_marketplace:class_feature:chivalry_domain_faithful_steed",
+          "magical_marketplace:class_feature:chivalry_domain_mount",
+          "magical_marketplace:class_feature:discovery_directed_bomb",
+          "magical_marketplace:class_feature:discovery_elemental_mutagen_air",
+          "magical_marketplace:class_feature:discovery_elemental_mutagen_earth",
+          "magical_marketplace:class_feature:discovery_elemental_mutagen_fire",
+          "magical_marketplace:class_feature:discovery_elemental_mutagen_water",
+          "magical_marketplace:class_feature:discovery_healing_bomb",
+          "magical_marketplace:class_feature:inquisitor_domain_chivalry_inquisition",
+          "magical_marketplace:class_feature:inquisitor_domain_restoration_inquisition",
+          "magical_marketplace:class_feature:magus_arcana_divinatory_strike",
+          "magical_marketplace:class_feature:magus_arcana_ki_arcana",
+          "magical_marketplace:class_feature:magus_arcana_scroll_mastery",
+          "magical_marketplace:class_feature:masterpiece_rat_quadrille",
+          "magical_marketplace:class_feature:masterpiece_vindictive_soliloquy",
+          "magical_marketplace:class_feature:ranger_trap_penetrating_trap",
+          "magical_marketplace:class_feature:ranger_trap_quicksand_trap",
+          "magical_marketplace:class_feature:ranger_trap_wounding_trap",
+          "magical_marketplace:class_feature:restoration_domain_cleanse_impurity",
+          "magical_marketplace:class_feature:restoration_domain_mend_the_broken",
+          "magical_marketplace:class_feature:rogue_talent_hamstring_strike",
+          "magical_marketplace:class_feature:rogue_talent_sneaky_maneuver",
+          "magical_marketplace:class_feature:witch_grand_hex_abominate",
+          "magical_marketplace:class_feature:witch_hex_abominate",
+          "magical_marketplace:class_feature:witch_hex_discord",
+          "magical_marketplace:class_feature:witch_hex_pariah",
+          "magical_marketplace:class_feature:witch_major_hex_pariah"
+        ]
+      },
+      "files": [
+        "mm_abilities_class.lst"
+      ],
+      "held": 0,
+      "pcgen": 27
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "magical_marketplace:equipment:animal_totem_tattoo",
+          "magical_marketplace:equipment:animal_totem_tattoo_ape",
+          "magical_marketplace:equipment:animal_totem_tattoo_bat",
+          "magical_marketplace:equipment:animal_totem_tattoo_bear",
+          "magical_marketplace:equipment:animal_totem_tattoo_boar",
+          "magical_marketplace:equipment:animal_totem_tattoo_dragon",
+          "magical_marketplace:equipment:animal_totem_tattoo_eagle",
+          "magical_marketplace:equipment:animal_totem_tattoo_lion",
+          "magical_marketplace:equipment:animal_totem_tattoo_saurian",
+          "magical_marketplace:equipment:animal_totem_tattoo_serpent",
+          "magical_marketplace:equipment:animal_totem_tattoo_shark",
+          "magical_marketplace:equipment:animal_totem_tattoo_wolf",
+          "magical_marketplace:equipment:arcane_battery",
+          "magical_marketplace:equipment:bracelets_of_stone",
+          "magical_marketplace:equipment:channeler_s_aspergillum",
+          "magical_marketplace:equipment:clockwork_bug",
+          "magical_marketplace:equipment:clockwork_prosthesis",
+          "magical_marketplace:equipment:coldwarp_key",
+          "magical_marketplace:equipment:copycat_siphon",
+          "magical_marketplace:equipment:crusader_s_scabbard",
+          "magical_marketplace:equipment:discordant_piccolo",
+          "magical_marketplace:equipment:elemental_storing_stone",
+          "magical_marketplace:equipment:explorer_s_pith_helmet",
+          "magical_marketplace:equipment:fleshwarped_scorpion_s_tail",
+          "magical_marketplace:equipment:floating_sail_10x15_ft",
+          "magical_marketplace:equipment:floating_sail_15x30_ft",
+          "magical_marketplace:equipment:floating_sail_15x40_ft",
+          "magical_marketplace:equipment:floating_sail_20x50_ft",
+          "magical_marketplace:equipment:gossamer_shrouds_of_the_clairvoyant",
+          "magical_marketplace:equipment:healer_s_burning_glass",
+          "magical_marketplace:equipment:hollis_s_lucky_rock",
+          "magical_marketplace:equipment:homunculus_clay",
+          "magical_marketplace:equipment:hypnotic_tattoo",
+          "magical_marketplace:equipment:infiltrator_s_mail",
+          "magical_marketplace:equipment:lacerating_rapier",
+          "magical_marketplace:equipment:lizardmarked_blade",
+          "magical_marketplace:equipment:loudshot_pistol",
+          "magical_marketplace:equipment:marrowcracker",
+          "magical_marketplace:equipment:master_vidlian_s_squeeze_box",
+          "magical_marketplace:equipment:murderer_s_silence",
+          "magical_marketplace:equipment:music_box_trap",
+          "magical_marketplace:equipment:orbicular_sac",
+          "magical_marketplace:equipment:poison_popcushion",
+          "magical_marketplace:equipment:poison_vial_of_distance",
+          "magical_marketplace:equipment:quick_action_slippers",
+          "magical_marketplace:equipment:runeward_tattoo",
+          "magical_marketplace:equipment:runeward_tattoo_abjuration",
+          "magical_marketplace:equipment:runeward_tattoo_conjuration",
+          "magical_marketplace:equipment:runeward_tattoo_divination",
+          "magical_marketplace:equipment:runeward_tattoo_enchantment",
+          "magical_marketplace:equipment:runeward_tattoo_evocation",
+          "magical_marketplace:equipment:runeward_tattoo_illusion",
+          "magical_marketplace:equipment:runeward_tattoo_necromancy",
+          "magical_marketplace:equipment:runeward_tattoo_transmutation",
+          "magical_marketplace:equipment:sacrificial_sword",
+          "magical_marketplace:equipment:saint_s_protection_charm",
+          "magical_marketplace:equipment:saline_purge",
+          "magical_marketplace:equipment:scabbard_of_true_death",
+          "magical_marketplace:equipment:scavenger_s_ring",
+          "magical_marketplace:equipment:serpentine_tattoo",
+          "magical_marketplace:equipment:shield_of_covered_retreat",
+          "magical_marketplace:equipment:skullduster",
+          "magical_marketplace:equipment:spell_capturing_gem",
+          "magical_marketplace:equipment:sporecrafter_s_kindness",
+          "magical_marketplace:equipment:stalagmite_seed",
+          "magical_marketplace:equipment:thoqqua_snake",
+          "magical_marketplace:equipment:trailblazer_s_spade",
+          "magical_marketplace:equipment:trophy_box",
+          "magical_marketplace:equipment:wary_ring"
+        ]
+      },
+      "files": [
+        "mm_equip_arms_armor.lst",
+        "mm_equip_general.lst"
+      ],
+      "held": 0,
+      "pcgen": 69
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "magical_marketplace:equipment_modifier:armor_bouyant_heavy",
+          "magical_marketplace:equipment_modifier:armor_buoyant_light",
+          "magical_marketplace:equipment_modifier:armor_mind_buttressing",
+          "magical_marketplace:equipment_modifier:armor_poisoning",
+          "magical_marketplace:equipment_modifier:armor_rebounding",
+          "magical_marketplace:equipment_modifier:special_ability_buoyant_armor_heavy",
+          "magical_marketplace:equipment_modifier:special_ability_buoyant_armor_light",
+          "magical_marketplace:equipment_modifier:special_ability_legbreaker_melee",
+          "magical_marketplace:equipment_modifier:special_ability_mind_buttressing_armor",
+          "magical_marketplace:equipment_modifier:special_ability_penetrating_ammunition",
+          "magical_marketplace:equipment_modifier:special_ability_poisoning_armor",
+          "magical_marketplace:equipment_modifier:special_ability_rebounding_shield",
+          "magical_marketplace:equipment_modifier:special_ability_rusting_weapon",
+          "magical_marketplace:equipment_modifier:special_ability_sniping_range_ranged",
+          "magical_marketplace:equipment_modifier:weapon_legbreaker",
+          "magical_marketplace:equipment_modifier:weapon_penetrating",
+          "magical_marketplace:equipment_modifier:weapon_rusting",
+          "magical_marketplace:equipment_modifier:weapon_sniping"
+        ]
+      },
+      "files": [
+        "mm_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 18
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "magical_marketplace:feat:blowout_shot_deed",
+          "magical_marketplace:feat:discovery_alchemical_affinity",
+          "magical_marketplace:feat:discovery_infectious_charms",
+          "magical_marketplace:feat:discovery_resilient_illusions",
+          "magical_marketplace:feat:equipment_trick",
+          "magical_marketplace:feat:extend_the_bulwark",
+          "magical_marketplace:feat:masterpiece_rat_quadrille",
+          "magical_marketplace:feat:masterpiece_vindictive_soliloquy",
+          "magical_marketplace:feat:quillbreaker_defense",
+          "magical_marketplace:feat:shield_snag",
+          "magical_marketplace:feat:whip_shot_deed"
+        ]
+      },
+      "files": [
+        "mm_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 11
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "magical_marketplace:spell:blood_boil",
+          "magical_marketplace:spell:heavy_water",
+          "magical_marketplace:spell:hydrophobia",
+          "magical_marketplace:spell:imbue_with_addiction",
+          "magical_marketplace:spell:masterpiece_rat_quadrille",
+          "magical_marketplace:spell:masterpiece_vindictive_soliloquy"
+        ]
+      },
+      "files": [
+        "mm_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 6
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "mm_templates.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 5,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/magical_marketplace",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id magical_marketplace --pcgen-path pathfinder/paizo/player_companion/magical_marketplace (after the join's generators), then check",
+      "what": "class_feature: 27 unit(s) not made in the lane",
+      "where": "data/corpus/magical_marketplace/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id magical_marketplace --pcgen-path pathfinder/paizo/player_companion/magical_marketplace (after the join's generators), then check",
+      "what": "equipment: 69 unit(s) not made in the lane",
+      "where": "data/corpus/magical_marketplace/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id magical_marketplace --pcgen-path pathfinder/paizo/player_companion/magical_marketplace (after the join's generators), then check",
+      "what": "equipment_modifier: 18 unit(s) not made in the lane",
+      "where": "data/corpus/magical_marketplace/equipment_modifier/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id magical_marketplace --pcgen-path pathfinder/paizo/player_companion/magical_marketplace (after the join's generators), then check",
+      "what": "feat: 11 unit(s) not made in the lane",
+      "where": "data/corpus/magical_marketplace/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id magical_marketplace --pcgen-path pathfinder/paizo/player_companion/magical_marketplace (after the join's generators), then check",
+      "what": "spell: 6 unit(s) not made in the lane",
+      "where": "data/corpus/magical_marketplace/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/magical_marketplace\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/magical_marketplace/*.pcc"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:34Z",
+  "data": {
+    "key": "Wyvaran ~ Neglected Heritage",
+    "name": "Neglected Heritage",
+    "description": "Because of their dwindling population and cultural stagnation, some wyvarans have given up on their people, favoring a life among other races instead. These wyvarans lose Draconic as a starting language, but gain a +1 racial bonus on Diplomacy checks when making requests and gathering information. They can't take Draconic as a bonus language, but can learn it normally with Linguistics.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wyvaran ~ Neglected Heritage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Wyvaran Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Wyvaran ~ Neglected Heritage],[!PREFACT:1,ABILITIES,Wyvaran_ReplaceLanguages=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Because of their dwindling population and cultural stagnation, some wyvarans have given up on their people, favoring a life among other races instead. These wyvarans lose Draconic as a starting language, but gain a +1 racial bonus on Diplomacy checks when making requests and gathering information. They can't take Draconic as a bonus language, but can learn it normally with Linguistics."
+      },
+      {
+        "key": "DESC",
+        "value": "This ability alters the wyvaran's languages.|!PREABILITY:1,CATEGORY=Special Ability,Wyvaran ~ Neglected Heritage"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Wyvaran Racial Trait|AUTOMATIC|Neglected Heritage ~ Wyvaran ~ Languages"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Diplomacy=to gather information|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Diplomacy=when making requests|1|TYPE=Racial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "ASPECT",
+        "value": "RacialSkillModifier|+1 Diplomacy to gather information, +1 Diplomacy when making requests"
+      },
+      {
+        "key": "FACT",
+        "value": "Wyvaran_ReplaceLanguages|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_race.lst",
+    "sha256": "327c5d61a9e66825400e7576b800d5ceadd6e5c1f75c00d3e86653414aecfff9",
+    "line": 48,
+    "record_key": "Wyvaran ~ Neglected Heritage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

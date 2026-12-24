@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:44:52Z",
+  "data": {
+    "key": "Codex-Named Unit (template_inner_sea_primer_isp_templates_lst_15)",
+    "name": "Codex-Named Unit (template_inner_sea_primer_isp_templates_lst_15)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "Mauxi"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_templates.lst",
+    "sha256": "c71c5f80faa708718089677a68111a213bdc4aee6b4e8a35c9ac58fe19ed0857",
+    "line": 15,
+    "record_key": "Codex-Named Unit (template_inner_sea_primer_isp_templates_lst_15)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "inner_sea_primer:isp_templates.lst:15"
+  }
+}

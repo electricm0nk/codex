@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Gathlain ~ Symbiotic Imbalance",
+    "name": "Symbiotic Imbalance",
+    "description": "Occasionally the conditions for a gathlain seed's growth heavily favor the plant portion of its body, causing more nutrients to go to the building of its vine wings and fewer to developing the gathlain's legs. These gathlains have larger wings than normal. They have a base speed of 20 feet and a fly speed of 40 feet (average).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gathlain ~ Symbiotic Imbalance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Gathlain Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Gathlain ~ Symbiotic Imbalance],[!PREFACT:1,ABILITIES,Gathlain_ReplaceSpeed=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Occasionally the conditions for a gathlain seed's growth heavily favor the plant portion of its body, causing more nutrients to go to the building of its vine wings and fewer to developing the gathlain's legs. These gathlains have larger wings than normal. They have a base speed of 20 feet and a fly speed of 40 feet (average)."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait alters the gathlain's speeds.|!PREABILITY:1,CATEGORY=Special Ability,Gathlain ~ Symbiotic Imbalance"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gathlain Racial Trait|AUTOMATIC|Symbiotic Imbalance ~ Gathlain ~ Speed"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_race_uw.lst",
+    "sha256": "24d6a275e739f011671c84510bbf32814fe9070d7e26fa6911890908a29b9fd5",
+    "line": 17,
+    "record_key": "Gathlain ~ Symbiotic Imbalance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}
