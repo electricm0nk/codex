@@ -107,6 +107,16 @@ fn book_wire_code(corpus_book: &str) -> &'static str {
         "book_of_the_damned_volume_1" => "BOTD1",
         // The code `equipment_catalog` already serves this book's items under.
         "animal_archive" => "ANAR",
+        // STC-50 big join. Each code is the book's `SOURCESHORT:` and the code
+        // `equipment_catalog` (or, for LoD, `spell_catalog`) already serves it under.
+        "curse_of_the_crimson_throne_players_guide" => "COTCTPG",
+        "kingmaker_players_guide" => "KMPG",
+        "skull_and_shackles_ap55" => "AP55",
+        "familiar_folio" => "FF",
+        "legacy_of_dragons" => "LoD",
+        "dirty_tactics_toolbox" => "DTT",
+        "heart_of_the_jungle" => "HOTJ",
+        "aquatic_adventures" => "AquA",
         other => panic!(
             "companion_catalog: no wire code for companion book {other:?}. Add one here and its \
              display label in the frontend's book map before registering the book."
