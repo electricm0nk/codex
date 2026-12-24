@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:43:58Z",
+  "data": {
+    "key": "Feyborn ~ Low-Light Vision",
+    "name": "Low-Light Vision",
+    "description": "Many feyborn have low-light vision. Races that normally have darkvision (such as dwarves and half-orcs) can take low-light vision in place of darkvision. In the case of humans, this trait replaces the skilled trait (and the human also gains fey magic and fey thoughts, as detailed in Fey Magic, above).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Feyborn ~ Low-Light Vision"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Dwarf Racial Trait.Half-Orc Racial Trait.Human Racial Trait.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Feyborn ~ Low-Light Vision],[PREMULT:1,[PREMULT:2,[PREFACT:1,TEMPLATES,IsDwarf=true],[!PREFACT:1,ABILITIES,Dwarf_ReplaceVision=true]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfOrc=true],[!PREFACT:1,ABILITIES,HalfOrc_ReplaceVision=true]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHuman=true],[!PREFACT:1,ABILITIES,Human_ReplaceSkilled=true]]]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Feyborn ~ Low-Light Vision],[!PREFACT:1,TEMPLATES,IsHuman=true]"
+      },
+      {
+        "key": "DESC",
+        "value": "Many feyborn have low-light vision. Races that normally have darkvision (such as dwarves and half-orcs) can take low-light vision in place of darkvision. In the case of humans, this trait replaces the skilled trait (and the human also gains fey magic and fey thoughts, as detailed in Fey Magic, above)."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Feyborn Human|PREFACT:1,TEMPLATES,IsHuman=true"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "FACT",
+        "value": "Dwarf_ReplaceVision|true"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfOrc_ReplaceVision|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_race.lst",
+    "sha256": "da88d16267a69ef9874d9f5a434f4e9737c0ad3dbce4e42c714a4e4c89d836ba",
+    "line": 26,
+    "record_key": "Feyborn ~ Low-Light Vision"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

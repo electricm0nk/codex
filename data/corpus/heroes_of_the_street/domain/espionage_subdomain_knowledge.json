@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:43:58Z",
+  "data": {
+    "key": "Espionage Subdomain (Knowledge)",
+    "name": "Espionage Subdomain (Knowledge)",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Espionage Subdomain (Knowledge)],[PREVARLT:KnowledgeDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Deep Cover|!PREABILITY:1,CATEGORY=Internal,DisableDomainLVL1 (Knowledge)|PREVARGTEQ:DomainKnowledgeAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Remote Viewing|PREVARGTEQ:DomainKnowledgeAbilityTriggerLVL,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Domain Base ~ Knowledge"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Espionage Subdomain (Knowledge)=1|Comprehend Languages|Espionage Subdomain (Knowledge)=2|Anonymous Interaction|Espionage Subdomain (Knowledge)=3|Speak with Dead|Espionage Subdomain (Knowledge)=4|Zone of Silence|Espionage Subdomain (Knowledge)=5|True Seeing|Espionage Subdomain (Knowledge)=6|Find the Path|Espionage Subdomain (Knowledge)=7|Legend Lore|Espionage Subdomain (Knowledge)=8|Mind Blank|Espionage Subdomain (Knowledge)=9|Foresight"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Knowledge"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_domains.lst",
+    "sha256": "b85fd0b04a8048bb0b2f119edc5f3f345cdd6a1cb3ec46e3c09f417d84847ec1",
+    "line": 15,
+    "record_key": "Espionage Subdomain (Knowledge)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

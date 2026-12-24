@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:50Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_goblins_of_pi_goog_deities_lst_8)",
+    "name": "Codex-Named Unit (deity_goblins_of_pi_goog_deities_lst_8)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Blood Subdomain,Devil Subdomain (Evil),Devil Subdomain (Law),Evil,Ferocity Subdomain,Law,Slavery Subdomain,Strength,War|PREALIGN:LN,LE,NE"
+      },
+      {
+        "key": "DESC",
+        "value": "God of goblin supremacy, slavery, and territory"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|A length of chain or a manacle"
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Greatest Supreme Chieftain Boss"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Pathfinder Chronicles"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Flail"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/goblins_of_golarion/goog_deities.lst",
+    "sha256": "c4c9bf192413c6c92bc6c1674e3f07d67adc129ca33a52a248bf1883716be837",
+    "line": 8,
+    "record_key": "Codex-Named Unit (deity_goblins_of_pi_goog_deities_lst_8)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "goblins_of_golarion:goog_deities.lst:8"
+  }
+}

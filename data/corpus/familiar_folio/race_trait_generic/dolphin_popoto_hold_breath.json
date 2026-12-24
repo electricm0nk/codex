@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:41:53Z",
+  "data": {
+    "key": "Dolphin (Popoto) ~ Hold Breath",
+    "name": "Hold Breath",
+    "description": "A popoto can hold its breath for %1 minutes before it risks drowning.|CONSCORE*6",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dolphin (Popoto) ~ Hold Breath"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PopotoDolphinRacialTrait.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A popoto can hold its breath for %1 minutes before it risks drowning.|CONSCORE*6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_race.lst",
+    "sha256": "e206fde0c44e6b16bf24a9d7239a88e592d65fa3b2de3aeb8c29898cafb6dae8",
+    "line": 34,
+    "record_key": "Dolphin (Popoto) ~ Hold Breath"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

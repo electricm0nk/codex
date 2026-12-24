@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:43:58Z",
+  "data": {
+    "key": "Plague Subdomain (Evil)",
+    "name": "Plague Subdomain (Evil)",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Plague Subdomain (Evil)],[PREVARLT:EvilDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Touch of Evil|!PREABILITY:1,CATEGORY=Internal,DisableDomainLVL1 (Evil)|PREVARGTEQ:DomainEvilAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Touch of Virulence|PREVARGTEQ:DomainEvilAbilityTriggerLVL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Domain Base ~ Evil"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Plague Subdomain (Evil)=1|Ray of Sickening|Plague Subdomain (Evil)=2|Align Weapon (Evil Only)|Plague Subdomain (Evil)=3|Contagion|Plague Subdomain (Evil)=4|Unholy Blight|Plague Subdomain (Evil)=5|Dispel Good|Plague Subdomain (Evil)=6|Plague Storm|Plague Subdomain (Evil)=7|Blasphemy|Plague Subdomain (Evil)=8|Horrid Wilting|Plague Subdomain (Evil)=9|Summon Monster IX (Evil Spell Only)"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Evil"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_domains.lst",
+    "sha256": "b85fd0b04a8048bb0b2f119edc5f3f345cdd6a1cb3ec46e3c09f417d84847ec1",
+    "line": 22,
+    "record_key": "Plague Subdomain (Evil)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

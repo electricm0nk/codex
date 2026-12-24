@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:11:04Z",
+  "data": {
+    "key": "Trait ~ Beastkin",
+    "name": "Beastkin",
+    "description": "Select one specific type of animal (such as wolves or apes). You were raised from infancy by an animal or pack of animals of that type. You gain a +1 trait bonus on Survival checks and can use speak with animals as a spell- like ability at will to communicate with the type of animal that raised you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Beastkin"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.SocialTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.SocialTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Beastkin]"
+      },
+      {
+        "key": "DESC",
+        "value": "Select one specific type of animal (such as wolves or apes). You were raised from infancy by an animal or pack of animals of that type. You gain a +1 trait bonus on Survival checks and can use speak with animals as a spell- like ability at will to communicate with the type of animal that raised you."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Survival|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities.lst",
+    "sha256": "160447b2744181718fe57492951c183674e86ccc513809ccae614337572574dd",
+    "line": 12,
+    "record_key": "Trait ~ Beastkin"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

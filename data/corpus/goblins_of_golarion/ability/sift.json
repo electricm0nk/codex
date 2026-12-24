@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:42:40Z",
+  "data": {
+    "key": "Flotsam Subdomain ~ Sift",
+    "name": "Sift",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Flotsam Subdomain ~ Sift"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.DomainPower"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SiftObjectValue|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SiftObjectValue|50*DomainWaterLVL|PREPCLEVEL:MAX=19"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SiftObjectValue|5000|PREPCLEVEL:MIN=20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/goblins_of_golarion/goog_abilities.lst",
+    "sha256": "6492405f24af055af4f1e69f700d0d460cd9b06d18f740cd68d5beca25c801f8",
+    "line": 13,
+    "record_key": "Flotsam Subdomain ~ Sift"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

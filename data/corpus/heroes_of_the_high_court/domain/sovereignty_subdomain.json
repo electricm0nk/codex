@@ -1,0 +1,51 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:42:50Z",
+  "data": {
+    "key": "Sovereignty Subdomain",
+    "name": "Sovereignty Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Sovereignty Subdomain],[PREVARLT:LawDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Domain Base ~ Law"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Touch of Law|!PREABILITY:1,CATEGORY=Internal,DisableDomainLVL1 (Law)|PREVARGTEQ:DomainLawAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Demand Subjugation|PREVARGTEQ:DomainLawAbilityTriggerLVL,8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Sovereignty Subdomain=1|Protection from Chaos|Sovereignty Subdomain=2|Castigate|Sovereignty Subdomain=3|Magic Circle against Chaos|Sovereignty Subdomain=4|Order's Wrath|Sovereignty Subdomain=5|Castigate (Mass)|Sovereignty Subdomain=6|Hold Monster|Sovereignty Subdomain=7|Dictum|Sovereignty Subdomain=8|Shield of Law|Sovereignty Subdomain=9|Overwhelming Presence"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_domains.lst",
+    "sha256": "47d2a1ff780511fcf100494a6f6e42409a52501aa9c9b1dd627fd337ef6e2837",
+    "line": 4,
+    "record_key": "Sovereignty Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

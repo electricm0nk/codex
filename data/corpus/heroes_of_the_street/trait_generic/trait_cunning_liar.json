@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:10:42Z",
+  "data": {
+    "key": "Trait ~ Cunning Liar",
+    "name": "Cunning Liar (Any City)",
+    "description": "You can use your Intelligence or Wisdom modifier in place of your Charisma modifier on Bluff checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Cunning Liar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Cunning Liar]"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use your Intelligence or Wisdom modifier in place of your Charisma modifier on Bluff checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff|(max(INT,WIS))-CHA|PREMULT:1,[PREVARGT:INT,CHA],[PREVARGT:WIS,CHA]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities.lst",
+    "sha256": "ee576ae8538f6486b8b6a4aaf0d2c514351eedf5a25331fd374a856bdbda6084",
+    "line": 17,
+    "record_key": "Trait ~ Cunning Liar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

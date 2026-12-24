@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:43:58Z",
+  "data": {
+    "key": "Espionage Subdomain (Trickery)",
+    "name": "Espionage Subdomain (Trickery)",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Espionage Subdomain (Trickery)],[PREVARLT:TrickeryDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Deep Cover|!PREABILITY:1,CATEGORY=Internal,DisableDomainLVL1 (Trickery)|PREVARGTEQ:DomainTrickeryAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Master's Illusion|PREVARGTEQ:DomainTrickeryAbilityTriggerLVL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Domain Base ~ Trickery"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Espionage Subdomain (Trickery)=1|Disguise Self|Espionage Subdomain (Trickery)=2|Anonymous Interaction|Espionage Subdomain (Trickery)=3|Nondetection|Espionage Subdomain (Trickery)=4|Zone of Silence|Espionage Subdomain (Trickery)=5|False Vision|Espionage Subdomain (Trickery)=6|Mislead|Espionage Subdomain (Trickery)=7|Screen|Espionage Subdomain (Trickery)=8|Mind Blank|Espionage Subdomain (Trickery)=9|Time Stop"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Trickery"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_domains.lst",
+    "sha256": "b85fd0b04a8048bb0b2f119edc5f3f345cdd6a1cb3ec46e3c09f417d84847ec1",
+    "line": 16,
+    "record_key": "Espionage Subdomain (Trickery)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
