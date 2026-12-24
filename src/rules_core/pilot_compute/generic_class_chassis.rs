@@ -400,7 +400,7 @@ mod tests {
         // Re-derive: `generic_class_records().len()`.
         assert_eq!(
             generic_class_records().len(),
-            127,
+            156,
             "the converted chassis population over CLASS_FAMILY_BOOKS"
         );
         let mut resolved = 0usize;

@@ -1055,7 +1055,7 @@ mod tests {
         // + STC-50 batch 2 (J2) gap rows: 10,193.
         // + batch 3 (J3) gap rows: 10,369.
         // + batch 4 (J4) gap rows: 10,556 (this test's failing run).
-        assert_eq!(rows.len(), 10_556);
+        assert_eq!(rows.len(), 11_603);
 
         // CRB first, then the documented chain order -- the property the
         // "CRB behaviour unchanged" guarantee rests on.
