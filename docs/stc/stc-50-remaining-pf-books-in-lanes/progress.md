@@ -41,12 +41,18 @@ Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
 - 2026-12-23 J2, J3, J4 prepared on their own branches on top of the first J1 head: `stc50/batch-2-prep` `3db600fead` (7 of 9 books), `stc50/batch-3-prep` `a019581dbe` (8 of 10), `stc50/batch-4-prep` `cecdb2acac` (9 of 10). Left out, each a todo entry in its receipt: `andoran_spirit_of_liberty` (class differs from a later printing), `dungeons_of_golarion`, `bastards_of_golarion`, `cheliax_empire_of_devils` (book id holds a blacklisted term), `blood_of_the_ancients` (zero records). Decision (lead): the prepare steps are chained; the pull requests stay one at a time (D-4).
 - 2026-12-23 15:50 J2 land started: batch 2 moves onto `bd00293914` as branch `stc50/batch-2`. Decision (lead): no more prepare steps on the old head; each later batch lands on the one before it.
 - 2026-12-23 16:40 run 3 started after the operator's direction (D-15): 7 tool fixes and 9 triage agents.
+- 2026-12-23 17:20 run 3 ended: 7 tool fixes on branches `stc50/fix-<name>`; 4 of the 7 did not compile for lack of a local cargo slot. Triage of batches 5 to 13 in the lead's scratch folder (not in the repo).
+- 2026-12-23 18:40 #461 round 3 red: 3 pins (prestige-alone count, converter record count, frontend class roster). Fix round 3 pushed: `3f9a9c64a4`.
+- 2026-12-23 19:30 tools integrated: `stc50/tools` `7c49a22397` holds the 7 fixes and the join recipe (`workflow-instruction.md` section 5 on that branch). Cargo runs went to the test broker (D-17).
+- 2026-12-23 20:05 book prep for batches 5 to 13 and the 4 books left out before: 93 of 94 ready on `stc50/prep-b0` and `stc50/prep-b5` to `stc50/prep-b13`. Left out: `blood_of_the_ancients` (zero records). No cargo ran in this step.
+- 2026-12-23 20:10 big join started on `stc50/big-join` (93 books, generators, no pins yet). Landing of batches 2 to 4 runs on `stc50/batch-2-4` (D-16).
+- 2026-12-23 23:10 #461 merged into `develop` with `scripts/merge_pr.sh 461`: merge commit `4d8403e04d`. CODEX-209 Done. Build run 51506729131 (`publish-tester-release.yml`) started.
 
 ## Batches
 
 | Batch | Lanes Done | PR | Check | Merged | Alpha |
 |---|---|---|---|---|---|
-| 1 | 9 of 9 and 2 pilot books | #461 | round 1 red (package name guard), round 2 red (root and desktop tests), round 3 running on `bd00293914` | | |
+| 1 | 9 of 9 and 2 pilot books | #461 | round 1 red (package name guard), round 2 red (root and desktop tests), round 3 red (3 pins), round 4 green on `3f9a9c64a4` (`gh pr checks 461`: 13 of 13 pass) | 2026-12-23 23:10, merge commit `4d8403e04d` | build run 51506729131 running |
 
 ## Open blockers
 
