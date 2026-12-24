@@ -47,12 +47,17 @@ Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
 - 2026-12-23 20:05 book prep for batches 5 to 13 and the 4 books left out before: 93 of 94 ready on `stc50/prep-b0` and `stc50/prep-b5` to `stc50/prep-b13`. Left out: `blood_of_the_ancients` (zero records). No cargo ran in this step.
 - 2026-12-23 20:10 big join started on `stc50/big-join` (93 books, generators, no pins yet). Landing of batches 2 to 4 runs on `stc50/batch-2-4` (D-16).
 - 2026-12-23 23:10 #461 merged into `develop` with `scripts/merge_pr.sh 461`: merge commit `4d8403e04d`. CODEX-209 Done. Build run 51506729131 (`publish-tester-release.yml`) started.
+- 2026-12-24 00:10 batches 2 to 4 landed on `stc50/batch-2-4` (24 books, receipt `artifacts/joins/land-2-4.md` on that branch); `develop` merged in; pull request #462 opened (D-16).
+- 2026-12-24 00:20 big join ended: 93 of 93 books on `stc50/big-join`, no pins yet. Run 4 started: batches 2 to 4 merge into it, pins once, stages.
+- 2026-12-24 03:35 #462 round 1 red: 2 root tests (bloodline count 36 to 38, one comment word) and 2 desktop tests (region of origin count, class facts file). Fix round 1 runs.
+- 2026-12-24 03:40 build after #461 green: `alpha-v0.50.201-4d8403e0`.
 
 ## Batches
 
 | Batch | Lanes Done | PR | Check | Merged | Alpha |
 |---|---|---|---|---|---|
-| 1 | 9 of 9 and 2 pilot books | #461 | round 1 red (package name guard), round 2 red (root and desktop tests), round 3 red (3 pins), round 4 green on `3f9a9c64a4` (`gh pr checks 461`: 13 of 13 pass) | 2026-12-23 23:10, merge commit `4d8403e04d` | build run 51506729131 running |
+| 1 | 9 of 9 and 2 pilot books | #461 | round 1 red (package name guard), round 2 red (root and desktop tests), round 3 red (3 pins), round 4 green on `3f9a9c64a4` (`gh pr checks 461`: 13 of 13 pass) | 2026-12-23 23:10, merge commit `4d8403e04d` | `alpha-v0.50.201-4d8403e0` (build run 51506729131 green: `gh run view 51506729131`) |
+| 2 to 4 | 24 books (7, 8, 9) | #462 | round 1 red (2 root tests, 2 desktop tests); fix round 1 runs | | |
 
 ## Open blockers
 
