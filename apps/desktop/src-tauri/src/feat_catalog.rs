@@ -909,17 +909,17 @@ mod tests {
         // appears (0 records; see `ultimate_combat::feat_tables`'s own
         // doc comment). UC + UM both carry a bare `Critical` facet
         // (1 + 3 = 4).
-        assert_eq!(counts("Grit"), 11); // + 4 batch 4 gap rows (J4)
+        assert_eq!(counts("Grit"), 13); // + 4 batch 4 gap rows (J4)
         assert_eq!(counts("CalledShot"), 2);
-        assert_eq!(counts("Critical"), 4);
+        assert_eq!(counts("Critical"), 5);
         // + 1 with martial_arts_handbook's gap rows (Style Shifter Wildcard, category Style).
-        assert_eq!(counts("Style"), 2);
+        assert_eq!(counts("Style"), 3);
         // UM's own new categories -- Bard `Masterpiece` performance feats
         // and Wizard `Discovery`-as-feat records. No other book carries
         // either facet.
         // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): melee_tactics_toolbox 1.
-        assert_eq!(counts("Masterpiece"), 26); // + 1 STC-50 batch 1 gap row, + 7 batch 3 (J3), + 2 batch 4 (J4)
-        assert_eq!(counts("Discovery"), 16); // + 5 batch 4 gap rows (J4)
+        assert_eq!(counts("Masterpiece"), 43); // + 1 STC-50 batch 1 gap row, + 7 batch 3 (J3), + 2 batch 4 (J4)
+        assert_eq!(counts("Discovery"), 25); // + 5 batch 4 gap rows (J4)
         // UPsi's own new categories -- `Psionic` (this book's dominant
         // facet) and `Metapsionic` (its metamagic equivalent). No other
         // book carries either facet.
@@ -965,7 +965,7 @@ mod tests {
         assert_eq!(counts("SaurianShamanBonus"), 1);
         assert_eq!(counts("SharkShamanBonus"), 1);
         assert_eq!(counts("Special"), 2); // + 1 batch 3 gap row (J3)
-        assert_eq!(counts("SpecialQuality"), 4);
+        assert_eq!(counts("SpecialQuality"), 9);
         assert_eq!(counts("Supernatural"), 6);
         assert_eq!(counts("Umbral Scion Spell"), 3);
         // heroes_of_golarion's two `TYPE:Stare` feats (`jq -r '.. | .category? // empty'
@@ -973,7 +973,7 @@ mod tests {
         assert_eq!(counts("Stare"), 2);
         // blood_of_the_beast's four `TYPE:Meditation` feats (`jq -r '.rows[].category'
         // data/rules_tables/feat_gap_tables/BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS.json | sort | uniq -c`).
-        assert_eq!(counts("Meditation"), 4);
+        assert_eq!(counts("Meditation"), 9);
         // Two categories new with the batch 3 gap rows (J3): armor_masters_handbook's armor mastery feats and one
         // elven magic feat (the gap tables' categories).
         assert_eq!(counts("ArmorMastery"), 11);

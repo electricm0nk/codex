@@ -151,13 +151,15 @@ fn market_counts() {
     // STC-50 batch 2 (J2): Magic 4094 -> 4226, Gear 2276 -> 2382 (this test's own print).
     // Batch 3 (J3): Magic 4226 -> 4296, Gear 2382 -> 2429, Armor 75 -> 78, Shields 35 -> 36 (this test's own print).
     // Batch 4 (J4): Magic 4296 -> 4380, Gear 2429 -> 2497, Weapons 653 -> 660 (this test's own print).
-    assert_eq!(shown["Magic"], 4380);
+    // The land (batches 1 to 13): Magic 4380 -> 4900, Gear 2497 -> 2787, Weapons 660 -> 744, Armor 78 -> 81,
+    // Shields 36 -> 37 (this test's own print).
+    assert_eq!(shown["Magic"], 4900);
     // adventurers_armory's equipment: Gear +90, Weapons +24, Armor +2 (1740, 529, 68 before).
     // technology_guide's 238 items: Gear +200, Weapons +32, Armor +5, Shields +1 (1830, 553, 70, 34 before).
-    assert_eq!(shown["Gear"], 2497);
-    assert_eq!(shown["Weapons"], 660); // + 56 with STC-50 batch 2 (J2, this test's own print), + 7 batch 4 (J4)
-    assert_eq!(shown["Armor"], 78);
-    assert_eq!(shown["Shields"], 36);
+    assert_eq!(shown["Gear"], 2787);
+    assert_eq!(shown["Weapons"], 744); // + 56 with STC-50 batch 2 (J2, this test's own print), + 7 batch 4 (J4)
+    assert_eq!(shown["Armor"], 81);
+    assert_eq!(shown["Shields"], 37);
 
     let out = repo_root().join("tests/fixtures/market/market-counts.json");
     std::fs::create_dir_all(out.parent().unwrap()).unwrap();
