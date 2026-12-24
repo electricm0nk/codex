@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:47Z",
+  "data": {
+    "key": "Trait ~ Fed-Up Citizen",
+    "name": "Fed-Up Citizen",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Fed-Up Citizen"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Fed-Up Citizen],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disguise|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Disguise"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+1 trait bonus vs. mind-affecting"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/hells_rebels/players_guide/hrpg_abilities.lst",
+    "sha256": "a36a42d37325d7bf422d14361c088c0c575739aacd8b982dc3b871b400955dc9",
+    "line": 9,
+    "record_key": "Trait ~ Fed-Up Citizen"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:19Z",
+  "data": {
+    "key": "Framed (Family Honor)",
+    "name": "Framed (Family Honor)",
+    "description": "A family member, perhaps a father or brother, was accused of murder. A supposed eyewitness account from a local fisherman seemed to be enough to seal the case, but the accused had enough alibis that sentencing wasn't immediate. You managed to trick the fisherman into revealing the truth with your skilled tongue and discovered he was intimidated into providing false witness and forced into planting the murder weapon by the actual murderer--a local crimelord named Gaedren Lamm. Lamm's thugs killed the fisherman before he could recant his testimony. Although this removed the key witness and resulted in the accused being set free, the stigma was enough to badly damage his reputation. If you can find Gaedren, you're sure you can find evidence that ties him to the murder and can clear the accused's name. You gain a +2 trait bonus on Bluff checks, and Bluff is always considered a class skill for you.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Framed (Family Honor)],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "A family member, perhaps a father or brother, was accused of murder. A supposed eyewitness account from a local fisherman seemed to be enough to seal the case, but the accused had enough alibis that sentencing wasn't immediate. You managed to trick the fisherman into revealing the truth with your skilled tongue and discovered he was intimidated into providing false witness and forced into planting the murder weapon by the actual murderer--a local crimelord named Gaedren Lamm. Lamm's thugs killed the fisherman before he could recant his testimony. Although this removed the key witness and resulted in the accused being set free, the stigma was enough to badly damage his reputation. If you can find Gaedren, you're sure you can find evidence that ties him to the murder and can clear the accused's name. You gain a +2 trait bonus on Bluff checks, and Bluff is always considered a class skill for you."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff|2|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Bluff"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_abilities.lst",
+    "sha256": "e1fa7ab137cd46ad23a5dafcf00e5fdda71f1b777783563cfee2b64cd3be29fc",
+    "line": 11,
+    "record_key": "Framed (Family Honor)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

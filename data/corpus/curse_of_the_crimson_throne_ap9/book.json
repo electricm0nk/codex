@@ -1,0 +1,88 @@
+{
+  "campaign": "Curse of the Crimson Throne, Chapter 3 - Escape from Old Korvosa (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "curse_of_the_crimson_throne_ap9",
+  "kinds": {
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "curse_of_the_crimson_throne_ap9:equipment:bichhwa",
+          "curse_of_the_crimson_throne_ap9:equipment:pata",
+          "curse_of_the_crimson_throne_ap9:equipment:third_eye"
+        ]
+      },
+      "files": [
+        "ap9_equip_arms_armor.lst",
+        "ap9_equip_magic_items.lst"
+      ],
+      "held": 0,
+      "pcgen": 3
+    },
+    "monster": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "curse_of_the_crimson_throne_ap9:monster:rajput_ambari",
+          "curse_of_the_crimson_throne_ap9:monster:sikari_macaque_swarm"
+        ]
+      },
+      "files": [
+        "ap9_races.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    },
+    "monster_ability": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "curse_of_the_crimson_throne_ap9:monster_ability:diseased",
+          "curse_of_the_crimson_throne_ap9:monster_ability:sikari_rage",
+          "curse_of_the_crimson_throne_ap9:monster_ability:undead_servitor",
+          "curse_of_the_crimson_throne_ap9:monster_ability:war_stomp"
+        ]
+      },
+      "files": [
+        "ap9_abilities_race.lst"
+      ],
+      "held": 0,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 8,
+    "isogl": true,
+    "records_processed": 0,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap9",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap9 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap9 (after the join's generators), then check",
+      "what": "equipment: 3 unit(s) not made in the lane",
+      "where": "data/corpus/curse_of_the_crimson_throne_ap9/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap9 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap9 (after the join's generators), then check",
+      "what": "monster: 2 unit(s) not made in the lane",
+      "where": "data/corpus/curse_of_the_crimson_throne_ap9/monster/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap9 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap9 (after the join's generators), then check",
+      "what": "monster_ability: 4 unit(s) not made in the lane",
+      "where": "data/corpus/curse_of_the_crimson_throne_ap9/monster_ability/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap9\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap9/*.pcc"
+    }
+  ]
+}

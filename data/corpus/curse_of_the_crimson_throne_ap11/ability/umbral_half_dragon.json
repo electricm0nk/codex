@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:04:52Z",
+  "data": {
+    "key": "Umbral Half-Dragon",
+    "name": "Umbral Half-Dragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "HalfDragonType"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Umbral Half-Dragon"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Breath Weapon ~ Cone of Negative Energy|Immunity to Negative Energy|Immunity to Strength Drain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDice|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDice|1|PREVAREQ:HD,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDamageDie|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponCone|30"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.170"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11/ap11_abilities.lst",
+    "sha256": "0b357e3f029057480889535a758b8b5163bb54e7e8ffab7a49e57ed54c2e4312",
+    "line": 28,
+    "record_key": "Umbral Half-Dragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

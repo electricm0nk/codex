@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:46Z",
+  "data": {
+    "key": "Rebellion Rank 09",
+    "name": "Rebellion Rank 09",
+    "description": "Title: At rank 4, then again at ranks 9, 14, and 19, the PCs earn a title as befits their growing power in the rebellion. While the title itself is largely just an honorific, it also coincides with the acquisition of a bonus feat or other benefit each PC has earned through a combination of training with rebellion members and self-confidence gained from the rebellion's growing strength. With the title of Sentinel at rank 9, each PC gains one of the following as a bonus feat: Great Fortitude, Iron Will, or Lightning Reflexes.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Boon_Rebellion Rank 09"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "GM_Award.SpecialQuality"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rebellion Rank 02"
+      },
+      {
+        "key": "DESC",
+        "value": "Title: At rank 4, then again at ranks 9, 14, and 19, the PCs earn a title as befits their growing power in the rebellion. While the title itself is largely just an honorific, it also coincides with the acquisition of a bonus feat or other benefit each PC has earned through a combination of training with rebellion members and self-confidence gained from the rebellion's growing strength. With the title of Sentinel at rank 9, each PC gains one of the following as a bonus feat: Great Fortitude, Iron Will, or Lightning Reflexes."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "ABILITYSELECTION|Feat|Great Fortitude|Iron Will|Lightning Reflexes"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|%LIST"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/hells_rebels/players_guide/hrpg_abilities.lst",
+    "sha256": "a36a42d37325d7bf422d14361c088c0c575739aacd8b982dc3b871b400955dc9",
+    "line": 33,
+    "record_key": "Rebellion Rank 09"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

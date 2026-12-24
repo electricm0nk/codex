@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:19Z",
+  "data": {
+    "key": "Drug Addict (Personal Addiction)",
+    "name": "Drug Addict (Personal Addiction)",
+    "description": "You were once addicted to shiver, a drug distilled from the venom of dream spiders. The drug induces sleep filled with vivid dreams, during which the user's body often shakes and shivers, giving the substance its street name. Shiver is particularly dangerous for the desperate, for its promises of dreams and oblivion are often viewed as the only alternative apart from suicide for escaping a dreary life. You've always thought of shiver as a problem of the lower class, but then you a crimelord named Gaedren got you addicted, and you overdosed on the stuff. You blame Gaedren for your brush with death and hate how his drugs are causing similar problems among other youths. Unfortunately, the guards seem to be more focused on the bigger dealers. They don't have time to devote many resources to what they've called, \"a bit player in a beggar's problem.\" It would seem that if his operation is to be stopped, it falls to you. Fortunately, your body recovers quickly from toxins, and you have a +1 trait bonus on Fortitude saving throws.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Drug Addict (Personal Addiction)],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You were once addicted to shiver, a drug distilled from the venom of dream spiders. The drug induces sleep filled with vivid dreams, during which the user's body often shakes and shivers, giving the substance its street name. Shiver is particularly dangerous for the desperate, for its promises of dreams and oblivion are often viewed as the only alternative apart from suicide for escaping a dreary life. You've always thought of shiver as a problem of the lower class, but then you a crimelord named Gaedren got you addicted, and you overdosed on the stuff. You blame Gaedren for your brush with death and hate how his drugs are causing similar problems among other youths. Unfortunately, the guards seem to be more focused on the bigger dealers. They don't have time to devote many resources to what they've called, \"a bit player in a beggar's problem.\" It would seem that if his operation is to be stopped, it falls to you. Fortunately, your body recovers quickly from toxins, and you have a +1 trait bonus on Fortitude saving throws."
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_abilities.lst",
+    "sha256": "e1fa7ab137cd46ad23a5dafcf00e5fdda71f1b777783563cfee2b64cd3be29fc",
+    "line": 9,
+    "record_key": "Drug Addict (Personal Addiction)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

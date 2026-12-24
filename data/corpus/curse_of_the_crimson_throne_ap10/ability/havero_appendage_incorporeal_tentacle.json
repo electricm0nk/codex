@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:04:23Z",
+  "data": {
+    "key": "Havero Appendage ~ Incorporeal Tentacle",
+    "name": "Havero Appendage ~ Incorporeal Tentacle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Incorporeal Tentacle"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HaveroAppendages.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "SAB",
+        "value": "Incorporeal Tentacle|PREVAREQ:HaveroIncorporealTentacle,1"
+      },
+      {
+        "key": "SAB",
+        "value": "Incorporeal Tentacles (% attacks)|HaveroIncorporealTentacle|PREVARGT:HaveroIncorporealTentacle,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HaveroIncorporealTentacle|0"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HaveroIncorporealTentacle|1"
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Incorporeal Touch,Weapon.Natural.Weapon Group Natural.Melee,*1,2d6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_abilities.lst",
+    "sha256": "f8e57df92858e31671b079d0b2a67929feba18e9503d28a4e85d4f9b22bffe08",
+    "line": 37,
+    "record_key": "Havero Appendage ~ Incorporeal Tentacle"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

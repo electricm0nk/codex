@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:04:23Z",
+  "data": {
+    "key": "Havero Appendage ~ Vorpal Tentacle",
+    "name": "Havero Appendage ~ Vorpal Tentacle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Vorpal Tentacle"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HaveroAppendages.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "SAB",
+        "value": "Vorpal Tentacle|PREVAREQ:HaveroVorpalTentacle,1"
+      },
+      {
+        "key": "SAB",
+        "value": "Vorpal Tentacles (% attacks)|HaveroVorpalTentacle|PREVARGT:HaveroVorpalTentacle,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HaveroVorpalTentacle|0"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HaveroVorpalTentacle|1"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Pincer,Weapon.Natural.Weapon Group Natural.Melee.Slashing,*1,4d6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_abilities.lst",
+    "sha256": "f8e57df92858e31671b079d0b2a67929feba18e9503d28a4e85d4f9b22bffe08",
+    "line": 38,
+    "record_key": "Havero Appendage ~ Vorpal Tentacle"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

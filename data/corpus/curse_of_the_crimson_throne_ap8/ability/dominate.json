@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Nosferatu Dominate",
+    "name": "Dominate",
+    "description": "A nosferatu can crush a humanoid opponent's will as a standard action. Anyone the nosferatu targets must succeed at a Will save or fall instantly under the nosferatu's influence, as though by a dominate person spell (caster level 12th). This ability has a range of 30 feet. At the GM's discretion, some nosferatu (such as a very old one or with an unusually strong bloodline) might be able to affect different creature types with this power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nosferatu Dominate"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.AttackOption"
+      },
+      {
+        "key": "DESC",
+        "value": "A nosferatu can crush a humanoid opponent's will as a standard action. Anyone the nosferatu targets must succeed at a Will save or fall instantly under the nosferatu's influence, as though by a dominate person spell (caster level 12th). This ability has a range of 30 feet. At the GM's discretion, some nosferatu (such as a very old one or with an unusually strong bloodline) might be able to affect different creature types with this power."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.269"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8/ap8_abilities.lst",
+    "sha256": "3f7714ecbf5d5b4bca8c8ab9a84904c6c9d7209a5c7d25592455aa46fe514123",
+    "line": 18,
+    "record_key": "Nosferatu Dominate"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
