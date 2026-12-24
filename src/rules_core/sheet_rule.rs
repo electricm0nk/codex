@@ -1113,8 +1113,8 @@ pub struct SheetRulePackage {
     by_kind_slug: BTreeMap<String, BTreeMap<String, Vec<RuleId>>>,
     /// `granter rule id -> rules it grants` (`Granter::Rule`).
     grants_from_rule: BTreeMap<RuleId, Vec<RuleId>>,
-    /// Rules with a fact-based granter (`Class`, `Race`, `Deity`, `Choice`).
-    fact_granted: Vec<RuleId>,
+    /// Rules with a fact-based granter (`Class`, `Race`, `Deity`, `Choice`), by the fact that grants them.
+    fact_granted: FactGranted,
     /// `"<lst path>:<line>"` (one [`Provenance::closure_rows`] entry) -> the rules that read
     /// that row. The join a live caller holding a `data/corpus/**/*.json` record needs to find
     /// that record's converted rules: a corpus record states its own `source.path` /
@@ -1139,6 +1139,8 @@ pub struct SheetRulePackage {
     /// by [`renamed_id_key`] -> the slug it carries now (`_id_aliases.json`). An old id or slug a
     /// saved character holds reads the record through it.
     renamed: BTreeMap<u64, String>,
+    /// Every `class_feature` slug with its join words, in slug order, made once (`sheet_line_join`).
+    pub(crate) class_feature_words: std::sync::OnceLock<Vec<(String, Vec<String>)>>,
 }
 
 /// Each converted book's `.pcc` `SOURCEDATE:` (`YYYY-MM`), read as the converter's
@@ -1446,12 +1448,13 @@ impl SheetRulePackage {
             vars: BTreeMap::new(),
             by_kind_slug: BTreeMap::new(),
             grants_from_rule: BTreeMap::new(),
-            fact_granted: Vec::new(),
+            fact_granted: FactGranted::default(),
             by_closure_row: BTreeMap::new(),
             taken_on_class: BTreeMap::new(),
             always_held: BTreeSet::new(),
             system,
             renamed: BTreeMap::new(),
+            class_feature_words: std::sync::OnceLock::new(),
         }
     }
 
@@ -1472,7 +1475,8 @@ impl SheetRulePackage {
     pub fn finish(&mut self) {
         self.by_kind_slug.clear();
         self.grants_from_rule.clear();
-        self.fact_granted.clear();
+        self.fact_granted = FactGranted::default();
+        self.class_feature_words = std::sync::OnceLock::new();
         self.by_closure_row.clear();
         self.taken_on_class.clear();
         self.always_held.clear();
@@ -1502,21 +1506,12 @@ impl SheetRulePackage {
                     .or_default()
                     .push(id.clone());
             }
-            let mut fact_based = false;
             for grant in &rule.granted_by {
-                match &grant.by {
-                    Granter::Rule(granter) => {
-                        self.grants_from_rule.entry(granter.clone()).or_default().push(id.clone())
-                    }
-                    Granter::ClassSpellList { .. } => {}
-                    Granter::Class { .. } | Granter::Race(_) | Granter::Deity(_) | Granter::Choice(_) => {
-                        fact_based = true
-                    }
+                if let Granter::Rule(granter) = &grant.by {
+                    self.grants_from_rule.entry(granter.clone()).or_default().push(id.clone())
                 }
             }
-            if fact_based {
-                self.fact_granted.push(id.clone());
-            }
+            self.fact_granted.file(id, rule);
         }
     }
 
@@ -2920,6 +2915,58 @@ pub fn evaluate_expr_from_facts(e: &Expr, facts: &CharacterFacts) -> Rat {
 /// grants and nothing seeds -- a template no race or choice applied, a monster ability no
 /// monster holds -- is never held: `applies` says whether THIS character may hold it, not that
 /// it does.
+/// The rules a fact grants (`Class`, `Race`, `Deity`, `Choice`), filed under that fact, so the held-set fixpoint
+/// reads only the ones the character's facts can satisfy instead of every one in the package (a scan of all of
+/// them, once per round per held set, was most of a character's compute time).
+#[derive(Debug, Default)]
+struct FactGranted {
+    by_class: BTreeMap<ClassId, Vec<RuleId>>,
+    /// Keyed by the race's slug, as [`CharacterFacts::race`] names it.
+    by_race: BTreeMap<String, Vec<RuleId>>,
+    by_deity: BTreeMap<RuleId, Vec<RuleId>>,
+    by_choice: BTreeMap<ChoiceId, Vec<RuleId>>,
+    /// Read for every character: a class grant at level 0 (met with no level in the class), and a rule that
+    /// also has a rule granter (`HeldSet::holds` reads counts-as, which the `grants_from_rule` walk does not).
+    always: Vec<RuleId>,
+}
+
+impl FactGranted {
+    fn file(&mut self, id: &RuleId, rule: &SheetRule) {
+        let fact_based = |by: &Granter| matches!(by, Granter::Class { .. } | Granter::Race(_) | Granter::Deity(_) | Granter::Choice(_));
+        if !rule.granted_by.iter().any(|grant| fact_based(&grant.by)) {
+            return;
+        }
+        if rule.granted_by.iter().any(|grant| matches!(grant.by, Granter::Rule(_) | Granter::Class { at_level: 0, .. })) {
+            self.always.push(id.clone());
+            return;
+        }
+        for grant in &rule.granted_by {
+            let bucket = match &grant.by {
+                Granter::Class { id: class, .. } => self.by_class.entry(class.clone()),
+                Granter::Race(race) => self.by_race.entry(slug(race)),
+                Granter::Deity(deity) => self.by_deity.entry(deity.clone()),
+                Granter::Choice(choice) => self.by_choice.entry(choice.clone()),
+                Granter::Rule(_) | Granter::ClassSpellList { .. } => continue,
+            }
+            .or_default();
+            if bucket.last() != Some(id) {
+                bucket.push(id.clone());
+            }
+        }
+    }
+
+    /// Every fact-granted rule one of whose granters `classes` and `facts` can satisfy (and maybe others).
+    fn candidates<'a>(&'a self, classes: &'a [(ClassId, i64)], facts: &'a CharacterFacts) -> impl Iterator<Item = &'a RuleId> + 'a {
+        let of = |ids: Option<&'a Vec<RuleId>>| ids.into_iter().flatten();
+        self.always
+            .iter()
+            .chain(classes.iter().flat_map(move |(class, _)| of(self.by_class.get(class))))
+            .chain(facts.race.iter().flat_map(move |race| of(self.by_race.get(race))))
+            .chain(facts.deity.iter().flat_map(move |deity| of(self.by_deity.get(deity))))
+            .chain(facts.choices.keys().flat_map(move |choice| of(self.by_choice.get(choice))))
+    }
+}
+
 pub fn held_set(package: &SheetRulePackage, seed: &HeldSeed, facts: &CharacterFacts) -> HeldSet {
     let held = held_set_skipping(package, seed, facts, &BTreeSet::new());
     let replaced = replaced_joins(package, seed, facts, &held);
@@ -3074,7 +3121,7 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
                 candidates.extend(granted.iter().cloned());
             }
         }
-        candidates.extend(package.fact_granted.iter().cloned());
+        candidates.extend(package.fact_granted.candidates(&seed_classes, facts).cloned());
         let mut additions: Vec<(RuleId, HeldRule)> = Vec::new();
         for id in candidates {
             if held.rules.contains_key(&id) {
@@ -4043,6 +4090,40 @@ mod evaluate_tests {
         let facts0 = CharacterFacts { level: 1, class_levels: vec![], ..Default::default() };
         let held0 = held_set(&package, &seed0, &facts0);
         assert!(!held0.holds("core_rulebook:class_feature:self_gated"));
+    }
+
+    /// The held-set fixpoint reads only the fact-granted rules the character's facts can satisfy: a
+    /// fighter is handed the fighter's rules and the always-read ones, never the 500 another class grants
+    /// (a scan of every fact-granted rule per round made the import of one file several times slower).
+    #[test]
+    fn the_fixpoint_reads_only_the_fact_granted_rules_the_characters_facts_can_meet() {
+        let mut package = SheetRulePackage::new();
+        let granted = |id: &str, by: Vec<Granter>| {
+            let mut rule = rule_with_value(SheetValue::Text);
+            rule.id = id.into();
+            rule.granted_by = by.into_iter().map(|by| Grant { by, when: Applies::Always }).collect();
+            rule
+        };
+        package.insert_rule(granted("core_rulebook:class_feature:fighter_one", vec![Granter::Class { id: "fighter".into(), at_level: 1 }]));
+        package.insert_rule(granted("core_rulebook:class_feature:fighter_five", vec![Granter::Class { id: "fighter".into(), at_level: 5 }]));
+        for n in 0..500 {
+            package.insert_rule(granted(&format!("core_rulebook:class_feature:wizard_{n}"), vec![Granter::Class { id: "wizard".into(), at_level: 1 }]));
+        }
+        package.insert_rule(granted("core_rulebook:race_trait:elf_one", vec![Granter::Race("Elf".into())]));
+        package.insert_rule(granted("core_rulebook:class_feature:by_rule_too", vec![Granter::Rule("core_rulebook:feat:x".into()), Granter::Deity("core_rulebook:deity:y".into())]));
+        package.finish();
+        let classes = vec![("fighter".to_string(), 3)];
+        let facts = CharacterFacts { level: 3, class_levels: classes.clone(), race: Some("human".into()), ..Default::default() };
+        let handed: BTreeSet<&str> = package.fact_granted.candidates(&classes, &facts).map(String::as_str).collect();
+        assert_eq!(
+            handed,
+            BTreeSet::from(["core_rulebook:class_feature:by_rule_too", "core_rulebook:class_feature:fighter_five", "core_rulebook:class_feature:fighter_one"])
+        );
+        let elf = CharacterFacts { race: Some("elf".into()), ..facts.clone() };
+        assert!(package.fact_granted.candidates(&classes, &elf).any(|id| id == "core_rulebook:race_trait:elf_one"));
+        let held = held_set(&package, &HeldSeed { classes: classes.clone(), ..Default::default() }, &facts);
+        assert!(held.holds("core_rulebook:class_feature:fighter_one") && !held.holds("core_rulebook:class_feature:fighter_five"));
+        assert!(!held.holds("core_rulebook:class_feature:wizard_0"));
     }
 
     /// An option gated "taken < 1" on a var ANOTHER rule declares, to which the option only
