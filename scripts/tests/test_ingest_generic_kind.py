@@ -259,5 +259,19 @@ class ExistingOnDiskSlugIsNeverOverwrittenTests(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+class TheWritersScreenAsTheShippingAuditDoes(unittest.TestCase):
+    """`declared_pi_shipping_audit` fails a record whose name or description holds a blacklist term inside a word
+    (`Varisian`, `Osirionologist`, `Ex-Iomedaean`); the trait, ability and race trait writers screen the same way,
+    so such a record ships renamed and redacted instead of failing the audit."""
+
+    def test_each_writer_catches_a_term_inside_a_word(self):
+        import ingest_ability
+        import ingest_race_trait_generic
+        for mod in (gen, ingest_ability, ingest_race_trait_generic):
+            for text in ("Varisian Immunity", "Osirionologist", "Ex-Iomedaean"):
+                self.assertTrue(mod.pi_term_hit(text), (mod.__name__, text))
+            self.assertIsNone(mod.pi_term_hit("Wild Stride"), mod.__name__)
+
+
 if __name__ == "__main__":
     unittest.main()

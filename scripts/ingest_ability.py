@@ -107,6 +107,9 @@ from pi_scrub import (  # noqa: E402
     scrub_name_pi_tokens,
 )
 
+# The name and description screen: the scan `declared_pi_shipping_audit` runs (a term inside a word, `Varisian`).
+pi_term_hit = blacklist_term_hit_including_concatenated
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INVENTORY_PATH = os.path.join(REPO_ROOT, "docs/work-inventory.json")
 SOFT_HYPHEN = "­"
@@ -363,12 +366,12 @@ def main() -> int:
         # cycle: `isg_abilities_faith.lst`'s "Exalted Boon ~ Asmodeus ~
         # Hellfire Blast" has name "Hellfire Blast", clean, but its key
         # names a blacklisted deity).
-        name_hit = normalized_term_hit(name) or normalized_term_hit(key)
+        name_hit = pi_term_hit(name) or pi_term_hit(key)
         name_is_pi = name_declared or bool(name_hit)
 
         description = desc_value(tokens)
         free_text = extract_free_text(raw_line)
-        desc_hit = normalized_term_hit(free_text) if free_text else None
+        desc_hit = pi_term_hit(free_text) if free_text else None
         pi_redacted = desc_declared or bool(desc_hit)
         stored_description = description
         if pi_redacted and description is not None:

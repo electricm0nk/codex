@@ -72,7 +72,7 @@ pub fn neutral_coordinate_id(kind: &str, book: &str, source_file: &str, source_l
 /// (`<x>_of_<term>`). A term of 6 or more letters is replaced wherever it stands, a shorter one only
 /// as a whole `_`-bounded word, the two ways the blacklist screen finds a term. Mirrors
 /// `scripts/codex_neutral_name.py::_without_terms`.
-fn without_terms(coord_id: &str) -> String {
+pub fn without_terms(coord_id: &str) -> String {
     let mut terms: Vec<String> = crate::rules_core::pi_screening::PI_BLACKLIST_TERMS.iter().map(|t| slug(t)).collect();
     terms.sort_by(|a, b| b.len().cmp(&a.len()).then_with(|| a.cmp(b))); // longest first, then by text
     terms.dedup();

@@ -211,6 +211,11 @@ fn ingested_at_now() -> String {
     String::from_utf8(output.stdout).expect("date output is valid UTF-8").trim().to_string()
 }
 
+/// `<book>:<kind>:<slug>`, the book by its neutral id (a blacklisted term in it is `pi`, as in a neutral name).
+fn record_key(book_id: &str, kind: &str, key: &str) -> String {
+    format!("{}:{kind}:{}", codex::rules_core::codex_neutral_name::without_terms(book_id), slugify(key))
+}
+
 fn slugify(raw: &str) -> String {
     let mut out = String::new();
     let mut last_was_sep = false;
@@ -1408,12 +1413,12 @@ fn gen_monster_book(spec: &MonsterBookSpec) {
     let current_monster_keys: std::collections::HashSet<String> = table
         .monsters
         .iter()
-        .map(|m| format!("{book_id}:monster:{}", slugify(m.key)))
+        .map(|m| record_key(book_id, "monster", m.key))
         .collect();
     let current_ability_keys: std::collections::HashSet<String> = table
         .monster_abilities
         .iter()
-        .map(|a| format!("{book_id}:monster_ability:{}", slugify(a.key)))
+        .map(|a| record_key(book_id, "monster_ability", a.key))
         .collect();
     for (sub, current_keys) in [
         ("monster", &current_monster_keys),
@@ -1512,7 +1517,7 @@ fn gen_monster_book(spec: &MonsterBookSpec) {
         });
         let line = verified_citation_line(races_file, block.source_line, block.name, false);
         let data = serde_json::json!({
-            "key": format!("{book_id}:monster:{}", slugify(block.key)),
+            "key": record_key(book_id, "monster", block.key),
             "corpus_key": block.key,
             "name": block.name,
             "size": block.size,
@@ -1523,7 +1528,7 @@ fn gen_monster_book(spec: &MonsterBookSpec) {
             "monster_class": block.monster_class,
             "source_page": block.source_page,
             "natural_attacks": block.natural_attacks.iter().map(|a| serde_json::json!({ "name": a.name, "damage_dice": a.damage_dice })).collect::<Vec<_>>(),
-            "ability_keys": block.ability_keys.iter().map(|k| format!("{book_id}:monster_ability:{}", slugify(k))).collect::<Vec<_>>(),
+            "ability_keys": block.ability_keys.iter().map(|k| record_key(book_id, "monster_ability", k)).collect::<Vec<_>>(),
             "external_ability_refs": block.external_ability_refs,
             // SD31-E6-F1-002: the same `{ability, amount}` shape the
             // companion generator already emits for `stat_adjustments`
@@ -1601,7 +1606,7 @@ fn gen_monster_book(spec: &MonsterBookSpec) {
         let (ability_license, ability_pi_field, ability_pi_marker, _) =
             pi_screening::classify_optional_field_declared("description", ability.description, false);
         let data = serde_json::json!({
-            "key": format!("{book_id}:monster_ability:{}", slugify(ability.key)),
+            "key": record_key(book_id, "monster_ability", ability.key),
             "corpus_key": ability.key,
             "name": ability.name,
             "facet": ability.facet.corpus_token(),
@@ -1610,7 +1615,7 @@ fn gen_monster_book(spec: &MonsterBookSpec) {
             "description": ability.description,
             "description_variables": ability.description_variables,
             "source_page": ability.source_page,
-            "owners": ability.owners.iter().map(|o| format!("{book_id}:monster:{}", slugify(o))).collect::<Vec<_>>(),
+            "owners": ability.owners.iter().map(|o| record_key(book_id, "monster", o)).collect::<Vec<_>>(),
             // `decisions.md §24b`-3: "a field marks it as carrying a
             // Codex-generated name". `§24b`-4: the divergence stops at the
             // coordinate -- never the original string, which is why there
@@ -3013,6 +3018,14 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
+    /// A monster record's `key` (and the `ability_keys` / `owners` that name it) is shipped data the declared-PI
+    /// audit scans: a book whose id holds a blacklisted term is named by its neutral id there.
+    #[test]
+    fn a_record_key_names_its_book_without_a_blacklisted_term() {
+        assert_eq!(super::record_key("dungeons_of_golarion", "monster", "Shriezyx"), "dungeons_of_pi:monster:shriezyx");
+        assert_eq!(super::record_key("bestiary_2", "monster_ability", "Urdefhan ~ Bite"), format!("bestiary_2:monster_ability:{}", super::slugify("Urdefhan ~ Bite")));
+    }
+
     use super::*;
 
     // A book a lane brought in has no spec row: its folder comes from its own book.json and its files from the
