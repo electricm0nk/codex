@@ -186,7 +186,8 @@ mod tests {
         // + the first book lane batch's prestige classes, Mystery Cultist 10, Bloatmage 10 and Balanced
         // Scale of Abadar 6 levels: 1828 + 26 = 1854.
         // + the fourth batch's Envoy of Balance, 10 levels: 1864.
-        assert_eq!(response.entries.len(), 1864);
+        // 1864 -> 2172, the assertion's own `left`: the big join's books' class rows.
+        assert_eq!(response.entries.len(), 2172);
 
         let counts = |class_id: &str| {
             response

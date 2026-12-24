@@ -824,3 +824,127 @@ rows; before this commit every monster catalog test that builds the catalog pani
 - No desktop slow row is left unrun. Root rows: not rerun (round 4 ran 98 of 98).
 - The other `book_wire_code`-style registries of the desktop catalogs were not swept for the big-join books beyond
   what the hash test reaches.
+
+## Land, fix round 6: catalogs (CODEX-213)
+
+Tree `.worktrees/stc50-big`, branch `stc50/big-join`, from b7d32cc129 with origin/develop merged in (61e86ad2ec; the
+merge changes no file: `git diff --stat b7d32cc129 61e86ad2ec` is empty). Logs in
+`/tmp/claude-1000/s/494601503006/scratchpad/slow6/` (`r<N>-*.log`). Every run local, through `scripts/run_tests.sh` (no
+guest configured), `CARGO_TARGET_DIR=$HOME/cargo-target/stc50-big` (root) and `$HOME/cargo-target/stc50-big-desktop`
+(desktop). Race rules D-2: no full suite, no wide `verify.sh`.
+
+### The two red monster catalog tests
+
+- `bonus_bestiary_ability_keys_carry_the_namespace`: owner-less pin 1126 -> 1210 (+84). The 84 are rows with empty
+  `owners` in 16 big-join books (andoran_birthplace_of_freedom 16, dark_markets 12, monster_summoners_handbook 10,
+  dungeons_of_golarion 9, rival_guide 8, blood_of_shadows 6, elemental_masters_handbook 6, second_darkness_ap18 4, and
+  8 books with 1 or 2). Two counts agree: the test's own `left` (`r1-monster.log`) and
+  `for f in data/rules_tables/*/monster_data/MONSTER_ABILITIES.json; do jq '[.rows[] | select((.owners // []) == [])] | length' $f; done | awk '{s+=$1} END{print s}'`
+  = 1210 (per book against origin/develop: `/tmp/claude-1000/s/494601503006/scratchpad/ownerless.py`). The message's "matching `reach_gate.rs`
+  entries" have no home: `reach_gate.rs` was retired (b8ff0e895b), and these books are not in
+  `transcribe_monster_tables.py`'s `BOOKS`, so no per-book owner-less module pins them. Only the pin moves.
+- `every_row_carries_the_fields_the_screen_renders`: six rows serve no page, not one (the test stops at the first;
+  `jq` over every `MONSTERS.json` for `source_page == null` lists 8, the 2 held ones included). Each corpus row was
+  read at its `source_file:source_line`: `fap_races.lst:12`, `:14`, `ap55_races.lst:9`, `:10`, `:11`, `:12` carry no
+  `SOURCEPAGE:` token (`sed -n <line>p <file> | tr '\t' '\n' | grep -c SOURCEPAGE` -> 0 each, oracle at the pin
+  7f818006e3) and no `.MOD`/`.COPY` row names them. A corpus fact, not an import defect: the six join
+  `NO_SOURCE_PAGE`. Rerun: 1 passed (`r2-monster.log`).
+
+### The sweep: book maps that panic or fall back
+
+Maps keyed by a book id or code in `apps/desktop/src-tauri/src` and `apps/desktop/src` (`grep -rn 'no wire code\|fn
+book_wire_code\|fn book_display_name\|fn book_code\|BOOK_LABELS\|bookLabel'`), each against its own book list:
+
+| map | on an unknown book | books it lacked |
+|---|---|---|
+| `companion_catalog::book_wire_code` | panics | 0 of 25 (`COMPANION_BOOKS.json`) |
+| `monster_catalog::book_display_name`, `book_wire_code` | panic | 0 of 57 (`MONSTER_BOOKS.json`) |
+| `CompanionCatalogScreen` `BOOK_LABELS` | shows the code | 0 of 25 served codes |
+| `MonsterCatalogScreen` `BOOK_LABELS` | shows the code | 10 of 57: HA UW UI UM B6 B5 PU ARG MYTHIC OA (held books, since before this package); added, and to the test's `SERVED_BOOKS` |
+| `race_catalog::book_code`, `corpus_ingest_diagnostic::diagnostic_book_id` | passes the id through | 0 (`RACE_CORPUS_BOOKS`, 11 books) |
+| `IntelligentItemCatalogScreen` `BOOK_LABELS` | shows the id | 0 (2 books hold `Intelligent Item` records: `grep -rl "Intelligent Item" data/corpus/*/equipment/equipmods \| cut -d/ -f3 \| sort -u`) |
+| `starfinderCatalogModel::bookLabel` | words of the id | none: a rule, not a table |
+| `EquipmentCatalogScreen` `BOOK_LABELS` | shows the code | 6 labels; the catalog serves 132 gap-row codes besides (`jq -r '.registry.equipment_catalog_book[]?.code' data/corpus/*/book.json \| sort -u \| wc -l`). NOT added |
+| `SpellCatalogScreen` `BOOK_LABELS` | shows the code | 10 labels; 88 `spell_catalog_known_book` codes besides. NOT added |
+| `manageItems` `FEAT_BOOK_LABELS` | shows the `RuleSetId` variant | 5 labels; 139 `rule_set_variant` books besides. NOT added |
+
+The last three are not round 5's shape (a screen that panics). Their tests pin `BOOK_LABELS` to exactly the screen's
+own short `BOOK_ORDER` (`testLabelsDefineNoBookTheCatalogDoesNotServe`), a hand list stale since before this package;
+labelling the rest changes the test oracle and the filter row's copy. Left on the todo list, not done.
+
+Registry: the five maps of the two screens that panic are now generated blocks of `scripts/book_registry.py`
+(`companion_wire_code`, `monster_display_name`, `monster_wire_code`, `companion_screen_label`,
+`monster_screen_label`), their rows moved from the files into 67 `data/corpus/*/book.json` `registry` entries
+(`git diff --name-only | grep -c book.json`), history comments kept less their package citations. `--join` gives a new
+chassis book its wire code from `SOURCESHORT` and names the display name and the screen labels as todo (test
+`test_join_gives_a_chassis_book_its_screen_codes_and_lists_its_names_as_todo`). The panic messages now name the
+registry entries. `python3 scripts/book_registry.py --check`: 38 of 38 lists current; `python3 -m unittest
+scripts/tests/test_book_registry.py`: 14 passed.
+
+Names: no third-party game name is in a new label. Six monster book titles hold a product-identity term of
+`scripts/pi_scrub.py`'s list (Andoran 2, Golarion 2, Qadira, Katapesh). The registry holds no neutral title for any
+book; its neutral form for such a book is the code (`rule_set_variant`: `Asol`, `Abof`, `Goog`, `Qgtte`). So
+ASoL, ABOF, DUNG, GOOG and QGTTE serve their code as the label and display name; Dark Markets (an id with no term)
+serves the id's words, `Dark Markets`. Lead decision under the away rule; for todd-review.
+
+### The missing description (Horns of Naraga)
+
+`converted_prose::rule_id_for` gains a last step, `id_by_label_in_book`: the one non-`#` rule of the row's own book
+and kind whose label is the key (a label two rules of the book share resolves to neither), built once per process.
+Unit test, red first (`r3-cp-red.log`: `left: None`), then green: `converted_prose::tests::
+a_record_under_a_neutral_id_is_found_by_its_label_in_the_book`; `rules_core::converted_prose::` 8 passed
+(`r4-cp-green.log`). The description test then read (`r5-desc.log`) UE 598 (597 pinned) and UC 105 (104): UC's row
+is Throwing Shield, the book's own record `special_quality_throwing_shield_shield` (`uc_equipmods.lst:47`). Pins
+moved: UE 597 -> 598, UC 104 -> 105, total 7094 -> 7097 (`r11-desc.log`'s `left`; the third row is in a book with
+no per-book pin, not attributed by key).
+
+### Runs
+
+Code commit 6e19e4f507 holds the above; the class and Market pins below are in this receipt's commit.
+
+| run | command (after `scripts/run_tests.sh --`) | result |
+|---|---|---|
+| r1 | `cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml --bin codex-desktop -- monster_catalog::` | 26 passed, 1 failed (the page test; fixed, r2) |
+| r2 | `... --bin codex-desktop -- monster_catalog::tests::every_row` | 1 passed |
+| r3, r4 | `cargo test --locked -p codex --lib -- rules_core::converted_prose::` | red first, then 8 passed |
+| r10 | `cargo test --locked --no-fail-fast -p codex --lib -- rules_core::converted_prose:: rules_core::class_feature_pool_catalog:: rules_core::damage_total:: rules_core::race_resolver:: rules_core::pilot_compute::class_feature_grant_consumer::` (the root callers of `converted_prose`, `grep -rln "converted_prose::" src`) | 180 passed, 2 ignored |
+| r6 | `... --no-fail-fast ... --bin codex-desktop -- monster_catalog:: companion_catalog:: companion_pool_catalog:: equipment_catalog:: spell_catalog:: feat_catalog:: class_catalog:: class_catalog_generic:: race_catalog:: intelligent_item_catalog:: reference_library_catalog:: corpus_ingest_diagnostic:: character_hub::` (fast tests, on the code of 6e19e4f507 less the class and Market pins) | 798 passed, 5 failed, 115 ignored (7170.8 s); the 5 below, each green after its fix in r14/r15 |
+| r5, r11, r12 | `... --bin codex-desktop -- --include-ignored --exact equipment_catalog::tests::description_coverage_is_pinned_per_book` | r5 UE 598, UC 105; r11 total 7097 (7094 pinned); r12 1 passed |
+| r13, r14 | the 4 red class tests, then `... -- class_catalog:: class_catalog_generic:: character_hub::tests::worn_vs_carried_every_market_row_resolves_on_the_sheet_corpus` | r14: 14 passed, 1 failed (Market row, fixed in r15) |
+| r15 | `... -- --exact character_hub::tests::worn_vs_carried_every_market_row_resolves_on_the_sheet_corpus` | 1 passed |
+| r16 | `... -- equipment_catalog::` (on the final desktop code) | 13 passed, 24 ignored |
+| r7 | `node scripts/run-tests.mjs MonsterCatalogScreen CompanionCatalogScreen` (in `apps/desktop`) | 2 of 2 files pass |
+| r8 | `npm run typecheck` (in `apps/desktop`) | rc 0 |
+
+Counts: `grep -E 'test result' slow6/r<N>.log`; r6 per test: `grep -E '^test .* \.\.\. (ok|FAILED)$' slow6/r6-desk-fast.log`.
+
+r6 found five more fast tests red that the panic had hidden, all pins of the big join's books, fixed from their
+own output:
+
+- `class_catalog::tests::catalog_contains_all_eleven_classes_and_expected_counts`: rows 1864 -> 2172.
+- `class_catalog_generic::tests::the_converted_package_carries_every_conventional_class_record`: 130 -> 164;
+  `generic_catalog_entries_cover_every_class_with_no_overlap_into_crb_pu_names`: 118 -> 149;
+  `class_family_books_end_with_crb_then_apg_and_every_shadowed_slug_is_named`: five new shadowed pairs, each a
+  reprint shadowed by its newer printing (the supersession ruling; dates from `registry.book_source_dates`):
+  arcane_trickster (undead_slayers_handbook 2014-04 over core_rulebook 2009-08; `ush_classes.lst:53` carries CRB's
+  `SOURCEPAGE:p.376`), lion_blade (inner_sea_intrigue over taldor_echoes_of_glory), student_of_war and `_lst_279`
+  (adventurers_guide over seekers_of_secrets), `_lst_397` (adventurers_guide over andoran_spirit_of_liberty);
+  distinct slugs 127 -> 156 (164 records less 8 shadowed pairs).
+- `character_hub::tests::worn_vs_carried_every_market_row_resolves_on_the_sheet_corpus`: Fate-Reader's Lenses
+  (`hh_equip.lst:16`) is served from its gap row and sheet rule and has no corpus record: harrow_handbook's book.json
+  lists it under `kinds.equipment.excluded` as left to the whole-tree generators, which have not made it. Named in
+  the test's list with that reason; the missing corpus record is a todo, not fixed.
+
+Other checks: `python3 scripts/test_inventory.py check` ok (1452 units = 1452 rows); `python3 scripts/book_counts.py
+--pins-only --check` rc 0 (pins 14, stale 0); `python3 scripts/book_registry.py --check` 38 of 38;
+`python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json` PASS (it failed first at
+string_or_data 0 -> 13: twelve moved history comments citing packages and round 5's mapping-table `rows_added` `by`;
+the citations are dropped).
+
+### Not run, not green
+
+- r6 is not rerun whole on the final code: its 5 red tests were rerun alone (r14, r15) after their pins moved, and the only files changed after r6's build are those pins and `equipment_catalog.rs`'s total pin (r12, r16).
+- The PR check's slow tier, and the root crate beyond the five modules above. The book.json files most tests read
+  changed only in their `registry` (`python3 scripts/affected_tests.py` widens on them); the generated blocks render
+  byte for byte as before except the five new lists, so no wider run was made here.
+- Equipment, spell and feat screen labels (the sweep table): not added, on the todo list.

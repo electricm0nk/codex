@@ -244,10 +244,19 @@ mod tests {
             }
         }
         shadowed.sort();
+        // The big join's books add five, each a reprint the newer printing shadows (`SOURCEDATE:` in
+        // `registry.book_source_dates`): undead_slayers_handbook 2014-04 over core_rulebook 2009-08,
+        // inner_sea_intrigue 2016-06 over taldor_echoes_of_glory 2009-01, adventurers_guide 2017-06 over
+        // seekers_of_secrets 2009-10 (two) and andoran_spirit_of_liberty 2009-11.
         let expected: Vec<(String, String, String)> = [
+            ("arcane_trickster", "undead_slayers_handbook", "core_rulebook"),
             ("codex_named_unit_class_adventurers_guide_ag_classes_lst_170", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_279", "adventurers_guide", "seekers_of_secrets"),
             ("codex_named_unit_class_adventurers_guide_ag_classes_lst_325", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_397", "adventurers_guide", "andoran_spirit_of_liberty"),
             ("codex_named_unit_class_inner_sea_magic_ism_classes_lst_62", "adventurers_guide", "inner_sea_magic"),
+            ("lion_blade", "inner_sea_intrigue", "taldor_echoes_of_glory"),
+            ("student_of_war", "adventurers_guide", "seekers_of_secrets"),
         ]
         .iter()
         .map(|(s, a, b)| (s.to_string(), a.to_string(), b.to_string()))
@@ -255,7 +264,8 @@ mod tests {
         assert_eq!(shadowed, expected, "(slug, first book, shadowed book)");
         // Distinct slugs: the same 126 `generic_class_chassis` resolves (122 + the Technomancer + the
         // first book lane batch's 3 prestige classes + the fourth batch's Envoy of Balance).
-        assert_eq!(first.len(), 127);
+        // 127 -> 156: the big join's records, 164 less the 8 shadowed pairs above.
+        assert_eq!(first.len(), 156);
     }
 
     #[test]
@@ -304,7 +314,8 @@ mod tests {
         // prestige; Eidolon is `Monster`) appended -- the same +44 as
         // `generic_class_chassis`'s 78 -> 122, since neither book repeats a slug.
         // + technology_guide's Technomancer: 126. + the first book lane batch's 3 prestige classes: 129. + Envoy of Balance: 130.
-        assert_eq!(records.len(), 130);
+        // 130 -> 164, the assertion's own `left`: the big join's books' class records.
+        assert_eq!(records.len(), 164);
     }
 
     #[test]
@@ -392,7 +403,8 @@ mod tests {
         // + 1: the two Cyphermage printings now share a neutral slug, and only one book declares
         // the name product identity, so one prints the name and the other the neutral name: 114.
         // + the first book lane batch's 3 prestige classes: 117. + the fourth batch's Envoy of Balance: 118.
-        assert_eq!(distinct.len(), 118);
+        // 118 -> 149, the assertion's own `left`: the big join's books' classes.
+        assert_eq!(distinct.len(), 149);
         // None shares a display name with an existing CRB/PU row (would
         // silently merge into an unrelated progression otherwise).
         let crb_pu_names = [

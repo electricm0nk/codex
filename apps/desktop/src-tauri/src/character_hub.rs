@@ -16310,6 +16310,9 @@ mod tests {
             no_record,
             [
                 "Apprentice Chapbook of Rul Thaven",
+                // harrow_handbook's `hh_equip.lst:16`: its corpus record is listed as left to the whole-tree
+                // generators (`kinds.equipment.excluded` in its book.json), which have not made it yet.
+                "Fate-Reader's Lenses",
                 "Insights of Far-Seeing Taernis",
                 "Journeyman Book of Rul Thaven",
                 "Lab Journal of Constance Inflix",
