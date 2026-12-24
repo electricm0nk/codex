@@ -2715,7 +2715,7 @@ mod tests {
         let lost: Vec<&str> = all_keys.difference(&listed_keys).copied().collect();
         // A key whose first catalog row is a modifier: the Market and the buy read that first row, so the
         // item under the same key is not sold. Pinned, so a new one fails here (STC-50 batch 2: two
-        // alchemy_manual reagents share the core rulebook's material modifier keys; todo entry in J2).
+        // alchemy_manual reagents share the core rulebook's material modifier keys; listed as open work in the J2 receipt).
         let shadowed: BTreeSet<&str> = lost
             .iter()
             .copied()
