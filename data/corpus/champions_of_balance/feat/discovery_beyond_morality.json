@@ -3,6 +3,9 @@
   "completeness": "full",
   "ingested_at": "2026-12-23T19:29:33Z",
   "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
     "key": "Discovery (Beyond Morality)",
     "category": "Discovery",
     "name": "Discovery (Beyond Morality)",

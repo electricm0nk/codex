@@ -5,31 +5,51 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "bos_abilities_builder.lst"
+      ],
       "held": 10,
       "pcgen": 10
     },
     "class_feature": {
       "excluded": {},
+      "files": [
+        "_pfs/pfs_bos_abilities_class.lst",
+        "bos_abilities_class.lst"
+      ],
       "held": 109,
       "pcgen": 109
     },
     "domain": {
       "excluded": {},
+      "files": [
+        "bos_domains.lst"
+      ],
       "held": 2,
       "pcgen": 2
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "bos_equip_arms_armor.lst",
+        "bos_equip_general.lst"
+      ],
       "held": 24,
       "pcgen": 24
     },
     "equipment_modifier": {
       "excluded": {},
+      "files": [
+        "bos_equipmods.lst"
+      ],
       "held": 12,
       "pcgen": 12
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "bos_feats.lst"
+      ],
       "held": 20,
       "pcgen": 20
     },
@@ -44,6 +64,9 @@
           "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl20"
         ]
       },
+      "files": [
+        "support/bos_abilities_race_pu.lst"
+      ],
       "held": 0,
       "pcgen": 6
     },
@@ -54,6 +77,11 @@
           "blood_of_shadows:race_trait:fetchling_bound_to_golarion"
         ]
       },
+      "files": [
+        "_pfs/pfs_bos_abilities_race.lst",
+        "bos_abilities_race.lst",
+        "support/bos_abilities_race_pu.lst"
+      ],
       "held": 48,
       "pcgen": 50
     },
@@ -86,11 +114,17 @@
           "blood_of_shadows:spell:wall_of_split_illumination"
         ]
       },
+      "files": [
+        "bos_spells.lst"
+      ],
       "held": 0,
       "pcgen": 24
     },
     "template": {
       "excluded": {},
+      "files": [
+        "bos_templates.lst"
+      ],
       "held": 1,
       "pcgen": 1
     }
@@ -154,6 +188,12 @@
       {
         "at": 70,
         "date": "2016-02"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 111,
+        "module": "blood_of_shadows"
       }
     ],
     "class_feature_primary_files": [
@@ -220,6 +260,16 @@
         "at": 52
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 66
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 66
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 70,
@@ -236,6 +286,67 @@
       {
         "at": 70,
         "variant": "BloodOfShadows"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 102,
+        "code": "BOS"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 66,
+        "code": "BOS"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 66,
+        "code": "BOS"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 96,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Blood of Shadows",
+        "lst_rel": "pathfinder/paizo/player_companion/blood_of_shadows/bos_spells.lst",
+        "spell_id": "blood_of_shadows",
+        "table_id": "blood_of_shadows/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 66,
+        "spell_id": "blood_of_shadows"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 66,
+        "spell_file": "bos_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 66
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 66
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 66,
+        "code": "BOS"
       }
     ]
   },
@@ -255,11 +366,6 @@
       "command": "python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows (after the join's generators), then check",
       "what": "spell: 24 unit(s) not made in the lane",
       "where": "data/corpus/blood_of_shadows/spell/"
-    },
-    {
-      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows",
-      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
-      "where": "data/corpus/blood_of_shadows/"
     }
   ]
 }

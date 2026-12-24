@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:20:58Z",
+  "data": {
+    "key": "Trait ~ Family Resemblance",
+    "name": "Family Resemblance",
+    "description": "You have some of the common, recognizable features of your family. You gain a +4 trait bonus on Diplomacy checks made to improve the attitude of a creature that has a friendly or helpful attitude toward another member of your family, and a +2 bonus on Disguise checks to look like a specific member of your family. You also take a -2 penalty on Disguise checks to look like anyone who is not a member of your family.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Family Resemblance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.FamilyTrait"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Trait ~ Family Resemblance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "You have some of the common, recognizable features of your family. You gain a +4 trait bonus on Diplomacy checks made to improve the attitude of a creature that has a friendly or helpful attitude toward another member of your family, and a +2 bonus on Disguise checks to look like a specific member of your family. You also take a -2 penalty on Disguise checks to look like anyone who is not a member of your family."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities.lst",
+    "sha256": "cbbe0dace77fa7280e922a2386cd7f73d79791efedb00a1e3a72b583fa1f8517",
+    "line": 9,
+    "record_key": "Trait ~ Family Resemblance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

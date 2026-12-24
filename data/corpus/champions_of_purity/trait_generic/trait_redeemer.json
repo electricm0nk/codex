@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:20:35Z",
+  "data": {
+    "key": "Trait ~ Redeemer",
+    "name": "Redeemer",
+    "description": "You've always held the strong belief that morality is everyone's choice, and that those who act in wicked ways have simply never been shown how their actions truly affect others. If they could be shown their errors, then they would accept a more positive course of action-and you have just enough patience to see this through. When acting as a sponsor for an evil creature seeking redemption (see page 18), your patience and kindness grant the creature a +3 bonus on its save rather than a +1 bonus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Redeemer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.FaithTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Redeemer],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.FaithTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You've always held the strong belief that morality is everyone's choice, and that those who act in wicked ways have simply never been shown how their actions truly affect others. If they could be shown their errors, then they would accept a more positive course of action-and you have just enough patience to see this through. When acting as a sponsor for an evil creature seeking redemption (see page 18), your patience and kindness grant the creature a +3 bonus on its save rather than a +1 bonus."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_abilities_traits.lst",
+    "sha256": "7695dc8e4f5d637902a6215724dbb7e970aa839b289245fe410485ef274c3ffb",
+    "line": 14,
+    "record_key": "Trait ~ Redeemer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

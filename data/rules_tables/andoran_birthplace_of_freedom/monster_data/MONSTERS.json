@@ -1,0 +1,343 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "andoran_birthplace_of_freedom/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "andoran_birthplace_of_freedom",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Agathion (Cervapral)",
+      "name": "Cervapral",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 50
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Agathion|Extraplanar|Good",
+      "challenge_rating": "5",
+      "monster_class": "Outsider (Ref/Will):6",
+      "source_page": "p.50",
+      "natural_attacks": [
+        {
+          "name": "Gore",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 4
+        },
+        {
+          "ability": "DEX",
+          "amount": 8
+        },
+        {
+          "ability": "CON",
+          "amount": 6
+        },
+        {
+          "ability": "INT",
+          "amount": 4
+        },
+        {
+          "ability": "WIS",
+          "amount": 4
+        },
+        {
+          "ability": "CHA",
+          "amount": 4
+        }
+      ],
+      "has_spell_like_abilities": true,
+      "sla_cl_token": "6",
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Cervapral ~ Enchantment Sense",
+        "Cervapral ~ Mercies",
+        "Cervapral ~ Pronghorn",
+        "Cervapral ~ Sprint"
+      ],
+      "external_ability_refs": [],
+      "source_file": "abof_races",
+      "source_line": 6
+    },
+    {
+      "key": "Candlestone Courtier",
+      "name": "Candlestone Courtier",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        }
+      ],
+      "race_type": "Fey",
+      "race_subtype": null,
+      "challenge_rating": "12",
+      "monster_class": "Fey:19",
+      "source_page": "p.52",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 6
+        },
+        {
+          "ability": "DEX",
+          "amount": 18
+        },
+        {
+          "ability": "CON",
+          "amount": 10
+        },
+        {
+          "ability": "INT",
+          "amount": 6
+        },
+        {
+          "ability": "WIS",
+          "amount": 6
+        },
+        {
+          "ability": "CHA",
+          "amount": 12
+        }
+      ],
+      "has_spell_like_abilities": true,
+      "sla_cl_token": "19",
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Candlestone Courtier ~ Fey Bargain",
+        "Candlestone Courtier ~ Spellthrust",
+        "Misdirection ~ Constant"
+      ],
+      "external_ability_refs": [],
+      "source_file": "abof_races",
+      "source_line": 8
+    },
+    {
+      "key": "Fellsig",
+      "name": "Fellsig",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        }
+      ],
+      "race_type": "Undead",
+      "race_subtype": "Fire",
+      "challenge_rating": "3",
+      "monster_class": "Undead:5",
+      "source_page": "p.55",
+      "natural_attacks": [
+        {
+          "name": "Lava Ball",
+          "damage_dice": "1d6"
+        },
+        {
+          "name": "Slam",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 6
+        },
+        {
+          "ability": "INT",
+          "amount": -2
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": true,
+      "sla_cl_token": "5",
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Fellsig ~ Lava Ball",
+        "Fellsig ~ Molten Heart"
+      ],
+      "external_ability_refs": [],
+      "source_file": "abof_races",
+      "source_line": 9
+    },
+    {
+      "key": "Gremlin (Erinat)",
+      "name": "Erinat",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        }
+      ],
+      "race_type": "Fey",
+      "race_subtype": null,
+      "challenge_rating": "2",
+      "monster_class": "Fey:3",
+      "source_page": "p.56",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 4
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -2
+        },
+        {
+          "ability": "WIS",
+          "amount": -2
+        },
+        {
+          "ability": "CHA",
+          "amount": 4
+        }
+      ],
+      "has_spell_like_abilities": true,
+      "sla_cl_token": "3",
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Erinat ~ Discordant Aura",
+        "Erinat ~ Lashing Chains",
+        "Erinat ~ Malicious Mischief"
+      ],
+      "external_ability_refs": [],
+      "source_file": "abof_races",
+      "source_line": 10
+    },
+    {
+      "key": "Ragewight",
+      "name": "Ragewight",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        }
+      ],
+      "race_type": "Undead",
+      "race_subtype": null,
+      "challenge_rating": "6",
+      "monster_class": "Undead:11",
+      "source_page": "p.58",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 8
+        },
+        {
+          "ability": "DEX",
+          "amount": 4
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": 6
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Ragewight ~ Create Spawn",
+        "Ragewight ~ Savage Fury"
+      ],
+      "external_ability_refs": [],
+      "source_file": "abof_races",
+      "source_line": 11
+    },
+    {
+      "key": "Sawdust Slough",
+      "name": "Sawdust Slough",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        },
+        {
+          "mode": "Climb",
+          "feet": 20
+        }
+      ],
+      "race_type": "Plant",
+      "race_subtype": null,
+      "challenge_rating": "4",
+      "monster_class": "Plant:6",
+      "source_page": "p.59",
+      "natural_attacks": [
+        {
+          "name": "Slam",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 8
+        },
+        {
+          "ability": "DEX",
+          "amount": -2
+        },
+        {
+          "ability": "CON",
+          "amount": 10
+        },
+        {
+          "ability": "WIS",
+          "amount": -10
+        },
+        {
+          "ability": "CHA",
+          "amount": -10
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Sawdust Slough ~ Choking Chaff",
+        "Sawdust Slough ~ Flammable"
+      ],
+      "external_ability_refs": [],
+      "source_file": "abof_races",
+      "source_line": 12
+    }
+  ]
+}

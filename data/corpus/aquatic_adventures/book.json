@@ -126,6 +126,12 @@
         "date": "2017-06"
       }
     ],
+    "catalog_module": [
+      {
+        "at": 104,
+        "module": "aquatic_adventures"
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 33,
@@ -190,6 +196,16 @@
         "at": 32
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 59
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 59
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 50,
@@ -206,6 +222,67 @@
       {
         "at": 50,
         "variant": "AquaticAdventures"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 95,
+        "code": "AquA"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 59,
+        "code": "AquA"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 59,
+        "code": "AquA"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 89,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Aquatic Adventures",
+        "lst_rel": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_spells.lst",
+        "spell_id": "aquatic_adventures",
+        "table_id": "aquatic_adventures/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 59,
+        "spell_id": "aquatic_adventures"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 59,
+        "spell_file": "aqua_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 59
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 59
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 59,
+        "code": "AquA"
       }
     ]
   },

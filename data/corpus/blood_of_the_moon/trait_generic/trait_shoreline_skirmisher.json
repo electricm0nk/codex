@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:19:00Z",
+  "data": {
+    "key": "Trait ~ Shoreline Skirmisher",
+    "name": "Shoreline Skirmisher",
+    "description": "You were raised without many toys or possessions, but you made do exploring every detail of the nearby seashore, and know how to spot potential tools or obstacles. You gain a +2 trait bonus on combat maneuver checks as long as you or your opponent is on sand or in water at least 6 inches deep.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Shoreline Skirmisher"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Skinwalker Race Trait.SpecialQuality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Shoreline Skirmisher],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Wereshark-Kin"
+      },
+      {
+        "key": "DESC",
+        "value": "You were raised without many toys or possessions, but you made do exploring every detail of the nearby seashore, and know how to spot potential tools or obstacles. You gain a +2 trait bonus on combat maneuver checks as long as you or your opponent is on sand or in water at least 6 inches deep."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+2 trait bonus on combat maneuver checks as long as you or your opponent is on sand or in water at least 6 inches deep."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_abilities.lst",
+    "sha256": "4dcde38414982646b7411f9efb7068165c50ebbd4e547c8c6b37111925489045",
+    "line": 25,
+    "record_key": "Trait ~ Shoreline Skirmisher"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

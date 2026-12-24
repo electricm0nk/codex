@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:17:54Z",
+  "data": {
+    "key": "AsuraSpawn ~ Arms Master",
+    "name": "Arms Master",
+    "description": "The legendary battle prowess of your ancestors ensures that you have a certain amount of innate martial skill.  You take a -2 penalty on attack rolls made with weapons with which you are not proficient instead of the normal -4.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AsuraSpawn ~ Arms Master"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Tiefling Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,AsuraSpawn ~ Arms Master],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRETEMPLATE:1,Tiefling ~ Asura-Spawn],[PREABILITY:1,CATEGORY=Special Ability,Adopted Race ~ Tiefling]"
+      },
+      {
+        "key": "DESC",
+        "value": "The legendary battle prowess of your ancestors ensures that you have a certain amount of innate martial skill.  You take a -2 penalty on attack rolls made with weapons with which you are not proficient instead of the normal -4."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities.lst",
+    "sha256": "bc33b53641c499f4ba5215e8b20a6ff46cb7260a112fff3b8dc8604f000bc83a",
+    "line": 9,
+    "record_key": "AsuraSpawn ~ Arms Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

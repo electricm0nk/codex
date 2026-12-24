@@ -337,6 +337,66 @@
       "monsters": "qadira_gateway_to_the_east/monster_data/MONSTERS",
       "monster_abilities": "qadira_gateway_to_the_east/monster_data/MONSTER_ABILITIES",
       "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "blood_of_angels",
+      "monsters": "blood_of_angels/monster_data/MONSTERS",
+      "monster_abilities": "blood_of_angels/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "blood_of_shadows",
+      "monsters": "blood_of_shadows/monster_data/MONSTERS",
+      "monster_abilities": "blood_of_shadows/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "champions_of_balance",
+      "monsters": "champions_of_balance/monster_data/MONSTERS",
+      "monster_abilities": "champions_of_balance/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "heart_of_the_jungle",
+      "monsters": "heart_of_the_jungle/monster_data/MONSTERS",
+      "monster_abilities": "heart_of_the_jungle/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "rival_guide",
+      "monsters": "rival_guide/monster_data/MONSTERS",
+      "monster_abilities": "rival_guide/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "andoran_birthplace_of_freedom",
+      "monsters": "andoran_birthplace_of_freedom/monster_data/MONSTERS",
+      "monster_abilities": "andoran_birthplace_of_freedom/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "chronicle_of_the_righteous",
+      "monsters": "chronicle_of_the_righteous/monster_data/MONSTERS",
+      "monster_abilities": "chronicle_of_the_righteous/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "city_of_strangers",
+      "monsters": "city_of_strangers/monster_data/MONSTERS",
+      "monster_abilities": "city_of_strangers/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "dark_markets",
+      "monsters": "dark_markets/monster_data/MONSTERS",
+      "monster_abilities": "dark_markets/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "distant_worlds",
+      "monsters": "distant_worlds/monster_data/MONSTERS",
+      "monster_abilities": "distant_worlds/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
     }
   ]
 }

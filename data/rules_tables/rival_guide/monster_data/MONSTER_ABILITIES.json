@@ -1,0 +1,165 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "rival_guide/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "rival_guide",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Alchemically Invisible Creature ~ Alchemical Invisibility",
+      "name": "Alchemical Invisibility",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [
+        "AlchemicallyInvisible"
+      ],
+      "description": "The creature is naturally invisible, but must make a DC 15 Will save at the start of each round of combat to avoid being confused for 1 round.",
+      "description_variables": [],
+      "source_page": "p.47",
+      "owners": [],
+      "source_file": "rg_abilities_race",
+      "source_line": 14,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Vampire Companion ~ Dominate",
+      "name": "Dominate",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [
+        "VampiricAnimalCompanion"
+      ],
+      "description": "A vampire companion can crush the will of an animal of the same type as itself as a standard action. Anyone the vampire companion targets must succeed on a Will save DC %1 or fall instantly under the vampire companion's influence, as though by a dominate person spell (caster level 12th). The ability has a range of 30 feet.",
+      "description_variables": [
+        "DominateSaveDC"
+      ],
+      "source_page": "p.47",
+      "owners": [],
+      "source_file": "rg_abilities_race",
+      "source_line": 17,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Vampire Companion ~ Energy Drain",
+      "name": "Energy Drain",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [
+        "VampiricAnimalCompanion"
+      ],
+      "description": "A creature hit by a vampire companion's slam (or other natural weapon) gains one negative level. This ability only triggers once per round, regardless of the number of attacks a vampire companion makes.",
+      "description_variables": [
+        "EnergyDrainDC"
+      ],
+      "source_page": "p.47",
+      "owners": [],
+      "source_file": "rg_abilities_race",
+      "source_line": 18,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Haunted One ~ Alignment",
+      "name": "Alignment",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "HauntedOne"
+      ],
+      "description": "All riders have an alignment-most are chaotic, evil, or both. When a host becomes a haunted one, its alignment changes to match the rider's. Typically, when a host attempts an act out of keeping with this alignment, the rider punishes the host.",
+      "description_variables": [],
+      "source_page": "p.29",
+      "owners": [],
+      "source_file": "rg_abilities_race",
+      "source_line": 21,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Haunted One ~ Haunted",
+      "name": "Haunted",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "HauntedOne"
+      ],
+      "description": "If at any point a haunted one's rider spirit feels the haunted one needs \"persuasion\" to follow its demands, the spirit can inflict 1d6 points of Constitution damage upon the haunted one as a free action, up to once per round. The haunted one can resist this Constitution damage by making a DC 20 Fortitude save-with a successful save, the spirit cannot attempt to harm the haunted one in this manner again for 24 hours.",
+      "description_variables": [],
+      "source_page": "p.29",
+      "owners": [],
+      "source_file": "rg_abilities_race",
+      "source_line": 22,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Haunted One ~ Languages",
+      "name": "Languages",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "HauntedOne"
+      ],
+      "description": "A haunted one gains a bonus language possessed by the rider-unless otherwise specified, this bonus language is Aklo. Additionally, haunted ones possess telepathy with other haunted ones, to a range of 100 feet.",
+      "description_variables": [],
+      "source_page": "p.29",
+      "owners": [],
+      "source_file": "rg_abilities_race",
+      "source_line": 23,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Haunted One ~ True Lore",
+      "name": "True Lore",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [
+        "HauntedOne"
+      ],
+      "description": "%1 times per day, a haunted one can gain a +20 insight bonus on any Knowledge skill check that it makes, provided that the haunted one possesses at least one skill rank in that Knowledge skill.",
+      "description_variables": [
+        "1+HD/5"
+      ],
+      "source_page": "p.29",
+      "owners": [],
+      "source_file": "rg_abilities_race",
+      "source_line": 24,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Haunted One ~ Vision",
+      "name": "Vision",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [
+        "HauntedOne"
+      ],
+      "description": "%1 times a day, a haunted one can use vision as a spell-like ability (Caster Level equals the haunted one's HD).",
+      "description_variables": [
+        "1+HD/5"
+      ],
+      "source_page": "p.29",
+      "owners": [],
+      "source_file": "rg_abilities_race",
+      "source_line": 25,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

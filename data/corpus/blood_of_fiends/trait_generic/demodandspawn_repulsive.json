@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:17:54Z",
+  "data": {
+    "key": "DemodandSpawn ~ Repulsive",
+    "name": "Repulsive",
+    "description": "Your repulsiveness causes people to almost instinctively shy away from making physical contact with you. You gain a +1 trait bonus on combat maneuver checks made to overrun and reposition opponents.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "DemodandSpawn ~ Repulsive"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Tiefling Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,DemodandSpawn ~ Repulsive],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRETEMPLATE:1,Tiefling ~ Demodand-Spawn],[PREABILITY:1,CATEGORY=Special Ability,Adopted Race ~ Tiefling]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your repulsiveness causes people to almost instinctively shy away from making physical contact with you. You gain a +1 trait bonus on combat maneuver checks made to overrun and reposition opponents."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities.lst",
+    "sha256": "bc33b53641c499f4ba5215e8b20a6ff46cb7260a112fff3b8dc8604f000bc83a",
+    "line": 16,
+    "record_key": "DemodandSpawn ~ Repulsive"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

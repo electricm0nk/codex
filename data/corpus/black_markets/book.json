@@ -5,21 +5,34 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "bm_abilities.lst"
+      ],
       "held": 2,
       "pcgen": 2
     },
     "class_feature": {
       "excluded": {},
+      "files": [
+        "bm_abilities_class.lst"
+      ],
       "held": 60,
       "pcgen": 60
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "bm_equip_general.lst",
+        "bm_equip_magic_items.lst"
+      ],
       "held": 40,
       "pcgen": 40
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "bm_feats.lst"
+      ],
       "held": 9,
       "pcgen": 9
     },
@@ -54,30 +67,26 @@
           "black_markets:spell:venomous_promise"
         ]
       },
+      "files": [
+        "bm_spells.lst"
+      ],
       "held": 0,
       "pcgen": 26
     },
     "trait": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "black_markets:trait:trait_covert_channeler",
-          "black_markets:trait:trait_dusk_market_bribery",
-          "black_markets:trait:trait_gesture_expertise",
-          "black_markets:trait:trait_hex_proof",
-          "black_markets:trait:trait_nightstalls_navigator",
-          "black_markets:trait:trait_red_silk_frankness",
-          "black_markets:trait:trait_tarnished_halls_runner"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "bm_abilities.lst"
+      ],
+      "held": 7,
       "pcgen": 7
     }
   },
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 111,
-    "records_redacted": 0,
+    "records_processed": 118,
+    "records_redacted": 4,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -127,6 +136,12 @@
       {
         "at": 67,
         "date": "2015-10"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 108,
+        "module": "black_markets"
       }
     ],
     "class_feature_primary_files": [
@@ -193,6 +208,16 @@
         "at": 49
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 63
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 63
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 67,
@@ -210,6 +235,67 @@
         "at": 67,
         "variant": "BlackMarkets"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 99,
+        "code": "BM"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 63,
+        "code": "BM"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 63,
+        "code": "BM"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 93,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Black Markets",
+        "lst_rel": "pathfinder/paizo/player_companion/black_markets/bm_spells.lst",
+        "spell_id": "black_markets",
+        "table_id": "black_markets/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 63,
+        "spell_id": "black_markets"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 63,
+        "spell_file": "bm_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 63
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 63
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 63,
+        "code": "BM"
+      }
     ]
   },
   "schema_version": 1,
@@ -218,16 +304,6 @@
       "command": "python3 scripts/book_lane.py run --id black_markets --pcgen-path pathfinder/paizo/player_companion/black_markets (after the join's generators), then check",
       "what": "spell: 26 unit(s) not made in the lane",
       "where": "data/corpus/black_markets/spell/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id black_markets --pcgen-path pathfinder/paizo/player_companion/black_markets (after the join's generators), then check",
-      "what": "trait: 7 unit(s) not made in the lane",
-      "where": "data/corpus/black_markets/trait/"
-    },
-    {
-      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id black_markets --pcgen-path pathfinder/paizo/player_companion/black_markets",
-      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
-      "where": "data/corpus/black_markets/"
     }
   ]
 }

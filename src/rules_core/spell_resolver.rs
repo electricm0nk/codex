@@ -1015,6 +1015,254 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
                 description: entry.description,
                 domains: &[],
             }))
+            .chain(crate::rules_core::rules_catalog::agents_of_evil::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "AoE",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::andoran_birthplace_of_freedom::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "ABOF",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::aquatic_adventures::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "AquA",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::arcane_anthology::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "ArcA",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::armor_masters_handbook::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "AMH",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::artifacts_and_legends::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "AandL",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::black_markets::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "BM",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::blood_of_angels::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "BOA",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::blood_of_fiends::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "BOF",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::blood_of_shadows::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "BOS",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::blood_of_the_elements::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "BOTE",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::blood_of_the_moon::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "BotM",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::blood_of_the_night::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "BOTN",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::champions_of_balance::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "COB",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::champions_of_corruption::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "COC",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::champions_of_purity::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "COP",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::chronicle_of_the_righteous::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "CotR",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::cities_of_golarion::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "CoG",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::classic_treasures_revisited::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "CTR",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::cohorts_and_companions::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "CAC",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::dark_markets::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "DM",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::demon_hunters_handbook::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "DHH",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::dirty_tactics_toolbox::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "DTT",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::disciples_doctrine::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "DD",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::distant_worlds::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "DW",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::divine_anthology::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "DA",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::faction_guide::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "PCFG",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::guide_to_the_river_kingdoms::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "GTTRK",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::pathfinder_society_field_guide::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "PFSFG",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::rival_guide::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "RG",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
+            .chain(crate::rules_core::rules_catalog::seekers_of_secrets::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+                book: "SOS",
+                key: entry.key,
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: entry.description,
+                domains: &[],
+            }))
             // END GENERATED book_registry spell_resolver_rows
             .collect();
         // SD-31 wave-24 (integration cycle, W24-INTEGRATE): a later-chained

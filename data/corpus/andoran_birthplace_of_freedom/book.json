@@ -5,6 +5,9 @@
   "kinds": {
     "feat": {
       "excluded": {},
+      "files": [
+        "abof_feats.lst"
+      ],
       "held": 8,
       "pcgen": 8
     },
@@ -21,6 +24,9 @@
           "andoran_birthplace_of_freedom:monster:talmandor"
         ]
       },
+      "files": [
+        "abof_races.lst"
+      ],
       "held": 0,
       "pcgen": 8
     },
@@ -61,11 +67,17 @@
           "andoran_birthplace_of_freedom:monster_ability:talmandor_twin_talons"
         ]
       },
+      "files": [
+        "abof_abilities_race.lst"
+      ],
       "held": 0,
       "pcgen": 32
     },
     "race_trait": {
       "excluded": {},
+      "files": [
+        "abof_abilities_race.lst"
+      ],
       "held": 1,
       "pcgen": 1
     },
@@ -81,11 +93,17 @@
           "andoran_birthplace_of_freedom:spell:summon_nature_s_ally_iv_bee_man"
         ]
       },
+      "files": [
+        "abof_spells.lst"
+      ],
       "held": 0,
       "pcgen": 7
     },
     "template": {
       "excluded": {},
+      "files": [
+        "abof_templates.lst"
+      ],
       "held": 1,
       "pcgen": 1
     }
@@ -149,6 +167,12 @@
         "date": "2015-05"
       }
     ],
+    "catalog_module": [
+      {
+        "at": 103,
+        "module": "andoran_birthplace_of_freedom"
+      }
+    ],
     "feat_gap_arm": [
       {
         "at": 31,
@@ -170,6 +194,16 @@
         "at": 31
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 58
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 58
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 49,
@@ -186,6 +220,67 @@
       {
         "at": 49,
         "variant": "Abof"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 94,
+        "code": "ABOF"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 58,
+        "code": "ABOF"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 58,
+        "code": "ABOF"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 88,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Andoran, Birthplace of Freedom",
+        "lst_rel": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_spells.lst",
+        "spell_id": "andoran_birthplace_of_freedom",
+        "table_id": "andoran_birthplace_of_freedom/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 58,
+        "spell_id": "andoran_birthplace_of_freedom"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 58,
+        "spell_file": "abof_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 58
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 58
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 58,
+        "code": "ABOF"
       }
     ]
   },

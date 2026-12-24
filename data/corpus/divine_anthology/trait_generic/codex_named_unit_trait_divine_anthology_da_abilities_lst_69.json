@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:22:29Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_divine_anthology_da_abilities_lst_69)",
+    "name": "Codex-Named Unit (trait_divine_anthology_da_abilities_lst_69)",
+    "description": "[NOT IMPLEMENTED] Choose two 0-level druid spells. You treat each spell as being on your class spell list and as a spell known for all spellcasting classes you have.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Yuelral"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "[NOT IMPLEMENTED] Choose two 0-level druid spells. You treat each spell as being on your class spell list and as a spell known for all spellcasting classes you have."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities.lst",
+    "sha256": "db33b6dcf7b49a80984bfb5e7351274f23544dab2ca230ceaf4685a4e64f85b0",
+    "line": 69,
+    "record_key": "Codex-Named Unit (trait_divine_anthology_da_abilities_lst_69)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "divine_anthology:da_abilities.lst:69"
+  }
+}

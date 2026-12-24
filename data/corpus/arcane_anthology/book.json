@@ -5,11 +5,17 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "arca_abilities.lst"
+      ],
       "held": 16,
       "pcgen": 16
     },
     "class_feature": {
       "excluded": {},
+      "files": [
+        "arca_abilities_class.lst"
+      ],
       "held": 75,
       "pcgen": 75
     },
@@ -19,6 +25,10 @@
           "arcane_anthology:equipment:the_last_azlanti_s_analects"
         ]
       },
+      "files": [
+        "_pfs/pfs_arca_equip_general.lst",
+        "arca_equip_general.lst"
+      ],
       "held": 17,
       "pcgen": 18
     },
@@ -28,6 +38,10 @@
           "arcane_anthology:feat:extra_spontaneous_spell_mastery"
         ]
       },
+      "files": [
+        "arca_feats.lst",
+        "support/arca_feats_pop.lst"
+      ],
       "held": 10,
       "pcgen": 11
     },
@@ -81,35 +95,35 @@
           "arcane_anthology:spell:transmute_golem"
         ]
       },
+      "files": [
+        "_pfs/pfs_arca_spells.lst",
+        "arca_spells.lst"
+      ],
       "held": 0,
       "pcgen": 45
     },
     "template": {
       "excluded": {},
+      "files": [
+        "arca_templates.lst"
+      ],
       "held": 1,
       "pcgen": 1
     },
     "trait": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "arcane_anthology:trait:trait_arodenite_historian",
-          "arcane_anthology:trait:trait_arodenite_sword_training",
-          "arcane_anthology:trait:trait_founder_s_heritage",
-          "arcane_anthology:trait:trait_reassuring_advice",
-          "arcane_anthology:trait:trait_scholar_of_the_analects",
-          "arcane_anthology:trait:trait_siege_defender",
-          "arcane_anthology:trait:trait_stabbing_spells"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "arca_abilities.lst"
+      ],
+      "held": 7,
       "pcgen": 7
     }
   },
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 119,
-    "records_redacted": 35,
+    "records_processed": 126,
+    "records_redacted": 42,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -160,6 +174,12 @@
       {
         "at": 64,
         "date": "2016-01"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 105,
+        "module": "arcane_anthology"
       }
     ],
     "class_feature_primary_files": [
@@ -226,6 +246,16 @@
         "at": 47
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 60
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 60
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 64,
@@ -242,6 +272,67 @@
       {
         "at": 64,
         "variant": "ArcaneAnthology"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 96,
+        "code": "ArcA"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 60,
+        "code": "ArcA"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 60,
+        "code": "ArcA"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 90,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Arcane Anthology",
+        "lst_rel": "pathfinder/paizo/player_companion/arcane_anthology/arca_spells.lst",
+        "spell_id": "arcane_anthology",
+        "table_id": "arcane_anthology/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 60,
+        "spell_id": "arcane_anthology"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 60,
+        "spell_file": "arca_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 60
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 60
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 60,
+        "code": "ArcA"
       }
     ]
   },
@@ -261,16 +352,6 @@
       "command": "python3 scripts/book_lane.py run --id arcane_anthology --pcgen-path pathfinder/paizo/player_companion/arcane_anthology (after the join's generators), then check",
       "what": "spell: 45 unit(s) not made in the lane",
       "where": "data/corpus/arcane_anthology/spell/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id arcane_anthology --pcgen-path pathfinder/paizo/player_companion/arcane_anthology (after the join's generators), then check",
-      "what": "trait: 7 unit(s) not made in the lane",
-      "where": "data/corpus/arcane_anthology/trait/"
-    },
-    {
-      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id arcane_anthology --pcgen-path pathfinder/paizo/player_companion/arcane_anthology",
-      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
-      "where": "data/corpus/arcane_anthology/"
     },
     {
       "command": "grep -n -F 'INCLUDES=Paths of Prestige' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/arcane_anthology\"/*.pcc",

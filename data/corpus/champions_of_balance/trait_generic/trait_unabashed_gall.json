@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:19:46Z",
+  "data": {
+    "key": "Trait ~ Unabashed Gall",
+    "name": "Unabashed Gall",
+    "description": "Whenever you commit an unexpected and outrageously unlawful act that would elicit a hostile response, you may attempt a Bluff check opposed by the opponent's Sense Motive check. If successful, you (and any knowing allies) may act in a surprise round. For each such ally, you take a cumulative -2 penalty on your Bluff check. If your Bluff check fails, there is no surprise round. Regardless of whether your Bluff check succeeds, you and any such allies treat your initiative checks as though you had each rolled a 1.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Unabashed Gall"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.SocialTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.SocialTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Unabashed Gall]"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you commit an unexpected and outrageously unlawful act that would elicit a hostile response, you may attempt a Bluff check opposed by the opponent's Sense Motive check. If successful, you (and any knowing allies) may act in a surprise round. For each such ally, you take a cumulative -2 penalty on your Bluff check. If your Bluff check fails, there is no surprise round. Regardless of whether your Bluff check succeeds, you and any such allies treat your initiative checks as though you had each rolled a 1."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities.lst",
+    "sha256": "4c8a780ad74f423b4e5f7ac6aaff288bb40eeb8754b4d9c4de4c817b9fb63498",
+    "line": 16,
+    "record_key": "Trait ~ Unabashed Gall"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

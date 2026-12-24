@@ -3,6 +3,9 @@
   "completeness": "full",
   "ingested_at": "2026-12-23T16:29:37Z",
   "data": {
+    "member_types": [
+      "PoisonDarterTalentChoice"
+    ],
     "key": "Rogue Talent ~ Extinguishing Strike",
     "name": "Extinguishing Strike*",
     "class": "Rogue",

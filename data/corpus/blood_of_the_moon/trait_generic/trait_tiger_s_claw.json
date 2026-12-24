@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:19:00Z",
+  "data": {
+    "key": "Trait ~ Tiger's Claw",
+    "name": "Tiger's Claw",
+    "description": "Your feline agility helps you inf lict a devastating blow at the end of a charge. Whenever you use the charge action, you gain a +i trait bonus on your weapon damage roll.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Tiger's Claw"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Skinwalker Race Trait.SpecialQuality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Tiger's Claw],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Weretiger-Kin"
+      },
+      {
+        "key": "DESC",
+        "value": "Your feline agility helps you inf lict a devastating blow at the end of a charge. Whenever you use the charge action, you gain a +i trait bonus on your weapon damage roll."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|Whenever you use the charge action, you gain a +1 trait bonus on your weapon damage roll."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_abilities.lst",
+    "sha256": "4dcde38414982646b7411f9efb7068165c50ebbd4e547c8c6b37111925489045",
+    "line": 28,
+    "record_key": "Trait ~ Tiger's Claw"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

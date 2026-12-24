@@ -112,6 +112,12 @@
         "date": "2009-04"
       }
     ],
+    "catalog_module": [
+      {
+        "at": 122,
+        "module": "dark_markets"
+      }
+    ],
     "class_family_books": [
       {
         "at": 18
@@ -181,6 +187,16 @@
         "at": 40
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 77
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 77
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 56,
@@ -197,6 +213,67 @@
       {
         "at": 56,
         "variant": "DarkMarkets"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 113,
+        "code": "DM"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 77,
+        "code": "DM"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 77,
+        "code": "DM"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 107,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Dark Markets - A Guide to Katapesh (Conversion)",
+        "lst_rel": "pathfinder/paizo/campaign_setting/dark_markets/dm_spells.lst",
+        "spell_id": "dark_markets",
+        "table_id": "dark_markets/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 77,
+        "spell_id": "dark_markets"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 77,
+        "spell_file": "dm_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 77
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 77
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 77,
+        "code": "DM"
       }
     ]
   },

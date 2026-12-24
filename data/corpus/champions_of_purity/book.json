@@ -5,6 +5,9 @@
   "kinds": {
     "class_feature": {
       "excluded": {},
+      "files": [
+        "cop_abilities_class.lst"
+      ],
       "held": 34,
       "pcgen": 34
     },
@@ -16,21 +19,33 @@
           "champions_of_purity:companion:eidolon_evolution_sacrifice"
         ]
       },
+      "files": [
+        "cop_abilities_companion.lst"
+      ],
       "held": 0,
       "pcgen": 3
     },
     "domain": {
       "excluded": {},
+      "files": [
+        "cop_domains.lst"
+      ],
       "held": 7,
       "pcgen": 7
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "cop_equip.lst"
+      ],
       "held": 9,
       "pcgen": 9
     },
     "equipment_modifier": {
       "excluded": {},
+      "files": [
+        "cop_equipmods.lst"
+      ],
       "held": 4,
       "pcgen": 4
     },
@@ -56,6 +71,9 @@
           "champions_of_purity:feat:worldwound_walker"
         ]
       },
+      "files": [
+        "cop_feats.lst"
+      ],
       "held": 0,
       "pcgen": 17
     },
@@ -75,36 +93,26 @@
           "champions_of_purity:spell:touch_of_mercy"
         ]
       },
+      "files": [
+        "cop_spells.lst"
+      ],
       "held": 0,
       "pcgen": 11
     },
     "trait": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "champions_of_purity:trait:trait_affable",
-          "champions_of_purity:trait:trait_blessed_touch",
-          "champions_of_purity:trait:trait_careful_combatant",
-          "champions_of_purity:trait:trait_chosen_of_lomedae",
-          "champions_of_purity:trait:trait_demon_smiter",
-          "champions_of_purity:trait:trait_hard_to_kill",
-          "champions_of_purity:trait:trait_hardly_a_fool",
-          "champions_of_purity:trait:trait_helpful",
-          "champions_of_purity:trait:trait_mediator",
-          "champions_of_purity:trait:trait_redeemer",
-          "champions_of_purity:trait:trait_spark_of_creation",
-          "champions_of_purity:trait:trait_transmuter_of_korada",
-          "champions_of_purity:trait:trait_weapon_of_peace"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "cop_abilities_traits.lst"
+      ],
+      "held": 13,
       "pcgen": 13
     }
   },
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 54,
-    "records_redacted": 0,
+    "records_processed": 67,
+    "records_redacted": 3,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -116,34 +124,6 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/champions_of_purity",
-  "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id champions_of_purity --pcgen-path pathfinder/paizo/player_companion/champions_of_purity (after the join's generators), then check",
-      "what": "companion: 3 unit(s) not made in the lane",
-      "where": "data/corpus/champions_of_purity/companion/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id champions_of_purity --pcgen-path pathfinder/paizo/player_companion/champions_of_purity (after the join's generators), then check",
-      "what": "feat: 17 unit(s) not made in the lane",
-      "where": "data/corpus/champions_of_purity/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id champions_of_purity --pcgen-path pathfinder/paizo/player_companion/champions_of_purity (after the join's generators), then check",
-      "what": "spell: 11 unit(s) not made in the lane",
-      "where": "data/corpus/champions_of_purity/spell/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id champions_of_purity --pcgen-path pathfinder/paizo/player_companion/champions_of_purity (after the join's generators), then check",
-      "what": "trait: 13 unit(s) not made in the lane",
-      "where": "data/corpus/champions_of_purity/trait/"
-    },
-    {
-      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id champions_of_purity --pcgen-path pathfinder/paizo/player_companion/champions_of_purity",
-      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
-      "where": "data/corpus/champions_of_purity/"
-    }
-  ],
   "registry": {
     "book_dirs": [
       {}
@@ -152,6 +132,12 @@
       {
         "at": 77,
         "date": "2013-04"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 117,
+        "module": "champions_of_purity"
       }
     ],
     "class_feature_primary_files": [
@@ -197,6 +183,16 @@
         "at": 64
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 72
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 72
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 76,
@@ -214,6 +210,85 @@
         "at": 76,
         "variant": "ChampionsOfPurity"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 108,
+        "code": "COP"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 72,
+        "code": "COP"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 72,
+        "code": "COP"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 102,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Champions of Purity",
+        "lst_rel": "pathfinder/paizo/player_companion/champions_of_purity/cop_spells.lst",
+        "spell_id": "champions_of_purity",
+        "table_id": "champions_of_purity/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 72,
+        "spell_id": "champions_of_purity"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 72,
+        "spell_file": "cop_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 72
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 72
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 72,
+        "code": "COP"
+      }
     ]
-  }
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_purity --pcgen-path pathfinder/paizo/player_companion/champions_of_purity (after the join's generators), then check",
+      "what": "companion: 3 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_purity/companion/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_purity --pcgen-path pathfinder/paizo/player_companion/champions_of_purity (after the join's generators), then check",
+      "what": "feat: 17 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_purity/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_purity --pcgen-path pathfinder/paizo/player_companion/champions_of_purity (after the join's generators), then check",
+      "what": "spell: 11 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_purity/spell/"
+    }
+  ]
 }

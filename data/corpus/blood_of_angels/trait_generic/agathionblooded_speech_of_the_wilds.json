@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:17:30Z",
+  "data": {
+    "key": "AgathionBlooded ~ Speech of the Wilds",
+    "name": "Speech of the Wilds",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AgathionBlooded ~ Speech of the Wilds"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Aasimar Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,AgathionBlooded ~ Speech of the Wilds],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRETEMPLATE:1,Aasimar ~ Agathion-Blooded],[PREABILITY:1,CATEGORY=Special Ability,Adopted Race ~ Aasimar]"
+      },
+      {
+        "key": "BONUS",
+        "value": "LANGUAGES|NUMBER|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_abilities.lst",
+    "sha256": "afff69d81c3cc28e56cc123168c660c11b6ff88421e51e4c143308aa6a2c7f65",
+    "line": 13,
+    "record_key": "AgathionBlooded ~ Speech of the Wilds"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

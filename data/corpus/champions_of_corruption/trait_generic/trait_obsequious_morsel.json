@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:20:11Z",
+  "data": {
+    "key": "Trait ~ Obsequious Morsel",
+    "name": "Obsequious Morsel",
+    "description": "Once per day as a swift action, you can use sanctuary as a spell-like ability (caster level = your highest caster level, or 1st if you have no caster level), with a DC of %1. Only undead must save to attack you (other creature types are not affected). The effect ends as soon as you attack a creature, as normal.|10+floor(CASTERLEVEL/2)+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Obsequious Morsel"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Obsequious Morsel]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day as a swift action, you can use sanctuary as a spell-like ability (caster level = your highest caster level, or 1st if you have no caster level), with a DC of %1. Only undead must save to attack you (other creature types are not affected). The effect ends as soon as you attack a creature, as normal.|10+floor(CASTERLEVEL/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities.lst",
+    "sha256": "9a71b4ddb82957cd328e6deb26fac735714134c1791ff5d21643638f9cb02155",
+    "line": 21,
+    "record_key": "Trait ~ Obsequious Morsel"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

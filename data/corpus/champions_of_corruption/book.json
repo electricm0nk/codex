@@ -5,11 +5,17 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "coc_abilities.lst"
+      ],
       "held": 3,
       "pcgen": 3
     },
     "class_feature": {
       "excluded": {},
+      "files": [
+        "coc_abilities_class.lst"
+      ],
       "held": 30,
       "pcgen": 30
     },
@@ -23,16 +29,25 @@
           "champions_of_corruption:companion:evolution_sticky"
         ]
       },
+      "files": [
+        "coc_abilities_companion.lst"
+      ],
       "held": 0,
       "pcgen": 5
     },
     "domain": {
       "excluded": {},
+      "files": [
+        "coc_domains.lst"
+      ],
       "held": 8,
       "pcgen": 8
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "coc_equip_general.lst"
+      ],
       "held": 27,
       "pcgen": 27
     },
@@ -42,6 +57,9 @@
           "champions_of_corruption:feat:damnation_feat"
         ]
       },
+      "files": [
+        "coc_feats.lst"
+      ],
       "held": 17,
       "pcgen": 18
     },
@@ -53,35 +71,26 @@
           "champions_of_corruption:spell:wracking_ray"
         ]
       },
+      "files": [
+        "coc_spells.lst"
+      ],
       "held": 0,
       "pcgen": 3
     },
     "trait": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "champions_of_corruption:trait:trait_bloody_minded",
-          "champions_of_corruption:trait:trait_detect_disobedience",
-          "champions_of_corruption:trait:trait_divine_deceiver",
-          "champions_of_corruption:trait:trait_horrifying_mind",
-          "champions_of_corruption:trait:trait_obsequious_morsel",
-          "champions_of_corruption:trait:trait_passionate_inertia",
-          "champions_of_corruption:trait:trait_punish_insurrection",
-          "champions_of_corruption:trait:trait_shadowsight",
-          "champions_of_corruption:trait:trait_social_slaver",
-          "champions_of_corruption:trait:trait_subjective_truth",
-          "champions_of_corruption:trait:trait_wardbreaker",
-          "champions_of_corruption:trait:trait_wicked_leader"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "coc_abilities.lst"
+      ],
+      "held": 12,
       "pcgen": 12
     }
   },
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 85,
-    "records_redacted": 0,
+    "records_processed": 97,
+    "records_redacted": 5,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -113,34 +122,6 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/champions_of_corruption",
-  "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id champions_of_corruption --pcgen-path pathfinder/paizo/player_companion/champions_of_corruption (after the join's generators), then check",
-      "what": "companion: 5 unit(s) not made in the lane",
-      "where": "data/corpus/champions_of_corruption/companion/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id champions_of_corruption --pcgen-path pathfinder/paizo/player_companion/champions_of_corruption (after the join's generators), then check",
-      "what": "feat: 1 unit(s) not made in the lane",
-      "where": "data/corpus/champions_of_corruption/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id champions_of_corruption --pcgen-path pathfinder/paizo/player_companion/champions_of_corruption (after the join's generators), then check",
-      "what": "spell: 3 unit(s) not made in the lane",
-      "where": "data/corpus/champions_of_corruption/spell/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id champions_of_corruption --pcgen-path pathfinder/paizo/player_companion/champions_of_corruption (after the join's generators), then check",
-      "what": "trait: 12 unit(s) not made in the lane",
-      "where": "data/corpus/champions_of_corruption/trait/"
-    },
-    {
-      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id champions_of_corruption --pcgen-path pathfinder/paizo/player_companion/champions_of_corruption",
-      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
-      "where": "data/corpus/champions_of_corruption/"
-    }
-  ],
   "registry": {
     "book_dirs": [
       {}
@@ -149,6 +130,12 @@
       {
         "at": 76,
         "date": "2014-09"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 116,
+        "module": "champions_of_corruption"
       }
     ],
     "class_feature_primary_files": [
@@ -215,6 +202,16 @@
         "at": 57
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 71
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 71
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 75,
@@ -232,6 +229,85 @@
         "at": 75,
         "variant": "ChampionsOfCorruption"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 107,
+        "code": "COC"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 71,
+        "code": "COC"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 71,
+        "code": "COC"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 101,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Champions of Corruption",
+        "lst_rel": "pathfinder/paizo/player_companion/champions_of_corruption/coc_spells.lst",
+        "spell_id": "champions_of_corruption",
+        "table_id": "champions_of_corruption/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 71,
+        "spell_id": "champions_of_corruption"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 71,
+        "spell_file": "coc_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 71
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 71
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 71,
+        "code": "COC"
+      }
     ]
-  }
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_corruption --pcgen-path pathfinder/paizo/player_companion/champions_of_corruption (after the join's generators), then check",
+      "what": "companion: 5 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_corruption/companion/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_corruption --pcgen-path pathfinder/paizo/player_companion/champions_of_corruption (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_corruption/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_corruption --pcgen-path pathfinder/paizo/player_companion/champions_of_corruption (after the join's generators), then check",
+      "what": "spell: 3 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_corruption/spell/"
+    }
+  ]
 }

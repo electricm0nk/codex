@@ -5,6 +5,9 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "hotj_abilities.lst"
+      ],
       "held": 12,
       "pcgen": 12
     },
@@ -15,16 +18,26 @@
           "heart_of_the_jungle:companion:companion_pygmy_hippopotamus"
         ]
       },
+      "files": [
+        "hotj_abilities_companion.lst",
+        "hotj_races_companion.lst"
+      ],
       "held": 0,
       "pcgen": 2
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "hotj_equip_general.lst"
+      ],
       "held": 2,
       "pcgen": 2
     },
     "language": {
       "excluded": {},
+      "files": [
+        "hotj_languages.lst"
+      ],
       "held": 1,
       "pcgen": 1
     },
@@ -38,6 +51,9 @@
           "heart_of_the_jungle:monster:treant_tobongo"
         ]
       },
+      "files": [
+        "hotj_races.lst"
+      ],
       "held": 0,
       "pcgen": 5
     },
@@ -56,6 +72,9 @@
           "heart_of_the_jungle:monster_ability:tobongo_treespeech"
         ]
       },
+      "files": [
+        "hotj_abilities_race.lst"
+      ],
       "held": 0,
       "pcgen": 10
     }
@@ -80,29 +99,6 @@
   "needs": [],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle",
-  "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id heart_of_the_jungle --pcgen-path pathfinder/paizo/campaign_setting/heart_of_the_jungle (after the join's generators), then check",
-      "what": "companion: 2 unit(s) not made in the lane",
-      "where": "data/corpus/heart_of_the_jungle/companion/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id heart_of_the_jungle --pcgen-path pathfinder/paizo/campaign_setting/heart_of_the_jungle (after the join's generators), then check",
-      "what": "monster: 5 unit(s) not made in the lane",
-      "where": "data/corpus/heart_of_the_jungle/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id heart_of_the_jungle --pcgen-path pathfinder/paizo/campaign_setting/heart_of_the_jungle (after the join's generators), then check",
-      "what": "monster_ability: 10 unit(s) not made in the lane",
-      "where": "data/corpus/heart_of_the_jungle/monster_ability/"
-    },
-    {
-      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/heart_of_the_jungle\"/*.pcc",
-      "what": "third-party COPYRIGHT line(s) [4, 5, 6, 7, 8, 9, 10, 11, 12] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
-      "where": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/*.pcc"
-    }
-  ],
   "registry": {
     "book_dirs": [
       {}
@@ -150,5 +146,28 @@
         "at": 49
       }
     ]
-  }
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id heart_of_the_jungle --pcgen-path pathfinder/paizo/campaign_setting/heart_of_the_jungle (after the join's generators), then check",
+      "what": "companion: 2 unit(s) not made in the lane",
+      "where": "data/corpus/heart_of_the_jungle/companion/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id heart_of_the_jungle --pcgen-path pathfinder/paizo/campaign_setting/heart_of_the_jungle (after the join's generators), then check",
+      "what": "monster: 5 unit(s) not made in the lane",
+      "where": "data/corpus/heart_of_the_jungle/monster/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id heart_of_the_jungle --pcgen-path pathfinder/paizo/campaign_setting/heart_of_the_jungle (after the join's generators), then check",
+      "what": "monster_ability: 10 unit(s) not made in the lane",
+      "where": "data/corpus/heart_of_the_jungle/monster_ability/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/heart_of_the_jungle\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [4, 5, 6, 7, 8, 9, 10, 11, 12] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/*.pcc"
+    }
+  ]
 }

@@ -5,6 +5,9 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "cotr_abilities_faith.lst"
+      ],
       "held": 183,
       "pcgen": 183
     },
@@ -14,21 +17,34 @@
           "chronicle_of_the_righteous:class:mystery_cultist"
         ]
       },
+      "files": [
+        "cotr_classes.lst"
+      ],
       "held": 0,
       "pcgen": 1
     },
     "class_feature": {
       "excluded": {},
+      "files": [
+        "cotr_abilities_class.lst"
+      ],
       "held": 9,
       "pcgen": 9
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "cotr_equip_arms_armor.lst",
+        "cotr_equip_general.lst"
+      ],
       "held": 7,
       "pcgen": 7
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "cotr_feats.lst"
+      ],
       "held": 1,
       "pcgen": 1
     },
@@ -42,6 +58,9 @@
           "chronicle_of_the_righteous:monster:azata_veranallia"
         ]
       },
+      "files": [
+        "cotr_races.lst"
+      ],
       "held": 0,
       "pcgen": 5
     },
@@ -67,6 +86,9 @@
           "chronicle_of_the_righteous:monster_ability:veranallia_winter_sickle"
         ]
       },
+      "files": [
+        "cotr_abilities_race.lst"
+      ],
       "held": 0,
       "pcgen": 17
     },
@@ -81,6 +103,9 @@
           "chronicle_of_the_righteous:spell:vinetrap"
         ]
       },
+      "files": [
+        "cotr_spells.lst"
+      ],
       "held": 0,
       "pcgen": 6
     }
@@ -145,6 +170,12 @@
       {
         "at": 48,
         "date": "2013-05"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 118,
+        "module": "chronicle_of_the_righteous"
       }
     ],
     "class_family_books": [
@@ -220,6 +251,16 @@
         "at": 34
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 73
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 73
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 52,
@@ -236,6 +277,67 @@
       {
         "at": 52,
         "variant": "ChronicleOfTheRighteous"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 109,
+        "code": "CotR"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 73,
+        "code": "CotR"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 73,
+        "code": "CotR"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 103,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Chronicle of the Righteous",
+        "lst_rel": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_spells.lst",
+        "spell_id": "chronicle_of_the_righteous",
+        "table_id": "chronicle_of_the_righteous/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 73,
+        "spell_id": "chronicle_of_the_righteous"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 73,
+        "spell_file": "cotr_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 73
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 73
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 73,
+        "code": "CotR"
       }
     ]
   },

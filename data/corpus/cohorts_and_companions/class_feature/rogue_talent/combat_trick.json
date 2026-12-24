@@ -3,6 +3,9 @@
   "completeness": "full",
   "ingested_at": "2026-12-23T19:25:15Z",
   "data": {
+    "member_types": [
+      "WhiteHairedWitchRogueTalent"
+    ],
     "key": "Rogue Talent ~ Combat Trick",
     "name": "Combat Trick",
     "class": "Rogue",

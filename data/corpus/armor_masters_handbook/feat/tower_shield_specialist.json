@@ -3,6 +3,9 @@
   "completeness": "full",
   "ingested_at": "2026-12-23T16:39:31Z",
   "data": {
+    "member_types": [
+      "ShieldMastery"
+    ],
     "key": "Tower Shield Specialist",
     "category": "Combat",
     "name": "Tower Shield Specialist",

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:19:00Z",
+  "data": {
+    "key": "Trait ~ Reviving Rest",
+    "name": "Reviving Rest",
+    "description": "When you first demonstrated your were bear ancestry, you slept for a week and awoke feeling more refreshed than ever before. Whenever you undergo complete bed rest for 24 hours, you recover an amount of hit points equal to three times your character level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Reviving Rest"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Skinwalker Race Trait.SpecialQuality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Reviving Rest],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Werebear-Kin"
+      },
+      {
+        "key": "DESC",
+        "value": "When you first demonstrated your were bear ancestry, you slept for a week and awoke feeling more refreshed than ever before. Whenever you undergo complete bed rest for 24 hours, you recover an amount of hit points equal to three times your character level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_abilities.lst",
+    "sha256": "4dcde38414982646b7411f9efb7068165c50ebbd4e547c8c6b37111925489045",
+    "line": 13,
+    "record_key": "Trait ~ Reviving Rest"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

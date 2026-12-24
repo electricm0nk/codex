@@ -3,6 +3,9 @@
   "completeness": "full",
   "ingested_at": "2026-12-23T16:29:37Z",
   "data": {
+    "member_types": [
+      "EnlightenedBloodragerFeatChoice"
+    ],
     "key": "Enlightened Bloodrager ~ Bloodline Feat",
     "name": "Bloodline Feat",
     "class": "Bloodrager",

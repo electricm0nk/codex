@@ -260,6 +260,37 @@ pub mod sargava_the_lost_colony;
 pub mod spymasters_handbook;
 pub mod taldor_echoes_of_glory;
 pub mod undead_slayers_handbook;
+pub mod agents_of_evil;
+pub mod andoran_birthplace_of_freedom;
+pub mod aquatic_adventures;
+pub mod arcane_anthology;
+pub mod armor_masters_handbook;
+pub mod artifacts_and_legends;
+pub mod black_markets;
+pub mod blood_of_angels;
+pub mod blood_of_fiends;
+pub mod blood_of_shadows;
+pub mod blood_of_the_elements;
+pub mod blood_of_the_moon;
+pub mod blood_of_the_night;
+pub mod champions_of_balance;
+pub mod champions_of_corruption;
+pub mod champions_of_purity;
+pub mod chronicle_of_the_righteous;
+pub mod cities_of_golarion;
+pub mod classic_treasures_revisited;
+pub mod cohorts_and_companions;
+pub mod dark_markets;
+pub mod demon_hunters_handbook;
+pub mod dirty_tactics_toolbox;
+pub mod disciples_doctrine;
+pub mod distant_worlds;
+pub mod divine_anthology;
+pub mod faction_guide;
+pub mod guide_to_the_river_kingdoms;
+pub mod pathfinder_society_field_guide;
+pub mod rival_guide;
+pub mod seekers_of_secrets;
 // END GENERATED book_registry catalog_module
 /// Identifies which Paizo rule book a table cell or resolved corpus
 /// record belongs to.
@@ -622,28 +653,51 @@ pub enum RuleSetId {
     DarkMarkets,
     PathfinderSocietyFieldGuide,
     Asol,
+    FactionGuide,
     Bog,
+    GuideToTheRiverKingdoms,
     Ceod,
+    RivalGuide,
     CurseOfTheCrimsonThronePlayersGuide,
+    SeekersOfSecrets,
+    AgentsOfEvil,
     HellsRebelsPlayersGuide,
+    AlchemyManual,
     IronGodsPlayersGuide,
+    ArcaneAnthology,
     LegacyOfFirePlayersGuide,
+    ArmorMastersHandbook,
     RiseOfTheRunelordsRiseOfTheRunelordsAe,
     SecondDarknessAp15,
+    BlackMarkets,
     SecondDarknessAp16,
+    BloodOfAngels,
     SecondDarknessAp17,
+    BloodOfFiends,
     SecondDarknessPlayersGuide,
+    BloodOfShadows,
     IronfangInvasionAp115,
+    BloodOfTheElements,
     IronfangInvasionAp116,
+    BloodOfTheMoon,
     DragonEmpiresPrimer,
+    BloodOfTheNight,
     DragonslayersHandbook,
+    ChampionsOfBalance,
     DungeoneersHandbook,
+    ChampionsOfCorruption,
     Dog,
+    ChampionsOfPurity,
     ElementalMastersHandbook,
+    CohortsAndCompanions,
     Eog,
+    DemonHuntersHandbook,
     FaithsAndPhilosophies,
+    DirtyTacticsToolbox,
     FaithsOfBalance,
+    DisciplesDoctrine,
     FaithsOfCorruption,
+    DivineAnthology,
     FaithsOfPurity,
     FamiliarFolio,
     GiantHuntersHandbook,

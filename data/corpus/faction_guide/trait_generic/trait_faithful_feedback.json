@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:22:52Z",
+  "data": {
+    "key": "Trait ~ Faithful Feedback",
+    "name": "Faithful Feedback",
+    "description": "Whenever you cast a spell belonging to the healing subschool on someone of your religion, increase the hit points healed by +1.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Faithful Feedback"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.FaithTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.FaithTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Faithful Feedback]"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you cast a spell belonging to the healing subschool on someone of your religion, increase the hit points healed by +1."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_abilities.lst",
+    "sha256": "d3458cce32b7a5f6de7df4b4d4fcd3a06cf44d29ce9402e0813b3a1a443c2224",
+    "line": 25,
+    "record_key": "Trait ~ Faithful Feedback"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

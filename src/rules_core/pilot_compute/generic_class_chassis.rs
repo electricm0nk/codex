@@ -106,6 +106,8 @@ pub const CLASS_FAMILY_BOOKS: &[&str] = &[
     "people_of_the_sands",
     "taldor_echoes_of_glory",
     "undead_slayers_handbook",
+    "champions_of_balance",
+    "seekers_of_secrets",
     // END GENERATED book_registry class_family_books
     // Last, kept by hand (a book the join adds goes before them).
     "core_rulebook",

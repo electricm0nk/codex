@@ -91,6 +91,12 @@
         "date": "2014-08"
       }
     ],
+    "catalog_module": [
+      {
+        "at": 126,
+        "module": "distant_worlds"
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 37,
@@ -126,6 +132,77 @@
     "equipment_raw_token_books": [
       {
         "at": 44
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 81
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 81
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 117,
+        "code": "DW"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 81,
+        "code": "DW"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 81,
+        "code": "DW"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 111,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Pathfinder Campaign Setting: Distant Worlds",
+        "lst_rel": "pathfinder/paizo/campaign_setting/distant_worlds/dw_spells.lst",
+        "spell_id": "distant_worlds",
+        "table_id": "distant_worlds/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 81,
+        "spell_id": "distant_worlds"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 81,
+        "spell_file": "dw_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 81
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 81
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 81,
+        "code": "DW"
       }
     ]
   },

@@ -1,0 +1,83 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:22:07Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_disciples_doctrine_dd_abilities_lst_28)",
+    "name": "Codex-Named Unit (trait_disciples_doctrine_dd_abilities_lst_28)",
+    "description": "The creature gains fire resistance %1.|EmberstormQuahAspect",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.FaithTrait"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.Animal Focus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EmberstormQuahAspect|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The creature gains fire resistance %1.|EmberstormQuahAspect"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EmberstormQuahAspect|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EmberstormQuahAspect|5|PRELEVEL:MIN=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EmberstormQuahAspect|5|PRELEVEL:MIN=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalFocusBearDisabled|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities.lst",
+    "sha256": "c3051a5b224d38c2b98a90e5a162878f6641d7186b5c90f279c5aba3fd00a69d",
+    "line": 28,
+    "record_key": "Codex-Named Unit (trait_disciples_doctrine_dd_abilities_lst_28)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "disciples_doctrine:dd_abilities.lst:28"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "city_of_strangers/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "city_of_strangers",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Caulborn",
+      "name": "Caulborn",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Extraplanar",
+      "challenge_rating": "7",
+      "monster_class": "Outsider:9",
+      "source_page": "p.62",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 6
+        },
+        {
+          "ability": "DEX",
+          "amount": 9
+        },
+        {
+          "ability": "CON",
+          "amount": 6
+        },
+        {
+          "ability": "INT",
+          "amount": 14
+        },
+        {
+          "ability": "WIS",
+          "amount": 10
+        },
+        {
+          "ability": "CHA",
+          "amount": 8
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Caulborn ~ Consume Thoughts",
+        "Caulborn ~ Cooperative Scrying",
+        "Caulborn ~ Hive Mind",
+        "Caulborn ~ Premonition",
+        "Caulborn ~ Psychic Deflection",
+        "Caulborn ~ Racial Memory",
+        "Caulborn ~ Thoughtsense"
+      ],
+      "external_ability_refs": [],
+      "source_file": "cos_races",
+      "source_line": 5
+    }
+  ]
+}

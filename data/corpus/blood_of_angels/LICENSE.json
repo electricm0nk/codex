@@ -12,8 +12,8 @@
     "signed_off": false,
     "signed_off_at": null
   },
-  "records_processed": 156,
-  "records_redacted": 0,
+  "records_processed": 176,
+  "records_redacted": 2,
   "redaction_policy": {
     "blacklist_source": "docs/governance/ogl-pi-blacklist.md",
     "blacklist_version_reviewed": "2026-07-27",
@@ -22,5 +22,5 @@
     "schema_preserving": true
   },
   "redistribution_posture": "ogl-notice-attached",
-  "screening_method_note": "records_processed 156 = find data/corpus/blood_of_angels -mindepth 2 -name '*.json' ! -name LICENSE.json ! -name book.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l; records_redacted 0 = those whose pi_marker or pi_field is set or whose license is not OGL. Third-party COPYRIGHT lines: 0 (book.json license). Written by scripts/book_lane.py; not an exhaustive human legal review."
+  "screening_method_note": "records_processed 176 = find data/corpus/blood_of_angels -mindepth 2 -name '*.json' ! -name LICENSE.json ! -name book.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l; records_redacted 2 = those whose pi_marker or pi_field is set or whose license is not OGL. Third-party COPYRIGHT lines: 0 (book.json license). Written by scripts/book_lane.py; not an exhaustive human legal review."
 }

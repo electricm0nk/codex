@@ -1,0 +1,353 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "heart_of_the_jungle/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "heart_of_the_jungle",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Angazhani",
+      "name": "Angazhani",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        },
+        {
+          "mode": "Climb",
+          "feet": 40
+        }
+      ],
+      "race_type": "Magical Beast",
+      "race_subtype": null,
+      "challenge_rating": "9",
+      "monster_class": "Magical Beast:12",
+      "source_page": "p.58",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        },
+        {
+          "name": "Claw",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 10
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "CON",
+          "amount": 8
+        },
+        {
+          "ability": "INT",
+          "amount": 2
+        },
+        {
+          "ability": "WIS",
+          "amount": 4
+        },
+        {
+          "ability": "CHA",
+          "amount": 4
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "14",
+          "spell": "Deeper Darkness",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "14",
+          "spell": "Dimension Door",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "14",
+          "spell": "Dispel Magic",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "14",
+          "spell": "Dominate Monster",
+          "save_dc_token": "19+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "14",
+          "spell": "Fear",
+          "save_dc_token": "14+CHA"
+        }
+      ],
+      "ability_keys": [
+        "Angazhani ~ Martial Training"
+      ],
+      "external_ability_refs": [
+        "Immunity to Electricity",
+        "Immunity to Poison",
+        "Resistance to Acid",
+        "Resistance to Cold",
+        "Resistance to Fire",
+        "Scent",
+        "See Invisibility ~ Constant"
+      ],
+      "source_file": "hotj_races",
+      "source_line": 7
+    },
+    {
+      "key": "Botfly (Giant)",
+      "name": "Botfly (Giant)",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 5
+        },
+        {
+          "mode": "Fly",
+          "feet": 60
+        }
+      ],
+      "race_type": "Vermin",
+      "race_subtype": null,
+      "challenge_rating": "1/3",
+      "monster_class": "Vermin:1",
+      "source_page": "p.59",
+      "natural_attacks": [
+        {
+          "name": "Sting",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -8
+        },
+        {
+          "ability": "CHA",
+          "amount": -8
+        },
+        {
+          "ability": "DEX",
+          "amount": 4
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Giant Botfly ~ Infestation"
+      ],
+      "external_ability_refs": [
+        "Flight Maneuverability"
+      ],
+      "source_file": "hotj_races",
+      "source_line": 8
+    },
+    {
+      "key": "Botfly Swarm",
+      "name": "Botfly Swarm",
+      "size": "F",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 0
+        },
+        {
+          "mode": "Fly",
+          "feet": 60
+        }
+      ],
+      "race_type": "Vermin",
+      "race_subtype": null,
+      "challenge_rating": "4",
+      "monster_class": "Vermin:9",
+      "source_page": "p.59",
+      "natural_attacks": [
+        {
+          "name": "Swarm",
+          "damage_dice": "2d6"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -8
+        },
+        {
+          "ability": "CHA",
+          "amount": -8
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Botfly Swarm ~ Infestation"
+      ],
+      "external_ability_refs": [
+        "Flight Maneuverability"
+      ],
+      "source_file": "hotj_races",
+      "source_line": 9
+    },
+    {
+      "key": "Pygmy Hippopotamus",
+      "name": "Pygmy Hippopotamus",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "5",
+      "monster_class": "Animal:7",
+      "source_page": "p.60",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 16
+        },
+        {
+          "ability": "CON",
+          "amount": 10
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "CHA",
+          "amount": -6
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Hippopotamus ~ Blood Sweat",
+        "Hippopotamus ~ Hold Breath"
+      ],
+      "external_ability_refs": [
+        "Hippopotamus ~ Capsize",
+        "Scent"
+      ],
+      "source_file": "hotj_races",
+      "source_line": 10
+    },
+    {
+      "key": "Treant (Tobongo)",
+      "name": "Treant (Tobongo)",
+      "size": "G",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        }
+      ],
+      "race_type": "Plant",
+      "race_subtype": null,
+      "challenge_rating": "12",
+      "monster_class": "Plant:14",
+      "source_page": "p.61",
+      "natural_attacks": [
+        {
+          "name": "Slam",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 24
+        },
+        {
+          "ability": "DEX",
+          "amount": -2
+        },
+        {
+          "ability": "CON",
+          "amount": 16
+        },
+        {
+          "ability": "INT",
+          "amount": 4
+        },
+        {
+          "ability": "WIS",
+          "amount": 6
+        },
+        {
+          "ability": "CHA",
+          "amount": 8
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "11",
+          "spell": "Entangle",
+          "save_dc_token": "14+CHA"
+        }
+      ],
+      "ability_keys": [
+        "Tobongo ~ Animate Trees",
+        "Tobongo ~ Curse of Barkflesh",
+        "Tobongo ~ Double Damage",
+        "Tobongo ~ Shake the Earth",
+        "Tobongo ~ Treespeech"
+      ],
+      "external_ability_refs": [
+        "Grab",
+        "Rock Throwing",
+        "Trample",
+        "Vulnerability to Fire"
+      ],
+      "source_file": "hotj_races",
+      "source_line": 11
+    }
+  ]
+}

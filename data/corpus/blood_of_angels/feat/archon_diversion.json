@@ -3,6 +3,9 @@
   "completeness": "full",
   "ingested_at": "2026-12-23T16:39:31Z",
   "data": {
+    "member_types": [
+      "FirstMothersFangCombatFeat"
+    ],
     "key": "Archon Diversion",
     "category": "Combat",
     "name": "Archon Diversion",

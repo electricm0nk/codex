@@ -5,31 +5,49 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "deg_abilities.lst"
+      ],
       "held": 8,
       "pcgen": 8
     },
     "deity": {
       "excluded": {},
+      "files": [
+        "deg_deities.lst"
+      ],
       "held": 14,
       "pcgen": 14
     },
     "domain": {
       "excluded": {},
+      "files": [
+        "deg_domains.lst"
+      ],
       "held": 1,
       "pcgen": 1
     },
     "language": {
       "excluded": {},
+      "files": [
+        "deg_languages.lst"
+      ],
       "held": 6,
       "pcgen": 6
     },
     "race_trait": {
       "excluded": {},
+      "files": [
+        "deg_abilities_race.lst"
+      ],
       "held": 5,
       "pcgen": 5
     },
     "template": {
       "excluded": {},
+      "files": [
+        "deg_templates.lst"
+      ],
       "held": 8,
       "pcgen": 8
     }

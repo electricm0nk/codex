@@ -1,0 +1,87 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:22:07Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_disciples_doctrine_dd_abilities_lst_33)",
+    "name": "Codex-Named Unit (trait_disciples_doctrine_dd_abilities_lst_33)",
+    "description": "The creature gains a +%1 bonus on saving throws against fear effects and mind-affecting effects.|WillOWispQuahAspect",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.FaithTrait"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.Animal Focus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WillOWispQuahAspect|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The creature gains a +%1 bonus on saving throws against fear effects and mind-affecting effects.|WillOWispQuahAspect"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WillOWispQuahAspect|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WillOWispQuahAspect|2|PRELEVEL:MIN=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WillOWispQuahAspect|2|PRELEVEL:MIN=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalFocusWolfDisabled|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 trait bonus against fear and mind-affecting effects|WillOWispQuahAspect"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities.lst",
+    "sha256": "c3051a5b224d38c2b98a90e5a162878f6641d7186b5c90f279c5aba3fd00a69d",
+    "line": 33,
+    "record_key": "Codex-Named Unit (trait_disciples_doctrine_dd_abilities_lst_33)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "disciples_doctrine:dd_abilities.lst:33"
+  }
+}

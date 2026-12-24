@@ -5,21 +5,33 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "am_abilities.lst"
+      ],
       "held": 2,
       "pcgen": 2
     },
     "class_feature": {
       "excluded": {},
+      "files": [
+        "am_abilities_class.lst"
+      ],
       "held": 6,
       "pcgen": 6
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "am_equip.lst"
+      ],
       "held": 145,
       "pcgen": 145
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "am_feats.lst"
+      ],
       "held": 7,
       "pcgen": 7
     }
@@ -54,14 +66,6 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/alchemy_manual",
-  "schema_version": 1,
-  "todo": [
-    {
-      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/alchemy_manual\"/*.pcc",
-      "what": "third-party COPYRIGHT line(s) [3, 4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
-      "where": "pathfinder/paizo/player_companion/alchemy_manual/*.pcc"
-    }
-  ],
   "registry": {
     "book_dirs": [
       {}
@@ -154,5 +158,13 @@
         "variant": "AlchemyManual"
       }
     ]
-  }
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/alchemy_manual\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/alchemy_manual/*.pcc"
+    }
+  ]
 }
