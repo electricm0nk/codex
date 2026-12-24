@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:31Z",
+  "data": {
+    "key": "Trait ~ Chance Encounter",
+    "name": "Chance Encounter",
+    "description": "Once per day, if you fail an Acrobatics, Bluff, Disguise, Sleight of Hand, or Stealth check, you may immediately reroll that check as a free action. You must take the second result, even if it is worse.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Chance Encounter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Chance Encounter],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, if you fail an Acrobatics, Bluff, Disguise, Sleight of Hand, or Stealth check, you may immediately reroll that check as a free action. You must take the second result, even if it is worse."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Associated Mythic Path|Trickster."
+      },
+      {
+        "key": "ASPECT",
+        "value": "Multiple Characters|You and other characters were all saved by the same mysterious woman in your childhood. This could have been the same event, or she could have saved you on separate occasions--the discovery that someone else was saved by the mysterious stranger has resulted in a long friendship (or perhaps friendly rivalry) with the others she rescued."
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|Once per day, if you fail an Acrobatics, Bluff, Disguise, Sleight of Hand, or Stealth check, you may immediately reroll that check as a free action.|!PREABILITY:1,CATEGORY=Special Ability,Mythic Path ~ Trickster"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/players_guide/wotr_abilities.lst",
+    "sha256": "bfef2ed0562d395057fb82a16497b81096d42d48e631fc23cd909bcf1bac76c0",
+    "line": 6,
+    "record_key": "Trait ~ Chance Encounter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

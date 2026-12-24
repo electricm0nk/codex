@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:00Z",
+  "data": {
+    "key": "Sentinel Boon ~ Hadregash ~ Goblins Fight!",
+    "name": "Goblins Fight!",
+    "description": "Each day, upon performing your obedience, choose one of the following spell-like abilities: Thunderstomp 3/day, Bull's Strength 2/day, or Rage 1/day",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sentinel Boon ~ Hadregash ~ Goblins Fight!"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "Each day, upon performing your obedience, choose one of the following spell-like abilities: Thunderstomp 3/day, Bull's Strength 2/day, or Rage 1/day"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Temp Bonus ~ Sentinel of Hadregash|PREMULT:2,[PREVARGTEQ:DeificObedienceActive,1],[PRECLASS:1,Sentinel=1]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.77"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap117/ap117_abilities_faith.lst",
+    "sha256": "97dd6f9a149094e278a4c9d1946bbc26ff49e1bda65ff7040f264eeab424a8cd",
+    "line": 28,
+    "record_key": "Sentinel Boon ~ Hadregash ~ Goblins Fight!"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

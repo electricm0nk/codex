@@ -1,0 +1,58 @@
+{
+  "campaign": "Skull and Shackles Player's Guide",
+  "generated_by": "scripts/book_lane.py",
+  "id": "skull_and_shackles_players_guide",
+  "kinds": {
+    "language": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "skull_and_shackles_players_guide:language:polyglot"
+        ]
+      },
+      "files": [
+        "saspg_languages.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "saspg_abilities.lst"
+      ],
+      "held": 12,
+      "pcgen": 12
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 12,
+    "records_redacted": 2,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/skull_and_shackles/players_guide",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id skull_and_shackles_players_guide --pcgen-path pathfinder/paizo/adventure_path/skull_and_shackles/players_guide (after the join's generators), then check",
+      "what": "language: 1 unit(s) not made in the lane",
+      "where": "data/corpus/skull_and_shackles_players_guide/language/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/skull_and_shackles/players_guide\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/skull_and_shackles/players_guide/*.pcc"
+    }
+  ]
+}

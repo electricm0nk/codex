@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:36Z",
+  "data": {
+    "key": "Trait ~ Foe of the Strange",
+    "name": "Foe of the Strange",
+    "description": "You awake feeling emboldened after a terrifying nightmare. Instead of being frightened by the bizarre creatures from your nightmares, these experiences have steeled you against these startling alien beings. You know that you fell victim to strange circumstances and loathsome forces, but you refuse to give in to a creeping sense of helplessness. Instead, you vow to fight back against whoever or whatever is responsible for your current situation. The creatures of your nightmares won't hold fear over your head. You'll take the fight to them. You gain a +1 trait bonus on saving throws against extraordinary, spell-like, and supernatural abilities of aberrations (for example, a gibbering mouther's gibbering or an intellect devourer's confusion). In addition, whenever you're confused and roll to determine behavior in a given round, subtract 10 from the result.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Foe of the Strange"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Foe of the Strange],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You awake feeling emboldened after a terrifying nightmare. Instead of being frightened by the bizarre creatures from your nightmares, these experiences have steeled you against these startling alien beings. You know that you fell victim to strange circumstances and loathsome forces, but you refuse to give in to a creeping sense of helplessness. Instead, you vow to fight back against whoever or whatever is responsible for your current situation. The creatures of your nightmares won't hold fear over your head. You'll take the fight to them. You gain a +1 trait bonus on saving throws against extraordinary, spell-like, and supernatural abilities of aberrations (for example, a gibbering mouther's gibbering or an intellect devourer's confusion). In addition, whenever you're confused and roll to determine behavior in a given round, subtract 10 from the result."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|You gain a +1 trait bonus on saving throws against extraordinary, spell-like, and supernatural abilities of aberrations (for example, a gibbering mouther's gibbering or an intellect devourer's confusion). In addition, whenever you're confused and roll to determine behavior in a given round, subtract 10 from the result."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/strange_aeons/players_guide/sa_abilities.lst",
+    "sha256": "4410c54fbf55c9fd4b84ba55ab235f56f6bada9698f3b7ba2301dbc0e48f083c",
+    "line": 7,
+    "record_key": "Trait ~ Foe of the Strange"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,204 @@
+{
+  "campaign": "Skull and Shackles, Chapter 1 - The Wormwood Mutiny",
+  "generated_by": "scripts/book_lane.py",
+  "id": "skull_and_shackles_ap55",
+  "kinds": {
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "skull_and_shackles_ap55:class_feature:besmara_cleric_may_gain_familiar_in_exchange_for_a_domain",
+          "skull_and_shackles_ap55:class_feature:besmara_ranger_may_gain_a_familiar_in_exchange_for_an_animal_companion",
+          "skull_and_shackles_ap55:class_feature:default"
+        ]
+      },
+      "files": [
+        "ap55_abilities_class.lst"
+      ],
+      "held": 0,
+      "pcgen": 3
+    },
+    "companion": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "skull_and_shackles_ap55:companion:dodo",
+          "skull_and_shackles_ap55:companion:dwarf_caiman",
+          "skull_and_shackles_ap55:companion:familiar_dodo",
+          "skull_and_shackles_ap55:companion:familiar_dwarf_caiman",
+          "skull_and_shackles_ap55:companion:familiar_giant_isopod",
+          "skull_and_shackles_ap55:companion:familiar_mongoose",
+          "skull_and_shackles_ap55:companion:familiar_mongoose_celestial",
+          "skull_and_shackles_ap55:companion:familiar_mongoose_fiendish",
+          "skull_and_shackles_ap55:companion:familiar_osprey",
+          "skull_and_shackles_ap55:companion:familiar_osprey_celestial",
+          "skull_and_shackles_ap55:companion:familiar_osprey_fiendish",
+          "skull_and_shackles_ap55:companion:familiar_parrot",
+          "skull_and_shackles_ap55:companion:familiar_parrot_celestial",
+          "skull_and_shackles_ap55:companion:familiar_parrot_fiendish",
+          "skull_and_shackles_ap55:companion:familiar_sea_krait",
+          "skull_and_shackles_ap55:companion:familiar_sea_krait_celestial",
+          "skull_and_shackles_ap55:companion:familiar_sea_krait_fiendish",
+          "skull_and_shackles_ap55:companion:familiar_seal",
+          "skull_and_shackles_ap55:companion:familiar_snail_kite",
+          "skull_and_shackles_ap55:companion:familiar_snail_kite_celestial",
+          "skull_and_shackles_ap55:companion:familiar_snail_kite_fiendish",
+          "skull_and_shackles_ap55:companion:familiar_toucan",
+          "skull_and_shackles_ap55:companion:familiar_toucan_celestial",
+          "skull_and_shackles_ap55:companion:familiar_toucan_fiendish",
+          "skull_and_shackles_ap55:companion:giant_isopod",
+          "skull_and_shackles_ap55:companion:mongoose",
+          "skull_and_shackles_ap55:companion:osprey",
+          "skull_and_shackles_ap55:companion:parrot",
+          "skull_and_shackles_ap55:companion:sea_krait",
+          "skull_and_shackles_ap55:companion:seal",
+          "skull_and_shackles_ap55:companion:snail_kite",
+          "skull_and_shackles_ap55:companion:toucan"
+        ]
+      },
+      "files": [
+        "ap55_races_companions.lst"
+      ],
+      "held": 0,
+      "pcgen": 32
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "skull_and_shackles_ap55:equipment:besmara_s_tricorne",
+          "skull_and_shackles_ap55:equipment:boarding_pike_of_repelling",
+          "skull_and_shackles_ap55:equipment:frying_pan",
+          "skull_and_shackles_ap55:equipment:hospitality_s_hammock",
+          "skull_and_shackles_ap55:equipment:masterwork_cat_o_nine_tails",
+          "skull_and_shackles_ap55:equipment:masterwork_handaxe",
+          "skull_and_shackles_ap55:equipment:masterwork_rapier",
+          "skull_and_shackles_ap55:equipment:shackles_of_compliance",
+          "skull_and_shackles_ap55:equipment:steadfast_grapple",
+          "skull_and_shackles_ap55:equipment:tidewater_cutlass",
+          "skull_and_shackles_ap55:equipment:vindictive_harpoon"
+        ]
+      },
+      "files": [
+        "ap55_equip_arms_armor.lst",
+        "ap55_equip_magic_items.lst"
+      ],
+      "held": 0,
+      "pcgen": 11
+    },
+    "monster": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "skull_and_shackles_ap55:monster:dodo",
+          "skull_and_shackles_ap55:monster:dragon_tidepool",
+          "skull_and_shackles_ap55:monster:dwarf_caiman",
+          "skull_and_shackles_ap55:monster:giant_isopod",
+          "skull_and_shackles_ap55:monster:incutilis",
+          "skull_and_shackles_ap55:monster:kelpie_s_wrath",
+          "skull_and_shackles_ap55:monster:seal"
+        ]
+      },
+      "files": [
+        "ap55_races.lst"
+      ],
+      "held": 0,
+      "pcgen": 7
+    },
+    "monster_ability": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "skull_and_shackles_ap55:monster_ability:dwarf_caiman_hold_breath",
+          "skull_and_shackles_ap55:monster_ability:dwarf_caiman_sprint",
+          "skull_and_shackles_ap55:monster_ability:giant_isopod_curl",
+          "skull_and_shackles_ap55:monster_ability:incutilis_puppetmaster",
+          "skull_and_shackles_ap55:monster_ability:kelpie_s_wrath_fighter_training",
+          "skull_and_shackles_ap55:monster_ability:kelpie_s_wrath_keelhaul",
+          "skull_and_shackles_ap55:monster_ability:kelpie_s_wrath_rush",
+          "skull_and_shackles_ap55:monster_ability:kelpie_s_wrath_summon_draugr",
+          "skull_and_shackles_ap55:monster_ability:seal_hold_breath",
+          "skull_and_shackles_ap55:monster_ability:tidepool_dragon_attach"
+        ]
+      },
+      "files": [
+        "ap55_abilities_race.lst"
+      ],
+      "held": 0,
+      "pcgen": 10
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "skull_and_shackles_ap55:spell:advanced_scurvy",
+          "skull_and_shackles_ap55:spell:cloud_of_seasickness",
+          "skull_and_shackles_ap55:spell:freedom_of_movement_self_only"
+        ]
+      },
+      "files": [
+        "_pfs/pfs_ap55_spells.lst",
+        "ap55_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 0,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Skull and Shackles Player's Guide",
+      "path": "pathfinder/paizo/adventure_path/skull_and_shackles/players_guide",
+      "status": "lane:skull_and_shackles_players_guide"
+    },
+    {
+      "campaign": "Pirates of the Inner Sea",
+      "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea",
+      "status": "lane:pirates_of_the_inner_sea"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id skull_and_shackles_ap55 --pcgen-path pathfinder/paizo/adventure_path/skull_and_shackles/ap55 (after the join's generators), then check",
+      "what": "class_feature: 3 unit(s) not made in the lane",
+      "where": "data/corpus/skull_and_shackles_ap55/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id skull_and_shackles_ap55 --pcgen-path pathfinder/paizo/adventure_path/skull_and_shackles/ap55 (after the join's generators), then check",
+      "what": "companion: 32 unit(s) not made in the lane",
+      "where": "data/corpus/skull_and_shackles_ap55/companion/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id skull_and_shackles_ap55 --pcgen-path pathfinder/paizo/adventure_path/skull_and_shackles/ap55 (after the join's generators), then check",
+      "what": "equipment: 11 unit(s) not made in the lane",
+      "where": "data/corpus/skull_and_shackles_ap55/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id skull_and_shackles_ap55 --pcgen-path pathfinder/paizo/adventure_path/skull_and_shackles/ap55 (after the join's generators), then check",
+      "what": "monster: 7 unit(s) not made in the lane",
+      "where": "data/corpus/skull_and_shackles_ap55/monster/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id skull_and_shackles_ap55 --pcgen-path pathfinder/paizo/adventure_path/skull_and_shackles/ap55 (after the join's generators), then check",
+      "what": "monster_ability: 10 unit(s) not made in the lane",
+      "where": "data/corpus/skull_and_shackles_ap55/monster_ability/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id skull_and_shackles_ap55 --pcgen-path pathfinder/paizo/adventure_path/skull_and_shackles/ap55 (after the join's generators), then check",
+      "what": "spell: 3 unit(s) not made in the lane",
+      "where": "data/corpus/skull_and_shackles_ap55/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/skull_and_shackles/ap55\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/*.pcc"
+    }
+  ]
+}

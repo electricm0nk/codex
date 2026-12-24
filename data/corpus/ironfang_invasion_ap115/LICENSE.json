@@ -1,0 +1,26 @@
+{
+  "book": "ironfang_invasion_ap115",
+  "classified_at": "2026-12-23T09:59:39Z",
+  "classified_by_cycle": "book lane (scripts/book_lane.py run)",
+  "license_declaration": {
+    "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's .pcc carries ISOGL:YES and 12 COPYRIGHT line(s)",
+    "product_identity_note": "Named deities, NPCs and unique places are Product Identity; rules text is Open Game Content. Records are screened by the generators against the blacklist term list and the row's NAMEISPI:/DESCISPI: tokens.",
+    "product_identity_source": "the book's OGL Section 15 Product Identity section (its .pcc COPYRIGHT block)"
+  },
+  "operator_sign_off": {
+    "note": "Set true only after an operator has reviewed this book's classification pass, per docs/governance/ogl-pi-blacklist.md's DRAFT header.",
+    "signed_off": false,
+    "signed_off_at": null
+  },
+  "records_processed": 0,
+  "records_redacted": 0,
+  "redaction_policy": {
+    "blacklist_source": "docs/governance/ogl-pi-blacklist.md",
+    "blacklist_version_reviewed": "2026-07-27",
+    "marker": "[redacted PI]",
+    "pi_field_recorded": true,
+    "schema_preserving": true
+  },
+  "redistribution_posture": "ogl-notice-attached",
+  "screening_method_note": "records_processed 0 = find data/corpus/ironfang_invasion_ap115 -mindepth 2 -name '*.json' ! -name LICENSE.json ! -name book.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l; records_redacted 0 = those whose pi_marker or pi_field is set or whose license is not OGL. Third-party COPYRIGHT lines: 9 (book.json license). Written by scripts/book_lane.py; not an exhaustive human legal review."
+}

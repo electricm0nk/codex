@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:31Z",
+  "data": {
+    "key": "Trait ~ Stolen Fury",
+    "name": "Stolen Fury",
+    "description": "This nagging has instilled in you a fury against demonkind. Today, when you face demons in combat, those energies bolster your fury, granting you a +2 trait bonus on all combat maneuver checks against demons.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Stolen Fury"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Stolen Fury],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "This nagging has instilled in you a fury against demonkind. Today, when you face demons in combat, those energies bolster your fury, granting you a +2 trait bonus on all combat maneuver checks against demons."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Campaign Information|You were forced to take part in a demonic ritual as a youth after having been captured by cultists. Whatever the ritual's purpose may have been, it didn't work out the way your captors envisioned--rather than corrupting your soul, you absorbed the ritual's energy and made it your own before you escaped to safety. Ever since, you've been haunted by strange nightmares about the ritual, and have long felt that the energies it bathed you in have changed you. Recently, those energies have changed--it's as if you've finally managed to come to terms with your past and have turned the ritual's aftereffects to your advantage, following the old adage of what doesn't kill you makes you stronger. You've been unable to learn more about the ritual or what it was for, but the question lingers in the back of your head to this day."
+      },
+      {
+        "key": "ASPECT",
+        "value": "Associated Mythic Path|Champion."
+      },
+      {
+        "key": "ASPECT",
+        "value": "Multiple Characters|You and any other PC who takes this trait were all part of the same ritual, and it was only by working together that you managed to escape--further, the support of your fellow ritual survivors has played a key role in your coming to terms with it, and you retain a close bond of friendship (or perhaps a friendly rivalry) to this day."
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+2 trait bonus on all combat maneuver checks against demons.|!PREABILITY:1,CATEGORY=Special Ability,Mythic Path ~ Champion"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/players_guide/wotr_abilities.lst",
+    "sha256": "bfef2ed0562d395057fb82a16497b81096d42d48e631fc23cd909bcf1bac76c0",
+    "line": 10,
+    "record_key": "Trait ~ Stolen Fury"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:03:03Z",
+  "data": {
+    "key": "Noqual Armor Save Bonus",
+    "name": "Noqual Armor Save Bonus",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "SaveBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 resistance bonus vs. spells and spell-like abilities"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/shattered_star/ap61/ap61_abilities.lst",
+    "sha256": "08bfa3924328da1e7a0d4ec0000d572500292fe1e5342c8f192c2b4c136b5114",
+    "line": 18,
+    "record_key": "Noqual Armor Save Bonus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

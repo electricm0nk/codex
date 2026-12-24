@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:07Z",
+  "data": {
+    "key": "Dockside Brawler",
+    "name": "Dockside Brawler",
+    "description": "You gain a +1 trait bonus on damage rolls with brass knuckles (Advanced Player's Guide 176) and improvised weapons, and you start with Brass Knuckles.|!PRERULE:1,DisplayFullAbility",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Dockside Brawler],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 trait bonus on damage rolls with brass knuckles (Advanced Player's Guide 176) and improvised weapons, and you start with Brass Knuckles.|!PRERULE:1,DisplayFullAbility"
+      },
+      {
+        "key": "DESC",
+        "value": "You grew up on the dangerous docks of one of the Shackles' numerous ports or anchorages, and quickly learned that fists often make a better point than fancy words, especially when used the right way. You've always preferred action to talk, anyway. You gain a +1 trait bonus on damage rolls with brass knuckles (Advanced Player's Guide 176) and improvised weapons. While drinking at a tavern called the Formidably Maid in Port Peril last night, you got into a brawl with some of the other patrons. You handled yourself well, but a group of rough-looking characters ganged up on you and overwhelmed you, knocking you unconscious. Fortunately, you were able to conceal your brass knuckles when you were press-ganged, and you begin the campaign with them, regardless of your starting circumstances.|PRERULE:1,DisplayFullAbility"
+      },
+      {
+        "key": "KIT",
+        "value": "1|DocksideBrawler"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Effect|+1 damage with Brass Knuckles or Improvised Weapon."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/skull_and_shackles/players_guide/saspg_abilities.lst",
+    "sha256": "f4f222dd24a373e281f5c1779113737f50fb7492565cccb054066bdae7950337",
+    "line": 14,
+    "record_key": "Dockside Brawler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
