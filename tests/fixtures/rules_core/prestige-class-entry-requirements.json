@@ -297,6 +297,19 @@
       ]
     },
     {
+      "class_id": "class:envoy_of_balance",
+      "display_name": "Envoy of Balance",
+      "source_book": "champions_of_balance",
+      "source_file": "pathfinder/paizo/player_companion/champions_of_balance/cob_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:1,CATEGORY=FEAT,Augment Summoning,Improved Counterspell,Versatile Channeler",
+        "PREALIGN:TN",
+        "PRESKILL:2,Knowledge (Planes)=5,Spellcraft=5",
+        "PRESPELLTYPE:1,Arcane=3,Divine=3",
+        "PRETEXT:If the character gains spells from a deity, this deity's alignment must be neutral and it must be able to grant followers the ability to channel both positive and negative energy."
+      ]
+    },
+    {
       "class_id": "class:evangelist",
       "display_name": "Evangelist",
       "source_book": "inner_sea_gods",
@@ -793,13 +806,12 @@
     {
       "class_id": "class:steel_falcon",
       "display_name": "Steel Falcon",
-      "source_book": "andoran_spirit_of_liberty",
-      "source_file": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_classes.lst",
+      "source_book": "adventurers_guide",
+      "source_file": "pathfinder/paizo/roleplaying_game/adventurers_guide/ag_classes.lst",
       "pre_tokens": [
+        "PREALIGN:LG,NG,CG,LN,TN,CN",
         "PREABILITY:1,CATEGORY=FEAT,Iron Will",
-        "PREALIGN:LG,NG,CG",
-        "PRESKILL:4,Diplomacy=5,Knowledge (History)=2,Knowledge (Local)=2,Sense Motive=5",
-        "PRETOTALAB:2"
+        "PRESKILL:4,Diplomacy=5,Knowledge (history)=2,Knowledge (local)=2,Sense Motive=5"
       ]
     },
     {

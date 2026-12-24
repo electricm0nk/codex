@@ -4464,8 +4464,8 @@ mod generic_class_family_gate_tests {
         }
         // All 74 census prestige ids carry a converted chassis row since F2a:
         // 56 from the original 14 class-family books + 18 from CRB/APG; + 1, technology_guide's
-        // Technomancer: 75; + 3, the first book lane batch's prestige classes: 78.
-        assert_eq!(checked, 78, "prestige classes with a real chassis row in the generic population");
+        // Technomancer: 75; + 3, the first book lane batch's prestige classes: 78; + 1, the fourth batch's Envoy of Balance: 79.
+        assert_eq!(checked, 79, "prestige classes with a real chassis row in the generic population");
     }
 
     /// Past a class's own ceiling, or for a multiclass input, the arm refuses.

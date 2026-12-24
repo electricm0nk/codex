@@ -505,7 +505,9 @@ fn package_on_disk_is_fresh_and_clean() {
     // TYPE holds `FavoredClassBonus`:
     // `python3 -c "import json,glob;print(sum(any(t.get('key')=='TYPE' and 'FavoredClassBonus' in str(t.get('value','')).split('.') for t in json.load(open(p)).get('data',{}).get('raw_tokens',[])) for p in glob.glob('data/corpus/*/race_trait_generic/*.json')))"`).
     // 49,450 + 4,037 + 754 = 54,241.
-    assert_eq!(r.report.records, 54_241, "records = every docs/work-inventory.json unit + the added books' units + the favored class bonus records");
+    // **54,241 -> 59,323**: the book lane batches 1 to 4 bring the added-books inventory to 9,119 units
+    // (same command): 49,450 + 9,119 + 754.
+    assert_eq!(r.report.records, 59_323, "records = every docs/work-inventory.json unit + the added books' units + the favored class bonus records");
     assert_eq!(r.report.converted + r.report.refused, r.report.records);
     if let Err(problems) = check(&repo().join("data/sheet_rules"), &r) {
         panic!("{} problem(s), e.g. {:?}", problems.len(), problems.iter().take(8).collect::<Vec<_>>());

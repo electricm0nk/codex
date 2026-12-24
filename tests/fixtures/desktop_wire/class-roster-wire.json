@@ -965,6 +965,14 @@
       "skillRanksPerLevel": 6
     },
     {
+      "classId": "class:envoy_of_balance",
+      "hitDie": 6,
+      "hitPointsDie": 6,
+      "label": "Envoy of Balance",
+      "reason": "prestige",
+      "skillRanksPerLevel": 2
+    },
+    {
       "classId": "class:evangelist",
       "hitDie": 8,
       "hitPointsDie": 8,
