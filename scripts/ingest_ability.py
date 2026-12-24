@@ -184,7 +184,7 @@ def row_tokens(line: str) -> list[dict[str, str]]:
     """Skip the identity column, split each remaining field on its first `:`.
     Mirrors `cache_gen::class_feature::row_tokens` exactly (same rule, same
     order) so the two generators' output is directly comparable."""
-    fields = [f.strip() for f in line.split("\t") if f.strip()]
+    fields = [f.lstrip() for f in line.rstrip("\r\n").split("\t") if f.strip()]  # a value keeps its trailing spaces (byte-exact)
     fields = fields[1:]
     tokens = []
     for field in fields:

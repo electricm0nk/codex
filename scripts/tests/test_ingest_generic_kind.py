@@ -36,6 +36,12 @@ class RowTokensTests(unittest.TestCase):
             ],
         )
 
+    def test_a_value_keeps_the_spaces_that_end_it(self):
+        # corpus_literal_sweep matches a raw token byte for byte (`DESC:... ` before a tab keeps its space)
+        for mod in (gen, __import__("ingest_ability"), __import__("ingest_race_trait_generic")):
+            self.assertEqual(mod.row_tokens("Name\tDESC:Heal checks. \tTYPE:Trait\n"),
+                             [{"key": "DESC", "value": "Heal checks. "}, {"key": "TYPE", "value": "Trait"}], mod.__name__)
+
     def test_field_with_no_colon_gets_empty_value(self):
         line = "Some Name\tSTANDALONE\tDESC:hi"
         tokens = gen.row_tokens(line)
