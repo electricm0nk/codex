@@ -3852,7 +3852,8 @@ mod tests {
     /// SD-36 F4a (acceptance F4.5, review finding 13): a census row the desktop roster leaves
     /// out always carries a NAMED reason from the closed [`RosterReason`] set -- never a bare
     /// boolean -- and the count per reason is the measured census. Measured 2026-09-26 over the
-    /// 137 census ids: offered 59, prestige 74, ex_state 4, not_computed 0, hit_die_absent 0.
+    /// Census ids: offered 59, prestige = the fixture's prestige classes, ex_state 4, not_computed 0,
+    /// hit_die_absent 0.
     /// §0.4's 7 hit-die-absent class RECORDS are not census ids at all (none carries a
     /// chassis, `the_seven_hit_die_absent_records_have_no_chassis_at_all`), so they are
     /// asserted absent from the census by id rather than present under `hit_die_absent`.
@@ -3888,7 +3889,8 @@ mod tests {
         let count = |reason: RosterReason| by_reason.get(&reason).map_or(0, Vec::len);
         let summary = format!("{by_reason:?}");
         assert_eq!(count(RosterReason::Offered), 59, "offered: {summary}");
-        assert_eq!(count(RosterReason::Prestige), 78, "prestige: {summary}");
+        // 78 -> 79: batch 4's Envoy of Balance, a prestige class (named reason Prestige, as batch 1's 3).
+        assert_eq!(count(RosterReason::Prestige), fixture_prestige(), "prestige: {summary}");
         assert_eq!(count(RosterReason::ExState), 4, "ex_state: {summary}");
         assert_eq!(count(RosterReason::NotComputed), 0, "not_computed: {summary}");
         assert_eq!(count(RosterReason::HitDieAbsent), 0, "hit_die_absent: {summary}");

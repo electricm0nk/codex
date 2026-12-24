@@ -103,7 +103,7 @@ function verifiesAnInstalledRosterIsWhatLookupsRead() {
   assertEqual(findClassOption('class:arcane_archer'), undefined, 'but it is not a creation option');
   assertEqual(knownClass('class:rogue')?.skillRanksPerLevel, 8, 'Rogue 8 skill ranks per level, off the wire');
   assertEqual(knownClass('class:arcanist')?.skillRanksPerLevel, 2, 'Arcanist 2 (the removed frontend table said 3)');
-  assertEqual(catalog.known.size, wire.classes.length + wire.withheld.length, 'every census id is known: 59 offered + 83 withheld = 142');
+  assertEqual(catalog.known.size, wire.classes.length + wire.withheld.length, 'every census id is known: offered plus withheld');
 }
 
 /** The command failing is the ONLY route to the fallback, and it is announced. */
