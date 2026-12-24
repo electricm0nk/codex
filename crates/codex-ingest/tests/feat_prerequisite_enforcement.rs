@@ -365,13 +365,15 @@ fn the_pre_kind_census_is_the_real_one() {
     // (this test's own failing-run output).
     // 6116 -> 6204: the STC-50 batch 2 feats (J2, this test's own failing-run output).
     // 6204 -> 6976: the land of batches 2 to 4 (the census above, set from this test's own failing-run output).
-    assert_eq!(total, 6976);
+    // 6976 -> 8594 (modelled 6051 -> 7220): the land of batches 1 to 13 (the census above; the modelled sum is that
+    // census over `MODELLED_KINDS`).
+    assert_eq!(total, 8594);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 6051); // 5367 -> 5418 with the STC-50 batch 2 feats (J2); -> 6051 with batches 2 to 4 (the census above)
+    assert_eq!(modelled, 7220); // 5367 -> 5418 with the STC-50 batch 2 feats (J2); -> 6051 with batches 2 to 4 (the census above)
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the
