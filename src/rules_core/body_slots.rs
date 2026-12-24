@@ -794,9 +794,9 @@ mod tests {
         // + batch 3 (J3): 9812 -> 9961, tagged 3772 -> 3820, line 1617 unchanged, resolved 3689 -> 3736, principals 2605 -> 2638 (this test's own print).
         // + batch 4 (J4): 9961 -> 10131, tagged 3820 -> 3869, line 1617 -> 1630, resolved 3736 -> 3784, principals 2638 -> 2686 (this test's own print).
         assert_eq!(rules.len(), 11347);
-        assert_eq!(with_tag, 3869);
-        assert_eq!(with_line, 1630);
-        assert_eq!(resolved(&all), 3784);
+        assert_eq!(with_tag, 4361);
+        assert_eq!(with_line, 1704);
+        assert_eq!(resolved(&all), 4260);
         assert_eq!(resolved(&principals), 2686);
         assert!(unknown_words.is_empty(), "a Slot: line we cannot read: {unknown_words:?}");
         assert_eq!(no_codex_slot.len(), 11, "{no_codex_slot:?}");

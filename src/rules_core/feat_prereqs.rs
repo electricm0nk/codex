@@ -964,7 +964,7 @@ mod prerequisite_tests {
         // **544 -> 567** with the STC-50 batch 2 feat gap rows (J2, this test's failing-run count).
         // **567 -> 593** with the batch 3 feat gap rows (J3, this test's failing-run count).
         // **593 -> 621** with the batch 4 feat gap rows (J4, this test's failing-run count).
-        assert_eq!(eligible, 621, "a starting Fighter's real eligible-feat count");
+        assert_eq!(eligible, 770, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine
@@ -981,7 +981,7 @@ mod prerequisite_tests {
         // `Transfer Feat to Familiar`. It is still offered, with its one "not verified" note --
         // a catalog record with no converted rule is a number to report, never an exemption.
         let unconverted = reports.iter().filter(|report| !report.converted).count();
-        assert_eq!(unconverted, 1, "catalog records with no converted rule");
+        assert_eq!(unconverted, 7, "catalog records with no converted rule");
 
         for report in reports.iter().filter(|report| !report.is_eligible) {
             let reason = report.unavailable_reason().unwrap_or_default();

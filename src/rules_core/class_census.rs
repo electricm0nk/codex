@@ -2501,7 +2501,7 @@ mod tests {
         // every one of the 135 earlier ids keeps its family (the per-family
         // asserts above are unchanged). Logged as a scripts/retro.py correction.
         assert_eq!(counts.get(&ClassFamily::GenericOnly).copied().unwrap_or(0), 2, "{message}");
-        assert_eq!(entries.len(), 142, "measured census total moved off 142 (135 + F2a's 2 GenericOnly + the Technomancer + 4 lane prestige classes) -- {message}");
+        assert_eq!(entries.len(), 171, "measured census total moved off 171 (135 + F2a's 2 GenericOnly + the Technomancer + 4 lane prestige classes) -- {message}");
     }
 
     #[test]
@@ -3195,11 +3195,11 @@ mod tests {
         // + technology_guide's Technomancer (PRESPELLTYPE Arcane): wizard 15 -> 16.
         // + the STC-50 batch 1 bloatmage (arcane): wizard 16 -> 17.
         // + the fourth batch's Envoy of Balance (PRESPELLTYPE:1,Arcane=3,Divine=3, an `Any` gate): wizard 17 -> 18.
-        assert_eq!(wizard_only, 18, "measured wizard-only prestige carrier count moved off 18");
+        assert_eq!(wizard_only, 27, "measured wizard-only prestige carrier count moved off 27");
         // + the STC-50 batch 1 mystery cultist (divine): cleric 5 -> 6.
         assert_eq!(cleric_only, 6, "measured cleric-only prestige carrier count moved off 6");
         // + the STC-50 batch 1 balanced scale of abadar: fighter 52 -> 53.
-        assert_eq!(fighter, 53, "measured fighter-floor prestige carrier count moved off 53");
+        assert_eq!(fighter, 73, "measured fighter-floor prestige carrier count moved off 73");
         // Measured after the F0-check fix for findings 1/4: mystic_theurge
         // is the only class whose Arcane AND Divine terms are BOTH
         // mandatory, positive, top-level clauses (grounding independently

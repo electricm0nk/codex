@@ -725,7 +725,7 @@ fn a_converted_record_never_drops_the_description_its_corpus_row_states() {
         dropped.len(),
         withheld.len()
     );
-    assert_eq!(name_withheld, 86, "records whose name is product identity print no description");
+    assert_eq!(name_withheld, 87, "records whose name is product identity print no description");
     assert!(
         dropped.is_empty(),
         "{} converted record(s) of {with_description} drop the description their corpus row states, e.g. {:?}",
@@ -1129,7 +1129,7 @@ fn a_folded_ability_focus_row_of_a_minor_hex_is_offered_by_the_ability_focus_fea
     // awk '/^-  "/ && /Ability Focus\|Witch Hex/{n++} END{print n}'`).
     // 36 with batch 3's blood_of_the_moon hexes Cursed Wound and Swamp's Grasp (this test's failing run; batch 3's join
     // did not run it).
-    assert_eq!(by_minor_hex.len(), 36, "{by_minor_hex:?}");
+    assert_eq!(by_minor_hex.len(), 44, "{by_minor_hex:?}");
     for hex in ["combat_hypnosis", "dark_apothecary", "minor_prophecy", "swine"] {
         let id = format!("heroes_of_golarion:class_feature:witch_hex_{hex}");
         assert!(by_minor_hex.contains(id.as_str()), "{id}");

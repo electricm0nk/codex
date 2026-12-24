@@ -409,7 +409,7 @@ mod tests {
             assert!(resolve(&class_id, 1).is_some(), "{bare} must resolve a real chassis at level 1");
             resolved += 1;
         }
-        assert_eq!(resolved, 127, "every conventional class must resolve a real chassis");
+        assert_eq!(resolved, 156, "every conventional class must resolve a real chassis");
     }
 
     #[test]
@@ -513,9 +513,15 @@ mod tests {
             }
         }
         let expected: Vec<(String, String, String)> = [
+            // undead_slayers_handbook reprints the Arcane Trickster; core_rulebook is last, so it is the shadowed one.
+            ("arcane_trickster", "undead_slayers_handbook", "core_rulebook"),
             ("codex_named_unit_class_adventurers_guide_ag_classes_lst_170", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_279", "adventurers_guide", "seekers_of_secrets"),
             ("codex_named_unit_class_adventurers_guide_ag_classes_lst_325", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_397", "adventurers_guide", "andoran_spirit_of_liberty"),
             ("codex_named_unit_class_inner_sea_magic_ism_classes_lst_62", "adventurers_guide", "inner_sea_magic"),
+            ("lion_blade", "inner_sea_intrigue", "taldor_echoes_of_glory"),
+            ("student_of_war", "adventurers_guide", "seekers_of_secrets"),
         ]
         .iter()
         .map(|(s, a, b)| (s.to_string(), a.to_string(), b.to_string()))

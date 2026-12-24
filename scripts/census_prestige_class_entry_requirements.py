@@ -126,7 +126,9 @@ def extract(corpus_root: Path, repo_root: Path) -> dict[str, dict]:
             except ValueError:
                 rel = path
             parts = rel.parts
-            matched_book = next((p for p in parts if p in books), None)
+            # An adventure-path part is `<path>_<part>` (its last folder, e.g. `players_guide`, is shared).
+            matched_book = next((f"{a}_{b}" for a, b in zip(parts, parts[1:]) if f"{a}_{b}" in books), None) \
+                or next((p for p in parts if p in books), None)
             ranked.append((matched_book is None, str(rel), path, matched_book))
         ranked.sort(key=lambda item: (item[0], item[1]))
         is_non_ingested, _rel_str, path, matched_book = ranked[0]

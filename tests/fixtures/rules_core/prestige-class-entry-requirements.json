@@ -200,6 +200,30 @@
       ]
     },
     {
+      "class_id": "class:chernasardo_warden",
+      "display_name": "Chernasardo Warden",
+      "source_book": "ironfang_invasion_ap116",
+      "source_file": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_classes.lst",
+      "pre_tokens": [
+        "PREALIGN:CG,CN,NG,TN",
+        "PRESKILL:2,Stealth=5,Survival=5",
+        "PRETEXT: You must defeat an evil enemy of a CR 5 levels higher than your character level. This victory must be witnessed by a Chernasardo Ranger.",
+        "PRETOTALAB:5"
+      ]
+    },
+    {
+      "class_id": "class:chevalier",
+      "display_name": "Chevalier",
+      "source_book": "second_darkness_ap14",
+      "source_file": "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_classes.lst",
+      "pre_tokens": [
+        "PREALIGN:LG,NG,CG",
+        "PRESKILL:2,Diplomacy=1,Knowledge (Local)=1",
+        "PRETEXT:A would-be chevalier must have succeeded at a challenge requiring great heroism",
+        "PRETOTALAB:6"
+      ]
+    },
+    {
       "class_id": "class:crimson_templar",
       "display_name": "Crimson Templar",
       "source_book": "paths_of_the_righteous",
@@ -297,6 +321,18 @@
         "PRELANG:1,Abyssal",
         "PRESKILL:3,Knowledge (Planes)=7,Intimidate=7,Spellcraft=7",
         "PRETEXT:Must have been physically traumatized by a demon"
+      ]
+    },
+    {
+      "class_id": "class:demonic_initiate",
+      "display_name": "Demonic Initiate",
+      "source_book": "second_darkness_ap15",
+      "source_file": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:1,CATEGORY=FEAT,Iron Will",
+        "PREALIGN:CE",
+        "PRESKILL:2,Knowledge (Planes)=5,Spellcraft=1",
+        "PRETEXT:Foresworn to a demonic patron"
       ]
     },
     {
@@ -784,6 +820,18 @@
       ]
     },
     {
+      "class_id": "class:pain_taster",
+      "display_name": "Pain Taster",
+      "source_book": "second_darkness_ap15",
+      "source_file": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:3,CATEGORY=FEAT,Diehard,Endurance,Great Fortitude",
+        "PREALIGN:LN,TN,CN,LE,NE,CE",
+        "PRESKILL:1,Intimidate=5",
+        "PRETEXT:Must survive a special ritual designed to inure him to pain."
+      ]
+    },
+    {
       "class_id": "class:pathfinder_chronicler",
       "display_name": "Pathfinder Chronicler",
       "source_book": "core_rulebook",
@@ -1232,6 +1280,16 @@
         "!PREDEITY:1,Norgorber",
         "PRESKILL:1,Knowledge (local)=5",
         "PRESKILL:3,Acrobatics=5,Bluff=5,Climb=5,Disable Device=5,Knowledge (history)=5,Knowledge (nobility)=5,Sense Motive=5,Sleight of Hand=5,Stealth=5,Use Magic Device=5"
+      ]
+    },
+    {
+      "class_id": "class:winter_witch",
+      "display_name": "Winter Witch",
+      "source_book": "reign_of_winter_players_guide",
+      "source_file": "pathfinder/paizo/adventure_path/reign_of_winter/players_guide/rowpg_classes.lst",
+      "pre_tokens": [
+        "PRESKILL:2,Knowledge (Arcana)=5,Spellcraft=5",
+        "PRETEXT:Skills: Knowledge (arcana) 5 ranks, Spellcraft 5 ranks. Spells: Able to cast at least three different spells with the cold descriptor, one of which must be of 3rd level or higher. Special: Must have a patron and the ice magic class feature (Inner Sea Magic 43)."
       ]
     }
   ]

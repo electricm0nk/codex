@@ -1172,7 +1172,7 @@ mod tests {
         // 19 + the three Player Companion books + Technology Guide + Monster Hunter's Handbook + Animal Archive + Martial Arts Handbook
         // + Advanced Class Origins + Occult Origins + Haunted Heroes Handbook + heroes_of_golarion.
         // + 9 lane-batch-1 feat books, + 6 batch 2 feat books, + 8 batch 3 feat books, + 7 batch 4 feat books.
-        assert_eq!(BOOK_SPECS.len(), 61, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
+        assert_eq!(BOOK_SPECS.len(), 119, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
     }
 
     #[test]

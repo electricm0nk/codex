@@ -946,6 +946,12 @@ mod tests {
         ("inner_sea_gods:class:sentinel", 0),      // classlevel+1/2
         ("inner_sea_gods:class:sentinel", 1),      // classlevel+1/3
         ("inner_sea_gods:class:sentinel", 2),      // classlevel+1/3
+        ("qadira_gateway_to_the_east:class:daivrat", 0), // classlevel+1/3
+        ("qadira_gateway_to_the_east:class:daivrat", 1), // classlevel+1/3
+        ("qadira_gateway_to_the_east:class:daivrat", 2), // classlevel+1/2
+        ("reign_of_winter_players_guide:class:winter_witch", 0), // classlevel+1/3
+        ("reign_of_winter_players_guide:class:winter_witch", 1), // classlevel+1/3
+        ("reign_of_winter_players_guide:class:winter_witch", 2), // classlevel+1/2
     ];
 
     #[test]

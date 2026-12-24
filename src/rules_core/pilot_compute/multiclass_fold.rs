@@ -937,12 +937,17 @@ mod tests {
         assert_eq!(
             shared,
             vec![
+                // The lane books of batches 5 to 13: undead_slayers_handbook reprints the Arcane Trickster,
+                // andoran_spirit_of_liberty a class adventurers_guide reprints, taldor_echoes_of_glory the Lion Blade.
+                ("arcane_trickster", vec!["core_rulebook", "undead_slayers_handbook"]),
                 ("codex_named_unit_class_adventurers_guide_ag_classes_lst_170", vec!["adventurers_guide", "inner_sea_world_guide"]),
                 // STC-50 batch 2 (J2): seekers_of_secrets prints two classes adventurers_guide reprints
                 // (this test's failing-run print).
                 ("codex_named_unit_class_adventurers_guide_ag_classes_lst_279", vec!["adventurers_guide", "seekers_of_secrets"]),
                 ("codex_named_unit_class_adventurers_guide_ag_classes_lst_325", vec!["adventurers_guide", "inner_sea_world_guide"]),
+                ("codex_named_unit_class_adventurers_guide_ag_classes_lst_397", vec!["adventurers_guide", "andoran_spirit_of_liberty"]),
                 ("codex_named_unit_class_inner_sea_magic_ism_classes_lst_62", vec!["adventurers_guide", "inner_sea_magic"]),
+                ("lion_blade", vec!["inner_sea_intrigue", "taldor_echoes_of_glory"]),
                 ("student_of_war", vec!["adventurers_guide", "seekers_of_secrets"]),
             ],
             "the shared-slug population moved"

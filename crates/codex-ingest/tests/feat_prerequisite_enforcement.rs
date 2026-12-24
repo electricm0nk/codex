@@ -413,7 +413,7 @@ fn the_number_of_records_carrying_any_prerequisite_is_the_real_one() {
     // + 46 of the STC-50 batch 2 feat gap rows (J2, this test's failing run).
     // + 129 of the batch 3 feat gap rows (J3, this test's failing run).
     // + 92 of the batch 4 feat gap rows (J4, this test's failing run).
-    assert_eq!(with_any, 2591, "of 2825"); // + 26 of blood_of_the_beast's 26; // + 15 of haunted_heroes_handbook's 20; // + 13 of occult_origins (every row carries one); // + 14 of advanced_class_origins (every row carries one)
+    assert_eq!(with_any, 3197, "of 2825"); // + 26 of blood_of_the_beast's 26; // + 15 of haunted_heroes_handbook's 20; // + 13 of occult_origins (every row carries one); // + 14 of advanced_class_origins (every row carries one)
 }
 
 // ---------------------------------------------------------------------------
