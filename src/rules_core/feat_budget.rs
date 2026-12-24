@@ -884,6 +884,16 @@ mod tests {
         assert!(!repeats_the_line(fighter(11), other_record), "another level's gate");
     }
 
+    /// Two books `.MOD` the one PCGen object `Default` with the same line (`iswg_abilities.lst:6`,
+    /// `gttrk_abilities.lst:6`: `BONUS:ABILITYPOOL|Region of Origin|1|TYPE=Background`): one region of origin, not two.
+    #[test]
+    fn feat_budget_an_always_held_line_two_books_modify_repeats_and_counts_once() {
+        let world = package().rule("inner_sea_world_guide:ability:default").unwrap();
+        let river = package().rule("guide_to_the_river_kingdoms:ability:default").unwrap();
+        assert!(repeats_the_line(river, world));
+        assert!(repeats_the_line(world, river));
+    }
+
     #[test]
     fn feat_budget_only_counts_pools_named_for_the_characters_feats() {
         assert!(!named_for_the_characters_feats("mythic_path_feature_archmage_arcana"), "`feature` is not the word `feat`");
