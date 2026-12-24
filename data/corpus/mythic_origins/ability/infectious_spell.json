@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Infectious Spell",
+    "name": "Infectious Spell",
+    "description": "You know no limits when it comes to the potency and ravaging effects of your spells. Whenever you cast a spell that specifically targets a limited number of targets (such as “one creature/level” or “one or more creatures”) and has a duration longer than 1 round, you can expend one use of mythic power to make the spell infectious. Each round on your turn, so long as at least one creature is still under the effect of the infectious spell, the spell targets %1 additional enemies. The range of the spell is the same, but it originates from a creature currently affected by the spell (your choice). A creature affected by an infectious spell suffers all of the effects of the original spell (and may attempt any saving throws as appropriate at the original save DC), but the duration does not reset (meaning the effect ends for all affected targets when the original duration of the spell expires). A creature can only be targeted by a given infectious spell once per casting. Once a round passes without any additional creatures affected by the spell, the spell stops being infectious. This ability can only affect spells of level %2 or less.|MythicLevel|MythicLevel*2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Infectious Spell"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Archmage"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,3"
+      },
+      {
+        "key": "DESC",
+        "value": "You know no limits when it comes to the potency and ravaging effects of your spells. Whenever you cast a spell that specifically targets a limited number of targets (such as “one creature/level” or “one or more creatures”) and has a duration longer than 1 round, you can expend one use of mythic power to make the spell infectious. Each round on your turn, so long as at least one creature is still under the effect of the infectious spell, the spell targets %1 additional enemies. The range of the spell is the same, but it originates from a creature currently affected by the spell (your choice). A creature affected by an infectious spell suffers all of the effects of the original spell (and may attempt any saving throws as appropriate at the original save DC), but the duration does not reset (meaning the effect ends for all affected targets when the original duration of the spell expires). A creature can only be targeted by a given infectious spell once per casting. Once a round passes without any additional creatures affected by the spell, the spell stops being infectious. This ability can only affect spells of level %2 or less.|MythicLevel|MythicLevel*2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 39,
+    "record_key": "Mythic Path Ability ~ Infectious Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:09:15Z",
+  "data": {
+    "key": "Trait ~ Sworn Enemy",
+    "name": "Sworn Enemy",
+    "description": "You were raised with defiance, fear, or hatred of a particular sort of foe. To make you ready to resist such foes, you were trained for long hours in the proper ways to defeat them. Choose a foe from the ranger's list of favored enemies. You gain a +1 trait bonus on attacks of opportunity against the chosen foe.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Sworn Enemy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.CombatTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CombatTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Sworn Enemy]"
+      },
+      {
+        "key": "DESC",
+        "value": "You were raised with defiance, fear, or hatred of a particular sort of foe. To make you ready to resist such foes, you were trained for long hours in the proper ways to defeat them. Choose a foe from the ranger's list of favored enemies. You gain a +1 trait bonus on attacks of opportunity against the chosen foe."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Aberration|Animal|Construct|Dragon|Fey|Humanoid (Aquatic)|Humanoid (Dwarf)|Humanoid (Elf)|Humanoid (Giant)|Humanoid (Goblinoid)|Humanoid (Gnoll)|Humanoid (Gnome)|Humanoid (Halfling)|Humanoid (Human)|Humanoid (Orc)|Humanoid (Reptilian)|Magical Beast|Monstrous Humanoid|Ooze|Outsider (Air)|Outsider (Chaotic)|Outsider (Earth)|Outsider (Evil)|Outsider (Fire)|Outsider (Good)|Outsider (Lawful)|Outsider (Native)|Outsider (Water)|Plant|Undead|Vermin"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+1 trait bonus on attacks of opportunity against %1|%LIST"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/quests_and_campaigns/qac_abilities.lst",
+    "sha256": "2579779176f6e47a4e87970d77f2c04fd6e934d23055774b2718d016736485dd",
+    "line": 14,
+    "record_key": "Trait ~ Sworn Enemy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

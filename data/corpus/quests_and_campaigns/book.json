@@ -1,0 +1,153 @@
+{
+  "campaign": "Quests & Campaigns",
+  "generated_by": "scripts/book_lane.py",
+  "id": "quests_and_campaigns",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "qac_abilities.lst"
+      ],
+      "held": 23,
+      "pcgen": 23
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "quests_and_campaigns:equipment:banner_of_tactical_command",
+          "quests_and_campaigns:equipment:banner_of_tactical_command_lesser",
+          "quests_and_campaigns:equipment:diadem_of_inspiring_rule",
+          "quests_and_campaigns:equipment:horn_of_plenty",
+          "quests_and_campaigns:equipment:orb_of_arcane_research",
+          "quests_and_campaigns:equipment:talisman_of_beast_training"
+        ]
+      },
+      "files": [
+        "qac_equip.lst"
+      ],
+      "held": 0,
+      "pcgen": 6
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "quests_and_campaigns:equipment_modifier:fervent",
+          "quests_and_campaigns:equipment_modifier:heretical",
+          "quests_and_campaigns:equipment_modifier:kinslayer",
+          "quests_and_campaigns:equipment_modifier:patriotic",
+          "quests_and_campaigns:equipment_modifier:special_ability_fervent_weapon",
+          "quests_and_campaigns:equipment_modifier:special_ability_heretical_weapon",
+          "quests_and_campaigns:equipment_modifier:special_ability_kinslayer_weapon",
+          "quests_and_campaigns:equipment_modifier:special_ability_patriotic_weapon",
+          "quests_and_campaigns:equipment_modifier:special_ability_treasonous_weapon",
+          "quests_and_campaigns:equipment_modifier:treasonous"
+        ]
+      },
+      "files": [
+        "qac_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 10
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "quests_and_campaigns:feat:apotheosis",
+          "quests_and_campaigns:feat:artifact_hunter",
+          "quests_and_campaigns:feat:blessed",
+          "quests_and_campaigns:feat:center_of_power",
+          "quests_and_campaigns:feat:damned",
+          "quests_and_campaigns:feat:dynasty_founder",
+          "quests_and_campaigns:feat:expert_trainer",
+          "quests_and_campaigns:feat:explorer",
+          "quests_and_campaigns:feat:focused_overseer",
+          "quests_and_campaigns:feat:focused_worker",
+          "quests_and_campaigns:feat:foeslayer",
+          "quests_and_campaigns:feat:fortunate_manager",
+          "quests_and_campaigns:feat:fortunate_ruler",
+          "quests_and_campaigns:feat:inspirational_commander",
+          "quests_and_campaigns:feat:liberator",
+          "quests_and_campaigns:feat:natural_ruler",
+          "quests_and_campaigns:feat:object_of_legend",
+          "quests_and_campaigns:feat:planar_traveler",
+          "quests_and_campaigns:feat:precocious_youth",
+          "quests_and_campaigns:feat:prophet",
+          "quests_and_campaigns:feat:superintendent",
+          "quests_and_campaigns:feat:truth_seeker"
+        ]
+      },
+      "files": [
+        "qac_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 22
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "quests_and_campaigns:spell:bless_army",
+          "quests_and_campaigns:spell:business_booms",
+          "quests_and_campaigns:spell:ceremony",
+          "quests_and_campaigns:spell:detect_relations",
+          "quests_and_campaigns:spell:imbue_army_special_ability",
+          "quests_and_campaigns:spell:prosperous_room",
+          "quests_and_campaigns:spell:renovation",
+          "quests_and_campaigns:spell:tactical_insight",
+          "quests_and_campaigns:spell:teleport_structure"
+        ]
+      },
+      "files": [
+        "qac_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 9
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "qac_abilities.lst"
+      ],
+      "held": 39,
+      "pcgen": 39
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 62,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/quests_and_campaigns",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id quests_and_campaigns --pcgen-path pathfinder/paizo/player_companion/quests_and_campaigns (after the join's generators), then check",
+      "what": "equipment: 6 unit(s) not made in the lane",
+      "where": "data/corpus/quests_and_campaigns/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id quests_and_campaigns --pcgen-path pathfinder/paizo/player_companion/quests_and_campaigns (after the join's generators), then check",
+      "what": "equipment_modifier: 10 unit(s) not made in the lane",
+      "where": "data/corpus/quests_and_campaigns/equipment_modifier/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id quests_and_campaigns --pcgen-path pathfinder/paizo/player_companion/quests_and_campaigns (after the join's generators), then check",
+      "what": "feat: 22 unit(s) not made in the lane",
+      "where": "data/corpus/quests_and_campaigns/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id quests_and_campaigns --pcgen-path pathfinder/paizo/player_companion/quests_and_campaigns (after the join's generators), then check",
+      "what": "spell: 9 unit(s) not made in the lane",
+      "where": "data/corpus/quests_and_campaigns/spell/"
+    }
+  ]
+}

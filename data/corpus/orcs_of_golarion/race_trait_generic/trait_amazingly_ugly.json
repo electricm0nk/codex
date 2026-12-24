@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:47:00Z",
+  "data": {
+    "key": "Trait ~ Amazingly Ugly",
+    "name": "Amazingly Ugly",
+    "description": "Your skull is misshapen in a grotesque way. You receive a +1 trait bonus on Intimidate skill checks, and it becomes a class skill.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Amazingly Ugly"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Orc Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Amazingly Ugly],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsOrc=true],[PREFACT:1,TEMPLATES,IsHalfOrc=true],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Orc],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Half-Orc]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your skull is misshapen in a grotesque way. You receive a +1 trait bonus on Intimidate skill checks, and it becomes a class skill."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Intimidate"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+1 trait bonus on Intimidate skill checks"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_abilities_race.lst",
+    "sha256": "c22c599b2a13572387a20dc1f1b91a386dc3cceed28f003f5c9d272b97262dc2",
+    "line": 29,
+    "record_key": "Trait ~ Amazingly Ugly"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

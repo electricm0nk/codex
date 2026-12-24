@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:17Z",
+  "data": {
+    "key": "Trait ~ Whitethrone Gourmand",
+    "name": "Whitethrone Gourmand",
+    "description": "You gain a +1 trait bonus on saves against any effect causing the nauseated or sickened condition and against all ingested poisons.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Whitethrone Gourmand"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Whitethrone Gourmand],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 trait bonus on saves against any effect causing the nauseated or sickened condition and against all ingested poisons."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+1 trait bonus on saves against effects causing the nauseated or sickened condition and against all ingested poisons."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities.lst",
+    "sha256": "4c6384f504aeba948462bae361eeec665b086c0799fb8708db70d3c806a7edbc",
+    "line": 32,
+    "record_key": "Trait ~ Whitethrone Gourmand"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

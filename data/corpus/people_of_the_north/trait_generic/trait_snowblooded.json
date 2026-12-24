@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:17Z",
+  "data": {
+    "key": "Trait ~ Snowblooded",
+    "name": "Snowblooded (Snowcaster)",
+    "description": "You gain a +4 trait bonus on Fortitude saving throws made to avoid nonlethal damage from cold environments, and gain a +1 trait bonus on saving throws against spells with the cold descriptor.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Snowblooded"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.RaceTrait.Elf Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Snowblooded],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsElf=true],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Elf]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Snowcaster Elf"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +4 trait bonus on Fortitude saving throws made to avoid nonlethal damage from cold environments, and gain a +1 trait bonus on saving throws against spells with the cold descriptor."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+1 trait bonus on saves against spells with the cold descriptor."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities.lst",
+    "sha256": "4c6384f504aeba948462bae361eeec665b086c0799fb8708db70d3c806a7edbc",
+    "line": 20,
+    "record_key": "Trait ~ Snowblooded"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

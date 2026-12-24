@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:48Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_pi_gateway_to_the_east_qgtte_abilities_lst_27)",
+    "name": "Codex-Named Unit (trait_pi_gateway_to_the_east_qgtte_abilities_lst_27)",
+    "description": "You have spent all of your adult life with eyes turned northward, waiting for the Taldan weaklings to give you an excuse to fight, ready to act at a moment's notice. You gain a +1 trait bonus to Initiative checks, and if you are able to act during the surprise round of an encounter, you can draw a weapon (but not a potion or magic item) as a free action during that round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.CombatTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Rider of Paresh],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CombatTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You have spent all of your adult life with eyes turned northward, waiting for the Taldan weaklings to give you an excuse to fight, ready to act at a moment's notice. You gain a +1 trait bonus to Initiative checks, and if you are able to act during the surprise round of an encounter, you can draw a weapon (but not a potion or magic item) as a free action during that round."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_abilities.lst",
+    "sha256": "9172fb8bc10607c2c0060e6ecb229a59217703f58b5f2f32a21149f9e48ca924",
+    "line": 27,
+    "record_key": "Codex-Named Unit (trait_pi_gateway_to_the_east_qgtte_abilities_lst_27)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "qadira_gateway_to_the_east:qgtte_abilities.lst:27"
+  }
+}

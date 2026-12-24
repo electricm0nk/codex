@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:47:55Z",
+  "data": {
+    "key": "Season Keeper ~ Seasonal Spirits",
+    "name": "Seasonal Spirits",
+    "description": "Starting at 1st level, each day when she prepares spells, a Season Keeper can imbue her animal companion with the spirit of summer or the spirit of winter. Spirit of Summer: The Season Keeper's animal companion projects a is-foot-radius aura of cooling and vigor. Allies in the aura can exist comfortably in hot conditions as if they each had the seasoned racial ability of a Summer born Triaxian. At 3rd level, the aura increases the power of the Season Keeper's healing magic-whenever the Season Keeper targets an ally with a spell that has the healing descriptor, the target also gains fast healing 2 for a number of rounds equal to the spell's level. At 9th level, allies within the aura leave no trails in natural grassy or forest environments, thus can't be tracked in such terrain. At isth level, the duration of the fast healing effect increases to 2 rounds per spell level and affected allies can ignore difficult terrain caused by natural undergrowth such as nonmagical thorns, briars, overgrowth, and similar terrain. Spirit of Winter: The Season Keeper's animal companion projects a is-foot-radius aura of warmth and calm. This aura allows allies to exist comfortably in cold conditions as if they each had the seasoned racial ability of a Winterborn Triaxian. At 3rd level, allies gain resistance io to cold as long as they remain within the aura. At 9th level, affected allies leave no trails in natural snow or ice, thus can't be tracked in such terrain. At isth level, affected allies gain resistance 20 to cold and can ignore difficult terrain caused by ice or snow. This ability modifies nature bond and replaces trackless step, venom immunity, and timeless body.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Season Keeper ~ Seasonal Spirits"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Starting at 1st level, each day when she prepares spells, a Season Keeper can imbue her animal companion with the spirit of summer or the spirit of winter. Spirit of Summer: The Season Keeper's animal companion projects a is-foot-radius aura of cooling and vigor. Allies in the aura can exist comfortably in hot conditions as if they each had the seasoned racial ability of a Summer born Triaxian. At 3rd level, the aura increases the power of the Season Keeper's healing magic-whenever the Season Keeper targets an ally with a spell that has the healing descriptor, the target also gains fast healing 2 for a number of rounds equal to the spell's level. At 9th level, allies within the aura leave no trails in natural grassy or forest environments, thus can't be tracked in such terrain. At isth level, the duration of the fast healing effect increases to 2 rounds per spell level and affected allies can ignore difficult terrain caused by natural undergrowth such as nonmagical thorns, briars, overgrowth, and similar terrain. Spirit of Winter: The Season Keeper's animal companion projects a is-foot-radius aura of warmth and calm. This aura allows allies to exist comfortably in cold conditions as if they each had the seasoned racial ability of a Winterborn Triaxian. At 3rd level, allies gain resistance io to cold as long as they remain within the aura. At 9th level, affected allies leave no trails in natural snow or ice, thus can't be tracked in such terrain. At isth level, affected allies gain resistance 20 to cold and can ignore difficult terrain caused by ice or snow. This ability modifies nature bond and replaces trackless step, venom immunity, and timeless body."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_race.lst",
+    "sha256": "d5ef6764e7192a65e5f9485bb7612dc0874fb0dbd9038340a6206389be248556",
+    "line": 145,
+    "record_key": "Season Keeper ~ Seasonal Spirits"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

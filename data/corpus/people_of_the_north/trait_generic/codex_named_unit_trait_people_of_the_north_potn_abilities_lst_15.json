@@ -1,0 +1,75 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:17Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_people_of_the_north_potn_abilities_lst_15)",
+    "name": "Codex-Named Unit (trait_people_of_the_north_potn_abilities_lst_15)",
+    "description": "Your honor is such a part of you that you can sense it (or its lack) in others. You gain a +1 trait bonus on Sense Motive checks, and Sense Motive is always a class skill for you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.RaceTrait.Human Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsHuman=true],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Human]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Human Ethnicity (Ulfen)"
+      },
+      {
+        "key": "DESC",
+        "value": "Your honor is such a part of you that you can sense it (or its lack) in others. You gain a +1 trait bonus on Sense Motive checks, and Sense Motive is always a class skill for you."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Sense Motive|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Sense Motive"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities.lst",
+    "sha256": "4c6384f504aeba948462bae361eeec665b086c0799fb8708db70d3c806a7edbc",
+    "line": 15,
+    "record_key": "Codex-Named Unit (trait_people_of_the_north_potn_abilities_lst_15)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "people_of_the_north:potn_abilities.lst:15"
+  }
+}

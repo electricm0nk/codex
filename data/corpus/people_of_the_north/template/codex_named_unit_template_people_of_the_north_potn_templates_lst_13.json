@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:47:56Z",
+  "data": {
+    "key": "Codex-Named Unit (template_people_of_the_north_potn_templates_lst_13)",
+    "name": "Codex-Named Unit (template_people_of_the_north_potn_templates_lst_13)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Hallit"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "Jadwiga"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_templates.lst",
+    "sha256": "32e8cf03bdccf4178608b37c7d955217a3dcaa08b88c5f7fdc295ee37641dc4f",
+    "line": 13,
+    "record_key": "Codex-Named Unit (template_people_of_the_north_potn_templates_lst_13)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "people_of_the_north:potn_templates.lst:13"
+  }
+}

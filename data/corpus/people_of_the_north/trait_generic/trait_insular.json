@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:17Z",
+  "data": {
+    "member_types": [
+      "Elf Race Trait"
+    ],
+    "key": "Trait ~ Insular",
+    "name": "Insular",
+    "description": "You gain a +2 trait bonus on Sense Motive checks, and Sense Motive is always a clas s skill for you, but you take a -1 penalty on Diplomacy checks with non-dwarves.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Insular"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.RaceTrait.Dwarf Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Insular],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsDwarf=true]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 trait bonus on Sense Motive checks, and Sense Motive is always a clas s skill for you, but you take a -1 penalty on Diplomacy checks with non-dwarves."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Sense Motive|2|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Sense Motive"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities.lst",
+    "sha256": "4c6384f504aeba948462bae361eeec665b086c0799fb8708db70d3c806a7edbc",
+    "line": 16,
+    "record_key": "Trait ~ Insular"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Fast Friends",
+    "name": "Fast Friends",
+    "description": "You have such a way with words that you can befriend entire groups of people with a single utterance. As a standard action, you can expend one use of mythic power to improve the attitudes of all non-mythic creatures within 30 feet by one step. You can use this ability multiple times to improve these creatures' attitudes by multiple steps. Mythic creatures receive a Will save (DC %1) to negate this effect. The improvement to attitude lasts %2 hours. This ability is generally ineffective in combat (except perhaps to sway the attitude of a crowd of bystanders or an unaffiliated neutral party) or against creatures that intend to harm you and your allies in the immediate future.|10+MythicLevel+CHA|MythicLevel",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Fast Friends"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Marshal"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,6"
+      },
+      {
+        "key": "DESC",
+        "value": "You have such a way with words that you can befriend entire groups of people with a single utterance. As a standard action, you can expend one use of mythic power to improve the attitudes of all non-mythic creatures within 30 feet by one step. You can use this ability multiple times to improve these creatures' attitudes by multiple steps. Mythic creatures receive a Will save (DC %1) to negate this effect. The improvement to attitude lasts %2 hours. This ability is generally ineffective in combat (except perhaps to sway the attitude of a crowd of bystanders or an unaffiliated neutral party) or against creatures that intend to harm you and your allies in the immediate future.|10+MythicLevel+CHA|MythicLevel"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 84,
+    "record_key": "Mythic Path Ability ~ Fast Friends"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

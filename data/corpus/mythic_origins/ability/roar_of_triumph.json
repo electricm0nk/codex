@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Roar of Triumph",
+    "name": "Roar of Triumph",
+    "description": "As a free action when you kill an enemy or render it unconscious, you can expend one use of mythic power to give voice to a fearsome roar that rattles the very essence of any foes who hear. Non-mythic enemies within 30 feet are deafened and shaken for %1 rounds (Will save halves this duration; DC %2). Using this ability on creatures that are already shaken increases the duration; it does not create a stronger fear condition.|MythicLevel|(10+MythicLevel+CHA)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Roar of Triumph"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "As a free action when you kill an enemy or render it unconscious, you can expend one use of mythic power to give voice to a fearsome roar that rattles the very essence of any foes who hear. Non-mythic enemies within 30 feet are deafened and shaken for %1 rounds (Will save halves this duration; DC %2). Using this ability on creatures that are already shaken increases the duration; it does not create a stronger fear condition.|MythicLevel|(10+MythicLevel+CHA)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 18,
+    "record_key": "Mythic Path Ability ~ Roar of Triumph"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

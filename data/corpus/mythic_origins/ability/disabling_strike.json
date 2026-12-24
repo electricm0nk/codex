@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Disabling Strike",
+    "name": "Disabling Strike",
+    "description": "With your mighty strikes, you can brutally batter the limbs of your foes. Whenever you score a successful critical hit against an adjacent creature, as a free action you can expend one use of mythic power to potentially disable one of that creature's limbs. Mythic creatures receive a Fortitude save to negate this effect (DC %1), while non-mythic creatures do not. An affected creature takes 1d4 points of Constitution damage and one of its limbs (your choice) is mangled. If you choose to disable an arm, the creature drops anything held in that arm, cannot hold items in that arm, and makes natural attacks with that arm at a –4 penalty. If you choose to disable a leg, the target's base movement speed is halved. These penalties are removed when the Constitution damage taken from this ability is healed. Foes that are immune to critical hits are immune to this ability, as are those with unusual anatomies (subject to GM discretion).|10+MythicLevel+STR",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Disabling Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Champion"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,3"
+      },
+      {
+        "key": "DESC",
+        "value": "With your mighty strikes, you can brutally batter the limbs of your foes. Whenever you score a successful critical hit against an adjacent creature, as a free action you can expend one use of mythic power to potentially disable one of that creature's limbs. Mythic creatures receive a Fortitude save to negate this effect (DC %1), while non-mythic creatures do not. An affected creature takes 1d4 points of Constitution damage and one of its limbs (your choice) is mangled. If you choose to disable an arm, the creature drops anything held in that arm, cannot hold items in that arm, and makes natural attacks with that arm at a –4 penalty. If you choose to disable a leg, the target's base movement speed is halved. These penalties are removed when the Constitution damage taken from this ability is healed. Foes that are immune to critical hits are immune to this ability, as are those with unusual anatomies (subject to GM discretion).|10+MythicLevel+STR"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 48,
+    "record_key": "Mythic Path Ability ~ Disabling Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

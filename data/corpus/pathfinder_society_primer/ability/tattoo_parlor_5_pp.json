@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:58Z",
+  "data": {
+    "key": "Vanity ~ Tattoo Parlor",
+    "name": "Tattoo Parlor (5 PP)",
+    "description": "You're in the business of helping your clientele permanently modify their bodies with piercings, scarwork, and tattoos. If you use ranks in Craft (tattoo) to calculate your bonus on Day Job rolls, your business grants you a +1 circumstance bonus on the attempt. Additionally, you receive a 10%% discount on any magical tattoo you purchase (see Pathfinder Campaign Setting: Inner Sea Magic).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vanity ~ Tattoo Parlor"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vanity.Vanities.BUSINESSES.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You're in the business of helping your clientele permanently modify their bodies with piercings, scarwork, and tattoos. If you use ranks in Craft (tattoo) to calculate your bonus on Day Job rolls, your business grants you a +1 circumstance bonus on the attempt. Additionally, you receive a 10%% discount on any magical tattoo you purchase (see Pathfinder Campaign Setting: Inner Sea Magic)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities.lst",
+    "sha256": "9f96472c5059e7b152310d9963cfded64a51c47c1a4c683d9914433817dd96a2",
+    "line": 26,
+    "record_key": "Vanity ~ Tattoo Parlor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

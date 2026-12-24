@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:47:56Z",
+  "data": {
+    "key": "Codex-Named Unit (language_people_of_the_north_potn_languages_lst_12)",
+    "name": "Codex-Named Unit (language_people_of_the_north_potn_languages_lst_12)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spoken.Written.Read"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_languages.lst",
+    "sha256": "50cb0b6138d4c3841e0a56acf300b078325bd77181cec7cd8325d1fa13fd0433",
+    "line": 12,
+    "record_key": "Codex-Named Unit (language_people_of_the_north_potn_languages_lst_12)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "people_of_the_north:potn_languages.lst:12"
+  }
+}

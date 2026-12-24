@@ -1,0 +1,87 @@
+{
+  "campaign": "Mythic Origins",
+  "generated_by": "scripts/book_lane.py",
+  "id": "mythic_origins",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "mo_abilities.lst"
+      ],
+      "held": 71,
+      "pcgen": 71
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "mythic_origins:equipment:blackblot",
+          "mythic_origins:equipment:bracers_of_the_immortal_hunt",
+          "mythic_origins:equipment:essense_of_wandering_dreams",
+          "mythic_origins:equipment:shieldmarshal_s_ward",
+          "mythic_origins:equipment:token_of_the_eldest",
+          "mythic_origins:equipment:tyrant_s_mark"
+        ]
+      },
+      "files": [
+        "mo_equipment.lst"
+      ],
+      "held": 0,
+      "pcgen": 6
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "mythic_origins:spell:borrowed_time",
+          "mythic_origins:spell:elemental_bombardment",
+          "mythic_origins:spell:imbue_with_flight",
+          "mythic_origins:spell:soulreaver",
+          "mythic_origins:spell:sustaining_legend"
+        ]
+      },
+      "files": [
+        "mo_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 5
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 71,
+    "records_redacted": 20,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Mythic Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/mythic_adventures",
+      "status": "held:mythic_adventures"
+    },
+    {
+      "campaign": "Inner Sea Magic",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_magic",
+      "status": "held:inner_sea_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/mythic_origins",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id mythic_origins --pcgen-path pathfinder/paizo/player_companion/mythic_origins (after the join's generators), then check",
+      "what": "equipment: 6 unit(s) not made in the lane",
+      "where": "data/corpus/mythic_origins/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id mythic_origins --pcgen-path pathfinder/paizo/player_companion/mythic_origins (after the join's generators), then check",
+      "what": "spell: 5 unit(s) not made in the lane",
+      "where": "data/corpus/mythic_origins/spell/"
+    }
+  ]
+}

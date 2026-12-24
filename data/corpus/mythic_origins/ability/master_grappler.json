@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Master Grappler",
+    "name": "Master Grappler",
+    "description": "You are a legendary wrestler, and few can withstand your mighty throws, holds, and blows. While using the Uncanny Grapple path ability, if you throw a creature into a solid object, that object takes the same amount of damage as the creature; if this is enough to break the object, the creature continues to move through it. If you throw the creature into another creature, resolve the attack as a bull rush by you, except the thrown creature moves with the bull rush and does not incur any attacks of opportunity for moving through threatened squares. If you crush the creature, you can choose to deal either %1d6 points of lethal damage or %1d8 points of nonlethal damage, and you can limit the damage you deal to the amount required to render the target unconscious. If you swing the creature as a weapon, add %1 to the amount of damage you deal to both creatures; if you score a critical hit, the target of the swing attack also takes damage from a melee natural attack from the creature you are swinging (if it has one; choose randomly if it has more than one).|MythicLevel",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Master Grappler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Champion"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path Ability ~ Uncanny Grapple"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,3"
+      },
+      {
+        "key": "DESC",
+        "value": "You are a legendary wrestler, and few can withstand your mighty throws, holds, and blows. While using the Uncanny Grapple path ability, if you throw a creature into a solid object, that object takes the same amount of damage as the creature; if this is enough to break the object, the creature continues to move through it. If you throw the creature into another creature, resolve the attack as a bull rush by you, except the thrown creature moves with the bull rush and does not incur any attacks of opportunity for moving through threatened squares. If you crush the creature, you can choose to deal either %1d6 points of lethal damage or %1d8 points of nonlethal damage, and you can limit the damage you deal to the amount required to render the target unconscious. If you swing the creature as a weapon, add %1 to the amount of damage you deal to both creatures; if you score a critical hit, the target of the swing attack also takes damage from a melee natural attack from the creature you are swinging (if it has one; choose randomly if it has more than one).|MythicLevel"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 50,
+    "record_key": "Mythic Path Ability ~ Master Grappler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

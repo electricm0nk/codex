@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Concentrated Barrage",
+    "name": "Concentrated Barrage",
+    "description": "You can direct your allies to attack as a unified force. As a standard action, you can expend one use of mythic power to enable %1 allies within 30 feet of you to each make a single ranged or melee attack at a target you designate. Allies must be able to attack the target (either with a ranged weapon or by being close enough to use a melee weapon), and may choose not to. Each attack is resolved using the attacker's highest base attack bonus, and this attack doesn't count toward the ally's total number of actions on its turn.|BarrageAllies",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Concentrated Barrage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Marshal"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BarrageAllies|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can direct your allies to attack as a unified force. As a standard action, you can expend one use of mythic power to enable %1 allies within 30 feet of you to each make a single ranged or melee attack at a target you designate. Allies must be able to attack the target (either with a ranged weapon or by being close enough to use a melee weapon), and may choose not to. Each attack is resolved using the attacker's highest base attack bonus, and this attack doesn't count toward the ally's total number of actions on its turn.|BarrageAllies"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BarrageAllies|((MythicLevel/3)+1)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 80,
+    "record_key": "Mythic Path Ability ~ Concentrated Barrage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

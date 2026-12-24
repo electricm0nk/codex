@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Shadow of the First Vault",
+    "name": "Shadow of the First Vault",
+    "description": "Add %1 to the caster level of potions, scrolls, staves, and wands you use. When activating a spell from a spell completion or spell trigger magic item, you may expend an amount of mythic power as a free action to imbue the spell being cast from that item with one metamagic feat you have access to. The number of uses of mythic power you must expend when doing so is equal to the number of levels by which the chosen metamagic feat increases the spell's level.|MythicLevel/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Shadow of the First Vault"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Add %1 to the caster level of potions, scrolls, staves, and wands you use. When activating a spell from a spell completion or spell trigger magic item, you may expend an amount of mythic power as a free action to imbue the spell being cast from that item with one metamagic feat you have access to. The number of uses of mythic power you must expend when doing so is equal to the number of levels by which the chosen metamagic feat increases the spell's level.|MythicLevel/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 16,
+    "record_key": "Mythic Path Ability ~ Shadow of the First Vault"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

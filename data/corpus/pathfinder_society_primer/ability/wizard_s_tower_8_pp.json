@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:58Z",
+  "data": {
+    "key": "Vanity ~ Wizard's Tower",
+    "name": "Wizard's Tower (8 PP)",
+    "description": "You have your own wizard's tower, alchemical laboratory, or other secluded workshop where you can research new spells and formulae. When scribing a spell or formula into a spellbook or formula book from a scroll or another character, you can reduce the cost of materials involved by 10%% (Pathfinder RPG Core Rulebook 219). This price reduction doesn't affect the cost of gaining access to the spell or formula to be copied.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vanity ~ Wizard's Tower"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vanity.Vanities.PROPERTY.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You have your own wizard's tower, alchemical laboratory, or other secluded workshop where you can research new spells and formulae. When scribing a spell or formula into a spellbook or formula book from a scroll or another character, you can reduce the cost of materials involved by 10%% (Pathfinder RPG Core Rulebook 219). This price reduction doesn't affect the cost of gaining access to the spell or formula to be copied."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities.lst",
+    "sha256": "9f96472c5059e7b152310d9963cfded64a51c47c1a4c683d9914433817dd96a2",
+    "line": 40,
+    "record_key": "Vanity ~ Wizard's Tower"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
