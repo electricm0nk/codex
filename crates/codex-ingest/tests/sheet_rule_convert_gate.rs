@@ -437,16 +437,19 @@ fn no_fifth_multi_label_weapon_set_family_appears_silently() {
     // commit before them and at their head.
     // 64 -> 68: martial_arts_handbook's Softstrike monk (Weapon Group Monk.Bludgeoning) and technology_guide's
     // Exotic Weapon Proficiency (Firearms), (Heavy Weaponry) and Savage Technologist (Firearm) grant a set each.
-    assert_eq!(total_ws_grants, 68, "WeaponSet grant count moved -- re-derive this test's denominator");
+    // 68 -> 71: arcane_anthology's Arrowsong Minstrel (1) and Child of Acavna and Amaznen (2) weapon proficiencies.
+    assert_eq!(total_ws_grants, 71, "WeaponSet grant count moved -- re-derive this test's denominator");
     // 27 -> 28: the Pale Stranger grant names a member set no earlier record names (one label, so no new
     // multi-label family; the multi-label count below is unchanged).
     // 28 -> 30: the four added-book grants above bring two member sets no earlier record names, each under one
     // label, so the multi-label count below is unchanged (counted by walking every `WeaponSet` grant of
     // data/sheet_rules and keying it by its sorted members).
     assert_eq!(sets.len(), 30, "distinct WeaponSet member-set count moved -- re-derive this test's denominator");
+    // 3 -> 4: arcane_anthology tags the 23-member light martial set `Martial.Light` where every other book
+    // writes `Light.Martial`; `pretty_weapon_set_label` reads it in the other books' order (the loop below).
     assert_eq!(
         multi.len(),
-        3,
+        4,
         "a new multi-label member set appeared: {:?}",
         multi.iter().map(|(_, l)| l).collect::<Vec<_>>()
     );
