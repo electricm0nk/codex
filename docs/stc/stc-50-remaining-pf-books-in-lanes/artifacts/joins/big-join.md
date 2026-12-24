@@ -687,3 +687,83 @@ Counts: `grep -h '^test result' scratchpad/slow4/run<X>*.log | awk '{p+=$4; f+=$
 - The root rows of A, B, D, F that passed were not rerun on the final head; the files changed after them are the pins
   and the converter row (they read the converter only through the package, unchanged but for `_report.json` and
   `_tokens.json`).
+
+## Land, fix round 5: two defects (CODEX-213)
+
+Tree `.worktrees/stc50-big`, branch `stc50/big-join`, from 5a65103895. Logs in
+`/tmp/claude-1000/s/494601503006/scratchpad/slow5/` (`r<N>-*.log`, `conv-*.log`, `ue_keys.py`). Every run local, through
+`scripts/run_tests.sh` (no guest configured), `CARGO_TARGET_DIR=$HOME/cargo-target/stc50-big` (root) and
+`$HOME/cargo-target/stc50-big-desktop` (desktop). Race rules D-2: no full suite, no wide `verify.sh`.
+
+### Defect 1: the Viking Bonus Feat gap notice (0, 1 wanted)
+
+Cause, from the test's own output (round 4's `runG-lib-fix.log`: the Viking 20's options list no `viking_bonus_feat`
+pool at all): not the slug fold of `repeats_the_line` (it folds only `always_held` lines; the two printings'
+`viking_viking_bonus_feat` rules are of two books, so never one record). The pool lost its member filter:
+`viking_bonus_feat` left `data/sheet_rules/_pool_members.json` in the big join (`git diff 4d8403e04d HEAD --
+data/sheet_rules/_pool_members.json | grep -n viking`). `pool_link::category_declarations` dropped a category
+declared under two parents, and people_of_the_north declares it again under another parent:
+`uw_abilitycategories.lst:47` `CATEGORY:FEAT`, `potn_abilitycategories.lst:12` `CATEGORY:Special Ability`
+(`grep -rn "ABILITYCATEGORY:Viking Bonus Feat" $PCGEN_CORPUS_ROOT`). With no filter the pool is not restricted, so
+`lists_no_feat` is false and no gap notice renders.
+
+Fix (`crates/codex-ingest/src/pcgen_import/sheet_rule/pool_link.rs`): a slug declared under two parents takes the
+declarations of the newest printing by `SOURCEDATE:` (the supersession ruling, as `reprint.rs` dates books); with no
+single newest book (one undated, or a tie) it is left out as before. Unit test, red first
+(`r1-red.log`: `left: None`), then green (`r2-green.log`, 7 passed):
+`pool_link::tests::a_category_declared_under_two_parents_takes_the_newest_printing`.
+`sheet_rule_convert --write` (`conv-write.log`): one generated change, `viking_bonus_feat` back in
+`_pool_members.json` (`git diff --stat` on the commit: `_pool_members.json | 7 +`). `sheet_rule_convert --check` rc 0
+(`conv-check.log`), `python3 scripts/book_counts.py --pins-only --check` rc 0 (pins 14, stale 0).
+
+Runs: the red test, `cargo test --locked -p codex --lib -- --ignored --exact <that path>`: 1 passed (`r5-gap.log`).
+`rules_core::ability_budget` and `rules_core::feat_budget` unit tests: 34 passed (`r6-unit.log`); their slow tests,
+`cargo test --locked -p codex --lib -- --ignored rules_core::ability_budget rules_core::feat_budget`: 29 passed (3170.8 s)
+(`r10-slow-ab.log`). `pcgen_import::sheet_rule::` unit tests (`r8-ingest-unit.log`): 163 passed, 2 failed, both
+round 4's, not this change (below).
+
+### Round 4 left two converter unit pins red (found by the run above)
+
+- `table::tests::table_is_a_transcription_of_the_json`: round 4 gave `FAVCLASS` a row in `table.rs` and not in
+  `data/token_mapping/mapping-table.v1.json` (ROWS 279, JSON 278). The JSON gets the row (a `rows_added` entry names
+  b587c43fb1); pins 278 -> 279 rows, 274 -> 275 types. `token_coverage.py --check` then rewrote
+  `data/token_mapping/token-coverage.json` (FAVCLASS leaves `unmapped_token_types`; round 4 had not committed it) and
+  PASS on the second run.
+- `term_level_refusal_gate::every_degraded_record_converted_and_prints_its_words`: degraded 539 -> 535 (round 4's
+  own write; `jq .degraded_records data/sheet_rules/_report.json` = 535) and numbered lines 672 -> 617, the 55 lines of
+  the four second_darkness monsters that left degraded (siren 11, maftet 10, mothman 24, charda 10, by the test's own
+  predicate over their files). Rerun with `table::`, `term_level_refusal_gate::`, `pool_link::`: 14 passed (`r11-ingest-pins.log`).
+
+### Defect 2: Sharpstones get an attack row
+
+Cause: `pilot_compute_corpus::is_weapon_in_hand` takes any record with a damage die as a weapon in hand; the
+halflings_of_golarion Sharpstones rows are `TYPE:Ammunition...Bullet` with `DAMAGE:1d4`
+(`haog_equip_arms_armor.lst:17`, `:18`). Fix (`src/rules_core/pilot_compute_corpus.rs`): a record whose type tags
+(`data/equipment_types.json`, the source `tagged_weapon_entry` reads) say `Ammunition` and not `Weapon` is not in
+hand; a Shuriken (both) still is. The one predicate feeds the three callers (attack lines, the carried-weapon lines,
+the main hand). Unit test, red first (`r3-red2.log`: sharpstones and sharpstones10 lines), then green:
+`weapon_line_per_copy_tests::ammunition_with_a_damage_die_has_no_attack_line`; `rules_core::pilot_compute_corpus`
+43 passed (`r4-pcc.log`; the module has no slow test). No generated file changes. The red desktop test,
+`cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml --bin codex-desktop -- --ignored --exact
+character_hub::tests::no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none`: 1 passed
+(2311.4 s, `r7-desk.log`).
+
+### Defect 3: the UE described row (598 -> 597), found, not fixed
+
+The row is `Horns of Naraga` (UE `equipment_tables.json` key). In the big join the UE record was rewritten under the
+neutral identifier `ultimate_equipment:equipment:codex_named_unit_equipment_dungeons_of_pi_dung_equip_magic_items_lst_4`
+(its label still `Horns of Naraga`; dungeons_of_golarion, a big-join book, prints the same item under a
+product-identity name), and `horns_of_naraga.json` left `data/sheet_rules/ultimate_equipment/equipment/`
+(`git diff --stat 4d8403e04d HEAD -- data/sheet_rules/ultimate_equipment`: one file added, one removed). The
+catalog join (`converted_prose::rule_id_for`) reads the UE row by its key: book step, source-row step (placeholder
+keys only), name step all miss, so it answers none. Not fixed: the choice is between the converter keeping the UE
+printing's own slug when UE does not declare the name product identity, and a join step by label within the book;
+either moves other pins and needs the desktop description run (about 40 min under this load) to prove. Left for
+an operator ruling; the pin 597 stands, now attributed.
+
+### Not run
+
+- The other slow tests of `character_hub::tests` (worn items, ledgers): the change reaches them only through
+  `is_weapon_in_hand`; they are the PR check's.
+- The codex-ingest slow gate (`--test sheet_rule_convert_gate`): `sheet_rule_convert --check` rc 0 holds the package
+  as written.
