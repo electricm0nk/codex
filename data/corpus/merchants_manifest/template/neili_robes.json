@@ -1,0 +1,51 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Neili Robes",
+    "name": "Neili Robes",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "1/round spend a ki point to increase your natural armor bonus to AC and Strength."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|STAT|STR|1*(%CHOICE)"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|AC|1*(%CHOICE)|TYPE=NaturalArmorEnhancement"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=4|TITLE=Number of rounds"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_templates.lst",
+    "sha256": "c10d50bf50de284dd96ff98508ada13d29f5e4cc575988e9bbc441b36ea68223",
+    "line": 21,
+    "record_key": "Neili Robes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

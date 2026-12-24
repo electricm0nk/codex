@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:40Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_inner_sea_primer_isp_abilities_lst_123)",
+    "name": "Codex-Named Unit (trait_inner_sea_primer_isp_abilities_lst_123)",
+    "description": "You grew up in the blasted badlands of the Mana Wastes, or have spent a lot of time there, and the harsh land has toughened your body. You gain a +1 trait bonus on Fortitude saves.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "Mana Wastes"
+      },
+      {
+        "key": "DESC",
+        "value": "You grew up in the blasted badlands of the Mana Wastes, or have spent a lot of time there, and the harsh land has toughened your body. You gain a +1 trait bonus on Fortitude saves."
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities.lst",
+    "sha256": "c6d8aff27c34f63b8b00b90e1314de175557fc2f7775d86e664d54fc07e2749d",
+    "line": 123,
+    "record_key": "Codex-Named Unit (trait_inner_sea_primer_isp_abilities_lst_123)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "inner_sea_primer:isp_abilities.lst:123"
+  }
+}

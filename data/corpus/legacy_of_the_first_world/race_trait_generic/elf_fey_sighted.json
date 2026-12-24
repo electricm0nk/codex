@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Elf ~ Fey-Sighted",
+    "name": "Fey-Sighted",
+    "description": "To some elves with fey heritage, magic is a visible presence they have known all their lives. These elves have detect magic as a constant spell-like ability, with a caster level equal to their character level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elf ~ Fey-Sighted"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Elf Racial Trait.SpecialQuality.Special Quality.Elven Magic.Applied Bonus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Elf ~ Fey-Sighted],[!PREFACT:1,ABILITIES,Elf_ReplaceElvenMagic=true]"
+      },
+      {
+        "key": "DESC",
+        "value": "To some elves with fey heritage, magic is a visible presence they have known all their lives. These elves have detect magic as a constant spell-like ability, with a caster level equal to their character level."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces elven magic.|!PREABILITY:1,CATEGORY=Special Ability,Elf ~ Fey-Sighted"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Detect Magic ~ Constant"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SLA_CL|TL"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "FACT",
+        "value": "Elf_ReplaceElvenMagic|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_race.lst",
+    "sha256": "e9527e642d5d4913098b3d856a6feabd9cc1a9cdd0f750ffde1c6ecf3a2ba5ed",
+    "line": 13,
+    "record_key": "Elf ~ Fey-Sighted"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

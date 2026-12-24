@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:42Z",
+  "data": {
+    "key": "Levitate ~ Constant",
+    "name": "Levitate",
+    "description": "You can Levitate, as per the spell, as a constant ability.|!PRERULE:1,DisplayFullAbility",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Levitate ~ Constant"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SLA_CL|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=SLA_CL|Levitate,12+CHA"
+      },
+      {
+        "key": "DESC",
+        "value": "You can Levitate, as per the spell, as a constant ability.|!PRERULE:1,DisplayFullAbility"
+      },
+      {
+        "key": "DESC",
+        "value": "You can Levitate, as per the spell, as a constant ability. Constant spell-like abilities function at all times but can be dispelled. Constant spell-like abilities can be reactivated a as a swift action.|PRERULE:1,DisplayFullAbility"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities.lst",
+    "sha256": "b26069be94fd180b83ca234c629b709000d74e24f26bc6727f453a667f71586c",
+    "line": 23,
+    "record_key": "Levitate ~ Constant"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

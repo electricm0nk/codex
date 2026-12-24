@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:15Z",
+  "data": {
+    "key": "Trait ~ Untapped Potential (Detect Psychic Significance)",
+    "name": "Untapped Potential (Detect Psychic Significance)",
+    "description": "Once per day, you can cast detect psychic significance as a spell-like ability, with a caster level equal to your character level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Untapped Potential (Detect Psychic Significance)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.SocialTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.SocialTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Untapped Potential (Detect Psychic Significance)]"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|CASTERLEVEL=TL|Detect Psychic Significance"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you can cast detect psychic significance as a spell-like ability, with a caster level equal to your character level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/support/lod_abilities_oa.lst",
+    "sha256": "579e390b1c4f8125445eb1d808028d14c5c976d882a5c8db41325c8fc36e02d2",
+    "line": 11,
+    "record_key": "Trait ~ Untapped Potential (Detect Psychic Significance)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

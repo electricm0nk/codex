@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:44:44Z",
+  "data": {
+    "key": "Order of the Penitent ~ Saving Grace",
+    "name": "Saving Grace",
+    "description": "Whenever he would strike a creature with a melee attack that deals lethal damage and would bring the creature's hit points below 0, the cavalier can, as a free action, change the type of damage dealt to nonlethal damage. The cavalier can use this ability once per round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Penitent ~ Saving Grace"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.CavalierOrderAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever he would strike a creature with a melee attack that deals lethal damage and would bring the creature's hit points below 0, the cavalier can, as a free action, change the type of damage dealt to nonlethal damage. The cavalier can use this ability once per round."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities.lst",
+    "sha256": "2b1f6abb7bd7deafff5503145acaa1c8ae1968f639a530a19376d1eb3e3c97f3",
+    "line": 66,
+    "record_key": "Order of the Penitent ~ Saving Grace"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

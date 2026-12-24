@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:44:44Z",
+  "data": {
+    "key": "Order of the Penitent ~ Edicts",
+    "name": "Edicts",
+    "description": "The cavalier must be merciful to wrongdoers and show unfettered fairness whenever he passes judgment. He must assume that only the most heinous monsters are irrevocably evil, and must deliver all foes capable of fair trial to the appropriate local law enforcers.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Penitent ~ Edicts"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierOrderAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier must be merciful to wrongdoers and show unfettered fairness whenever he passes judgment. He must assume that only the most heinous monsters are irrevocably evil, and must deliver all foes capable of fair trial to the appropriate local law enforcers."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities.lst",
+    "sha256": "2b1f6abb7bd7deafff5503145acaa1c8ae1968f639a530a19376d1eb3e3c97f3",
+    "line": 60,
+    "record_key": "Order of the Penitent ~ Edicts"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

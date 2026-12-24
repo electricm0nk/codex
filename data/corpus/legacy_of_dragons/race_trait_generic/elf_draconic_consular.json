@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:34Z",
+  "data": {
+    "key": "Elf ~ Draconic Consular",
+    "name": "Draconic Consular",
+    "description": "Elves serving in the company of dragons are trained to assist and represent their draconic allies. Elves with this racial trait gain a +1 bonus on Diplomacy and Knowledge (arcana) checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elf ~ Draconic Consular"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Elf Racial Trait.SpecialQuality.Special Quality.Applied Bonus.BuilderFeatSkillTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Elf ~ Draconic Consular],[!PREFACT:1,ABILITIES,Elf_ReplaceKeenSenses=true]"
+      },
+      {
+        "key": "DESC",
+        "value": "Elves serving in the company of dragons are trained to assist and represent their draconic allies. Elves with this racial trait gain a +1 bonus on Diplomacy and Knowledge (arcana) checks."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces keen senses.|!PREABILITY:1,CATEGORY=Special Ability,Elf ~ Draconic Consular"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy,Knowledge (arcana)|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Racial Points|2"
+      },
+      {
+        "key": "FACT",
+        "value": "Elf_ReplaceKeenSenses|true"
+      },
+      {
+        "key": "INFO",
+        "value": "Racial Points|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_race.lst",
+    "sha256": "327c5d61a9e66825400e7576b800d5ceadd6e5c1f75c00d3e86653414aecfff9",
+    "line": 19,
+    "record_key": "Elf ~ Draconic Consular"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:03:03Z",
+  "data": {
+    "key": "Codex-Named Unit (language_humans_of_pi_hog_languages_lst_26)",
+    "name": "Codex-Named Unit (language_humans_of_pi_hog_languages_lst_26)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spoken.Written.Read"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/humans_of_golarion/hog_languages.lst",
+    "sha256": "b552e53ac52c6eaa24cb4556149580958ee68d47711051a93435e7a4237f66a6",
+    "line": 26,
+    "record_key": "Codex-Named Unit (language_humans_of_pi_hog_languages_lst_26)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "humans_of_golarion:hog_languages.lst:26"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Gnome ~ Bleachling",
+    "name": "Bleachling",
+    "description": "Gnomes who have survived the Bleaching are immune to effects of the Bleaching thereafter. These gnomes gain two favored classes: druid, and their choice of any other class. They lose all spell-like abilities granted by the gnome magic racial trait except speak with animals, but they can use their speak with animals spell-like ability three times per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gnome ~ Bleachling"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Gnome Racial Trait.SpecialQuality.Special Quality.Applied Bonus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Bleachling],[!PREFACT:1,ABILITIES,Gnome_ReplaceGnomeMagic=true,Gnome_ReplaceObsessive=true]"
+      },
+      {
+        "key": "SERVESAS",
+        "value": "ABILITY=Special Ability|Gnome ~ Gnome Magic"
+      },
+      {
+        "key": "SERVESAS",
+        "value": "ABILITY=Special Ability|Druid"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Gnome_GnomeMagic_IllusionDCBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Gnomes who have survived the Bleaching are immune to effects of the Bleaching thereafter. These gnomes gain two favored classes: druid, and their choice of any other class. They lose all spell-like abilities granted by the gnome magic racial trait except speak with animals, but they can use their speak with animals spell-like ability three times per day."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial ability replaces obsessive and alters gnome magic.|!PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Bleachling"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spell-Like Ability|AUTOMATIC|Racial SLA ~ Speak with Animals|PRESTAT:1,CHA=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|SCHOOL.Illusion|Gnome_GnomeMagic_IllusionDCBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Gnome_GnomeMagic_IllusionDCBonus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RacialSLA_SpeakWithAnimals_Times|3|TYPE=Base"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "FACT",
+        "value": "Gnome_ReplaceGnomeMagic|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gnome_ReplaceObsessive|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_race.lst",
+    "sha256": "e9527e642d5d4913098b3d856a6feabd9cc1a9cdd0f750ffde1c6ecf3a2ba5ed",
+    "line": 19,
+    "record_key": "Gnome ~ Bleachling"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

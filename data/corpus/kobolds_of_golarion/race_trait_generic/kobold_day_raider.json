@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:12Z",
+  "data": {
+    "key": "Kobold ~ Day Raider",
+    "name": "Day Raider",
+    "description": "You're one of the few kobolds born with a greater tolerance for sunlight. You don't have light sensitivity, and you have low-light vision instead of darkvision.|!PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Day Raider",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kobold ~ Day Raider"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Kobold Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Day Raider],[!PREFACT:1,ABILITIES,Kobold_ReplaceVision=True,Kobold_ReplaceWeakness=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "You're one of the few kobolds born with a greater tolerance for sunlight. You don't have light sensitivity, and you have low-light vision instead of darkvision.|!PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Day Raider"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "FACT",
+        "value": "Kobold_ReplaceVision|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Kobold_ReplaceWeakness|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities_race.lst",
+    "sha256": "aa8e06b0e5542aa40299e2e9af2238af405a83bea1c0070427e4693d3b98168e",
+    "line": 27,
+    "record_key": "Kobold ~ Day Raider"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

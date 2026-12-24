@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:33Z",
+  "data": {
+    "key": "Builder Racial Trait ~ Treasure Sense",
+    "name": "Treasure Sense",
+    "description": "This ability functions as scent, except it can detect only precious metals (copper, silver, and gold) and creatures primarily made of such materials.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Builder Racial Trait ~ Treasure Sense"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTrait.SpecialQuality.Extraordinary.BuilderFeatSkillTrait.Standard.Sense"
+      },
+      {
+        "key": "DESC",
+        "value": "This ability functions as scent, except it can detect only precious metals (copper, silver, and gold) and creatures primarily made of such materials."
+      },
+      {
+        "key": "DESC",
+        "value": "[Cost: %1]|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-3"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_builder.lst",
+    "sha256": "4952bfab2642dbd0066f3bcb9cb727af0f206d7fa5caa97722c0bed7fe372d34",
+    "line": 11,
+    "record_key": "Builder Racial Trait ~ Treasure Sense"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:34Z",
+  "data": {
+    "key": "Human ~ Dragon Scholar",
+    "name": "Dragon Scholar",
+    "description": "Dragons have a long history of individual interactions with specific humans, and some humans seek to better understand this relationship. Humans with this trait receive a +2 racial bonus on caster level checks to overcome a dragon's spell resistance. In addition, they receive a +3 racial bonus on Knowledge (arcana) checks related to creatures of the dragon type.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Human ~ Dragon Scholar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Human Racial Trait.SpecialQuality.Special Quality.BuilderMagicalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Human ~ Dragon Scholar],[!PREFACT:1,ABILITIES,Human_ReplaceBonusFeat=true]"
+      },
+      {
+        "key": "DESC",
+        "value": "Dragons have a long history of individual interactions with specific humans, and some humans seek to better understand this relationship. Humans with this trait receive a +2 racial bonus on caster level checks to overcome a dragon's spell resistance. In addition, they receive a +3 racial bonus on Knowledge (arcana) checks related to creatures of the dragon type."
+      },
+      {
+        "key": "DESC",
+        "value": "This trait replaces humans' bonus feat racial trait.|!PREABILITY:1,CATEGORY=Special Ability,Human ~ Dragon Scholar"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Knowledge (Arcana)=checks related to dragons|3|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-4"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Racial Points|4"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+2 racial bonus on caster level checks to overcome a dragon's spell resistance."
+      },
+      {
+        "key": "FACT",
+        "value": "Human_ReplaceBonusFeat|true"
+      },
+      {
+        "key": "INFO",
+        "value": "Racial Points|4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_race.lst",
+    "sha256": "327c5d61a9e66825400e7576b800d5ceadd6e5c1f75c00d3e86653414aecfff9",
+    "line": 42,
+    "record_key": "Human ~ Dragon Scholar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

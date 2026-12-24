@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:33Z",
+  "data": {
+    "key": "Draconic Manifestation ~ Imperial",
+    "name": "Draconic Manifestation",
+    "description": "You gain a +%1 circumstance bonus on Intimidate checks. You also become immune to fear effects.|DraconicManifestationIntimidateBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Draconic Manifestation ~ Imperial"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DraconicManifestationIntimidateBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 circumstance bonus on Intimidate checks. You also become immune to fear effects.|DraconicManifestationIntimidateBonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Fear"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|DraconicManifestationIntimidateBonus|TYPE=Circumstance"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DraconicManifestationIntimidateBonus|(SorcererLVL+BloodragerLVL)/4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities.lst",
+    "sha256": "4f6faf5d16ae90a204e19f6b72710e2117e1f5a243598b6c2dd49be3f8594071",
+    "line": 29,
+    "record_key": "Draconic Manifestation ~ Imperial"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

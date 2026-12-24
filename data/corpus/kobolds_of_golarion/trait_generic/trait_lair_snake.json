@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:39Z",
+  "data": {
+    "key": "Trait ~ Lair Snake",
+    "name": "Lair Snake (dragon's lair)",
+    "description": "You gain a +1 trait bonus on Appraise checks, and your starting wealth increases by 200 gp.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Lair Snake"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Lair Snake],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 trait bonus on Appraise checks, and your starting wealth increases by 200 gp."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Appraise|1|TYPE=Trait"
+      },
+      {
+        "key": "KIT",
+        "value": "1|Lair Snake"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities.lst",
+    "sha256": "de2738ba9de79d0e6225ceb12bb90b445f2e0e68e4895a3ae73f5e4a0878794b",
+    "line": 16,
+    "record_key": "Trait ~ Lair Snake"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

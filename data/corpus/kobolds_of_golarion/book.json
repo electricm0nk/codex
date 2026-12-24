@@ -1,0 +1,289 @@
+{
+  "campaign": "Kobolds of Golarion",
+  "generated_by": "scripts/book_lane.py",
+  "id": "kobolds_of_golarion",
+  "kinds": {
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "kobolds_of_golarion:class_feature:bard_archetype_dragon_herald",
+          "kobolds_of_golarion:class_feature:domain_power_chameleon_aspect",
+          "kobolds_of_golarion:class_feature:domain_power_radiating_touch",
+          "kobolds_of_golarion:class_feature:domain_power_supernatural_trap",
+          "kobolds_of_golarion:class_feature:dragon_herald_coat_of_arms",
+          "kobolds_of_golarion:class_feature:dragon_herald_diplomatic_immunity",
+          "kobolds_of_golarion:class_feature:dragon_herald_diplomatic_protection",
+          "kobolds_of_golarion:class_feature:dragon_herald_dragon_patron",
+          "kobolds_of_golarion:class_feature:dragon_herald_dragon_voice",
+          "kobolds_of_golarion:class_feature:dragon_herald_extol_glory",
+          "kobolds_of_golarion:class_feature:dragon_herald_master_of_persuasion",
+          "kobolds_of_golarion:class_feature:dragon_herald_patron_black",
+          "kobolds_of_golarion:class_feature:dragon_herald_patron_blue",
+          "kobolds_of_golarion:class_feature:dragon_herald_patron_brass",
+          "kobolds_of_golarion:class_feature:dragon_herald_patron_bronze",
+          "kobolds_of_golarion:class_feature:dragon_herald_patron_copper",
+          "kobolds_of_golarion:class_feature:dragon_herald_patron_gold",
+          "kobolds_of_golarion:class_feature:dragon_herald_patron_green",
+          "kobolds_of_golarion:class_feature:dragon_herald_patron_red",
+          "kobolds_of_golarion:class_feature:dragon_herald_patron_silver",
+          "kobolds_of_golarion:class_feature:dragon_herald_patron_white",
+          "kobolds_of_golarion:class_feature:dragon_herald_rebuke_foes",
+          "kobolds_of_golarion:class_feature:dragon_herald_retreat_to_lair",
+          "kobolds_of_golarion:class_feature:dragon_herald_weapon_and_armor_proficiency",
+          "kobolds_of_golarion:class_feature:fighter_archetype_swarm_fighter",
+          "kobolds_of_golarion:class_feature:inquisitor_domain_ambush_subdomain",
+          "kobolds_of_golarion:class_feature:inquisitor_domain_radiation_subdomain",
+          "kobolds_of_golarion:class_feature:inquisitor_domain_trap_subdomain",
+          "kobolds_of_golarion:class_feature:ranger_trap_acid_trap",
+          "kobolds_of_golarion:class_feature:ranger_trap_blightburn_trap",
+          "kobolds_of_golarion:class_feature:ranger_trap_channled_energy_trap",
+          "kobolds_of_golarion:class_feature:ranger_trap_distraction_trap",
+          "kobolds_of_golarion:class_feature:ranger_trap_lazurite_trap",
+          "kobolds_of_golarion:class_feature:ranger_trap_oversized_barbs",
+          "kobolds_of_golarion:class_feature:ranger_trap_pit_trap",
+          "kobolds_of_golarion:class_feature:ranger_trap_rust_monster_trap",
+          "kobolds_of_golarion:class_feature:ranger_trap_selective_trigger",
+          "kobolds_of_golarion:class_feature:ranger_trap_spell_stealng_trap",
+          "kobolds_of_golarion:class_feature:ranger_trap_spell_storing_trap",
+          "kobolds_of_golarion:class_feature:ranger_trap_tar_trap",
+          "kobolds_of_golarion:class_feature:ranger_trap_transdimentional_trap",
+          "kobolds_of_golarion:class_feature:ranger_trap_tripwire",
+          "kobolds_of_golarion:class_feature:rogue_archetype_snare_setter",
+          "kobolds_of_golarion:class_feature:rogue_talent_snare_setter_extra_trap",
+          "kobolds_of_golarion:class_feature:snare_setter_deadly_traps",
+          "kobolds_of_golarion:class_feature:snare_setter_master_snare_setter",
+          "kobolds_of_golarion:class_feature:snare_setter_sneak_attack",
+          "kobolds_of_golarion:class_feature:snare_setter_trapper",
+          "kobolds_of_golarion:class_feature:snare_setter_trapsmithing",
+          "kobolds_of_golarion:class_feature:swarm_fighter_always_underfoot",
+          "kobolds_of_golarion:class_feature:swarm_fighter_athletic_prowess",
+          "kobolds_of_golarion:class_feature:swarm_fighter_bonus_feats",
+          "kobolds_of_golarion:class_feature:swarm_fighter_bonus_teamwork_feats",
+          "kobolds_of_golarion:class_feature:swarm_fighter_mobility",
+          "kobolds_of_golarion:class_feature:swarm_fighter_safety_in_numbers",
+          "kobolds_of_golarion:class_feature:swarm_fighter_share_space",
+          "kobolds_of_golarion:class_feature:swarm_fighter_soft_underbelly",
+          "kobolds_of_golarion:class_feature:swarm_fighter_strike_the_underbelly",
+          "kobolds_of_golarion:class_feature:swarm_fighter_weapon_and_armor_proficiency"
+        ]
+      },
+      "files": [
+        "kog_abilities_class.lst"
+      ],
+      "held": 0,
+      "pcgen": 59
+    },
+    "deity": {
+      "excluded": {},
+      "files": [
+        "kog_deities.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "domain": {
+      "excluded": {},
+      "files": [
+        "kog_domains.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "kobolds_of_golarion:equipment:blightburn_paste",
+          "kobolds_of_golarion:equipment:bloatstrike_tail",
+          "kobolds_of_golarion:equipment:caphorite_dust",
+          "kobolds_of_golarion:equipment:cytillesh_stun_vial",
+          "kobolds_of_golarion:equipment:decoy_pressure_switch",
+          "kobolds_of_golarion:equipment:decoy_trap_door",
+          "kobolds_of_golarion:equipment:decoy_tripwire",
+          "kobolds_of_golarion:equipment:displacing_stone",
+          "kobolds_of_golarion:equipment:dragon_herald_vestments",
+          "kobolds_of_golarion:equipment:dwindling_bullet",
+          "kobolds_of_golarion:equipment:fake_area_map",
+          "kobolds_of_golarion:equipment:fake_coins",
+          "kobolds_of_golarion:equipment:hezzilreen_s_spellbook",
+          "kobolds_of_golarion:equipment:imploding_stone",
+          "kobolds_of_golarion:equipment:irradiating_tail",
+          "kobolds_of_golarion:equipment:levitating_land_mine",
+          "kobolds_of_golarion:equipment:paper_wall_paste",
+          "kobolds_of_golarion:equipment:paralyzing_snare",
+          "kobolds_of_golarion:equipment:scarecrow_lure",
+          "kobolds_of_golarion:equipment:trapped_beverage",
+          "kobolds_of_golarion:equipment:trapped_disguise_kit",
+          "kobolds_of_golarion:equipment:trapped_puzzle_box",
+          "kobolds_of_golarion:equipment:trapped_scroll_case",
+          "kobolds_of_golarion:equipment:trapped_sword"
+        ]
+      },
+      "files": [
+        "kog_equip_arms_armor.lst",
+        "kog_equip_general.lst"
+      ],
+      "held": 0,
+      "pcgen": 24
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "kobolds_of_golarion:feat:ancient_draconic",
+          "kobolds_of_golarion:feat:improved_learn_ranger_trap",
+          "kobolds_of_golarion:feat:kobold_confidence",
+          "kobolds_of_golarion:feat:kobold_flood",
+          "kobolds_of_golarion:feat:kobold_groundling",
+          "kobolds_of_golarion:feat:kobold_style",
+          "kobolds_of_golarion:feat:merciless_magic",
+          "kobolds_of_golarion:feat:merciless_precision",
+          "kobolds_of_golarion:feat:mixed_scales",
+          "kobolds_of_golarion:feat:mixed_scales_black",
+          "kobolds_of_golarion:feat:mixed_scales_blue",
+          "kobolds_of_golarion:feat:mixed_scales_green",
+          "kobolds_of_golarion:feat:mixed_scales_red",
+          "kobolds_of_golarion:feat:mixed_scales_white",
+          "kobolds_of_golarion:feat:redeemed_kobold",
+          "kobolds_of_golarion:feat:scaled_disciple",
+          "kobolds_of_golarion:feat:small_but_deadly",
+          "kobolds_of_golarion:feat:tribe_mentality",
+          "kobolds_of_golarion:feat:wall_of_flesh"
+        ]
+      },
+      "files": [
+        "kog_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 19
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "kog_abilities_race.lst"
+      ],
+      "held": 17,
+      "pcgen": 17
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "kobolds_of_golarion:spell:blightburn_weapon",
+          "kobolds_of_golarion:spell:chameleon_scales",
+          "kobolds_of_golarion:spell:dark_light",
+          "kobolds_of_golarion:spell:defoliate",
+          "kobolds_of_golarion:spell:enlarge_tail",
+          "kobolds_of_golarion:spell:lead_plating",
+          "kobolds_of_golarion:spell:shadow_dragon_aspect",
+          "kobolds_of_golarion:spell:strip_scales",
+          "kobolds_of_golarion:spell:unseen_engineers"
+        ]
+      },
+      "files": [
+        "kog_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 9
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "kog_abilities.lst"
+      ],
+      "held": 31,
+      "pcgen": 31
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 52,
+    "records_redacted": 1,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Core Rulebook",
+      "path": "pathfinder/paizo/roleplaying_game/core_rulebook",
+      "status": "held:core_rulebook"
+    },
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Bestiary ~ Player Options Only",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Bestiary 2",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary_2",
+      "status": "held:bestiary_2"
+    },
+    {
+      "campaign": "Bestiary 2 ~ Player Options Only",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary_2",
+      "status": "held:bestiary_2"
+    },
+    {
+      "campaign": "Bestiary 3",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary_3",
+      "status": "held:bestiary_3"
+    },
+    {
+      "campaign": "Bestiary 3 ~ Player Options Only",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary_3",
+      "status": "held:bestiary_3"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/kobolds_of_golarion",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id kobolds_of_golarion --pcgen-path pathfinder/paizo/player_companion/kobolds_of_golarion (after the join's generators), then check",
+      "what": "class_feature: 59 unit(s) not made in the lane",
+      "where": "data/corpus/kobolds_of_golarion/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id kobolds_of_golarion --pcgen-path pathfinder/paizo/player_companion/kobolds_of_golarion (after the join's generators), then check",
+      "what": "equipment: 24 unit(s) not made in the lane",
+      "where": "data/corpus/kobolds_of_golarion/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id kobolds_of_golarion --pcgen-path pathfinder/paizo/player_companion/kobolds_of_golarion (after the join's generators), then check",
+      "what": "feat: 19 unit(s) not made in the lane",
+      "where": "data/corpus/kobolds_of_golarion/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id kobolds_of_golarion --pcgen-path pathfinder/paizo/player_companion/kobolds_of_golarion (after the join's generators), then check",
+      "what": "spell: 9 unit(s) not made in the lane",
+      "where": "data/corpus/kobolds_of_golarion/spell/"
+    }
+  ]
+}
