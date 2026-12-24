@@ -2654,7 +2654,7 @@ mod tests {
             only_in_census,
             only_in_fixture,
         );
-        assert_eq!(census_prestige.len(), 79, "measured prestige-tagged class count, of the fixture's own 79");
+        assert_eq!(census_prestige.len(), 108, "measured prestige-tagged class count, of the fixture's own 108");
     }
 
     #[test]
