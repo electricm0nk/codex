@@ -356,7 +356,11 @@ fn admitted_sets(tags: &[String]) -> Vec<Vec<String>> {
 /// `-1` line of `fighter_bonus_feats` repeats too. The offer's own id names the line, not the grant.
 pub(crate) fn repeats_the_line(rule: &SheetRule, earlier: &SheetRule) -> bool {
     let offered = |r: &SheetRule| r.offers.as_ref().map(|offer| (offer.count.clone(), offer.from.clone()));
-    split_rule_id(&rule.id) == split_rule_id(&earlier.id)
+    let (book, kind, slug) = split_rule_id(&rule.id);
+    let (earlier_book, earlier_kind, earlier_slug) = split_rule_id(&earlier.id);
+    // A record every character holds is one PCGen object (`Default`) that each book `.MOD`s: the book does not name it.
+    let same_record = (kind, slug) == (earlier_kind, earlier_slug) && (book == earlier_book || (rule.always_held && earlier.always_held));
+    same_record
         && rule.target == earlier.target
         && rule.value == earlier.value
         && rule.applies == earlier.applies
