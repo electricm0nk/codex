@@ -1,10 +1,10 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T01:02:54Z",
+  "ingested_at": "2026-12-24T04:50:33Z",
   "data": {
-    "key": "Trait ~ Ex-Iomedaean",
-    "name": "Ex-Iomedaean",
+    "key": "Codex-Named Unit (trait_hells_vengeance_players_guide_hv_abilities_lst_12)",
+    "name": "Codex-Named Unit (trait_hells_vengeance_players_guide_hv_abilities_lst_12)",
     "description": "[redacted PI]",
     "raw_tokens": [
       {
@@ -46,15 +46,18 @@
     "path": "pathfinder/paizo/adventure_path/hells_vengeance/players_guide/hv_abilities.lst",
     "sha256": "c07800758e86d68df5028cc56cee108aee7d36ac29cf98f6bb5c831249c81087",
     "line": 12,
-    "record_key": "Trait ~ Ex-Iomedaean"
+    "record_key": "Codex-Named Unit (trait_hells_vengeance_players_guide_hv_abilities_lst_12)"
   },
   "wiring_class": "display",
   "wiring_class_signals": [
     "display:no_magnitude_token"
   ],
   "license": "PI-REDACTED",
-  "pi_field": "description,raw_tokens",
+  "pi_field": "description,raw_tokens,name",
   "pi_marker": "redacted",
-  "codex_generated_name": false,
-  "rename": null
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "hells_vengeance_players_guide:hv_abilities.lst:12"
+  }
 }

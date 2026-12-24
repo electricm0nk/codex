@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T01:05:10Z",
+  "ingested_at": "2026-12-24T04:52:08Z",
   "data": {
     "key": "Trait ~ Relentless Fortitude",
     "name": "Relentless Fortitude",
-    "description": "Qadiran dromedary camels heal nonlethal damage at a rate of 2 hit points per hour per Hit Die. This trait does not stack with other effects that increase a creature's rate of healing nonlethal damage.",
+    "description": "[redacted PI]",
     "raw_tokens": [
       {
         "key": "KEY",
@@ -45,7 +45,7 @@
     "display:no_magnitude_token"
   ],
   "license": "PI-REDACTED",
-  "pi_field": "raw_tokens",
+  "pi_field": "description",
   "pi_marker": "redacted",
   "codex_generated_name": false,
   "rename": null

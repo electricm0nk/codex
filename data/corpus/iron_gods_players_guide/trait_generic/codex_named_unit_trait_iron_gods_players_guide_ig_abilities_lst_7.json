@@ -1,10 +1,10 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T01:03:23Z",
+  "ingested_at": "2026-12-24T04:51:16Z",
   "data": {
-    "key": "Trait ~ Numerian Archaeologist",
-    "name": "Numerian Archaeologist",
+    "key": "Codex-Named Unit (trait_iron_gods_players_guide_ig_abilities_lst_7)",
+    "name": "Codex-Named Unit (trait_iron_gods_players_guide_ig_abilities_lst_7)",
     "description": "[redacted PI]",
     "raw_tokens": [
       {
@@ -42,15 +42,18 @@
     "path": "pathfinder/paizo/adventure_path/iron_gods/players_guide/ig_abilities.lst",
     "sha256": "c6d8f03d3ef857826d0127c88cbf1010af7b92874f92957f6bae7570a7863238",
     "line": 7,
-    "record_key": "Trait ~ Numerian Archaeologist"
+    "record_key": "Codex-Named Unit (trait_iron_gods_players_guide_ig_abilities_lst_7)"
   },
   "wiring_class": "display",
   "wiring_class_signals": [
     "display:no_magnitude_token"
   ],
   "license": "PI-REDACTED",
-  "pi_field": "description,raw_tokens",
+  "pi_field": "description,raw_tokens,name",
   "pi_marker": "redacted",
-  "codex_generated_name": false,
-  "rename": null
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "iron_gods_players_guide:ig_abilities.lst:7"
+  }
 }

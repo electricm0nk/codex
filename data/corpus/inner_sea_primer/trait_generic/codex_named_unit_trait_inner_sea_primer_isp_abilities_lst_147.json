@@ -1,10 +1,10 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T01:04:40Z",
+  "ingested_at": "2026-12-24T04:50:55Z",
   "data": {
-    "key": "Trait ~ Osirionologist",
-    "name": "Osirionologist",
+    "key": "Codex-Named Unit (trait_inner_sea_primer_isp_abilities_lst_147)",
+    "name": "Codex-Named Unit (trait_inner_sea_primer_isp_abilities_lst_147)",
     "description": "[redacted PI]",
     "raw_tokens": [
       {
@@ -62,15 +62,18 @@
     "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities.lst",
     "sha256": "c6d8aff27c34f63b8b00b90e1314de175557fc2f7775d86e664d54fc07e2749d",
     "line": 147,
-    "record_key": "Trait ~ Osirionologist"
+    "record_key": "Codex-Named Unit (trait_inner_sea_primer_isp_abilities_lst_147)"
   },
   "wiring_class": "static",
   "wiring_class_signals": [
     "static:has_magnitude_token"
   ],
   "license": "PI-REDACTED",
-  "pi_field": "description,raw_tokens",
+  "pi_field": "description,raw_tokens,name",
   "pi_marker": "redacted",
-  "codex_generated_name": false,
-  "rename": null
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "inner_sea_primer:isp_abilities.lst:147"
+  }
 }

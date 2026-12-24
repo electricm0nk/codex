@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T01:05:10Z",
+  "ingested_at": "2026-12-24T04:52:08Z",
   "data": {
     "key": "Trait ~ Black as Night",
     "name": "Black as Night",
-    "description": "While astride a fell pony (Ustalavian ponies), you gain a +1 trait bonus on attack rolls against enemies you are flanking.",
+    "description": "[redacted PI]",
     "raw_tokens": [
       {
         "key": "KEY",
@@ -45,7 +45,7 @@
     "display:no_magnitude_token"
   ],
   "license": "PI-REDACTED",
-  "pi_field": "raw_tokens",
+  "pi_field": "description",
   "pi_marker": "redacted",
   "codex_generated_name": false,
   "rename": null

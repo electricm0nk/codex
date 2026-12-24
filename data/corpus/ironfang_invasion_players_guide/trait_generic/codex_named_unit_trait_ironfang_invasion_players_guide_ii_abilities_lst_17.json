@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T01:03:53Z",
+  "ingested_at": "2026-12-24T04:51:42Z",
   "data": {
     "key": "Codex-Named Unit (trait_ironfang_invasion_players_guide_ii_abilities_lst_17)",
     "name": "Codex-Named Unit (trait_ironfang_invasion_players_guide_ii_abilities_lst_17)",
-    "description": "Thanks to your travels, you gain one of the following as a bonus language: Common, Hallit, Varisian, or Undercommon. In addition, your homesickness means time spent underground revitalizes your spirits; whenever you are underground-either in natural caverns or an artificial complex-you automatically stabilize if brought below 0 hit points, and if reduced to 0 hit points (or you are stable and conscious when below 0 hit points) you do not take the usual 1 point of damage disabled characters take from performing a standard action. This revitalizing effect fades after 4 consecutive days spent underground, but returns after you spend more than a week above ground again.",
+    "description": "[redacted PI]",
     "raw_tokens": [
       {
         "key": "KEY",
@@ -69,7 +69,7 @@
     "display:no_magnitude_token"
   ],
   "license": "PI-REDACTED",
-  "pi_field": "raw_tokens,name",
+  "pi_field": "description,raw_tokens,name",
   "pi_marker": "redacted",
   "codex_generated_name": true,
   "rename": {
