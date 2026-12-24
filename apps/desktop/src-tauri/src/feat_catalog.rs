@@ -1047,6 +1047,20 @@ mod tests {
             "Damnation",
             "Combat,Panache",
             "Combat,Critical",
+            // The land of batches 1 to 13: twelve categories new to the catalog, 80 gap rows (`category` over
+            // data/rules_tables/feat_gap_tables).
+            "Achievement",
+            "Astronomical",
+            "Blood Hex",
+            "Campaign",
+            "Epic",
+            "Familiar",
+            "Item Mastery",
+            "Jinx",
+            "Saga",
+            "Targeting",
+            "Weapon Mastery",
+            "WizardBonus",
         ]
         .iter()
         .map(|category| counts(category))
