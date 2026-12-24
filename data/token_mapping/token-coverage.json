@@ -15,12 +15,11 @@
   "refused_records": 1,
   "refused_non_done": 1,
   "token_less_non_done": 1,
-  "token_types": 238,
+  "token_types": 237,
   "refusal_shapes": 1
  },
  "unmapped_token_types": [
   "BONUS:LOADMULT",
-  "unmapped:Resonant Power",
   "unmapped:SUBREGION"
  ],
  "token_types": {
@@ -786,16 +785,6 @@
    "carrying": 1327,
    "carrying_non_done": 75,
    "converted_non_done": 75,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "unmapped:Resonant Power": {
-   "mapping_row": null,
-   "carrying": 74,
-   "carrying_non_done": 74,
-   "converted_non_done": 74,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -3147,7 +3136,7 @@
    "ok": true
   },
   "partition": {
-   "token_types": 238,
+   "token_types": 237,
    "ok": true
   },
   "rule_files": {

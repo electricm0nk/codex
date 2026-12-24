@@ -104,7 +104,7 @@
   "refused_by_token_type": {
     "no_corpus_record": 1
   },
-  "degraded_records": 537,
+  "degraded_records": 463,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
@@ -167,7 +167,6 @@
     "NATURALATTACKS (die shape)": 7,
     "SIZE (formula)": 1,
     "SPELLS (PI-redacted token)": 78,
-    "unmapped\u003aResonant Power": 74,
     "unmapped\u003aSUBREGION": 22
   },
   "oracle_pin": "7f818006e371188e5717fd18d74d18a420747fc6",

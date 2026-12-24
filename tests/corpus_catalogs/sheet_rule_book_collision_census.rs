@@ -93,6 +93,13 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     ("equipment", "staff_of_radiance"),
     ("equipment", "staff_of_understanding"),
     ("equipment", "trapspringer_s_gloves"),
+    // Second book lane batch, each checked against both PCGen rows. Beast-Scent: the same item;
+    // seekers_of_secrets (sos_equip_general.lst:13) states the Handle Animal +2 as a BONUS line, the
+    // adventurers_armory_2 reprint (aa2_equip_general.lst:81) as SPROP words. Rock (Large): two different
+    // thrown rocks under one name, heart_of_the_jungle 4d6 range 140 (hotj_equip_general.lst:5) and
+    // bestiary_4 3d6 range 200 (b4_equip_arms_armor.lst:8).
+    ("equipment", "beast_scent"),
+    ("equipment", "rock_large"),
     // Surfaced when the feat's redacted tokens kept a neutral name (both printings read
     // "requirement withheld" before, so they looked the same): the Inner Sea World Guide printing
     // carries a +2 line the Adventurer's Guide reprint states as words. `find()` picks
@@ -122,6 +129,9 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     ("race_trait", "favored_class_bonus_skills_feint_gather_information"),
     ("race_trait", "favored_class_bonus_skills_intimidate_identify_creatures"),
     ("race_trait", "favored_class_bonus_skills_social"),
+    // Two different traits under one key: inner_sea_races' Hag Magic (isr_abilities_race.lst:418, a witch
+    // spell-like ability, words) and agents_of_evil's (aoe_abilities_race.lst:9, +1 to enchantment DCs, a number).
+    ("race_trait", "changeling_hag_magic"),
 ];
 
 const HELD_KINDS: &[&str] = &["feat", "trait", "equipment", "spell", "skill", "race_trait", "class_feature"];

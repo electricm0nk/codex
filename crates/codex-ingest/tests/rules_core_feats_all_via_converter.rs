@@ -283,6 +283,9 @@ mod tests {
                 // Reprint: pathfinder_society_field_guide restates adventurers_armory's feat with the same gate and
                 // DESC (pfsfg_feats.lst:7 vs aa_feats.lst:13, `PRETOTALAB:1`).
                 ("Equipment Trick", RuleSetId::AdventurersArmory, RuleSetId::PathfinderSocietyFieldGuide),
+                // Reprint: seekers_of_secrets printed it first (sos_feats.lst:7); animal_archive restates it with the
+                // same PREMULT gate plus the later Huntmaster Companion arm and the same DESC (anar_feats.lst:5).
+                ("Boon Companion", RuleSetId::AnimalArchive, RuleSetId::SeekersOfSecrets),
             ]
         );
 

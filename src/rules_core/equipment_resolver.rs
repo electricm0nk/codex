@@ -1265,6 +1265,9 @@ mod tests {
         // `Bag of Tricks (Aquamarine)`, `Bottle (Stong Brandy)` (the corpus spelling),
         // `Figurine of Wondrous Power (Coral Hippocampus)` and the three-grade `Rod (Murky...)` and
         // `Rod (Steam...)` rows: variant `KEY:`s the free-form matcher resolves to their base row.
+        // GREW 52 -> 55: the second book lane batch brings the same shape -- alchemy_manual's reagent rows
+        // `Gold` and `Silver` (a key another book's material row also answers to) and faction_guide's
+        // `Rod (Utilitarian)` (a variant `KEY:` the free-form matcher resolves to its base row).
         assert_eq!(
             disagreements,
             vec![
@@ -1295,6 +1298,7 @@ mod tests {
                 "Feather Token (Siege Tower)",
                 "Figurine of Wondrous Power (Coral Hippocampus)",
                 "Figurine of Wondrous Power (Glass Walrus)",
+                "Gold",
                 "Greatclub (Brutally Weighted)",
                 "Hat (Cheap/Light)",
                 "Hat (Expensive/Heavy)",
@@ -1315,8 +1319,10 @@ mod tests {
                 "Rod (Steam/Greater)",
                 "Rod (Steam/Lesser)",
                 "Rod (Storm Kindler's)",
+                "Rod (Utilitarian)",
                 "Scroll (Planar Adaptation/Arcane)",
                 "Scroll (Planar Adaptation/Divine)",
+                "Silver",
                 "Vest (cheap)",
                 "Vest (expensive)",
                 "Wooden",
