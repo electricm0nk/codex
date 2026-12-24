@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:38:00Z",
+  "data": {
+    "key": "Human Ethnicity (Chelaxian)",
+    "name": "Human Ethnicity (Chelaxian)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "Chelaxian"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_templates.lst",
+    "sha256": "eab0f1d63cdd6c4e2387997d5e13cf01bc5fc4efdcacd4ccfcd7be4ca90cf8c0",
+    "line": 8,
+    "record_key": "Human Ethnicity (Chelaxian)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

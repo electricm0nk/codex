@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:14Z",
+  "data": {
+    "key": "Rainkin ~ Warded Skin",
+    "name": "Warded Skin",
+    "description": "Many rainkin are protected from Angazhan worshipers' power by elaborate tattoos that redirect demonic magic. Jungle half-orcs with this racial trait gain spell resistance %1 against divine magic (equal to 6 + their level). Additionally, divine spells cast on them by demon worshipers have a 10%% chance of failure.|Rainkin_WardedSkin_SR",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rainkin ~ Warded Skin"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Orc Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Rainkin ~ Warded Skin],[!PREFACT:1,ABILITIES,HalfOrc_ReplaceOrcFerocity=true]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Half-Orc ~ Jungle"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Rainkin_WardedSkin_SR|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Many rainkin are protected from Angazhan worshipers' power by elaborate tattoos that redirect demonic magic. Jungle half-orcs with this racial trait gain spell resistance %1 against divine magic (equal to 6 + their level). Additionally, divine spells cast on them by demon worshipers have a 10%% chance of failure.|Rainkin_WardedSkin_SR"
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the orc ferocity racial trait.|!PREABILITY:1,CATEGORY=Special Ability,Rainkin ~ Warded Skin"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Rainkin_WardedSkin_SR|6+TL"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|SR %1 against divine magic; divine spells cast on you by demon worshipers have a 10%% chance of failure.|Rainkin_WardedSkin_SR"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfOrc_ReplaceOrcFerocity|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_race.lst",
+    "sha256": "1c840847998d7194e9d4de5b932eb7d8aec0370af5cc6cfb26f069287aa2389f",
+    "line": 31,
+    "record_key": "Rainkin ~ Warded Skin"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

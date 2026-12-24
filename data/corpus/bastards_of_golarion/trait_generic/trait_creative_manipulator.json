@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:13Z",
+  "data": {
+    "key": "Trait ~ Creative Manipulator",
+    "name": "Creative Manipulator",
+    "description": "Once per day, you may reroll a Charisma check you just made. You must take the result of the second roll, even if it is worse.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Creative Manipulator"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.ChangelingRaceTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Creative Manipulator]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsChangeling=true%],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Changeling]"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you may reroll a Charisma check you just made. You must take the result of the second roll, even if it is worse."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities.lst",
+    "sha256": "0070c2dff7a73a0e2325fdad89349f1efc3e69853acda32be1bd41bf525e4081",
+    "line": 17,
+    "record_key": "Trait ~ Creative Manipulator"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

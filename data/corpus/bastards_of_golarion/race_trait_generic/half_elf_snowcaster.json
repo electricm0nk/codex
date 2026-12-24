@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:14Z",
+  "data": {
+    "key": "Half-Elf ~ Snowcaster",
+    "name": "Snowcaster Half-Elf (Snowborn)",
+    "description": "Half-elves born to Snowcasters are outcasts from birth, and must struggle to survive the harsh environs of the north either alone or with an adopted family.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Elf ~ Snowcaster"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Half-Elf Heritage"
+      },
+      {
+        "key": "DESC",
+        "value": "Half-elves born to Snowcasters are outcasts from birth, and must struggle to survive the harsh environs of the north either alone or with an adopted family."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Half-Elf ~ Snowcaster|Bonus Language ~ Erutaki|Bonus Language ~ Hallit|Bonus Language ~ Skald|Bonus Language ~ Varki"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_race.lst",
+    "sha256": "1c840847998d7194e9d4de5b932eb7d8aec0370af5cc6cfb26f069287aa2389f",
+    "line": 47,
+    "record_key": "Half-Elf ~ Snowcaster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

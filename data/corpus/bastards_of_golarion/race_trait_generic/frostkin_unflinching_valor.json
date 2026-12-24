@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:14Z",
+  "data": {
+    "key": "Frostkin ~ Unflinching Valor",
+    "name": "Unflinching Valor",
+    "description": "Many fearsome arctic predators consider young frostkin easy prey, but some frostkin manage to surpass their fear and fight off these beasts in time for help to arrive. Winter half-orcs with this racial trait gain a +2 racial bonus on saving throws against fear effects, and a +1 racial bonus to CMD to avoid being grappled.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Frostkin ~ Unflinching Valor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Orc Racial Trait.SpecialQuality.Special Quality.Applied Bonus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Frostkin ~ Unflinching Valor],[!PREFACT:1,ABILITIES,HalfOrc_ReplaceIntimidating=true]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Half-Orc ~ Winter"
+      },
+      {
+        "key": "DESC",
+        "value": "Many fearsome arctic predators consider young frostkin easy prey, but some frostkin manage to surpass their fear and fight off these beasts in time for help to arrive. Winter half-orcs with this racial trait gain a +2 racial bonus on saving throws against fear effects, and a +1 racial bonus to CMD to avoid being grappled."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the intimidating racial trait.|!PREABILITY:1,CATEGORY=Special Ability,Frostkin ~ Unflinching Valor"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SaveBonus_vs_Fear|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CMD_Grapple|1|TYPE=Racial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 racial bonus on saving throws against fear effects."
+      },
+      {
+        "key": "FACT",
+        "value": "HalfOrc_ReplaceIntimidating|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_race.lst",
+    "sha256": "1c840847998d7194e9d4de5b932eb7d8aec0370af5cc6cfb26f069287aa2389f",
+    "line": 33,
+    "record_key": "Frostkin ~ Unflinching Valor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}
