@@ -1048,3 +1048,99 @@ test names, nothing that reads a LICENSE count or a new registry key.
   the unit tests of the root `src/bin/*` targets: they read no book record. They are the PR check's.
 - r1 and r3 are not rerun whole after the fixes. r4 and r5 reran the failed tests' modules. The files changed after
   r1 and r3 are those tests, the registry lists, 13 LICENSE counts and one removed record.
+
+## Land, fix round 8: ahead of the check (CODEX-213)
+
+Tree `.worktrees/stc50-big`, branch `stc50/big-join`, from 542b463a01, while the check of #463 ran on that head (run
+51807724546). Logs in `/tmp/claude-1000/s/494601503006/scratchpad/slow8/`. Every cargo run local, through
+`scripts/run_tests.sh` (`RUN_TESTS_GUESTS` empty), at most 3 cargo processes, host load average 9 to 11. Race rules
+D-2: no full suite, no wide `verify.sh`. Not pushed.
+
+### Part A: the 98 `codex-ingest` targets round 7 did not reach
+
+The list: `comm -23 slow7/ingest_targets.txt slow7/ingest_ran.txt` (98, `slow8/unreached.txt`). Four of them hold
+only slow-tier tests (`sheet_rule_gated_fact_grants` 2, `sheet_rule_link_repair` 4,
+`sheet_rule_natural_attack_suffix_collision` 2, `sheet_rule_weapon_selectors` 6: `grep -c '#\[test\]'` equals
+`grep -c 'ignore = "slow"'` in each file and the rows of `scripts/slow-tier.tsv`), so a plain `cargo test` runs none of
+them; they were left out. `sheet_rule_convert_gate` (37 tests, 22 slow) was run for its 15 others. 94 targets
+(`slow8/a_targets.txt`).
+
+| run | head | command (after `scripts/run_tests.sh --`) | result |
+|---|---|---|---|
+| a1 | 542b463a01 | `cargo test --locked --no-fail-fast -p codex-ingest --test <the 94 targets>` | 94 targets, 666 passed, 1 failed, 49 ignored; rc 101 (8111 s) |
+| a3 | 542b463a01 (+ the a2 test edit, not in a3's targets) | the same, the 39 targets after `rules_core_pilot_compute_corpus_via_converter`, own build folder (deleted after) | 39 targets, 201 passed, 0 failed, 22 ignored; rc 0 |
+| a2 | the fix | `cargo test --locked --no-fail-fast -p codex-ingest --test racial_trait_prose_from_converted_package` | 4 passed, 0 failed |
+
+Counts: `grep -h '^test result' slow8/<log> | awk '{p+=$4; f+=$6; i+=$8} END{print NR, p, f, i}'`; targets reached:
+`grep -oE 'Running tests/[a-z0-9_]+\.rs' slow8/a1-ingest.log | sort -u | wc -l` (94). a3 was started beside a1 while
+a1 sat in one long test; a1 then ran those 39 targets too, green both times.
+
+One red, fixed:
+
+- `racial_trait_prose_from_converted_package::every_racial_trait_renders_the_same_sentence_from_the_converted_package`:
+  1 of 919 records. `beastiary` `Orc ~ Weapon Familiarity` renders "Orcs and half-orcs are proficient with ..."
+  through the converted package, and the oracle (the record's own book's `DESC`) "Orcs are always proficient with
+  ...". Cause: a joined book. `orcs_of_golarion`'s `Orc ~ Weapon Familiarity.MOD` (`oog_abilities.lst:7`,
+  `DESC:.CLEAR` then its own `DESC`, oracle at the pin) is now in the converted record's `closure_rows`
+  (`data/sheet_rules/bestiary/race_trait/orc_weapon_familiarity.json`, from 58d266a601), and the converter applies
+  another book's `.MOD` row by design (`closure.rs`, `a_mod_row_the_shipped_list_already_holds_is_read_once`: "A
+  `.MOD` row the shipped list does not hold (another book's printing of the same item) still applies"). The oracle
+  reads only the record's own book, so this is not a converter or renderer defect. The test now names that one
+  record with the words it must render; every other record is held to the oracle as before, and the count stays
+  919. Not covered: the corpus record's stored `description` keeps the old words (it is the fallback the live path
+  serves when there is no package), and the converted words hold for every character, whatever books are in play.
+
+Also: `rules_core_pilot_compute_corpus_via_converter::...::every_catalog_feat_moves_both_compute_paths_identically`
+took 5499.55 s here (its target's `finished in`, `slow8/a1-ingest.log`), against about 38 min in the slower #462
+check run (`grep -n every_catalog_feat_moves scratchpad/root462b.log`: "running for over 60 seconds" at 10:59:30, `ok`
+at 11:37:08). Feat records under `data/corpus/*/feat`: 2009 on origin/develop, 2661 here (`git ls-tree -r
+--name-only <ref> data/corpus | awk -F/ '$4=="feat" && /\.json$/ && !/LICENSE|book\.json|_parity/' | wc -l`), a
+proxy for the test's population, not its count.
+
+### Part B: is the PCG import slower with the 93 books?
+
+No. A throwaway integration test (`slow8/zz_r8_timing_probe.rs`, not committed) loads the catalog and times
+`pcg_import::map::convert` per file over the PR check's fixture set: the 13 repo eqm fixtures and
+`PCGEN_REPO_DIR=scratchpad/land3/pcgen-ci` (the CI cone's `code/testsuite/PCGfiles`, 42 files, plus `data/zen_test/Dex3.pcg`
+through its `data` link: 56 files). Built in each tree with its own build folder (origin/develop 4bdd36822f in a
+scratch worktree), then the two binaries run at the same time on this host, so the load is shared.
+
+| head | catalog load | 56 files, total convert | per file, develop over branch |
+|---|---|---|---|
+| origin/develop 4bdd36822f | 0.557 s | 945.493 s | |
+| 542b463a01 | 0.548 s | 608.694 s | 1.10 to 2.42 (54 files over 0.05 s; the 2 refused files 0 s) |
+
+Commands: `grep 'TIMING total\|TIMING catalog' slow8/p1-*.log`; the ratios: `join <(awk '/^TIMING/ && NF>3{print $2,
+$3}' slow8/p1-big.log | sort) <(awk '/^TIMING/ && NF>3{print $2, $3}' slow8/p1-dev.log | sort) | awk '$2>0.05{r=$3/$2;
+...}'`. Same outputs: the (selections, report lines) digest of every file is identical in both trees (`diff` of the
+two logs with the time column blanked: empty). Every file is faster here: the `FactGranted` index of round 2 is on
+this branch and not on develop (`grep -c FactGranted src/rules_core/sheet_rule.rs` 5; `git show
+origin/develop:src/rules_core/sheet_rule.rs | grep -c FactGranted` 0), and it outweighs the joined books. The slowest
+files here: `35e_L7-3(fighter-cleric-dwarf).pcg` 100.0 s, `pf_Rogue.pcg` 96.1 s, `pf_goldielocks.pcg` 61.8 s. No
+profile was taken (the branch is not slower) and nothing was changed.
+
+Why round 7 saw 80 min and 58+ min: the tests walk `$PCGEN_REPO_DIR`, default `~/workspace/repos/pcgen`, the full
+clone. It holds 52 `.pcg` (`find ~/workspace/repos/pcgen -name '*.pcg' -not -path './.git/*' | wc -l`), the CI cone 42
+(`find -L scratchpad/land3/pcgen-ci/code -name '*.pcg' | wc -l`). The extra ones include `characters/Everything.pcg`
+twice (also under `build/install/pcgen/characters/`): on this branch it gave no result in 1459 s (`slow8/p2-big-extra.log`:
+the probe's 1500 s limit less the catalog and `CodeMonkey.pcg`, 40.4 s). Each fixture test converts it twice, so the
+local runs are not the PR check's population. Round 7's comparison with #462 was across those two populations.
+
+### The job time limit
+
+`.github/workflows/pr-tests.yml` sets no `timeout-minutes` (`grep -c timeout-minutes` 0), so each job has GitHub's
+default of 360 min. The root job runs the core tests, packs-full and the root slow tier in one job. #462's two runs:
+
+| #462 run | core tests | slow tier | root job |
+|---|---|---|---|
+| last (run 51616078663) | 91 min | 105 min | 200 min |
+| earlier (`scratchpad/root462b.log`) | 134 min (09:27:09 to 11:41:26) | 170 min (11:42:10 to 14:32:08) | 307 min |
+
+Commands: `gh api repos/electricm0nk/codex/actions/jobs/159540560473 --jq '.steps[]|[.name,
+(((.completed_at|fromdate)-(.started_at|fromdate))/60|floor)]|@tsv'`; `gh pr view 462 --json statusCheckRollup`
+for the jobs (desktop slow part 2: 230 min, the longest); `awk '/##\[group\]Run cargo test --locked
+--workspace/{a=$1} /##\[group\]Run bash scripts\/verify/{b=$1} /##\[group\]Run python3 scripts\/slow_tier/{c=$1}
+END{print a, b, c, $1}' root462b.log` for the earlier run. The slow tier alone cannot reach 360 min on those
+figures, but the root job can: on the slower runner it had 53 min to spare, and #463 adds the joined books' tests to
+the core step. An estimate, not a measure: #463's root job started 15:34:13Z and is stopped at 21:34:13Z if it is
+not done.
