@@ -1144,3 +1144,89 @@ END{print a, b, c, $1}' root462b.log` for the earlier run. The slow tier alone c
 figures, but the root job can: on the slower runner it had 53 min to spare, and #463 adds the joined books' tests to
 the core step. An estimate, not a measure: #463's root job started 15:34:13Z and is stopped at 21:34:13Z if it is
 not done.
+
+## Pull request #463, fix round 1 (CODEX-213)
+
+Tree `.worktrees/stc50-big`, branch `stc50/big-join`, from c13695d7df (round 8, not pushed until now). The check on
+542b463a01 (run 51807724546): `Test root workspace` red on one test (fixed in c13695d7df), `Test desktop (shell and
+frontend)` red in `tests/market_price_census.rs`, both slow-tier parts green, Pack A green
+(`gh pr view 463 --json statusCheckRollup`). Logs in `/tmp/claude-1000/s/494601503006/scratchpad/pr463r1/`. Code and
+data commit 54ffa1b672. Race rules D-2: no slow tier, no wide `verify.sh`.
+
+### The 54 unpriced Market rows
+
+The list: the census's own panic line (`sed -n 5823p scratchpad/d463.log`, 54 keys, `pr463r1/keys.json`). Each key's
+PCGen row was read at the pin (`pr463r1/lst-rows.txt`, from each record's `source.path` and `source.line`), and a
+temporary trace in `settle_equipment_prices` (restored, `git diff` empty after) gave the converter's verdict per key
+(`pr463r1/settle-dbg.log`). `settle_equipment_prices -- --check` before any change: 0 files (`pr463r1/settle-check.log`),
+so no earlier settle was missing.
+
+- **A cost the import lost, fixed at the source (1).** Korrigan Club (ironfang_invasion ap116): its `.COPY=` row
+  states only `EQMOD:Material ~ Wood`; the next row, `Korrigan Club.MOD` (`ap116_equip.lst:9`), adds the enhancement
+  cost, +1 and thundering. The converter price read only the cited row. `PriceContext::converter_price` now adds the
+  `EQMOD`s of every `<identity>.MOD` row in the held books' equipment files (`Oracle::mod_rows`, which
+  `mod_weights` now reads too). Test first: `a_held_books_mod_row_adds_its_eqmods_to_the_price` failed with
+  `Priced(0.0)` against `Priced(5100.0)`, then passed. Korrigan Club: none -> 13,400 gp. The same walk over the corpus
+  finds no other unpriced record with such a row in its own file (`pr463r1/` python walk: 1 hit); the settle priced 1
+  record by the converter and 2 table rows (`pr463r1/settle.log`).
+- **A cost the converter cannot sum, cited (1).** Rabbit's Blade (harrow_handbook) prices itself through a broken
+  condition (`BONUS:ITEMCOST|TYPE.WEAPON|-BASECOST*.25`, `formula_not_evaluated`); d20pfsrd's page states 22,307 gp,
+  added to `data/price_overrides/d20pfsrd-prices.json` and applied by the settle (`priced_by_d20pfsrd_list: 1`).
+- **Listed in `price-unknown.json` (52),** each with its PCGen row in the reason and the d20pfsrd site search (and the
+  page, where one names the item) in `tried`: 33 artifacts (TYPE Artifact, or an artifact by its d20pfsrd page; no page
+  read states a price: `grep -c 'Price [0-9]'` 0 on each, `pr463r1/artifact-pages.json`); 2 weapon-mode twins whose
+  price is on the shield row (Klar (as a Weapon), Madu (Shield Bash), as `War-Shield (Dwarven/as Weapon)` on develop);
+  1 attack form (Shieldbash (Buckler), as `Shieldbash (Light)`); 2 that d20pfsrd lists at '—' (Sling (Stiched),
+  Throwing Arrow Cord); 5 `.COPY=` rows of a COST:0 base and 4 COST:0 rows (improvised objects, a focus, dice, a cursed
+  tome); 3 rows with no COST token; 2 rows priced only through eqmods the converter does not evaluate. Shapes:
+  `python3` over the 52 new rows of `price-unknown.json` by reason prefix. File: 562 -> 614 rows
+  (`git show <ref>:data/price_overrides/price-unknown.json | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))'`).
+  Searches: `pr463r1/tools/search.py` (`https://www.d20pfsrd.com/?s=<key>`, results in `pr463r1/search.json`).
+  Pages of another publisher were not cited.
+
+**Not closed: two rows whose PCGen row does state a price.** Radiance (wrath_of_the_righteous ap73: a +1 cold iron
+longsword with `Legendary Item`) and Warden's Cudgel (faiths_and_philosophies: `Enhancement Cost|9850`, +1, greenwood)
+are priced by PCGen through eqmods whose `ITEMCOST` chains carry a prerequisite the converter does not evaluate
+(`itemcost_prerequisite_not_evaluated`), and the d20pfsrd site search names no page for either. They are listed with
+that reason, as develop lists the same shape (Blade of the Willing Martyr, Stake of the Righteous). Evaluating those
+prerequisites is a converter change beyond this round: todo.
+
+After the settle: `gen_settled_corpus` (162 bundles, drifted 0), `rules_tables_package --write` and `--check` (693
+tables, PASS), and `sheet_rule_convert --one` for the two repriced records, each equal to its file on disk
+(`pr463r1/one-*.log`; sheet rules carry no price). The full `sheet_rule_convert --check` was stopped by its 40 min
+limit with no output on this loaded host (`pr463r1/src-check.log`, rc 124): not run to the end. Moved: the
+`lookup:equipment_gap_rows` golden digest (the test's own printed line), `tests/fixtures/market/corpus-price-causes.json`.
+
+### Runs (local, this tree)
+
+| run | command | result |
+|---|---|---|
+| desktop | `cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast` (CI env: test opt-level 1, no debuginfo; `pr463r1/tools/desktop.sh`) | 7 targets, 1755 passed, 0 failed, 285 ignored |
+| typecheck | `cd apps/desktop && npm ci && npm run typecheck` | rc 0 |
+| frontend | `cd apps/desktop && npm test` | 255/255 test files passed |
+| root | `cargo test --locked -p codex --lib -- rules_core::rules_catalog::golden_tests:: rules_core::body_slots:: rules_core::equipment_resolver:: rules_core::equipment_record::` | 37 passed (after the digest re-pin; before: 1 failed, the digest) |
+| root | `cargo test --locked -p codex --test corpus_catalogs -- equipment_modifier_price_comes_from_its_corpus_cost crb_equipment_and_spell_field_completion equipment_gap_tables` | 16 passed |
+| ingest | `cargo test --locked -p codex-ingest --lib -- pcgen_import::corpus_equipment_json pcgen_import::corpus_literal_sweep pcgen_import::equipment_price_settle` | 59 passed |
+
+Desktop counts: `grep -h '^test result' pr463r1/desktop-cargo.log | awk '{p+=$4; f+=$6; i+=$8} END{print NR, p, f, i}'`
+(6 lines, 1753 passed, 0 failed, 285 ignored) plus `old_save_loads_unchanged`, which prints no summary line (2 `ok`);
+targets: `grep -c 'Running ' pr463r1/desktop-cargo.log` (7). The census target: 122 passed. The desktop run started
+on the tree of 54ffa1b672 less the golden digest line (a root-crate test file the desktop crate does not compile).
+`scripts/run_tests.sh` was not used for it: with `RUN_TESTS_WIDE_REASON` set it still ran `affected_tests.py`, which
+had used 15 min of CPU without an answer; it was stopped and the same cargo command run directly.
+
+Slow tier part 2 of 2 on 542b463a01 ended green (`gh pr view 463 --json statusCheckRollup`), so it had no red to fix.
+
+### Gates
+
+`python3 scripts/test_inventory.py check`: 1452 units = 1452 rows. `python3 scripts/book_counts.py --pins-only
+--check`: rc 0. `python3 scripts/book_registry.py --check`: 41 of 41 lists current. `python3
+scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json`: PASS.
+
+### Not run, not covered
+
+- The slow tier and the full root workspace: the PR check.
+- `sheet_rule_convert --check` over the whole package (stopped at its time limit, above).
+- The census proves each Market row is priced or listed; it does not prove a listed reason true. The reasons rest on
+  the PCGen rows read and the d20pfsrd lookups named in `tried`; a site search that names no page is not proof that
+  no page exists.
