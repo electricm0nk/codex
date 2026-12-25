@@ -1,0 +1,43 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/TALDOR_ECHOES_OF_GLORY_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Experienced Vagabond",
+      "category": "General",
+      "name": "Experienced Vagabond",
+      "description": "You spent significant time as a vagabond and know your way around their society. When dealing with criminals, vagabonds, unsavory characters, or other members of a country's underclass, you gain a +1 bonus on Bluff, Gather Information, Knowledge (local), and Sense Motive checks. When traveling with at least one other person who has this feat, you gain a +2 circumstance bonus on Listen and Spot checks to avoid being surprised at the start of combat."
+    },
+    {
+      "key": "Galley Slave",
+      "category": "General",
+      "name": "Galley Slave",
+      "description": "Your experience as a galley slave has given you some unique insight into the world of sailing and piracy. You get a +2 circumstance bonus on Profession (sailor) and Use Rope checks made while aboard a ship with oars and rowers. When fighting on a ship, your first hit each battle gets a +2 damage bonus."
+    },
+    {
+      "key": "Master of the Ledger",
+      "category": "General",
+      "name": "Master of the Ledger",
+      "description": "Your long experience balancing the books of a heavily taxed merchant has given you insight into the world of Taldan business. You get a +2 bonus on Appraise checks, a +2 bonus on any one Profession skill, and when dealing with anyone of your profession, you get a +4 bonus on Sense Motive checks when using the hunch task (see the Sense Motive skill). Your ability to accurately and carefully invest money gives you insight into the movements of coin though the marketplace. If you have access to a marketplace in a settlement of village size or larger, you may invest up to 100 gp in that market; the exact nature of your investments isn't important but is usually divided among several businesses. Once invested, you do not have access to this money for at least 1 month. As often as once per month you can visit the marketplace to see if your investments were successful. Flip a coin. If heads, that marketplace earns you 25% of your investment there; if tails, your investments made no significant profit for that period. Your skill with business means you never actually lose money from these investments unless disaster strikes the settlement (such as a plague or dragon attack), in which case your investment is lost. If more than a month passes between your visits to the marketplace, you only make one check to see if you make a 25% profit. If you send an agent to collect profits on your behalf, you keep half the profits and the agent keeps half. You may close out your investments during any visit, which ends your relationship with that market and returns you the full amount of your investment. You gain a +1 bonus on all Diplomacy, Gather Information, and Intimidate checks when dealing with someone associated with your invested marketplace (shopkeepers, local guards, and so on). Very large or tradeoriented cities may have multiple marketplaces, allowing you to invest in each, though local laws (particularly relating to guilds) may restrict what you can do."
+    },
+    {
+      "key": "Sneaky Vagabond",
+      "category": "General",
+      "name": "Sneaky Vagabond",
+      "description": "You have a well-practiced ability at going unnoticed. You get a +2 bonus on Hide checks when others are actively trying to find you. In crowds, this bonus increases to +4. Additionally, you gain a +2 circumstance bonus on Gather Information and Knowledge (local) checks when trying to find a place to hide."
+    },
+    {
+      "key": "Urban Forager",
+      "category": "General",
+      "name": "Urban Forager",
+      "description": "You are skilled at keeping yourself and others safe in the alleys, sewers, and underbellies of cities. You may use the Survival skill to forage and track in urban locations using the table above."
+    }
+  ]
+}

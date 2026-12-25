@@ -1,0 +1,89 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Survivor ~ Trap",
+    "name": "Trap",
+    "class": "Druid",
+    "description": "A survivor learns how to create a snare trap (UM 65) and one other ranger trap of her choice (UM 64). At 6th level and every 2 levels thereafter, she learns another trap. The survivor can use these traps %1/day, DC %2 for Perception (to notice), Disable Device (to disable), and saving throws (to avoid) Once a trap is learned, it can't be unlearned and replaced with a different type of trap. The survivor cannot select an individual trap more than once.|TrapTimes|TrapDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Survivor ~ Trap"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DruidClassFeatures.ArchetypeDruid.SpecialAttack.DruidWildShape"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RangerTrapLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NumberOfTraps|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TrapTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TrapDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A survivor learns how to create a snare trap (UM 65) and one other ranger trap of her choice (UM 64). At 6th level and every 2 levels thereafter, she learns another trap. The survivor can use these traps %1/day, DC %2 for Perception (to notice), Disable Device (to disable), and saving throws (to avoid) Once a trap is learned, it can't be unlearned and replaced with a different type of trap. The survivor cannot select an individual trap more than once.|TrapTimes|TrapDC"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ranger Trap ~ Snare Trap"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Ranger Trap|NumberOfTraps"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerTrapLVL|DruidLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NumberOfTraps|(DruidLVL-2)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TrapTimes|WIS+(DruidLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TrapDC|10+(DruidLVL/2)+WIS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 53,
+    "record_key": "Survivor ~ Trap"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

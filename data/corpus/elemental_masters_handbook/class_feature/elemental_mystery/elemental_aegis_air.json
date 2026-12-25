@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Elemental Mystery ~ Elemental Aegis/Air",
+    "name": "Elemental Aegis (Air)",
+    "class": "Oracle",
+    "description": "You can conjure an enveloping, protective force made of air that grants you a +%1 armor bonus to AC. You can use this armor for 1 hour per day per oracle level. This duration does not need to be consecutive, but it must be spent in 1-hour increments.|ElementalAegisBonus You also gain a +2 bonus on Reflex saving throws.|PRECLASS:1,Oracle=13",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Mystery ~ Elemental Aegis/Air"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Elemental Aegis Type"
+      },
+      {
+        "key": "DESC",
+        "value": "You can conjure an enveloping, protective force made of air that grants you a +%1 armor bonus to AC. You can use this armor for 1 hour per day per oracle level. This duration does not need to be consecutive, but it must be spent in 1-hour increments.|ElementalAegisBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "You also gain a +2 bonus on Reflex saving throws.|PRECLASS:1,Oracle=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|2|PRECLASS:1,Oracle=13"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 184,
+    "record_key": "Elemental Mystery ~ Elemental Aegis/Air"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

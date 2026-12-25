@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Inquisitor Domain ~ Damnation Inquisition",
+    "name": "Damnation Inquisition",
+    "class": "Inquisitor Domain",
+    "description": "The prospect of an afterlife filled with torment can cause even the most stalwart to blanch--at least for a moment.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisitor Domain ~ Damnation Inquisition"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InquisitorDomain.Inquisition"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDamnationLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDamnationDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDamnationTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The prospect of an afterlife filled with torment can cause even the most stalwart to blanch--at least for a moment."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Damnation Domain ~ Fear the Flames"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Damnation Domain ~ Collector of Souls|PREVARGTEQ:DomainDamnationLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDamnationLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDamnationDC|10+(DomainDamnationLVL/2)+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDamnationTimes|DomainPowerTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_class.lst",
+    "sha256": "94984de2f3c368542b812a91e69c55b738a1c41f7856dfebd02c8a95abd09c26",
+    "line": 21,
+    "record_key": "Inquisitor Domain ~ Damnation Inquisition"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

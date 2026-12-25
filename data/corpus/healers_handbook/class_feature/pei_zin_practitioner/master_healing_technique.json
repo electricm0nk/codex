@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Pei Zin Practitioner ~ Master Healing Technique",
+    "name": "Master Healing Technique",
+    "class": "Oracle",
+    "description": "At 7th level, whenever a Pei Zin practitioner heals a living creature with her healer's way ability, as a free action she can attempt a Profession (herbalist) check to remove a condition from the target.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pei Zin Practitioner ~ Master Healing Technique"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Oracle Class Features.Pei Zin PractitionerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "At 7th level, whenever a Pei Zin practitioner heals a living creature with her healer's way ability, as a free action she can attempt a Profession (herbalist) check to remove a condition from the target."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 258,
+    "record_key": "Pei Zin Practitioner ~ Master Healing Technique"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

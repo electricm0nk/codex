@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:37:02Z",
+  "data": {
+    "key": "Revelry Subdomain",
+    "name": "Revelry Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREALIGN",
+        "value": "CG,CN,CE"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Revelry Subdomain],[PREVARLT:ChaosDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Intense Celebration|!PREABILITY:1,CATEGORY=Internal,DisableDomainLVL1 (Chaos)|PREVARGTEQ:DomainChaosAbilityTriggerLVL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Touch of Chaos|PREVARGTEQ:DomainChaosAbilityTriggerLVL,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChaosDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainChaosLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainChaosDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainChaosTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainChaosAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChaosDomain|1|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainChaosLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainChaosDC|10+(DomainChaosLVL/2)+WIS|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainChaosTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainChaosAbilityTriggerLVL|DomainAbilityTriggerLVL|TYPE=Domain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Revelry Subdomain=1|Protection From Law|Revelry Subdomain=2|Hideous Laughter|Revelry Subdomain=3|Good Hope|Revelry Subdomain=4|Chaos Hammer|Revelry Subdomain=5|Dispel Law|Revelry Subdomain=6|Heroes' Feast|Revelry Subdomain=7|Word of Chaos|Revelry Subdomain=8|Irresistible Dance|Revelry Subdomain=9|Summon Monster IX (Chaos Spell Only)"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Chaos"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_domains.lst",
+    "sha256": "fe06c0e9323defeaf613f068ccf40ff24d8ca3e6b32752ed2ea9d484ff6e6dfb",
+    "line": 14,
+    "record_key": "Revelry Subdomain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

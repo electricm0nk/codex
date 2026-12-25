@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Flamesinger ~ Wildfire",
+    "name": "Wildfire",
+    "class": "Bard",
+    "description": "Like a raging wildfire, a flamesinger moves with blistering speed. The flamesinger gains a +%1-foot enhancement bonus to her base speed.|FlamesingerWildfireMoveBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Flamesinger ~ Wildfire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Features.FlamesingerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FlamesingerWildfireMoveBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Like a raging wildfire, a flamesinger moves with blistering speed. The flamesinger gains a +%1-foot enhancement bonus to her base speed.|FlamesingerWildfireMoveBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|FlamesingerWildfireMoveBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FlamesingerWildfireMoveBonus|5*(min(5,(BardLVL+2/4)))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Bardic Performance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 32,
+    "record_key": "Flamesinger ~ Wildfire"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

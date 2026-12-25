@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:51Z",
+  "data": {
+    "key": "Trait ~ Cliff-Master",
+    "name": "Cliff-Master",
+    "description": "You are adept at scavenging along the cliffs by the sea, and have become a skilled climber. You gain a +1 trait bonus on all Climb and Survival checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Cliff-Master"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Cliff-Master],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait]"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsGoblin=true"
+      },
+      {
+        "key": "PREREGION",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You are adept at scavenging along the cliffs by the sea, and have become a skilled climber. You gain a +1 trait bonus on all Climb and Survival checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb,Survival|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/goblins_of_golarion/goog_abilities.lst",
+    "sha256": "6492405f24af055af4f1e69f700d0d460cd9b06d18f740cd68d5beca25c801f8",
+    "line": 19,
+    "record_key": "Trait ~ Cliff-Master"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -275,7 +275,8 @@ pub fn description_for(book_dir: &str, kind: &str, key: &str) -> Option<String> 
     record_description(package, &id)
 }
 
-/// The whole join, as the rule id it resolves — the five steps of the module doc, in order.
+/// The whole join, as the rule id it resolves — the steps of the module doc, in order, then the
+/// label within the book.
 ///
 /// A step that resolves a rule stating **no** prose is not an answer; the walk continues, which
 /// is exactly what the description form did when `catalog_description` returned `None` at a
@@ -298,7 +299,43 @@ pub fn rule_id_for(book_dir: &str, kind: &str, key: &str) -> Option<String> {
             return Some(id);
         }
     }
-    id_of_the_one_disambiguated_variant(book_dir, kind, key)
+    if let Some(id) = id_of_the_one_disambiguated_variant(book_dir, kind, key) {
+        return Some(id);
+    }
+    id_by_label_in_book(book_dir, kind, key)
+}
+
+/// Step 6 of the join: the one rule of the row's own book and kind whose label is the key.
+///
+/// The converter writes a record under a neutral id when another book prints the same item under a
+/// product-identity name; its label keeps the book's own name, so the row still finds it here. A
+/// label two rules of the book share resolves to neither, the refusal [`source_row_index`] makes.
+fn id_by_label_in_book(book_dir: &str, kind: &str, key: &str) -> Option<String> {
+    static INDEX: std::sync::OnceLock<BTreeMap<(String, String, String), Option<String>>> =
+        std::sync::OnceLock::new();
+    let package = package()?;
+    let index = INDEX.get_or_init(|| {
+        let mut index: BTreeMap<(String, String, String), Option<String>> = BTreeMap::new();
+        for (id, rule) in &package.rules {
+            if id.contains('#') {
+                continue;
+            }
+            let slot = (rule.provenance.book.clone(), rule.provenance.kind.clone(), rule.label.clone());
+            index
+                .entry(slot)
+                .and_modify(|held| {
+                    if held.as_deref() != Some(id.as_str()) {
+                        *held = None;
+                    }
+                })
+                .or_insert_with(|| Some(id.clone()));
+        }
+        index
+    });
+    let book = if book_dir == "beastiary" { "bestiary" } else { book_dir };
+    let id = index.get(&(book.to_string(), kind.to_string(), key.to_string()))?.clone()?;
+    record_description(package, &id)?;
+    Some(id)
 }
 
 /// The record's words **only when the converter settled every term in them** with no character
@@ -417,6 +454,20 @@ mod tests {
         assert!(text.contains("Vocal Alteration (self only): At will"), "{text}");
         let one = description_for("bestiary_6", "monster_ability", "mockingfey_sla");
         assert_eq!(one.as_deref(), Some("Daze: At will"));
+    }
+
+    /// A record the converter wrote under a neutral id (another book prints the same item under a
+    /// product-identity name) is still found by its label within its own book.
+    #[test]
+    fn a_record_under_a_neutral_id_is_found_by_its_label_in_the_book() {
+        let id = rule_id_for("ultimate_equipment", "equipment", "Horns of Naraga");
+        assert_eq!(
+            id.as_deref(),
+            Some(
+                "ultimate_equipment:equipment:codex_named_unit_equipment_dungeons_of_pi_dung_equip_magic_items_lst_4"
+            )
+        );
+        assert!(description_for("ultimate_equipment", "equipment", "Horns of Naraga").is_some());
     }
 
     /// `beastiary` is folded; nothing else is rewritten.

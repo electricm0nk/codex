@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_pi_gateway_to_the_east_qgtte_equip_magic_items_lst_9)",
+    "category": "MagicItems",
+    "name": "Codex-Named Unit (equipment_pi_gateway_to_the_east_qgtte_equip_magic_items_lst_9)",
+    "cost_gp": 13000.0,
+    "weight_lbs": 5.0,
+    "description": "Once per day, when an adjacent foe attempts to take a 5-foot step away from you, you may make a 5-foot step as an immediate action so long as you end up adjacent to that foe. If you take this step, you cannot take a 5-foot step during your next turn. If you take an action to move during your next turn, subtract 5 feet from your total movement."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_equip_magic_items.lst",
+    "sha256": "fc2dd18b1a67d37350d53a699df12168b1483bb4869246f2357fa581ce01982f",
+    "line": 9,
+    "record_key": "Codex-Named Unit (equipment_pi_gateway_to_the_east_qgtte_equip_magic_items_lst_9)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:tempbonus"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "qadira_gateway_to_the_east:qgtte_equip_magic_items.lst:9"
+  }
+}

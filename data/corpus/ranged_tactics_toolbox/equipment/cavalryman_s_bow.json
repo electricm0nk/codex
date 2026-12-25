@@ -1,0 +1,95 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 30.0,
+    "description": "Mount receives +2 AC until next turn.",
+    "key": "Cavalryman's Bow",
+    "name": "Cavalryman's Bow",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "WEAPON",
+          "DAMAGE",
+          "min(STR,0)"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Shortbow"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Resizable.Martial.Ranged.Specific.Piercing.Container.Projectile.Bow.Shortbow"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Arrow"
+      },
+      {
+        "key": "COST",
+        "value": "30"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Enhancement Cost|2000.Special Ability ~ +2 ~ Weapon.Material ~ Wood"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHandsOnly"
+      },
+      {
+        "key": "RANGE",
+        "value": "60"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "SPROP",
+        "value": "Mount receives +2 AC until next turn."
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 55,
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_equip_arms_armor.lst",
+    "record_key": "Cavalryman's Bow",
+    "sha256": "e46bbfb449a74e47ae5bae39dcbba31dda3bf904ac12127ed12f339a558711a7"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 80.0,
+    "description": "+1d6 acid damage/+2d10 acid damage on a successful critical hit. Treated as an adamantine weapon for overcoming hardness and DR.",
+    "key": "Blackaxe",
+    "name": "Blackaxe",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Greataxe"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Martial.Slashing.Axe"
+      },
+      {
+        "key": "COST",
+        "value": "80"
+      },
+      {
+        "key": "WT",
+        "value": "60"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "4d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +5 ~ Weapon"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "SPROP",
+        "value": "+1d6 acid damage/+2d10 acid damage on a successful critical hit. Treated as an adamantine weapon for overcoming hardness and DR."
+      }
+    ],
+    "weight_lbs": 60.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 6,
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap17/ap17_equip_arms_armor.lst",
+    "record_key": "Blackaxe",
+    "sha256": "64830822e7124fe462af7ee34445ebafffd0e68ebed7a9c9fa2d8d79944f4c75"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

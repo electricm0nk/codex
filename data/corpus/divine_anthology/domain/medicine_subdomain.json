@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Medicine Subdomain",
+    "name": "Medicine Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Medicine Subdomain],[PREVARLT:HealingDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Core Domain ~ Medicine Subdomain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Medicine Subdomain=1|Diagnose Disease|Medicine Subdomain=2|Placebo Effect|Medicine Subdomain=3|Cure Serious Wounds|Medicine Subdomain=4|Cure Critical Wounds|Medicine Subdomain=5|Breath of Life|Medicine Subdomain=6|Heal|Medicine Subdomain=7|Regenerate|Medicine Subdomain=8|Cure Critical Wounds (Mass)|Medicine Subdomain=9|Heal (Mass)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/support/da_domains_oa.lst",
+    "sha256": "c84197403a936047dd12b8f3b1b1335e4cc01a720ec433ef2d96dea5388c6af4",
+    "line": 5,
+    "record_key": "Medicine Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

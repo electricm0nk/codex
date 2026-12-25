@@ -1,0 +1,99 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 60.0,
+    "description": "[redacted PI]",
+    "key": "Poison (Might Blight)",
+    "name": "Poison, Might Blight",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Poison (Might Blight)"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Poison, Might Blight"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Might Blight"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "60"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Plural|No"
+      },
+      {
+        "key": "SPROP",
+        "value": "Injury; Fort DC 13; Onset 1 rnd; Freq 1 rnd (4); Effect 1 Str dmg; Cure 2 consecutive saves"
+      },
+      {
+        "key": "INFO",
+        "value": "Poison Type|poison, injury"
+      },
+      {
+        "key": "INFO",
+        "value": "Poison Save|Fortitude DC 13"
+      },
+      {
+        "key": "INFO",
+        "value": "Poison Onset|1 round."
+      },
+      {
+        "key": "INFO",
+        "value": "Poison Frequency|1/round for 4 rounds"
+      },
+      {
+        "key": "INFO",
+        "value": "Poison Effect|1 Str damage"
+      },
+      {
+        "key": "INFO",
+        "value": "Poison Cure|2 consecutive saves"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 39,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_general.lst",
+    "record_key": "Poison (Might Blight)",
+    "sha256": "f3e90d75e53dc1b5667b24071dddef0bf0ff3b2f6504ddbcdd17900a8f3448aa"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

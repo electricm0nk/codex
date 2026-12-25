@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Transmute Wine to Blood",
+    "school": "Transmutation",
+    "level": 2,
+    "description": "You transform one bottle of fine wine into 1 pint of animal blood, sufficient for a creature with the blood drain ability to feed upon as if it came from a Medium animal with 1 Hit Die."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_night/botn_spells.lst",
+    "sha256": "42b56937ef4ea82fe8b47cbad2e76b3fd35c92032a32d16e4c784fef52950b03",
+    "line": 17,
+    "record_key": "Transmute Wine to Blood"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

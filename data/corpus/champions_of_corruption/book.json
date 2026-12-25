@@ -1,0 +1,302 @@
+{
+  "campaign": "Champions of Corruption",
+  "generated_by": "scripts/book_lane.py",
+  "id": "champions_of_corruption",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "coc_abilities.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "coc_abilities_class.lst"
+      ],
+      "held": 30,
+      "pcgen": 30
+    },
+    "companion": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "champions_of_corruption:companion:evolution_bleed",
+          "champions_of_corruption:companion:evolution_fiendish_appearance",
+          "champions_of_corruption:companion:evolution_sickening",
+          "champions_of_corruption:companion:evolution_slippery",
+          "champions_of_corruption:companion:evolution_sticky"
+        ]
+      },
+      "files": [
+        "coc_abilities_companion.lst"
+      ],
+      "held": 0,
+      "pcgen": 5
+    },
+    "domain": {
+      "excluded": {},
+      "files": [
+        "coc_domains.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "coc_equip_general.lst"
+      ],
+      "held": 27,
+      "pcgen": 27
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "champions_of_corruption:feat:damnation_feat"
+        ]
+      },
+      "files": [
+        "coc_feats.lst"
+      ],
+      "held": 17,
+      "pcgen": 18
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "coc_spells.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "coc_abilities.lst"
+      ],
+      "held": 12,
+      "pcgen": 12
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 100,
+    "records_redacted": 5,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    },
+    {
+      "campaign": "Dragon Empires Gazetteer",
+      "path": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer",
+      "status": "held:dragon_empires_gazetteer"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/champions_of_corruption",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 76,
+        "date": "2014-09"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 116,
+        "module": "champions_of_corruption"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 50,
+        "file": "coc_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 56,
+        "code": "COC"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 66
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 66
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 66
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 66,
+        "code": "COC"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 66
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 63
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 57,
+        "variant": "ChampionsOfCorruption"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 57
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 57
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 57
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 71
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 71
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 75,
+        "variant": "ChampionsOfCorruption"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 75,
+        "variant": "ChampionsOfCorruption"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 75,
+        "variant": "ChampionsOfCorruption"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 107,
+        "code": "COC"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 71,
+        "code": "COC"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 71,
+        "code": "COC"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 101,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Champions of Corruption",
+        "lst_rel": "pathfinder/paizo/player_companion/champions_of_corruption/coc_spells.lst",
+        "spell_id": "champions_of_corruption",
+        "table_id": "champions_of_corruption/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 71,
+        "spell_id": "champions_of_corruption"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 71,
+        "spell_file": "coc_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 71
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 71
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 71,
+        "code": "COC"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_corruption --pcgen-path pathfinder/paizo/player_companion/champions_of_corruption (after the join's generators), then check",
+      "what": "companion: 5 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_corruption/companion/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_corruption --pcgen-path pathfinder/paizo/player_companion/champions_of_corruption (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_corruption/feat/"
+    }
+  ]
+}

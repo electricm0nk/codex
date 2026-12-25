@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Retrieve Item",
+    "school": "Conjuration",
+    "level": 2,
+    "description": "You call a specific nonliving item directly to your hand from a nearby location. First, you must cast the spell on the item while holding it. Thereafter, you can summon the item by speaking a special word (set by you when the spell is cast) and snapping your fingers. The item appears instantly in your hand. If the item is in the possession of another creature, the spell fails."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/classic_treasures_revisited/ctr_spells.lst",
+    "sha256": "e831631e59e200e10a490644cf3deb94025c21854322b4870b3d0dc14c0b359a",
+    "line": 12,
+    "record_key": "Retrieve Item"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

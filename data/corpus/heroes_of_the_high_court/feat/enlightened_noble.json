@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Enlightened Noble",
+    "category": "General",
+    "name": "Enlightened Noble",
+    "description": "You excel in a particular area thanks to your noble family’s field of expertise. You gain an additional benefit based on the flavor of your noble family chosen with the Noble Scion feat. \n",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Noble Scion",
+      "PRESKILL:1,Knowledge (nobility)=1",
+      "PREVARGTEQ:PreStatScore_CHA,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_feats.lst",
+    "sha256": "8ad4ab0d1554e07986a342bed5e483b93a7f14dde3a6c9d95193b88b83bfd469",
+    "line": 9,
+    "record_key": "Enlightened Noble"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

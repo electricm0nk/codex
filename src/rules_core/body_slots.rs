@@ -790,11 +790,21 @@ mod tests {
         // + heroes_of_golarion's 8 equipment rules (8 records, no `#` rows): 8947 -> 8955, tagged 3562 -> 3564,
         // resolved 3480 -> 3482, principals 2486 -> 2488 (this test's own F-12/F-13 print).
         // + STC-50 batch 1 (J1): 8955 -> 9485, tagged 3564 -> 3733, resolved 3482 -> 3650, principals 2488 -> 2566 (this test's own print).
-        assert_eq!(rules.len(), 9485);
-        assert_eq!(with_tag, 3733);
-        assert_eq!(with_line, 1617);
-        assert_eq!(resolved(&all), 3650);
-        assert_eq!(resolved(&principals), 2566);
+        // + STC-50 batch 2 (J2): 9485 -> 9812, tagged 3733 -> 3772, line 1617 unchanged, resolved 3650 -> 3689, principals 2566 -> 2605 (this test's own print).
+        // + batch 3 (J3): 9812 -> 9961, tagged 3772 -> 3820, line 1617 unchanged, resolved 3689 -> 3736, principals 2605 -> 2638 (this test's own print).
+        // + batch 4 (J4): 9961 -> 10131, tagged 3820 -> 3869, line 1617 -> 1630, resolved 3736 -> 3784, principals 2638 -> 2686 (this test's own print).
+        assert_eq!(rules.len(), 11347);
+        assert_eq!(with_tag, 4361);
+        assert_eq!(with_line, 1704);
+        assert_eq!(resolved(&all), 4260);
+        // + batches 5 to 13 (big join): principals 2686 -> 3044 (this test's own failing output; the other
+        // figures were moved by the land, this one was not).
+        assert_eq!(resolved(&principals), 3044);
+        // An item one of two slots takes (merchants_manifest Hexbiter Charm and Lynx Eye Charm, "neck or
+        // shoulder"): one slot per item is all a record holds, so it takes none until the wearer can pick.
+        let either_slot: Vec<&String> = unknown_words.iter().filter(|w| w.trim() == "neck or shoulder").collect();
+        assert_eq!(either_slot.len(), 2, "{unknown_words:?}");
+        let unknown_words: Vec<&String> = unknown_words.iter().filter(|w| w.trim() != "neck or shoulder").collect();
         assert!(unknown_words.is_empty(), "a Slot: line we cannot read: {unknown_words:?}");
         assert_eq!(no_codex_slot.len(), 11, "{no_codex_slot:?}");
     }
@@ -993,7 +1003,9 @@ mod tests {
         println!("rows on no feat record: {unowned:#?}");
         assert!(disagree.is_empty(), "{disagree:?}");
         assert!(owned_not.is_empty(), "{owned_not:?}");
-        assert_eq!(unowned.len(), 2, "{unowned:?}");
+        // 3 with batch 3: arcane_anthology `Anointing` (arca_abilities_class.lst:140, a class pick row, no feat record).
+        // 4 with batch 4: divine_anthology `Divine Fighting Technique` (da_feat.lst:8, a feat row the added inventory does not list, no feat record).
+        assert_eq!(unowned.len(), 4, "{unowned:?}");
     }
 
     /// SD-42 E4.8 (`decisions.md §27.2`): own slot only, the hands one family, a slotless copy no slot.

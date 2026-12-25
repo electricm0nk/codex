@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Kraken Caller ~ Resist the Waves' Lure",
+    "name": "Resist the Waves' Lure",
+    "class": "Druid",
+    "description": "A kraken caller gains a +4 bonus on saving throws against the spell-like and supernatural abilities of creatures with the aquatic subtype.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kraken Caller ~ Resist the Waves' Lure"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Feature.SpecialQuality.Extraordinary.DruidResistNaturesLure"
+      },
+      {
+        "key": "DESC",
+        "value": "A kraken caller gains a +4 bonus on saving throws against the spell-like and supernatural abilities of creatures with the aquatic subtype."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+4 on saves against spell-like and supernatural abilities of creatures with the aquatic subtype."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+    "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+    "line": 66,
+    "record_key": "Kraken Caller ~ Resist the Waves' Lure"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,4 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+// The generated per-book spell row chains (spell_resolver.rs, spell_catalog.rs) nest one `Chain` per book;
+// the default limit (128) stops a release build at about 100 books.
+#![recursion_limit = "512"]
 
 mod abilities;
 mod browser_handoff;

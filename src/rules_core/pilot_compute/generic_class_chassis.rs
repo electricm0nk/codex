@@ -65,7 +65,8 @@ use crate::rules_core::game_system::{BookRegistry, GameSystem};
 /// Their base classes also have their own, earlier dispatch arms in
 /// `compute_class_chassis`, so what the append newly reaches is their 18
 /// prestige classes' converted chassis rows.
-const CLASS_FAMILY_BOOKS: [&str; 21] = [
+pub const CLASS_FAMILY_BOOKS: &[&str] = &[
+    // BEGIN GENERATED book_registry class_family_books (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
     "adventurers_guide",
     "book_of_the_damned_volume_1",
     "book_of_the_damned_volume_2",
@@ -82,20 +83,40 @@ const CLASS_FAMILY_BOOKS: [&str; 21] = [
     "ultimate_psionics",
     // A Campaign Setting book added through the one book table: one prestige class (Technomancer).
     "technology_guide",
+    // Its class lines only modify other books' classes (no class record of its own today).
+    "melee_tactics_toolbox",
     // Campaign Setting books of the first book lane batch: one prestige class each (Mystery Cultist,
     // Bloatmage, Balanced Scale of Abadar).
     "chronicle_of_the_righteous",
     "city_of_strangers",
     "dark_markets",
-    // Its class lines only modify other books' classes (no class record of its own today).
-    "melee_tactics_toolbox",
+    "andoran_spirit_of_liberty",
+    "reign_of_winter_players_guide",
+    "second_darkness_ap14",
+    "second_darkness_ap15",
+    "second_darkness_players_guide",
+    "ironfang_invasion_ap116",
+    "elemental_masters_handbook",
+    "elves_of_golarion",
+    "halflings_of_golarion",
+    "pathfinder_society_primer",
+    "paths_of_the_righteous",
+    "pirates_of_the_inner_sea",
+    "qadira_gateway_to_the_east",
+    "people_of_the_sands",
+    "taldor_echoes_of_glory",
+    "undead_slayers_handbook",
+    "champions_of_balance",
+    "seekers_of_secrets",
+    // END GENERATED book_registry class_family_books
+    // Last, kept by hand (a book the join adds goes before them).
     "core_rulebook",
     "advanced_players_guide",
 ];
 
 /// [`CLASS_FAMILY_BOOKS`] keyed by game system (SD-37 E1.2): the list above is the
 /// [`GameSystem::Pathfinder1e`] entry; no other system registers a class-family book yet.
-const CLASS_FAMILY_BOOK_REGISTRY: BookRegistry<&str> = BookRegistry::pathfinder_only(&CLASS_FAMILY_BOOKS);
+const CLASS_FAMILY_BOOK_REGISTRY: BookRegistry<&str> = BookRegistry::pathfinder_only(CLASS_FAMILY_BOOKS);
 
 pub(crate) struct GenericChassisRow {
     pub(crate) display_name: String,
@@ -375,11 +396,11 @@ mod tests {
         // `resolve` -- the LAST arm of `compute_class_chassis` -- never answers
         // for them; the remaining 2 (Ex-Antipaladin, Ex-Inquisitor) no other
         // registry claims. 78 + 18 + 24 + 2 = 122; + 1, technology_guide's Technomancer: 123; + 3, the
-        // first book lane batch's prestige classes (Mystery Cultist, Bloatmage, Balanced Scale of Abadar): 126.
+        // first book lane batch's prestige classes (Mystery Cultist, Bloatmage, Balanced Scale of Abadar): 126; + 1, the fourth batch's Envoy of Balance: 127.
         // Re-derive: `generic_class_records().len()`.
         assert_eq!(
             generic_class_records().len(),
-            126,
+            156,
             "the converted chassis population over CLASS_FAMILY_BOOKS"
         );
         let mut resolved = 0usize;
@@ -388,7 +409,7 @@ mod tests {
             assert!(resolve(&class_id, 1).is_some(), "{bare} must resolve a real chassis at level 1");
             resolved += 1;
         }
-        assert_eq!(resolved, 126, "every conventional class must resolve a real chassis");
+        assert_eq!(resolved, 156, "every conventional class must resolve a real chassis");
     }
 
     #[test]
@@ -478,7 +499,7 @@ mod tests {
         );
         let mut winner: BTreeMap<String, String> = BTreeMap::new();
         let mut shadowed: Vec<(String, String, String)> = Vec::new();
-        for book in CLASS_FAMILY_BOOKS {
+        for &book in CLASS_FAMILY_BOOKS {
             for ((_, slug), chassis) in class_chassis_sheet_rules::records(&[book]) {
                 if !chassis.is_conventional() {
                     continue;
@@ -492,9 +513,15 @@ mod tests {
             }
         }
         let expected: Vec<(String, String, String)> = [
+            // undead_slayers_handbook reprints the Arcane Trickster; core_rulebook is last, so it is the shadowed one.
+            ("arcane_trickster", "undead_slayers_handbook", "core_rulebook"),
             ("codex_named_unit_class_adventurers_guide_ag_classes_lst_170", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_279", "adventurers_guide", "seekers_of_secrets"),
             ("codex_named_unit_class_adventurers_guide_ag_classes_lst_325", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_397", "adventurers_guide", "andoran_spirit_of_liberty"),
             ("codex_named_unit_class_inner_sea_magic_ism_classes_lst_62", "adventurers_guide", "inner_sea_magic"),
+            ("lion_blade", "inner_sea_intrigue", "taldor_echoes_of_glory"),
+            ("student_of_war", "adventurers_guide", "seekers_of_secrets"),
         ]
         .iter()
         .map(|(s, a, b)| (s.to_string(), a.to_string(), b.to_string()))

@@ -1,0 +1,1 @@
+{"var":"vbbcec5cd7c7c2685","label":"Emerald Stone Stack","declared_by":["seekers_of_secrets:ability:ioun_stone_emerald_ellipsoid_flawed","seekers_of_secrets:equipment:ioun_stone_emerald_ellipsoid_flawed"],"contributions":[{"rule_id":"seekers_of_secrets:ability:ioun_stone_emerald_ellipsoid_flawed","expr":{"Const":1},"when":"Always"}],"provenance":{}}

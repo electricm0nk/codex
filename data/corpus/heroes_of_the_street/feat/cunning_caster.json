@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Cunning Caster",
+    "category": "General",
+    "name": "Cunning Caster",
+    "description": "Whether a smuggler or spy, you've learned to use misdirection and legerdemain to conceal your own magical abilities. When casting a spell, you can attempt a Bluff check (opposed by observers' Perception checks) to conceal your actions from onlookers. If the spell requires material components, you take a -4 penalty on the Bluff check. If the spell requires somatic components, you take a -4 penalty on the Bluff check. If the spell requires verbal components, you take a -4 penalty on the Bluff check. If the spell requires a focus or divine focus, you take a -4 penalty on the Bluff check. If the spell produces an obvious effect (such as a summoned creature or visible spell effect), you take a -4 penalty on the Bluff check, and even if your check is successful, observers still see the spell effect (though they fail to notice that you are responsible for it). All Bluff check penalties are cumulative.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Deceitful",
+      "PRECLASS:1,SPELLCASTER=1",
+      "PRETEXT:Deceitful, ability to cast 1st-level spells."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_feats.lst",
+    "sha256": "e1fbc8ce6aaa79a49a0e60a4929e9326c6d1591f68371653399d2f6275b1539b",
+    "line": 11,
+    "record_key": "Cunning Caster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

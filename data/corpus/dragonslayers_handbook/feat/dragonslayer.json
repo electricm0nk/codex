@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Dragonslayer",
+    "category": "Combat",
+    "name": "Dragonslayer",
+    "description": "You have been trained to fight dragons. Whenever you confirm a critical hit against an opponent that has a breath weapon, you can forgo the extra critical damage to instead prevent your foe from using its breath weapon for a number of rounds equal to twice the critical multiplier of your attack, in addition to any normal delay mentioned in the breath weapon effect's description.",
+    "prerequisites": [
+      "PRESKILL:1,Knowledge (Arcana)=4",
+      "PRETEXT:Knowledge (arcana) 4 ranks, base attack bonus +4.",
+      "PRETOTALAB:4"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_feats.lst",
+    "sha256": "5653e6c12997eb422f158953e525b43b4d98d4ae67346e123bf4a81d85b1a12a",
+    "line": 17,
+    "record_key": "Dragonslayer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

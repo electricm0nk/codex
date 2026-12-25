@@ -1,0 +1,253 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/GIANT_HUNTERS_HANDBOOK_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "GHH",
+      "key": "Barbed Spear",
+      "name": "Barbed Spear",
+      "category": "ArmsArmor",
+      "cost_gp": 12.0,
+      "weight_lbs": 10.0,
+      "description": "Fragile, Reach. When used to attack a prone, flying, or larger opponent, a melee attack at -4 breaks off barbed head in opponent's foot for 1 point of damage, acts as a caltrop, wounding the creature's foot and halving its speed.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Dire Bolas",
+      "name": "Dire Bolas",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 4.0,
+      "description": "Nonlethal, Trip.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Flask Pike",
+      "name": "Flask Pike",
+      "category": "ArmsArmor",
+      "cost_gp": 30.0,
+      "weight_lbs": 9.0,
+      "description": "Reach. Tip holds one flask of an alchemical splash, spent on successful hit. -2 on attacks when filled.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Sarissa",
+      "name": "Sarissa",
+      "category": "ArmsArmor",
+      "cost_gp": 12.0,
+      "weight_lbs": 12.0,
+      "description": "3x Reach. Threatens spaces 10 to 15 feet away, but not adjacent squares or squares 5 to 10 feet away. Can be used to attack in only one direction each round. Only threatens foes within this cone and within its extended reach.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Axe of Felling",
+      "name": "Axe of Felling",
+      "category": "ArmsArmor",
+      "cost_gp": 30.0,
+      "weight_lbs": 8.0,
+      "description": "Trip. Can be used to trip opponents up to two size categories larger than its wielder.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Grasping Bolas",
+      "name": "Grasping Bolas",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 2.0,
+      "description": "Trip. 1/day, ignores size bonus to CMD, entangles if trip is successful.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Shrivelblade",
+      "name": "Shrivelblade",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 3.0,
+      "description": "3/day, shrinks successfully sundered weapon by one size category.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Smuggler's Sling",
+      "name": "Smuggler's Sling",
+      "category": "ArmsArmor",
+      "cost_gp": 5300.0,
+      "weight_lbs": 0.0,
+      "description": "+5 Slight of Hand to conceal. 5/day load with a conjured, magical bullet.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Adamantine Chain (10 ft.)",
+      "name": "Adamantine Chain (10 ft.)",
+      "category": "General",
+      "cost_gp": 3030.0,
+      "weight_lbs": 2.0,
+      "description": "Hardness 20, 6 hp, DC 30 Strength check to burst.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Gecko Gloves",
+      "name": "Gecko Gloves",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": 1.0,
+      "description": "Allows climbing one-handed at -5 penalty.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Gum Rope",
+      "name": "Gum Rope",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 1.0,
+      "description": "Breaking this small pellet creates a 30 ft. rope that lasts 8 hours.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Lodestone Boots",
+      "name": "Lodestone Boots",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": 4.0,
+      "description": "+4 on Climb checks with ropes or magnetic surfaces.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Mithral Chain (10 ft.)",
+      "name": "Mithral Chain (10 ft.)",
+      "category": "General",
+      "cost_gp": 530.0,
+      "weight_lbs": 1.0,
+      "description": "Hardness 15, 5 hp, DC 28 Strength check to burst.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Fire Giant Hunter's Kit",
+      "name": "Fire Giant Hunter's Kit",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": 25.0,
+      "description": "This kit includes five bags of caltrops, 2 doses of fire ward gel, and a sarissa.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Frost Giant Hunter's Kit",
+      "name": "Frost Giant Hunter's Kit",
+      "category": "General",
+      "cost_gp": 305.0,
+      "weight_lbs": 35.0,
+      "description": "This kit includes five bags of caltrops, a sarissa, and two tangleburn bags.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Giant Lair Infiltrator's Kit",
+      "name": "Giant Lair Infiltrator's Kit",
+      "category": "General",
+      "cost_gp": 215.0,
+      "weight_lbs": 33.0,
+      "description": "This kit includes a block and tackle, 50 feet of chain, a climber's kit, a crowbar, and a pole.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Earth Child Faceguard",
+      "name": "Earth Child Faceguard",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Effortless Lace",
+      "name": "Effortless Lace",
+      "category": "General",
+      "cost_gp": 2500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Harp of Slumber",
+      "name": "Harp of Slumber",
+      "category": "General",
+      "cost_gp": 37500.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Impact Gauntlets",
+      "name": "Impact Gauntlets",
+      "category": "General",
+      "cost_gp": 4500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Manteau of the Mouse",
+      "name": "Manteau of the Mouse",
+      "category": "General",
+      "cost_gp": 12500.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Ring of Perfect Sizing",
+      "name": "Ring of Perfect Sizing",
+      "category": "General",
+      "cost_gp": 16000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Trollbane Blanch",
+      "name": "Trollbane Blanch",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "GHH",
+      "key": "Trollblood Elixir",
+      "name": "Trollblood Elixir",
+      "category": "General",
+      "cost_gp": 4550.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

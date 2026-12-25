@@ -1,0 +1,111 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "aquatic_adventures/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "aquatic_adventures",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Aquatic Trail",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 2,
+      "description": "You use divination magic to enhance the underwater trails in the area around you."
+    },
+    {
+      "key": "Extreme Buoyancy",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 2,
+      "description": "You greatly increase the target's buoyancy."
+    },
+    {
+      "key": "Free Swim",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 3,
+      "description": "The target can move and attack underwater normally without the usual penalties involved with underwater combat."
+    },
+    {
+      "key": "Invisibility Bubble",
+      "name_pi_line": null,
+      "school": "Illusion",
+      "level": 2,
+      "description": "Render an underwater subject completely invisible."
+    },
+    {
+      "key": "Invisibility Bubble (Giant)",
+      "name_pi_line": null,
+      "school": "Illusion",
+      "level": 3,
+      "description": "This functions as per invisibility bubble, but the bubble is larger."
+    },
+    {
+      "key": "Invisibility Bubble (Mass)",
+      "name_pi_line": null,
+      "school": "Illusion",
+      "level": 6,
+      "description": "This functions as per invisibility bubble, but the spell affects the areas of each target creature, regardless of the creature's size."
+    },
+    {
+      "key": "Lead Anchor",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 2,
+      "description": "You greatly reduce the target's buoyancy."
+    },
+    {
+      "key": "Life Current",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 3,
+      "description": "You infuse the current with positive energy."
+    },
+    {
+      "key": "Neutral Buoyancy",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 2,
+      "description": "The target's buoyancy becomes and stays neutral."
+    },
+    {
+      "key": "Pressure Adaptation",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 3,
+      "description": "The target adapts incredibly quickly to changes in pressure."
+    },
+    {
+      "key": "Stabilize Pressure",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 2,
+      "description": "You instantly stabilize the target's pressure."
+    },
+    {
+      "key": "Steam Ray Fusillade",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 7,
+      "description": "Once per round, for the duration of the spell, you can fire three rays of steam."
+    },
+    {
+      "key": "Unlife Current",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 3,
+      "description": "This functions as life current except you infuse the current with negative energy."
+    },
+    {
+      "key": "Wave Form",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 4,
+      "description": "You transform into a wave of frothing water."
+    }
+  ]
+}

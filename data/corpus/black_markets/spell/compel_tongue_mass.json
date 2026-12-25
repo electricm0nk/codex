@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Compel Tongue (Mass)",
+    "school": "Enchantment",
+    "level": 4,
+    "description": "This spell functions as compel tongue, except it affects multiple creatures. The same language restriction applies to all creatures, and the same language must be imparted to all creatures affected by the same casting of this spell."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_spells.lst",
+    "sha256": "f64b6da4775990e66288b992be600e8483e295e872843661a9ca0e635a5af9df",
+    "line": 9,
+    "record_key": "Compel Tongue (Mass)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

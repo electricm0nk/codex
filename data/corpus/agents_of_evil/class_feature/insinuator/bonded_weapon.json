@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Insinuator ~ Bonded Weapon",
+    "name": "Bonded Weapon",
+    "class": "Insinuator",
+    "description": "This functions as the antipaladin ability, except the first special ability added to a weapon must correspond to the alignment of the outsider the insinuator has invoked for that day: anarchic (chaos), axiomatic (law), or unholy (evil). Additional special abilities may be applied if any equivalent bonus remains.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Insinuator ~ Bonded Weapon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Antipaladin Class Feature.InsinuatorClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "DESC",
+        "value": "This functions as the antipaladin ability, except the first special ability added to a weapon must correspond to the alignment of the outsider the insinuator has invoked for that day: anarchic (chaos), axiomatic (law), or unholy (evil). Additional special abilities may be applied if any equivalent bonus remains."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+    "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+    "line": 33,
+    "record_key": "Insinuator ~ Bonded Weapon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

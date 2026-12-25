@@ -1,0 +1,372 @@
+{
+  "campaign": "Paths of the Righteous",
+  "generated_by": "scripts/book_lane.py",
+  "id": "paths_of_the_righteous",
+  "kinds": {
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "paths_of_the_righteous:class:ashavic_dancer",
+          "paths_of_the_righteous:class:brewkeeper",
+          "paths_of_the_righteous:class:crimson_templar",
+          "paths_of_the_righteous:class:darechaser",
+          "paths_of_the_righteous:class:dawnflower_anchorite",
+          "paths_of_the_righteous:class:devoted_muse",
+          "paths_of_the_righteous:class:heritor_knight",
+          "paths_of_the_righteous:class:hinterlander",
+          "paths_of_the_righteous:class:rose_warden",
+          "paths_of_the_righteous:class:runeguard",
+          "paths_of_the_righteous:class:sacred_sentinel",
+          "paths_of_the_righteous:class:scar_seeker",
+          "paths_of_the_righteous:class:sphere_singer",
+          "paths_of_the_righteous:class:stargazer"
+        ]
+      },
+      "files": [
+        "pathr_classes.lst",
+        "support/pathr_classes_isg.lst",
+        "support/pathr_classes_ism.lst",
+        "support/pathr_classes_iswg.lst",
+        "support/pathr_classes_oa_ui.lst",
+        "support/pathr_classes_ui.lst"
+      ],
+      "held": 0,
+      "pcgen": 14
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "pathr_abilities_class.lst",
+        "support/pathr_abilities_class_isg.lst",
+        "support/pathr_abilities_class_ism.lst",
+        "support/pathr_abilities_class_iswg.lst",
+        "support/pathr_abilities_class_oa.lst",
+        "support/pathr_abilities_class_oa_ui.lst",
+        "support/pathr_abilities_class_ui.lst"
+      ],
+      "held": 178,
+      "pcgen": 178
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "pathr_equip_arms_armor.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "paths_of_the_righteous:feat:erastil_s_blessing",
+          "paths_of_the_righteous:feat:new_thassilonian_magic"
+        ]
+      },
+      "files": [
+        "pathr_feats.lst",
+        "support/pathr_feats_ism.lst"
+      ],
+      "held": 11,
+      "pcgen": 13
+    },
+    "language": {
+      "excluded": {},
+      "files": [
+        "pathr_languages.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "skill": {
+      "excluded": {},
+      "files": [
+        "pathr_skills.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "pathr_spells.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "support/pathr_templates_ism.lst",
+        "support/pathr_templates_oa_ui.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 200,
+    "records_redacted": 22,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Inner Sea Gods",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_gods",
+      "status": "held:inner_sea_gods"
+    },
+    {
+      "campaign": "Chronicle of the Righteous",
+      "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous",
+      "status": "held:chronicle_of_the_righteous"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    },
+    {
+      "campaign": "Inner Sea Magic",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_magic",
+      "status": "held:inner_sea_magic"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Ultimate Intrigue",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
+      "status": "held:ultimate_intrigue"
+    },
+    {
+      "campaign": "Horror Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/horror_adventures",
+      "status": "held:horror_adventures"
+    },
+    {
+      "campaign": "Magic Tactics Toolbox",
+      "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox",
+      "status": "held:magic_tactics_toolbox"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/paths_of_the_righteous",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 134,
+        "date": "2016-12"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 90,
+        "module": "paths_of_the_righteous"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 29
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 71,
+        "file": "pathr_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 97,
+        "code": "PATHR"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 107
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 107
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 107
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 107,
+        "code": "PATHR"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 107
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 103
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 85,
+        "variant": "PathsOfTheRighteous"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 85
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 85
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 85
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 45
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 45
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 102,
+        "variant": "PathsOfTheRighteous"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 102,
+        "variant": "PathsOfTheRighteous"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 102,
+        "variant": "PathsOfTheRighteous"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 81,
+        "code": "PATHR"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 45,
+        "code": "PATHR"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 45,
+        "code": "PATHR"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 75,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Paths of the Righteous",
+        "lst_rel": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_spells.lst",
+        "spell_id": "paths_of_the_righteous",
+        "table_id": "paths_of_the_righteous/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 45,
+        "spell_id": "paths_of_the_righteous"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 45,
+        "spell_file": "pathr_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 45
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 45
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 45,
+        "code": "PATHR"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id paths_of_the_righteous --pcgen-path pathfinder/paizo/player_companion/paths_of_the_righteous (after the join's generators), then check",
+      "what": "class: 14 unit(s) not made in the lane",
+      "where": "data/corpus/paths_of_the_righteous/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id paths_of_the_righteous --pcgen-path pathfinder/paizo/player_companion/paths_of_the_righteous (after the join's generators), then check",
+      "what": "feat: 2 unit(s) not made in the lane",
+      "where": "data/corpus/paths_of_the_righteous/feat/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/paths_of_the_righteous\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/paths_of_the_righteous/*.pcc"
+    }
+  ]
+}

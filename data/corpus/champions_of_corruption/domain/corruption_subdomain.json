@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:53Z",
+  "data": {
+    "key": "Corruption Subdomain",
+    "name": "Corruption Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Corruption Subdomain],[PREVARLT:EvilDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Touch of Evil|PREVARGTEQ:DomainEvilAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Spark Malfeasance|PREVARGTEQ:DomainEvilAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EvilDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEvilLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEvilDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEvilTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEvilAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EvilDomain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEvilLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEvilDC|10+(DomainEvilLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEvilTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEvilAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Corruption Subdomain=1|Protection from Good|Corruption Subdomain=2|Suggestion|Corruption Subdomain=3|Magic Circle against Good|Corruption Subdomain=4|Unholy Blight|Corruption Subdomain=5|Dispel Good|Corruption Subdomain=6|Bestow Curse (Greater)|Corruption Subdomain=7|Blasphemy|Corruption Subdomain=8|Unholy Aura|Corruption Subdomain=9|Summon Monster IX (Evil Spell Only)"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Evil"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_domains.lst",
+    "sha256": "9f132a1651f229b5e15e95498819cba812407247dea39145cc4e0677c2266a28",
+    "line": 12,
+    "record_key": "Corruption Subdomain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

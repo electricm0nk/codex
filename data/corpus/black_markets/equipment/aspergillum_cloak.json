@@ -1,0 +1,60 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 8000.0,
+    "description": "3/day, wearer can pour a vial of holy (unholy) water onto interior of cloak; for 7 minutes, the garment deals 2d4 points of damage to any undead or evil (good) outsider that strikes the wearer with a natural weapon.",
+    "key": "Aspergillum Cloak",
+    "name": "Aspergillum Cloak",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "SAVE",
+          "ALL",
+          "1",
+          "TYPE=Resistance"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Cloak"
+      },
+      {
+        "key": "COST",
+        "value": "8000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "SPROP",
+        "value": "3/day, wearer can pour a vial of holy (unholy) water onto interior of cloak; for 7 minutes, the garment deals 2d4 points of damage to any undead or evil (good) outsider that strikes the wearer with a natural weapon."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_equip_magic_items.lst",
+    "record_key": "Aspergillum Cloak",
+    "sha256": "32c5f0cd68d1d1026268e2b5ee774ab058a504a2cfd4d2cbcb7ee42b17a0fd34"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

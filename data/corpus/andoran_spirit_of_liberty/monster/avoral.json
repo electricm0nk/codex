@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T05:02:50Z",
+  "data": {
+    "ability_keys": [],
+    "challenge_rating": "9",
+    "corpus_key": "Avoral",
+    "external_ability_refs": [
+      "Agathion Traits",
+      "Avoral ~ True Seeing",
+      "Detect Magic ~ Constant",
+      "Fear ~ Aura",
+      "Flight Maneuverability",
+      "See Invisibility ~ Constant"
+    ],
+    "has_spell_like_abilities": true,
+    "key": "pi_spirit_of_liberty:monster:avoral",
+    "monster_class": "Outsider (Fort/Ref):9",
+    "name": "Avoral",
+    "natural_attacks": [
+      {
+        "damage_dice": "2d6",
+        "name": "Claw"
+      },
+      {
+        "damage_dice": "2d8",
+        "name": "Wing"
+      }
+    ],
+    "race_subtype": "Extraplanar|Good",
+    "race_type": "Outsider",
+    "size": "M",
+    "source_page": "p.21",
+    "speeds": [
+      {
+        "feet": 40,
+        "mode": "Walk"
+      },
+      {
+        "feet": 90,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 6
+      },
+      {
+        "ability": "WIS",
+        "amount": 6
+      },
+      {
+        "ability": "CHA",
+        "amount": 6
+      },
+      {
+        "ability": "DEX",
+        "amount": 12
+      },
+      {
+        "ability": "CON",
+        "amount": 10
+      },
+      {
+        "ability": "INT",
+        "amount": 4
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_races.lst",
+    "sha256": "300693ce080b9474e892225cd319407b2576af56a0dbf6377f8da3bd32b0d13d",
+    "line": 9,
+    "record_key": "Avoral"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ]
+}

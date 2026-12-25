@@ -1,0 +1,1 @@
+{"var":"v3c951db2d8d64100","label":"Soul Warden LVL","declared_by":["undead_slayers_handbook:class:soul_warden"],"contributions":[{"rule_id":"undead_slayers_handbook:class:soul_warden","expr":{"ClassLevel":"soul_warden"},"when":"Always"}],"provenance":{}}

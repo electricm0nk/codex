@@ -1,0 +1,184 @@
+{
+  "campaign": "Faiths of Corruption",
+  "generated_by": "scripts/book_lane.py",
+  "id": "faiths_of_corruption",
+  "kinds": {
+    "deity": {
+      "excluded": {},
+      "files": [
+        "foc_deities.lst"
+      ],
+      "held": 47,
+      "pcgen": 47
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "foc_feats.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "foc_spells.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "foc_abilities.lst"
+      ],
+      "held": 24,
+      "pcgen": 24
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 89,
+    "records_redacted": 60,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/faiths_of_corruption",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 109,
+        "date": "2011-10"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 67,
+        "module": "faiths_of_corruption"
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 63,
+        "variant": "FaithsOfCorruption"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 63
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 63
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 63
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 22
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 22
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 80,
+        "variant": "FaithsOfCorruption"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 80,
+        "variant": "FaithsOfCorruption"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 80,
+        "variant": "FaithsOfCorruption"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 58,
+        "code": "FOC"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 22,
+        "code": "FOC"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 22,
+        "code": "FOC"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 52,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Faiths of Corruption",
+        "lst_rel": "pathfinder/paizo/player_companion/faiths_of_corruption/foc_spells.lst",
+        "spell_id": "faiths_of_corruption",
+        "table_id": "faiths_of_corruption/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 22,
+        "spell_id": "faiths_of_corruption"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 22,
+        "spell_file": "foc_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 22
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 22
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 22,
+        "code": "FOC"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

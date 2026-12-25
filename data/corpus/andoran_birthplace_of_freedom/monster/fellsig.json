@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:52:51Z",
+  "data": {
+    "ability_keys": [
+      "pi_birthplace_of_freedom:monster_ability:fellsig_lava_ball",
+      "pi_birthplace_of_freedom:monster_ability:fellsig_molten_heart"
+    ],
+    "challenge_rating": "3",
+    "corpus_key": "Fellsig",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": true,
+    "key": "pi_birthplace_of_freedom:monster:fellsig",
+    "monster_class": "Undead:5",
+    "name": "Fellsig",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d6",
+        "name": "Lava Ball"
+      },
+      {
+        "damage_dice": null,
+        "name": "Slam"
+      }
+    ],
+    "race_subtype": "Fire",
+    "race_type": "Undead",
+    "size": "M",
+    "source_page": "p.55",
+    "speeds": [
+      {
+        "feet": 20,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 6
+      },
+      {
+        "ability": "INT",
+        "amount": -2
+      },
+      {
+        "ability": "WIS",
+        "amount": 2
+      },
+      {
+        "ability": "CHA",
+        "amount": 2
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_races.lst",
+    "sha256": "d698ea0ef914406c0d658d1539ab73050b1264e4099197f2e022706c132a976d",
+    "line": 9,
+    "record_key": "Fellsig"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

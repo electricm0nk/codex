@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-22T23:41:03Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Lore Warden ~ Scholastic",
     "name": "Scholastic",
-    "class": "Lore Warden",
+    "class": "Fighter",
     "description": "Lore wardens gain 2 additional skill ranks each level. These ranks must be spent on Intelligence-based skills. All Intelligence-based skills are class skills for lore wardens. This ability replaces the lore warden's proficiency with medium armor, heavy armor, and shields.",
     "raw_tokens": [
       {

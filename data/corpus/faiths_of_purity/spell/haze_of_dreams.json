@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Haze of Dreams",
+    "school": "Enchantment",
+    "level": 1,
+    "description": "You fill an enemy's head with waking dreams, reducing the target's speet by half."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_purity/fop_spells.lst",
+    "sha256": "29e8b4bdbfaa9c695ccc00a710cc5917e1863a1d77b9efc5d789628a3f50dfb3",
+    "line": 11,
+    "record_key": "Haze of Dreams"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

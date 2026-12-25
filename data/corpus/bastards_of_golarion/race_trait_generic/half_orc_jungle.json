@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:14Z",
+  "data": {
+    "key": "Half-Orc ~ Jungle",
+    "name": "Jungle Half-Orc (Rainkin)",
+    "description": "Rainkin are valued as guardians and property alike, and face a heavy burden of responsibility.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Orc ~ Jungle"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Half-Orc Heritage"
+      },
+      {
+        "key": "DESC",
+        "value": "Rainkin are valued as guardians and property alike, and face a heavy burden of responsibility."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Half-Orc ~ Jungle|Bonus Language ~ Polyglot"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_race.lst",
+    "sha256": "1c840847998d7194e9d4de5b932eb7d8aec0370af5cc6cfb26f069287aa2389f",
+    "line": 54,
+    "record_key": "Half-Orc ~ Jungle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:14Z",
+  "data": {
+    "key": "Gloomkin ~ Evader",
+    "name": "Evader",
+    "description": "Having lived all their lives at the mercy of savage underworld creatures, some gloomkin develop an uncanny knack for finding their way about silently in the dark. While underground, Darklands half-orcs with this racial trait gain a +5 racial bonus on Survival checks to avoid becoming lost, and a +1 racial bonus on Stealth checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gloomkin ~ Evader"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Orc Racial Trait.SpecialQuality.Special Quality.Applied Bonus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Gloomkin ~ Evader],[!PREFACT:1,ABILITIES,HalfOrc_ReplaceIntimidating=true]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Half-Orc ~ Darklands"
+      },
+      {
+        "key": "DESC",
+        "value": "Having lived all their lives at the mercy of savage underworld creatures, some gloomkin develop an uncanny knack for finding their way about silently in the dark. While underground, Darklands half-orcs with this racial trait gain a +5 racial bonus on Survival checks to avoid becoming lost, and a +1 racial bonus on Stealth checks."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the intimidating racial trait.|!PREABILITY:1,CATEGORY=Special Ability,Gloomkin ~ Evader"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Survival=to avoid becoming lost|5|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Stealth|1|TYPE=Racial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfOrc_ReplaceIntimidating|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_race.lst",
+    "sha256": "1c840847998d7194e9d4de5b932eb7d8aec0370af5cc6cfb26f069287aa2389f",
+    "line": 29,
+    "record_key": "Gloomkin ~ Evader"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

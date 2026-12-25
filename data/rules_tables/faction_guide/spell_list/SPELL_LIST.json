@@ -1,0 +1,76 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "faction_guide/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "faction_guide",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Arcane Reinforcement",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 3,
+      "description": "You cast this spell as you begin crafting an item using a Craft skill, and add your Spellcraft ranks to Craft checks made to create that item. As part of concentrating on the spell, you must continue chanting the verbal components, pausing at most for a few seconds at a time to speak, chew, and so on. If the crafting takes more than 1 day to complete, you must cast the spell each day to gain its benefit."
+    },
+    {
+      "key": "Canopic Conversion",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 9,
+      "description": "This spell eviscerates the target, drawing forth its life essence as well as its internal organs. The target takes %1d6 hit points of damage. If this damage kills the target, the spell pulls the creature's organs into a set of 4 canopic jars and seals them; 1d4 rounds later, the corpse revives as a mummy (if 8 HD or fewer) or an advanced mummy (if 9 HD or more). The mummy is not under your control, but the canopic jars give the bearer certain powers over it. Anyone holding one of the jars can communicate with the mummy as if the two shared a common language. The bearer gains the benefits of protection from evil and sanctuary, but only against that mummy. Unsealing or breaking a jar is a standard action, which dissipates its power (and protection) but lets the bearer issue a short command to the mummy, similar to a suggestion spell (Will DC 23 negates). You (and only you) may unseal all 4 jars in a 10-minute ritual to control the mummy with an effect similar to geas (Will DC 23 negates); most casters typically include a restriction that the mummy will not harm them, as unsealing the jars leaves them vulnerable. Focus: four alabaster canopic jars worth 100 gp each; Material: black onyx worth 100 gp per hit die of the target"
+    },
+    {
+      "key": "Chastise",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "You gain a +5 bonus on Bluff, Diplomacy, and Intimidate checks to convince a listener that they will get in trouble with their superiors or with the law if they don't do what you ask."
+    },
+    {
+      "key": "Hibernate",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 1,
+      "description": "You place a willing subject into a cataleptic state. It remains aware of its surroundings but is paralyzed, appearing dead unless observers make a DC 20 Heal check. Hibernate delays the effects of poison, disease, and bleed effects for the spell's duration, and half of any hit point damage suffered by the subject is converted to nonlethal damage."
+    },
+    {
+      "key": "Mark of Blood",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 2,
+      "description": "You place a drop of your blood on a weapon and charge it with magic so that you transfer a small amount of your life essence to the next creature you strike with the weapon. Thereafter, you may spend a move action to know the direction and general distance of that creature. You must strike a creature within 1 minute of casting this spell or the magic is wasted."
+    },
+    {
+      "key": "Sotto Voce",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 0,
+      "description": "Your dry, rasping whisper fills a living creature of 4 or fewer Hit Dice with unnatural dread. The affected creature must make a Will save or be shaken for 1 round."
+    },
+    {
+      "key": "Summon Elemental Steed",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 9,
+      "description": "You summon a greater elemental bound in the form of a mighty chariot that moves at your command and can carry up to nine Medium creatures. Passengers inside are not harmed by the elemental, and can see, breathe, and act normally, suffering no environmental damage even when the elemental chariot is flying, underwater, burrowing, or using earth glide. Passengers are not otherwise protected, though the elemental chariot does provide cover like a normal chariot. The elemental keeps all of its statistics and abilities, except it loses its slam attacks and gains a trample attack. When you use a summoning spell to summon an air, earth, fire, or water creature, it is a spell of that type."
+    },
+    {
+      "key": "Tomb Legion",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 8,
+      "description": "The spell creates 1d4+2 mummies with the advanced template. The creatures willingly aid you in combat or battle, perform a specific mission, or serve as bodyguards. The creatures remain with you for 7 days unless you dismiss them. If the mummies are created only for guard duty, however, the duration of the spell is 7 months. In this case, the mummies can only be ordered to guard a specific site or location. Mummies summoned to guard duty cannot move outside the spell's range, which is measured from the point where each first appeared. You can only have one tomb legion spell in effect at one time. If you cast this spell while another casting is still in effect, the previous casting is dispelled."
+    },
+    {
+      "key": "Tripvine",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "You animate a rope, vine, or similar object so that it attempts to trip any creature that comes near. The rope attacks anything in a 10-foot-square area you designate. The rope does not provoke an attack of opportunity. Its CMB is %1. A tripped target that was running, jumping, or charging takes 1d6 points of nonlethal damage. Creatures aware of the tripvine gain a +4 bonus to their CMD against it."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:33:02Z",
+  "data": {
+    "key": "Ioun Stone / Emerald Ellipsoid - Cracked",
+    "name": "Emerald Ellipsoid - Cracked",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ioun Stone / Emerald Ellipsoid - Cracked"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ioun Stone.Equipment.Emerald Ellipsoid.Ioun.Emerald Ellipsoid Cracked"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EmeraldStoneCStack|0"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|min(5,EmeraldStoneCStack)|TYPE=Temporary"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EmeraldStoneCStack|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities.lst",
+    "sha256": "21338f2b486b931ebd0dedb895a673792152feac04ccf000a6d5ed3d9e4178d1",
+    "line": 114,
+    "record_key": "Ioun Stone / Emerald Ellipsoid - Cracked"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

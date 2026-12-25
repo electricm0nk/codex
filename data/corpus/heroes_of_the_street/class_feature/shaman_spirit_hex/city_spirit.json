@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Shaman Spirit Hex ~ City Spirit",
+    "name": "City Spirit",
+    "class": "Shaman Spirit Hex",
+    "description": "As a swift action, the shaman channels the city's spirit through herself, gaining a +4 bonus on all Dexterity- and Wisdom-based skill checks. She can use this ability for %1 rounds per day. These rounds need not be consecutive.|3+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shaman Spirit Hex ~ City Spirit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanSpiritHex.ShamanSlumsHex.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Hex ~ City Spirit"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ShamanSlumsSpirit,1"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, the shaman channels the city's spirit through herself, gaining a +4 bonus on all Dexterity- and Wisdom-based skill checks. She can use this ability for %1 rounds per day. These rounds need not be consecutive.|3+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 176,
+    "record_key": "Shaman Spirit Hex ~ City Spirit"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

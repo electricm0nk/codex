@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Invested Regent ~ Vested Power",
+    "name": "Vested Power",
+    "class": "Monk",
+    "description": "At 2nd level and every 4 monk levels thereafter, an invested regent can select a vested power for which he qualifies in place of selecting a monk bonus feat. The invested regent need not do so and can instead take the bonus feat, but once the decision to take a bonus feat or a vested power is made, he can’t change it. This replaces the bonus feat the invested regent gives up for the vested power. Vested powers are abilities that draw on an invested regent’s investiture pool. Vested powers are divided into two categories; feats and spells. &nl; [Activation] Most vested powers require the invested regent to spend investiture points; the exact amount is listed after the vested power. Vested powers that cost 0 investiture points don’t require the invested regent to have any investiture points in his investiture pool to use the ability. The saving throw against an invested regent’s vested power, if any, is %1.|VestedPowerDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Invested Regent ~ Vested Power"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Feature.InvestedRegentClassFeatures.SpecialQuality.Extraordinary.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "VestedPowerDC|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level and every 4 monk levels thereafter, an invested regent can select a vested power for which he qualifies in place of selecting a monk bonus feat. The invested regent need not do so and can instead take the bonus feat, but once the decision to take a bonus feat or a vested power is made, he can’t change it. This replaces the bonus feat the invested regent gives up for the vested power. Vested powers are abilities that draw on an invested regent’s investiture pool. Vested powers are divided into two categories; feats and spells. &nl; [Activation] Most vested powers require the invested regent to spend investiture points; the exact amount is listed after the vested power. Vested powers that cost 0 investiture points don’t require the invested regent to have any investiture points in his investiture pool to use the ability. The saving throw against an invested regent’s vested power, if any, is %1.|VestedPowerDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VestedPowerDC|10+MonkLVL/2+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Invested Regent Vested Power|(MonkLVL+2)/4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 77,
+    "record_key": "Invested Regent ~ Vested Power"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

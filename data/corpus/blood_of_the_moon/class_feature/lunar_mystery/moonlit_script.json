@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Lunar Mystery ~ Moonlit Script",
+    "name": "Moonlit Script",
+    "class": "Oracle",
+    "description": "Once per night while you sleep, your hands produce mysterious writing that pertains to the future. At ist level, the prophetic writing manifests as an augury spell with 90%% effectiveness. At 5th level, the writing takes the form of a divination with 90%% effectiveness. At 8th level, the writing manifests as a casting of commune with no material component required.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lunar Mystery ~ Moonlit Script"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.LunarRevelation.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per night while you sleep, your hands produce mysterious writing that pertains to the future. At ist level, the prophetic writing manifests as an augury spell with 90%% effectiveness. At 5th level, the writing takes the form of a divination with 90%% effectiveness. At 8th level, the writing manifests as a casting of commune with no material component required."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_abilities_class.lst",
+    "sha256": "b527d5c1a0d395d2de6ecebc6ae710e214a038fe141e7c67f689f7c7ae90e637",
+    "line": 63,
+    "record_key": "Lunar Mystery ~ Moonlit Script"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

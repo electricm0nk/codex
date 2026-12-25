@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Terrifying Assault",
+    "category": "Combat",
+    "name": "Terrifying Assault",
+    "description": "Your foes flee when you appear suddenly. When using Intimidate to demoralize an opponent during a surprise round, if you exceed the DC by 10 or more, you can make the target frightened for 1 round instead of shaken.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Frightening Ambush",
+      "PRESKILL:1,Intimidate=5",
+      "PRETEXT:Frightening Ambush, Intimidate 5 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 44,
+    "record_key": "Terrifying Assault"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

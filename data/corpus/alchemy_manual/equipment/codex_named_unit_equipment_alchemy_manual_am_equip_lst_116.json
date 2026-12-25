@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_116)",
+    "category": "General",
+    "name": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_116)",
+    "cost_gp": 20.0,
+    "weight_lbs": 1.0,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_equip.lst",
+    "sha256": "7f8135a78c69f0607e3754d2abecaf5272fc1be92b1aaae0582474e0a8973025",
+    "line": 116,
+    "record_key": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_116)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "alchemy_manual:am_equip.lst:116"
+  }
+}

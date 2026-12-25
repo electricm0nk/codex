@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:15:37Z",
+  "data": {
+    "key": "Trait ~ Magic in the Blood",
+    "name": "Magic in the Blood",
+    "description": "You possess natural magical ability. Select one of the following spells: bleed, create water, dancing lights, detect good, ghost sound, putrefy food and drink. You can cast this spell three times per day as a spell-like ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Magic in the Blood"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.ChangelingRaceTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Magic in the Blood]"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsChangeling=true"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "You possess natural magical ability. Select one of the following spells: bleed, create water, dancing lights, detect good, ghost sound, putrefy food and drink. You can cast this spell three times per day as a spell-like ability."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Magic In The Blood SLA|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities.lst",
+    "sha256": "b0045d3c5990c5b626b9eb15f008d9481bd4cb770c4f525c8cf9eb570118255b",
+    "line": 20,
+    "record_key": "Trait ~ Magic in the Blood"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

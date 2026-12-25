@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Chernasardo Warden ~ Unchained Heart",
+    "name": "Unchained Heart",
+    "class": "Chernasardo Warden",
+    "description": "You gain a +2 bonus on Will saving throws made against compulsions and mind-affecting effects. If this saving throw is successful, gain a +1 bonus on attack rolls against the source of the spell or effect for 1d4 rounds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chernasardo Warden ~ Unchained Heart"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Chernasardo Warden Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChernasardoWardenWillBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 bonus on Will saving throws made against compulsions and mind-affecting effects. If this saving throw is successful, gain a +1 bonus on attack rolls against the source of the spell or effect for 1d4 rounds."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChernasardoWardenWillBonus|2+(ChernasardoWardenLVL>=4)+(ChernasardoWardenLVL>=7)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 bonus on Will saves vs. compulsions and mind-affecting effects|ChernasardoWardenWillBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_abilities_class.lst",
+    "sha256": "500526a634f2f2a8c3a128e2810255131df17805dd598e1378516ecde5cba210",
+    "line": 10,
+    "record_key": "Chernasardo Warden ~ Unchained Heart"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

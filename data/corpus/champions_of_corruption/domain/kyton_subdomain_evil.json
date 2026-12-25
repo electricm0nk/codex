@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:53Z",
+  "data": {
+    "key": "Kyton Subdomain (Evil)",
+    "name": "Kyton Subdomain (Evil)",
+    "raw_tokens": [
+      {
+        "key": "PREALIGN",
+        "value": "LE,NE"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Kyton Subdomain (Evil)],[PREVARLT:EvilDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Touch of Evil|PREVARGTEQ:DomainEvilAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Pain Is Power (Evil)|PREVARGTEQ:DomainEvilAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EvilDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEvilLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEvilDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEvilTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEvilAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EvilDomain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEvilLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEvilDC|10+(DomainEvilLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEvilTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEvilAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Kyton Subdomain (Evil)=1|Delay Pain|Kyton Subdomain (Evil)=2|Instrument of Agony|Kyton Subdomain (Evil)=3|Agonize|Kyton Subdomain (Evil)=4|Unholy Blight|Kyton Subdomain (Evil)=5|Symbol of Pain|Kyton Subdomain (Evil)=6|Create Undead|Kyton Subdomain (Evil)=7|Blasphemy|Kyton Subdomain (Evil)=8|Unholy Aura|Kyton Subdomain (Evil)=9|Summon Monster IX (Evil Spell Only)"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Evil"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_domains.lst",
+    "sha256": "9f132a1651f229b5e15e95498819cba812407247dea39145cc4e0677c2266a28",
+    "line": 17,
+    "record_key": "Kyton Subdomain (Evil)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

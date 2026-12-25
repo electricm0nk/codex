@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Poison Breath",
+    "school": "Evocation",
+    "level": 6,
+    "description": "You expel a cone-shaped burst of toxic mist from your mouth, subjecting everyone caught in the area to a deadly poison, as per the poison spell. (1d3 Con damage per round for 6 rounds, Fort saves ends affliction)"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_spells.lst",
+    "sha256": "a1478cb284355453b224610c22003a73c6ce113378f562e7bf655b4b75afd5c6",
+    "line": 21,
+    "record_key": "Poison Breath"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

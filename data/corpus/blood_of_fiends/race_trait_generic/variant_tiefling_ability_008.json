@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:05Z",
+  "data": {
+    "key": "Variant Tiefling Ability 008",
+    "name": "Offensive Training Against Good Outsiders",
+    "description": "You gain a +1 bonus on all attack and damage rolls against good-aligned outsiders.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Variant Tiefling Ability 008"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Variant Tiefling Ability 008"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Offensive Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Tiefling Racial Trait.Variant Tiefling Ability.SpecialAttack.Special Attack"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Tiefling ~ Variant Ability"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 bonus on all attack and damage rolls against good-aligned outsiders."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Variant Tiefling Ability"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+1 bonus on all attack and damage rolls against good-aligned outsiders."
+      },
+      {
+        "key": "ASPECT",
+        "value": "StatBlockName|+1 on attack and damage rolls against good outsiders"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_race.lst",
+    "sha256": "e5f1c1a596559946aa9b3fbb9c50b2c9a9291262b75592848fd175f55d04d960",
+    "line": 197,
+    "record_key": "Variant Tiefling Ability 008"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

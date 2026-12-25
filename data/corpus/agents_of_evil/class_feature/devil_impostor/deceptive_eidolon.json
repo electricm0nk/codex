@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Devil Impostor ~ Deceptive Eidolon",
+    "name": "Deceptive Eidolon",
+    "class": "Summoner",
+    "description": "A devil impostor’s eidolon always resembles a specific type of devil of the same size (caster’s choice), and radiates the aura of a lawful evil outsider under magical effects such as detect evil, regardless of its actual alignment. The eidolon still uses its actual alignment when resolving all other alignment-dependent abilities, effects, and spells. The eidolon can have any subtype, though its appearance always remains that of a devil, and it can select only evolutions available to its true subtype. This modifies the normal eidolon rules.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Devil Impostor ~ Deceptive Eidolon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Summoner Class Feature.DevilImpostorClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "A devil impostor’s eidolon always resembles a specific type of devil of the same size (caster’s choice), and radiates the aura of a lawful evil outsider under magical effects such as detect evil, regardless of its actual alignment. The eidolon still uses its actual alignment when resolving all other alignment-dependent abilities, effects, and spells. The eidolon can have any subtype, though its appearance always remains that of a devil, and it can select only evolutions available to its true subtype. This modifies the normal eidolon rules."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/support/aoe_abilities_class_pu.lst",
+    "sha256": "d5a54422ce99b2c07eab3686e021f9e0e173949a85ffa8939f864e585ca6c7de",
+    "line": 11,
+    "record_key": "Devil Impostor ~ Deceptive Eidolon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

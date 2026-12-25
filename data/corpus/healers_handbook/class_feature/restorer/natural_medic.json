@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Restorer ~ Natural Medic",
+    "name": "Natural Medic",
+    "class": "Druid",
+    "description": "A restorer can channel stored spell energy into healing spells that she did not prepare ahead of time. The restorer can \"lose\" any prepared spell in order to cast any cure spell she can cast of the same spell level or lower (a cure spell is any spell with \"cure\" in its name).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Restorer ~ Natural Medic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.RestorerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "A restorer can channel stored spell energy into healing spells that she did not prepare ahead of time. The restorer can \"lose\" any prepared spell in order to cast any cure spell she can cast of the same spell level or lower (a cure spell is any spell with \"cure\" in its name)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 233,
+    "record_key": "Restorer ~ Natural Medic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

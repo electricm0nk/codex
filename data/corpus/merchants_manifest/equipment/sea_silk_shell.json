@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 4500.0,
+    "description": "This small clamshell magically contains a 300-square-foot sheet of sea silk, which is an extremely fine, valuable, and strong fabric woven from the filaments of pen shells. The sea silk has hardness 10 and 15 hit points, and it cannot be ruined by exposure to water or other mundane means (though spells that target it still work as normal). As a standard action the shell's user can speak a command word and pull the silk sheet from the shell in one of three different forms chosen at that time. The silk can emerge as 60 squares of sails ready to be installed (enough to propel most Colossal or smaller water vehicles), which can be magically treated as normal. Alternatively, the silk can emerge as up to 15 total noble's outfits or royal's outfits in any style and color the user wishes. As a third option, the silk can emerge as an unaltered sheet that can be cut and sewn as normal into any objects that could be made from cloth, except that the silk cannot be used to create weapons or functional armor. Once the silk has been pulled from the shell, the shell remains empty until the silk is returned to it or destroyed. Once adjacent to the shell, the outfits, sheet of silk, or sails can be placed back into the shell with a second command word. (If the sheet was cut into pieces, all pieces must be adjacent to the shell before the silk can be returned.) Any damage to the silk or items made from it are undone by returning the cloth to the shell. If the silk or any items made from it are destroyed, the sea silk shell remains inert for a week as it regenerates the cloth from scratch, after which the shell can be used again as normal.",
+    "key": "Sea Silk Shell",
+    "name": "Sea Silk Shell",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "4500"
+      },
+      {
+        "key": "WT",
+        "value": ".5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|moderate conjuration"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|7th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|2,250 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, minor creation"
+      },
+      {
+        "key": "DESC",
+        "value": "This small clamshell magically contains a 300-square-foot sheet of sea silk, which is an extremely fine, valuable, and strong fabric woven from the filaments of pen shells. The sea silk has hardness 10 and 15 hit points, and it cannot be ruined by exposure to water or other mundane means (though spells that target it still work as normal). As a standard action the shell's user can speak a command word and pull the silk sheet from the shell in one of three different forms chosen at that time. The silk can emerge as 60 squares of sails ready to be installed (enough to propel most Colossal or smaller water vehicles), which can be magically treated as normal. Alternatively, the silk can emerge as up to 15 total noble's outfits or royal's outfits in any style and color the user wishes. As a third option, the silk can emerge as an unaltered sheet that can be cut and sewn as normal into any objects that could be made from cloth, except that the silk cannot be used to create weapons or functional armor. Once the silk has been pulled from the shell, the shell remains empty until the silk is returned to it or destroyed. Once adjacent to the shell, the outfits, sheet of silk, or sails can be placed back into the shell with a second command word. (If the sheet was cut into pieces, all pieces must be adjacent to the shell before the silk can be returned.) Any damage to the silk or items made from it are undone by returning the cloth to the shell. If the silk or any items made from it are destroyed, the sea silk shell remains inert for a week as it regenerates the cloth from scratch, after which the shell can be used again as normal."
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 83,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Sea Silk Shell",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

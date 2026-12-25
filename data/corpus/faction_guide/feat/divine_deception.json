@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Divine Deception",
+    "category": "General",
+    "name": "Divine Deception",
+    "description": "You are skilled at manipulating divine magical items. You gain a +5 bonus on Use Magic Device checks to use divine spell-trigger or spell completion items or to emulate a divine class feature.",
+    "prerequisites": [
+      "PRESKILL:2,Knowledge (religion)=5,Use Magic Device=5",
+      "PRETEXT:Knowledge (religion) 5 ranks, Use Magic Device 5 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_feats.lst",
+    "sha256": "0665b07b05c3a26e24010e5d3d15bd33e0870ee2e41137356f346ce9a6e88728",
+    "line": 17,
+    "record_key": "Divine Deception"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

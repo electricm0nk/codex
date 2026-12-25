@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:15:37Z",
+  "data": {
+    "key": "Trait ~ Bitter Heart",
+    "name": "Bitter Heart",
+    "description": "You share a sliver of your mother’s supernatural hatred, gaining a +2 trait bonus to confirm critical hits.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Bitter Heart"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.ChangelingRaceTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Bitter Heart]"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsChangeling=true"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "You share a sliver of your mother’s supernatural hatred, gaining a +2 trait bonus to confirm critical hits."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities.lst",
+    "sha256": "b0045d3c5990c5b626b9eb15f008d9481bd4cb770c4f525c8cf9eb570118255b",
+    "line": 16,
+    "record_key": "Trait ~ Bitter Heart"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

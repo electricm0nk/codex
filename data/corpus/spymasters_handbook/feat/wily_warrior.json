@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Wily Warrior",
+    "category": "Story",
+    "name": "Wily Warrior",
+    "description": "Those who observe your imposing demeanor assume muscle is your sole advantage, but you prove them wrong every time. Once per day, you can use your ranks in Sense Motive in place of your total Will saving throw modifier when attempting a Will save. You must decide to use this ability prior to attempting the saving throw. [Goal] Thwart an appropriate number of challenging foes after getting a negative hunch about them when they attempted to deceive you or after ambushing them. [Completion Benefit] The DC of Bluff and Intimidate checks attempted against you increase by 5.",
+    "prerequisites": [
+      "PRETEXT:Bluff 1 rank, Sense Motive 1 rank, base attack bonus +1, or you must have the Military Strategist background (page 5)."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/smh_feats.lst",
+    "sha256": "24a22a40566dda1b4b2e9097e94df41e0be76a51ef47414e585eb474f0368286",
+    "line": 16,
+    "record_key": "Wily Warrior"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

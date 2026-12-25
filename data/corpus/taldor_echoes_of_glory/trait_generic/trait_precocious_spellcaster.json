@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:03Z",
+  "data": {
+    "key": "Trait ~ Precocious Spellcaster",
+    "name": "Precocious Spellcaster",
+    "description": "Before you even began your training as a spellcaster, you spent a great deal of time studying cantrips and simple spells on your own. Because of this, you developed some innate magical abilities without any outside guidance. Select one cantrip and one 1st-level spell; when you cast these spells, they function at one caster level higher than your actual caster level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Precocious Spellcaster"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait.SpecialQuality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Precocious Spellcaster],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "Before you even began your training as a spellcaster, you spent a great deal of time studying cantrips and simple spells on your own. Because of this, you developed some innate magical abilities without any outside guidance. Select one cantrip and one 1st-level spell; when you cast these spells, they function at one caster level higher than your actual caster level."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Precocious Spellcaster 0th|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Precocious Spellcaster 1st|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_abilities_traits.lst",
+    "sha256": "d73f3d0ac5f6acff1b88db9235deb1515b65038f6e10d4d96a080ad80b889725",
+    "line": 8,
+    "record_key": "Trait ~ Precocious Spellcaster"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

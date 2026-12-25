@@ -1,0 +1,184 @@
+{
+  "campaign": "Heart of the Jungle",
+  "generated_by": "scripts/book_lane.py",
+  "id": "heart_of_the_jungle",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "hotj_abilities.lst"
+      ],
+      "held": 12,
+      "pcgen": 12
+    },
+    "companion": {
+      "excluded": {},
+      "files": [
+        "hotj_abilities_companion.lst",
+        "hotj_races_companion.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "hotj_equip_general.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "language": {
+      "excluded": {},
+      "files": [
+        "hotj_languages.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {},
+      "files": [
+        "hotj_races.lst"
+      ],
+      "held": 5,
+      "pcgen": 5
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "hotj_abilities_race.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    }
+  },
+  "license": {
+    "copyright_lines": 13,
+    "isogl": true,
+    "records_processed": 32,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 59,
+        "date": "2010-07"
+      }
+    ],
+    "companion_data_package": [
+      {
+        "at": 7
+      }
+    ],
+    "companion_data_replaced": [
+      {
+        "at": 7
+      }
+    ],
+    "companion_screen_label": [
+      {
+        "at": 23,
+        "code": "HOTJ",
+        "label": "Heart of the Jungle"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 23,
+        "code": "HOTJ"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 43,
+        "code": "HOTJ"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 53
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 53
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 53
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 53,
+        "code": "HOTJ"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 53
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 49
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 33
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 33
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 50,
+        "monster_name": "Heart of the Jungle"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 50,
+        "code": "HOTJ",
+        "label": "Heart of the Jungle"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 50,
+        "code": "HOTJ"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/heart_of_the_jungle\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [4, 5, 6, 7, 8, 9, 10, 11, 12] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/*.pcc"
+    }
+  ]
+}

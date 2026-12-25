@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Succor Mystery ~ Pitiful Foe",
+    "name": "Pitiful Foe",
+    "class": "Oracle",
+    "description": "You can temporarily curse one target within 30 feet as a standard action, making it pitiful and ineffective in battle. While this ability is in effect, the target is never considered to be threatening you or your allies, even if it is armed and you or your allies are standing in a square into which it can make a melee attack. If the target rolls a natural 20 on an attack roll or saving throw, the attack or saving throw is not an automatic success (as would be normal) and whether it is successful is instead determined normally. Additionally, the target automatically fails all rolls to confirm critical hits. This curse lasts for %1 rounds. A successful Will saving throw negates this effect. This is a mind-affecting curse effect. You can use this revelation %2 times per day.|OraclePitifulFoeDuration|OraclePitifulFoeTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Succor Mystery ~ Pitiful Foe"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.SuccorRevelation.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OraclePitifulFoeDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OraclePitifulFoeTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can temporarily curse one target within 30 feet as a standard action, making it pitiful and ineffective in battle. While this ability is in effect, the target is never considered to be threatening you or your allies, even if it is armed and you or your allies are standing in a square into which it can make a melee attack. If the target rolls a natural 20 on an attack roll or saving throw, the attack or saving throw is not an automatic success (as would be normal) and whether it is successful is instead determined normally. Additionally, the target automatically fails all rolls to confirm critical hits. This curse lasts for %1 rounds. A successful Will saving throw negates this effect. This is a mind-affecting curse effect. You can use this revelation %2 times per day.|OraclePitifulFoeDuration|OraclePitifulFoeTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OraclePitifulFoeDuration|max(1,floor(classlevel(\"Oracle\")/2))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OraclePitifulFoeTimes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OraclePitifulFoeTimes|1|PREVARGTEQ:classlevel(\"Oracle\"),7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OraclePitifulFoeTimes|1|PREVARGTEQ:classlevel(\"Oracle\"),15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 69,
+    "record_key": "Succor Mystery ~ Pitiful Foe"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

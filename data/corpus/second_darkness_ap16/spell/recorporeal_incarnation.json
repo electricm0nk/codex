@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Recorporeal Incarnation",
+    "school": "Necromancy",
+    "level": 7,
+    "description": "Recorporeal incarnation replaces the target's body with that of a recently deceased corpse."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_spells.lst",
+    "sha256": "418e431250f82a83ee373bd091ce0eebf1e1d782a545857823338141633d77f7",
+    "line": 5,
+    "record_key": "Recorporeal Incarnation"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

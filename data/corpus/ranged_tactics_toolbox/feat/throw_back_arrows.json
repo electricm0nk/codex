@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Throw Back Arrows",
+    "category": "Combat",
+    "name": "Throw Back Arrows",
+    "description": "When you catch arrows and other ranged ammunition, you can immediately hurl them at your enemies. When using the Snatch Arrows feat, you can throw a caught piece of ranged ammunition (but not a firearm bullet) as though it were a thrown weapon with a range increment of 20 feet (even though it isn't your turn). The thrown ammunition deals the normal amount of damage for its type plus your Strength modifier, and you don't take a penalty for throwing a weapon that isn't designed to be thrown. This attack provokes attacks of opportunity as normal. You must have at least one hand free (holding nothing) to use this feat.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Deflect Arrows,Improved Unarmed Strike,Snatch Arrows",
+      "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,17],[PREVARGTEQ:FeatDexRequirement,17]",
+      "PRETEXT:Dex 17, Deflect Arrows, Improved Unarmed Strike, Snatch Arrows."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_feats.lst",
+    "sha256": "1a928e2bb49f1720fb7a60c5615dde5f2e822d82959ab1d882026e0b6f6b9b6d",
+    "line": 29,
+    "record_key": "Throw Back Arrows"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

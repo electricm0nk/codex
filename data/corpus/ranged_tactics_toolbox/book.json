@@ -1,0 +1,286 @@
+{
+  "campaign": "Ranged Tactics Toolbox",
+  "generated_by": "scripts/book_lane.py",
+  "id": "ranged_tactics_toolbox",
+  "kinds": {
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "rtt_abilities_class.lst"
+      ],
+      "held": 45,
+      "pcgen": 45
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "rtt_equip_arms_armor.lst",
+        "rtt_equip_general.lst"
+      ],
+      "held": 61,
+      "pcgen": 61
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "ranged_tactics_toolbox:equipment_modifier:cyclonic",
+          "ranged_tactics_toolbox:equipment_modifier:dazzling",
+          "ranged_tactics_toolbox:equipment_modifier:gltterwk",
+          "ranged_tactics_toolbox:equipment_modifier:interfer",
+          "ranged_tactics_toolbox:equipment_modifier:slngstr",
+          "ranged_tactics_toolbox:equipment_modifier:snipe_grt",
+          "ranged_tactics_toolbox:equipment_modifier:snipe_imp",
+          "ranged_tactics_toolbox:equipment_modifier:snipe_rtt",
+          "ranged_tactics_toolbox:equipment_modifier:sonicboom",
+          "ranged_tactics_toolbox:equipment_modifier:special_ability_cyclonic_ranged",
+          "ranged_tactics_toolbox:equipment_modifier:special_ability_dazzling_firearm",
+          "ranged_tactics_toolbox:equipment_modifier:special_ability_glitterwake_ranged",
+          "ranged_tactics_toolbox:equipment_modifier:special_ability_interfering_ranged",
+          "ranged_tactics_toolbox:equipment_modifier:special_ability_sniping_stealth_greater_ranged",
+          "ranged_tactics_toolbox:equipment_modifier:special_ability_sniping_stealth_improved_ranged",
+          "ranged_tactics_toolbox:equipment_modifier:special_ability_sniping_stealth_ranged",
+          "ranged_tactics_toolbox:equipment_modifier:special_ability_sonic_boom_firearm",
+          "ranged_tactics_toolbox:equipment_modifier:special_ability_spell_hurling_thrown",
+          "ranged_tactics_toolbox:equipment_modifier:special_ability_tailwind_ranged",
+          "ranged_tactics_toolbox:equipment_modifier:special_ability_veering_ranged",
+          "ranged_tactics_toolbox:equipment_modifier:special_quality_spear_sling_strength_rating",
+          "ranged_tactics_toolbox:equipment_modifier:spellhurl",
+          "ranged_tactics_toolbox:equipment_modifier:tailwind",
+          "ranged_tactics_toolbox:equipment_modifier:veering"
+        ]
+      },
+      "files": [
+        "rtt_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 24
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "rtt_feats.lst"
+      ],
+      "held": 22,
+      "pcgen": 22
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "rtt_spells.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 134,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 140,
+        "date": "2014-10"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 95,
+        "module": "ranged_tactics_toolbox"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 76,
+        "file": "rtt_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 103,
+        "code": "RTT"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 113
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 113
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 113
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 113,
+        "code": "RTT"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 113
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 109
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 90,
+        "variant": "RangedTacticsToolbox"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 90
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 90
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 90
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 50
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 50
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 107,
+        "variant": "RangedTacticsToolbox"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 107,
+        "variant": "RangedTacticsToolbox"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 107,
+        "variant": "RangedTacticsToolbox"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 86,
+        "code": "RTT"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 50,
+        "code": "RTT"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 50,
+        "code": "RTT"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 80,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Ranged Tactics Toolbox",
+        "lst_rel": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_spells.lst",
+        "spell_id": "ranged_tactics_toolbox",
+        "table_id": "ranged_tactics_toolbox/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 50,
+        "spell_id": "ranged_tactics_toolbox"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 50,
+        "spell_file": "rtt_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 50
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 50
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 50,
+        "code": "RTT"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id ranged_tactics_toolbox --pcgen-path pathfinder/paizo/player_companion/ranged_tactics_toolbox (after the join's generators), then check",
+      "what": "equipment_modifier: 24 unit(s) not made in the lane",
+      "where": "data/corpus/ranged_tactics_toolbox/equipment_modifier/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/ranged_tactics_toolbox\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/*.pcc"
+    }
+  ]
+}

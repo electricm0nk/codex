@@ -1,0 +1,53 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/DIVINE_ANTHOLOGY_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "DA",
+      "key": "Icon of Order",
+      "name": "Icon of Order",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DA",
+      "key": "The Prying Eye",
+      "name": "The Prying Eye",
+      "category": "General",
+      "cost_gp": 2200.0,
+      "weight_lbs": 3.0,
+      "description": "Level 7 Universalist",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DA",
+      "key": "Book of Written Whispers",
+      "name": "Book of Written Whispers",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DA",
+      "key": "Amulet of Courage",
+      "name": "Amulet of Courage",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

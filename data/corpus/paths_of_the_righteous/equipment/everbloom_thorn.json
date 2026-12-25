@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 6308.0,
+    "description": "With command word, transforms into a pendant that does not radiate magic. 1/day as part of an initiative check, if holding pendant in one hand, it can instantaneously transform back into morningstar form and wielder adds Cha bonus (min +1) to initiative check.",
+    "key": "Everbloom Thorn",
+    "name": "Everbloom Thorn",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Everbloom Thorn"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Everbloom Thorn"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel.Special Ability ~ +1 ~ Weapon.Special Ability ~ Enhancement Cost|4000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "SPROP",
+        "value": "With command word, transforms into a pendant that does not radiate magic. 1/day as part of an initiative check, if holding pendant in one hand, it can instantaneously transform back into morningstar form and wielder adds Cha bonus (min +1) to initiative check."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 3,
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_equip_arms_armor.lst",
+    "record_key": "Everbloom Thorn",
+    "sha256": "accd5d926bc3e443fd342b771992677c110bd3839e41f066a95c229db7726b59"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

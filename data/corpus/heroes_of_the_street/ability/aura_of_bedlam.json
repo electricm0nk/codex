@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:43:59Z",
+  "data": {
+    "key": "Domain Power ~ Aura of Bedlam",
+    "name": "Aura of Bedlam",
+    "description": "You can emit a 30-foot-radius aura of chaos and strife for %1 rounds. Enemies in the aura take a -%2 penalty on concentration checks and are treated as experiencing vigorous motion (concentration DC = 10 + spell level) when attempting to cast spells. This is a mind-affecting effect. These rounds need not be consecutive.|DomainLVL|((DomainLVL-8)/2)+4",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Aura of Bedlam"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.DomainPower"
+      },
+      {
+        "key": "DESC",
+        "value": "You can emit a 30-foot-radius aura of chaos and strife for %1 rounds. Enemies in the aura take a -%2 penalty on concentration checks and are treated as experiencing vigorous motion (concentration DC = 10 + spell level) when attempting to cast spells. This is a mind-affecting effect. These rounds need not be consecutive.|DomainLVL|((DomainLVL-8)/2)+4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities.lst",
+    "sha256": "ee576ae8538f6486b8b6a4aaf0d2c514351eedf5a25331fd374a856bdbda6084",
+    "line": 41,
+    "record_key": "Domain Power ~ Aura of Bedlam"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

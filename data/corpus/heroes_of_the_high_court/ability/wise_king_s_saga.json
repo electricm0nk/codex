@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:42:50Z",
+  "data": {
+    "key": "Masterpiece ~ Wise King's Saga",
+    "name": "Wise King's Saga",
+    "description": "Your saga magically weaves the counsel of sagacious ancestors into the telling.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Wise King's Saga"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Wise King's Saga"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.Masterpiece"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "7"
+      },
+      {
+        "key": "DESC",
+        "value": "Your saga magically weaves the counsel of sagacious ancestors into the telling."
+      },
+      {
+        "key": "DESC",
+        "value": "[Effect] You begin an epic tale of kings and queens in ages past, recounting their lineages and sage deeds. The epic has no fixed form and has substantial room for improvisation; many bards include tales of their own wise ancestors, or the ancestors of noteworthy members of their audience. When you activate the performance, one target creature other than you within close range (%1 feet) gains the benefit of a commune spell. You must continue the performance for the target to receive answers, as your retelling is magically guided to include relevant responses. If you cease the performance before the target has asked all of its questions, or if you run out of bardic performance rounds, any remaining questions are lost. [Use] 10 bardic performance rounds, plus 1 bardic performance round per question. [Action] 10 minutes.|25+(5*BardLVL/2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities.lst",
+    "sha256": "7d20364214bddca02f5ff2892d2db0520274339365b15fd465429aa205afb43b",
+    "line": 38,
+    "record_key": "Masterpiece ~ Wise King's Saga"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

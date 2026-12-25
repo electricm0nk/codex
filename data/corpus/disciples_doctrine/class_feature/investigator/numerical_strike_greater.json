@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Investigator ~ Numerical Strike (Greater)",
+    "name": "Numerical Strike, Greater",
+    "class": "Investigator",
+    "description": "Once per day when the investigator has confirmed a critical hit with a studied strike, he can deal the strike's maximum damage instead of rolling damage as normal. This includes the damage dealt by the successful attack as well as the additional damage from the studied strike. He can expend a use of inspiration to use this ability a second time per day. Using this ability doesn't require an action. * Only one of these talents can be applied to an individual attack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Investigator ~ Numerical Strike (Greater)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.InvestigatorTalent"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "InvestigatorTalentLVL,13"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Investigator ~ Numerical Strike"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day when the investigator has confirmed a critical hit with a studied strike, he can deal the strike's maximum damage instead of rolling damage as normal. This includes the damage dealt by the successful attack as well as the additional damage from the studied strike. He can expend a use of inspiration to use this ability a second time per day. Using this ability doesn't require an action. * Only one of these talents can be applied to an individual attack."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 162,
+    "record_key": "Investigator ~ Numerical Strike (Greater)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

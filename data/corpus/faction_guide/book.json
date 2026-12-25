@@ -1,0 +1,263 @@
+{
+  "campaign": "Faction Guide",
+  "generated_by": "scripts/book_lane.py",
+  "id": "faction_guide",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "pcfg_abilities.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "pcfg_equip_arms_armor.lst",
+        "pcfg_equip_general.lst"
+      ],
+      "held": 21,
+      "pcgen": 21
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "files": [
+        "pcfg_equipmods.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "faction_guide:feat:master_performer_kitharodian_academy"
+        ]
+      },
+      "files": [
+        "pcfg_feats.lst"
+      ],
+      "held": 18,
+      "pcgen": 19
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "pcfg_spells.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "pcfg_abilities.lst"
+      ],
+      "held": 29,
+      "pcgen": 29
+    }
+  },
+  "license": {
+    "copyright_lines": 13,
+    "isogl": true,
+    "records_processed": 97,
+    "records_redacted": 43,
+    "third_party_copyright_lines": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/faction_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 57,
+        "date": "2010-06"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 128,
+        "module": "faction_guide"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 41,
+        "code": "PCFG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 51
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 51
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 51
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 51,
+        "code": "PCFG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 51
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 47
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 41,
+        "variant": "FactionGuide"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 41
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 41
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 41
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 83
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 83
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 58,
+        "variant": "FactionGuide"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 58,
+        "variant": "FactionGuide"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 58,
+        "variant": "FactionGuide"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 119,
+        "code": "PCFG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 83,
+        "code": "PCFG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 83,
+        "code": "PCFG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 113,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Faction Guide",
+        "lst_rel": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_spells.lst",
+        "spell_id": "faction_guide",
+        "table_id": "faction_guide/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 83,
+        "spell_id": "faction_guide"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 83,
+        "spell_file": "pcfg_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 83
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 83
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 83,
+        "code": "PCFG"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id faction_guide --pcgen-path pathfinder/paizo/campaign_setting/faction_guide (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/faction_guide/feat/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/faction_guide\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [4, 5, 6, 7, 8, 9, 10, 11, 12] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/faction_guide/*.pcc"
+    }
+  ]
+}

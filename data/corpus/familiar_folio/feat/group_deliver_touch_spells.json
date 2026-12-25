@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Group Deliver Touch Spells",
+    "category": "Teamwork",
+    "name": "Group Deliver Touch Spells",
+    "description": "You and your teammates can deliver touch spells through each other's familiars. You and any allies with this feat can cast spells through one another's familiars as though each ally had the share spells ability with each other familiar. This feat otherwise functions as the share spells ability.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Group Shared Spells",
+      "PRETEXT:Must have a familiar with the share spells and deliver touch spells abilities.",
+      "PREVARGTEQ:FamiliarMasterLVL,3"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_feats.lst",
+    "sha256": "3cca217217b3d53892ebf12354b3750068d835a3a94f2ebbc6a20b5b53a24e43",
+    "line": 11,
+    "record_key": "Group Deliver Touch Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

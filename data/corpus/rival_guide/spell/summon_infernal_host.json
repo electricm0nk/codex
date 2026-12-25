@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Summon Infernal Host",
+    "school": "Conjuration",
+    "level": 5,
+    "description": "This spell functions as summon monster V, save that it can only be used to summon host devils. These noxious flying devils, known also as gaavs and magaavs, are detailed on page 58 of Pathfinder Campaign Setting: Princes of Darkness, Book of the Damned, Vol. 1. [Spell Focus] strip of rune-inscribed parchment"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_spells.lst",
+    "sha256": "cf0dbf96a9217212613ee8170d4c42e7809073cac5c071750144c8d6a2396d07",
+    "line": 10,
+    "record_key": "Summon Infernal Host"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

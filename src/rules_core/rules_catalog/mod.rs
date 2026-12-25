@@ -203,6 +203,94 @@ pub mod ultimate_intrigue;
 pub mod ultimate_magic;
 pub mod ultimate_psionics;
 pub mod ultimate_wilderness;
+pub mod andoran_spirit_of_liberty;
+pub mod bastards_of_golarion;
+pub mod cheliax_empire_of_devils;
+pub mod dungeons_of_golarion;
+pub mod hells_vengeance_players_guide;
+pub mod reign_of_winter_ap67;
+pub mod rise_of_the_runelords_rise_of_the_runelords_ae;
+pub mod second_darkness_ap14;
+pub mod second_darkness_ap16;
+pub mod second_darkness_ap17;
+pub mod second_darkness_players_guide;
+pub mod ironfang_invasion_ap115;
+pub mod ironfang_invasion_ap116;
+pub mod ironfang_invasion_ap117;
+pub mod skull_and_shackles_ap55;
+pub mod dragon_empires_primer;
+pub mod dragonslayers_handbook;
+pub mod dungeoneers_handbook;
+pub mod dwarves_of_golarion;
+pub mod elemental_masters_handbook;
+pub mod faiths_and_philosophies;
+pub mod faiths_of_balance;
+pub mod faiths_of_corruption;
+pub mod faiths_of_purity;
+pub mod familiar_folio;
+pub mod giant_hunters_handbook;
+pub mod gnomes_of_golarion;
+pub mod goblins_of_golarion;
+pub mod harrow_handbook;
+pub mod healers_handbook;
+pub mod heroes_of_the_high_court;
+pub mod heroes_of_the_street;
+pub mod heroes_of_the_wild;
+pub mod humans_of_golarion;
+pub mod knights_of_the_inner_sea;
+pub mod kobolds_of_golarion;
+pub mod legacy_of_dragons;
+pub mod legacy_of_the_first_world;
+pub mod magic_tactics_toolbox;
+pub mod magical_marketplace;
+pub mod merchants_manifest;
+pub mod monster_summoners_handbook;
+pub mod mythic_origins;
+pub mod orcs_of_golarion;
+pub mod pathfinder_society_primer;
+pub mod paths_of_the_righteous;
+pub mod people_of_the_north;
+pub mod people_of_the_stars;
+pub mod pirates_of_the_inner_sea;
+pub mod quests_and_campaigns;
+pub mod ranged_tactics_toolbox;
+pub mod people_of_the_river;
+pub mod people_of_the_sands;
+pub mod sargava_the_lost_colony;
+pub mod spymasters_handbook;
+pub mod taldor_echoes_of_glory;
+pub mod undead_slayers_handbook;
+pub mod agents_of_evil;
+pub mod andoran_birthplace_of_freedom;
+pub mod aquatic_adventures;
+pub mod arcane_anthology;
+pub mod armor_masters_handbook;
+pub mod artifacts_and_legends;
+pub mod black_markets;
+pub mod blood_of_angels;
+pub mod blood_of_fiends;
+pub mod blood_of_shadows;
+pub mod blood_of_the_elements;
+pub mod blood_of_the_moon;
+pub mod blood_of_the_night;
+pub mod champions_of_balance;
+pub mod champions_of_corruption;
+pub mod champions_of_purity;
+pub mod chronicle_of_the_righteous;
+pub mod cities_of_golarion;
+pub mod classic_treasures_revisited;
+pub mod cohorts_and_companions;
+pub mod dark_markets;
+pub mod demon_hunters_handbook;
+pub mod dirty_tactics_toolbox;
+pub mod disciples_doctrine;
+pub mod distant_worlds;
+pub mod divine_anthology;
+pub mod faction_guide;
+pub mod guide_to_the_river_kingdoms;
+pub mod pathfinder_society_field_guide;
+pub mod rival_guide;
+pub mod seekers_of_secrets;
 // END GENERATED book_registry catalog_module
 /// Identifies which Paizo rule book a table cell or resolved corpus
 /// record belongs to.
@@ -564,5 +652,86 @@ pub enum RuleSetId {
     ClassicTreasuresRevisited,
     DarkMarkets,
     PathfinderSocietyFieldGuide,
+    Asol,
+    FactionGuide,
+    Bog,
+    GuideToTheRiverKingdoms,
+    Ceod,
+    RivalGuide,
+    CurseOfTheCrimsonThronePlayersGuide,
+    SeekersOfSecrets,
+    AgentsOfEvil,
+    HellsRebelsPlayersGuide,
+    AlchemyManual,
+    IronGodsPlayersGuide,
+    ArcaneAnthology,
+    LegacyOfFirePlayersGuide,
+    ArmorMastersHandbook,
+    RiseOfTheRunelordsRiseOfTheRunelordsAe,
+    SecondDarknessAp15,
+    BlackMarkets,
+    SecondDarknessAp16,
+    BloodOfAngels,
+    SecondDarknessAp17,
+    BloodOfFiends,
+    SecondDarknessPlayersGuide,
+    BloodOfShadows,
+    IronfangInvasionAp115,
+    BloodOfTheElements,
+    IronfangInvasionAp116,
+    BloodOfTheMoon,
+    DragonEmpiresPrimer,
+    BloodOfTheNight,
+    DragonslayersHandbook,
+    ChampionsOfBalance,
+    DungeoneersHandbook,
+    ChampionsOfCorruption,
+    Dog,
+    ChampionsOfPurity,
+    ElementalMastersHandbook,
+    CohortsAndCompanions,
+    Eog,
+    DemonHuntersHandbook,
+    FaithsAndPhilosophies,
+    DirtyTacticsToolbox,
+    FaithsOfBalance,
+    DisciplesDoctrine,
+    FaithsOfCorruption,
+    DivineAnthology,
+    FaithsOfPurity,
+    FamiliarFolio,
+    GiantHuntersHandbook,
+    Gnog,
+    Goog,
+    Haog,
+    HarrowHandbook,
+    HealersHandbook,
+    HeroesOfTheHighCourt,
+    HeroesOfTheStreet,
+    HeroesOfTheWild,
+    KnightsOfTheInnerSea,
+    Kog,
+    LegacyOfDragons,
+    LegacyOfTheFirstWorld,
+    MagicTacticsToolbox,
+    MagicalMarketplace,
+    MerchantsManifest,
+    MonsterSummonersHandbook,
+    Oog,
+    PathfinderSocietyPrimer,
+    PathsOfTheRighteous,
+    PeopleOfTheNorth,
+    PeopleOfTheStars,
+    Qgtte,
+    QuestsAndCampaigns,
+    RangedTacticsToolbox,
+    PeopleOfTheRiver,
+    PeopleOfTheSands,
+    SargavaTheLostColony,
+    SpymastersHandbook,
+    Teog,
+    UndeadSlayersHandbook,
+    Vbol,
+    WeaponMastersHandbook,
     // END GENERATED book_registry rule_set_variant
 }

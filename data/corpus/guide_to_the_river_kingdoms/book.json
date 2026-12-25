@@ -1,0 +1,241 @@
+{
+  "campaign": "Guide to the River Kingdoms",
+  "generated_by": "scripts/book_lane.py",
+  "id": "guide_to_the_river_kingdoms",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "gttrk_abilities.lst"
+      ],
+      "held": 23,
+      "pcgen": 23
+    },
+    "deity": {
+      "excluded": {},
+      "files": [
+        "gttrk_deities.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "gttrk_equip_general.lst",
+        "gttrk_equip_magic_items.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "gttrk_feats.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "gttrk_spells.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "gttrk_templates.lst"
+      ],
+      "held": 22,
+      "pcgen": 22
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 55,
+    "records_redacted": 46,
+    "third_party_copyright_lines": [
+      4,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 58,
+        "date": "2010-03"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 129,
+        "module": "guide_to_the_river_kingdoms"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 42,
+        "code": "GTTRK"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 52
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 52
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 52
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 52,
+        "code": "GTTRK"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 52
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 48
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 42,
+        "variant": "GuideToTheRiverKingdoms"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 42
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 42
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 42
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 84
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 84
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 59,
+        "variant": "GuideToTheRiverKingdoms"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 59,
+        "variant": "GuideToTheRiverKingdoms"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 59,
+        "variant": "GuideToTheRiverKingdoms"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 120,
+        "code": "GTTRK"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 84,
+        "code": "GTTRK"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 84,
+        "code": "GTTRK"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 114,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Guide to the River Kingdoms",
+        "lst_rel": "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/gttrk_spells.lst",
+        "spell_id": "guide_to_the_river_kingdoms",
+        "table_id": "guide_to_the_river_kingdoms/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 84,
+        "spell_id": "guide_to_the_river_kingdoms"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 84,
+        "spell_file": "gttrk_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 84
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 84
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 84,
+        "code": "GTTRK"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/*.pcc"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 800.0,
+    "description": "Ingested; Fort DC 18; Freq 1 hour (8); Effect lose all memory of previous hour, cannot form new memories while poisoned; Cure 2 saves",
+    "key": "Poison (Cytillesh Extract)",
+    "name": "Poison (Cytillesh Extract)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "800"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ingested; Fort DC 18; Freq 1 hour (8); Effect lose all memory of previous hour, cannot form new memories while poisoned; Cure 2 saves"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 35,
+    "path": "pathfinder/paizo/adventure_path/shattered_star/ap61/ap61_equip.lst",
+    "record_key": "Poison (Cytillesh Extract)",
+    "sha256": "92ba02f6311a7f255fa964192008909a41d8be83e5fbbd25b1498973f14bd3a0"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

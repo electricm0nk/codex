@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Restorer ~ Enemy of Blight",
+    "name": "Enemy of Blight",
+    "class": "Druid",
+    "description": "A restorer can ignore the effects of an overgrown area that has been magically manipulated to impede motion. She can ignore these effects for %1  rounds per day. These rounds don't have to be used consecutively.|RestorerEnemyOfBlightTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Restorer ~ Enemy of Blight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.RestorerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RestorerEnemyOfBlightTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A restorer can ignore the effects of an overgrown area that has been magically manipulated to impede motion. She can ignore these effects for %1  rounds per day. These rounds don't have to be used consecutively.|RestorerEnemyOfBlightTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RestorerEnemyOfBlightTimes|max(0,2*WIS)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 234,
+    "record_key": "Restorer ~ Enemy of Blight"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

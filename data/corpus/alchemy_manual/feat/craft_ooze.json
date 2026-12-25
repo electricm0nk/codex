@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Craft Ooze",
+    "category": "ItemCreation",
+    "name": "Craft Ooze",
+    "description": "You can use alchemy to create dangerous ooze creatures. You can create living oozes as though they were magical items.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Brew Potion,Craft Wondrous Item",
+      "PRECLASS:1,SPELLCASTER=5",
+      "PRESKILL:1,Craft (Alchemy)=3",
+      "PRETEXT:Brew Potion, Craft Wondrous Item, Craft (alchemy) 3 ranks, caster level 5th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_feats.lst",
+    "sha256": "5e4af5b4894781559e38893e404f8d6edc1312891de3fc110e18106496b74077",
+    "line": 10,
+    "record_key": "Craft Ooze"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

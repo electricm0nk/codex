@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Domovoi ~ Telekinesis",
+    "name": "Telekinesis",
+    "description": "A domovoi defends itself and its home through telekinesis. This ability functions as the spell Telekinesis, usable at will, with a caster level of %1. A domovoi can use the ability on objects weighing up to 50 pounds. If a domovoi attempts to hurl a creature with this ability, that creature can resist the effect with a successful DC %3 Will save. The save DC is Charisma-based|TL|BASEAB+DEX+SIZEMOD|DomovoiTelekinesisDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domovoi ~ Telekinesis"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomovoiTelekinesisDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A domovoi defends itself and its home through telekinesis. This ability functions as the spell Telekinesis, usable at will, with a caster level of %1. A domovoi can use the ability on objects weighing up to 50 pounds. If a domovoi attempts to hurl a creature with this ability, that creature can resist the effect with a successful DC %3 Will save. The save DC is Charisma-based|TL|BASEAB+DEX+SIZEMOD|DomovoiTelekinesisDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomovoiTelekinesisDC|10+(HD/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_abilities.lst",
+    "sha256": "adc2a10f7a1bfd14832fb00d0504da97e631c0f4d241bda4c35367333440c2f3",
+    "line": 54,
+    "record_key": "Domovoi ~ Telekinesis"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:50:46Z",
+  "data": {
+    "key": "Androffan",
+    "name": "Androffan",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Spoken.Written"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_languages.lst",
+    "sha256": "9d4c2c14ca2eff832bac44de9afc62ae25bed04d15052e464270656f93736d02",
+    "line": 8,
+    "record_key": "Androffan"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

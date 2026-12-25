@@ -5,6 +5,9 @@
   "kinds": {
     "equipment": {
       "excluded": {},
+      "files": [
+        "cog_equip_general.lst"
+      ],
       "held": 1,
       "pcgen": 1
     },
@@ -15,24 +18,26 @@
           "cities_of_golarion:feat:irrisen_icemage"
         ]
       },
+      "files": [
+        "cog_feats.lst"
+      ],
       "held": 5,
       "pcgen": 7
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "cities_of_golarion:spell:irrisen_mirror_sight"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "cog_spells.lst"
+      ],
+      "held": 1,
       "pcgen": 1
     }
   },
   "license": {
     "copyright_lines": 5,
     "isogl": true,
-    "records_processed": 6,
-    "records_redacted": 4,
+    "records_processed": 7,
+    "records_redacted": 5,
     "third_party_copyright_lines": [
       3
     ]
@@ -54,6 +59,12 @@
       {
         "at": 49,
         "date": "2009-11"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 119,
+        "module": "cities_of_golarion"
       }
     ],
     "equipment_catalog_book": [
@@ -114,6 +125,16 @@
         "at": 35
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 74
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 74
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 53,
@@ -131,6 +152,67 @@
         "at": 53,
         "variant": "Cog"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 110,
+        "code": "CoG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 74,
+        "code": "CoG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 74,
+        "code": "CoG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 104,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Cities of Golarion",
+        "lst_rel": "pathfinder/paizo/campaign_setting/cities_of_golarion/cog_spells.lst",
+        "spell_id": "cities_of_golarion",
+        "table_id": "cities_of_golarion/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 74,
+        "spell_id": "cities_of_golarion"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 74,
+        "spell_file": "cog_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 74
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 74
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 74,
+        "code": "CoG"
+      }
     ]
   },
   "schema_version": 1,
@@ -139,11 +221,6 @@
       "command": "python3 scripts/book_lane.py run --id cities_of_golarion --pcgen-path pathfinder/paizo/campaign_setting/cities_of_golarion (after the join's generators), then check",
       "what": "feat: 2 unit(s) not made in the lane",
       "where": "data/corpus/cities_of_golarion/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id cities_of_golarion --pcgen-path pathfinder/paizo/campaign_setting/cities_of_golarion (after the join's generators), then check",
-      "what": "spell: 1 unit(s) not made in the lane",
-      "where": "data/corpus/cities_of_golarion/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/cities_of_golarion\"/*.pcc",

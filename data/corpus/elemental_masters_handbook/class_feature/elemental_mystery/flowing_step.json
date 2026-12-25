@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Elemental Mystery ~ Flowing Step",
+    "name": "Flowing Step",
+    "class": "Oracle",
+    "description": "Fire's hunger and water's flow grant you swiftness and elegance, and you move with breathtaking purpose and grace. You can increase your base speed by 10 feet. While using this ability, you can use Acrobatics to move at full speed through threatened squares or other creatures' squares without increasing the DC by 10.|PRECLASS:1,Oracle=7 While using this ability, you can walk on liquid as if using water walk, and you are immune to damage caused by proximity to (but not immersion in) lava, magma, and similarly heated stone.|PRECLASS:1,Oracle=11 You can use this ability for %1 hours per day. This duration does not need to be consecutive, but it must be spent in 1-hour increments.|OracleLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Mystery ~ Flowing Step"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.ElementalRevelation.Supernatural.Extraordinary"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Oracle ~ Lame"
+      },
+      {
+        "key": "DESC",
+        "value": "Fire's hunger and water's flow grant you swiftness and elegance, and you move with breathtaking purpose and grace. You can increase your base speed by 10 feet."
+      },
+      {
+        "key": "DESC",
+        "value": "While using this ability, you can use Acrobatics to move at full speed through threatened squares or other creatures' squares without increasing the DC by 10.|PRECLASS:1,Oracle=7"
+      },
+      {
+        "key": "DESC",
+        "value": "While using this ability, you can walk on liquid as if using water walk, and you are immune to damage caused by proximity to (but not immersion in) lava, magma, and similarly heated stone.|PRECLASS:1,Oracle=11"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability for %1 hours per day. This duration does not need to be consecutive, but it must be spent in 1-hour increments.|OracleLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 178,
+    "record_key": "Elemental Mystery ~ Flowing Step"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

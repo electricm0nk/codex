@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:50:42Z",
+  "data": {
+    "key": "Weapon Trick ~ Close Sweep",
+    "name": "Close Sweep",
+    "description": "You can attempt a bull rush, repositionAPG, or trip combat maneuver check (one for which you have the matching prerequisite feat) against an adjacent foe, even if wielding a weapon with the reach quality.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Weapon Trick ~ Close Sweep"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon Trick.SpecialQuality.Polearm Trick"
+      },
+      {
+        "key": "DESC",
+        "value": "You can attempt a bull rush, repositionAPG, or trip combat maneuver check (one for which you have the matching prerequisite feat) against an adjacent foe, even if wielding a weapon with the reach quality."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_abilities.lst",
+    "sha256": "9ce6b11fbf4374c28cbed4da7a91d353503ddfb54a74a01cdd0c691b1a267d64",
+    "line": 84,
+    "record_key": "Weapon Trick ~ Close Sweep"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

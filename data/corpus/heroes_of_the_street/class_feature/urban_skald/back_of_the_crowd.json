@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Urban Skald ~ Back of the Crowd",
+    "name": "Back of the Crowd",
+    "class": "Skald",
+    "description": "An urban skald has learned to maximize the defensive benefit of being near allies. He gains a +%1 dodge bonus to AC when adjacent to 2 or more allies.|1+(SkaldLVL>=9)+(SkaldLVL>=15)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Urban Skald ~ Back of the Crowd"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Features.UrbanSkaldClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "An urban skald has learned to maximize the defensive benefit of being near allies. He gains a +%1 dodge bonus to AC when adjacent to 2 or more allies.|1+(SkaldLVL>=9)+(SkaldLVL>=15)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 199,
+    "record_key": "Urban Skald ~ Back of the Crowd"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

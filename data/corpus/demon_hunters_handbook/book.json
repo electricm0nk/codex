@@ -1,0 +1,247 @@
+{
+  "campaign": "Demon Hunter's Handbook",
+  "generated_by": "scripts/book_lane.py",
+  "id": "demon_hunters_handbook",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "dhh_abilities.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "dhh_equip.lst"
+      ],
+      "held": 21,
+      "pcgen": 21
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "dhh_feats.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "dhh_spells.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "dhh_abilities.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    }
+  },
+  "license": {
+    "copyright_lines": 15,
+    "isogl": true,
+    "records_processed": 52,
+    "records_redacted": 6,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/demon_hunters_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 79,
+        "date": "2014-02"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 123,
+        "module": "demon_hunters_handbook"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 59,
+        "code": "DHH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 69
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 69
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 69
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 69,
+        "code": "DHH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 69
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 66
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 59,
+        "variant": "DemonHuntersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 59
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 59
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 59
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 78
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 78
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 78,
+        "variant": "DemonHuntersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 78,
+        "variant": "DemonHuntersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 78,
+        "variant": "DemonHuntersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 114,
+        "code": "DHH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 78,
+        "code": "DHH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 78,
+        "code": "DHH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 108,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Demon Hunter's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_spells.lst",
+        "spell_id": "demon_hunters_handbook",
+        "table_id": "demon_hunters_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 78,
+        "spell_id": "demon_hunters_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 78,
+        "spell_file": "dhh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 78
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 78
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 78,
+        "code": "DHH"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/demon_hunters_handbook\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/demon_hunters_handbook/*.pcc"
+    }
+  ]
+}

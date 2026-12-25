@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 4500.0,
+    "description": "This vibrant red feather is surrounded by a faint, soothing golden glow that makes it appear preternaturally shiny and pristine. As an immediate action, the user can activate the phoenix feather to attempt a saving throw against a spell or effect with the death descriptor, even if the spell or effect does not normally allow a saving throw. If the spell or effect normally allows a saving throw for reduced damage or a partial effect, the bearer suffers only the reduced damage or partial effect on a failed saving throw, and completely negates all damage and effects on a successful saving throw. If the spell or effect does not normally allow a saving throw, calculate the DC of the saving throw this item provides as if it did. Alternatively, when a single attack, spell, or effect deals hit point damage to the user that would reduce her to negative hit points, after the hit point damage is rolled but before it is applied to her, she can activate the phoenix feather as a free action. If she does, she reduces the amount of hit point damage she takes by up to 5d8 + 9 points. (She can never reduce the amount of damage taken to less than 0.) A phoenix feather is usable once, after which it immediately burns away in a fiery flash before being reduced to ash.",
+    "key": "Phoenix Feather",
+    "name": "Phoenix Feather",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.GreaterMinor"
+      },
+      {
+        "key": "COST",
+        "value": "4500"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "DESC",
+        "value": "This vibrant red feather is surrounded by a faint, soothing golden glow that makes it appear preternaturally shiny and pristine. As an immediate action, the user can activate the phoenix feather to attempt a saving throw against a spell or effect with the death descriptor, even if the spell or effect does not normally allow a saving throw. If the spell or effect normally allows a saving throw for reduced damage or a partial effect, the bearer suffers only the reduced damage or partial effect on a failed saving throw, and completely negates all damage and effects on a successful saving throw. If the spell or effect does not normally allow a saving throw, calculate the DC of the saving throw this item provides as if it did. Alternatively, when a single attack, spell, or effect deals hit point damage to the user that would reduce her to negative hit points, after the hit point damage is rolled but before it is applied to her, she can activate the phoenix feather as a free action. If she does, she reduces the amount of hit point damage she takes by up to 5d8 + 9 points. (She can never reduce the amount of damage taken to less than 0.) A phoenix feather is usable once, after which it immediately burns away in a fiery flash before being reduced to ash. "
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|moderate conjuration and necromancy"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|9th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|2,250 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, breath of life, death ward, creatore must be good"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 18,
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_equip_magic_items.lst",
+    "record_key": "Phoenix Feather",
+    "sha256": "871cb5f271363cc5bddd0774df39b22e736155eab012cfc0f6e6bd8699cae556"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

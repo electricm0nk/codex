@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 310.0,
+    "description": "This kit contains three sticks of chalk, five sheets of parchment, 1 dose of synthetic mumia, a flask of alchemist's fire, a tangleburn bag, and a pair of sunrods.",
+    "key": "Pyramid Buster's Kit",
+    "name": "Pyramid Buster's Kit",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Kit"
+      },
+      {
+        "key": "COST",
+        "value": "310"
+      },
+      {
+        "key": "WT",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "SPROP",
+        "value": "This kit contains three sticks of chalk, five sheets of parchment, 1 dose of synthetic mumia, a flask of alchemist's fire, a tangleburn bag, and a pair of sunrods."
+      }
+    ],
+    "weight_lbs": 8.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 22,
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_equip_general.lst",
+    "record_key": "Pyramid Buster's Kit",
+    "sha256": "d73384e8548168ceffd65276b5f594333cf4bb9970d45e16a158f7080f01c346"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

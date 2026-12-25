@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Slayer Talent ~ Unbalancing Trick",
+    "name": "Unbalancing Trick",
+    "class": "Slayer",
+    "description": "The slayer gains Improved Trip as a bonus feat, even if she does not meet the prerequisites.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slayer Talent ~ Unbalancing Trick"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Slayer Class Feature.SpecialQuality.Extraordinary.SlayerTalent.LesserSlayerTalent"
+      },
+      {
+        "key": "DESC",
+        "value": "The slayer gains Improved Trip as a bonus feat, even if she does not meet the prerequisites."
+      },
+      {
+        "key": "DESC",
+        "value": "She is treated as if she meets all the prerequisites of Greater Trip (although she must take the feat as normal to gain its benefits).|PREVARGTEQ:SlayerTalentLVL,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Improved Trip"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Unbalancing Trick Qualifier|PREVARGTEQ:SlayerTalentLVL,6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 239,
+    "record_key": "Slayer Talent ~ Unbalancing Trick"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

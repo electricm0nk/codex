@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Discovery ~ Grand Fey Mutagen",
+    "name": "Grand Fey Mutagen",
+    "class": "Alchemist",
+    "description": "The alchemist's fey mutagen now grants a +6 alchemical bonus to Dexterity and Charisma, a -2 penalty to his Strength, DR 10/cold iron, and the druid's woodland stride class feature. In addition, he can choose not to allow spells and effects to affect him if they would not be capable of affecting both his original creature type and the fey creature type.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Grand Fey Mutagen"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialQuality.AlchemistDiscovery.Supernatural"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DiscoveryQualifyLVL,16"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Discovery ~ Greater Fey Mutagen"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "The alchemist's fey mutagen now grants a +6 alchemical bonus to Dexterity and Charisma, a -2 penalty to his Strength, DR 10/cold iron, and the druid's woodland stride class feature. In addition, he can choose not to allow spells and effects to affect him if they would not be capable of affecting both his original creature type and the fey creature type."
+      },
+      {
+        "key": "DEFINE",
+        "value": "GrandFeyMutagen|0"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|DEX,CHA|6|TYPE=Alchemical"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|-2"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|DR|Cold Iron|10|TYPE=Alchemical"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|GrandFeyMutagen|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Woodland Stride|PREVAREQ:GrandFeyMutagen,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 21,
+    "record_key": "Discovery ~ Grand Fey Mutagen"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

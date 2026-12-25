@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Umbral Strike",
+    "school": "Necromancy",
+    "level": 6,
+    "description": "You create a bolt of dark energy and use it to make a ranged touch attack that ignores concealment (but not total concealment). If you hit, the target takes (min(20,CASTERLEVEL))d6 points of damage. Half of this damage is cold damage and half of it is negative energy. The bolt's shadow expands and covers the target, rendering him blind for the duration of the spell. A successful Fortitude save halves the damage and negates the blind condition."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_spells.lst",
+    "sha256": "b67055b690af7489af658dd3756377529b7311e3915432cfc3e856af6bfc85b3",
+    "line": 33,
+    "record_key": "Umbral Strike"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

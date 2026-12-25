@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Rune of Warding",
+    "school": "Abjuration",
+    "level": 3,
+    "description": "You inscribe a series of runes upon the surface of a door or around the border of an entryway."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dwarves_of_golarion/dog_spells.lst",
+    "sha256": "2fe78118943e8e29351cb8dbfa291915b8b69305468ff2dfadae2d65db943e29",
+    "line": 48,
+    "record_key": "Rune of Warding"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

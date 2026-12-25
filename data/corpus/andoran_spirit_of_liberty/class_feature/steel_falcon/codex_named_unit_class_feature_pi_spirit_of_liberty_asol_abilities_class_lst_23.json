@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_pi_spirit_of_liberty_asol_abilities_class_lst_23)",
+    "name": "Codex-Named Unit (class_feature_pi_spirit_of_liberty_asol_abilities_class_lst_23)",
+    "class": "Steel Falcon",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_pi_spirit_of_liberty_asol_abilities_class_lst_23)"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Acrobatics=When Jumping|10|TYPE=Competence"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perception|4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_abilities_class.lst",
+    "sha256": "c4c794552447e103939d946ee7e64faaf4825d20aee0f20d45292e1d9f7e898c",
+    "line": 23,
+    "record_key": "Codex-Named Unit (class_feature_pi_spirit_of_liberty_asol_abilities_class_lst_23)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "andoran_spirit_of_liberty:asol_abilities_class.lst:23"
+  }
+}

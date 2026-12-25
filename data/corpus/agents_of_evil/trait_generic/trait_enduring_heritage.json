@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:15:37Z",
+  "data": {
+    "key": "Trait ~ Enduring Heritage",
+    "name": "Enduring Heritage",
+    "description": "You can channel your evil ancestry to take advantage of any effects for which such an identity would matter (such as detect evil). You detect as an evil outsider with the same number of HD as you possess. You can begin or end this effect as a swift action. You can maintain this effect for %1 rounds per day.|TL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Enduring Heritage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Tiefling Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Enduring Heritage]"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsTiefling=true"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "You can channel your evil ancestry to take advantage of any effects for which such an identity would matter (such as detect evil). You detect as an evil outsider with the same number of HD as you possess. You can begin or end this effect as a swift action. You can maintain this effect for %1 rounds per day.|TL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities.lst",
+    "sha256": "b0045d3c5990c5b626b9eb15f008d9481bd4cb770c4f525c8cf9eb570118255b",
+    "line": 18,
+    "record_key": "Trait ~ Enduring Heritage"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

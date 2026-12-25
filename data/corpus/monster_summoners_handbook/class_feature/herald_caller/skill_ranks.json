@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Herald Caller ~ Skill Ranks",
+    "name": "Skill Ranks",
+    "class": "Cleric",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Herald Caller ~ Skill Ranks"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cleric Class Features.HeraldCallerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=1|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=2|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=3|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=4|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=5|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=6|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=7|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=8|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=9|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=10|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=11|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=12|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=13|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=14|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=15|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=16|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=17|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=18|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=19|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Cleric;LEVEL=20|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+    "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+    "line": 28,
+    "record_key": "Herald Caller ~ Skill Ranks"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

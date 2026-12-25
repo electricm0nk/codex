@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:57Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Kelpie's Wrath ~ Keelhaul",
+    "delivery": "Extraordinary",
+    "description": "If the herald hits a creature with two or more incorporeal touch attacks in 1 round, it can perform a reposition combat maneuver as a free action without provoking an attack of opportunity. If the herald moves the target into or through a square adjacent to it (including over or under itself ), the target takes 1d6 points of slashing or bludgeoning damage (herald's choice) for every 5 feet of this movement. If this movement results in the target being underwater, the target must hold its breath or begin to drown. Alternatively, if the herald can reposition the target to the center of its space, it can attempt to force the target into its cargo hold and snap the doors shut, holding the target in place as the swallow whole ability. The herald can hold up to four Medium or smaller creatures or one Large creature with this ability.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "skull_and_shackles_ap55:monster_ability:kelpie_s_wrath_keelhaul",
+    "name": "Keelhaul",
+    "owners": [
+      "skull_and_shackles_ap55:monster:kelpie_s_wrath"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/ap55_abilities_race.lst",
+    "sha256": "e34da5dbb7effabb3a334d82a73c7e8775810bf0177088d8b6d41381fcf5ec21",
+    "line": 27,
+    "record_key": "Kelpie's Wrath ~ Keelhaul"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

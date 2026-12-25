@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Eidolon Subtype ~ Shadow",
+    "name": "Shadow Eidolon",
+    "description": "Summoned from the dreary shadowscapes of the Shadow Plane, shadow eidolons are grim, colorless mockeries of creatures that inhabit the Material Plane. Shadow eidolons resent being pulled into the unbearable brightness of the Material Plane. Despite this, shadow eidolons serve their summoners with somberness, acknowledging that shadow cannot exist without light.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Eidolon Subtype ~ Shadow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Unchained Eidolon Subtype Selection"
+      },
+      {
+        "key": "DESC",
+        "value": "Summoned from the dreary shadowscapes of the Shadow Plane, shadow eidolons are grim, colorless mockeries of creatures that inhabit the Material Plane. Shadow eidolons resent being pulled into the unbearable brightness of the Material Plane. Despite this, shadow eidolons serve their summoners with somberness, acknowledging that shadow cannot exist without light."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shadow ~ Unchained Eidolon LVL01|PREVARGTEQ:UnchainedEidolonMasterLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shadow ~ Unchained Eidolon LVL04|PREVARGTEQ:UnchainedEidolonMasterLVL,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shadow ~ Unchained Eidolon LVL08|PREVARGTEQ:UnchainedEidolonMasterLVL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shadow ~ Unchained Eidolon LVL12|PREVARGTEQ:UnchainedEidolonMasterLVL,12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shadow ~ Unchained Eidolon LVL16|PREVARGTEQ:UnchainedEidolonMasterLVL,16"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shadow ~ Unchained Eidolon LVL20|PREVARGTEQ:UnchainedEidolonMasterLVL,20"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shadow Base Form ~ Biped|PREABILITY:1,CATEGORY=Special Ability,Unchained Eidolon Type ~ Biped"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shadow Base Form ~ Quadruped|PREABILITY:1,CATEGORY=Special Ability,Unchained Eidolon Type ~ Quadruped"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shadow Base Form ~ Serpentine|PREABILITY:1,CATEGORY=Special Ability,Unchained Eidolon Type ~ Serpentine"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Pool_UnchainedEidolonForm|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EidolonBiped|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EidolonQuadruped|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EidolonSerpentine|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/support/bos_abilities_race_pu.lst",
+    "sha256": "877ef35262b2dc0ea9e1f686fda7cb633ddf4f2660ea798abac75cab0ba3ae10",
+    "line": 12,
+    "record_key": "Eidolon Subtype ~ Shadow"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

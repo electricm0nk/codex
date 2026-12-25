@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Brewkeeper ~ Brew Specialization",
+    "name": "Brew Specialization",
+    "class": "Brewkeeper",
+    "description": "A brewkeeper can apply the effects of two helpful homebrews or harmful homebrews instead of one when she takes a swift action to apply a homebrew's effect. She must still pay the full brew point cost for the homebrews she applies.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Brewkeeper ~ Brew Specialization"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Brewkeeper Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "A brewkeeper can apply the effects of two helpful homebrews or harmful homebrews instead of one when she takes a swift action to apply a homebrew's effect. She must still pay the full brew point cost for the homebrews she applies."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 34,
+    "record_key": "Brewkeeper ~ Brew Specialization"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

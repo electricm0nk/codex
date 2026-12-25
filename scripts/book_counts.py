@@ -4,6 +4,7 @@
     python3 scripts/book_counts.py --check   # exit 1 on a stale pin or a stale aggregate file
     python3 scripts/book_counts.py --write   # run the aggregate generators, then rewrite every stale pin
     python3 scripts/book_counts.py --pins-only --check|--write   # the pins alone (seconds, no cargo, no oracle)
+    python3 scripts/book_counts.py --pins-from-tests   # BY_HAND pins a test failure names, moved (scripts/pins_from_tests.py)
 
 Run it after the whole-tree generators, the converter and `rules_tables_package --write` (workflow-instruction.md
 section 5). Three parts, in this order:
@@ -104,7 +105,7 @@ BY_HAND = [
     ("cache_gen feat gap and class feature census pins", "crates/codex-ingest/src/pcgen_import/cache_gen/feat_gap.rs, crates/codex-ingest/src/pcgen_import/cache_gen/class_feature.rs",
      "cargo test --locked -p codex-ingest --lib -- pcgen_import::cache_gen::"),
     ("desktop spell and equipment catalog counts, feat categories", "apps/desktop/src-tauri/src/spell_catalog.rs, apps/desktop/src-tauri/src/equipment_catalog.rs, apps/desktop/src-tauri/src/feat_catalog.rs",
-     "cd apps/desktop/src-tauri && cargo test --locked --lib -- spell_catalog:: equipment_catalog:: feat_catalog::"),
+     "cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop -- spell_catalog:: equipment_catalog:: feat_catalog::"),
     ("market fixtures (the test writes them: its run is the switch)", "tests/fixtures/market/market-counts.json, tests/fixtures/market/market-rows.jsonl",
      "cd apps/desktop/src-tauri && cargo test --locked --test market_counts"),
     ("ui smoke spec figures", "apps/desktop/scripts/ui-smoke/spec.json", "the screen tests, apps/desktop/scripts/ui-smoke (run by the join, not here)"),
@@ -123,8 +124,8 @@ BY_HAND = [
     ("desktop slow pins: equipment served rows, per-book description pins, cross-book key collisions, offered Equipmods rows",
      "apps/desktop/src-tauri/src/equipment_catalog.rs, apps/desktop/src-tauri/src/character_hub.rs",
      "cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop -- --ignored --exact character_hub::tests::every_equipmods_row_the_picker_offers_is_recognized_by_the_attach_gate equipment_catalog::tests::converted_equipment_prose_population equipment_catalog::tests::description_coverage_is_pinned_per_book equipment_catalog::tests::keys_do_not_collide_across_books_and_crbs_own_duplicates_are_pinned equipment_catalog::tests::catalog_spans_every_ingested_book_with_their_real_counts equipment_catalog::tests::filter_equipment_catalog_matches_category_exactly_across_every_book character_hub::tests::every_offered_modifier_row_charges_the_price_the_picker_displayed"),
-    ("a book with a class record joins CLASS_FAMILY_BOOKS in both copies (else its classes have no chassis and every"
-     " level-up prestige option is blocked); then the class census, chassis, roster and class catalog pins",
+    ("a book with a class record gets its CLASS_FAMILY_BOOKS row from book_registry.py --join (one list, the desktop"
+     " imports it); then the class census, chassis, roster and class catalog pins",
      "src/rules_core/pilot_compute/generic_class_chassis.rs, apps/desktop/src-tauri/src/class_catalog_generic.rs, src/rules_core/class_census.rs, src/rules_core/pilot_compute/class_shared_core.rs, apps/desktop/src-tauri/src/pf1_adapter.rs, apps/desktop/src-tauri/src/class_catalog.rs, apps/desktop/src-tauri/src/character_hub.rs",
      "cargo test --locked -p codex --lib -- --include-ignored rules_core::class_census:: rules_core::pilot_compute::generic_class_chassis:: rules_core::pilot_compute::class_shared_core:: rules_core::pilot_compute::multiclass_fold:: ; "
      "cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop -- --include-ignored class_catalog pf1_adapter::tests::compose_character_input_seeds_every_census_class_exactly_as_class_seeds_does character_hub::tests::level_up_options_name_the_engines_mix_refusal_before_accept character_hub::tests::all_generic_classes_reach_a_real_chassis_at_character_creation_altitude"),
@@ -275,8 +276,13 @@ def main() -> int:
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--write", action="store_true")
+    mode.add_argument("--pins-from-tests", action="store_true",
+                      help="run the BY_HAND tests and move each pin their failure names (scripts/pins_from_tests.py)")
     ap.add_argument("--pins-only", action="store_true", help="skip STEPS (the generators); pins only")
     args = ap.parse_args()
+    if args.pins_from_tests:
+        import pins_from_tests
+        return pins_from_tests.main([])
 
     failed = 0 if args.pins_only else run_steps("write" if args.write else "check")
     found = write(REPO) if args.write else stale(REPO)

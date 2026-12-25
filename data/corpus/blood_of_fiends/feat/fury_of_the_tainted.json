@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Fury of the Tainted",
+    "category": "Combat",
+    "name": "Fury of the Tainted",
+    "description": "The unstoppable anger you feel toward do-gooders and self-proclaimed saints makes you a force to be reckoned with. While raging, you gain a +4 competence bonus on saving throws made against spells and effects with the good descriptor.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Rage",
+      "PRERACE:1,Tiefling%,RACESUBTYPE=Tiefling",
+      "PRESTAT:1,CHA=13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_feats.lst",
+    "sha256": "a7901fb330fba1c5eafff5f166b5bec676885066b29375df8c6ab974534cd231",
+    "line": 18,
+    "record_key": "Fury of the Tainted"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

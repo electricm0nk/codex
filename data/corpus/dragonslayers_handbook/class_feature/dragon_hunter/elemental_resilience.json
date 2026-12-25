@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dragon Hunter ~ Elemental Resilience",
+    "name": "Elemental Resilience",
+    "class": "Ranger",
+    "description": "A dragon hunter gains energy resistance 30 against a single energy type for 1 hour. The energy types he may choose are acid, cold, electricity, and fire. He may use this ability once per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Hunter ~ Elemental Resilience"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragon Hunter Class Feature.Ranger Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A dragon hunter gains energy resistance 30 against a single energy type for 1 hour. The energy types he may choose are acid, cold, electricity, and fire. He may use this ability once per day."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_abilities_class.lst",
+    "sha256": "4b5cd150429a76968d453ae2cc570c187ea47f5b00c33b26f2af530f791eaf07",
+    "line": 38,
+    "record_key": "Dragon Hunter ~ Elemental Resilience"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

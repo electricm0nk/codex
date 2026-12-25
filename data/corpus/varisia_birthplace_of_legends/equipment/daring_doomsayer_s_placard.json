@@ -1,0 +1,39 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": null,
+    "description": null,
+    "key": "Daring Doomsayer's Placard",
+    "name": "Daring Doomsayer's Placard",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Wood"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 32,
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_equip_arms_armor.lst",
+    "record_key": "Daring Doomsayer's Placard",
+    "sha256": "04013f18b2d96da8ddf48eca44fdc4d5cf3b138af4b081f1b72483dfaee7b227"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

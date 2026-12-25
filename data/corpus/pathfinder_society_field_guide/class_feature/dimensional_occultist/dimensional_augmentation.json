@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-22T23:41:03Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dimensional Occultist ~ Dimensional Augmentation",
     "name": "Dimensional Augmentation",
-    "class": "Dimensional Occultist",
+    "class": "Witch",
     "description": "At 2nd level, a dimensional occultist can augment her spells by incorporating complex mathematical equations and formulae into the casting, typically by inscribing these equations with chalk or charcoal onto a solid surface (although scribing them on paper or into wet sand works fine as well). Augmenting a spell in this way adds both a somatic component (the actual scribing of the equations) and a material component (the writing stylus and ink, chalk, charcoal, or other medium) to the spell, and increases its casting time to a number of rounds equal to the spell's level (if the spell's casting time is already 1 minute or more, the casting time is not altered). As a result, using dimensional augmentation to cast a spell isn't a good option in the heat of combat. Augmenting a spell in this manner increases its effective caster level by +1. A dimensional occultist can augment her spells in this manner once per day at 2nd level, plus one additional time per day for every even-numbered witch level she gains. This ability replaces the witch's hex gained at 2nd level.",
     "raw_tokens": [
       {

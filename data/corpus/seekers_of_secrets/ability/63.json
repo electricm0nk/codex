@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:02Z",
+  "data": {
+    "key": "Slotted Ioun Stone Resonant Power ~ 63",
+    "name": "63",
+    "description": "SR equal to bearer's Hit Dice -5.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slotted Ioun Stone Resonant Power ~ 63"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Slotted Ioun Stone Resonant Power.SpecialQuality.Dynamic"
+      },
+      {
+        "key": "DESC",
+        "value": "SR equal to bearer's Hit Dice -5."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "SR",
+        "value": "TL-5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities.lst",
+    "sha256": "21338f2b486b931ebd0dedb895a673792152feac04ccf000a6d5ed3d9e4178d1",
+    "line": 377,
+    "record_key": "Slotted Ioun Stone Resonant Power ~ 63"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "derived:sr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

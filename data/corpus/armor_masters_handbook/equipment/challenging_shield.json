@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 20.0,
+    "description": null,
+    "key": "Challenging Shield",
+    "name": "Challenging Shield",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +1 ~ Shield.Special Ability ~ Enhancement Cost|4000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "SPROP",
+        "value": "By spending one use of the challenge class feature as an immediate action, the wearer can apply her Charisma bonus to her shield bonus to AC against a target of her challenge for 1 minute."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 37,
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_equip_arms_armor.lst",
+    "record_key": "Challenging Shield",
+    "sha256": "a4941ffa8b769fd874f8f6794852784ea684e867126e5b62496632a220a710f4"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

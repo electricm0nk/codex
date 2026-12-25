@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:17:07Z",
+  "data": {
+    "key": "Trait ~ Hex-Proof",
+    "name": "Hex-Proof",
+    "description": "You’ve dealt too often with cruel fey magic, and so gain a +2 bonus on Will saves against hexes and fey creatures’ spells and spell-like abilities.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Hex-Proof"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.MagicTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.MagicTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Hex-Proof]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "You’ve dealt too often with cruel fey magic, and so gain a +2 bonus on Will saves against hexes and fey creatures’ spells and spell-like abilities."
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 on Will Saves vs. hexes and  fey creatures’ spells and spell-like abilities."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities.lst",
+    "sha256": "0c2aa8b3ccd8a49ec6b4df25ecf26faf808bc4f9be9fe86bcc8a33b587e08f5e",
+    "line": 10,
+    "record_key": "Trait ~ Hex-Proof"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

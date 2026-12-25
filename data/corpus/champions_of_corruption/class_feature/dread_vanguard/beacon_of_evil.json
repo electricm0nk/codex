@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dread Vanguard ~ Beacon of Evil",
+    "name": "Beacon of Evil",
+    "class": "Antipaladin",
+    "description": "A dread vanguard unleashes the powers of his vile masters to strengthen both himself and his allies. He can use his touch of corruption ability to manifest the darkness in his soul as an area of flickering shadows with a 30-foot radius centered on him. This area provides bonuses to the dread vanguard and his allies based on his level. This ability replaces the dread vanguard's ability to cast spells",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dread Vanguard ~ Beacon of Evil"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.AntipaladinClassFeatures.SpecialQuality.Supernatural.PaladinSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "A dread vanguard unleashes the powers of his vile masters to strengthen both himself and his allies. He can use his touch of corruption ability to manifest the darkness in his soul as an area of flickering shadows with a 30-foot radius centered on him. This area provides bonuses to the dread vanguard and his allies based on his level. This ability replaces the dread vanguard's ability to cast spells"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+    "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+    "line": 13,
+    "record_key": "Dread Vanguard ~ Beacon of Evil"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

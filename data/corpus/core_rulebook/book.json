@@ -124,6 +124,27 @@
         "file": "cr_abilities_class.lst"
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 11,
+        "code": "CRB",
+        "label": "Core Rulebook"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 11,
+        "code": "CRB",
+        "comment": [
+          "        // Core Rulebook — the book's SIXTH family, beside",
+          "        // the classes, races, spells, equipment and race traits already landed.",
+          "        // `CRB` is not a new code invented here: `race_catalog`, `spell_catalog`",
+          "        // and `equipment_catalog` each already declare `const BOOK_CRB: &str =",
+          "        // \"CRB\"`, so this row makes the companion catalog agree with the three",
+          "        // catalogs a player already reads rather than adding a fourth spelling."
+        ]
+      }
+    ],
     "equipment_gap_chain": [
       {
         "at": 0

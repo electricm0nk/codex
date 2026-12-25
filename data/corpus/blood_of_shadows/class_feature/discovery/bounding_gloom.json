@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Discovery ~ Bounding Gloom",
+    "name": "Bounding Gloom",
+    "class": "Alchemist",
+    "description": "The alchemist gains the ability to travel between shadows as if by means of a dimension door spell. The limitation is that the alchemist's beginning and ending locations must be areas of dim light or darker, or within the radius of an umbral gloom that is lowering the light level. The alchemist can travel up to a total of %1 feet each day in this way. This distance must be used in 10-foot increments.|2^(MAX(1,(AlchemistDiscoveryLVL-10))*100",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Bounding Gloom"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialAttack.AlchemistDiscovery"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Gloom Chymist ~ Gloom"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DiscoveryQualifyLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "The alchemist gains the ability to travel between shadows as if by means of a dimension door spell. The limitation is that the alchemist's beginning and ending locations must be areas of dim light or darker, or within the radius of an umbral gloom that is lowering the light level. The alchemist can travel up to a total of %1 feet each day in this way. This distance must be used in 10-foot increments.|2^(MAX(1,(AlchemistDiscoveryLVL-10))*100"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 12,
+    "record_key": "Discovery ~ Bounding Gloom"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

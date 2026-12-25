@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Rogue Smuggler ~ Distraction",
+    "name": "Distraction",
+    "class": "Rogue",
+    "description": "You can use patter and body language to deflect searchers from hidden items. You may make a Bluff check opposed by a searcher's Perception check when a searcher looks for items you have concealed. If the your Bluff check succeeds, the searcher must make a second Perception check and take the lower of the two rolls.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rogue Smuggler ~ Distraction"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.RogueEvasion"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use patter and body language to deflect searchers from hidden items. You may make a Bluff check opposed by a searcher's Perception check when a searcher looks for items you have concealed. If the your Bluff check succeeds, the searcher must make a second Perception check and take the lower of the two rolls."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+    "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+    "line": 71,
+    "record_key": "Rogue Smuggler ~ Distraction"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Shaman Archetype ~ Grasping Vine",
+    "name": "Grasping Vine",
+    "class": "Shaman Archetype",
+    "description": "Grasping vine shamans are typically adherents of one of several scattered sects dedicated to the Green Mother. They revere plant life in all its forms, with a special fondness for poisonous or carnivorous plants. Unlike most shamans, a grasping vine is guided by a plantlike creature rather than a spirit animal.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shaman Archetype ~ Grasping Vine"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.ShamanArchetype"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "Grasping vine shamans are typically adherents of one of several scattered sects dedicated to the Green Mother. They revere plant life in all its forms, with a special fondness for poisonous or carnivorous plants. Unlike most shamans, a grasping vine is guided by a plantlike creature rather than a spirit animal."
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Shaman=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Shaman Archetype ~ Grasping Vine],[!PREFACT:1,ABILITIES,Shaman_Archetype_SpiritAnimal=True,Shaman_Archetype_SpiritMagic=True,Shaman_Archetype_Hex2=True,Shaman_Archetype_Hex8=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Grasping Vine ~ Plant Spirit|PRECLASS:1,Shaman=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Grasping Vine ~ Verdant Magic|PRECLASS:1,Shaman=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Grasping Vine ~ Greentongue|PRECLASS:1,Shaman=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Grasping Vine ~ Flower's Form|PRECLASS:1,Shaman=8"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_Archetype_SpiritAnimal|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_Archetype_SpiritMagic|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_Archetype_Hex2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_Archetype_Hex8|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_CF_Hex2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_CF_Hex8|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 220,
+    "record_key": "Shaman Archetype ~ Grasping Vine"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

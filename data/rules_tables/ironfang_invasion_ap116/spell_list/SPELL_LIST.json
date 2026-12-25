@@ -1,0 +1,27 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "ironfang_invasion_ap116/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "ironfang_invasion_ap116",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Spectral Scout",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 3,
+      "description": "You summon a spectral creature in the shape of the Tiny or smaller animal of your choice, which always appears in your square. The creature emits a faint glow of a color you choose at the time of the spell's casting, providing the illumination of a candle. It has the same statistics as the creature after which it is modeled (including ability scores, Armor Class, feats, senses, skills, and speed), but is incorporeal and has only 1 hit point. A spectral scout cannot attack, but can otherwise follow any basic instructions that could be given to a pet or animal companion of similar intelligence but without the need to make Handle Animal skill checks. A spectral scout can communicate verbally with the caster but can't be understood by others. A spectral scout can relay information it has directly witnessed with perfect clarity, including sights, sounds, and smells, but it cannot further interpret that information. For example, a spectral scout can report on how many individuals it sees, the direction they are going, and what equipment they carry; it can't tell the caster whether the people were friend or foe, or their objective."
+    },
+    {
+      "key": "Sylvan Hideaway",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 3,
+      "description": "When this spell is cast on a natural, unworked surface, it creates an extradimensional underground space large enough to comfortably hold two creatures of any size per caster level (maximum 12, currently (CASTERLEVEL*2)). The room is sealed by a 5-foot-square camouflaged trap door that can be locked from within. (This trap door has hardness 10 and (CASTERLEVEL*20) hit points; the Perception DC to see the hidden trap door equals (13+WIS).) The door and room are made of the same material of the material component used to cast the spell. You can choose the shape and configuration of the room when you create it; however, any furnishings (tables, beds, etc.) in the room are made of the same material as the room and cannot be moved once created. When the spell ends, anything inside the space is ejected to the surface in the nearest available square."
+    }
+  ]
+}

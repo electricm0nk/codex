@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Favored Yokai (Dragon)",
+    "name": "Favored Yokai (Dragon)",
+    "class": null,
+    "description": "Whenever you see a dragon that is disguised or has not made its otherworldly essence known, you gain an automatic check to identify the creature as such. To make this check, you roll 1d20+%1 (DC 10 + 1/2 the yokai's Hit Dice + the yokai's Cha modifier). A successful check means that you recognize the creature's ties to the spiritual world. Regardless of whether the check is successful, you gain a +%2 bonus on weapon attack and damage rolls against dragons.|FavoredYokaiIdentifyBonus|FavoredDragon",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FavoredYokai.SpecialAttack.Extraordinary.AttackOption"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FavoredDragon|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you see a dragon that is disguised or has not made its otherworldly essence known, you gain an automatic check to identify the creature as such. To make this check, you roll 1d20+%1 (DC 10 + 1/2 the yokai's Hit Dice + the yokai's Cha modifier). A successful check means that you recognize the creature's ties to the spiritual world. Regardless of whether the check is successful, you gain a +%2 bonus on weapon attack and damage rolls against dragons.|FavoredYokaiIdentifyBonus|FavoredDragon"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredDragon|FavoredBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|+%1|FavoredDragon"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 42,
+    "record_key": "Favored Yokai (Dragon)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

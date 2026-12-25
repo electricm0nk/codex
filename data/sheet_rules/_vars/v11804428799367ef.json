@@ -1,0 +1,1 @@
+{"var":"v11804428799367ef","label":"Dragon Herald Patron Electricity","declared_by":[],"contributions":[{"rule_id":"kobolds_of_golarion:class_feature:dragon_herald_patron_blue","expr":{"Const":1},"when":"Always"},{"rule_id":"kobolds_of_golarion:class_feature:dragon_herald_patron_bronze","expr":{"Const":1},"when":"Always"}],"provenance":{}}

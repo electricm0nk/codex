@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dragon Mystery ~ Dragon Senses ~ Level 1",
+    "name": "Dragon Senses Level 1",
+    "class": "Oracle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Mystery ~ Dragon Senses ~ Level 1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Dragon Mystery ~ Dragon Senses ~ Darkvision|PREVISION:1,Low-Light Vision=ANY"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Dragon Mystery ~ Dragon Senses ~ Low Light|PREMULT:2,[PREVISION:1,Darkvision=ANY],[!PREVISION:1,Low-Light Vision=ANY]"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Oracle Dragon Mystery Dragon Senses I|1|!PREVISION:2,Low-Light Vision=ANY,Darkvision=ANY"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 193,
+    "record_key": "Dragon Mystery ~ Dragon Senses ~ Level 1"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

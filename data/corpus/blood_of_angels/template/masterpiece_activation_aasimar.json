@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:35:17Z",
+  "data": {
+    "key": "Masterpiece Activation Aasimar",
+    "name": "Masterpiece Activation Aasimar",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Pallavi of Nirvanas Blossoming|PREMULT:1,[PRESPELL:1,Masterpiece (Pallavi of Nirvana's Blossoming)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Pallavi of Nirvana's Blossoming)]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Rondeau of Heavenly Order|PREMULT:1,[PRESPELL:1,Masterpiece (Rondeau of Heavenly Order)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Rondeau of Heavenly Order)]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Symphony of the Elysian Heart|PREMULT:1,[PRESPELL:1,Masterpiece (Symphony of the Elysian Heart)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Symphony of the Elysian Heart)]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_templates.lst",
+    "sha256": "c0cc03ca9ce98ff60d17701a9932c1bce6f85e8626a5a65f0801b4ae66209f2c",
+    "line": 7,
+    "record_key": "Masterpiece Activation Aasimar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

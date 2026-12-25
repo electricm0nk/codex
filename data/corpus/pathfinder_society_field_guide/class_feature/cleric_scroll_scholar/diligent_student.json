@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-22T23:41:03Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Cleric Scroll Scholar ~ Diligent Student",
     "name": "Diligent Student",
-    "class": "Cleric Scroll Scholar",
+    "class": "Cleric",
     "description": "At 1st level, a scroll scholar chooses one Knowledge skill. This becomes a class skill if it is not already one. The scroll scholar adds half her class level to all Knowledge checks of this type (minimum 1). At 5th level and every five levels thereafter, a scroll scholar chooses 1 additional Knowledge skill to receive this bonus. For clerics, this ability replaces one of the 1st-level granted powers from her domains-the character gets to choose which of her two 1st-level granted powers it replaces. For wizards, this ability replaces diviner's fortune (if a diviner) or hand of the apprentice (if a universalist).",
     "raw_tokens": [
       {

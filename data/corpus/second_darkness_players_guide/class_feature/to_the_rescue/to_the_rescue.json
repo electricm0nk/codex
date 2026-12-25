@@ -1,0 +1,45 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "To the Rescue",
+    "name": "To the Rescue",
+    "class": null,
+    "description": "The sight of a liberator staging a daring rescue proves inspirational to his allies ~ %1 rounds|CHA+3",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The sight of a liberator staging a daring rescue proves inspirational to his allies ~ %1 rounds|CHA+3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_abilities_class.lst",
+    "sha256": "8a1d140b3ff4221dc9fc7413c2ea6580bcbc19f988226f9a701fe3903bc12fcc",
+    "line": 8,
+    "record_key": "To the Rescue"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

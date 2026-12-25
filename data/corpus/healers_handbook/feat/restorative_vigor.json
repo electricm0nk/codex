@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Restorative Vigor",
+    "category": "Combat",
+    "name": "Restorative Vigor",
+    "description": "You can recover from additional kinds of damage using your vigor. Your vigor pool gains 1 vigor point. Whenever you spend vigor points, you can recover from 1d3 points of ability score damage from one physical ability score (Strength, Dexterity, or Constitution) instead of regaining 1d6 hit points. You can choose separately for each vigor point spent. For example, if you spend 2 vigor points, you could regain 2d6 hit points; recover 2d3 points of ability damage from up to two physical ability scores total; or regain 1d6 hit points and recover from 1d3 points of ability damage from one physical ability score.",
+    "prerequisites": [
+      "PREVARGTEQ:PreStatScore_CON,15",
+      "PREABILITY:1,CATEGORY=FEAT,Combat Vigor",
+      "PRELEVEL:MIN=8",
+      "PRETEXT:Con 15, Combat Vigor, character level 8th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_feats.lst",
+    "sha256": "d3fed3da033503d90e2afb6e1e732c322107a28df606678ef852e1229148b934",
+    "line": 27,
+    "record_key": "Restorative Vigor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

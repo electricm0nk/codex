@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Field Agent Wayfinder Upgrade ~ Shielding",
+    "name": "Shielding",
+    "class": "Field Agent Wayfinder Upgrade",
+    "description": "Once per day, the Pathfinder field agent can activate her wayfinder to gain a +%1 deflection bonus to AC for %2 minutes.|WayfinderShieldBonus|PathfinderFieldAgentLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Field Agent Wayfinder Upgrade ~ Shielding"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Field Agent Wayfinder Upgrade.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WayfinderShieldBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, the Pathfinder field agent can activate her wayfinder to gain a +%1 deflection bonus to AC for %2 minutes.|WayfinderShieldBonus|PathfinderFieldAgentLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WayfinderShieldBonus|2+floor(PathfinderFieldAgentLVL/5)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities_class.lst",
+    "sha256": "d3370606e8a9daa497193f55bcee0dad143c7dd46881e086a1c9bed99c155251",
+    "line": 38,
+    "record_key": "Field Agent Wayfinder Upgrade ~ Shielding"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

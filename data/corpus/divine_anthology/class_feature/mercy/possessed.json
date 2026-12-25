@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Mercy ~ Possessed",
+    "name": "Possessed",
+    "class": "Paladin",
+    "description": "If the subject is affected by dominate person, possessed, or otherwise magically controlled by an evil outsider, this mercy grants the victim a new saving throw against the effect to end the effect at once.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mercy ~ Possessed"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Mercy (Possessed)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PaladinClassFeatures.SpecialQuality.Supernatural.Mercy.LayOnHands"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Archetype,Paladin Archetype ~ Oath of the Mendevian Crusade"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MercyLVL,12"
+      },
+      {
+        "key": "DESC",
+        "value": "If the subject is affected by dominate person, possessed, or otherwise magically controlled by an evil outsider, this mercy grants the victim a new saving throw against the effect to end the effect at once."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities_class.lst",
+    "sha256": "36f4c7dd53c5704a832b2aaf3356908e42c6928febc7370ca5deab5b877696d2",
+    "line": 108,
+    "record_key": "Mercy ~ Possessed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

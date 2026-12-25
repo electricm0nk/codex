@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Vigilante Talent ~ Magical Familiarity",
+    "name": "Magical Familiarity",
+    "class": "Vigilante Talent",
+    "description": "The vigilante taps into a past life's arcane secrets. He selects a 0-level spell from the sorcerer/wizard spell list. The vigilante can cast the chosen spell three times per day as a spell-like ability, using his vigilante level as his caster level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vigilante Talent ~ Magical Familiarity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vigilante Talent.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=10"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Vigilante Talent ~ Magical Familiarity"
+      },
+      {
+        "key": "DESC",
+        "value": "The vigilante taps into a past life's arcane secrets. He selects a 0-level spell from the sorcerer/wizard spell list. The vigilante can cast the chosen spell three times per day as a spell-like ability, using his vigilante level as his caster level."
+      },
+      {
+        "key": "DESC",
+        "value": " At 6th level, he chooses a second 0-level spell that he can also use three times per day as a spell-like ability.|PREVARGTEQ:VigilanteLvl,6"
+      },
+      {
+        "key": "DESC",
+        "value": " At 12th level, in addition to these 0-level spells, he chooses a 1st-level spell that he can cast once per day as a spell-like ability.|PREVARGTEQ:VigilanteLvl,12"
+      },
+      {
+        "key": "DESC",
+        "value": " At 18th level, he can cast his 1st-level spell three times per day and his 0-level spells at will.|PREVARGTEQ:VigilanteLvl,18"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 183,
+    "record_key": "Vigilante Talent ~ Magical Familiarity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

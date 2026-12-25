@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Basic Harmony",
+    "category": "Teamwork",
+    "name": "Basic Harmony",
+    "description": "Your performance interweaves with and enriches your ally's skills. You can attempt a DC 10 Perform check to aid the Perform check of an ally who also has this feat. If you succeed, your ally gains a +1 bonus for each 5 points of your check result; a check result of 10 grants a +2 bonus, a result of 15 grants a +3 bonus, and so on. If you fail, the discord applies a -5 penalty on your ally's check. Normal: Aid another checks grant a +2 bonus.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Bardic Performance,TYPE.BardicPerformance"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_feats.lst",
+    "sha256": "0a70e255e0294e262c62504b01d94f965b789837a46a11dffd6ce72584f0c9a1",
+    "line": 7,
+    "record_key": "Basic Harmony"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

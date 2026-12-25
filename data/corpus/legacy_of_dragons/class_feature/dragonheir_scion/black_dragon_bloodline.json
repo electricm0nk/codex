@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dragonheir Scion ~ Black Dragon Bloodline",
+    "name": "Black Dragon Bloodline",
+    "class": "Dragonheir Scion",
+    "description": "The blood of black dragons runs through you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragonheir Scion ~ Black Dragon Bloodline"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DragonheirScionBloodlineChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "The blood of black dragons runs through you."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonheirScion_Acid|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 260,
+    "record_key": "Dragonheir Scion ~ Black Dragon Bloodline"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

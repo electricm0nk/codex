@@ -1,0 +1,1 @@
+{"var":"vf9fac26bb0e1139b","label":"Scar Seeker LVL","declared_by":["paths_of_the_righteous:class:scar_seeker"],"contributions":[{"rule_id":"paths_of_the_righteous:class:scar_seeker","expr":{"ClassLevel":"scar_seeker"},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:54Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Mind-Warping Gaze",
+    "delivery": "Supernatural",
+    "description": "A mothman's gaze fascinates all creatures within 30 feet (Will DC %1 negates).",
+    "description_variables": [
+      "MindWarpingGazeDC"
+    ],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap16:monster_ability:mind_warping_gaze",
+    "name": "Mind-Warping Gaze",
+    "owners": [
+      "second_darkness_ap16:monster:mothman"
+    ],
+    "rename": null,
+    "source_page": "p.88",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_abilities_race.lst",
+    "sha256": "cbedb465a8709cf79dc233dc1dbee40188caf316bdfa9052e4be350c06518497",
+    "line": 41,
+    "record_key": "Mind-Warping Gaze"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "people_of_the_sands/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "people_of_the_sands",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Inner Focus",
+      "name_pi_line": null,
+      "school": "Illusion",
+      "level": 1,
+      "description": "For the duration of this spell, you may ignore any divine focus components of your spells, allowing you to cast such spells without holding or revealing your holy or unholy symbol."
+    },
+    {
+      "key": "Storm of Blades",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 2,
+      "description": "You create floating swords of the type used as the material component for this spell (such as a rapier or scimitar) and magically propel them at your target. You can create %1 swords. You must have line of effect between you and the target, and the target must be within the spell's range. You make a ranged attack roll for each sword (with no penalties for range increments or using melee weapons as ranged weapons); each attack has the same threat range and critical modifier and deals the same damage as a standard sword of the type expended. Swords created by this spell disappear after striking (or missing) their targets."
+    },
+    {
+      "key": "Summon Genie",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 4,
+      "description": "This spell functions like a summon monster spell, except you can summon one djinni or 1d3 jann."
+    },
+    {
+      "key": "Summon Genie (Greater)",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 5,
+      "description": "This spell functions like a summon monster spell, except you can summon one shaitan, 1d3 djinn, or 1d4+1 jann."
+    },
+    {
+      "key": "Summon Genie (Lesser)",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 3,
+      "description": "This spell functions like a summon monster spell, except you can summon one janni."
+    },
+    {
+      "key": "Summon Monster V (elementals only)",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": null,
+      "description": "This spell functions like summon monster V, except that you can summon one elemental from the 5th-level list, 1d3 elementals of the same kind from the 4th-level list, or 1d4+1 elementals of the same kind from a lower-level list."
+    }
+  ]
+}

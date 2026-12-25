@@ -5,65 +5,49 @@
   "kinds": {
     "equipment": {
       "excluded": {},
+      "files": [
+        "dw_equip.lst"
+      ],
       "held": 3,
       "pcgen": 3
     },
     "language": {
       "excluded": {},
+      "files": [
+        "dw_languages.lst"
+      ],
       "held": 2,
       "pcgen": 2
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "distant_worlds:monster:aballonian",
-          "distant_worlds:monster:brethedan",
-          "distant_worlds:monster:contemplative_of_ashok",
-          "distant_worlds:monster:dragonkin",
-          "distant_worlds:monster:oma",
-          "distant_worlds:monster:shobad"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "dw_races.lst"
+      ],
+      "held": 6,
       "pcgen": 6
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "distant_worlds:monster_ability:aballonian_rebuild",
-          "distant_worlds:monster_ability:aballonian_shortwave",
-          "distant_worlds:monster_ability:aballonian_spark",
-          "distant_worlds:monster_ability:aballonian_sunlight_dependency",
-          "distant_worlds:monster_ability:brethedan_adaptation",
-          "distant_worlds:monster_ability:brethedan_combine",
-          "distant_worlds:monster_ability:brethedan_constrict",
-          "distant_worlds:monster_ability:brethedan_engulf",
-          "distant_worlds:monster_ability:contemplative_of_ashok_spell_like_abilities",
-          "distant_worlds:monster_ability:dragonkin_breath_weapon",
-          "distant_worlds:monster_ability:dragonkin_rider_bond",
-          "distant_worlds:monster_ability:oma_capsize",
-          "distant_worlds:monster_ability:oma_carrier",
-          "distant_worlds:monster_ability:oma_starflight"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "dw_abilities_race.lst"
+      ],
+      "held": 14,
       "pcgen": 14
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "distant_worlds:spell:planetary_adaptation",
-          "distant_worlds:spell:planetary_adaptation_mass"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "dw_spells.lst"
+      ],
+      "held": 2,
       "pcgen": 2
     }
   },
   "license": {
     "copyright_lines": 8,
     "isogl": true,
-    "records_processed": 5,
+    "records_processed": 27,
     "records_redacted": 1,
     "third_party_copyright_lines": [
       3,
@@ -89,6 +73,12 @@
       {
         "at": 53,
         "date": "2014-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 126,
+        "module": "distant_worlds"
       }
     ],
     "equipment_catalog_book": [
@@ -127,25 +117,110 @@
       {
         "at": 44
       }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 81
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 81
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 32
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 32
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 56,
+        "monster_name": "Distant Worlds"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 56,
+        "code": "DW",
+        "label": "Distant Worlds"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 56,
+        "code": "DW"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 117,
+        "code": "DW"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 81,
+        "code": "DW"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 81,
+        "code": "DW"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 111,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Pathfinder Campaign Setting: Distant Worlds",
+        "lst_rel": "pathfinder/paizo/campaign_setting/distant_worlds/dw_spells.lst",
+        "spell_id": "distant_worlds",
+        "table_id": "distant_worlds/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 81,
+        "spell_id": "distant_worlds"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 81,
+        "spell_file": "dw_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 81
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 81
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 81,
+        "code": "DW"
+      }
     ]
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id distant_worlds --pcgen-path pathfinder/paizo/campaign_setting/distant_worlds (after the join's generators), then check",
-      "what": "monster: 6 unit(s) not made in the lane",
-      "where": "data/corpus/distant_worlds/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id distant_worlds --pcgen-path pathfinder/paizo/campaign_setting/distant_worlds (after the join's generators), then check",
-      "what": "monster_ability: 14 unit(s) not made in the lane",
-      "where": "data/corpus/distant_worlds/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id distant_worlds --pcgen-path pathfinder/paizo/campaign_setting/distant_worlds (after the join's generators), then check",
-      "what": "spell: 2 unit(s) not made in the lane",
-      "where": "data/corpus/distant_worlds/spell/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/distant_worlds\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

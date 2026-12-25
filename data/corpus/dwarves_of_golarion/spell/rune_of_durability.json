@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Rune of Durability",
+    "school": "Transmutation",
+    "level": 3,
+    "description": "You inscribe an angular rune upon the surface of a weapon, increasing its hit points."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dwarves_of_golarion/dog_spells.lst",
+    "sha256": "2fe78118943e8e29351cb8dbfa291915b8b69305468ff2dfadae2d65db943e29",
+    "line": 47,
+    "record_key": "Rune of Durability"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

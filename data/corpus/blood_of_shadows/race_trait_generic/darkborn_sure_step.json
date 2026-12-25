@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Darkborn ~ Sure Step",
+    "name": "Sure Step",
+    "description": "Adventurers can spend their whole careers in the alleys and sewers of large cities or the tunnels of the Darklands. Characters with this trait suffer no movement penalties when blinded or moving in darkness.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Darkborn ~ Sure Step"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Elf Racial Trait.Drow Racial Trait.SpecialQuality.Special Quality.BuilderMovementTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Darkborn ~ Sure Step],[PREMULT:1,[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfElf=true],[!PREFACT:1,ABILITIES,HalfElf_ReplaceKeenSenses=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsDrow=true],[!PREFACT:1,ABILITIES,Drow_ReplaceKeenSenses=True]]]"
+      },
+      {
+        "key": "DESC",
+        "value": "Adventurers can spend their whole careers in the alleys and sewers of large cities or the tunnels of the Darklands. Characters with this trait suffer no movement penalties when blinded or moving in darkness."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Drow and half-elves can take this trait in place of keen senses.|!PREABILITY:1,CATEGORY=Special Ability,Darkborn ~ Sure Step"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Racial Points|2"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceKeenSenses|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Drow_ReplaceKeenSenses|True"
+      },
+      {
+        "key": "INFO",
+        "value": "Racial Points|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 24,
+    "record_key": "Darkborn ~ Sure Step"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:24Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_21)",
+    "name": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_21)",
+    "description": "You've lived your whole life in the shadow of your older sister Ameiko, who seems to have the adventure-filled lifestyle you've always wanted for yourself. While your sister always took care of you, she never supported your desire to become an adventurer - Ameiko never explained why, only saying, \"Adventuring can cause a lot of pain just as easily as it can bring success and riches.\" As a younger sibling to one of Sandpoint's more influential citizens, you share some of her innate talent and skill at adventuring. Your ferocious independence and self-confidence give you a +1 trait bonus on Will saving throws. In addition, you gain a +1 trait bonus on all attack rolls against foes that threaten your older sister.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait.Ameiko"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You've lived your whole life in the shadow of your older sister Ameiko, who seems to have the adventure-filled lifestyle you've always wanted for yourself. While your sister always took care of you, she never supported your desire to become an adventurer - Ameiko never explained why, only saying, \"Adventuring can cause a lot of pain just as easily as it can bring success and riches.\" As a younger sibling to one of Sandpoint's more influential citizens, you share some of her innate talent and skill at adventuring. Your ferocious independence and self-confidence give you a +1 trait bonus on Will saving throws. In addition, you gain a +1 trait bonus on all attack rolls against foes that threaten your older sister."
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Will|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/jade_regent/players_guide/jrpg_abilities.lst",
+    "sha256": "ab4204ef0ddc866956687f5148ce058106976076f6dcd5f937bd60e37205923c",
+    "line": 21,
+    "record_key": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_21)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "jade_regent_players_guide:jrpg_abilities.lst:21"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Greensight",
+    "school": "Transmutation",
+    "level": 2,
+    "description": "Upon casting this spell, the recipient is empowered to see up to 60 feet through thick plant matter as though it were transparent. Leaves, vines, and greenery - even moss, lichen, and slime - offer no concealment to the recipient's sight, though her vision still can be blocked by solid wood, as if from trees or wooden structures. Undergrowth does not grant concealment to a creature against a recipient of the effects of greensight. [Material Component] a leaf"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_spells.lst",
+    "sha256": "cf0dbf96a9217212613ee8170d4c42e7809073cac5c071750144c8d6a2396d07",
+    "line": 6,
+    "record_key": "Greensight"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

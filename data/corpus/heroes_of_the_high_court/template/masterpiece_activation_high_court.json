@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:42:50Z",
+  "data": {
+    "key": "Masterpiece Activation High Court",
+    "name": "Masterpiece Activation High Court",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Anthem of Pageantry|PREMULT:1,[PRESPELL:1,Masterpiece (Anthem of Pageantry)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Anthem of Pageantry)]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Melody of Surrender|PREMULT:1,[PRESPELL:1,Masterpiece (Melody of Surrender)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Melody of Surrender)]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Wise King's Saga|PREMULT:1,[PRESPELL:1,Masterpiece (Wise King's Saga)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Wise King's Saga)]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_templates.lst",
+    "sha256": "d7828167392ce90c89a1669094a77c8d05c2e9c8d284f20713c78030d6489029",
+    "line": 3,
+    "record_key": "Masterpiece Activation High Court"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

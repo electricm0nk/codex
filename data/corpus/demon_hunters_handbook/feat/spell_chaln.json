@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Spell Chaln",
+    "category": "Teamwork",
+    "name": "Spell Chaln",
+    "description": "You help your allies bypass your foes' magical defenses. Whenever you make a successful caster level check to overcome a target's spell resistance, the next ally who also has this feat that attempts to overcome the same target's spell resistance can roll twice when attempting his own caster level check, taking the better result. This benefit must be used within l round or else it is lost.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Spell Penetration",
+      "PRETEXT:Prerequisite: Spell Penetration."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_feats.lst",
+    "sha256": "282b6828a48bdc8af4535a2dfe5510c6263ee2c061dc58a38dbbc2a610162141",
+    "line": 14,
+    "record_key": "Spell Chaln"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

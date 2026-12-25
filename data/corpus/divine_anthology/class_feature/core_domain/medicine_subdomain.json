@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Core Domain ~ Medicine Subdomain",
+    "name": "Medicine Subdomain",
+    "class": "Cleric",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Core Domain ~ Medicine Subdomain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Blessed Surgery|!PREABILITY:1,CATEGORY=Internal,DisableDomainLVL1 (Healing)|PREVARGTEQ:DomainHealingAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Healer's Blessing|PREVARGTEQ:DomainHealingAbilityTriggerLVL,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Domain Base ~ Healing"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/support/da_abilities_class_oa.lst",
+    "sha256": "9801c657c81254d040c773129f97bf4dd7172a33045cd145e56ab923637ceef9",
+    "line": 9,
+    "record_key": "Core Domain ~ Medicine Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

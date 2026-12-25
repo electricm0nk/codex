@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:07Z",
+  "data": {
+    "key": "Trait ~ Dungeon Dweller",
+    "name": "Dungeon Dweller (Any Subterranean Dungeon)",
+    "description": "Not only are you competent while deep underground, you thrive in these perilous environs. Whether you were born in the labyrinthine tunnels or your mysterious parental figures brought you up in sand-ridden corridors of some forgotten pyramid, your emergence is somehow tied to one of the world's infamous subterranean dungeons.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Dungeon Dweller"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Dungeon Dweller],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "Not only are you competent while deep underground, you thrive in these perilous environs. Whether you were born in the labyrinthine tunnels or your mysterious parental figures brought you up in sand-ridden corridors of some forgotten pyramid, your emergence is somehow tied to one of the world's infamous subterranean dungeons."
+      },
+      {
+        "key": "DESC",
+        "value": " You start with one additional language chosen from the following list: Aklo, Dark Folk, Draconic, Goblin, Necril, Orc, or Undercommon. In addition, whenever you must attempt a Survival check to avoid getting lost in a dungeon, you may roll the check twice and take the better result."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Trait ~ Dungeon Dweller"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.IBC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities.lst",
+    "sha256": "d786e9026e6f392cf2af63e42fa4218ae55e8aa8538f1fa3f15ee3730e3a017c",
+    "line": 12,
+    "record_key": "Trait ~ Dungeon Dweller"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

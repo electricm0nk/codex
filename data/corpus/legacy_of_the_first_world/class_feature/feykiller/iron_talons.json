@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Feykiller ~ Iron Talons",
+    "name": "Iron Talons",
+    "class": "Hunter",
+    "description": "Through training and prayer, a feykiller imbues her animal companion with an enhanced ability to fight fey. One of the animal companion's natural attacks, as selected by the feykiller, is treated as cold iron for the purpose of overcoming damage reduction.|!PRECLASS:1,Hunter=7 All of her animal companion's natural attacks are treated as cold iron for the purpose of overcoming damage reduction.|PRECLASS:1,Hunter=7",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Feykiller ~ Iron Talons"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hunter Class Features.FeykillerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "DESC",
+        "value": "Through training and prayer, a feykiller imbues her animal companion with an enhanced ability to fight fey."
+      },
+      {
+        "key": "DESC",
+        "value": "One of the animal companion's natural attacks, as selected by the feykiller, is treated as cold iron for the purpose of overcoming damage reduction.|!PRECLASS:1,Hunter=7"
+      },
+      {
+        "key": "DESC",
+        "value": "All of her animal companion's natural attacks are treated as cold iron for the purpose of overcoming damage reduction.|PRECLASS:1,Hunter=7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 147,
+    "record_key": "Feykiller ~ Iron Talons"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

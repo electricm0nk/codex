@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 2000.0,
+    "description": "This object was naturally struck by lightning and imbued with a spirit of the sky. Despite the name, this object does not have to be a stone, though small objects made into skyspirit stones are the most common, convenient, and prized. Once per day, the stone can be placed in liquor or milk for 1 minute to infuse the liquid with the spirit's power. A kineticist with the air elemental focus (aerokineticist) can drink this liquid as a move action to gain assistance from the spirit's power. For 1 hour after drinking the liquid, the kineticist can negate a single point of burn gained from using her kineticist abilities (this does not heal the associated nonlethal damage from the point of burn). This effect does not stack with itself.",
+    "key": "Skyspirit Stone",
+    "name": "Skyspirit Stone",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      },
+      {
+        "key": "WT",
+        "value": ".5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint conjuration"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|5th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|1,000 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, lesser restoration"
+      },
+      {
+        "key": "DESC",
+        "value": "This object was naturally struck by lightning and imbued with a spirit of the sky. Despite the name, this object does not have to be a stone, though small objects made into skyspirit stones are the most common, convenient, and prized. Once per day, the stone can be placed in liquor or milk for 1 minute to infuse the liquid with the spirit's power. A kineticist with the air elemental focus (aerokineticist) can drink this liquid as a move action to gain assistance from the spirit's power. For 1 hour after drinking the liquid, the kineticist can negate a single point of burn gained from using her kineticist abilities (this does not heal the associated nonlethal damage from the point of burn). This effect does not stack with itself."
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 74,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Skyspirit Stone",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

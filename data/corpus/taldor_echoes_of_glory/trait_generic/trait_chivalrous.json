@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:03Z",
+  "data": {
+    "key": "Trait ~ Chivalrous",
+    "name": "Chivalrous",
+    "description": "You were raised on stories of heroic knights and benevolent wizards, and wish to emulate their great deeds. You gain a +1 trait bonus to Diplomacy and Knowledge (history) checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Chivalrous"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait.SpecialQuality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Chivalrous],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You were raised on stories of heroic knights and benevolent wizards, and wish to emulate their great deeds. You gain a +1 trait bonus to Diplomacy and Knowledge (history) checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy,Knowledge (history)|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_abilities_traits.lst",
+    "sha256": "d73f3d0ac5f6acff1b88db9235deb1515b65038f6e10d4d96a080ad80b889725",
+    "line": 5,
+    "record_key": "Trait ~ Chivalrous"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:05Z",
+  "data": {
+    "key": "Variant Tiefling Ability 100",
+    "name": "Two Variations",
+    "description": "Roll on this table twice, ignoring any further rolls of 100. (Select two variant tiefling abilities.)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Variant Tiefling Ability 100"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Variant Tiefling Ability 100"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Variant Tiefling Ability"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Tiefling ~ Variant Ability"
+      },
+      {
+        "key": "DESC",
+        "value": "Roll on this table twice, ignoring any further rolls of 100. (Select two variant tiefling abilities.)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Tiefling Variant Ability|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Variant Tiefling Ability"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_race.lst",
+    "sha256": "e5f1c1a596559946aa9b3fbb9c50b2c9a9291262b75592848fd175f55d04d960",
+    "line": 289,
+    "record_key": "Variant Tiefling Ability 100"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

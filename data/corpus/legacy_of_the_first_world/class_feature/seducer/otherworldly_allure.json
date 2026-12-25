@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Seducer ~ Otherworldly Allure",
+    "name": "Otherworldly Allure",
+    "class": "Witch",
+    "description": "A seducer's power comes from her allure. She uses her Charisma rather than her Intelligence score for the purpose of all class features and effects related to her witch class, such as bonus spells per day, the maximum spell level she can cast, and save DCs of her spells and hexes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Seducer ~ Otherworldly Allure"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Features.SeducerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "A seducer's power comes from her allure. She uses her Charisma rather than her Intelligence score for the purpose of all class features and effects related to her witch class, such as bonus spells per day, the maximum spell level she can cast, and save DCs of her spells and hexes."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexStat|CHA-INT"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLSTAT;Class=Witch|CHASCORE+(((CHASCORE-10)/2)-CHA)"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLSTAT;Class=Witch|-INTSCORE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLKNOWNSTAT;Class=Witch|-INTSCORE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLKNOWNSTAT;Class=Witch|CHASCORE+(((CHASCORE-10)/2)-CHA)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 297,
+    "record_key": "Seducer ~ Otherworldly Allure"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

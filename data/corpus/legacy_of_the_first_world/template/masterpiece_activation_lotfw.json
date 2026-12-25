@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Masterpiece Activation LotFW",
+    "name": "Masterpiece Activation LotFW",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Ragadahn's Raqs Beledi|PREMULT:1,[PRESPELL:1,Masterpiece (Ragadahn's Raqs Beledi)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Ragadahn's Raqs Beledi)]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Ragadahn's Spiraling Ascent|PREMULT:1,[PRESPELL:1,Masterpiece (Ragadahn's Spiraling Ascent)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Ragadahn's Spiraling Ascent)]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_templates.lst",
+    "sha256": "22bfc4b53c288da21952d1dc370c4cbd9e4847b76441f4938182e942cbfda35c",
+    "line": 12,
+    "record_key": "Masterpiece Activation LotFW"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

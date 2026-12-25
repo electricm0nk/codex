@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Sunlit Strike",
+    "category": "General",
+    "name": "Sunlit Strike",
+    "description": "Your melee blows deal extra damage to creatures sensitive to light, making you adept at hunting foul monsters of the night. Your melee blows deal extra damage to creatures sensitive to light, making you adept at hunting foul monsters of the night. Whenever you successfully hit an enemy that is vulnerable to light (such as by the light blindness, light sensitivity, or sunlight powerlessness universal monster rules) with a melee weapon you've imbued with your Arcane Strike feat, you deal an additional 1d6 points of damage to the target of your attack. The struck creature must also succeed at a Fortitude saving throw (DC ) or become staggered for 1 round.",
+    "prerequisites": [
+      "PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Arcane Strike],[PRESPELL:1,Daylight]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_feats.lst",
+    "sha256": "6adb6498049441bfbcfe0be0b218ba14bd03abfe2016ac11ad4792d4de4fccce",
+    "line": 17,
+    "record_key": "Sunlit Strike"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
+    "key": "Jinx Alchemy",
+    "category": "Jinx",
+    "name": "Jinx Alchemy",
+    "description": "With your knowledge of alchemy, creatures you jinx cannot benefit from most sorts of alchemical compounds. A jinxed creature cannot benefit from the effects of potions, elixirs, or any other substance that he must ingest in order to activate. This includes alchemical substances such as antitoxin, but not extracts, mutagens, or other alchemist class abilities that only affect the alchemist. A jinxed creature still takes any penalties and detrimental effects from ingested compounds or poisons.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=Special Ability,Halfling ~ Halfling Jinx,Alchemist ~ Swift Alchemy"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/halflings_of_golarion/haog_feats.lst",
+    "sha256": "1f1552e500a5e71d376f47447c30065abfc9101473aefd6ae0f5d11f5e6d624f",
+    "line": 25,
+    "record_key": "Jinx Alchemy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

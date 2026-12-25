@@ -1,0 +1,62 @@
+[
+  {
+    "key": "Blood Summoner ~ Blood Offering",
+    "class": "Summoner",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+      "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+      "line": 21
+    }
+  },
+  {
+    "key": "Blood Summoner ~ Blood Possession",
+    "class": "Summoner",
+    "level": 16,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+      "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+      "line": 21
+    }
+  },
+  {
+    "key": "Blood Summoner ~ Blood Travel",
+    "class": "Summoner",
+    "level": 8,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+      "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+      "line": 21
+    }
+  },
+  {
+    "key": "Blood Summoner ~ Fiendish Calling",
+    "class": "Summoner",
+    "level": 10,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+      "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+      "line": 21
+    }
+  }
+]

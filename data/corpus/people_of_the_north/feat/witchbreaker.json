@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Witchbreaker",
+    "category": "Combat",
+    "name": "Witchbreaker",
+    "description": "Your training and skill in combating witches and hags have made you resistant to their magic, and you can disrupt their magical hatred. You gain a +2 bonus on saving throws against the hexes, spells, spell-like abilities, and supernatural abilities of witches and hags. In addition, whenever you score a critical hit against such a creature, any allies under the effects of a mind-affecting effect from that creature may attempt a new save against the effect as an immediate action.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Iron Will",
+      "PRETEXT:Iron Will."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_feats.lst",
+    "sha256": "a02f6eac47f117ed12f0403784f894f744cc7100baf7c0f55af237a435efb32e",
+    "line": 19,
+    "record_key": "Witchbreaker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

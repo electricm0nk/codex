@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Wilderness Medic ~ Rallying Bond",
+    "name": "Rallying Bond",
+    "class": "Ranger",
+    "description": "At 4th level, a wilderness medic must choose his companions for his hunter's bond. [RESTRICTION NOT YET IMPLEMENTED] At 9th level, the wilderness medic can encourage all of his companions when he uses his hunter's bond to benefit his companions to grant affected allies the benefits of remove fear. The wilderness medic can use this ability %1 times per day. At 14th level, when the wilderness medic uses this ability, he can instead affect all allies that benefit from his hunter's bond with blessing of fervor, using his ranger level as his caster level.|WildernessMedicRallyingBondTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wilderness Medic ~ Rallying Bond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger Class Features.Wilderness MedicClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildernessMedicRallyingBondTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 4th level, a wilderness medic must choose his companions for his hunter's bond. [RESTRICTION NOT YET IMPLEMENTED] At 9th level, the wilderness medic can encourage all of his companions when he uses his hunter's bond to benefit his companions to grant affected allies the benefits of remove fear. The wilderness medic can use this ability %1 times per day. At 14th level, when the wilderness medic uses this ability, he can instead affect all allies that benefit from his hunter's bond with blessing of fervor, using his ranger level as his caster level.|WildernessMedicRallyingBondTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildernessMedicRallyingBondTimes|3+WIS"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 280,
+    "record_key": "Wilderness Medic ~ Rallying Bond"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

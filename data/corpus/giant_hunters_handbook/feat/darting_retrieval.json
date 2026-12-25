@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Teamwork"
+    ],
+    "key": "Darting Retrieval",
+    "category": "Combat",
+    "name": "Darting Retrieval",
+    "description": "As your ally disarms a foe, you knock the disarmed item out of the way. When an ally who also has this feat disarms an opponent and the disarmed item lands within your melee reach, as an immediate action you can move the disarmed item to another square within your melee reach. If you have at least one hand free and could carry the disarmed item, you can instead pick it up. Using this feat does not provoke an attack of opportunity.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Combat Expertise,Improved Disarm",
+      "PRESTAT:1,INT=13",
+      "PRETEXT:Int 13, Combat Expertise, Improved Disarm"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_feats.lst",
+    "sha256": "f5137789cdccd1fdea8d4b55db8a50d38a8f5f9025516b6e9fe2f914b73690fd",
+    "line": 14,
+    "record_key": "Darting Retrieval"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

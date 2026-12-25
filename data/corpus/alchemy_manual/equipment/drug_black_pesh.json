@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 100.0,
+    "description": "Ingested or inhaled; Addiction minor, Fortitude DC 22; Effect 1 hr; +1d4 Str and Con, -2 saves vs. illusions and mind-affecting effects, may attempt full-round Str checks; 1d4 Con damage",
+    "key": "Drug (Black Pesh)",
+    "name": "Drug (Black Pesh)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Drug.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "100"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ingested or inhaled; Addiction minor, Fortitude DC 22; Effect 1 hr; +1d4 Str and Con, -2 saves vs. illusions and mind-affecting effects, may attempt full-round Str checks; 1d4 Con damage"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 154,
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_equip.lst",
+    "record_key": "Drug (Black Pesh)",
+    "sha256": "7f8135a78c69f0607e3754d2abecaf5272fc1be92b1aaae0582474e0a8973025"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

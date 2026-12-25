@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T05:02:50Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Gallowdead ~ Whispers",
+    "delivery": "Extraordinary",
+    "description": "A gallowdead constantly whispers vile secrets and blasphemous chants. Any creature within 30 feet of a whispering gallowdead must make a Will save (DC %1) or become sickened for 1d4 rounds. Shaken creatures that fail this saving throw become nauseated by the secrets revealed. Each round, an affected creature may make a new Will save to recover from the effect-once a creature recovers from a gallowdead's whispers, it is immune to this ability for 24 hours. Each additional overlapping whisper aura from additional gallowdead increases the save DC by +2.",
+    "description_variables": [
+      "10+HD/2+CHA"
+    ],
+    "facet": "SpecialAttack",
+    "key": "dungeons_of_pi:monster_ability:gallowdead_whispers",
+    "name": "Whispers",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.22",
+    "traits": [
+      "Gallowdead"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_abilities_race.lst",
+    "sha256": "950304a9a7e5ad36e13c2a01f9a026bdddda1e67dc19d50b5aecd06e984a41e7",
+    "line": 14,
+    "record_key": "Gallowdead ~ Whispers"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

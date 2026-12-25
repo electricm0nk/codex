@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Gnome ~ Nosophobia",
+    "name": "Nosophobia",
+    "description": "Gnomes are humanoid, rather than fey, and are therefore not particularly susceptible to the Darkblight contagion afflicting the fey of the Fangwood. Nevertheless, many gnomes grow up fearing its taint and are obsessive about training their bodies to stave off illness of all kinds. These gnomes gain a +4 bonus on Fortitude saves against disease and poison, including magical diseases.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gnome ~ Nosophobia"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Gnome Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Nosophobia],[!PREFACT:1,ABILITIES,Gnome_ReplaceObsessive=true]"
+      },
+      {
+        "key": "DESC",
+        "value": "Gnomes are humanoid, rather than fey, and are therefore not particularly susceptible to the Darkblight contagion afflicting the fey of the Fangwood. Nevertheless, many gnomes grow up fearing its taint and are obsessive about training their bodies to stave off illness of all kinds. These gnomes gain a +4 bonus on Fortitude saves against disease and poison, including magical diseases."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces obsessive.|!PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Nosophobia"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "ASPECT",
+        "value": "FortSaveBonus|+4 vs. disease and poison"
+      },
+      {
+        "key": "FACT",
+        "value": "Gnome_ReplaceObsessive|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_race.lst",
+    "sha256": "e9527e642d5d4913098b3d856a6feabd9cc1a9cdd0f750ffde1c6ecf3a2ba5ed",
+    "line": 20,
+    "record_key": "Gnome ~ Nosophobia"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

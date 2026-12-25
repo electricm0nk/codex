@@ -1,0 +1,73 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/GUIDE_TO_THE_RIVER_KINGDOMS_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "GTTRK",
+      "key": "Poison (Aconite Root)",
+      "name": "Poison (Aconite Root)",
+      "category": "General",
+      "cost_gp": 1800.0,
+      "weight_lbs": 0.0,
+      "description": "Ingested; Fort DC 25; Onset 1 minute; Frequency 1 round for 5 rounds; Effect 1d3 Dex damage, 1 Con damage, and nauseated for 1 round; Cure 2 saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GTTRK",
+      "key": "Poison (Baneberry)",
+      "name": "Poison (Baneberry)",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 0.0,
+      "description": "Ingested of injury; Fort DC 15; Onset 1 round (injury) or 30 minutes (ingested); Frequency 1/minute for 5 minutes; Effect 1d3 Str damage, 1Con damage, and paralyzed for 1d3 rounds; Cure 2 saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GTTRK",
+      "key": "Poison (Calotropis)",
+      "name": "Poison (Calotropis)",
+      "category": "General",
+      "cost_gp": 120.0,
+      "weight_lbs": 0.0,
+      "description": "Ingested; Fort DC 14; Onset 1 hour; Frequency 1/minute for 6 minutes; Effect 1 Wis damage and 1d3 Dex damage; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GTTRK",
+      "key": "Poison (Shamweed)",
+      "name": "Poison (Shamweed)",
+      "category": "General",
+      "cost_gp": 6500.0,
+      "weight_lbs": 0.0,
+      "description": "Contact; Fort DC 18; Onset Immediate and 1 week; Frequency varies; Initial effect +1 Con/day for 1 week, secondary effect all Con gained from initial effect removed, 1d6 Con damage/day for 7 days; Cure 2 consecutive saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GTTRK",
+      "key": "Poison (Thornapple)",
+      "name": "Poison (Thornapple)",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 0.0,
+      "description": "Contact; Fort DC 11; Onset 10 minutes; Frequency 1/minute for 6 minutes; Effect 1 Int damage, 1 Wis damage, 1 Con damage, and blind for 1 minute; Cure 2 saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GTTRK",
+      "key": "Salve of the Second Chance",
+      "name": "Salve of the Second Chance",
+      "category": "MagicItems",
+      "cost_gp": 1600.0,
+      "weight_lbs": 0.0,
+      "description": "Apply for Reincarnate effect",
+      "name_pi_citation": null
+    }
+  ]
+}

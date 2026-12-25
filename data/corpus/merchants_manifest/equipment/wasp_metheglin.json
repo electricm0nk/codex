@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 400.0,
+    "description": "A rare breed of wasp produces the honey used to make this spiced, mead-like drink. For 1 hour after consuming a glass of wasp metheglin (this takes 1 round), the drinker is quick to respond to harm, gaining a +1 alchemical bonus on attack rolls against any creature that has damaged her with an attack within the previous round. This bonus does not stack with itself. A typical bottle holds four glasses' worth of metheglin.",
+    "key": "Wasp Metheglin",
+    "name": "Wasp Metheglin",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Alchemical.Vial.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "400"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "DESC",
+        "value": "A rare breed of wasp produces the honey used to make this spiced, mead-like drink. For 1 hour after consuming a glass of wasp metheglin (this takes 1 round), the drinker is quick to respond to harm, gaining a +1 alchemical bonus on attack rolls against any creature that has damaged her with an attack within the previous round. This bonus does not stack with itself. A typical bottle holds four glasses' worth of metheglin."
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_general.lst",
+    "record_key": "Wasp Metheglin",
+    "sha256": "f3e90d75e53dc1b5667b24071dddef0bf0ff3b2f6504ddbcdd17900a8f3448aa"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

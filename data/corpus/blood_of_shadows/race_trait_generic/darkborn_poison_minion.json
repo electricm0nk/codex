@@ -1,0 +1,159 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Darkborn ~ Poison Minion",
+    "name": "Poison Minion",
+    "description": "Drow sometimes augment their slaves and frontline warriors by making them toxic, causing their bodies to internally produce mawbane poison (see below). The resulting poisonous creature makes a potent weapon in the effort to discourage neighboring monsters. Any creature that hits such a character with a bite attack is immediately exposed to its poison. The save DC for this poison is %1 (10 + 1/2 the character's Hit Dice + the character's Constitution modifier).|Darkborn_PoisonMinion_DC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Darkborn ~ Poison Minion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Dwarf Racial Trait.Elf Racial Trait.Gnome Racial Trait.Half-Elf Racial Trait.Half-Orc Racial Trait.Human Racial Trait.Drow Racial Trait.Wayang Racial Trait.SpecialAttack.Special Attack.BuilderDefenseTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Darkborn ~ Poison Minion],[PREMULT:1,[PREMULT:2,[PREFACT:1,TEMPLATES,IsDwarf=true],[!PREFACT:1,ABILITIES,Dwarf_ReplaceDefensiveTraining=True,Dwarf_ReplaceHardy=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsElf=true],[!PREFACT:1,ABILITIES,Elf_ReplaceElvenMagic=True,Elf_ReplaceWeaponFamiliarity=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsGnome=true],[!PREFACT:1,ABILITIES,Gnome_ReplaceDefensiveTraining=True,Gnome_ReplaceGnomeMagic=True,Gnome_ReplaceIllusionResistance=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfElf=true],[!PREFACT:1,ABILITIES,HalfElf_ReplaceElvenImmunities=True,HalfElf_ReplaceKeenSenses=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfOrc=true],[!PREFACT:1,ABILITIES,HalfOrc_ReplaceOrcFerocity=True,HalfOrc_ReplaceWeaponFamiliarity=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHuman=true],[!PREFACT:1,ABILITIES,Human_ReplaceSkilled=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsDrow=true],[!PREFACT:1,ABILITIES,Drow_ReplaceDrowImmunities=True,Drow_ReplaceLightBlindness=True,Drow_ReplaceSpellResistance=True,Drow_ReplaceWeaponFamiliarity=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsWayang=true],[!PREFACT:1,ABILITIES,Wayang_ReplaceLightAndDark=True,Wayang_ReplaceLurker=True,Wayang_ReplaceShadowResistance=True]]]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Darkborn_PoisonMinion_DC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Drow sometimes augment their slaves and frontline warriors by making them toxic, causing their bodies to internally produce mawbane poison (see below). The resulting poisonous creature makes a potent weapon in the effort to discourage neighboring monsters. Any creature that hits such a character with a bite attack is immediately exposed to its poison. The save DC for this poison is %1 (10 + 1/2 the character's Hit Dice + the character's Constitution modifier).|Darkborn_PoisonMinion_DC"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Mawbane Poison--ingested; save Fortitude DC %1; frequency 1/round for 4 rounds; effect 1d2 Constitution damage; cure 1 save.|Darkborn_PoisonMinion_DC"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Dwarves can take this trait in place of defensive training and hardy. Elves can take this trait in place of elven magic and weapon familiarity. Gnomes can take this trait in place of defensive training, gnome magic, and illusion resistance. Half-elves can take this trait in place of elven immunities and keen senses. Half-orcs can take this trait in place of orc ferocity and weapon familiarity. Humans can take this trait in place of skilled. Halfling physiology prevents them from taking this trait. Drow can take this trait in place of drow immunities, light blindness, spell resistance, and weapon familiarity. Wayangs can take this trait in place of light and dark, lurker, and shadow resistance.|!PREABILITY:1,CATEGORY=Special Ability,Darkborn ~ Poison Minion"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Darkborn_PoisonMinion_DC|10+(TL/2)+CON"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Racial Points|4"
+      },
+      {
+        "key": "FACT",
+        "value": "Dwarf_ReplaceDefensiveTraining|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Dwarf_ReplaceHardy|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Elf_ReplaceElvenMagic|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Elf_ReplaceWeaponFamiliarity|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Gnome_ReplaceDefensiveTraining|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Gnome_ReplaceGnomeMagic|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Gnome_ReplaceIllusionResistance|True"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceElvenImmunities|True"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceKeenSenses|True"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfOrc_ReplaceOrcFerocity|True"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfOrc_ReplaceWeaponFamiliarity|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Human_ReplaceSkilled|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Drow_ReplaceDrowImmunities|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Drow_ReplaceLightBlindness|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Drow_ReplaceSpellResistance|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Drow_ReplaceWeaponFamiliarity|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Wayang_ReplaceLightAndDark|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Wayang_ReplaceLurker|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Wayang_ReplaceShadowResistance|True"
+      },
+      {
+        "key": "INFO",
+        "value": "Racial Points|4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 23,
+    "record_key": "Darkborn ~ Poison Minion"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

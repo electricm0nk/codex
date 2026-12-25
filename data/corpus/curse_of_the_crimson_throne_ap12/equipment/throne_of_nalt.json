@@ -1,0 +1,72 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 0.0,
+    "description": null,
+    "key": "Throne of Nalt",
+    "name": "Throne of Nalt",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "STAT",
+          "CHA,WIS",
+          "4",
+          "TYPE=Enhancement"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Artifact"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "3475"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=ATWILL|CASTERLEVEL=20|Detect Evil|Detect Good|Discern Lies"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=3|CASTERLEVEL=20|Command (Greater)|Dismissal"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=1|CASTERLEVEL=20|Planar Binding"
+      }
+    ],
+    "weight_lbs": 3475.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 9,
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12/ap12_equip_magic_items.lst",
+    "record_key": "Throne of Nalt",
+    "sha256": "d1026378bf6339c80e63ba9d816367a2d0f38ace8a68897f7ddcca7e882ca925"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

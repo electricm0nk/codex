@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Cavalier Archetype ~ Hooded Knight",
+    "name": "Hooded Knight",
+    "class": "Cavalier Archetype",
+    "description": "Some cavaliers wander the lonely roads of the world-any world, including the First World-protecting travelers and acting as their honor guard. Like the Eldest they usually venerate, they wear heavy hoods and rarely show their faces. Hooded knights are usually members of the order of the blossom, the order of the shield, or the order of the sword.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cavalier Archetype ~ Hooded Knight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.CavalierArchetype"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "Some cavaliers wander the lonely roads of the world-any world, including the First World-protecting travelers and acting as their honor guard. Like the Eldest they usually venerate, they wear heavy hoods and rarely show their faces. Hooded knights are usually members of the order of the blossom, the order of the shield, or the order of the sword."
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Cavalier=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Cavalier Archetype ~ Hooded Knight],[!PREFACT:1,ABILITIES,Cavalier_Archetype_ClassSkills=True,Cavalier_Archetype_Mount=True,Cavalier_Archetype_Tactician=True,Cavalier_Archetype_GreaterTactician=True,Cavalier_Archetype_MasterTactician=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Hooded Knight ~ Class Skills|PRECLASS:1,Cavalier=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Hooded Knight ~ Feytouched Mount|PRECLASS:1,Cavalier=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Hooded Knight ~ Hero of the Roads|PRECLASS:1,Cavalier=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Hooded Knight ~ Champion of the Roads|PRECLASS:1,Cavalier=9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Hooded Knight ~ Paragon of the Roads|PRECLASS:1,Cavalier=17"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_Archetype_Mount|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_Archetype_Tactician|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_Archetype_GreaterTactician|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_Archetype_MasterTactician|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_CF_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_CF_Tactician|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_CF_GreaterTactician|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_CF_MasterTactician|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 120,
+    "record_key": "Cavalier Archetype ~ Hooded Knight"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

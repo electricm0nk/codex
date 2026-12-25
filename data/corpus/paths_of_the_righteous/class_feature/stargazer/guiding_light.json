@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Stargazer ~ Guiding Light",
+    "name": "Guiding Light",
+    "class": "Stargazer",
+    "description": "The stargazer gains a familiar, treating his stargazer level as his wizard level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Stargazer ~ Guiding Light"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Stargazer Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArcaneBondLVL|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "DESC",
+        "value": "The stargazer gains a familiar, treating his stargazer level as his wizard level."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Arcane Bond ~ Familiar"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArcaneBondLVL|StargazerLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ui.lst",
+    "sha256": "ed99190703d917f7a40ac1092c74c4f04c4f6421069d6990ec77852dd0ba58e2",
+    "line": 13,
+    "record_key": "Stargazer ~ Guiding Light"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

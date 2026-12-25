@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Unbreakable Resilience",
+    "name": "Unbreakable Resilience",
+    "description": "When you take this ability, choose either physical ability scores (Strength, Dexterity, and Constitution) or mental ability scores (Intelligence, Wisdom, and Charisma). You recover ability damage and drain to the selected ability scores at a rate of 1 hour per point of damage rather than 1 day per point. As a swift action, you can expend one use of mythic power to recover 1 point of ability damage to any of the three selected abilities. You can take this ability twice. The second time you select it, unbreakable resilience applies to all six ability scores.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Unbreakable Resilience"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Guardian"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,6"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"KEY=Mythic Path Ability ~ Unbreakable Resilience\"),2"
+      },
+      {
+        "key": "DESC",
+        "value": "When you take this ability, choose either physical ability scores (Strength, Dexterity, and Constitution) or mental ability scores (Intelligence, Wisdom, and Charisma). You recover ability damage and drain to the selected ability scores at a rate of 1 hour per point of damage rather than 1 day per point. As a swift action, you can expend one use of mythic power to recover 1 point of ability damage to any of the three selected abilities. You can take this ability twice. The second time you select it, unbreakable resilience applies to all six ability scores."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Unbreakable Resilience|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 62,
+    "record_key": "Mythic Path Ability ~ Unbreakable Resilience"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

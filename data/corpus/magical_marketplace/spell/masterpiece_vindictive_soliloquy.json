@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Masterpiece (Vindictive Soliloquy)",
+    "school": null,
+    "level": 4,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_spells.lst",
+    "sha256": "72fd4f31c0cc1f5bd05dc6a6c067d100f3bd00b66ad38fae34b2a3cd42a7f466",
+    "line": 21,
+    "record_key": "Masterpiece (Vindictive Soliloquy)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

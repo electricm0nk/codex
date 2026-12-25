@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:10:42Z",
+  "data": {
+    "key": "Trait ~ Street Wary",
+    "name": "Street Wary (Any City)",
+    "description": "Sense Motive is always a class skill for you, and you gain a +2 trait bonus on Sense Motive checks to get a hunch.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Street Wary"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Street Wary]"
+      },
+      {
+        "key": "DESC",
+        "value": "Sense Motive is always a class skill for you, and you gain a +2 trait bonus on Sense Motive checks to get a hunch."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Sense Motive=to get a hunch about a social situation|2|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Sense Motive"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities.lst",
+    "sha256": "ee576ae8538f6486b8b6a4aaf0d2c514351eedf5a25331fd374a856bdbda6084",
+    "line": 18,
+    "record_key": "Trait ~ Street Wary"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

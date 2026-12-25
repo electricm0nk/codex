@@ -1,0 +1,79 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/FAITHS_OF_CORRUPTION_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Firebrand",
+      "category": "Combat",
+      "name": "Firebrand",
+      "description": "You can make use of a torch as a deadly, macelike weapon."
+    },
+    {
+      "key": "Ordered Mind",
+      "category": "General",
+      "name": "Ordered Mind",
+      "description": "Your study of Hell's laws improves your counterspells."
+    },
+    {
+      "key": "Destroy Identity",
+      "category": "General",
+      "name": "Destroy Identity",
+      "description": "You are able to use your weapons to destroy some of your opponent's most distinctive physical characteristics."
+    },
+    {
+      "key": "Fearsome Finish",
+      "category": "General",
+      "name": "Fearsome Finish",
+      "description": "When you slay enemies, you frighten other opponents."
+    },
+    {
+      "key": "Reject Poison",
+      "category": "General",
+      "name": "Reject Poison",
+      "description": "You are a careful poisoner, and know how to protect yourself against exposure to the ill effects of most substances."
+    },
+    {
+      "key": "Shadow Dodge",
+      "category": "General",
+      "name": "Shadow Dodge",
+      "description": "You use light and darkness to your advantage, confusing your enemies and confounding their senses."
+    },
+    {
+      "key": "Merciless Rush",
+      "category": "General",
+      "name": "Merciless Rush",
+      "description": "You are a determined foe, and though hordes may stand against you, they will not stand long."
+    },
+    {
+      "key": "Squash Flat",
+      "category": "General",
+      "name": "Squash Flat",
+      "description": "You are able to bull rush an opponent straight to the ground."
+    },
+    {
+      "key": "Shatter Resolve",
+      "category": "General",
+      "name": "Shatter Resolve",
+      "description": "Damaging a foe with negative energy causes despair."
+    },
+    {
+      "key": "Bloodletting",
+      "category": "General",
+      "name": "Bloodletting",
+      "description": "When you attack with a piercing or slashing weapon, the wounds you cause bleed profusely."
+    },
+    {
+      "key": "Welcome Pain",
+      "category": "General",
+      "name": "Welcome Pain",
+      "description": "Your appreciation of pain grants you great stamina."
+    }
+  ]
+}

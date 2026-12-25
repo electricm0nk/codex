@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Dimensional Awareness",
+    "category": "Combat",
+    "name": "Dimensional Awareness",
+    "description": "Your exposure to summoned creatures allows you to predict where conjured opponents will likely appear. If a summoned or called creature materializes in a space you threaten, you can make an attack of opportunity against that creature before it acts, gaining a +2 circumstance bonus on the attack roll if you successfully identified the spell used to summon or call that creature. [Normal] A summoned or called creature appears instantly when the spell used to conjure it is completed, allowing for no attack of opportunity against the creature.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Banishing Critical,Combat Reflexes",
+      "PRETEXT:Arcane Strike or Disruptive; Banishing Critical; Combat Reflexes; Spellcraft 8 ranks; arcane pool class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_feats.lst",
+    "sha256": "77b4e48802e1a9ecb930ccc06118b6e7324c2fbcdf23f40e9d86289d452a09f4",
+    "line": 9,
+    "record_key": "Dimensional Awareness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

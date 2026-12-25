@@ -1,0 +1,295 @@
+{
+  "campaign": "Taldor, Echoes of Glory",
+  "generated_by": "scripts/book_lane.py",
+  "id": "taldor_echoes_of_glory",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "teog_abilities_traits.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "taldor_echoes_of_glory:class:lion_blade"
+        ]
+      },
+      "files": [
+        "teog_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "teog_abilities_class.lst"
+      ],
+      "held": 15,
+      "pcgen": 15
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "teog_equip.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "taldor_echoes_of_glory:equipment_modifier:pitfall",
+          "taldor_echoes_of_glory:equipment_modifier:special_ability_pitfall_weapon"
+        ]
+      },
+      "files": [
+        "teog_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "taldor_echoes_of_glory:feat:taldan_conscript",
+          "taldor_echoes_of_glory:feat:taldan_knight",
+          "taldor_echoes_of_glory:feat:taldan_squire"
+        ]
+      },
+      "files": [
+        "teog_feats.lst"
+      ],
+      "held": 5,
+      "pcgen": 8
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "teog_spells.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "teog_abilities_traits.lst"
+      ],
+      "held": 21,
+      "pcgen": 21
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 62,
+    "records_redacted": 15,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 145,
+        "date": "2009-01"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 100,
+        "module": "taldor_echoes_of_glory"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 33
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 79,
+        "file": "teog_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 108,
+        "code": "TEOG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 118
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 118
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 118
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 118,
+        "code": "TEOG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 118
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 114
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 95,
+        "variant": "Teog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 95
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 95
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 95
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 55
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 55
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 112,
+        "variant": "Teog"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 112,
+        "variant": "Teog"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 112,
+        "variant": "Teog"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 91,
+        "code": "TEOG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 55,
+        "code": "TEOG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 55,
+        "code": "TEOG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 85,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Taldor, Echoes of Glory",
+        "lst_rel": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_spells.lst",
+        "spell_id": "taldor_echoes_of_glory",
+        "table_id": "taldor_echoes_of_glory/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 55,
+        "spell_id": "taldor_echoes_of_glory"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 55,
+        "spell_file": "teog_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 55
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 55
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 55,
+        "code": "TEOG"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id taldor_echoes_of_glory --pcgen-path pathfinder/paizo/player_companion/taldor_echoes_of_glory (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/taldor_echoes_of_glory/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id taldor_echoes_of_glory --pcgen-path pathfinder/paizo/player_companion/taldor_echoes_of_glory (after the join's generators), then check",
+      "what": "equipment_modifier: 2 unit(s) not made in the lane",
+      "where": "data/corpus/taldor_echoes_of_glory/equipment_modifier/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id taldor_echoes_of_glory --pcgen-path pathfinder/paizo/player_companion/taldor_echoes_of_glory (after the join's generators), then check",
+      "what": "feat: 3 unit(s) not made in the lane",
+      "where": "data/corpus/taldor_echoes_of_glory/feat/"
+    }
+  ]
+}

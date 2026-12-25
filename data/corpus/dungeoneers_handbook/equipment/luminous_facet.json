@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 850.0,
+    "description": "Speaking command word within 60 ft activates or deactivates.",
+    "key": "Luminous Facet",
+    "name": "Luminous Facet",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Light Source"
+      },
+      {
+        "key": "COST",
+        "value": "850"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Bright Illumination|20 ft."
+      },
+      {
+        "key": "QUALITY",
+        "value": "Shadowy Illumination|40 ft."
+      },
+      {
+        "key": "SPROP",
+        "value": "Speaking command word within 60 ft activates or deactivates."
+      }
+    ],
+    "weight_lbs": 3.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_equip_magic_items.lst",
+    "record_key": "Luminous Facet",
+    "sha256": "45084b471fd250b935fb0cd728e76221a297faddca29ea6f1b397a15809e0bad"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

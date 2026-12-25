@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Fiendskin",
+    "category": "Damnation",
+    "name": "Fiendskin",
+    "description": "The forces of darkness gird you against the light. You gain defensive abilities related to your patron's outsider subtype. For example, if your patron is a devil, the abilities tie into the devil subtype (see Creature Subtypes, Bestiary p.310). The number of damnation feats you possess determines the exact benefit this feat provides.",
+    "prerequisites": [
+      "PRETEXT:The patronage of a powerful evil outsider."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_feats.lst",
+    "sha256": "8c192ddaa64e9a89fafcba66210d233a1ab0a29f5fa9bb24881b636843588e2b",
+    "line": 17,
+    "record_key": "Fiendskin"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Seeker Emotional Focus ~ Fear",
+    "name": "Fear",
+    "class": "Seeker Emotional Focus",
+    "description": "A phantom with this emotional focus suffered from overwhelming fear in life. As a phantom, it is able to channel that fear into a terrifying weapon. Fear phantoms are often horrifying to behold. Sometimes they appear as ghostly figures in tattered funeral garb or wrapped in chains or other bindings. Their features may be distorted into gaunt and haunting forms, making them seem more like ghosts or spectres. A miasma of livid gray swirling motes often surrounds their forms as they stalk their surroundings, seeking to bestow their terror on others.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Seeker Emotional Focus ~ Fear"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Seeker Emotional Focus"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Archetype,Spiritualist Archetype ~ Seeker of Enlightenment"
+      },
+      {
+        "key": "DESC",
+        "value": "A phantom with this emotional focus suffered from overwhelming fear in life. As a phantom, it is able to channel that fear into a terrifying weapon. Fear phantoms are often horrifying to behold. Sometimes they appear as ghostly figures in tattered funeral garb or wrapped in chains or other bindings. Their features may be distorted into gaunt and haunting forms, making them seem more like ghosts or spectres. A miasma of livid gray swirling motes often surrounds their forms as they stalk their surroundings, seeking to bestow their terror on others."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate,Stealth|SpiritualistLvl"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PhantomEmotionalFocus_Fear|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/support/dd_abilities_class_oa.lst",
+    "sha256": "a3659037d491cd4388465d2cbaf19f7737f2c801a8a6feff3de3330d381eb451",
+    "line": 73,
+    "record_key": "Seeker Emotional Focus ~ Fear"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

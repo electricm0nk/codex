@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
+    "key": "Mauler's Endurance",
+    "category": "Familiar",
+    "name": "Mauler's Endurance",
+    "description": "Your familiar is harder to kill than most. Your familiar gains 2 hit points per level you possess.",
+    "prerequisites": [
+      "PRETEXT:Must have a familiar with the mauler archetype.",
+      "PREVARGTEQ:FamiliarMasterLVL,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_feats.lst",
+    "sha256": "3cca217217b3d53892ebf12354b3750068d835a3a94f2ebbc6a20b5b53a24e43",
+    "line": 16,
+    "record_key": "Mauler's Endurance"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

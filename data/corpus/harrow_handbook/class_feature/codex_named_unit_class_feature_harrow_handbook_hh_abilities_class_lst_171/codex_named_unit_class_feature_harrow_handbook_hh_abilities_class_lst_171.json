@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_harrow_handbook_hh_abilities_class_lst_171)",
+    "name": "Codex-Named Unit (class_feature_harrow_handbook_hh_abilities_class_lst_171)",
+    "class": null,
+    "description": "You cast spells from the enchantment school at +1 caster level. Additionally, you gain daze as a spell-like ability usable 3/day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "codex_named_unit_term_pi_blacklist_pi_screening_rs_24n Tattoo ~ Codex-Named Unit (class_feature_harrow_handbook_hh_abilities_class_lst_171)"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.codex_named_unit_term_pi_blacklist_pi_screening_rs_24nTattoo"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Spell Focus (Enchantment)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=TL|Daze,10+Sorcerer_Spells_StatBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "You cast spells from the enchantment school at +1 caster level. Additionally, you gain daze as a spell-like ability usable 3/day."
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|SCHOOL.Enchantment|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 171,
+    "record_key": "Codex-Named Unit (class_feature_harrow_handbook_hh_abilities_class_lst_171)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:spells"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "harrow_handbook:hh_abilities_class.lst:171"
+  }
+}

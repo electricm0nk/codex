@@ -1,0 +1,62 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "cheliax_empire_of_devils/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "cheliax_empire_of_devils",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Aura of the Unremarkable",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 3,
+      "description": "An invisible sphere of magic surrounds you, clouding the minds of creatures in the area so they regard even the strangest actions as innocuous."
+    },
+    {
+      "key": "Burning Disarm",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "Causes a metal object to instantly become red hot. A creature holding the item may attempt a Reflex save to drop it and take no damage, otherwise the hot metal deals (min(CASTERLEVEL,5))d4 points of fire damage."
+    },
+    {
+      "key": "Dirge of the Victorious Knights",
+      "name_pi_line": null,
+      "school": "Illusion",
+      "level": 6,
+      "description": "You call forth spectral illusions of mounted Hellknights to trample your foes under the hooves of their glorious steeds."
+    },
+    {
+      "key": "Dweomer Retaliation",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 3,
+      "description": "Drawing upon the residual energy of a spell you just countered, you gain a temporary hit points; your counterspelled opponent takes an amount of damage."
+    },
+    {
+      "key": "Emergency Force Sphere",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 4,
+      "description": "Creates a hemispherical dome of force similar to Wall of Force."
+    },
+    {
+      "key": "Signifier's Rally",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 7,
+      "description": "You teleport up to (CASTERLEVEL/5) allies to your location."
+    },
+    {
+      "key": "Twine Double",
+      "name_pi_line": null,
+      "school": "Illusion",
+      "level": 3,
+      "description": "You create a duplicate of yourself from cloth and twine, similar to Simulacrum."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:31Z",
+  "data": {
+    "key": "Trait ~ Touched by Divinity",
+    "name": "Touched by Divinity",
+    "description": "You begin play with a silver holy symbol of your chosen deity for free. In addition, choose one domain associated with your chosen deity. You gain the use of that domain's 1st-level domain spell as a spell-like ability usable once per day (CL %1).|TL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Touched by Divinity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PREDEITY:1,Y],[PREMULT:1,[PREABILITY:1,CATEGORY=Special Ability,Touched by Divinity],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]]"
+      },
+      {
+        "key": "DESC",
+        "value": "You begin play with a silver holy symbol of your chosen deity for free. In addition, choose one domain associated with your chosen deity. You gain the use of that domain's 1st-level domain spell as a spell-like ability usable once per day (CL %1).|TL"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TbdTimesPerDay|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TbdTimesPerDay|1"
+      },
+      {
+        "key": "KIT",
+        "value": "1|Touched By Divinity"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Touched by Divinity Domain Choice|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Campaign Information|As long as you can remember, you've had an unexplainable interest in one deity in particular. One of your parents may have been a priest of this deity, or you may have been an orphan raised by the church, but these alone cannot explain your deep connection to the faith. You've always felt calm and at ease in places holy to the deity, and often have dreams about the god or goddess visiting you--most often in the form of a sacred animal or creature. Your faith is strong, even if you don't happen to be a divine spellcaster--if you are a divine spellcaster, you should be a worshiper of this deity."
+      },
+      {
+        "key": "ASPECT",
+        "value": "Associated Mythic Path|Hierophant."
+      },
+      {
+        "key": "ASPECT",
+        "value": "Multiple Characters|If other characters choose this trait, you should all work together to decide what deity you're associated with--it should be the same deity shared by all of you. You might even share the same dreams."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/players_guide/wotr_abilities.lst",
+    "sha256": "bfef2ed0562d395057fb82a16497b81096d42d48e631fc23cd909bcf1bac76c0",
+    "line": 11,
+    "record_key": "Trait ~ Touched by Divinity"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

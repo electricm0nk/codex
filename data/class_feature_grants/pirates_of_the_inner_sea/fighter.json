@@ -1,0 +1,62 @@
+[
+  {
+    "key": "Fighter Corsair ~ Armored Pirate",
+    "class": "Fighter",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+      "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+      "line": 38
+    }
+  },
+  {
+    "key": "Fighter Corsair ~ Deck Fighting",
+    "class": "Fighter",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+      "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+      "line": 38
+    }
+  },
+  {
+    "key": "Fighter Corsair ~ Improved Deck Fighting",
+    "class": "Fighter",
+    "level": 6,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+      "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+      "line": 38
+    }
+  },
+  {
+    "key": "Fighter Corsair ~ Pirate Weapons",
+    "class": "Fighter",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+      "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+      "line": 38
+    }
+  }
+]

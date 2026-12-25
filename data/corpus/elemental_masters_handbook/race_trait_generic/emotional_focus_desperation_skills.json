@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:39:56Z",
+  "data": {
+    "key": "Emotional Focus / Desperation ~ Skills",
+    "name": "Skills",
+    "description": "The phantom gains a number of ranks in Acrobatics and Escape Artist equal to its number of Hit Dice. While confined in the spiritualist's consciousness, such a phantom grants the spiritualist Skill Focus in each of these skills.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Emotional Focus / Desperation ~ Skills"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Emotional Focus 2a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Emotional Focus / Desperation.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The phantom gains a number of ranks in Acrobatics and Escape Artist equal to its number of Hit Dice. While confined in the spiritualist's consciousness, such a phantom grants the spiritualist Skill Focus in each of these skills."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Acrobatics|PhantomSkillRankBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Escape Artist|PhantomSkillRankBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_race.lst",
+    "sha256": "274f3c80397c041c2b15e899d296eb3fa2dfa6656abf52bdf029632682b0ab47",
+    "line": 12,
+    "record_key": "Emotional Focus / Desperation ~ Skills"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

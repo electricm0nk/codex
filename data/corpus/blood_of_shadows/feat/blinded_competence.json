@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "member_types": [
+      "Style"
+    ],
+    "key": "Blinded Competence",
+    "category": "Combat",
+    "name": "Blinded Competence",
+    "description": "Your lack of sight enables you to strike your foes with uncanny precision. While you are using Blinded Blade Style and you are blinded or unable to see, you do not need to succeed at Perception checks to pinpoint the location of creatures within reach of your melee weapon, or your unmodified reach if you are not wielding a melee weapon. This ability functions like blindsense, except creatures you cannot see do not gain total concealment against you. Having this feat counts as having 15 ranks in Perception for the purpose of satisfying the prerequisites of the Greater Blind-Fight feat, as well as any feat that lists Greater Blind-Fight as a prerequisite.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Blinded Blade Style,Improved Blind-Fight",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Blinded Blade Style],[PRESKILL:1,Perception=10]",
+      "PRETEXT:Blinded Blade Style, Blind-Fight, Improved Blind-Fight, Perception 10 ranks"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_feats.lst",
+    "sha256": "83ca7c2a06fb0b54c4a6becca508de3fdb0bab555a21ed7fc89d5e0fd1b8cdb2",
+    "line": 14,
+    "record_key": "Blinded Competence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

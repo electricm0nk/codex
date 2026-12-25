@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Masterpiece ~ Dance of Kindled Desires",
+    "name": "Dance of Kindled Desires",
+    "class": "Masterpiece",
+    "description": "Your dance entices one creature within 30 feet that is able to see you, invoking every imaginable vice and craving until finally the desire the creature personally finds most appealing overwhelms its thoughts. You always know what your target wants, and, if you have the means to provide it, can offer it to the creature in exchange for a specific service. The creature can resist this effect with a successful Will saving throw (DC %1), and creatures never agree if you offer services that are physically impossible or obviously suicidal, or if you lie about having the means to fulfill the desire in question. The service can never take more than a day to complete, and the affected creature gains a +2 bonus on its saving throw if the service requires more than an hour to complete. Use: 3 bardic performance rounds. Action: 3 full rounds.|DanceOfKindledDesiresDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Dance of Kindled Desires"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Dance of Kindled Desires"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DanceOfKindledDesiresDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your dance entices one creature within 30 feet that is able to see you, invoking every imaginable vice and craving until finally the desire the creature personally finds most appealing overwhelms its thoughts. You always know what your target wants, and, if you have the means to provide it, can offer it to the creature in exchange for a specific service. The creature can resist this effect with a successful Will saving throw (DC %1), and creatures never agree if you offer services that are physically impossible or obviously suicidal, or if you lie about having the means to fulfill the desire in question. The service can never take more than a day to complete, and the affected creature gains a +2 bonus on its saving throw if the service requires more than an hour to complete. Use: 3 bardic performance rounds. Action: 3 full rounds.|DanceOfKindledDesiresDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DanceOfKindledDesiresDC|10+(MasterpieceLVL/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_class.lst",
+    "sha256": "94984de2f3c368542b812a91e69c55b738a1c41f7856dfebd02c8a95abd09c26",
+    "line": 9,
+    "record_key": "Masterpiece ~ Dance of Kindled Desires"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

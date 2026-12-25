@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 2650.0,
+    "description": "This intricate mechanism opens like a pocket watch to reveal dials that indicate the current phases of the moons, as well as nearby phases.  It can be destroyed as a standard action to release a powerful blast of lunar energy in a 30-foot-radius burst.  Lycanthropes in the area of the blast must succeed at DC 20 Will save or revert to their humanoid forms.",
+    "key": "Moon Clock",
+    "name": "Moon Clock",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.LesserMinor.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "2650"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "SPROP",
+        "value": "This intricate mechanism opens like a pocket watch to reveal dials that indicate the current phases of the moons, as well as nearby phases.  It can be destroyed as a standard action to release a powerful blast of lunar energy in a 30-foot-radius burst.  Lycanthropes in the area of the blast must succeed at DC 20 Will save or revert to their humanoid forms."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_equip_magic_items.lst",
+    "record_key": "Moon Clock",
+    "sha256": "f5c22ad249f9cb91493f54dd1895a424fc2ce824a52fbae4b25afbf9b9885b91"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

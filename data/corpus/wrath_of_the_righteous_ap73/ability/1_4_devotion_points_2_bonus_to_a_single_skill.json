@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:04Z",
+  "data": {
+    "key": "Devotion Reward ~ +2 Bonus to a Single Skill",
+    "name": "1-4 Devotion Points (+2 Bonus to a Single Skill)",
+    "description": "Each PC gains a permanent +2 bonus to a skill of her choice.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Devotion Reward 1"
+      },
+      {
+        "key": "KEY",
+        "value": "Devotion Reward ~ +2 Bonus to a Single Skill"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Devotion"
+      },
+      {
+        "key": "TYPE",
+        "value": "Devotion Reward"
+      },
+      {
+        "key": "DESC",
+        "value": "Each PC gains a permanent +2 bonus to a skill of her choice."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|%LIST|2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/ap73/ap73_abilities.lst",
+    "sha256": "4ad85e6bb862d65bccb330b9f604f18c9cec97941b41c4f584e7c804c67b645a",
+    "line": 5,
+    "record_key": "Devotion Reward ~ +2 Bonus to a Single Skill"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:47:55Z",
+  "data": {
+    "key": "Season Keeper ~ Wild Shape",
+    "name": "Wild Shape",
+    "description": "A Season Keeper gains this ability at 6th level, except that her effective druid level for the ability is equal to her druid level - 2. If she has imbued her animal companion with the spirit of winter, she uses her full druid level when taking on the form of an ice elemental. If she has imbued her companion with the spirit of summer, she uses her full druid level when taking on the form of a plant. A Season Keeper cannot use wild shape to assume the form of an elemental except an ice elemental, and can assume that shape only if her animal companion has the spirit of winter. Similarly, she can assume a plant form only if her animal companion has the spirit of summer. This ability modifies wild shape.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Season Keeper ~ Wild Shape"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A Season Keeper gains this ability at 6th level, except that her effective druid level for the ability is equal to her druid level - 2. If she has imbued her animal companion with the spirit of winter, she uses her full druid level when taking on the form of an ice elemental. If she has imbued her companion with the spirit of summer, she uses her full druid level when taking on the form of a plant. A Season Keeper cannot use wild shape to assume the form of an elemental except an ice elemental, and can assume that shape only if her animal companion has the spirit of winter. Similarly, she can assume a plant form only if her animal companion has the spirit of summer. This ability modifies wild shape."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Druid Class Feature|AUTOMATIC|Druid ~ Wildshape"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildshapeLVL|-2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_race.lst",
+    "sha256": "d5ef6764e7192a65e5f9485bb7612dc0874fb0dbd9038340a6206389be248556",
+    "line": 146,
+    "record_key": "Season Keeper ~ Wild Shape"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

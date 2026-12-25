@@ -160,6 +160,22 @@
         "file": "anar_abilities_class.lst"
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 16,
+        "code": "ANAR",
+        "label": "Animal Archive"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 16,
+        "code": "ANAR",
+        "comment": [
+          "        // The code `equipment_catalog` already serves this book's items under."
+        ]
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 20,

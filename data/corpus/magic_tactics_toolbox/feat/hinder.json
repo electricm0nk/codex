@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Hinder",
+    "category": "Blood Hex",
+    "name": "Hinder",
+    "description": "You curse a bleeding opponent with uncertainty. As a standard action, you can curse an enemy you've damaged with a melee attack in the last minute to become hesitant. The target must succeed at a Reflex save (DC ) or take a -10 penalty on any initiative check it makes in the next minute. You can target a creature with the same blood hex at most once every 24 hours, whether it is affected by the blood hex or not. You can use blood hexes per day. You can use the same blood hex multiple times, as long as you don't exceed your total uses of blood hexes for the day. [Special] If a shaman or witch uses this blood hex, the target is unable to take a full-attack action for 1 round. This effect can be extended with the cackle hex. A shaman or witch can use blood hexes an unlimited number of times per day, but still cannot target the same creature with the same blood hex more than once every 24 hours.",
+    "prerequisites": [
+      "PREVARGTEQ:PreStatScore_INT,13",
+      "PRESKILL:1,Use Magic Device=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 34,
+    "record_key": "Hinder"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

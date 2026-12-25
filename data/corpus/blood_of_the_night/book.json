@@ -1,0 +1,234 @@
+{
+  "campaign": "Blood of the Night",
+  "generated_by": "scripts/book_lane.py",
+  "id": "blood_of_the_night",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "botn_equip_general.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "botn_feats.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "botn_abilities_race.lst"
+      ],
+      "held": 32,
+      "pcgen": 32
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "botn_spells.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "botn_templates.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 51,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/blood_of_the_night",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 74,
+        "date": "2012-02"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 114,
+        "module": "blood_of_the_night"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 54,
+        "code": "BOTN"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 64
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 64
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 64
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 64,
+        "code": "BOTN"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 64
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 61
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 55,
+        "variant": "BloodOfTheNight"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 55
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 55
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 55
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 69
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 69
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 73,
+        "variant": "BloodOfTheNight"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 73,
+        "variant": "BloodOfTheNight"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 73,
+        "variant": "BloodOfTheNight"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 105,
+        "code": "BOTN"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 69,
+        "code": "BOTN"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 69,
+        "code": "BOTN"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 99,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Blood of the Night",
+        "lst_rel": "pathfinder/paizo/player_companion/blood_of_the_night/botn_spells.lst",
+        "spell_id": "blood_of_the_night",
+        "table_id": "blood_of_the_night/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 69,
+        "spell_id": "blood_of_the_night"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 69,
+        "spell_file": "botn_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 69
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 69
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 69,
+        "code": "BOTN"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

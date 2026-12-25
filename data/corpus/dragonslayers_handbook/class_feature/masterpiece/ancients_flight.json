@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Masterpiece ~ Ancients' Flight",
+    "name": "Ancients' Flight",
+    "class": "Masterpiece",
+    "description": "You compel dragons to recite an epic poem telling the story of their race's creation. This urgent verse tugs at the racial arrogance of dragonkind, compelling dragons, both true and lesser, to perform the epic alongside you. Any creatures of the dragon type that can hear this masterpiece must succeed at a Will save (DC %1) or be compelled to join in the performance. Affected dragons cannot use their mouths to attack or even speak except to recite  Ancients' Flight,  preventing them from using their bite attacks and breath weapons, casting spells with vocal components, or otherwise communicating vocally for the duration of the performance. The effect ceases as soon as you end your bardic performance. Use:2 bardic performance rounds per round. Activation:1  full round.|AncientsFlightDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Ancients' Flight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AncientsFlightDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You compel dragons to recite an epic poem telling the story of their race's creation. This urgent verse tugs at the racial arrogance of dragonkind, compelling dragons, both true and lesser, to perform the epic alongside you. Any creatures of the dragon type that can hear this masterpiece must succeed at a Will save (DC %1) or be compelled to join in the performance. Affected dragons cannot use their mouths to attack or even speak except to recite  Ancients' Flight,  preventing them from using their bite attacks and breath weapons, casting spells with vocal components, or otherwise communicating vocally for the duration of the performance. The effect ceases as soon as you end your bardic performance. Use:2 bardic performance rounds per round. Activation:1  full round.|AncientsFlightDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AncientsFlightDC|10+floor(MasterpieceLVL/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_abilities_class.lst",
+    "sha256": "4b5cd150429a76968d453ae2cc570c187ea47f5b00c33b26f2af530f791eaf07",
+    "line": 57,
+    "record_key": "Masterpiece ~ Ancients' Flight"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

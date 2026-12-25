@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:39:56Z",
+  "data": {
+    "key": "Masterpiece ~ Blazing Rondo",
+    "name": "Blazing Rondo",
+    "description": "Up to %1 allies gain the benefits of haste while you maintain this masterpiece, except the bonus to AC and on attack rolls and Reflex saves is %2. These allies must be within 60 feet of you to receive this benefit. When you cease performing this masterpiece, any creature that received this benefit for at least 3 rounds must succeed at a Fortitude save  (DC %3)or be fatigued for twice as many rounds as they were affected. [Use] 1 round of bardic performance per round. [Action] 1 standard action.|MasterpieceLVL|MasterpieceLVL/5|BlazingRondoDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Blazing Rondo"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BlazingRondoDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Up to %1 allies gain the benefits of haste while you maintain this masterpiece, except the bonus to AC and on attack rolls and Reflex saves is %2. These allies must be within 60 feet of you to receive this benefit. When you cease performing this masterpiece, any creature that received this benefit for at least 3 rounds must succeed at a Fortitude save  (DC %3)or be fatigued for twice as many rounds as they were affected. [Use] 1 round of bardic performance per round. [Action] 1 standard action.|MasterpieceLVL|MasterpieceLVL/5|BlazingRondoDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlazingRondoDC|10+(MasterpieceLVL/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities.lst",
+    "sha256": "acefe45b15967453df7d7ea8ac683c7e1767ef7470a1dd12b6ca2ba97914684f",
+    "line": 19,
+    "record_key": "Masterpiece ~ Blazing Rondo"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

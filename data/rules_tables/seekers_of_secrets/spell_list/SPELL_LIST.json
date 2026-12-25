@@ -1,0 +1,48 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "seekers_of_secrets/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "seekers_of_secrets",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Book Ward",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 2,
+      "description": "As protection from energy, except as noted above and that the spell only protects against acid and fire damage. While the energy protection remains, the item is also completely waterproof (this protection extends to other liquids as well, such as alcohol and oil)."
+    },
+    {
+      "key": "Questing Stone",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 4,
+      "description": "This spell functions like arcane eye, except that it uses an ioun stone as a visible scrying sensor. The ioun stone moves at the same rate as an arcane eye, and may pass through holes or spaces  as small as 2 inches in diameter. It can enter another plane of existence using a gate or similar portal, but the caster loses contact with the sensor should this occur. The enhanced ioun stone has AC 24, 10 hp, hardness 5, fly speed 30 (perfect), and a +16 Stealth bonus. The stone does not provide you with its normal benefits while you are using it as a scrying sensor."
+    },
+    {
+      "key": "Revelation",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 2,
+      "description": "You gain a brief understanding of the workings of a single puzzle, device, or trap, gaining an insight bonus equal to your caster level (maximum +10) on checks to disable, manipulate or solve the object in question. Your insight is ineffable; you are unable to communicate your understanding to others. At the GM's option, this spell may instead give you a clue or other piece of useful information. In this case you may communicate the clue to others and retain knowledge of it after the spell's duration has expired."
+    },
+    {
+      "key": "Scrivener's Chant",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 0,
+      "description": "This spell imbues a quill with animate energy and rapidly transcribes words from one page to another. The quill copies a written work at the rate of one normal-sized page per minute. The Linguistics skill can be used to make a convincing copy, but otherwise the reproduction is written in the hand of the caster. You must concentrate upon the material being duplicated for the spell's duration and provide new blank pages as required. The scrivener's chant requires blank paper and a quill or other writing materials, in addition to the material components. This spell cannot duplicate magical writing (including spells and magical scrolls), though it can duplicate non-magical writing from a magical source."
+    },
+    {
+      "key": "Teleport Trap",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 7,
+      "description": "Teleport trap wards an area, redirecting all teleportation into or out of the area to a specific point within the area determined by you at the time of casting. The destination must be an open space, though it does not need to have a solid surface for the target to stand upon. The spell's area overlaps walls and other solid and liquid objects (preventing intruders from bypassing the ward by teleporting into a wall or similar means)."
+    }
+  ]
+}

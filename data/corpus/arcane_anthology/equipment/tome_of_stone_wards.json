@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 8385.0,
+    "description": "Level 17 Abjurer",
+    "key": "Tome of Stone Wards",
+    "name": "Tome of Stone Wards",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "COST",
+        "value": "8385"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Preparation Ritual ~ Keeper of Stone"
+      },
+      {
+        "key": "SPROP",
+        "value": "Level 17 Abjurer"
+      },
+      {
+        "key": "SPROP",
+        "value": "Spells - 9.imprisonment; 8.dimensional lock, protection from spells; 7.banishment, spell turning; 6.greater make whole, guards and wards, move earth, symbol of sealing; 5.life bubble, major creation, passwall, wall of stone, wreath of blades; 4.curse of magic negation, make whole, stone shape, stoneskin; 3.burrow, communal spider climb, dispel magic, explosive runes, shrink item, spiked pit, stunning barrier; 2.arcane lock, certain grip, communal ant haul, create pit, knock, resist energy, spider climb, stone call, warding weapon; 1.alarm, ant haul, expeditious excavation, invisibility alarm"
+      },
+      {
+        "key": "SPROP",
+        "value": "Preparation Ritual - Keeper of Stone"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 24,
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_equip_general.lst",
+    "record_key": "Tome of Stone Wards",
+    "sha256": "75b51f8531c5cb866ca67ecb39448402ada0ca0607a3a7abb67c66a0ea1bcc35"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:18Z",
+  "data": {
+    "key": "Unmoving ~ Overrun",
+    "name": "Overrun",
+    "description": "You add +%1 to your CMD vs. Overrun attempts.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Unmoving ~ Overrun"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.UnmovingArmorTrainingType"
+      },
+      {
+        "key": "DESC",
+        "value": "You add +%1 to your CMD vs. Overrun attempts."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CMD_Overrun|UnmovingCMDBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities.lst",
+    "sha256": "8ed30bdbad1d9b2b374650c2ae65d45e182ddd201827e0a6ea8f9b5dbc9f1bde",
+    "line": 43,
+    "record_key": "Unmoving ~ Overrun"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Trick Shooter",
+    "category": "Combat",
+    "name": "Trick Shooter",
+    "description": "Your uncanny aim allows you to disable your opponents without harming them. You gain a +2 bonus on ranged combat maneuvers. When you attempt to perform a ranged combat maneuver, you can refrain from damaging the target at no penalty.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Deadly Aim",
+      "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]",
+      "PRETEXT:Dex 13, Deadly Aim, base attack bonus +1.",
+      "PRETOTALAB:1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_feats.lst",
+    "sha256": "1a928e2bb49f1720fb7a60c5615dde5f2e822d82959ab1d882026e0b6f6b9b6d",
+    "line": 30,
+    "record_key": "Trick Shooter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

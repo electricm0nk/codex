@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:01Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Cat Sith ~ No Luck",
+    "delivery": "Supernatural",
+    "description": "A creature hit by a cat sith's claws must succeed at a DC %1 Will save or be stricken with lucklessness. For 1d4 rounds, the affected creature can't benefit from any luck bonuses.",
+    "description_variables": [
+      "11+CHA"
+    ],
+    "facet": "SpecialAttack",
+    "key": "familiar_folio:monster_ability:cat_sith_no_luck",
+    "name": "No Luck",
+    "owners": [
+      "familiar_folio:monster:cat_sith"
+    ],
+    "rename": null,
+    "source_page": "p.28",
+    "traits": [
+      "CatSithRacialTrait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_race.lst",
+    "sha256": "e206fde0c44e6b16bf24a9d7239a88e592d65fa3b2de3aeb8c29898cafb6dae8",
+    "line": 23,
+    "record_key": "Cat Sith ~ No Luck"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

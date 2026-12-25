@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Raiment of Command",
+    "school": "Illusion",
+    "level": 2,
+    "description": "You are cloaked in an illusion of authority. Others perceive you to be a legitimate figure of authority, such as a higher-ranking official, a religious figure, or a more powerful warrior. This illusion grants you a +5 bonus on all Diplomacy and Intimidate checks. If you attempt to disguise yourself as a specific authority figure whom you have met in person, you gain a +10 competence bonus on the Disguise check and any Bluff check related to impersonating that authority figure. In addition, others are uncomfortable acting against you. Creatures with an Intelligence of 3 or more take a -2 penalty on all opposed checks made against you, such as Sense Motive checks made to determine it you're bluffing, or Perception checks made to notice you when you're using Stealth to sneak (a result of their not wanting to question whether you belong there, and thus giving you the benefit of the doubt)."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_spells.lst",
+    "sha256": "ebc702c795f9db2fec930c94ee20566942f20b65e5f35ff754ac43265995aa6c",
+    "line": 8,
+    "record_key": "Raiment of Command"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

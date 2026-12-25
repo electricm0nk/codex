@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:45:42Z",
+  "data": {
+    "key": "Guardian Spirit",
+    "name": "Guardian Spirit",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,RACETYPE=Fey,RACETYPE=Outsider"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "TEMPLATE|TYPE=Guardian Spirit Level"
+      },
+      {
+        "key": "SR",
+        "value": "11+CR"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "MINVALUE|CHA|18"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Guardian Spirit|Guardian Spirit ~ Smite Threat|Guardian Spirit ~ Spell-Like Abilities"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GuardianSpiritSummonsLVL|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Guardian Spirit ~ Fated Guardian|PREVARGTEQ:GuardianSpiritSummonsLVL,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Guardian Spirit ~ Co-Walker|PREVARGTEQ:GuardianSpiritSummonsLVL,8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_templates.lst",
+    "sha256": "debf2e788a4b5c9e6f51a64640790f0b23c5f37705bb09276028808ba8f08fc1",
+    "line": 17,
+    "record_key": "Guardian Spirit"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard",
+    "derived:sr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

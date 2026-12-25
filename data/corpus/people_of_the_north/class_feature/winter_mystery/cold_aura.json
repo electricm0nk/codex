@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Winter Mystery ~ Cold Aura",
+    "name": "Cold Aura",
+    "class": "Oracle",
+    "description": "As a swift action, you can cause waves of cold to radiate from your body. This cold deals %1d6 points of cold damage to all creatures within 10 feet. A successful Fortitude save halves the damage. In addition, a flurry of snow momentarily surrounds you, granting you concealment until your next turn. You can use this ability %2 times per day.|ColdAuraDamage|ColdAuraTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Winter Mystery ~ Cold Aura"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WinterRevelation.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ColdAuraDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ColdAuraTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, you can cause waves of cold to radiate from your body. This cold deals %1d6 points of cold damage to all creatures within 10 feet. A successful Fortitude save halves the damage. In addition, a flurry of snow momentarily surrounds you, granting you concealment until your next turn. You can use this ability %2 times per day.|ColdAuraDamage|ColdAuraTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdAuraDamage|floor(OracleLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdAuraTimes|(floor(OracleLVL/5))+1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities_class.lst",
+    "sha256": "047d587c19d2ae9de6917e6f67cadc4e2ecce197dad2bb81a157d78bce93965d",
+    "line": 18,
+    "record_key": "Winter Mystery ~ Cold Aura"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

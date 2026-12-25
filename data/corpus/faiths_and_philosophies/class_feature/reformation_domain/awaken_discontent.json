@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Reformation Domain ~ Awaken Discontent",
+    "name": "Awaken Discontent",
+    "class": "Cleric",
+    "description": "You can deliver a stirring speech condemning the mistakes ofthose in power and calling for reform, causing the target of your rhetoric to be affected by charm person with a caster level of %1 and a save DC of %2. You may use this ability %3 times per day.|DomainLVL|DomainReformationDC|WIS",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Reformation Domain ~ Awaken Discontent"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You can deliver a stirring speech condemning the mistakes ofthose in power and calling for reform, causing the target of your rhetoric to be affected by charm person with a caster level of %1 and a save DC of %2. You may use this ability %3 times per day.|DomainLVL|DomainReformationDC|WIS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 102,
+    "record_key": "Reformation Domain ~ Awaken Discontent"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

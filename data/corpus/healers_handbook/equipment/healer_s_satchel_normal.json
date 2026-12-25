@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 1500.0,
+    "description": "This well-worn physician’s bag can be slung over one shoulder or carried easily in one hand. It contains a collection of continually renewing bandages, medicines, and herbs. This acts as a healer’s kit, except spent uses are renewed every day, so the wielder can expend up to 10 uses in any 24-hour period. When the wielder expends 2 uses from a healer’s satchel to treat deadly wounds with the Heal skill, she adds her Wisdom bonus to the amount of hit points restored, and if she exceeds the DC by 5 or more, she adds 2 × her Wisdom bonus to the amount restored. The wielder also gains a +4 circumstance bonus on Heal checks when she expends uses of the healer’s satchel to treat poisons and provide first aid (this does not stack with the normal +2 circumstance bonus granted for using a healer’s kit).",
+    "key": "Healer's Satchel (Normal)",
+    "name": "Healer's Satchel (Normal)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.LesserMinor"
+      },
+      {
+        "key": "COST",
+        "value": "1500"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "DESC",
+        "value": "This well-worn physician’s bag can be slung over one shoulder or carried easily in one hand. It contains a collection of continually renewing bandages, medicines, and herbs. This acts as a healer’s kit, except spent uses are renewed every day, so the wielder can expend up to 10 uses in any 24-hour period. When the wielder expends 2 uses from a healer’s satchel to treat deadly wounds with the Heal skill, she adds her Wisdom bonus to the amount of hit points restored, and if she exceeds the DC by 5 or more, she adds 2 × her Wisdom bonus to the amount restored. The wielder also gains a +4 circumstance bonus on Heal checks when she expends uses of the healer’s satchel to treat poisons and provide first aid (this does not stack with the normal +2 circumstance bonus granted for using a healer’s kit). "
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint conjuration"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|3rd"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|500 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, cure light wounds, lesser restoration, creator must have 5 ranks in Heal"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 10,
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_equip_magic_items.lst",
+    "record_key": "Healer's Satchel (Normal)",
+    "sha256": "871cb5f271363cc5bddd0774df39b22e736155eab012cfc0f6e6bd8699cae556"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

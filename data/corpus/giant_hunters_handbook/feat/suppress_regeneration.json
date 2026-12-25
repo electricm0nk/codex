@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Teamwork"
+    ],
+    "key": "Suppress Regeneration",
+    "category": "Combat",
+    "name": "Suppress Regeneration",
+    "description": "You and your allies can extend the length of time the creature's regeneration is suppressed. When you make a successful attack that causes a creature's regeneration ability to cease functioning for at least i round (such as by hitting a troll with alchemist's fire), any ally who also has this feat and is currently threatening the creature can make an attack of opportunity against it. This attack of opportunity deals no damage, but instead extends the time that the creature's regeneration is suppressed by 1 additional round. If multiple allies with this feat hit the creature with this attack of opportunity, the additional rounds of suppression stack.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_feats.lst",
+    "sha256": "f5137789cdccd1fdea8d4b55db8a50d38a8f5f9025516b6e9fe2f914b73690fd",
+    "line": 23,
+    "record_key": "Suppress Regeneration"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

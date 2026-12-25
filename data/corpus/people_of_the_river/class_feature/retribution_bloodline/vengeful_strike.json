@@ -1,0 +1,105 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Retribution Bloodline ~ Vengeful Strike",
+    "name": "Vengeful Strike",
+    "class": "Sorcerer",
+    "description": "Once|PREVAREQ:Sorcerer_MartyredVengefulStrike_Times,1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Retribution Bloodline ~ Vengeful Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Retribution Bloodline ~ Power LVL 09.Sorcerer Bloodline Power.SpecialAttack.Special Attack.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Wildblooded ~ Retribution"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Martyred_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Martyred_BloodlinePower9LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_MartyredVengefulStrike_Times|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_MartyredVengefulStrike_MaxDamage|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Once|PREVAREQ:Sorcerer_MartyredVengefulStrike_Times,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Twice|PREVAREQ:Sorcerer_MartyredVengefulStrike_Times,2"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 times|Sorcerer_MartyredVengefulStrike_Times|PREVARGTEQ:Sorcerer_MartyredVengefulStrike_Times,3"
+      },
+      {
+        "key": "DESC",
+        "value": "per day after a foe has damaged you in melee, as an immediate action you can deal the same amount and type of damage to your foe (maximum %1). This bloodline power replaces gift of blood.|Sorcerer_MartyredVengefulStrike_MaxDamage"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_MartyredVengefulStrike_Times|floor((Sorcerer_Martyred_BloodlinePower9LVL-1)/8)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_MartyredVengefulStrike_MaxDamage|TL*2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(max %1, %2/day)|Sorcerer_MartyredVengefulStrike_MaxDamage|Sorcerer_MartyredVengefulStrike_Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_MartyredVengefulStrike_Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|MartyredBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/support/potr_abilities_class_boa.lst",
+    "sha256": "d8d07d8cf150d44ab51116b2c792d310a1e9926375bebad7a34fd33a89b61cc4",
+    "line": 18,
+    "record_key": "Retribution Bloodline ~ Vengeful Strike"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

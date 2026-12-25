@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Wild Talent ~ Pillar",
+    "name": "Pillar",
+    "class": "Wild Talent",
+    "description": "Element earth, water, or wood; Type utility (Sp); Level 3; Burn 0; You create a 5-foot-by-5-foot pillar of ice, packed dirt, or tangled roots with a height of up to 15 feet. This takes 1 full round, during which time the ground within the affected area rumbles conspicuously, but it rises only at the end of the round. You can't create a pillar in an area occupied by or adjacent to any creatures unless all such creatures are willing, and if an unwilling creature moves into the area before the pillar finishes rising, it can disrupt and foil the pillar. As the pillar springs into existence, willing creatures and objects within the affected area are lifted with it. The pillar can't be used to crush creatures or objects against the ceiling; if insufficient room is available for the pillar and any creatures or objects on it, the pillar reaches only the maximum possible height. You can't create a pillar under a Large or larger creature. The pillar has AC 4, hardness 0, and %1 hit points. Scaling the pillar's rough edges requires a successful DC 15 Climb check. When destroyed, when you create a new pillar, or when %2 rounds have elapsed, the pillar crumbles, melts, or withers away, gently lowering anything on it back to the ground.|KineticistLVL*3|max(1,CON)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Pillar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Utility Wild Talent"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Wild Talent ~ Kinetic Cover"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:KineticistLVL_Earth,3],[PREVARGTEQ:KineticistLVL_Water,3],[PREVARGTEQ:KineticistLVL_Wood,3]"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Kinetic cover"
+      },
+      {
+        "key": "DESC",
+        "value": "Element earth, water, or wood; Type utility (Sp); Level 3; Burn 0; You create a 5-foot-by-5-foot pillar of ice, packed dirt, or tangled roots with a height of up to 15 feet. This takes 1 full round, during which time the ground within the affected area rumbles conspicuously, but it rises only at the end of the round. You can't create a pillar in an area occupied by or adjacent to any creatures unless all such creatures are willing, and if an unwilling creature moves into the area before the pillar finishes rising, it can disrupt and foil the pillar. As the pillar springs into existence, willing creatures and objects within the affected area are lifted with it. The pillar can't be used to crush creatures or objects against the ceiling; if insufficient room is available for the pillar and any creatures or objects on it, the pillar reaches only the maximum possible height. You can't create a pillar under a Large or larger creature. The pillar has AC 4, hardness 0, and %1 hit points. Scaling the pillar's rough edges requires a successful DC 15 Climb check. When destroyed, when you create a new pillar, or when %2 rounds have elapsed, the pillar crumbles, melts, or withers away, gently lowering anything on it back to the ground.|KineticistLVL*3|max(1,CON)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 139,
+    "record_key": "Wild Talent ~ Pillar"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

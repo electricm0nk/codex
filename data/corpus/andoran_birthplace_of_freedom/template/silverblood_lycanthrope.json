@@ -27,9 +27,9 @@
     "line": 9,
     "record_key": "Silverblood Lycanthrope"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:simple_filename_kind_ingest"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

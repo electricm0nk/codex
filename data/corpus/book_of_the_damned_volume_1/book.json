@@ -71,10 +71,48 @@
         "module": "book_of_the_damned_volume_1"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 1
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 19,
         "file": "botd1_abilities_class.lst"
+      }
+    ],
+    "companion_screen_label": [
+      {
+        "at": 15,
+        "code": "BOTD1",
+        "label": "Book of the Damned, Volume 1"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 15,
+        "code": "BOTD1"
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 2,
+        "monster_name": "Book of the Damned, Volume 1"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 3,
+        "code": "BOTD1",
+        "label": "Book of the Damned, Volume 1"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 2,
+        "const": "BOOK_BOTD1",
+        "shape": 1
       }
     ],
     "rule_set_book_content_dump": [

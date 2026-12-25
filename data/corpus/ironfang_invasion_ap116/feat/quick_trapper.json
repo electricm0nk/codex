@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Chernasardo Warden"
+    ],
+    "key": "Quick Trapper",
+    "category": "General",
+    "name": "Quick Trapper",
+    "description": "Your trap-making proficiency improves greatly. When setting a ranger trap, you can do so as a standard action rather than a full-round action. If you do so, the trap DC is reduced by 5.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Trapper ~ Trap",
+      "PRESKILL:1,Survival=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_abilities_feat.lst",
+    "sha256": "078902e6437a1f04609ca1dad610debe7c9f32262f0a63ec21a69202bc9aa5f2",
+    "line": 9,
+    "record_key": "Quick Trapper"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,602 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "andoran_birthplace_of_freedom/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "andoran_birthplace_of_freedom",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 23,
+        "field": "description"
+      },
+      {
+        "row": 24,
+        "field": "description"
+      },
+      {
+        "row": 25,
+        "field": "description"
+      },
+      {
+        "row": 26,
+        "field": "description"
+      },
+      {
+        "row": 27,
+        "field": "description"
+      },
+      {
+        "row": 28,
+        "field": "description"
+      },
+      {
+        "row": 29,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "key": "Cervapral ~ Enchantment Sense",
+      "name": "Enchantment Sense",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Cervaprals have an innate sense for magical compulsion and control. A cervapral can attempt a Sense Motive check to sense an enchantment as a move action, rather than requiring the normal 1 minute.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Agathion (Cervapral)"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 9,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Cervapral ~ Mercies",
+      "name": "Mercies",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "A cervapral's lay on hands ability removes disease (as remove disease) and fatigue in addition to curing damage.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Agathion (Cervapral)"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 10,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Cervapral ~ Pronghorn",
+      "name": "Pronghorn",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "A cervapral's gore attack is considered a primary natural weapon, even when used in conjunction with a weapon attack.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Agathion (Cervapral)"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 11,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Cervapral ~ Sprint",
+      "name": "Sprint",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Once per minute, a cervapral can move at 10 times its normal speed (500 feet) when it makes a charge.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Agathion (Cervapral)"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 12,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Bee-Man ~ Apian Emissaries",
+      "name": "Apian Emissaries",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [],
+      "description": "The Bee-Man can use bees to duplicate the effect of pryings eye or whispering wind at will (caster level 13th). A successful DC 15 Perception check identifies the presence of the bees that act as the sensors for these spells, but a DC 20 Knowledge (nature) check is required to realize they are behaving under outside influence.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 17,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Bee-Man ~ Poison",
+      "name": "Poison",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Type injury (slam); save Fort DC 23; frequency 1/round for 6 rounds; effect 1d4 Str; cure 2 consecutive saves.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 18,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Bee-Man ~ Speak with Vermin",
+      "name": "Speak with Vermin",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [],
+      "description": "Constant effect - operates as speak with plants, but for vermin.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 19,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Bee-Man ~ Swarmlike",
+      "name": "Swarmlike",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "The Bee-Man exists as a hive mind controlling a body of swarming bees. He is immune to any physical spell or effect that targets a specific number of creatures (including single-target spells). This immunity doesn't apply to spells and effects generated by the Bee-Man himself, nor to mind-affecting effects that target single creatures. The Bee-Man takes half again as much damage (+50%%) from damaging area effects. He is also susceptible to high winds and is treated as a Diminutive creature for the purposes of determining wind effects. The Bee-Man can be targeted by spells as if he were a creature of the vermin type.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 20,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Bee-Man ~ Taboo Name",
+      "name": "Taboo Name",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Whenever the Bee-Man's full name (Vernon Vestha) is spoken within 13 miles, he hears it as if using clairaudience/clairvoyance. He also learns the speaker's direction and distance.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 21,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Candlestone Courtier ~ Fey Bargain",
+      "name": "Fey Bargain",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Once per week, a Candlestone courtier can grant a limited wish or a permanent +2 inherent bonus to one ability score. In exchange, the bargainer is cursed to be carried off in its dreams each night by the courtier to a never-ending fey ball that, while pleasant as often as not, affects the dreamer as nightmare, requiring a saving throw each night (Will DC 21 negates). The DC to remove this curse is reduced by 4 if the courtier is killed, and a successful coup de grace on the courtier with a cold iron weapon automatically ends the curse. Ending the curse also ends any noninstantaneous effects of the bargain. A creature can have only one fey bargain at a time.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Candlestone Courtier"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 26,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Candlestone Courtier ~ Spellthrust",
+      "name": "Spellthrust",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "When a courtier threatens a critical hit, it can trigger a spell-like ability with a range of touch against the target. If the critical hit is confirmed, the target must save twice, using the lower result.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Candlestone Courtier"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 27,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Fellsig ~ Lava Ball",
+      "name": "Lava Ball",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "As a full-round action, a fellsig can regurgitate a ball of lava into its fist and hurl it with a range increment of 30 feet. Any creature struck must succeed at a DC %1 Reflex save or catch fire and take 1d6 points of fire damage at the start of its turn for an additional 1d4 rounds.",
+      "description_variables": [
+        "12+CHA"
+      ],
+      "source_page": null,
+      "owners": [
+        "Fellsig"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 32,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Fellsig ~ Molten Heart",
+      "name": "Molten Heart",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Beneath the slabs of igneous rock that compose a fellsig's body are organs of superheated rock and fumes. A creature that confirms a critical hit against a fellsig in melee is struck by a jet of flaming ash that deals 2d6 points of fire damage (Reflex DC 13 half).",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Fellsig"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 33,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Erinat ~ Discordant Aura",
+      "name": "Discordant Aura",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [
+        "Aura"
+      ],
+      "description": "An erinat radiates an aura that imparts both gullibility and susceptibility to mental influence. Creatures within a 20-foot radius take a -2 penalty on saves against compulsion effects, and Bluff checks attempted against such creatures gain a +5 bonus. This bonus also applies on opposed Charisma checks against a charmed creature within the aura.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Gremlin (Erinat)"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 38,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Erinat ~ Lashing Chains",
+      "name": "Lashing Chains",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Erinats have 5-foot reach when attacking on their turn with their spiked chains, though they don't threaten adjacent squares when it is not their turn.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Gremlin (Erinat)"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 39,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Erinat ~ Malicious Mischief",
+      "name": "Malicious Mischief",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "A pair of erinats working together for 1 round can present an item and compel a creature to take it. This functions as beguiling gift (DC 13), but rather than using the item in the appropriate fashion, the recipient is compelled to use the item to attack a random non-gremlin creature within 30 feet, even if the recipient must use the item as an improvised weapon. Additionally, a group of six erinats working together over the course of 1 hour can create an effect identical to malicious spite (DC 16) on any living creature. This effect functions at CL 6th, and the target creature must be either willing or helpless.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Gremlin (Erinat)"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 40,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Ragewight ~ Create Spawn",
+      "name": "Create Spawn",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Most humanoids slain by a ragewight rise as cairn wights (though with chaotic evil alignments) in 1d4 rounds. However, humanoids with 6 or more Hit Dice and the rage class feature instead become ragewights, retaining the rage powers they had in life. Such spawn are under the command of their creator until its death, at which point they become free-willed undead.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Ragewight"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 45,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Ragewight ~ Savage Fury",
+      "name": "Savage Fury",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A ragewight can trigger a savage fury as a free action. It can use this fury for 24 rounds each day. These rounds don't need to be consecutive. The ragewight gains a +6 profane bonus to its Strength and Charisma and a +3 profane bonus on Will saves when using this fury. When a ragewight ends its fury, it is staggered for 1d4 rounds and can't resume its fury during this time. This ability otherwise functions as the greater rage barbarian class feature, treating the ragewight's racial Hit Dice as its barbarian level for the purposes of rage and any rage powers. NOTE: Stats given are for during a savage fury. Typical rage powers are animal fury, intimidating glare, knockback, superstition (+4 morale bonus vs. spells, supernatural abilities, and spell-like abilities), unexpected strike",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Ragewight"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 46,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Sawdust Slough ~ Choking Chaff",
+      "name": "Choking Chaff",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Aura"
+      ],
+      "description": "A sawdust slough constantly releases particles of plant matter that form a cloud of choking dust around it. Creatures beginning their turns adjacent to a sawdust slough are coated with this dust, revealing invisible creatures (as glitterdust, though without any of that spell's other effects) and dazzling creatures as long as they remain adjacent to it and for 1d3 rounds thereafter. In addition, creatures that breathe that begin their turns adjacent to the sawdust slough are sickened for the same duration (Fortitude DC %1 negates). Creatures that hold their breath before being exposed to the choking chaff aura are immune to the sickening effect for as long as they hold their breath. A sawdust slough's choking chaff aura is burned off when it takes fire damage, and does not become active again until the end of the sawdust slough's next turn.",
+      "description_variables": [
+        "CON+13"
+      ],
+      "source_page": null,
+      "owners": [
+        "Sawdust Slough"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 51,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Sawdust Slough ~ Flammable",
+      "name": "Flammable",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Sawdust sloughs and the particulate cloud surrounding them are highly flammable, causing any damaging flame around them to flare up in gouts of fire. Any creature adjacent to a sawdust slough (including creatures engulfed by it) when it takes fire damage must succeed at a DC %1 Reflex save or take half as much fire damage as that dealt to the sawdust slough.",
+      "description_variables": [
+        "CON+13"
+      ],
+      "source_page": null,
+      "owners": [
+        "Sawdust Slough"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 52,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Silverblooded Lycanthrope",
+      "name": "Silverblooded Lycanthrope",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "LycanthropeType"
+      ],
+      "description": null,
+      "description_variables": [],
+      "source_page": "p.60",
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 55,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Silverblooded Damage Reduction",
+      "name": "Silverblooded Damage Reduction",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "A silverblood lycanthrope gains DR 1/─ in animal or hybrid form. When the moon is at least half full, this increases to DR 3/─, and during the nights of the full moon the silverblood lycanthrope gains DR 10/─.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 56,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Silverblooded Lycanthrope ~ Lunar Sympathy",
+      "name": "Lunar Sympathy",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "A silverblood lycanthrope is filled with enthusiastic vigor when the light of the moon is strongest. When the moon is at least half full, a silverblood lycanthrope gains the benefit of bless whenever it is outdoors at night. On nights of the full moon, a silverblood lycanthrope gains the effect of heroism rather than bless, and retains the benefit indoors. When the moon is less than half full, a silverblood lycanthrope becomes fatigued during the night. On nights of the new moon, a silverblood lycanthrope becomes fatigued during the day and each night becomes exhausted and takes 1d4 points of Constitution damage. A successful DC 20 Fortitude save reduces the Constitution damage by half.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 58,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Talmandor ~ Benevolent Mercy",
+      "name": "Benevolent Mercy",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "[redacted PI]",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 65,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Talmandor ~ Channel Positive Energy",
+      "name": "Channel Positive Energy",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "[redacted PI]",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 66,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Talmandor ~ Coruscating Charge",
+      "name": "Coruscating Charge",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "[redacted PI]",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 67,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Talmandor ~ Protective Aura",
+      "name": "Protective Aura",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [
+        "Aura"
+      ],
+      "description": "[redacted PI]",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 68,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Talmandor ~ Quell the Profane",
+      "name": "Quell the Profane",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [
+        "Aura"
+      ],
+      "description": "[redacted PI]",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 69,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Talmandor ~ Sacred Slasher",
+      "name": "Sacred Slasher",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "[redacted PI]",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 70,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Talmandor ~ Twin Talons",
+      "name": "Twin Talons",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "[redacted PI]",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 71,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Misdirection ~ Constant",
+      "name": "Misdirection",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [],
+      "description": "You can use Misdirection, as per the spell, as a constant ability. Constant spell-like abilities function at all times but can be dispelled. Constant spell-like abilities can be reactivated as a swift action.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Candlestone Courtier"
+      ],
+      "source_file": "abof_abilities_race",
+      "source_line": 74,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Cloak of Winds ~ Constant",
+      "name": "Cloak of Winds",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [],
+      "description": "You can use Cloak of Winds, as per the spell, as a constant ability. Constant spell-like abilities function at all times but can be dispelled. Constant spell-like abilities can be reactivated as a swift action.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "abof_abilities_race",
+      "source_line": 75,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

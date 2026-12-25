@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 35600.0,
+    "description": null,
+    "key": "Thorned Manacles",
+    "name": "Thorned Manacles",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Wondrous.SLOT_Wrist.Magic.Bracer"
+      },
+      {
+        "key": "COST",
+        "value": "35600"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 35,
+    "path": "pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_equip.lst",
+    "record_key": "Thorned Manacles",
+    "sha256": "5f9df370890b21d4017328684b75bec106e8079c9d678d9d3c256fffac3e9b18"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

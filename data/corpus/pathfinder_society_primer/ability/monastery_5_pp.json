@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:58Z",
+  "data": {
+    "key": "Vanity ~ Monastery",
+    "name": "Monastery (5 PP)",
+    "description": "Your accomplishments have earned you an invitation from a prestigious school of meditation, athletics, or combat arts. Regularly training with the monastery's instructors builds endurance and patience, granting you the discipline to train faster and more efficiently. When using the retraining rules presented in Pathfinder RPG Ultimate Campaign to retrain any character ability that would take 5 or more days to complete, you reduce the number of days needed per retraining action by 1.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vanity ~ Monastery"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vanity.Vanities.MEMBERSHIPS.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Your accomplishments have earned you an invitation from a prestigious school of meditation, athletics, or combat arts. Regularly training with the monastery's instructors builds endurance and patience, granting you the discipline to train faster and more efficiently. When using the retraining rules presented in Pathfinder RPG Ultimate Campaign to retrain any character ability that would take 5 or more days to complete, you reduce the number of days needed per retraining action by 1."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities.lst",
+    "sha256": "9f96472c5059e7b152310d9963cfded64a51c47c1a4c683d9914433817dd96a2",
+    "line": 36,
+    "record_key": "Vanity ~ Monastery"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,695 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "legacy_of_dragons/companion_data/COMPANIONS",
+  "licence": {
+    "license": "OGL",
+    "book": "legacy_of_dragons",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Companion (Aether Drake)",
+      "name": "Drake Companion (Aether)",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        }
+      ],
+      "reach_feet": 0,
+      "race_type": "Dragon",
+      "race_subtype": "Drake Companion|DrakeCompanionBase|Aether",
+      "monster_class": "Dragon:1",
+      "type_segments": [
+        "Dragon"
+      ],
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        },
+        {
+          "name": "Tail Slap",
+          "damage_dice": null
+        },
+        {
+          "name": "Drake Companion Traits",
+          "damage_dice": null
+        }
+      ],
+      "natural_attack_damage_bonuses": [],
+      "skill_ability_diff_bonuses": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -2
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "CON",
+          "amount": 0
+        },
+        {
+          "ability": "INT",
+          "amount": -6
+        },
+        {
+          "ability": "WIS",
+          "amount": 0
+        },
+        {
+          "ability": "CHA",
+          "amount": -4
+        }
+      ],
+      "natural_armor": null,
+      "source_page": "p.22",
+      "ability_keys": [
+        "Drake Companion ~ Magic Attacks",
+        "Drake Companion ~ Mount"
+      ],
+      "external_ability_refs": [],
+      "external_ability_ref_conditions": [],
+      "source_file": "lod_races_companion",
+      "source_line": 11
+    },
+    {
+      "key": "Companion (Air Drake)",
+      "name": "Drake Companion (Air)",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        }
+      ],
+      "reach_feet": 0,
+      "race_type": "Dragon",
+      "race_subtype": "Drake Companion|DrakeCompanionBase|Air",
+      "monster_class": "Dragon:1",
+      "type_segments": [
+        "Dragon"
+      ],
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        },
+        {
+          "name": "Tail Slap",
+          "damage_dice": null
+        },
+        {
+          "name": "Drake Companion Traits",
+          "damage_dice": null
+        }
+      ],
+      "natural_attack_damage_bonuses": [],
+      "skill_ability_diff_bonuses": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -2
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "CON",
+          "amount": 0
+        },
+        {
+          "ability": "INT",
+          "amount": -6
+        },
+        {
+          "ability": "WIS",
+          "amount": 0
+        },
+        {
+          "ability": "CHA",
+          "amount": -4
+        }
+      ],
+      "natural_armor": null,
+      "source_page": "p.22",
+      "ability_keys": [
+        "Drake Companion ~ Mount",
+        "Drake Companion ~ Glide"
+      ],
+      "external_ability_refs": [],
+      "external_ability_ref_conditions": [],
+      "source_file": "lod_races_companion",
+      "source_line": 12
+    },
+    {
+      "key": "Companion (Cold Drake)",
+      "name": "Drake Companion (Cold)",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        }
+      ],
+      "reach_feet": 0,
+      "race_type": "Dragon",
+      "race_subtype": "Drake Companion|DrakeCompanionBase|Cold",
+      "monster_class": "Dragon:1",
+      "type_segments": [
+        "Dragon"
+      ],
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        },
+        {
+          "name": "Tail Slap",
+          "damage_dice": null
+        },
+        {
+          "name": "Drake Companion Traits",
+          "damage_dice": null
+        }
+      ],
+      "natural_attack_damage_bonuses": [],
+      "skill_ability_diff_bonuses": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -2
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "CON",
+          "amount": 0
+        },
+        {
+          "ability": "INT",
+          "amount": -6
+        },
+        {
+          "ability": "WIS",
+          "amount": 0
+        },
+        {
+          "ability": "CHA",
+          "amount": -4
+        }
+      ],
+      "natural_armor": null,
+      "source_page": "p.22",
+      "ability_keys": [
+        "Drake Companion ~ Mount",
+        "Drake Companion ~ Breath Weapon (Cold)"
+      ],
+      "external_ability_refs": [],
+      "external_ability_ref_conditions": [],
+      "source_file": "lod_races_companion",
+      "source_line": 13
+    },
+    {
+      "key": "Companion (Earth Drake)",
+      "name": "Drake Companion (Earth)",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        }
+      ],
+      "reach_feet": 0,
+      "race_type": "Dragon",
+      "race_subtype": "Drake Companion|DrakeCompanionBase|Earth",
+      "monster_class": "Dragon:1",
+      "type_segments": [
+        "Dragon"
+      ],
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        },
+        {
+          "name": "Tail Slap",
+          "damage_dice": null
+        },
+        {
+          "name": "Drake Companion Traits",
+          "damage_dice": null
+        }
+      ],
+      "natural_attack_damage_bonuses": [],
+      "skill_ability_diff_bonuses": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -2
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "CON",
+          "amount": 0
+        },
+        {
+          "ability": "INT",
+          "amount": -6
+        },
+        {
+          "ability": "WIS",
+          "amount": 0
+        },
+        {
+          "ability": "CHA",
+          "amount": -4
+        }
+      ],
+      "natural_armor": null,
+      "source_page": "p.22",
+      "ability_keys": [
+        "Drake Companion ~ Mount",
+        "Drake Companion ~ Burrow"
+      ],
+      "external_ability_refs": [],
+      "external_ability_ref_conditions": [],
+      "source_file": "lod_races_companion",
+      "source_line": 14
+    },
+    {
+      "key": "Companion (Fire Drake)",
+      "name": "Drake Companion (Fire)",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        }
+      ],
+      "reach_feet": 0,
+      "race_type": "Dragon",
+      "race_subtype": "Drake Companion|DrakeCompanionBase|Fire",
+      "monster_class": "Dragon:1",
+      "type_segments": [
+        "Dragon"
+      ],
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        },
+        {
+          "name": "Tail Slap",
+          "damage_dice": null
+        },
+        {
+          "name": "Drake Companion Traits",
+          "damage_dice": null
+        }
+      ],
+      "natural_attack_damage_bonuses": [],
+      "skill_ability_diff_bonuses": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -2
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "CON",
+          "amount": 0
+        },
+        {
+          "ability": "INT",
+          "amount": -6
+        },
+        {
+          "ability": "WIS",
+          "amount": 0
+        },
+        {
+          "ability": "CHA",
+          "amount": -4
+        }
+      ],
+      "natural_armor": null,
+      "source_page": "p.22",
+      "ability_keys": [
+        "Drake Companion ~ Mount",
+        "Drake Companion ~ Breath Weapon (Fire)"
+      ],
+      "external_ability_refs": [],
+      "external_ability_ref_conditions": [],
+      "source_file": "lod_races_companion",
+      "source_line": 15
+    },
+    {
+      "key": "Companion (Water Drake)",
+      "name": "Drake Companion (Water)",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        }
+      ],
+      "reach_feet": 0,
+      "race_type": "Dragon",
+      "race_subtype": "Drake Companion|DrakeCompanionBase|Water",
+      "monster_class": "Dragon:1",
+      "type_segments": [
+        "Dragon"
+      ],
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        },
+        {
+          "name": "Tail Slap",
+          "damage_dice": null
+        },
+        {
+          "name": "Drake Companion Traits",
+          "damage_dice": null
+        }
+      ],
+      "natural_attack_damage_bonuses": [],
+      "skill_ability_diff_bonuses": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -2
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "CON",
+          "amount": 0
+        },
+        {
+          "ability": "INT",
+          "amount": -6
+        },
+        {
+          "ability": "WIS",
+          "amount": 0
+        },
+        {
+          "ability": "CHA",
+          "amount": -4
+        }
+      ],
+      "natural_armor": null,
+      "source_page": "p.22",
+      "ability_keys": [
+        "Drake Companion ~ Mount",
+        "Drake Companion ~ Swim"
+      ],
+      "external_ability_refs": [],
+      "external_ability_ref_conditions": [],
+      "source_file": "lod_races_companion",
+      "source_line": 16
+    },
+    {
+      "key": "Calligraphy Wyrm",
+      "name": "Calligraphy Wyrm",
+      "size": "D",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 10
+        },
+        {
+          "mode": "Fly",
+          "feet": 80
+        }
+      ],
+      "reach_feet": 0,
+      "race_type": "Dragon",
+      "race_subtype": null,
+      "monster_class": "Dragon:3",
+      "type_segments": [
+        "Dragon"
+      ],
+      "natural_attacks": [
+        {
+          "name": "Gore",
+          "damage_dice": "1d2"
+        }
+      ],
+      "natural_attack_damage_bonuses": [],
+      "skill_ability_diff_bonuses": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -6
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "INT",
+          "amount": 2
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": 2
+        }
+      ],
+      "natural_armor": null,
+      "source_page": "p.26",
+      "ability_keys": [
+        "Calligraphy Wyrm ~ Change Shape",
+        "Calligraphy Wyrm ~ Ink Spray"
+      ],
+      "external_ability_refs": [],
+      "external_ability_ref_conditions": [],
+      "source_file": "lod_races_companion",
+      "source_line": 22
+    },
+    {
+      "key": "Familiar (Calligraphy Wyrm)",
+      "name": "Familiar (Calligraphy Wyrm)",
+      "size": "D",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 10
+        },
+        {
+          "mode": "Fly",
+          "feet": 80
+        }
+      ],
+      "reach_feet": 0,
+      "race_type": "Dragon",
+      "race_subtype": null,
+      "monster_class": "Dragon:3",
+      "type_segments": [
+        "Dragon"
+      ],
+      "natural_attacks": [
+        {
+          "name": "Gore",
+          "damage_dice": "1d2"
+        }
+      ],
+      "natural_attack_damage_bonuses": [],
+      "skill_ability_diff_bonuses": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -6
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "INT",
+          "amount": 2
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": 2
+        }
+      ],
+      "natural_armor": null,
+      "source_page": "p.26",
+      "ability_keys": [
+        "Calligraphy Wyrm ~ Change Shape",
+        "Calligraphy Wyrm ~ Ink Spray"
+      ],
+      "external_ability_refs": [],
+      "external_ability_ref_conditions": [],
+      "source_file": "lod_races_companion",
+      "source_line": 23
+    },
+    {
+      "key": "Familiar (Pseudowyvern)",
+      "name": "Familiar (Pseudowyvern)",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 10
+        },
+        {
+          "mode": "Fly",
+          "feet": 60
+        }
+      ],
+      "reach_feet": 0,
+      "race_type": "Dragon",
+      "race_subtype": null,
+      "monster_class": "Dragon:3",
+      "type_segments": [
+        "Dragon"
+      ],
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": "1d3"
+        },
+        {
+          "name": "Sting",
+          "damage_dice": "1d2"
+        }
+      ],
+      "natural_attack_damage_bonuses": [],
+      "skill_ability_diff_bonuses": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -2
+        },
+        {
+          "ability": "DEX",
+          "amount": 4
+        },
+        {
+          "ability": "CON",
+          "amount": 2
+        },
+        {
+          "ability": "INT",
+          "amount": -4
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": -2
+        }
+      ],
+      "natural_armor": 3,
+      "source_page": "p.27",
+      "ability_keys": [
+        "Pseudowyvern ~ Poison"
+      ],
+      "external_ability_refs": [],
+      "external_ability_ref_conditions": [],
+      "source_file": "lod_races_companion",
+      "source_line": 24
+    },
+    {
+      "key": "Pseudowyvern",
+      "name": "Pseudowyvern",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 10
+        },
+        {
+          "mode": "Fly",
+          "feet": 60
+        }
+      ],
+      "reach_feet": 0,
+      "race_type": "Dragon",
+      "race_subtype": null,
+      "monster_class": "Dragon:3",
+      "type_segments": [
+        "Dragon"
+      ],
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": "1d3"
+        },
+        {
+          "name": "Sting",
+          "damage_dice": "1d2"
+        }
+      ],
+      "natural_attack_damage_bonuses": [],
+      "skill_ability_diff_bonuses": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -2
+        },
+        {
+          "ability": "DEX",
+          "amount": 4
+        },
+        {
+          "ability": "CON",
+          "amount": 2
+        },
+        {
+          "ability": "INT",
+          "amount": -4
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": -2
+        }
+      ],
+      "natural_armor": 3,
+      "source_page": "p.27",
+      "ability_keys": [
+        "Pseudowyvern ~ Poison"
+      ],
+      "external_ability_refs": [],
+      "external_ability_ref_conditions": [],
+      "source_file": "lod_races_companion",
+      "source_line": 25
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Swarm Fighter ~ Mobility",
+    "name": "Mobility",
+    "class": "Fighter",
+    "description": "The swarm fighter gains Mobility as a bonus feat, even if she does not meet the prerequisites.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Swarm Fighter ~ Mobility"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Fighter Class Features.SpecialQuality.Extraordinary.FighterBonusFeat1"
+      },
+      {
+        "key": "DESC",
+        "value": "The swarm fighter gains Mobility as a bonus feat, even if she does not meet the prerequisites."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Mobility"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities_class.lst",
+    "sha256": "217eea58a4677673d785f938bd1a98fd3471a1a77095f12abbedd01da8df601b",
+    "line": 81,
+    "record_key": "Swarm Fighter ~ Mobility"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

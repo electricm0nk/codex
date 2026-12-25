@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Arbitrament",
+    "school": "Evocation",
+    "level": 6,
+    "description": "Any chaotic evil, chaotic good, lawful evil, or lawful good creatures within the area of this spell suffer ill effects based on their Hit Dice."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_spells.lst",
+    "sha256": "9a3947affa51fc8a1b9674077eeb4bcafe5848ebae51e1cc18460700f7c16488",
+    "line": 13,
+    "record_key": "Arbitrament"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

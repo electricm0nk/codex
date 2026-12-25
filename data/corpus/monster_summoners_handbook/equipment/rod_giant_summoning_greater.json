@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 24500.0,
+    "description": null,
+    "key": "Rod (Giant Summoning/Greater)",
+    "name": "Rod (Giant Summoning/Greater)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Greater Rod of Giant Summoning"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Rod.Metamagic"
+      },
+      {
+        "key": "COST",
+        "value": "24500"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "20"
+      }
+    ],
+    "weight_lbs": 5.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 16,
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_equip_magic_items.lst",
+    "record_key": "Rod (Giant Summoning/Greater)",
+    "sha256": "26024e14c9ae977f8cc756b9d620218d697b3b8c9d4a10c4b2766dc3f46e404d"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

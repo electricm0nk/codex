@@ -1,0 +1,49 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/BLOOD_OF_THE_NIGHT_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Conviction",
+      "category": "General",
+      "name": "Conviction",
+      "description": "Your actions are bolstered by divine determination. When you present to a vampire a holy symbol or other object it is averse to, the DC for the creature to overcome such an aversion increases by 2."
+    },
+    {
+      "key": "Hymn Singer",
+      "category": "General",
+      "name": "Hymn Singer",
+      "description": "Your music is infused with your faith. When using bardic performance, you may choose to play, recite, or sing a religious song or piece of scripture of your faith. Each round of bardic performance you spend in this way, you count as presenting a holy symbol, chanting prayers, or ringing a hand bell for the purpose of keeping vampires at bay."
+    },
+    {
+      "key": "Life-Dominant Soul",
+      "category": "General",
+      "name": "Life-Dominant Soul",
+      "description": "You gain unusual resiliency from your mortal heritage. You are healed by channeled positive energy used to heal living creatures and channeled negative energy used to heal undead, but both only heal half the normal amount. You still take damage from positive energy used to harm undead, such as that from channeled energy and lay on hands."
+    },
+    {
+      "key": "Potent Holy Symbol",
+      "category": "General",
+      "name": "Potent Holy Symbol",
+      "description": "In your pious hands, your holy symbol is a shining light of faith. Any round in which you use your holy symbol as a divine focus for the casting of a spell or to channel positive energy, you count as presenting a holy symbol, chanting prayers, or ringing a hand bell for the purpose of keeping vampires at bay."
+    },
+    {
+      "key": "Schooled Resolve",
+      "category": "General",
+      "name": "Schooled Resolve",
+      "description": "Your intensive combat training to fight vampiric forces allows you to fight off their mental spells and effects using your resistance to fear. You add your bravery bonus on Will saves against mind-affecting spells and effects from vampires. This does not stack with the normal bravery bonus on saves against fear effects."
+    },
+    {
+      "key": "Vampiric Companion",
+      "category": "General",
+      "name": "Vampiric Companion",
+      "description": "Just as your undead existence mocks nature, so too are you granted a twisted companion that reflects the vile nature of vampirism. Your animal companion or familiar's type changes to \"undead.\" The creature gains your vampire or dhampir weaknesses and fast healing 5 ·"
+    }
+  ]
+}

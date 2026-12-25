@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:45:12Z",
+  "data": {
+    "key": "Radiation Subdomain",
+    "name": "Radiation Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Radiation Subdomain],[PREVARLT:EarthDomain,1]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KoboldFaithDomain,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Radiating Touch|PREVARGTEQ:DomainEarthAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Acid Resistance|PREVARGTEQ:DomainEarthAbilityTriggerLVL,6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEarth|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEarthLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEarthDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEarthTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEarthAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEarth|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEarthLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEarthDC|10+(DomainEarthLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEarthTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEarthAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Radiation Subdomain=1|Magic Stone|Radiation Subdomain=2|Defoliate|Radiation Subdomain=3|Stone Shape|Radiation Subdomain=4|Blight|Radiation Subdomain=5|Wall of Stone|Radiation Subdomain=6|Stoneskin|Radiation Subdomain=7|Elemental Body IV (Earth Only)|Radiation Subdomain=8|Horrid Wilting|Radiation Subdomain=9|Elemental Swarm (Earth Spell Only)"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Earth"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_domains.lst",
+    "sha256": "b98db5e25478245660eb0d306a82036cc5b6c5f107ec623dc0c891658467419d",
+    "line": 13,
+    "record_key": "Radiation Subdomain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

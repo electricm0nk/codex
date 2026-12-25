@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:49Z",
+  "data": {
+    "key": "Cavalier Order ~ Order of the Scales",
+    "name": "Order of the Scales",
+    "description": "Members of this cavalier order serve the cause of legal integrity. Many order of the scales cavaliers track and apprehend fleeing lawbreakers so that these vagrants may answer for their crimes and make good on their debts.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cavalier Order ~ Order of the Scales"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierOrder.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Members of this cavalier order serve the cause of legal integrity. Many order of the scales cavaliers track and apprehend fleeing lawbreakers so that these vagrants may answer for their crimes and make good on their debts."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Order of the Scales ~ Edicts|PREVARGTEQ:OrderAbilityLvl,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Order of the Scales ~ Challenge|PREVARGTEQ:OrderAbilityLvl,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Order of the Scales ~ Skills|PREVARGTEQ:OrderAbilityLvl,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Order of the Scales ~ Order Abilities|PREVARGTEQ:OrderAbilityLvl,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Order of the Scales ~ Mobile Wall|PREVARGTEQ:OrderAbilityLVL,2|PREVAREQ:OrderAbility2,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Order of the Scales ~ Seek Retribution|PREVARGTEQ:OrderAbilityLVL,8|PREVAREQ:OrderAbility8,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Order of the Scales ~ Sworn Oathkeeper|PREVARGTEQ:OrderAbilityLVL,15|PREVAREQ:OrderAbility15,0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities.lst",
+    "sha256": "4c8a780ad74f423b4e5f7ac6aaff288bb40eeb8754b4d9c4de4c817b9fb63498",
+    "line": 29,
+    "record_key": "Cavalier Order ~ Order of the Scales"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

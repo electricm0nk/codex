@@ -1,0 +1,353 @@
+{
+  "campaign": "Rise of the Runelords Adventure Path",
+  "generated_by": "scripts/book_lane.py",
+  "id": "rise_of_the_runelords_rise_of_the_runelords_ae",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "rotr_abilities.lst"
+      ],
+      "held": 22,
+      "pcgen": 22
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "rotr_equip.lst"
+      ],
+      "held": 35,
+      "pcgen": 35
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment_modifier:rfwpn_cov",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment_modifier:rfwpn_dom",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment_modifier:rfwpn_jea",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment_modifier:rfwpn_mis",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment_modifier:rfwpn_par",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment_modifier:rfwpn_sad",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment_modifier:rfwpn_tyr",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment_modifier:special_ability_runeforged_weapon_covetous",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment_modifier:special_ability_runeforged_weapon_dominant",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment_modifier:special_ability_runeforged_weapon_jealous",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment_modifier:special_ability_runeforged_weapon_miserly",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment_modifier:special_ability_runeforged_weapon_parasitic",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment_modifier:special_ability_runeforged_weapon_sadistic",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:equipment_modifier:special_ability_runeforged_weapon_tyrannical"
+        ]
+      },
+      "files": [
+        "rotr_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 14
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "rise_of_the_runelords_rise_of_the_runelords_ae:feat:lamashtu_s_mark"
+        ]
+      },
+      "files": [
+        "rotr_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {},
+      "files": [
+        "rotr_races.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "rotr_spells.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "template": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "rise_of_the_runelords_rise_of_the_runelords_ae:template:lamashtu_s_gift",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:template:lamia_harridan",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:template:runeslave",
+          "rise_of_the_runelords_rise_of_the_runelords_ae:template:waters_of_lamashtu_koruvus_s_mutation"
+        ]
+      },
+      "files": [
+        "rotr_templates.lst"
+      ],
+      "held": 0,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 22,
+    "isogl": true,
+    "records_processed": 72,
+    "records_redacted": 6,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 80,
+        "date": "2012-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 51,
+        "module": "rise_of_the_runelords_rise_of_the_runelords_ae"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 53,
+        "code": "RotR"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 63
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 63
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 63
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 63,
+        "code": "RotR"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 63
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 59
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 48,
+        "variant": "RiseOfTheRunelordsRiseOfTheRunelordsAe"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 48
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 48
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 48
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 6
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 6
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 10
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 10
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 32,
+        "monster_name": "Rise of the Runelords Adventure Path"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 32,
+        "code": "RotR",
+        "label": "Rise of the Runelords Adventure Path"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 32,
+        "code": "RotR"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 65,
+        "variant": "RiseOfTheRunelordsRiseOfTheRunelordsAe"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 65,
+        "variant": "RiseOfTheRunelordsRiseOfTheRunelordsAe"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 65,
+        "variant": "RiseOfTheRunelordsRiseOfTheRunelordsAe"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 42,
+        "code": "RotR"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 6,
+        "code": "RotR"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 6,
+        "code": "RotR"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 36,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Rise of the Runelords Adventure Path",
+        "lst_rel": "pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_spells.lst",
+        "spell_id": "rise_of_the_runelords_rise_of_the_runelords_ae",
+        "table_id": "rise_of_the_runelords_rise_of_the_runelords_ae/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 6,
+        "spell_id": "rise_of_the_runelords_rise_of_the_runelords_ae"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 6,
+        "spell_file": "rotr_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 6
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 6
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 6,
+        "code": "RotR"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id rise_of_the_runelords_rise_of_the_runelords_ae --pcgen-path pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae (after the join's generators), then check",
+      "what": "equipment_modifier: 14 unit(s) not made in the lane",
+      "where": "data/corpus/rise_of_the_runelords_rise_of_the_runelords_ae/equipment_modifier/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id rise_of_the_runelords_rise_of_the_runelords_ae --pcgen-path pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/rise_of_the_runelords_rise_of_the_runelords_ae/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id rise_of_the_runelords_rise_of_the_runelords_ae --pcgen-path pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae (after the join's generators), then check",
+      "what": "template: 4 unit(s) not made in the lane",
+      "where": "data/corpus/rise_of_the_runelords_rise_of_the_runelords_ae/template/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/*.pcc"
+    }
+  ]
+}

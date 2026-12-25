@@ -1,0 +1,1 @@
+{"var":"vd0765ccdcd68746b","label":"Arcanotoxin Damage Types","declared_by":["black_markets:class_feature:arcanotoxin_damage_type"],"contributions":[{"rule_id":"black_markets:class_feature:arcanotoxin_damage_type","expr":{"Const":1},"when":"Always"}],"provenance":{}}

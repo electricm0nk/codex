@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Masterpiece (Lingering Leitmotif)",
+    "school": null,
+    "level": 2,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_spells.lst",
+    "sha256": "6fc9cee935d225992e5ce1e391d4b7cd0860dcd30665d9206fe76f5890205f90",
+    "line": 9,
+    "record_key": "Masterpiece (Lingering Leitmotif)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

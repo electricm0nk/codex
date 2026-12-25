@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:11Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Botfly Swarm ~ Infestation",
+    "delivery": "Extraordinary",
+    "description": "A living creature injured by a botfly swarm's attack must make a DC %1 Fortitude save or be infested with the swarm's larvae. The larvae may be cut out of the host with a DC 15 Heal check, though each attempt inflicts 1d8 points of damage whether or not it's successful. A Cure Disease spell destroys all larvae without further harm to the host. Botfly larvae: Infestation; Fort DC %1; Onset 1 day; Frequency 1/day; Effect 1d4 Con damage.",
+    "description_variables": [
+      "BotflySwarmInfestationDC"
+    ],
+    "facet": "SpecialAttack",
+    "key": "heart_of_the_jungle:monster_ability:botfly_swarm_infestation",
+    "name": "Infestation",
+    "owners": [
+      "heart_of_the_jungle:monster:botfly_swarm"
+    ],
+    "rename": null,
+    "source_page": "p.59",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_abilities_race.lst",
+    "sha256": "a6c6a249b888d4daa37279c1beb048c9fff01c41063f75a0876191af2bdd05df",
+    "line": 12,
+    "record_key": "Botfly Swarm ~ Infestation"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

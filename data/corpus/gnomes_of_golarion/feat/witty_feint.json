@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Witty Feint",
+    "category": "Combat",
+    "name": "Witty Feint",
+    "description": "Your blending of conversation and martial prowess makes it difficult for opponents to slip past your guard. When you successfully feint against an opponent in combat, instead of denying the opponent his Dexterity bonus, you may gain a dodge bonus to your AC against his attacks. This bonus is equal to your weapon training bonus for your current weapon. The bonus lasts until combat ends, you switch opponents, or you switch to a different weapon, whichever comes first.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.WeaponTraining",
+      "PRERACE:1,Gnome,RACESUBTYPE=Gnome",
+      "PRESKILL:1,Bluff=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/gnomes_of_golarion/gnog_feats.lst",
+    "sha256": "f8915e5d2d1599f1328d715946079b485759ee8a0d7ddf5eeac908b44a0b8095",
+    "line": 18,
+    "record_key": "Witty Feint"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

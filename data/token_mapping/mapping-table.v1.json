@@ -13564,6 +13564,39 @@
       "covers_token_heads": [
         "PRESIZEGT"
       ]
+    },
+    {
+      "token_type": "FAVCLASS",
+      "family": "prereq",
+      "maps_to": "Metadata(ignored-by-sheet)",
+      "rule": "FAVCLASS:<class> on a race or monster line names its favored class: the character's own pick, no sheet term.",
+      "expr_shape": "n/a",
+      "applies_shape": "n/a",
+      "prose_effect": "none",
+      "units": {
+        "non_done": null,
+        "of": null,
+        "basis": "the big join's books: the converter census _tokens.json named the head unmapped (four second_darkness monster lines)",
+        "lane_units": null,
+        "note": null
+      },
+      "examples": [
+        {
+          "raw": "FAVCLASS:<class>"
+        }
+      ],
+      "oracle_check": "sheet-line only",
+      "confidence": "high",
+      "provenance": "lane",
+      "judge": {
+        "refuted": false,
+        "axis": [],
+        "fix": "keep"
+      },
+      "resolved_conflict": [],
+      "covers_token_heads": [
+        "FAVCLASS"
+      ]
     }
   ],
   "rows_added": [
@@ -13578,6 +13611,12 @@
       "at": "704035f9a6a79010ad695fa30dfd2bb2ec41868d",
       "count": 4,
       "why": "the added books carry four PRE heads with no row (PREATT, PRELEGSGTEQ, PREREGION, PRESIZEGT); the converter census named each unmapped."
+    },
+    {
+      "by": "big join (CODEX-213)",
+      "at": "b587c43fb1ad4b855e5098502285cf41c9fd276f",
+      "count": 1,
+      "why": "FAVCLASS (four second_darkness monster lines) had no row; table.rs got its Metadata row in b587c43fb1 and this transcription follows it."
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:11Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Angazhani ~ Martial Training",
+    "delivery": "Extraordinary",
+    "description": "Because of their high intelligence, angazhani are proficient with light and medium armors, simple weapons, and one martial weapon of choice.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "heart_of_the_jungle:monster_ability:angazhani_martial_training",
+    "name": "Martial Training",
+    "owners": [
+      "heart_of_the_jungle:monster:angazhani"
+    ],
+    "rename": null,
+    "source_page": "p.58",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_abilities_race.lst",
+    "sha256": "a6c6a249b888d4daa37279c1beb048c9fff01c41063f75a0876191af2bdd05df",
+    "line": 7,
+    "record_key": "Angazhani ~ Martial Training"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

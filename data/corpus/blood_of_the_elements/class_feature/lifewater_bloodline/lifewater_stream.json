@@ -1,0 +1,105 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Lifewater Bloodline ~ Lifewater Stream",
+    "name": "Lifewater Stream",
+    "class": "Sorcerer",
+    "description": "Once|PREVAREQ:Sorcerer_LifewaterLifewaterStream_Times,1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lifewater Bloodline ~ Lifewater Stream"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Lifewater Bloodline ~ Power LVL 09.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Wildblooded ~ Lifewater"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Elemental_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Elemental_BloodlinePower9LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_LifewaterLifewaterStream_Times|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Once|PREVAREQ:Sorcerer_LifewaterLifewaterStream_Times,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Twice|PREVAREQ:Sorcerer_LifewaterLifewaterStream_Times,2"
+      },
+      {
+        "key": "DESC",
+        "value": "Three times|PREVAREQ:Sorcerer_LifewaterLifewaterStream_Times,3"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 times|Sorcerer_LifewaterLifewaterStream_Times|PREVARGTEQ:Sorcerer_LifewaterLifewaterStream_Times,4"
+      },
+      {
+        "key": "DESC",
+        "value": "per day, you can unleash a surge of restorative elemental water that aids your allies. This ability affects creatures in a 30-foot line extending from your palm, and you can select one of the following conditions to remove from the affected creatures:"
+      },
+      {
+        "key": "DESC",
+        "value": "fatigued, shaken, or sickened.|PREVARLT:Sorcerer_Elemental_BloodlinePower9LVL,17"
+      },
+      {
+        "key": "DESC",
+        "value": "fatigued, shaken, sickened, blinded, deafened, dazed, or staggered.|PREVARGTEQ:Sorcerer_Elemental_BloodlinePower9LVL,17"
+      },
+      {
+        "key": "DESC",
+        "value": "Creatures affected by a more extreme version of the chosen condition (such as exhausted for fatigued, frightened for shaken, and nauseated for sickened) have their condition reduced to the less extreme version."
+      },
+      {
+        "key": "DESC",
+        "value": "This bloodline power replaces elemental blast."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_LifewaterLifewaterStream_Times|max(floor((Sorcerer_Elemental_BloodlinePower9LVL-11)/3),1)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|ElementalBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_abilities_class.lst",
+    "sha256": "f0d2fe196e1c8e42ad1b593d24449078995501195f0311654082893f218b7069",
+    "line": 19,
+    "record_key": "Lifewater Bloodline ~ Lifewater Stream"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

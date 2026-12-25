@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Scuttle",
+    "category": "General",
+    "name": "Scuttle",
+    "description": "You know how to keep your head down and crawl away undetected by larger foes. You can crawl at half your normal speed and can take a 5-foot step when crawling. When crawling, you don't provoke attacks of opportunity from opponents that are one or more size categories larger than you.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_feats.lst",
+    "sha256": "f5137789cdccd1fdea8d4b55db8a50d38a8f5f9025516b6e9fe2f914b73690fd",
+    "line": 21,
+    "record_key": "Scuttle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

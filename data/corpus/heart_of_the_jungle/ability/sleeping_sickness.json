@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:32:47Z",
+  "data": {
+    "key": "Sleeping Sickness",
+    "name": "Sleeping Sickness",
+    "description": "Disease (parasite), injury; Fort DC 14; Onset 1d2 days; Frequency 1/day; Effect 1d4 Wis damage and target is fatigued; Cure 2 consecutive saves or arsenic (see text)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Afflictions"
+      },
+      {
+        "key": "TYPE",
+        "value": "Disease.Affliction"
+      },
+      {
+        "key": "DESC",
+        "value": "Disease (parasite), injury; Fort DC 14; Onset 1d2 days; Frequency 1/day; Effect 1d4 Wis damage and target is fatigued; Cure 2 consecutive saves or arsenic (see text)"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_abilities.lst",
+    "sha256": "0b2e30542a21088e48218e8f7cc182f9e52a07d3c37c34b01b71901307fbfe29",
+    "line": 17,
+    "record_key": "Sleeping Sickness"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

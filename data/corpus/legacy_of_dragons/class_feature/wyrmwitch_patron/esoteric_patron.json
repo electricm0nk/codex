@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Wyrmwitch Patron ~ Esoteric",
+    "name": "Esoteric Patron",
+    "class": "Wyrmwitch Patron",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wyrmwitch Patron ~ Esoteric"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WyrmwitchPatron.SpecialQuality"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=1|Memory Lapse|PREVARGTEQ:WitchPatronLVL,2"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=2|Psychic Reading|PREVARGTEQ:WitchPatronLVL,4"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=3|Nondetection|PREVARGTEQ:WitchPatronLVL,6"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=4|Hypercognition|PREVARGTEQ:WitchPatronLVL,8"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=5|Mind Probe|PREVARGTEQ:WitchPatronLVL,10"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=6|Telepathy|PREVARGTEQ:WitchPatronLVL,12"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=7|Insanity|PREVARGTEQ:WitchPatronLVL,14"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=8|Screen|PREVARGTEQ:WitchPatronLVL,16"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=9|Bilocation|PREVARGTEQ:WitchPatronLVL,18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/support/lod_abilities_class_oa.lst",
+    "sha256": "aa9b5faa6c5d00fd9b87a875c9fd49c0322b08ce27fe2e647a1850243811b313",
+    "line": 29,
+    "record_key": "Wyrmwitch Patron ~ Esoteric"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

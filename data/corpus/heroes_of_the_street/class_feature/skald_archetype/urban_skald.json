@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Skald Archetype ~ Urban Skald",
+    "name": "Urban Skald",
+    "class": "Skald Archetype",
+    "description": "The urban skald finds that challenging and mocking foes is sometimes more effective than inspiring uncontrolled rage in a city.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Skald Archetype ~ Urban Skald"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SkaldArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Skald=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Skald Archetype ~ Urban Skald],[!PREFACT:1,ABILITIES,Skald_Archetype_ArmorProficiencies=True,Skald_Archetype_InspiredRage=True,Skald_Archetype_SongOfMarching=True,Skald_Archetype_DamageReduction=True,Skald_Archetype_DirgeOfDoom=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "The urban skald finds that challenging and mocking foes is sometimes more effective than inspiring uncontrolled rage in a city."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Urban Skald ~ Weapon and Armor Proficiency|PRECLASS:1,Skald=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Urban Skald ~ Controlled Inspired Rage|PRECLASS:1,Skald=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Urban Skald ~ Infuriating Mockery|PRECLASS:1,Skald=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Urban Skald ~ Humiliating Defamation|PRECLASS:1,Skald=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Urban Skald ~ Back of the Crowd|PRECLASS:1,Skald=3"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_ArmorProficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_InspiredRage|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_SongOfMarching|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_DamageReduction|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_DirgeOfDoom|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_ArmorProficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_InspiredRage|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_SongOfMarching|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_DamageReduction|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_DirgeOfDoom|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 193,
+    "record_key": "Skald Archetype ~ Urban Skald"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

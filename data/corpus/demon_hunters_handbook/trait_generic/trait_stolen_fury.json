@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:21:20Z",
+  "data": {
+    "key": "Trait ~ Stolen Fury",
+    "name": "Stolen Fury (Champion)",
+    "description": "You were forced to take part in a demonic ritual as a youth after being captured by cultists. Whatever the ritual's purpose might have been, it didn't work out the way your captors envisionedrather than losing your soul, you absorbed the ritual's energy and made it your own before you escaped to / safety. Today, when you face demons in combat, those energies bolster your fury, granting you a +2 trait bonus on all combat maneuver checks against demons.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Stolen Fury"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Stolen Fury]"
+      },
+      {
+        "key": "DESC",
+        "value": "You were forced to take part in a demonic ritual as a youth after being captured by cultists. Whatever the ritual's purpose might have been, it didn't work out the way your captors envisionedrather than losing your soul, you absorbed the ritual's energy and made it your own before you escaped to / safety. Today, when you face demons in combat, those energies bolster your fury, granting you a +2 trait bonus on all combat maneuver checks against demons."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_abilities.lst",
+    "sha256": "02379ccdbdf4b0a8aa06e128e229bbfb242a6a021cf26714f2367a57d9947e12",
+    "line": 40,
+    "record_key": "Trait ~ Stolen Fury"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

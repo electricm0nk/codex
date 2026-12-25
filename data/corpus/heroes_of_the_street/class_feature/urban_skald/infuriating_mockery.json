@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Urban Skald ~ Infuriating Mockery",
+    "name": "Infuriating Mockery",
+    "class": "Skald",
+    "description": "The urban skald can inspire reckless fury in %1 foes within 30 feet. If the foe fails a Will saving throw (DC %2), it takes a -2 penalty to AC and on attack rolls, cannot use any Intelligence-, Dexterity-, or Charisma-based skills, and must succeed at a concentration check to cast spells (DC = 15 + spell level) for as long as it remains in range of the skald and the performance is maintained.|(SkaldLVL-3)/4|10+SkaldLVL/2+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Urban Skald ~ Infuriating Mockery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Features.UrbanSkaldClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The urban skald can inspire reckless fury in %1 foes within 30 feet. If the foe fails a Will saving throw (DC %2), it takes a -2 penalty to AC and on attack rolls, cannot use any Intelligence-, Dexterity-, or Charisma-based skills, and must succeed at a concentration check to cast spells (DC = 15 + spell level) for as long as it remains in range of the skald and the performance is maintained.|(SkaldLVL-3)/4|10+SkaldLVL/2+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 197,
+    "record_key": "Urban Skald ~ Infuriating Mockery"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

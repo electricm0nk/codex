@@ -1,0 +1,51 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Hubris Subdomain (Glory)",
+    "name": "Hubris Subdomain (Glory)",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "2,[PREMULT:1,[PREDOMAIN:1,Hubris Subdomain (Glory)],[PREVARLT:GloryDomain,1]],[!PREDOMAIN:1,Hubris Subdomain (Nobility)]"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Intimidate"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Core Domain ~ Hubris Subdomain (Glory)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Hubris Subdomain (Glory)=1|Shield of Faith|Hubris Subdomain (Glory)=2|Bless Weapon|Hubris Subdomain (Glory)=3|Searing Light|Hubris Subdomain (Glory)=4|Hollow Heroism|Hubris Subdomain (Glory)=5|Righteous Might|Hubris Subdomain (Glory)=6|Undeath to Death|Hubris Subdomain (Glory)=7|Hollow Heroism (Greater)|Hubris Subdomain (Glory)=8|Holy Aura|Hubris Subdomain (Glory)=9|Overwhelming Presence|PREALIGN:LG,NG,CG,LN,TN,CN"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Hubris Subdomain (Glory)=1|Shield of Faith|Hubris Subdomain (Glory)=2|Aid|Hubris Subdomain (Glory)=3|Searing Light|Hubris Subdomain (Glory)=4|Hollow Heroism|Hubris Subdomain (Glory)=5|Righteous Might|Hubris Subdomain (Glory)=6|Undeath to Death|Hubris Subdomain (Glory)=7|Hollow Heroism (Greater)|Hubris Subdomain (Glory)=8|Unholy Aura|Hubris Subdomain (Glory)=9|Overwhelming Presence|PREALIGN:LE,NE,CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/support/da_domains_ui.lst",
+    "sha256": "6a72a59d1005f377063391204e8594c73cc7a21e6f08f80feaf76f54b62a9084",
+    "line": 5,
+    "record_key": "Hubris Subdomain (Glory)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

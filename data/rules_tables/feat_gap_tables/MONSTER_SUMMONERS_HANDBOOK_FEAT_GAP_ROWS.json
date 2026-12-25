@@ -1,0 +1,115 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/MONSTER_SUMMONERS_HANDBOOK_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Augment Calling",
+      "category": "General",
+      "name": "Augment Calling",
+      "description": "Your attempts to bind or call outsiders are highly potent. Choose a subtype of outsider, such as angel or elemental. When using the planar ally or planar binding spells, you can call 2 additional Hit Dice of outsiders with the chosen subtype. You also gain an additional benefit depending on what spell you are casting. When you call an outsider of the chosen subtype with planar ally spells, you reduce the price it demands for service by 25%, to a minimum of 1,000 gp. When you bind an outsider of the chosen subtype with planar binding spells and request a service of the outsider, you gain a +2 bonus on Charisma checks to do so. [Special] You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a different subtype of outsider."
+    },
+    {
+      "key": "Banishing Critical",
+      "category": "Combat",
+      "name": "Banishing Critical",
+      "description": "Your familiarity with summoning creatures has taught you how to send them away with a well-timed strike. When you confirm a critical hit against a target while using Arcane Strike or with a weapon enhanced by your arcane pool, if the target was summoned by a spell you identified using a Spellcraft check, it must succeed at a Will save (DC ) or be sent back to its home plane as per the dismissal spell."
+    },
+    {
+      "key": "Dimensional Awareness",
+      "category": "Combat",
+      "name": "Dimensional Awareness",
+      "description": "Your exposure to summoned creatures allows you to predict where conjured opponents will likely appear. If a summoned or called creature materializes in a space you threaten, you can make an attack of opportunity against that creature before it acts, gaining a +2 circumstance bonus on the attack roll if you successfully identified the spell used to summon or call that creature. [Normal] A summoned or called creature appears instantly when the spell used to conjure it is completed, allowing for no attack of opportunity against the creature."
+    },
+    {
+      "key": "Dimensional Disruption",
+      "category": "Combat",
+      "name": "Dimensional Disruption",
+      "description": "You've become so adept at combating summoned creatures that you can interrupt the magical energies that summon them to your plane. When you use Dimensional Awareness to make an attack of opportunity against a creature being summoned or called into a square you threaten, you can additionally use an immediate action to attempt to send the creature back to its home plane. Attempt a Spellcraft check (DC = 15 + the creature's CR [minimum 1] + the spell level of the spell that summoned the creature). If you succeed, the creature does not get to act and is immediately sent back to its home plane. [Normal] A summoning or calling spell can be disrupted only by a failed concentration check or by countering the spell."
+    },
+    {
+      "key": "Dispel Focus",
+      "category": "General",
+      "name": "Dispel Focus",
+      "description": "You are skilled at the art of dispelling. Whenever you attempt a dispel check based on your caster level, you gain a +2 bonus on the check."
+    },
+    {
+      "key": "Greater Dispel Focus",
+      "category": "General",
+      "name": "Greater Dispel Focus",
+      "description": "You are a master of the art of dispelling. Whenever you attempt a dispel check based on your caster level, you gain a +2 bonus to the check. This stacks with the bonus from Dispel Focus."
+    },
+    {
+      "key": "Planar Focus",
+      "category": "General",
+      "name": "Planar Focus",
+      "description": "By studying other planes, you've learned to take on aspects of outsiders as well as animals. When you use your animal focus class feature, you can choose outsider aspects unless they conflict with your alignment."
+    },
+    {
+      "key": "Scouting Summons",
+      "category": "Metamagic",
+      "name": "Scouting Summons",
+      "description": "Your experiments with the connection between summoners and the creatures they summon have taught you to see through the eyes of a summoned creature for a short time. When casting a conjuration (summoning) spell that summons a single creature, you can possess the creature as per magic jar (but with no receptacle necessary). If the creature takes damage while you possess it, you must succeed at a concentration check (DC equal to the amount of damage taken) or be ejected from the creature immediately. If the creature takes enough damage to reduce it to 0 hit points or fewer, you are immediately ejected from the creature and take an amount of damage equal to double the level of the spell slot used to summon that creature. A scouting summons spell takes up a spell slot 2 levels higher than the spell's actual level."
+    },
+    {
+      "key": "Solid Shadows",
+      "category": "Metamagic",
+      "name": "Solid Shadows",
+      "description": "Your shadowy illusions are more potent. When casting greater shadow conjuration, greater shadow evocation, shadow conjuration, or shadow evocation (and, at the GM's discretion, any similar spell with the shadow descriptor that mimics a spell of another school), that spell is 20% more real then normal. A solid shadows spell takes up a spell slot 1 level higher than the spell's actual level."
+    },
+    {
+      "key": "Summon Guardian Spirit",
+      "category": "General",
+      "name": "Summon Guardian Spirit",
+      "description": "A guardian spirit has selected you as its ward. Select one creature that qualifies to be an improved familiar, and apply the guardian spirit template (see page 26) to it. That creature is added to either your summon monster III or summon nature's ally III list as a summonable creature. When you summon your guardian spirit, the duration of the spell you use to summon it is 1 minute per level. A guardian spirit is always exactly the same creature, with memory of all the events that occurred while previously summoned; multiple versions of it can't be summoned. If it's killed while summoned, it cannot be summoned again for 24 hours. If you're capable of casting a higher-level summon monster or summon nature's ally spell, you can perform a ritual to attune the guardian spirit to a higher-level version of the spell. This also allows you to change any selections made regarding the abilities the creature gains based on the level of spell used to conjure it (see the table on page 27). This ritual takes 24 hours, and once complete it moves the guardian spirit to the higher-level list of creatures that can be summoned."
+    },
+    {
+      "key": "Tattoo Attunement",
+      "category": "General",
+      "name": "Tattoo Attunement",
+      "description": "You've learned to absorb summoned creatures into temporary spell tattoos. As a standard action, you can touch a single creature that you've summoned, instantly transforming it into a magical tattoo on your body. This tattoo takes up one magic item slot if the summoned creature is Medium or smaller, and one additional adjacent slot for each size category larger than Medium (see page 16 of Pathfinder Campaign Setting: Inner Sea Magic for rules on magical tattoos). You can have only one such tattoo at a time. While in tattoo form, the summoned creature can't take actions and doesn't need to eat, sleep, or breathe; it retains the remaining duration of the summoning spell used to conjure it. The creature can stay in tattoo form for a number of hours equal to your caster level. If the creature is still in tattoo form at the end of that time, the tattoo disappears, the creature is sent back to the plane from which it was summoned, and the remaining duration of the summon is wasted. As a standard action that provokes attacks of opportunity, you can cause the creature to change from a tattoo back into creature form, and appear in a square adjacent to you. The remaining duration of the spell is then expended as normal. The creature is staggered for 1 round after emerging from tattoo form. This is a supernatural ability."
+    },
+    {
+      "key": "Tattoo Conversion",
+      "category": "General",
+      "name": "Tattoo Conversion",
+      "description": "Your have turned your deep knowledge of creating tattoos from summoned creatures into an offensive weapon. Once per day as a standard action that provokes attacks of opportunity, you can make a melee touch attack against a summoned creature to transform it into a magical tattoo on your body as per Tattoo Attunement. When you later transform the creature from tattoo to creature form, you can attempt an opposed Spellcraft check against the creature's original summoner; if that summoner is unconscious or dead, you automatically succeed at the check. If you succeed, the creature must succeed at a Will save (DC = 10 + your caster level) or treat you as the caster of the spell that originally summoned it for the remaining duration of the spell. This is a supernatural ability."
+    },
+    {
+      "key": "Tattoo Transformation",
+      "category": "General",
+      "name": "Tattoo Transformation",
+      "description": "You've learned to take on some of the resistance of a summoned creature when you absorb it as a tattoo. When you use Tattoo Attunement on a creature you've summoned, you can gain that creature's elemental resistance as long as it is in tattoo form. If the creature has resistance to multiple elemental types, you gain only one of them. If the creature is immune to an elemental type, you gain resistance 20 to that type. For example, if the creature has resistance 10 to both fire and cold and immunity to electricity, you can gain resistance 10 to either fire or cold or resistance 20 to electricity as long as the creature is in tattoo form."
+    },
+    {
+      "key": "Versatile Summon Monster",
+      "category": "General",
+      "name": "Versatile Summon Monster",
+      "description": "You've learned to summon a more diverse array of monsters. Pick any two templates from the following list (see Simple Summoning Templates on page 18): aerial, aqueous, chthonic, dark, fiery, or primordial. When you summon one or more creatures that would normally be available with the celestial, entropic, fiendish, or resolute template using a summon monster spell (or an effect that mimics such a spell), you can instead apply one of the chosen templates to each creature. You can apply a different template to each creature you summon. Special: You can select this feat more than once. Each time you do, you can choose an additional two templates."
+    },
+    {
+      "key": "Versatile Summon Nature's Ally",
+      "category": "General",
+      "name": "Versatile Summon Nature's Ally",
+      "description": "You've learned to summon a wider array of creatures. When you summon one or more animals, humanoids, or vermin using a summon nature's ally spell (or an effect that mimics such a spell), instead of granting them the benefit from Augment Summoning, you can instead apply one of the following templates to them: aerial, aqueous, chthonic, fiery, or primordial. If you summon multiple creatures with one casting, they must all have the same template."
+    },
+    {
+      "key": "Expanded Summon Monster",
+      "category": "General",
+      "name": "Expanded Summon Monster",
+      "description": "You can summon allies beyond the reach of most conjurers. For each spell level 1-9, select two creatures from Table 2 (page 28). You then add these creatures to the summon monster table of the same level, allowing you to summon them with the appropriate summon monster spell. Once made, these choices can't be changed. [Special] You can take this feat multiple times. Each time you do, you can select two more monsters from the table below to add to the summon monster table of the same level."
+    },
+    {
+      "key": "Masterpiece (Ballad of the Homesick Wanderer)",
+      "category": "Masterpiece",
+      "name": "Masterpiece (Ballad of the Homesick Wanderer)",
+      "description": "You learn the masterpiece Ballad of the Homesick Wanderer"
+    }
+  ]
+}

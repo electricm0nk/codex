@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Runic Overload",
+    "school": "Evocation",
+    "level": 3,
+    "description": "This spell charges magical runes to an explosive degree. If cast on a creature with magical runes on its body, such as a rune giant or a runescarred creature, it deals %1d6 points of sonic damage to the target and stuns the target for 1 round. When the spell is cast in this way, it must overcome the target's spell resistance. A successful Will save halves the damage and negates the stun effect. The spell can also be cast on other magical runes, such as those from arcane mark or explosive runes. In this case, the resulting explosion deals %2d8 points of sonic damage to all creatures within a 5-foot radius. Creatures in the area that succeed at a Reflex save take half damage. This spell doesn't destroy runes; targeted runes continue to function normally. Mundane runes, such as ones in writing or runic tattoos, cannot be affected by this spell."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_spells.lst",
+    "sha256": "60107df27e781e3e86ee65a59cd038bd95219424ab1359e5b37b67f353688f17",
+    "line": 15,
+    "record_key": "Runic Overload"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

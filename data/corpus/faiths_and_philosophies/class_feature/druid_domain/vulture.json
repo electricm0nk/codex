@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Druid Domain ~ Vulture",
+    "name": "Vulture",
+    "class": "Druid Domain",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Druid Domain ~ Vulture"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Domain ~ Animal"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DruidDomainSelection.SpecialQuality"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Druid=1"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "DruidVultureAllowed,1"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "DruidAnimalTerrainDomainNotAllowed,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainVultureLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainVultureDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainVultureTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainVultureAbilityTriggerLVL|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Druid=1|Deathwatch|Druid=2|Glide|Druid=3|Death Knell|Druid=4|Death Ward|Druid=5|Breath of Life|Druid=6|Circle of Death|Druid=7|Resurrection|Druid=8|Finger of Death|Druid=9|Winds of Vengeance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 47,
+    "record_key": "Druid Domain ~ Vulture"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

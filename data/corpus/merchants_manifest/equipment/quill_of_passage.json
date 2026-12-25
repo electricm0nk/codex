@@ -1,0 +1,75 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 5000.0,
+    "description": "This black-feathered quill has a glowing nib with a small amount of glowing ink inside it. Three times per day, the bearer can place the quill's nib against a wall and say a command word to cause the ink to flow from the pen and draw a doorway onto the wall. The doorway persists for 10 minutes, during which any number of creatures can spend a move action to walk through the door as if it were real. Doorways can be created in this way only on walls that are no more than 6 inches thick. Additionally, a doorway cannot be created if the space on the other side of the targeted wall is blocked (such as by solid stone or dirt, furniture, or another impediment). If the bearer attempts to create a doorway in such an impossible place, the quill's ink simply doesn't flow and a daily use of this item is not expended.",
+    "key": "Quill of Passage",
+    "name": "Quill of Passage",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "5000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Uses per Day / 3|CHARGES[3]"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint transmutation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|5th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|2,500 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, knock, open and shut"
+      },
+      {
+        "key": "DESC",
+        "value": "This black-feathered quill has a glowing nib with a small amount of glowing ink inside it. Three times per day, the bearer can place the quill's nib against a wall and say a command word to cause the ink to flow from the pen and draw a doorway onto the wall. The doorway persists for 10 minutes, during which any number of creatures can spend a move action to walk through the door as if it were real. Doorways can be created in this way only on walls that are no more than 6 inches thick. Additionally, a doorway cannot be created if the space on the other side of the targeted wall is blocked (such as by solid stone or dirt, furniture, or another impediment). If the bearer attempts to create a doorway in such an impossible place, the quill's ink simply doesn't flow and a daily use of this item is not expended."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 49,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Quill of Passage",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

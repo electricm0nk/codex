@@ -1,0 +1,79 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 22301.0,
+    "description": "Deliver enchantment spells with range touch. Additionally, target DC 15 Will save or suffers -5 penalty on Will saves against all enchantment effects created by wielder.",
+    "key": "Sadist's Lash",
+    "name": "Sadist's Lash",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Whip"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.OneHanded.Exotic.Reach.Finesseable.Slashing.Flail"
+      },
+      {
+        "key": "COST",
+        "value": "22301"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +1 ~ Weapon.Special Ability ~ Wounding ~ Weapon"
+      },
+      {
+        "key": "WIELD",
+        "value": "Light"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.425"
+      },
+      {
+        "key": "SPROP",
+        "value": "Deliver enchantment spells with range touch. Additionally, target DC 15 Will save or suffers -5 penalty on Will saves against all enchantment effects created by wielder."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 32,
+    "path": "pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_equip.lst",
+    "record_key": "Sadist's Lash",
+    "sha256": "89965f0bba0ccbd2e2a29cb8a20757db33cde342ca252aeccd879b62f4e4acb8"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

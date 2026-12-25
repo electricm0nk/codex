@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Vessel of the Failed ~ Spiritual Swan Song",
+    "name": "Spiritual Swan Song",
+    "class": "Vessel of the Failed",
+    "description": "When the circumstances are right, the vessel of the failed can become a conduit for his spirit's brush with divinity. Whenever the vessel makes a successful saving throw via the will of the failed ability to avoid completely losing control to his spirit, the vessel gains one use of a spell-like ability tied to the spirit's legend, as noted below. When he gains a use of a spell-like ability, the vessel of the failed can expend it anytime before his next seance. (A vessel might gain multiple uses of these spell-like abilities, depending on how many times he successfully saves to avoid losing control to a spirit.) However, if he loses contact with a spirit during that time, he also loses all uses of the spell-like ability gained from avoiding losing control to that spirit. If the vessel does not expend his uses of these abilities, they disappear when he loses contact with that spirit or when he starts a new seance, whichever comes first. The vessel of the failed can cast chain lightning, freezing sphere, or sirocco APG as a spell-like ability. The vessel must choose which one when he gains a use of this ability. If he gains multiple uses of this ability in a single seance period, the vessel of the failed can make a different choice each time.|PREABILITY:1,CATEGORY=Special Ability,Medium ~ Archmage Spirit The vessel of the failed can cast blade barrier as a spell-like ability.|PREABILITY:1,CATEGORY=Special Ability,Medium ~ Champion Spirit The vessel of the failed can cast antimagic field as a spell-like ability.|PREABILITY:1,CATEGORY=Special Ability,Medium ~ Guardian Spirit The vessel of the failed can cast mass cure moderate wounds or mass inflict moderate wounds as a spell-like ability. The vessel must choose which of these two he can use when he gains a use of this ability. If the vessel of the failed gains multiple uses of this ability in a single seance period, he can choose a different spell-like ability each time.|PREABILITY:1,CATEGORY=Special Ability,Medium ~ Hierophant Spirit The vessel of the failed can cast greater heroism as a spell-like ability.|PREABILITY:1,CATEGORY=Special Ability,Medium ~ Marshal Spirit The vessel of the failed can cast true seeing as a spell-like ability.|PREABILITY:1,CATEGORY=Special Ability,Medium ~ Trickster Spirit",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vessel of the Failed ~ Spiritual Swan Song"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MediumClassFeatures.VesseloftheFailedClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "When the circumstances are right, the vessel of the failed can become a conduit for his spirit's brush with divinity. Whenever the vessel makes a successful saving throw via the will of the failed ability to avoid completely losing control to his spirit, the vessel gains one use of a spell-like ability tied to the spirit's legend, as noted below. When he gains a use of a spell-like ability, the vessel of the failed can expend it anytime before his next seance. (A vessel might gain multiple uses of these spell-like abilities, depending on how many times he successfully saves to avoid losing control to a spirit.) However, if he loses contact with a spirit during that time, he also loses all uses of the spell-like ability gained from avoiding losing control to that spirit. If the vessel does not expend his uses of these abilities, they disappear when he loses contact with that spirit or when he starts a new seance, whichever comes first."
+      },
+      {
+        "key": "DESC",
+        "value": "The vessel of the failed can cast chain lightning, freezing sphere, or sirocco APG as a spell-like ability. The vessel must choose which one when he gains a use of this ability. If he gains multiple uses of this ability in a single seance period, the vessel of the failed can make a different choice each time.|PREABILITY:1,CATEGORY=Special Ability,Medium ~ Archmage Spirit"
+      },
+      {
+        "key": "DESC",
+        "value": "The vessel of the failed can cast blade barrier as a spell-like ability.|PREABILITY:1,CATEGORY=Special Ability,Medium ~ Champion Spirit"
+      },
+      {
+        "key": "DESC",
+        "value": "The vessel of the failed can cast antimagic field as a spell-like ability.|PREABILITY:1,CATEGORY=Special Ability,Medium ~ Guardian Spirit"
+      },
+      {
+        "key": "DESC",
+        "value": "The vessel of the failed can cast mass cure moderate wounds or mass inflict moderate wounds as a spell-like ability. The vessel must choose which of these two he can use when he gains a use of this ability. If the vessel of the failed gains multiple uses of this ability in a single seance period, he can choose a different spell-like ability each time.|PREABILITY:1,CATEGORY=Special Ability,Medium ~ Hierophant Spirit"
+      },
+      {
+        "key": "DESC",
+        "value": "The vessel of the failed can cast greater heroism as a spell-like ability.|PREABILITY:1,CATEGORY=Special Ability,Medium ~ Marshal Spirit"
+      },
+      {
+        "key": "DESC",
+        "value": "The vessel of the failed can cast true seeing as a spell-like ability.|PREABILITY:1,CATEGORY=Special Ability,Medium ~ Trickster Spirit"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/support/dd_abilities_class_oa.lst",
+    "sha256": "a3659037d491cd4388465d2cbaf19f7737f2c801a8a6feff3de3330d381eb451",
+    "line": 15,
+    "record_key": "Vessel of the Failed ~ Spiritual Swan Song"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

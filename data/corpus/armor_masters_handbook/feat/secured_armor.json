@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Secured Armor",
+    "category": "ArmorMastery",
+    "name": "Secured Armor",
+    "description": "You are adept at using your armor to cover your most vulnerable areas. When you are hit by a confirmed critical hit or a sneak attack, there is a 25% chance that the critical hit or sneak attack is negated and damage is instead rolled normally. [Special] This chance stacks with the light fortification and moderate fortification armor special abilities.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Fighter ~ Armor Training",
+      "PREMULT:1,[PRETOTALAB:11],[PRECLASS:1,Fighter=8]",
+      "PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Medium),Armor Proficiency (Heavy)"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 25,
+    "record_key": "Secured Armor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

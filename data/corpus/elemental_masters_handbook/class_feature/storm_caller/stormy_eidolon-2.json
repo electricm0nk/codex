@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Storm Caller ~ Stormy Eidolon ~ Unchained",
+    "name": "Stormy Eidolon",
+    "class": "Summoner",
+    "description": "An unchained summoner with this archetype must select an eidolon subtype that gains resistance or immunity to electricity at 1st level, such as the elemental eidolon. or genie eidolon. This ability alters eidolon.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Storm Caller ~ Stormy Eidolon ~ Unchained"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Summoner Class Features.StormCallerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An unchained summoner with this archetype must select an eidolon subtype that gains resistance or immunity to electricity at 1st level, such as the elemental eidolon. or genie eidolon. This ability alters eidolon."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 273,
+    "record_key": "Storm Caller ~ Stormy Eidolon ~ Unchained"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

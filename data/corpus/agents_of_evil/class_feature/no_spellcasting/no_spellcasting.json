@@ -1,0 +1,117 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "No Spellcasting ~ Antipaladin",
+    "name": "No Spellcasting",
+    "class": "Antipaladin",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "No Spellcasting ~ Antipaladin"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Internal.AntipaladinClassFeatures"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|Antipaladin.RESET|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=1|-floor((CHA+3)/4)|PRECLASS:1,Antipaladin=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=1|-1|PRECLASS:1,Antipaladin=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=1|-1|PRECLASS:1,Antipaladin=9"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=1|-1|PRECLASS:1,Antipaladin=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=1|-1|PRECLASS:1,Antipaladin=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=2|-floor((CHA+2)/4)|PRECLASS:1,Antipaladin=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=2|-1|PRECLASS:1,Antipaladin=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=2|-1|PRECLASS:1,Antipaladin=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=2|-1|PRECLASS:1,Antipaladin=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=2|-1|PRECLASS:1,Antipaladin=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=3|-floor((CHA+1)/4)|PRECLASS:1,Antipaladin=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=3|-1|PRECLASS:1,Antipaladin=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=3|-1|PRECLASS:1,Antipaladin=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=3|-1|PRECLASS:1,Antipaladin=19"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=4|-floor(CHA/4)|PRECLASS:1,Antipaladin=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=4|-1|PRECLASS:1,Antipaladin=14"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=4|-1|PRECLASS:1,Antipaladin=18"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Antipaladin;LEVEL=4|-1|PRECLASS:1,Antipaladin=20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+    "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+    "line": 36,
+    "record_key": "No Spellcasting ~ Antipaladin"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

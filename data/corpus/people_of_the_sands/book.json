@@ -1,0 +1,330 @@
+{
+  "campaign": "People of the Sands",
+  "generated_by": "scripts/book_lane.py",
+  "id": "people_of_the_sands",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "psand_abilities.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "people_of_the_sands:class:living_monolith",
+          "people_of_the_sands:class:thuvian_alchemist"
+        ]
+      },
+      "files": [
+        "psand_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "psand_abilities_class.lst"
+      ],
+      "held": 75,
+      "pcgen": 75
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "psand_equip_general.lst"
+      ],
+      "held": 16,
+      "pcgen": 16
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "people_of_the_sands:equipment_modifier:special_quality_armor_vents_armor",
+          "people_of_the_sands:equipment_modifier:vents_a"
+        ]
+      },
+      "files": [
+        "psand_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "people_of_the_sands:feat:osirinology",
+          "people_of_the_sands:feat:thuvian_grenadier"
+        ]
+      },
+      "files": [
+        "psand_feats.lst"
+      ],
+      "held": 4,
+      "pcgen": 6
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "psand_spells.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "psand_templates.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "psand_abilities.lst"
+      ],
+      "held": 32,
+      "pcgen": 32
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 136,
+    "records_redacted": 48,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Inner Sea Primer",
+      "path": "pathfinder/paizo/player_companion/inner_sea_primer",
+      "status": "held:inner_sea_primer"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/people_of_the_sands",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 142,
+        "date": "2014-02"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 97,
+        "module": "people_of_the_sands"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 32
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 78,
+        "file": "psand_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 105,
+        "code": "PSand"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 115
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 115
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 115
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 115,
+        "code": "PSand"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 115
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 111
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 92,
+        "variant": "PeopleOfTheSands"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 92
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 92
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 92
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 52
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 52
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 109,
+        "variant": "PeopleOfTheSands"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 109,
+        "variant": "PeopleOfTheSands"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 109,
+        "variant": "PeopleOfTheSands"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 88,
+        "code": "PSand"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 52,
+        "code": "PSand"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 52,
+        "code": "PSand"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 82,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "People of the Sands",
+        "lst_rel": "pathfinder/paizo/player_companion/people_of_the_sands/psand_spells.lst",
+        "spell_id": "people_of_the_sands",
+        "table_id": "people_of_the_sands/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 52,
+        "spell_id": "people_of_the_sands"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 52,
+        "spell_file": "psand_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 52
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 52
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 52,
+        "code": "PSand"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id people_of_the_sands --pcgen-path pathfinder/paizo/player_companion/people_of_the_sands (after the join's generators), then check",
+      "what": "class: 2 unit(s) not made in the lane",
+      "where": "data/corpus/people_of_the_sands/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id people_of_the_sands --pcgen-path pathfinder/paizo/player_companion/people_of_the_sands (after the join's generators), then check",
+      "what": "equipment_modifier: 2 unit(s) not made in the lane",
+      "where": "data/corpus/people_of_the_sands/equipment_modifier/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id people_of_the_sands --pcgen-path pathfinder/paizo/player_companion/people_of_the_sands (after the join's generators), then check",
+      "what": "feat: 2 unit(s) not made in the lane",
+      "where": "data/corpus/people_of_the_sands/feat/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/people_of_the_sands\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/people_of_the_sands/*.pcc"
+    }
+  ]
+}

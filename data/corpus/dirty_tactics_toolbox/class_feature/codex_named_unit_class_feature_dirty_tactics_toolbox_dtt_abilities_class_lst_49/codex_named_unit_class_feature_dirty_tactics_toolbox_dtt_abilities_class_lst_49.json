@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_dirty_tactics_toolbox_dtt_abilities_class_lst_49)",
+    "name": "Codex-Named Unit (class_feature_dirty_tactics_toolbox_dtt_abilities_class_lst_49)",
+    "class": null,
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_dirty_tactics_toolbox_dtt_abilities_class_lst_49)"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.ClericArchetype.ClericDomains"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Cleric=1"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_dirty_tactics_toolbox_dtt_abilities_class_lst_49)],[!PREABILITY:1,CATEGORY=Archetype,TYPE.ClericDomains]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "Yes"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Cleric Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_dirty_tactics_toolbox_dtt_abilities_class_lst_49) ~ Pact-Bound|PRECLASS:1,Cleric=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Cleric Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_dirty_tactics_toolbox_dtt_abilities_class_lst_49) ~ Serpent|PRECLASS:1,Cleric=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Cleric Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_dirty_tactics_toolbox_dtt_abilities_class_lst_49) ~ Devil in the Details|PRECLASS:1,Cleric=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Cleric Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_dirty_tactics_toolbox_dtt_abilities_class_lst_49) ~ Shoulder Devil|PRECLASS:1,Cleric=8"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Cleric"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+    "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+    "line": 49,
+    "record_key": "Codex-Named Unit (class_feature_dirty_tactics_toolbox_dtt_abilities_class_lst_49)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dirty_tactics_toolbox:dtt_abilities_class.lst:49"
+  }
+}

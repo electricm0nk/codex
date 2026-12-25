@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Lion Blade ~ Cloud the Mind",
+    "name": "Cloud the Mind",
+    "class": "Lion Blade",
+    "description": "At 7th level, a Lion Blade becomes incredibly difficult to find. Whenever a Lion Blade is using Hide or Move Silently, observers suffer a -5 on their Listen or Spot checks. The Lion Blade gains SR equal to 10 + her class level against divination spells.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lion Blade ~ Cloud the Mind"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.Lion Blade Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 7th level, a Lion Blade becomes incredibly difficult to find. Whenever a Lion Blade is using Hide or Move Silently, observers suffer a -5 on their Listen or Spot checks. The Lion Blade gains SR equal to 10 + her class level against divination spells."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_abilities_class.lst",
+    "sha256": "29cb4f74d51e78a82c6a90686967ac23d62a21e888f2d3a2baa51ba2f61d2e93",
+    "line": 16,
+    "record_key": "Lion Blade ~ Cloud the Mind"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,83 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 4310.0,
+    "description": "A ranseur of the gargoyle appears to have a head crafted of obsidian, but is in fact as hard and resilient as steel. This weapon functions as a +1 ranseur that grants a +4 bonus on disarm checks rather than the typical +2 bonus a ranseur grants. Up to 5 times per day as a swift action, the wielder of a ranseur of the gargoyle can cause its skin to harden for 1 round, gaining a +2 enhancement bonus to its natural armor score. +4 bonus on disarm checks, 5/day as a swift action +2 enhancement bonus to natural armor for 1 round",
+    "key": "Ranseur of the Gargoyle",
+    "name": "Ranseur of the Gargoyle",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Ranseur of the Gargoyle"
+      },
+      {
+        "key": "KEY",
+        "value": "Ranseur of the Gargoyle"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Obsidian.Special Ability ~ +1 ~ Weapon.Special Ability ~ Enhancement Cost|2000"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint transmutation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|5th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|2,310 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Magic Arms and Armor, barkskin"
+      },
+      {
+        "key": "SPROP",
+        "value": "+4 bonus on disarm checks, 5/day as a swift action +2 enhancement bonus to natural armor for 1 round"
+      },
+      {
+        "key": "DESC",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "DESC",
+        "value": "A ranseur of the gargoyle appears to have a head crafted of obsidian, but is in fact as hard and resilient as steel. This weapon functions as a +1 ranseur that grants a +4 bonus on disarm checks rather than the typical +2 bonus a ranseur grants. Up to 5 times per day as a swift action, the wielder of a ranseur of the gargoyle can cause its skin to harden for 1 round, gaining a +2 enhancement bonus to its natural armor score."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.65"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 9,
+    "path": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/ap73/ap73_equip.lst",
+    "record_key": "Ranseur of the Gargoyle",
+    "sha256": "a72df55526c91519aa0357c70fc6428ec4b6f73f31cf4604aeeaeb1e6bd2cf32"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Qabarat Outrider ~ Combat Expertise",
+    "name": "Combat Expertise",
+    "class": "Cavalier",
+    "description": "At 1st level, a Qabarat Outrider gains Combat Expertise as a bonus feat, even if he does not meet the prerequisites.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Qabarat Outrider ~ Combat Expertise"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Feature.CavalierClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, a Qabarat Outrider gains Combat Expertise as a bonus feat, even if he does not meet the prerequisites."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Combat Expertise"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_class.lst",
+    "sha256": "c0c809bf58d3c77d6e2f43c0421b45ac586e89ad97a6d78b0fb1f567bb1b0aa6",
+    "line": 27,
+    "record_key": "Qabarat Outrider ~ Combat Expertise"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

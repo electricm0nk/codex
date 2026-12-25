@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Herald Squire ~ Transcend Language",
+    "name": "Transcend Language",
+    "class": "Cavalier",
+    "description": "Three times per day, a herald squire can cast tongues on herself, using her herald squire level as her caster level. The effects of this ability last for a number of rounds equal to her herald squire level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Herald Squire ~ Transcend Language"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.CavalierClassFeatures.SpecialQuality.SpellLike.CavaliersCharge"
+      },
+      {
+        "key": "DESC",
+        "value": "Three times per day, a herald squire can cast tongues on herself, using her herald squire level as her caster level. The effects of this ability last for a number of rounds equal to her herald squire level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities_class.lst",
+    "sha256": "2850b88ac63d14f9de097e498ea8fa2566cb615cf867a5a4bd568ff9a01f7b03",
+    "line": 14,
+    "record_key": "Herald Squire ~ Transcend Language"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

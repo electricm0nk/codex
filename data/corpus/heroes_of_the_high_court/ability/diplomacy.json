@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:42:50Z",
+  "data": {
+    "key": "Peerless Courtier ~ Diplomacy",
+    "name": "Diplomacy",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Peerless Courtier ~ Diplomacy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.PeerlessCourtierSkill"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy|max(BAB-skillinfo(\"RANK\", \"Diplomacy\"),0)"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Diplomacy"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities.lst",
+    "sha256": "7d20364214bddca02f5ff2892d2db0520274339365b15fd465429aa205afb43b",
+    "line": 29,
+    "record_key": "Peerless Courtier ~ Diplomacy"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

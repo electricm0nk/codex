@@ -1,0 +1,298 @@
+{
+  "campaign": "Pathfinder Society Primer",
+  "generated_by": "scripts/book_lane.py",
+  "id": "pathfinder_society_primer",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "pfsp_abilities.lst"
+      ],
+      "held": 15,
+      "pcgen": 15
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "pathfinder_society_primer:class:pathfinder_field_agent"
+        ]
+      },
+      "files": [
+        "pfsp_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "pfsp_abilities_class.lst"
+      ],
+      "held": 25,
+      "pcgen": 25
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "pfsp_equip.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "pathfinder_society_primer:equipment_modifier:deceptive",
+          "pathfinder_society_primer:equipment_modifier:deceptive_amf",
+          "pathfinder_society_primer:equipment_modifier:special_ability_deceptive_amulet_of_mighty_fists",
+          "pathfinder_society_primer:equipment_modifier:special_ability_deceptive_weapon"
+        ]
+      },
+      "files": [
+        "pfsp_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 4
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "pfsp_feats.lst"
+      ],
+      "held": 15,
+      "pcgen": 15
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "pfsp_spells.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "pfsp_abilities.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 74,
+    "records_redacted": 3,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/pathfinder_society_primer",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 133,
+        "date": "2013-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 89,
+        "module": "pathfinder_society_primer"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 28
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 70,
+        "file": "pfsp_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 96,
+        "code": "PFSP"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 106
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 106
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 106
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 106,
+        "code": "PFSP"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 106
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 102
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 84,
+        "variant": "PathfinderSocietyPrimer"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 84
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 84
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 84
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 44
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 44
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 101,
+        "variant": "PathfinderSocietyPrimer"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 101,
+        "variant": "PathfinderSocietyPrimer"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 101,
+        "variant": "PathfinderSocietyPrimer"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 80,
+        "code": "PFSP"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 44,
+        "code": "PFSP"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 44,
+        "code": "PFSP"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 74,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Pathfinder Society Primer",
+        "lst_rel": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_spells.lst",
+        "spell_id": "pathfinder_society_primer",
+        "table_id": "pathfinder_society_primer/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 44,
+        "spell_id": "pathfinder_society_primer"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 44,
+        "spell_file": "pfsp_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 44
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 44
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 44,
+        "code": "PFSP"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id pathfinder_society_primer --pcgen-path pathfinder/paizo/player_companion/pathfinder_society_primer (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/pathfinder_society_primer/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id pathfinder_society_primer --pcgen-path pathfinder/paizo/player_companion/pathfinder_society_primer (after the join's generators), then check",
+      "what": "equipment_modifier: 4 unit(s) not made in the lane",
+      "where": "data/corpus/pathfinder_society_primer/equipment_modifier/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/pathfinder_society_primer\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/pathfinder_society_primer/*.pcc"
+    }
+  ]
+}

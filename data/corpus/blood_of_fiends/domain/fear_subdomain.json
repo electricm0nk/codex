@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:05Z",
+  "data": {
+    "key": "Fear Subdomain",
+    "name": "Fear Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Fear Subdomain],[PREVARLT:EvilDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Evil Domain ~ Touch of Evil|PREVARGTEQ:DomainEvilAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fear Subdomain ~ Feed on Fear|PREVARGTEQ:DomainEvilAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EvilDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEvilLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEvilDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEvilTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEvilAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EvilDomain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEvilLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEvilDC|10+(DomainEvilLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEvilTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEvilAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Fear Subdomain=1|Cause Fear|Fear Subdomain=2|Align Weapon (Evil Only)|Fear Subdomain=3|Scare|Fear Subdomain=4|Fear|Fear Subdomain=5|Dispel Good|Fear Subdomain=6|Create Undead|Fear Subdomain=7|Blasphemy|Fear Subdomain=8|Unholy Aura|Fear Subdomain=9|Summon Monster IX (Evil Spell Only)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_domains.lst",
+    "sha256": "2e595ebd06115ad8086c86b019bf5c14a80965f9fe62a2d3484560f494ab2732",
+    "line": 11,
+    "record_key": "Fear Subdomain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

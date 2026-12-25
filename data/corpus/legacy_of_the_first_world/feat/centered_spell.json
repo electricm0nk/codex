@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Centered Spell",
+    "category": "Metamagic",
+    "name": "Centered Spell",
+    "description": "You can make a spell explode around you, leaving a safe zone for yourself at the center of the blast. You can center the area of a spell with an area effect and duration of instantaneous on you, and exclude yourself from the effects of the spell. Your familiar (if any) is also excluded from the effect, provided that it is in your square and at least one size category smaller than you. A centered spell does not use up a higher-level spell slot than the spell's actual level.",
+    "prerequisites": [
+      "PRESKILL:1,Spellcraft=3"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_feats.lst",
+    "sha256": "3941700591b4e2e0d560465f334a95eb0c677db42a8cd913d54255984b09549f",
+    "line": 5,
+    "record_key": "Centered Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

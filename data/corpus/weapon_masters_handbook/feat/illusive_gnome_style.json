@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Style"
+    ],
+    "key": "Illusive Gnome Style",
+    "category": "Combat",
+    "name": "Illusive Gnome Style",
+    "description": "The chaotic, somewhat random design of your racial weapons makes it easy to combine them with illusions. While feinting with a melee weapon that has \"gnome\" in its name, you can sacrifice a spell slot, a spell of the illusion school, or a spell from the gnome magic racial trait to gain a bonus on the skill check attempted to feint. This bonus is equal to 1 + the level of the spell sacrificed. If you sacrifice a 0-level spell, you cannot cast or sacrifice that spell again for 24 hours.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Combat Expertise,Gnome Weapon Focus,Improved Feint",
+      "PREABILITY:2,CATEGORY=Special Ability,TYPE.Weapon Familiarity,TYPE.Gnome Magic",
+      "PREMULT:1,[PRESTAT:1,INT=13],[PREVARGTEQ:CombatFeatIntRequirement,13]",
+      "PRETEXT:Prerequisites: Int 13, Combat Expertise, Gnome Weapon FocusARG, Improved Feint, base attack bonus +1, gnome magic and weapon familiarity racial traits.",
+      "PRETOTALAB:1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 19,
+    "record_key": "Illusive Gnome Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

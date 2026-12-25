@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:23Z",
+  "data": {
+    "key": "Bonestorm Distraction",
+    "name": "Bonestorm Distraction",
+    "description": "Distraction (Ex) ~ DC %1 Fortitude|DistractionDC",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Distraction"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DistractionDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Distraction (Ex) ~ DC %1 Fortitude|DistractionDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DistractionDC|10+(HD/2)+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_abilities.lst",
+    "sha256": "f8e57df92858e31671b079d0b2a67929feba18e9503d28a4e85d4f9b22bffe08",
+    "line": 8,
+    "record_key": "Bonestorm Distraction"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

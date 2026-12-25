@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Improved Fiendish Darkness",
+    "category": "General",
+    "name": "Improved Fiendish Darkness",
+    "description": "Your innate ability to shroud others in darkness is further empowered. You gain a +2 bonus to your effective caster level when using your Darkness spell-like ability. In addition, whenever you cast a spell with the evil descriptor that targets another creature, you can spend a swift action to apply the effects of your Darkness spell-like ability to the spell cast, with the Darkness effect centered on the spell's target. Using the Darkness spell-like ability in this way expends all three uses of it for the day, and it cannot be used if fewer than three uses of it remain for that day.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Fiendish Darkness",
+      "PREMULT:1,[PRECLASS:1,SPELLCASTER=3],[PREVARGTEQ:CasterLevel_Highest,3]",
+      "PRERACE:1,Tiefling%,RACESUBTYPE=Tiefling",
+      "PRETEXT:Darkness Spell-Like Ability"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_feats.lst",
+    "sha256": "a7901fb330fba1c5eafff5f166b5bec676885066b29375df8c6ab974534cd231",
+    "line": 19,
+    "record_key": "Improved Fiendish Darkness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

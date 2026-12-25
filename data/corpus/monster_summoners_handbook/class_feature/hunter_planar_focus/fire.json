@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Hunter Planar Focus ~ Fire",
+    "name": "Fire",
+    "class": "Hunter Planar Focus",
+    "description": "Your natural attacks and melee weapons deal %1d6 points of fire damage.|HunterAnimalFocusLVL/4",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hunter Planar Focus ~ Fire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HunterAnimalFocusAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Planar Focus"
+      },
+      {
+        "key": "DESC",
+        "value": "Your natural attacks and melee weapons deal %1d6 points of fire damage.|HunterAnimalFocusLVL/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+%1d6 points of fire damage with natural and melee weapons|HunterAnimalFocusLVL/4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+    "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+    "line": 54,
+    "record_key": "Hunter Planar Focus ~ Fire"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

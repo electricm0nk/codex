@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_dragonslayers_handbook_dsh_abilities_class_lst_58)",
+    "name": "Codex-Named Unit (class_feature_dragonslayers_handbook_dsh_abilities_class_lst_58)",
+    "class": null,
+    "description": "You affect the mood of listeners by celebrating the defeat of the First Linnorm King at the claws of Fafnheir, the Father of All Linnorms. This stirring pibroch reminds dragons of a significant victory by one of the legendary heroes of their kind and fills lesser races with a feeling of frustration and rage. Any creature of the dragon type that hears the entire performance must succeed at a Will save (DC %1) to avoid having her attitude toward the performer and his allies improved by two steps (from Hostile to Indifferent, for example). A creature of any other type (apart from the bard and his allies) must succeed at a Will save to avoid having her attitude toward the performer and his allies worsened by two steps (from Indifferent to Hostile, for example). These effects last for  %2  minutes, or until he or his comrades do anything to worsen the mood of the dragon, or improve the mood of those affected otherwise. Multiple uses of this masterpiece cannot improve or worsen attitudes more than two steps. Use:2 bardic performance rounds. Activation:2 full rounds.|FafnheirAndTheFirstKingDC|FafnheirAndTheFirstKingDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_dragonslayers_handbook_dsh_abilities_class_lst_58)"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Codex-Named Unit (class_feature_dragonslayers_handbook_dsh_abilities_class_lst_58)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FafnheirAndTheFirstKingDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FafnheirAndTheFirstKingDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FafnheirAndTheFirstKingDC|10+floor(MasterpieceLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FafnheirAndTheFirstKingDuration|0|MasterpieceLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_abilities_class.lst",
+    "sha256": "4b5cd150429a76968d453ae2cc570c187ea47f5b00c33b26f2af530f791eaf07",
+    "line": 58,
+    "record_key": "Codex-Named Unit (class_feature_dragonslayers_handbook_dsh_abilities_class_lst_58)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dragonslayers_handbook:dsh_abilities_class.lst:58"
+  }
+}

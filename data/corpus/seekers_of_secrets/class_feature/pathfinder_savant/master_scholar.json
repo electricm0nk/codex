@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures"
+    ],
+    "key": "Pathfinder Savant ~ Master Scholar",
+    "name": "Master Scholar",
+    "class": "Pathfinder Savant",
+    "description": "You add %1 to all Knowledge (arcana), Spellcraft, and Use Magic Device checks. You can always take 10 on Knowledge (arcana) and Spellcraft checks.|PaSSkillBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Savant ~ Master Scholar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PaSSkillBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You add %1 to all Knowledge (arcana), Spellcraft, and Use Magic Device checks. You can always take 10 on Knowledge (arcana) and Spellcraft checks.|PaSSkillBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Arcana),Spellcraft,Use Magic Device|PaSSkillBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities_class.lst",
+    "sha256": "d90675e84213530db91416393815972a2a7aa60969584556b43add8202431fcc",
+    "line": 25,
+    "record_key": "Pathfinder Savant ~ Master Scholar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

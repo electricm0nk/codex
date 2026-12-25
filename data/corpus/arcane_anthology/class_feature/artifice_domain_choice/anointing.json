@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Artifice Domain Choice ~ Anointing",
+    "name": "Anointing",
+    "class": "Artifice Domain Choice",
+    "description": "Clerics with the artifice domain can select an anointing in place of their 8th-level domain ability. A cleric can use any of the anointings he knows a total number of times per day equal to 3 + his cleric level (%1). Unless an anointing specifies otherwise, all anointings require a standard action to apply (this provokes attacks of opportunity) and last for 1 minute per cleric level (%2).|AnointingTimes|ClericLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Artifice Domain Choice ~ Anointing"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClericClassFeatures.ClassFeatures.Artifice Domain Choice"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnointingTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnointingLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Clerics with the artifice domain can select an anointing in place of their 8th-level domain ability. A cleric can use any of the anointings he knows a total number of times per day equal to 3 + his cleric level (%1). Unless an anointing specifies otherwise, all anointings require a standard action to apply (this provokes attacks of opportunity) and last for 1 minute per cleric level (%2).|AnointingTimes|ClericLVL"
+      },
+      {
+        "key": "MULT",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Artifice Domain Choice|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Anointing|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainArtificeAbilityTriggerLVL|-ClericLVL+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnointingTimes|3+classlevel(\"Cleric\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnointingLVL|classlevel(\"Cleric\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|AnointingTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 136,
+    "record_key": "Artifice Domain Choice ~ Anointing"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

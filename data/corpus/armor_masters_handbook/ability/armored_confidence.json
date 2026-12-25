@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:18Z",
+  "data": {
+    "key": "Advanced Armor Training ~ Armored Confidence",
+    "name": "Armored Confidence",
+    "description": "While wearing armor, the fighter gains a +%1 bonus on Intimidate checks (based upon the type of armor he is wearing).In addition, the fighter adds half his armored confidence bonus (%2) to the DC of Intimidate checks to demoralize him.|ArmoredConfidenceBonus|ArmoredConfidenceBonus/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Advanced Armor Training ~ Armored Confidence"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AdvancedArmorTrainingOption.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArmoredConfidenceBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "While wearing armor, the fighter gains a +%1 bonus on Intimidate checks (based upon the type of armor he is wearing).In addition, the fighter adds half his armored confidence bonus (%2) to the DC of Intimidate checks to demoralize him.|ArmoredConfidenceBonus|ArmoredConfidenceBonus/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArmoredConfidenceBonus|1|PREEQUIP:1,TYPE=Armor.Light"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArmoredConfidenceBonus|2|PREEQUIP:1,TYPE=Armor.Medium"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArmoredConfidenceBonus|3|PREEQUIP:1,TYPE=Armor.Heavy"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArmoredConfidenceBonus|min(4,(FighterLVL-3)/4)|PREEQUIP:1,TYPE=Armor"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities.lst",
+    "sha256": "8ed30bdbad1d9b2b374650c2ae65d45e182ddd201827e0a6ea8f9b5dbc9f1bde",
+    "line": 13,
+    "record_key": "Advanced Armor Training ~ Armored Confidence"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

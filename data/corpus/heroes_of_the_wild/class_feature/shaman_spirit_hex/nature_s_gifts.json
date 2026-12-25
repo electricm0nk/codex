@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Shaman Spirit Hex ~ Nature's Gifts",
+    "name": "Nature's Gifts",
+    "class": "Shaman Spirit Hex",
+    "description": "Once per day, the shaman can command trees and other plants to yield magical berries and fruit. This ability functions as goodberry, except the maximum number of hit points a subject can be healed in a 24-hour period from this hex is %1.|max(1,WIS)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shaman Spirit Hex ~ Nature's Gifts"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanSpiritHex.ShamanWoodHex.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Hex ~ Nature's Gifts"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ShamanWoodSpirit,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, the shaman can command trees and other plants to yield magical berries and fruit. This ability functions as goodberry, except the maximum number of hit points a subject can be healed in a 24-hour period from this hex is %1.|max(1,WIS)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 99,
+    "record_key": "Shaman Spirit Hex ~ Nature's Gifts"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

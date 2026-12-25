@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Masterpiece ~ Pageant of the Peacock",
+    "name": "Pageant of the Peacock",
+    "class": "Masterpiece",
+    "description": "By gracefully weaving your body through subtle forms and postures you can convince others of your breeding, eloquence, and refinement. For the duration of the effect, you gain a  +4  circumstance bonus on Bluff checks, and may attempt a Bluff check in place of an Intelligence check or Intelligence-based skill check. The subtle changes in your movements also confer a +4 circumstance bonus on Disguise checks to appear to be someone of a higher station (an aristocrat, merchant prince, or even a queen). Use:1 bardic performance round per 10 minutes of the effect's duration. Activation:1 standard action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Pageant of the Peacock"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DESC",
+        "value": "By gracefully weaving your body through subtle forms and postures you can convince others of your breeding, eloquence, and refinement. For the duration of the effect, you gain a  +4  circumstance bonus on Bluff checks, and may attempt a Bluff check in place of an Intelligence check or Intelligence-based skill check. The subtle changes in your movements also confer a +4 circumstance bonus on Disguise checks to appear to be someone of a higher station (an aristocrat, merchant prince, or even a queen). Use:1 bardic performance round per 10 minutes of the effect's duration. Activation:1 standard action."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_abilities_class.lst",
+    "sha256": "4b5cd150429a76968d453ae2cc570c187ea47f5b00c33b26f2af530f791eaf07",
+    "line": 59,
+    "record_key": "Masterpiece ~ Pageant of the Peacock"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

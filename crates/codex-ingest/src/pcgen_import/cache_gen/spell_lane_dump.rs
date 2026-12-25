@@ -704,6 +704,1328 @@ fn book_specs() -> Vec<BookSpec> {
                 })
                 .collect(),
         },
+        // BEGIN GENERATED book_registry spell_lane_books (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+        BookSpec {
+            book_id: "andoran_spirit_of_liberty",
+            dir: "pathfinder/paizo/player_companion/andoran_spirit_of_liberty",
+            spell_file: "asol_spells.lst",
+            entries: codex::rules_core::rules_catalog::andoran_spirit_of_liberty::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "bastards_of_golarion",
+            dir: "pathfinder/paizo/player_companion/bastards_of_golarion",
+            spell_file: "bog_spells.lst",
+            entries: codex::rules_core::rules_catalog::bastards_of_golarion::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "cheliax_empire_of_devils",
+            dir: "pathfinder/paizo/player_companion/cheliax_empire_of_devils",
+            spell_file: "ceod_spells.lst",
+            entries: codex::rules_core::rules_catalog::cheliax_empire_of_devils::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "dungeons_of_golarion",
+            dir: "pathfinder/paizo/campaign_setting/dungeons_of_golarion",
+            spell_file: "dung_spells.lst",
+            entries: codex::rules_core::rules_catalog::dungeons_of_golarion::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "hells_vengeance_players_guide",
+            dir: "pathfinder/paizo/adventure_path/hells_vengeance/players_guide",
+            spell_file: "hv_spells.lst",
+            entries: codex::rules_core::rules_catalog::hells_vengeance_players_guide::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "reign_of_winter_ap67",
+            dir: "pathfinder/paizo/adventure_path/reign_of_winter/ap67",
+            spell_file: "ap67_spells.lst",
+            entries: codex::rules_core::rules_catalog::reign_of_winter_ap67::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "rise_of_the_runelords_rise_of_the_runelords_ae",
+            dir: "pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae",
+            spell_file: "rotr_spells.lst",
+            entries: codex::rules_core::rules_catalog::rise_of_the_runelords_rise_of_the_runelords_ae::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "second_darkness_ap14",
+            dir: "pathfinder/paizo/adventure_path/second_darkness/ap14",
+            spell_file: "ap14_spells.lst",
+            entries: codex::rules_core::rules_catalog::second_darkness_ap14::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "second_darkness_ap16",
+            dir: "pathfinder/paizo/adventure_path/second_darkness/ap16",
+            spell_file: "ap16_spells.lst",
+            entries: codex::rules_core::rules_catalog::second_darkness_ap16::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "second_darkness_ap17",
+            dir: "pathfinder/paizo/adventure_path/second_darkness/ap17",
+            spell_file: "ap17_spells.lst",
+            entries: codex::rules_core::rules_catalog::second_darkness_ap17::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "second_darkness_players_guide",
+            dir: "pathfinder/paizo/adventure_path/second_darkness/players_guide",
+            spell_file: "sdpg_spells.lst",
+            entries: codex::rules_core::rules_catalog::second_darkness_players_guide::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "ironfang_invasion_ap115",
+            dir: "pathfinder/paizo/adventure_path/ironfang_invasion/ap115",
+            spell_file: "ap115_spells.lst",
+            entries: codex::rules_core::rules_catalog::ironfang_invasion_ap115::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "ironfang_invasion_ap116",
+            dir: "pathfinder/paizo/adventure_path/ironfang_invasion/ap116",
+            spell_file: "ap116_spells.lst",
+            entries: codex::rules_core::rules_catalog::ironfang_invasion_ap116::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "ironfang_invasion_ap117",
+            dir: "pathfinder/paizo/adventure_path/ironfang_invasion/ap117",
+            spell_file: "ap117_spells.lst",
+            entries: codex::rules_core::rules_catalog::ironfang_invasion_ap117::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "skull_and_shackles_ap55",
+            dir: "pathfinder/paizo/adventure_path/skull_and_shackles/ap55",
+            spell_file: "ap55_spells.lst",
+            entries: codex::rules_core::rules_catalog::skull_and_shackles_ap55::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "dragon_empires_primer",
+            dir: "pathfinder/paizo/player_companion/dragon_empires_primer",
+            spell_file: "dep_spells.lst",
+            entries: codex::rules_core::rules_catalog::dragon_empires_primer::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "dragonslayers_handbook",
+            dir: "pathfinder/paizo/player_companion/dragonslayers_handbook",
+            spell_file: "dsh_spells.lst",
+            entries: codex::rules_core::rules_catalog::dragonslayers_handbook::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "dungeoneers_handbook",
+            dir: "pathfinder/paizo/player_companion/dungeoneers_handbook",
+            spell_file: "dh_spells.lst",
+            entries: codex::rules_core::rules_catalog::dungeoneers_handbook::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "dwarves_of_golarion",
+            dir: "pathfinder/paizo/player_companion/dwarves_of_golarion",
+            spell_file: "dog_spells.lst",
+            entries: codex::rules_core::rules_catalog::dwarves_of_golarion::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "elemental_masters_handbook",
+            dir: "pathfinder/paizo/player_companion/elemental_masters_handbook",
+            spell_file: "emh_spells.lst",
+            entries: codex::rules_core::rules_catalog::elemental_masters_handbook::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "faiths_and_philosophies",
+            dir: "pathfinder/paizo/player_companion/faiths_and_philosophies",
+            spell_file: "fap_spells.lst",
+            entries: codex::rules_core::rules_catalog::faiths_and_philosophies::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "faiths_of_balance",
+            dir: "pathfinder/paizo/player_companion/faiths_of_balance",
+            spell_file: "fob_spells.lst",
+            entries: codex::rules_core::rules_catalog::faiths_of_balance::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "faiths_of_corruption",
+            dir: "pathfinder/paizo/player_companion/faiths_of_corruption",
+            spell_file: "foc_spells.lst",
+            entries: codex::rules_core::rules_catalog::faiths_of_corruption::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "faiths_of_purity",
+            dir: "pathfinder/paizo/player_companion/faiths_of_purity",
+            spell_file: "fop_spells.lst",
+            entries: codex::rules_core::rules_catalog::faiths_of_purity::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "familiar_folio",
+            dir: "pathfinder/paizo/player_companion/familiar_folio",
+            spell_file: "ff_spells.lst",
+            entries: codex::rules_core::rules_catalog::familiar_folio::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "giant_hunters_handbook",
+            dir: "pathfinder/paizo/player_companion/giant_hunters_handbook",
+            spell_file: "ghh_spells.lst",
+            entries: codex::rules_core::rules_catalog::giant_hunters_handbook::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "gnomes_of_golarion",
+            dir: "pathfinder/paizo/player_companion/gnomes_of_golarion",
+            spell_file: "gnog_spells.lst",
+            entries: codex::rules_core::rules_catalog::gnomes_of_golarion::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "goblins_of_golarion",
+            dir: "pathfinder/paizo/player_companion/goblins_of_golarion",
+            spell_file: "goog_spells.lst",
+            entries: codex::rules_core::rules_catalog::goblins_of_golarion::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "harrow_handbook",
+            dir: "pathfinder/paizo/player_companion/harrow_handbook",
+            spell_file: "hh_spells.lst",
+            entries: codex::rules_core::rules_catalog::harrow_handbook::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "healers_handbook",
+            dir: "pathfinder/paizo/player_companion/healers_handbook",
+            spell_file: "hhb_spells.lst",
+            entries: codex::rules_core::rules_catalog::healers_handbook::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "heroes_of_the_high_court",
+            dir: "pathfinder/paizo/player_companion/heroes_of_the_high_court",
+            spell_file: "hothc_spells.lst",
+            entries: codex::rules_core::rules_catalog::heroes_of_the_high_court::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "heroes_of_the_street",
+            dir: "pathfinder/paizo/player_companion/heroes_of_the_street",
+            spell_file: "hots_spells.lst",
+            entries: codex::rules_core::rules_catalog::heroes_of_the_street::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "heroes_of_the_wild",
+            dir: "pathfinder/paizo/player_companion/heroes_of_the_wild",
+            spell_file: "hotw_spells.lst",
+            entries: codex::rules_core::rules_catalog::heroes_of_the_wild::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "humans_of_golarion",
+            dir: "pathfinder/paizo/player_companion/humans_of_golarion",
+            spell_file: "hog_spells.lst",
+            entries: codex::rules_core::rules_catalog::humans_of_golarion::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "knights_of_the_inner_sea",
+            dir: "pathfinder/paizo/player_companion/knights_of_the_inner_sea",
+            spell_file: "kotis_spells.lst",
+            entries: codex::rules_core::rules_catalog::knights_of_the_inner_sea::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "kobolds_of_golarion",
+            dir: "pathfinder/paizo/player_companion/kobolds_of_golarion",
+            spell_file: "kog_spells.lst",
+            entries: codex::rules_core::rules_catalog::kobolds_of_golarion::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "legacy_of_dragons",
+            dir: "pathfinder/paizo/player_companion/legacy_of_dragons",
+            spell_file: "lod_spells.lst",
+            entries: codex::rules_core::rules_catalog::legacy_of_dragons::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "legacy_of_the_first_world",
+            dir: "pathfinder/paizo/player_companion/legacy_of_the_first_world",
+            spell_file: "lotfw_spells.lst",
+            entries: codex::rules_core::rules_catalog::legacy_of_the_first_world::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "magic_tactics_toolbox",
+            dir: "pathfinder/paizo/player_companion/magic_tactics_toolbox",
+            spell_file: "magtt_spells.lst",
+            entries: codex::rules_core::rules_catalog::magic_tactics_toolbox::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "magical_marketplace",
+            dir: "pathfinder/paizo/player_companion/magical_marketplace",
+            spell_file: "mm_spells.lst",
+            entries: codex::rules_core::rules_catalog::magical_marketplace::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "merchants_manifest",
+            dir: "pathfinder/paizo/player_companion/merchants_manifest",
+            spell_file: "mmf_spells.lst",
+            entries: codex::rules_core::rules_catalog::merchants_manifest::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "monster_summoners_handbook",
+            dir: "pathfinder/paizo/player_companion/monster_summoners_handbook",
+            spell_file: "msh_spells.lst",
+            entries: codex::rules_core::rules_catalog::monster_summoners_handbook::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "mythic_origins",
+            dir: "pathfinder/paizo/player_companion/mythic_origins",
+            spell_file: "mo_spells.lst",
+            entries: codex::rules_core::rules_catalog::mythic_origins::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "orcs_of_golarion",
+            dir: "pathfinder/paizo/player_companion/orcs_of_golarion",
+            spell_file: "oog_spells.lst",
+            entries: codex::rules_core::rules_catalog::orcs_of_golarion::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "pathfinder_society_primer",
+            dir: "pathfinder/paizo/player_companion/pathfinder_society_primer",
+            spell_file: "pfsp_spells.lst",
+            entries: codex::rules_core::rules_catalog::pathfinder_society_primer::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "paths_of_the_righteous",
+            dir: "pathfinder/paizo/player_companion/paths_of_the_righteous",
+            spell_file: "pathr_spells.lst",
+            entries: codex::rules_core::rules_catalog::paths_of_the_righteous::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "people_of_the_north",
+            dir: "pathfinder/paizo/player_companion/people_of_the_north",
+            spell_file: "potn_spells.lst",
+            entries: codex::rules_core::rules_catalog::people_of_the_north::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "people_of_the_stars",
+            dir: "pathfinder/paizo/player_companion/people_of_the_stars",
+            spell_file: "pots_spells.lst",
+            entries: codex::rules_core::rules_catalog::people_of_the_stars::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "pirates_of_the_inner_sea",
+            dir: "pathfinder/paizo/player_companion/pirates_of_the_inner_sea",
+            spell_file: "potis_spells.lst",
+            entries: codex::rules_core::rules_catalog::pirates_of_the_inner_sea::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "quests_and_campaigns",
+            dir: "pathfinder/paizo/player_companion/quests_and_campaigns",
+            spell_file: "qac_spells.lst",
+            entries: codex::rules_core::rules_catalog::quests_and_campaigns::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "ranged_tactics_toolbox",
+            dir: "pathfinder/paizo/player_companion/ranged_tactics_toolbox",
+            spell_file: "rtt_spells.lst",
+            entries: codex::rules_core::rules_catalog::ranged_tactics_toolbox::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "people_of_the_river",
+            dir: "pathfinder/paizo/player_companion/people_of_the_river",
+            spell_file: "potr_spells.lst",
+            entries: codex::rules_core::rules_catalog::people_of_the_river::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "people_of_the_sands",
+            dir: "pathfinder/paizo/player_companion/people_of_the_sands",
+            spell_file: "psand_spells.lst",
+            entries: codex::rules_core::rules_catalog::people_of_the_sands::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "sargava_the_lost_colony",
+            dir: "pathfinder/paizo/player_companion/sargava_the_lost_colony",
+            spell_file: "stlc_spells.lst",
+            entries: codex::rules_core::rules_catalog::sargava_the_lost_colony::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "spymasters_handbook",
+            dir: "pathfinder/paizo/player_companion/spymasters_handbook",
+            spell_file: "smh_spells.lst",
+            entries: codex::rules_core::rules_catalog::spymasters_handbook::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "taldor_echoes_of_glory",
+            dir: "pathfinder/paizo/player_companion/taldor_echoes_of_glory",
+            spell_file: "teog_spells.lst",
+            entries: codex::rules_core::rules_catalog::taldor_echoes_of_glory::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "undead_slayers_handbook",
+            dir: "pathfinder/paizo/player_companion/undead_slayers_handbook",
+            spell_file: "ush_spells.lst",
+            entries: codex::rules_core::rules_catalog::undead_slayers_handbook::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "agents_of_evil",
+            dir: "pathfinder/paizo/player_companion/agents_of_evil",
+            spell_file: "aoe_spells.lst",
+            entries: codex::rules_core::rules_catalog::agents_of_evil::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "andoran_birthplace_of_freedom",
+            dir: "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom",
+            spell_file: "abof_spells.lst",
+            entries: codex::rules_core::rules_catalog::andoran_birthplace_of_freedom::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "aquatic_adventures",
+            dir: "pathfinder/paizo/campaign_setting/aquatic_adventures",
+            spell_file: "aqua_spells.lst",
+            entries: codex::rules_core::rules_catalog::aquatic_adventures::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "arcane_anthology",
+            dir: "pathfinder/paizo/player_companion/arcane_anthology",
+            spell_file: "arca_spells.lst",
+            entries: codex::rules_core::rules_catalog::arcane_anthology::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "armor_masters_handbook",
+            dir: "pathfinder/paizo/player_companion/armor_masters_handbook",
+            spell_file: "amh_spells.lst",
+            entries: codex::rules_core::rules_catalog::armor_masters_handbook::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "artifacts_and_legends",
+            dir: "pathfinder/paizo/campaign_setting/artifacts_and_legends",
+            spell_file: "aandl_spells.lst",
+            entries: codex::rules_core::rules_catalog::artifacts_and_legends::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "black_markets",
+            dir: "pathfinder/paizo/player_companion/black_markets",
+            spell_file: "bm_spells.lst",
+            entries: codex::rules_core::rules_catalog::black_markets::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "blood_of_angels",
+            dir: "pathfinder/paizo/player_companion/blood_of_angels",
+            spell_file: "boa_spells.lst",
+            entries: codex::rules_core::rules_catalog::blood_of_angels::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "blood_of_fiends",
+            dir: "pathfinder/paizo/player_companion/blood_of_fiends",
+            spell_file: "bof_spells.lst",
+            entries: codex::rules_core::rules_catalog::blood_of_fiends::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "blood_of_shadows",
+            dir: "pathfinder/paizo/player_companion/blood_of_shadows",
+            spell_file: "bos_spells.lst",
+            entries: codex::rules_core::rules_catalog::blood_of_shadows::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "blood_of_the_elements",
+            dir: "pathfinder/paizo/player_companion/blood_of_the_elements",
+            spell_file: "bote_spells.lst",
+            entries: codex::rules_core::rules_catalog::blood_of_the_elements::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "blood_of_the_moon",
+            dir: "pathfinder/paizo/player_companion/blood_of_the_moon",
+            spell_file: "botm_spells.lst",
+            entries: codex::rules_core::rules_catalog::blood_of_the_moon::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "blood_of_the_night",
+            dir: "pathfinder/paizo/player_companion/blood_of_the_night",
+            spell_file: "botn_spells.lst",
+            entries: codex::rules_core::rules_catalog::blood_of_the_night::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "champions_of_balance",
+            dir: "pathfinder/paizo/player_companion/champions_of_balance",
+            spell_file: "cob_spells.lst",
+            entries: codex::rules_core::rules_catalog::champions_of_balance::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "champions_of_corruption",
+            dir: "pathfinder/paizo/player_companion/champions_of_corruption",
+            spell_file: "coc_spells.lst",
+            entries: codex::rules_core::rules_catalog::champions_of_corruption::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "champions_of_purity",
+            dir: "pathfinder/paizo/player_companion/champions_of_purity",
+            spell_file: "cop_spells.lst",
+            entries: codex::rules_core::rules_catalog::champions_of_purity::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "chronicle_of_the_righteous",
+            dir: "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous",
+            spell_file: "cotr_spells.lst",
+            entries: codex::rules_core::rules_catalog::chronicle_of_the_righteous::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "cities_of_golarion",
+            dir: "pathfinder/paizo/campaign_setting/cities_of_golarion",
+            spell_file: "cog_spells.lst",
+            entries: codex::rules_core::rules_catalog::cities_of_golarion::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "classic_treasures_revisited",
+            dir: "pathfinder/paizo/campaign_setting/classic_treasures_revisited",
+            spell_file: "ctr_spells.lst",
+            entries: codex::rules_core::rules_catalog::classic_treasures_revisited::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "cohorts_and_companions",
+            dir: "pathfinder/paizo/player_companion/cohorts_and_companions",
+            spell_file: "cac_spells.lst",
+            entries: codex::rules_core::rules_catalog::cohorts_and_companions::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "dark_markets",
+            dir: "pathfinder/paizo/campaign_setting/dark_markets",
+            spell_file: "dm_spells.lst",
+            entries: codex::rules_core::rules_catalog::dark_markets::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "demon_hunters_handbook",
+            dir: "pathfinder/paizo/player_companion/demon_hunters_handbook",
+            spell_file: "dhh_spells.lst",
+            entries: codex::rules_core::rules_catalog::demon_hunters_handbook::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "dirty_tactics_toolbox",
+            dir: "pathfinder/paizo/player_companion/dirty_tactics_toolbox",
+            spell_file: "dtt_spells.lst",
+            entries: codex::rules_core::rules_catalog::dirty_tactics_toolbox::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "disciples_doctrine",
+            dir: "pathfinder/paizo/player_companion/disciples_doctrine",
+            spell_file: "dd_spells.lst",
+            entries: codex::rules_core::rules_catalog::disciples_doctrine::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "distant_worlds",
+            dir: "pathfinder/paizo/campaign_setting/distant_worlds",
+            spell_file: "dw_spells.lst",
+            entries: codex::rules_core::rules_catalog::distant_worlds::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "divine_anthology",
+            dir: "pathfinder/paizo/player_companion/divine_anthology",
+            spell_file: "da_spells.lst",
+            entries: codex::rules_core::rules_catalog::divine_anthology::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "faction_guide",
+            dir: "pathfinder/paizo/campaign_setting/faction_guide",
+            spell_file: "pcfg_spells.lst",
+            entries: codex::rules_core::rules_catalog::faction_guide::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "guide_to_the_river_kingdoms",
+            dir: "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms",
+            spell_file: "gttrk_spells.lst",
+            entries: codex::rules_core::rules_catalog::guide_to_the_river_kingdoms::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "pathfinder_society_field_guide",
+            dir: "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide",
+            spell_file: "pfsfg_spells.lst",
+            entries: codex::rules_core::rules_catalog::pathfinder_society_field_guide::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "rival_guide",
+            dir: "pathfinder/paizo/campaign_setting/rival_guide",
+            spell_file: "rg_spells.lst",
+            entries: codex::rules_core::rules_catalog::rival_guide::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "seekers_of_secrets",
+            dir: "pathfinder/paizo/campaign_setting/seekers_of_secrets",
+            spell_file: "sos_spells.lst",
+            entries: codex::rules_core::rules_catalog::seekers_of_secrets::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        // END GENERATED book_registry spell_lane_books
     ]
 }
 

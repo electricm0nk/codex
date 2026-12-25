@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 5500.0,
+    "description": "As a swift action, wearer can transform the image into her faith's holy symbol or back and can use the image as an actual holy symbol while displayed; 1/day as a standard action, wearer can grant all worshipers of their within a 60-foot-radius burst (including the wearer) +2 to AC and CMD for 5 minutes.",
+    "key": "False Flag Tabard",
+    "name": "False Flag Tabard",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Bodywear"
+      },
+      {
+        "key": "COST",
+        "value": "5500"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "SPROP",
+        "value": "As a swift action, wearer can transform the image into her faith's holy symbol or back and can use the image as an actual holy symbol while displayed; 1/day as a standard action, wearer can grant all worshipers of their within a 60-foot-radius burst (including the wearer) +2 to AC and CMD for 5 minutes."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 11,
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_equip_magic_items.lst",
+    "record_key": "False Flag Tabard",
+    "sha256": "32c5f0cd68d1d1026268e2b5ee774ab058a504a2cfd4d2cbcb7ee42b17a0fd34"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

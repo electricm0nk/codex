@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:44:53Z",
+  "data": {
+    "key": "Codex-Named Unit (template_inner_sea_primer_isp_templates_lst_58)",
+    "name": "Codex-Named Unit (template_inner_sea_primer_isp_templates_lst_58)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Polyglot"
+      },
+      {
+        "key": "REGION",
+        "value": "The Sodden Lands"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_templates.lst",
+    "sha256": "c71c5f80faa708718089677a68111a213bdc4aee6b4e8a35c9ac58fe19ed0857",
+    "line": 58,
+    "record_key": "Codex-Named Unit (template_inner_sea_primer_isp_templates_lst_58)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "inner_sea_primer:isp_templates.lst:58"
+  }
+}

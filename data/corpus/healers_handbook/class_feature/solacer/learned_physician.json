@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Solacer ~ Learned Physician",
+    "name": "Learned Physician",
+    "class": "Bard",
+    "description": "A solacer adds %1 on Heal checks and can attempt Knowledge checks untrained. &nl; At 5th level, a solacer can take 10 on checks with any Knowledge skill he has ranks in. The solacer can choose not to take 10 and can instead roll normally. In addition, %2 times per day, the solacer can take 20 on any Heal check, though this does not affect the time it takes to perform the task attempted.|SolacerLearnedPhysicianBonus|SolacerLearnedPhysicianTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Solacer ~ Learned Physician"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Features.SolacerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SolacerLearnedPhysicianBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SolacerLearnedPhysicianTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A solacer adds %1 on Heal checks and can attempt Knowledge checks untrained. &nl; At 5th level, a solacer can take 10 on checks with any Knowledge skill he has ranks in. The solacer can choose not to take 10 and can instead roll normally. In addition, %2 times per day, the solacer can take 20 on any Heal check, though this does not affect the time it takes to perform the task attempted.|SolacerLearnedPhysicianBonus|SolacerLearnedPhysicianTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SolacerLearnedPhysicianBonus|max(1,classlevel(\"Bard\")/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SolacerLearnedPhysicianTimes|1+min(0,(classlevel(\"Bard\")-5)/6)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 163,
+    "record_key": "Solacer ~ Learned Physician"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Discovery ~ Anarchic Bombs",
+    "name": "Anarchic Bombs*",
+    "class": "Alchemist",
+    "description": "The alchemist creates a bomb that deals chaotic divine damage. Lawful creatures that take a direct hit from it must succeed at a Fortitude save (DC = %1) or be staggered on their next turn. Against neutral creatures, anarchic bombs deal half damage, and are not affected by their staggering effect. Anarchic bombs have no effect on chaotic-aligned creatures.|AlchemistBombDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Anarchic Bombs"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.AlchemistDiscovery.AlchemistBombModifier"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DiscoveryQualifyLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": "The alchemist creates a bomb that deals chaotic divine damage. Lawful creatures that take a direct hit from it must succeed at a Fortitude save (DC = %1) or be staggered on their next turn. Against neutral creatures, anarchic bombs deal half damage, and are not affected by their staggering effect. Anarchic bombs have no effect on chaotic-aligned creatures.|AlchemistBombDC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 12,
+    "record_key": "Discovery ~ Anarchic Bombs"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

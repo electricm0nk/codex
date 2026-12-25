@@ -1,0 +1,288 @@
+{
+  "campaign": "Healer's Handbook",
+  "generated_by": "scripts/book_lane.py",
+  "id": "healers_handbook",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "hhb_abilities.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "hhb_abilities_class.lst"
+      ],
+      "held": 138,
+      "pcgen": 138
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "hhb_equip_magic_items.lst"
+      ],
+      "held": 15,
+      "pcgen": 15
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "healers_handbook:feat:masterpiece_symphony_of_sylandurla_s_ascent"
+        ]
+      },
+      "files": [
+        "hhb_feats.lst"
+      ],
+      "held": 13,
+      "pcgen": 14
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "hhb_spells.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "hhb_templates.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "hhb_abilities.lst"
+      ],
+      "held": 21,
+      "pcgen": 21
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 200,
+    "records_redacted": 22,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Inner Sea Gods",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_gods",
+      "status": "held:inner_sea_gods"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/healers_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 117,
+        "date": "2017-02"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 74,
+        "module": "healers_handbook"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 56,
+        "file": "hhb_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 83,
+        "code": "HHB"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 93
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 93
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 93
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 93,
+        "code": "HHB"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 93
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 89
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 71,
+        "variant": "HealersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 71
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 71
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 71
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 29
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 29
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 88,
+        "variant": "HealersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 88,
+        "variant": "HealersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 88,
+        "variant": "HealersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 65,
+        "code": "HHB"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 29,
+        "code": "HHB"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 29,
+        "code": "HHB"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 59,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Healer's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/healers_handbook/hhb_spells.lst",
+        "spell_id": "healers_handbook",
+        "table_id": "healers_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 29,
+        "spell_id": "healers_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 29,
+        "spell_file": "hhb_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 29
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 29
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 29,
+        "code": "HHB"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id healers_handbook --pcgen-path pathfinder/paizo/player_companion/healers_handbook (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/healers_handbook/feat/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/healers_handbook\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/healers_handbook/*.pcc"
+    }
+  ]
+}

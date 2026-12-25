@@ -1,0 +1,1 @@
+{"var":"vb387ab14cb3b491f","label":"Sneak Attack Die","declared_by":["second_darkness_ap15:class_feature:cruelty"],"contributions":[{"rule_id":"ultimate_combat:class_feature:knife_master_sneak_stab","expr":{"Const":-2},"when":"Always"},{"rule_id":"second_darkness_ap15:class_feature:cruelty","expr":{"Const":6},"when":"Always"}],"provenance":{}}

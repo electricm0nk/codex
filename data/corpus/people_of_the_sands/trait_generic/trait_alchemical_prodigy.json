@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:44Z",
+  "data": {
+    "key": "Trait ~ Alchemical Prodigy",
+    "name": "Alchemical Prodigy",
+    "description": "If you have the alchemy class feature, your alchemist level is considered 1 higher when calculating the duration of your extracts.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Alchemical Prodigy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Alchemical Prodigy]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have the alchemy class feature, your alchemist level is considered 1 higher when calculating the duration of your extracts."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities.lst",
+    "sha256": "50cbba18dffb66d208142aece1ad42ac23cee1670e1f7b3f64fcf803792cdfbf",
+    "line": 35,
+    "record_key": "Trait ~ Alchemical Prodigy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

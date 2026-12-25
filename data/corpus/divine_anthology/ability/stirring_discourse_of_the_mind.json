@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Masterpiece ~ Stirring Discourse of the Mind",
+    "name": "Stirring Discourse of the Mind",
+    "description": "You lecture your audience on the merits of studious endeavors and inspire them with new insights into the subject matter. As a result of your discourse, those who listen become more receptive to knowledge. Upon completion of your lecture, anyone who listened to your performance gains a +4 insight bonus on Knowledge checks to perform research in a library, and on Spellcraft checks to identify the properties of magic items. This bonus lasts for 10 minutes. The Stirring Discourse of the Mind masterpiece can provide bonuses on Knowledge checks to perform research in a libary that takes more than 10 minutes to complete. As long as the person attempting the research check begins within the masterpiece's 10-minute window, the masterpiece's bonus applies.[Use] 2 rounds of bardic performance. [Action] 1 minute.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Stirring Discourse of the Mind"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DESC",
+        "value": "You lecture your audience on the merits of studious endeavors and inspire them with new insights into the subject matter. As a result of your discourse, those who listen become more receptive to knowledge. Upon completion of your lecture, anyone who listened to your performance gains a +4 insight bonus on Knowledge checks to perform research in a library, and on Spellcraft checks to identify the properties of magic items. This bonus lasts for 10 minutes. The Stirring Discourse of the Mind masterpiece can provide bonuses on Knowledge checks to perform research in a libary that takes more than 10 minutes to complete. As long as the person attempting the research check begins within the masterpiece's 10-minute window, the masterpiece's bonus applies.[Use] 2 rounds of bardic performance. [Action] 1 minute."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities.lst",
+    "sha256": "db33b6dcf7b49a80984bfb5e7351274f23544dab2ca230ceaf4685a4e64f85b0",
+    "line": 11,
+    "record_key": "Masterpiece ~ Stirring Discourse of the Mind"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

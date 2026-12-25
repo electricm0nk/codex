@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:55Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Shriek ~ Mandragora",
+    "delivery": "Supernatural",
+    "description": "Once per day as a standard action, a mandragora can give voice to an unsettling shriek that sounds not unlike the cry of a frightened baby.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap17:monster_ability:shriek_mandragora",
+    "name": "Shriek",
+    "owners": [
+      "second_darkness_ap17:monster:mandragora"
+    ],
+    "rename": null,
+    "source_page": "p.84",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap17/ap17_abilities_race.lst",
+    "sha256": "c7d955ef0736ff8be7ea9864b97c5b6d9141e9d8644e1461247f1cac1a1b5c88",
+    "line": 23,
+    "record_key": "Shriek ~ Mandragora"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

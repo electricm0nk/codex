@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Order of the Reins ~ Teamwork Tricks",
+    "name": "Teamwork Tricks",
+    "class": "Order of the Reins",
+    "description": "The cavalier can use control the herd to handle allied and riderless animals and animal companions. Friendly and helpful animals that the cavalier commands with Handle Animal or his control the herd ability are considered to know any tasks or tricks the cavalier’s mount knows, in addition to any tasks or tricks they already know.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Reins ~ Teamwork Tricks"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier can use control the herd to handle allied and riderless animals and animal companions. Friendly and helpful animals that the cavalier commands with Handle Animal or his control the herd ability are considered to know any tasks or tricks the cavalier’s mount knows, in addition to any tasks or tricks they already know."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+    "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+    "line": 66,
+    "record_key": "Order of the Reins ~ Teamwork Tricks"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

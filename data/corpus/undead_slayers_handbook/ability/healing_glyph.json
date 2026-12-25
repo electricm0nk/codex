@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:49:31Z",
+  "data": {
+    "key": "Holy Water Assault ~ Healing Glyph",
+    "name": "Healing Glyph",
+    "description": "You can replace the diamond material component in a glyph of warding spell with a vial of holy water. When you do so, you must place a spell glyph containing a conjuration (healing) spell of 3rd level or lower, which can be designed to benefit allies or harm undead.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Holy Water Assault ~ Healing Glyph"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You can replace the diamond material component in a glyph of warding spell with a vial of holy water. When you do so, you must place a spell glyph containing a conjuration (healing) spell of 3rd level or lower, which can be designed to benefit allies or harm undead."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities.lst",
+    "sha256": "7b5f33309c787bbcc115431ddf22600ed80e34cda5762323ddacfbc540490054",
+    "line": 16,
+    "record_key": "Holy Water Assault ~ Healing Glyph"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

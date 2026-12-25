@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_cities_of_pi_cog_spells_lst_12)",
+    "school": "Divination",
+    "level": 3,
+    "description": "This spell lets you look into a mirror near you and see an image that is reflected in another specific mirror (chosen by you) or an individual reflected in any other mirror. This works like a scrying spell, except you can only view creatures on the same plane as you. Each time you cast the spell, you can choose to see one of three types of reflections in your mirror. Known Mirror: The current reflection in another mirror with which you are familiar. Known Person: The current reflection of a person you know well, assuming that person is near a mirror. Known Place: The current reflection of a place you know well, assuming the location is being reflected in a mirror. You receive only visual information through this ability. You can choose to transmit information both ways so that a person reflected in the remote mirror can view whatever appears in the mirror you are using. This spell works with intentionally fabricated mirrors only; it is not effective with other reflective surfaces, such as still pools or polished metal shields. Effects that block scrying block this spell."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/cities_of_golarion/cog_spells.lst",
+    "sha256": "4c09263077c7fee538ad87cd2c4ca34db51227694477dd1454f30553b6296d47",
+    "line": 12,
+    "record_key": "Codex-Named Unit (spell_cities_of_pi_cog_spells_lst_12)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "cities_of_golarion:cog_spells.lst:12"
+  }
+}

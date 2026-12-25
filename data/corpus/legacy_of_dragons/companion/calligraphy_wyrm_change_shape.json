@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:11Z",
+  "data": {
+    "corpus_key": "Calligraphy Wyrm ~ Change Shape",
+    "delivery": "Supernatural",
+    "description": "As a full-round action, a calligraphy wyrm can turn into a golden fountain pen decorated with designs reminiscent of sovereign dragons. The wyrm gains hardness 5 but loses all its senses except hearing and blindsight, and cannot take any actions other than to return to its dragon form as a full-round action. The golden pen counts as a masterwork tool for the purpose of Craft (calligraphy) checks.",
+    "description_variables": [],
+    "description_variants": [],
+    "facet": "SpecialQuality",
+    "key": "legacy_of_dragons:companion:calligraphy_wyrm_change_shape",
+    "name": "Change Shape",
+    "owners": [
+      "legacy_of_dragons:companion:calligraphy_wyrm",
+      "legacy_of_dragons:companion:familiar_calligraphy_wyrm"
+    ],
+    "record_type": "ability",
+    "source_page": "p.26",
+    "stat_adjustments": [],
+    "type_segments": [
+      "SpecialQuality",
+      "Supernatural"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_companion.lst",
+    "sha256": "96568643f02b9f109e3b4e85e3eeb9b5630a3e0b085dea88325dfbcfcfb6c7fc",
+    "line": 54,
+    "record_key": "Calligraphy Wyrm ~ Change Shape"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

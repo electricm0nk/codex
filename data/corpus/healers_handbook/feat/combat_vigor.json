@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Combat Vigor",
+    "category": "General",
+    "name": "Combat Vigor",
+    "description": "You can quickly recuperate from devastating attacks without divine assistance. You gain a vigor pool with a maximum number of points equal to your Constitution bonus. As a standard action, you can spend up to 1 vigor point per 3 Hit Dice you have (minimum 1) to regain 1d6 hit points per vigor point spent (maximum 7d6). Each time you spend vigor points, you become fatigued for 1 minute. You cannot spend vigor points while fatigued or exhausted. Spending vigor points doesn't provoke attacks of opportunity. The points in your vigor pool are replenished to their maximum after you rest for 8 hours.",
+    "prerequisites": [
+      "PREVARGTEQ:PreStatScore_CON,13",
+      "PRETEXT:Con 13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_feats.lst",
+    "sha256": "d3fed3da033503d90e2afb6e1e732c322107a28df606678ef852e1229148b934",
+    "line": 11,
+    "record_key": "Combat Vigor"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

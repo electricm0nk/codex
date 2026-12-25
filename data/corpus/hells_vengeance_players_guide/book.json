@@ -1,0 +1,151 @@
+{
+  "campaign": "Hell's Vengeance Player's Guide",
+  "generated_by": "scripts/book_lane.py",
+  "id": "hells_vengeance_players_guide",
+  "kinds": {
+    "language": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "hells_vengeance_players_guide:language:ancient_osiriani",
+          "hells_vengeance_players_guide:language:celestial",
+          "hells_vengeance_players_guide:language:elven",
+          "hells_vengeance_players_guide:language:halfling",
+          "hells_vengeance_players_guide:language:shadowtongue"
+        ]
+      },
+      "files": [
+        "hv_languages.lst"
+      ],
+      "held": 0,
+      "pcgen": 5
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "hv_spells.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "hv_abilities.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 13,
+    "records_redacted": 11,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/hells_vengeance/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 70,
+        "date": "2015-09"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 49,
+        "module": "hells_vengeance_players_guide"
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 4
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 4
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 40,
+        "code": "HVPG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 4,
+        "code": "HVPG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 4,
+        "code": "HVPG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 34,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Hell's Vengeance Player's Guide",
+        "lst_rel": "pathfinder/paizo/adventure_path/hells_vengeance/players_guide/hv_spells.lst",
+        "spell_id": "hells_vengeance_players_guide",
+        "table_id": "hells_vengeance_players_guide/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 4,
+        "spell_id": "hells_vengeance_players_guide"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 4,
+        "spell_file": "hv_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 4
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 4
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 4,
+        "code": "HVPG"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id hells_vengeance_players_guide --pcgen-path pathfinder/paizo/adventure_path/hells_vengeance/players_guide (after the join's generators), then check",
+      "what": "language: 5 unit(s) not made in the lane",
+      "where": "data/corpus/hells_vengeance_players_guide/language/"
+    }
+  ]
+}

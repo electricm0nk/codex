@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Salamander Bloodline ~ Forge and Fire",
+    "name": "Forge and Fire",
+    "class": "Sorcerer",
+    "description": "You gain Craft Magic Arms and Armor as a bonus feat. In addition, whenever you cast a nonpermanent, noninstantaneous spell that improves or enhances a manufactured weapon, you can also give that weapon the flaming special ability for the spell's duration. (This has no effect if the weapon already has the flaming special ability.)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Salamander Bloodline ~ Forge and Fire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Salamander Bloodline ~ Power LVL 03.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Salamander"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Salamander_BloodlineProgressionLVL,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Salamander_BloodlinePower3LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain Craft Magic Arms and Armor as a bonus feat. In addition, whenever you cast a nonpermanent, noninstantaneous spell that improves or enhances a manufactured weapon, you can also give that weapon the flaming special ability for the spell's duration. (This has no effect if the weapon already has the flaming special ability.)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Craft Magic Arms and Armor"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|SalamanderBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 260,
+    "record_key": "Salamander Bloodline ~ Forge and Fire"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

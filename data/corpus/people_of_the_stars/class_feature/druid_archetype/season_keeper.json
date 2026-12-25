@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Druid Archetype ~ Season Keeper",
+    "name": "Season Keeper",
+    "class": "Druid Archetype",
+    "description": "Imbued with the primeval potency of their planet's seasons, those druids known as Season Keepers guide Triaxian communities through the stark transition from summer to winter (and vice versa). The nature spirits that Season Keepers allow to possess their animal companions inspire both awe and dread in onlookers, but all value the gifts of the seasons that the Season Keepers bestow on their communities. This archetype is available to Triaxian druids, as well as druids of other races with the GM's permission.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Druid Archetype ~ Season Keeper"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "DruidArchetype.DruidNatureBond.DruidTracklessStep.DruidVenomImmunity.DruidTimelessBody.DruidWildShape"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Druid=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Druid Archetype ~ Season Keeper],[!PREABILITY:1,CATEGORY=Archetype,TYPE.DruidNatureBond,TYPE.DruidTracklessStep,TYPE.DruidVenomImmunity,TYPE.DruidTimelessBody,TYPE.DruidWildShape]"
+      },
+      {
+        "key": "DESC",
+        "value": "Imbued with the primeval potency of their planet's seasons, those druids known as Season Keepers guide Triaxian communities through the stark transition from summer to winter (and vice versa). The nature spirits that Season Keepers allow to possess their animal companions inspire both awe and dread in onlookers, but all value the gifts of the seasons that the Season Keepers bestow on their communities. This archetype is available to Triaxian druids, as well as druids of other races with the GM's permission."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Druid Class Feature|AUTOMATIC|Season Keeper ~ Nature Bond|PRECLASS:1,Druid=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Druid Class Feature|AUTOMATIC|Season Keeper ~ Seasonal Spirits|PRECLASS:1,Druid=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Druid Class Feature|AUTOMATIC|Season Keeper ~ Wild Shape|PRECLASS:1,Druid=6"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_class.lst",
+    "sha256": "c0c809bf58d3c77d6e2f43c0421b45ac586e89ad97a6d78b0fb1f567bb1b0aa6",
+    "line": 8,
+    "record_key": "Druid Archetype ~ Season Keeper"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

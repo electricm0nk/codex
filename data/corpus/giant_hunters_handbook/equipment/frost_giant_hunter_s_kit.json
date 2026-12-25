@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 305.0,
+    "description": "This kit includes five bags of caltrops, a sarissa, and two tangleburn bags.",
+    "key": "Frost Giant Hunter's Kit",
+    "name": "Frost Giant Hunter's Kit",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Kit"
+      },
+      {
+        "key": "COST",
+        "value": "305"
+      },
+      {
+        "key": "WT",
+        "value": "35"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "SPROP",
+        "value": "This kit includes five bags of caltrops, a sarissa, and two tangleburn bags."
+      }
+    ],
+    "weight_lbs": 35.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 23,
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_equip_general.lst",
+    "record_key": "Frost Giant Hunter's Kit",
+    "sha256": "4582c5eb4e433e62196e21f63a59fce981121af708d180b3f6f42b482a26d212"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Seducer ~ Seducer's Kiss",
+    "name": "Seducer's Kiss",
+    "class": "Witch",
+    "description": "A seducer can kiss another creature as a melee touch attack. The target must succeed at a Will save (DC %1) or be|10+WitchLVL/2+CHA staggered for 1 round.|!PRECLASS:1,Witch=10 stunned for 1 round, then staggered for an additional round.|PRECLASS:1,Witch=10 If the target is (or could be) sexually attracted to the seducer, the save DC is increased by 2. If the seducer and the target have had willing sexual relations in the past 24 hours, the save DC is instead increased by 4. Whether or not the creature succeeds at this save, it cannot be the target of this ability again for 1 day. This is a mind-affecting charm effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Seducer ~ Seducer's Kiss"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Features.SeducerClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "A seducer can kiss another creature as a melee touch attack. The target must succeed at a Will save (DC %1) or be|10+WitchLVL/2+CHA"
+      },
+      {
+        "key": "DESC",
+        "value": "staggered for 1 round.|!PRECLASS:1,Witch=10"
+      },
+      {
+        "key": "DESC",
+        "value": "stunned for 1 round, then staggered for an additional round.|PRECLASS:1,Witch=10"
+      },
+      {
+        "key": "DESC",
+        "value": "If the target is (or could be) sexually attracted to the seducer, the save DC is increased by 2. If the seducer and the target have had willing sexual relations in the past 24 hours, the save DC is instead increased by 4. Whether or not the creature succeeds at this save, it cannot be the target of this ability again for 1 day. This is a mind-affecting charm effect."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 299,
+    "record_key": "Seducer ~ Seducer's Kiss"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Wizard Archetype ~ Bonded Wizard",
+    "name": "Bonded Wizard",
+    "class": "Wizard Archetype",
+    "description": "Many wizards form an arcane bond with an item, but for some this bond becomes a powerful mystic union.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard Archetype ~ Bonded Wizard"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.WizardArchetype"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "Many wizards form an arcane bond with an item, but for some this bond becomes a powerful mystic union."
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Wizard=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Wizard Archetype ~ Bonded Wizard],[!PREFACT:1,ABILITIES,Wizard_Archetype_ScribeScroll=True,Wizard_Archetype_ArcaneBond=True,Wizard_Archetype_BonusFeat5=True,Wizard_Archetype_BonusFeat10=True,Wizard_Archetype_BonusFeat15=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bonded Wizard ~ Arcane Bond|PRECLASS:1,Wizard=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bonded Wizard ~ Hidden Bond|PRECLASS:1,Wizard=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bonded Wizard ~ Bonded Force|PRECLASS:1,Wizard=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bonded Wizard ~ Reshape Bond|PRECLASS:1,Wizard=10"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_Archetype_ScribeScroll|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_Archetype_ArcaneBond|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_Archetype_BonusFeat5|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_Archetype_BonusFeat10|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_Archetype_BonusFeat15|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_CF_ScribeScroll|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_CF_Familiar|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_CF_BonusFeat5|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_CF_BonusFeat10|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_CF_BonusFeat15|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 139,
+    "record_key": "Wizard Archetype ~ Bonded Wizard"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Swift Sprint",
+    "category": "Combat",
+    "name": "Swift Sprint",
+    "description": "You balance your armor expertly, allowing you to run and sprint without impediment. When you're charging, running, or taking no action in your turn other than movement, your armor does not reduce your movement.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Swift Iron Style,Swift Refuge",
+      "PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Medium)",
+      "PREVARGTEQ:PreStatScore_STR,13,PreStatScore_DEX,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 35,
+    "record_key": "Swift Sprint"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

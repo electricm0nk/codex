@@ -1,0 +1,303 @@
+{
+  "campaign": "Spymaster's Handbook",
+  "generated_by": "scripts/book_lane.py",
+  "id": "spymasters_handbook",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "smh_abilities.lst",
+        "support/smh_abilities_pu.lst"
+      ],
+      "held": 53,
+      "pcgen": 53
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "smh_equip_magic_items.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "spymasters_handbook:equipment_modifier:special_ability_concealed_lesser_weapon",
+          "spymasters_handbook:equipment_modifier:special_ability_concealed_weapon",
+          "spymasters_handbook:equipment_modifier:special_ability_debilitating_weapon"
+        ]
+      },
+      "files": [
+        "smh_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 3
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "spymasters_handbook:feat:golden_league_tattoos",
+          "spymasters_handbook:feat:pure_legion_assault"
+        ]
+      },
+      "files": [
+        "smh_feats.lst",
+        "support/smh_feats_oa.lst"
+      ],
+      "held": 12,
+      "pcgen": 14
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "smh_spells.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "smh_abilities.lst"
+      ],
+      "held": 13,
+      "pcgen": 13
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 94,
+    "records_redacted": 10,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Ultimate Intrigue",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
+      "status": "held:ultimate_intrigue"
+    },
+    {
+      "campaign": "Pathfinder Unchained",
+      "path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+      "status": "held:pathfinder_unchained"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/spymasters_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 144,
+        "date": "2016-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 99,
+        "module": "spymasters_handbook"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 107,
+        "code": "SMH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 117
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 117
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 117
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 117,
+        "code": "SMH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 117
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 113
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 94,
+        "variant": "SpymastersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 94
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 94
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 94
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 54
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 54
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 111,
+        "variant": "SpymastersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 111,
+        "variant": "SpymastersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 111,
+        "variant": "SpymastersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 90,
+        "code": "SMH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 54,
+        "code": "SMH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 54,
+        "code": "SMH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 84,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Spymaster's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/spymasters_handbook/smh_spells.lst",
+        "spell_id": "spymasters_handbook",
+        "table_id": "spymasters_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 54,
+        "spell_id": "spymasters_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 54,
+        "spell_file": "smh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 54
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 54
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 54,
+        "code": "SMH"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id spymasters_handbook --pcgen-path pathfinder/paizo/player_companion/spymasters_handbook (after the join's generators), then check",
+      "what": "equipment_modifier: 3 unit(s) not made in the lane",
+      "where": "data/corpus/spymasters_handbook/equipment_modifier/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id spymasters_handbook --pcgen-path pathfinder/paizo/player_companion/spymasters_handbook (after the join's generators), then check",
+      "what": "feat: 2 unit(s) not made in the lane",
+      "where": "data/corpus/spymasters_handbook/feat/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/spymasters_handbook\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/spymasters_handbook/*.pcc"
+    }
+  ]
+}

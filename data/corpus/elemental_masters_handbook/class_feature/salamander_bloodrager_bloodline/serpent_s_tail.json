@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Salamander Bloodrager Bloodline ~ Serpent's Tail",
+    "name": "Serpent's Tail",
+    "class": "Bloodrager",
+    "description": "Your legs twist together into a slithering serpentine tail.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Salamander Bloodrager Bloodline ~ Serpent's Tail"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Salamander Bloodrager Bloodline ~ Power LVL 01.Bloodrager Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Salamander"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Salamander_BloodlineProgressionLVL,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Salamander_BloodlinePower1LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Salamander_BloodlinePower1Times|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your legs twist together into a slithering serpentine tail."
+      },
+      {
+        "key": "DESC",
+        "value": "Your speed is reduced by 10 feet (to a minimum of 5 feet), and you can't be tripped. |PREVARLT:BloodragerBloodlineLVL,4"
+      },
+      {
+        "key": "DESC",
+        "value": "You can't be tripped. |PREVARGTEQ:BloodragerBloodlineLVL,4"
+      },
+      {
+        "key": "DESC",
+        "value": "Your footwear melds into your body and is nonfunctional unless it provides a constant bonus and does not need to be activated. You also gain a tail slap natural attack."
+      },
+      {
+        "key": "DESC",
+        "value": "You have an additional 5-foot reach with your tail slap.|PREVARGTEQ:BloodragerBloodlineLVL,12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Tail Slap|PREVARGTEQ:Raging,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TailSlapSize|1|PREVARGTEQ:BloodragerBloodlineLVL,8|PREVARGTEQ:Raging,1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Bloodrager_Salamander_BloodlinePower1Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|SalamanderBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 65,
+    "record_key": "Salamander Bloodrager Bloodline ~ Serpent's Tail"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

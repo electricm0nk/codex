@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:49Z",
+  "data": {
+    "key": "Order of the Scales ~ Challenge",
+    "name": "Challenge",
+    "description": "Whenever an order of the scales cavalier issues a challenge, he receives a +1 morale bonus on combat maneuvers and attacks of opportunity made against the target ofhis challenge. This bonus increases by 1 for every 4 levels the cavalier possesses.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Scales ~ Challenge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierOrderAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever an order of the scales cavalier issues a challenge, he receives a +1 morale bonus on combat maneuvers and attacks of opportunity made against the target ofhis challenge. This bonus increases by 1 for every 4 levels the cavalier possesses."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities.lst",
+    "sha256": "4c8a780ad74f423b4e5f7ac6aaff288bb40eeb8754b4d9c4de4c817b9fb63498",
+    "line": 31,
+    "record_key": "Order of the Scales ~ Challenge"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

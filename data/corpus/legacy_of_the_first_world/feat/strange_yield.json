@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Strange Yield",
+    "category": "General",
+    "name": "Strange Yield",
+    "description": "Your vines produce fruit with helpful properties. Once per day as a full-round action, you can withdraw a small fruit from your symbiotic vines. Roll d% to determine a Common Potion or Oil on Table 7-17: 1st-Level Potions and Oils on page 371 of Pathfinder RPG Ultimate Equipment; the fruit functions as the result of that roll. After 24 hours, the fruit loses its magic.",
+    "prerequisites": [
+      "PREFACT:1,TEMPLATES,IsGathlain=true",
+      "PREMOVE:1,Fly=1",
+      "PRESKILL:1,Craft (alchemy)=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_feats.lst",
+    "sha256": "3941700591b4e2e0d560465f334a95eb0c677db42a8cd913d54255984b09549f",
+    "line": 15,
+    "record_key": "Strange Yield"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

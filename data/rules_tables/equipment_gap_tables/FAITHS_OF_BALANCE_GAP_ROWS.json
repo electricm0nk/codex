@@ -1,0 +1,153 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/FAITHS_OF_BALANCE_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "FOB",
+      "key": "Triple-Stinging Blade",
+      "name": "Triple-Stinging Blade",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 1.0,
+      "description": "Adds +1 to the DC of a death attack",
+      "name_pi_citation": null
+    },
+    {
+      "book": "FOB",
+      "key": "Bronze Gong",
+      "name": "Bronze Gong",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FOB",
+      "key": "Driftwood Icon",
+      "name": "Driftwood Icon",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FOB",
+      "key": "Iron Eye",
+      "name": "Iron Eye",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FOB",
+      "key": "Just Scale",
+      "name": "Just Scale",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FOB",
+      "key": "Stinging Whip",
+      "name": "Stinging Whip",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FOB",
+      "key": "Sundered Mask",
+      "name": "Sundered Mask",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FOB",
+      "key": "Winged Fetish",
+      "name": "Winged Fetish",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FOB",
+      "key": "Calming Oils",
+      "name": "Calming Oils",
+      "category": "MagicItems",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FOB",
+      "key": "Clockwork Key",
+      "name": "Clockwork Key",
+      "category": "MagicItems",
+      "cost_gp": 500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FOB",
+      "key": "Manual of Calm Reflection",
+      "name": "Manual of Calm Reflection",
+      "category": "MagicItems",
+      "cost_gp": 4000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FOB",
+      "key": "Mask of Destruction and Creation",
+      "name": "Mask of Destruction and Creation",
+      "category": "MagicItems",
+      "cost_gp": 5000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FOB",
+      "key": "Razored Ropes",
+      "name": "Razored Ropes",
+      "category": "MagicItems",
+      "cost_gp": 8301.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FOB",
+      "key": "Spiral Tiles",
+      "name": "Spiral Tiles",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

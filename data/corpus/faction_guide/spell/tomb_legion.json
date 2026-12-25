@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Tomb Legion",
+    "school": "Necromancy",
+    "level": 8,
+    "description": "The spell creates 1d4+2 mummies with the advanced template. The creatures willingly aid you in combat or battle, perform a specific mission, or serve as bodyguards. The creatures remain with you for 7 days unless you dismiss them. If the mummies are created only for guard duty, however, the duration of the spell is 7 months. In this case, the mummies can only be ordered to guard a specific site or location. Mummies summoned to guard duty cannot move outside the spell's range, which is measured from the point where each first appeared. You can only have one tomb legion spell in effect at one time. If you cast this spell while another casting is still in effect, the previous casting is dispelled."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_spells.lst",
+    "sha256": "cde518c6a200e0cdade09b8b1c1e9b3986a49077d7edd6a676dc3ec31f17240b",
+    "line": 19,
+    "record_key": "Tomb Legion"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

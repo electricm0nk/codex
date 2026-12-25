@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:16Z",
+  "data": {
+    "key": "Trait ~ Frightening Speed",
+    "name": "Frightening Speed",
+    "description": "Your careful study of Achaekek's kills has unlocked a divine speed in you. Once per day during a combat encounter, you may move an additional 5 feet as a part of a move action without penalty. always hungry, and his armies are always marching.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Frightening Speed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Achaekek"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Frightening Speed],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ReligionTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your careful study of Achaekek's kills has unlocked a divine speed in you. Once per day during a combat encounter, you may move an additional 5 feet as a part of a move action without penalty. always hungry, and his armies are always marching."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_corruption/foc_abilities.lst",
+    "sha256": "9c49ace529a355837bee1ebcdd3ff3555ffa8904910ac609064dcd506cf63f1b",
+    "line": 27,
+    "record_key": "Trait ~ Frightening Speed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

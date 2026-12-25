@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Warpriest Archetype ~ Divine Champion",
+    "name": "Divine Champion",
+    "class": "Warpriest Archetype",
+    "description": "Divine champions are unswervingly devoted to their causes, and specialize in bringing battle to the enemies of their faiths. They are similar to divine paragons in many ways, but tend to focus more on their deity's combat prowess rather than seeking to become a physical manifestation of the deity's will.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Warpriest Archetype ~ Divine Champion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.WarpriestArchetype"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "Deity"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Warpriest=1"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Y"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Warpriest Archetype ~ Divine Champion],[!PREFACT:1,ABILITIES,Warpriest_Archetype_BonusFeat3=True,Warpriest_Archetype_BonusFeat6=True,Warpriest_Archetype_BonusFeat9=True,Warpriest_Archetype_BonusFeat12=True,Warpriest_Archetype_BonusFeat18=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Divine champions are unswervingly devoted to their causes, and specialize in bringing battle to the enemies of their faiths. They are similar to divine paragons in many ways, but tend to focus more on their deity's combat prowess rather than seeking to become a physical manifestation of the deity's will."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Divine Champion ~ Obedient Champion|PRECLASS:1,Warpriest=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Divine Champion ~ Know the Infidel|PRECLASS:1,Warpriest=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Divine Champion ~ Fervent Boon|PRECLASS:1,Warpriest=9"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_Archetype_BonusFeat3|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_Archetype_BonusFeat6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_Archetype_BonusFeat9|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_Archetype_BonusFeat12|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_Archetype_BonusFeat18|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_CF_BonusFeat3|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_CF_BonusFeat6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_CF_BonusFeat9|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_CF_BonusFeat12|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_CF_BonusFeat18|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/support/da_abilities_class_isg.lst",
+    "sha256": "c33a1db8a4ac5892fdf9ea3fccab120b48363ad8012e8433f5fce9020cf19625",
+    "line": 22,
+    "record_key": "Warpriest Archetype ~ Divine Champion"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

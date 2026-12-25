@@ -1,0 +1,314 @@
+{
+  "campaign": "People of the Stars",
+  "generated_by": "scripts/book_lane.py",
+  "id": "people_of_the_stars",
+  "kinds": {
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "pots_abilities_class.lst"
+      ],
+      "held": 27,
+      "pcgen": 27
+    },
+    "deity": {
+      "excluded": {},
+      "files": [
+        "pots_deities.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "domain": {
+      "excluded": {},
+      "files": [
+        "pots_domains.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "pots_equip.lst"
+      ],
+      "held": 22,
+      "pcgen": 22
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "pots_abilities_feat.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "pots_abilities_race.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "race_trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "people_of_the_stars:race_trait:trait_offspring_of_the_ascension",
+          "people_of_the_stars:race_trait:trait_skymetal_affinity"
+        ]
+      },
+      "files": [
+        "pots_abilities_race.lst"
+      ],
+      "held": 42,
+      "pcgen": 44
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "pots_spells.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    }
+  },
+  "license": {
+    "copyright_lines": 8,
+    "isogl": true,
+    "records_processed": 113,
+    "records_redacted": 8,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/people_of_the_stars",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 136,
+        "date": "2014-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 92,
+        "module": "people_of_the_stars"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 73,
+        "file": "pots_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 99,
+        "code": "PotS"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 109
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 109
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 109
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 109,
+        "code": "PotS"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 109
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 105
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 87,
+        "variant": "PeopleOfTheStars"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 87
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 87
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 87
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 47
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 47
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 23
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 23
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 45,
+        "monster_name": "People of the Stars"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 45,
+        "code": "PotS",
+        "label": "People of the Stars"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 45,
+        "code": "PotS"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 104,
+        "variant": "PeopleOfTheStars"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 104,
+        "variant": "PeopleOfTheStars"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 104,
+        "variant": "PeopleOfTheStars"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 83,
+        "code": "PotS"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 47,
+        "code": "PotS"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 47,
+        "code": "PotS"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 77,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "People of the Stars",
+        "lst_rel": "pathfinder/paizo/player_companion/people_of_the_stars/pots_spells.lst",
+        "spell_id": "people_of_the_stars",
+        "table_id": "people_of_the_stars/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 47,
+        "spell_id": "people_of_the_stars"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 47,
+        "spell_file": "pots_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 47
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 47
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 47,
+        "code": "PotS"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id people_of_the_stars --pcgen-path pathfinder/paizo/player_companion/people_of_the_stars (after the join's generators), then check",
+      "what": "race_trait: 2 unit(s) not made in the lane",
+      "where": "data/corpus/people_of_the_stars/race_trait/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/people_of_the_stars\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/people_of_the_stars/*.pcc"
+    }
+  ]
+}

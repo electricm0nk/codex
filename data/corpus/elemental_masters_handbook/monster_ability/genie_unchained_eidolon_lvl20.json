@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:59Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Genie ~ Unchained Eidolon LVL20",
+    "delivery": null,
+    "description": "At 20th level, genie eidolons gain the 20th-level base evolutions of an elemental eidolon of any one element.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "elemental_masters_handbook:monster_ability:genie_unchained_eidolon_lvl20",
+    "name": "Eidolon Progession Lv.20",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "GenieLVL20"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/support/emh_abilities_race_pu.lst",
+    "sha256": "f257340b4cc55d59766a9c3e17e0e3505a29875673d221c4a174e14adcd48a3b",
+    "line": 19,
+    "record_key": "Genie ~ Unchained Eidolon LVL20"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

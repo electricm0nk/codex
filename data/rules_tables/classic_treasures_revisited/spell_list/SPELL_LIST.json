@@ -1,0 +1,27 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "classic_treasures_revisited/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "classic_treasures_revisited",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Retrieve Item",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 2,
+      "description": "You call a specific nonliving item directly to your hand from a nearby location. First, you must cast the spell on the item while holding it. Thereafter, you can summon the item by speaking a special word (set by you when the spell is cast) and snapping your fingers. The item appears instantly in your hand. If the item is in the possession of another creature, the spell fails."
+    },
+    {
+      "key": "Spherescry",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 3,
+      "description": "This spell allows remote viewing through spheres that have previously consumed some portion of the spellcaster's body: a single digit of a finger or toe at a minimum. The caster can view and listen to events within a 20-foot radius of the associated sphere; this radius follows the sphere if the sphere moves. Unlike a true scrying spell, no other spells operate through the associated sphere, but spherescry produces no indication of its activity on the target and cannot be discovered by normal methods of magical detection."
+    }
+  ]
+}

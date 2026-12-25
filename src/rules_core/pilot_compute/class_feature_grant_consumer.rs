@@ -2430,9 +2430,12 @@ mod tests {
         // `_pfs/` `.MOD` row into a record's shipped tokens. `cavalier ~ Expert Trainer` had read the
         // overlay's last-wins DESC ("not allowed in PFS ..."); it now states its own words, whose bonus
         // is a term (`+<cavalier level / 2>`), so it moves from admitted to the chain bucket.
+        //
+        // (255, 56, 0, 69, 2) -> (266, 56, 0, 68, 2): the land (batches 1 to 13 in one tree; this test's
+        // failing-run print): the lane books' class feature records admit 11 more grants and resolve one chain.
         assert_eq!(
             (already_admitted, newly_resolved, class_excluded_otherwise_resolvable, chain_unresolvable, no_record_at_all),
-            (255, 56, 0, 69, 2),
+            (266, 56, 0, 68, 2),
             "live scale moved -- already_admitted={already_admitted} newly_resolved={newly_resolved} \
              class_excluded_otherwise_resolvable={class_excluded_otherwise_resolvable} \
              chain_unresolvable={chain_unresolvable} no_record_at_all={no_record_at_all} \

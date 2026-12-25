@@ -1,0 +1,47 @@
+[
+  {
+    "key": "Knight of Coins ~ Blessing of Prosperity",
+    "class": "Paladin",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+      "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+      "line": 16
+    }
+  },
+  {
+    "key": "Knight of Coins ~ Class Skills",
+    "class": "Paladin",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+      "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+      "line": 16
+    }
+  },
+  {
+    "key": "Knight of Coins ~ Eye for Forgeries",
+    "class": "Paladin",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+      "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+      "line": 16
+    }
+  }
+]

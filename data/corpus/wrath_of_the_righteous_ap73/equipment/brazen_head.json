@@ -1,0 +1,75 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 6500.0,
+    "description": "A brazen head is an object sacred to the cult of Baphomet. Most brazen heads appear to be the head of a minotaur, but others in the shape of humans, animals, or multi-faced demons exist.\nWhen mounted on a wall in an area sacred to Baphomet, the brazen head constantly breathes out invisible vapors that fill a 60-foot spread. Any evil creature in this area gains the benefit of a bless spell.\nWhen in the area of an unhallow spell cast by a worshiper of Baphomet, a brazen head can be used once per month to perform an augury. Rumors exist of more powerful brazen heads capable of casting divination or even commune.",
+    "key": "Brazen Head",
+    "name": "Brazen Head",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Brazen Head"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "6500"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint divination (evil) and enchantment (evil)"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|5th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|3,250 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, bless, augury, must worship Baphomet"
+      },
+      {
+        "key": "DESC",
+        "value": "A brazen head is an object sacred to the cult of Baphomet. Most brazen heads appear to be the head of a minotaur, but others in the shape of humans, animals, or multi-faced demons exist.&nl;When mounted on a wall in an area sacred to Baphomet, the brazen head constantly breathes out invisible vapors that fill a 60-foot spread. Any evil creature in this area gains the benefit of a bless spell.&nl;When in the area of an unhallow spell cast by a worshiper of Baphomet, a brazen head can be used once per month to perform an augury. Rumors exist of more powerful brazen heads capable of casting divination or even commune."
+      }
+    ],
+    "weight_lbs": 10.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 6,
+    "path": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/ap73/ap73_equip.lst",
+    "record_key": "Brazen Head",
+    "sha256": "a72df55526c91519aa0357c70fc6428ec4b6f73f31cf4604aeeaeb1e6bd2cf32"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

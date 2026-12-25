@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Gore Fiend",
+    "category": "Combat",
+    "name": "Gore Fiend",
+    "description": "Horrible wounds, wheter on yourself or your enemies, makes your blood sing. When you are raging and you confirm a critical hit with a melee weapon or suffer a critical hit yourself (whether by a melee weapon, spell or ranged weapon), you regain 1 round of rage.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Rage",
+      "PREFACT:1,TEMPLATES,IsOrc=true"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_feats.lst",
+    "sha256": "4ef80e84e20ff26d7c796a1c1d27cfafcbef170d3b1bff35fc55f318d3cd98e3",
+    "line": 11,
+    "record_key": "Gore Fiend"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

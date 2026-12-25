@@ -1,0 +1,137 @@
+[
+  {
+    "key": "Dragonheir Scion ~ Class Skills",
+    "class": "Fighter",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+      "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+      "line": 248
+    }
+  },
+  {
+    "key": "Dragonheir Scion ~ Draconic Bloodline",
+    "class": "Fighter",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+      "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+      "line": 248
+    }
+  },
+  {
+    "key": "Dragonheir Scion ~ Draconic Defenses",
+    "class": "Fighter",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+      "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+      "line": 248
+    }
+  },
+  {
+    "key": "Dragonheir Scion ~ Draconic Presence",
+    "class": "Fighter",
+    "level": 6,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+      "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+      "line": 248
+    }
+  },
+  {
+    "key": "Dragonheir Scion ~ Draconic Strike",
+    "class": "Fighter",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+      "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+      "line": 248
+    }
+  },
+  {
+    "key": "Dragonheir Scion ~ Eldritch Strikes",
+    "class": "Fighter",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+      "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+      "line": 248
+    }
+  },
+  {
+    "key": "Dragonheir Scion ~ Fearful Might",
+    "class": "Fighter",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+      "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+      "line": 248
+    }
+  },
+  {
+    "key": "Dragonheir Scion ~ Might of Wyrms",
+    "class": "Fighter",
+    "level": 20,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+      "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+      "line": 248
+    }
+  },
+  {
+    "key": "Dragonheir Scion ~ Wings",
+    "class": "Fighter",
+    "level": 15,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+      "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+      "line": 248
+    }
+  }
+]

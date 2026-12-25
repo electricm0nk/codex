@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:16Z",
+  "data": {
+    "key": "Trait ~ The Vessel Between",
+    "name": "The Vessel Between",
+    "description": "You gain a +1 trait bonus on attack rolls that would deal sneak attack damage on a hit.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ The Vessel Between"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ The Vessel Between]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Regional Affinity (Daggermark)"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 trait bonus on attack rolls that would deal sneak attack damage on a hit."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+1 on attack rolls that would deal sneak attack damage on a hit."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities.lst",
+    "sha256": "b1cca9e3ef8affec3b624c31d662a386c31ec3f07a349a24117baaefe2f2cef1",
+    "line": 24,
+    "record_key": "Trait ~ The Vessel Between"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:43:58Z",
+  "data": {
+    "key": "Elf Shaman Hex Range Choice ~ Spines and Brambles",
+    "name": "Spines and Brambles",
+    "description": "Add %1 feet to the range of Spines and Brambles.|min(30,ElfShamanHexRangefSpinesAndBrambles)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elf Shaman Hex Range Choice ~ Spines and Brambles"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ElfShamanHexRangeChoice"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ElfShamanHexRangefSpinesAndBrambles|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Add %1 feet to the range of Spines and Brambles.|min(30,ElfShamanHexRangefSpinesAndBrambles)"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElfShamanHexRangefSpinesAndBrambles|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_race.lst",
+    "sha256": "da88d16267a69ef9874d9f5a434f4e9737c0ad3dbce4e42c714a4e4c89d836ba",
+    "line": 45,
+    "record_key": "Elf Shaman Hex Range Choice ~ Spines and Brambles"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

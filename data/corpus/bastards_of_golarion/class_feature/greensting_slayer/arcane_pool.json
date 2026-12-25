@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Greensting Slayer ~ Arcane Pool",
+    "name": "Arcane Pool",
+    "class": "Greensting Slayer",
+    "description": "You can expend 1 point from your arcane pool as a swift action to add %2d6 points of sneak attack damage to your next melee attack this round. The attack must meet all of the usual prerequisites for making a sneak attack, as the rogue class feature. If you get a sneak attack from another source, the bonuses on damage stack.|1+min(4,floor((MagusLVL-1)/4))",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Greensting Slayer ~ Arcane Pool"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You can expend 1 point from your arcane pool as a swift action to add %2d6 points of sneak attack damage to your next melee attack this round. The attack must meet all of the usual prerequisites for making a sneak attack, as the rogue class feature. If you get a sneak attack from another source, the bonuses on damage stack.|1+min(4,floor((MagusLVL-1)/4))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_class.lst",
+    "sha256": "5b163456c59d65586339e1ef42a8a3aefb79f93793531bd59f3608768dbedb85",
+    "line": 25,
+    "record_key": "Greensting Slayer ~ Arcane Pool"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

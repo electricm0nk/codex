@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Elemental Envoy ~ Elemental Explorer",
+    "name": "Elemental Explorer",
+    "class": "Ranger",
+    "description": "Instead of selecting a favored terrain, an elemental envoy gains the typical favored terrain bonuses when traveling on the Plane of Air, Plane of Earth, Plane of Fire, and Plane of Water, except the elemental envoy gains a bonus on Knowledge (planes) checks instead of Knowledge (geography) checks. At 8th level and every 5 levels thereafter, he does not select an additional favored terrain, but his favored terrain bonuses increase by 2.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Envoy ~ Elemental Explorer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RangerClassFeatures.ElementalEnvoyClassFeature.SpecialQuality.Extraordinary.RangerFavoredTerrain"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RangerFavoredTerrainLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FavoredTerrainBaseBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Instead of selecting a favored terrain, an elemental envoy gains the typical favored terrain bonuses when traveling on the Plane of Air, Plane of Earth, Plane of Fire, and Plane of Water, except the elemental envoy gains a bonus on Knowledge (planes) checks instead of Knowledge (geography) checks. At 8th level and every 5 levels thereafter, he does not select an additional favored terrain, but his favored terrain bonuses increase by 2."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Favored Terrain ~ Elemental Planes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerFavoredTerrainLVL|RangerLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredTerrainElemental|2*((2+RangerFavoredTerrainLVL)/5)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 28,
+    "record_key": "Elemental Envoy ~ Elemental Explorer"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

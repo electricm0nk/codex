@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Practiced Ritualist",
+    "category": "General",
+    "name": "Practiced Ritualist",
+    "description": "You are an experienced leader among ritual casters. You gain a +2 bonus on skill checks to perform occult rituals, and on Intelligence checks to learn the method of casting an occult ritual (Occult Adventures 208). If you are a ritual's primary caster, the DC for saving throws against the ritual's effects is 2 higher. If the ritual has a minimum number of required secondary casters, that number is decreased by 1.",
+    "prerequisites": [
+      "PRESKILL:4,Knowledge (arcana)=1,Knowledge (history)=1,Knowledge (planes)=1,Knowledge (religion)=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 40,
+    "record_key": "Practiced Ritualist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

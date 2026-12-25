@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Ace Disarm",
+    "category": "Targeting",
+    "name": "Ace Disarm",
+    "description": "You catch objects with your ranged attacks and drag them along with you. You don't take the -2 penalty for attempting disarm combat maneuver checks with a ranged weapon using Ranged Disarm, and you can attempt a stealAPG combat maneuver check instead of a disarm combat maneuver check when using Ranged Disarm. In addition, when you successfully disarm or steal an item from an opponent, that item is deposited in that opponent's square. For every 5 by which your attack exceeds the target's CMD, you can deposit the item 5 feet away from the target (to a maximum of the attack's maximum range or until your projectile strikes an object that it cannot penetrate). If you use this ability with a thrown weapon and have the Ricochet Toss feat, both the weapon and the item return to you.",
+    "prerequisites": [
+      "PREMULT:2,[PREABILITY:2,CATEGORY=FEAT,Deadly Aim,Ranged Disarm],[PREABILITY:1,CATEGORY=Special Ability,TYPE=WeaponTraining]",
+      "PRESTAT:1,DEX=13",
+      "PRETEXT:Prerequisites: Dex 13, Deadly Aim, Ranged Disarm (Ranged Tactics Toolbox 8), base attack bonus +6, weapon training class feature with a ranged weapon.",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 67,
+    "record_key": "Ace Disarm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

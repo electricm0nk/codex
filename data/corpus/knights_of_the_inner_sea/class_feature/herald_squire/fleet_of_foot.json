@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Herald Squire ~ Fleet of Foot",
+    "name": "Fleet of Foot",
+    "class": "Cavalier",
+    "description": "At 2nd level, a herald squire gains fast movement, as the barbarian class feature of the same name. Whenever she makes long overland journeys alone or with only her mount, the distance a herald squire can travel each day increases by 20%%. This ability replaces the 2nd-level order ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Herald Squire ~ Fleet of Foot"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.CavalierClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, a herald squire gains fast movement, as the barbarian class feature of the same name. Whenever she makes long overland journeys alone or with only her mount, the distance a herald squire can travel each day increases by 20%%. This ability replaces the 2nd-level order ability."
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE=Walk|10|PREVARLT:ENCUMBERANCE,2,var(\"COUNT[EQTYPE.ARMOR.EQUIPPED.IS.HEAVY]\"),1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities_class.lst",
+    "sha256": "2850b88ac63d14f9de097e498ea8fa2566cb615cf867a5a4bd568ff9a01f7b03",
+    "line": 13,
+    "record_key": "Herald Squire ~ Fleet of Foot"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

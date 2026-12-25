@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Shape Channel",
+    "name": "Shape Channel",
+    "description": "As a standard action, you can simultaneously expend one use of mythic power and one use of your channel energy ability to channel energy in a 60-foot cone, a 20-foot-tall cylinder with a 20-foot radius, or a 120-foot line. In addition, whenever you channel energy to damage creatures (whether undead creatures with positive energy or living creatures with negative energy), you can choose to deal half damage (or one-quarter damage to creatures that succeed at their saving throws) and then push back all creatures damaged by the effect. You push each creature back 5 feet for every 1d6 points of channel energy damage you are capable of dealing. Creatures that succeed at their saving throws against your channeled energy are only pushed back half as far (minimum 5 feet).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Shape Channel"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Hierophant"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.Channel Energy"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,3"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can simultaneously expend one use of mythic power and one use of your channel energy ability to channel energy in a 60-foot cone, a 20-foot-tall cylinder with a 20-foot radius, or a 120-foot line. In addition, whenever you channel energy to damage creatures (whether undead creatures with positive energy or living creatures with negative energy), you can choose to deal half damage (or one-quarter damage to creatures that succeed at their saving throws) and then push back all creatures damaged by the effect. You push each creature back 5 feet for every 1d6 points of channel energy damage you are capable of dealing. Creatures that succeed at their saving throws against your channeled energy are only pushed back half as far (minimum 5 feet)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Channel Energy"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 71,
+    "record_key": "Mythic Path Ability ~ Shape Channel"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

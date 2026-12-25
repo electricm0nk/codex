@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Outslug Sprint",
+    "category": "Combat",
+    "name": "Outslug Sprint",
+    "description": "You can make quick, defensive movements. While using Outslug Style, you can move an additional 5 feet when making a 5-foot step.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Lunge,Outslug Style,Outslug Weave",
+      "PREABILITY:1,CATEGORY=FEAT,Weapon Focus",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Combat Expertise],[PREABILITY:1,CATEGORY=Special Ability,Brawler ~ Brawler's Cunning]",
+      "PREMULT:1,[PRESTAT:1,INT=13],[PREVARGTEQ:CombatFeatIntRequirement,13]",
+      "PRETEXT:Prerequisites: Int 13; Combat Expertise or brawler's cunningACG class feature; Lunge; Outslug Style; Outslug Weave; Weapon Focus with the chosen weapon."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 46,
+    "record_key": "Outslug Sprint"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

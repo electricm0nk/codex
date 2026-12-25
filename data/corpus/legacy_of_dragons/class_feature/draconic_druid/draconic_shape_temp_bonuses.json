@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Draconic Druid ~ Temp Bonuses",
+    "name": "Draconic Shape Temp Bonuses",
+    "class": "Druid",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Draconic Druid ~ Temp Bonuses"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.DraconicDruidClassFeatures"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite|Claw"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1+(DruidLVL/4)|TYPE=NaturalArmorEnhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 242,
+    "record_key": "Draconic Druid ~ Temp Bonuses"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,49 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/FAITHS_OF_BALANCE_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Arcane Insight",
+      "category": "General",
+      "name": "Arcane Insight",
+      "description": "Magical insight helps you evade attacks."
+    },
+    {
+      "key": "Bloody Vengeance",
+      "category": "Combat",
+      "name": "Bloody Vengeance",
+      "description": "Your retaliatory strikes have long-lasting effects."
+    },
+    {
+      "key": "Measured Response",
+      "category": "Combat",
+      "name": "Measured Response",
+      "description": "You believe that a conservative but consistent response guarantees success."
+    },
+    {
+      "key": "Riptide Attack",
+      "category": "Combat",
+      "name": "Riptide Attack",
+      "description": "You can follow up a successful trip attempt with a drag maneuver."
+    },
+    {
+      "key": "Spiked Destroyer",
+      "category": "Combat",
+      "name": "Spiked Destroyer",
+      "description": "You can attack with your armor spikes while using bull rush or overrun."
+    },
+    {
+      "key": "Steady Engagement",
+      "category": "Combat",
+      "name": "Steady Engagement",
+      "description": "You can draw on your excellent balance to trip or disarm opponents when they try to disengage."
+    }
+  ]
+}

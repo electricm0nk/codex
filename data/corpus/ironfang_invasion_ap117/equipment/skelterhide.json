@@ -1,0 +1,68 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 4500.0,
+    "description": "Once per round, the wearer can reroll the percentile dice when determining her actions while confused and choose the desired result. Once the cloak is donned, the wearer cannot speak or write; she can communicate only in unintelligible growls. The wearer still understands language as normal. If the wearer suffers from one or more permanent mental afflictions that alter her behavior, such as insanity or the effects of a helm of opposite alignment, for 15 minutes per day she can function as if unaffected by these conditions. This time does not need to be used all at once, but must be used in 1-minute increments.",
+    "key": "Skelterhide",
+    "name": "Skelterhide",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "SAVE",
+          "Fortitude,Reflex",
+          "1",
+          "TYPE=Resistance"
+        ]
+      },
+      {
+        "qualifiers": [
+          "SAVE",
+          "Will",
+          "2",
+          "TYPE=Resistance"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Cloak"
+      },
+      {
+        "key": "COST",
+        "value": "4500"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "SPROP",
+        "value": "Once per round, the wearer can reroll the percentile dice when determining her actions while confused and choose the desired result. Once the cloak is donned, the wearer cannot speak or write; she can communicate only in unintelligible growls. The wearer still understands language as normal. If the wearer suffers from one or more permanent mental afflictions that alter her behavior, such as insanity or the effects of a helm of opposite alignment, for 15 minutes per day she can function as if unaffected by these conditions. This time does not need to be used all at once, but must be used in 1-minute increments."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap117/ap117_equip.lst",
+    "record_key": "Skelterhide",
+    "sha256": "da393b267cc713aa0f1e8caaca1b79237cf64b3d56b8e634734b0760a9b7c453"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

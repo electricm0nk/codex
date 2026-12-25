@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Discovery ~ Apothecary",
+    "name": "Apothecary",
+    "class": "Alchemist",
+    "description": "The eldritch poisoner can use detect poison at will as a spell-like ability and gains a bonus equal to 1/2 her alchemist level on Heal checks to identify or treat poisons and to the bonus she grants when successfully treating a poison.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Apothecary"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialQuality.AlchemistDiscovery.Extraordinary.SpellLike"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Archetype,Alchemist Archetype ~ Eldritch Poisoner"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "DESC",
+        "value": "The eldritch poisoner can use detect poison at will as a spell-like ability and gains a bonus equal to 1/2 her alchemist level on Heal checks to identify or treat poisons and to the bonus she grants when successfully treating a poison."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Heal=Identify and treat poison|AlchemistLVL/2"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Eldritch Poisoner|TIMES=ATWILL|CASTERLEVEL=AlchemistLVL|Detect Poison"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 38,
+    "record_key": "Discovery ~ Apothecary"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

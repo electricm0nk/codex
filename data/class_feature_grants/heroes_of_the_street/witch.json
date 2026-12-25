@@ -1,0 +1,62 @@
+[
+  {
+    "key": "Alley Witch ~ Child of the Streets",
+    "class": "Witch",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+      "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+      "line": 205
+    }
+  },
+  {
+    "key": "Alley Witch ~ Crowd Patron",
+    "class": "Witch",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+      "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+      "line": 205
+    }
+  },
+  {
+    "key": "Alley Witch ~ Hex Trader",
+    "class": "Witch",
+    "level": 6,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+      "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+      "line": 205
+    }
+  },
+  {
+    "key": "Alley Witch ~ Speak to the City",
+    "class": "Witch",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+      "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+      "line": 205
+    }
+  }
+]

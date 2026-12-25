@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures"
+    ],
+    "key": "Pathfinder Savant ~ Silence Master Metamagic",
+    "name": "Silence Master",
+    "class": "Pathfinder Savant",
+    "description": "3/day, you may cast a spell of 6th level or lower as if using a silent metamagic rod.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Savant ~ Silence Master Metamagic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "3/day, you may cast a spell of 6th level or lower as if using a silent metamagic rod."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(As silent metamagic rod, 3/day)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|3"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities_class.lst",
+    "sha256": "d90675e84213530db91416393815972a2a7aa60969584556b43add8202431fcc",
+    "line": 34,
+    "record_key": "Pathfinder Savant ~ Silence Master Metamagic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

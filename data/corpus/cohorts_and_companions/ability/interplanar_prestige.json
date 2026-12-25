@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:37:54Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Interplanar Prestige",
+    "name": "Interplanar Prestige",
+    "description": "Your mighty accomplishments have drawn the notice of creatures beyond your home plane. You gain a bonus equal to half your mythic tier on Diplomacy checks against outsiders with an alignment subtype that matches at least one portion of your alignment, and on Intimidate checks against outsiders with an alignment subtype that opposes at least one portion of your alignment. If you have the Leadership feat, you add half your mythic tier to your Leadership score for the purpose of attracting an outsider cohort. In addition, if you are at least 7th level, you can expend two uses of your mythic power to cast lesser planar ally as a spell-like ability, treating your mythic tier as your caster level. If you are at least 11th level and 6th tier, you can expend three uses of your mythic power to cast planar ally. If you are at least 15th level and 9th tier, you can expend four uses of your mythic power to cast greater planar ally. You must provide the required offering to bargain for your ally's service.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Interplanar Prestige"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Extraordinary.SpellLike"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,3"
+      },
+      {
+        "key": "DESC",
+        "value": "Your mighty accomplishments have drawn the notice of creatures beyond your home plane. You gain a bonus equal to half your mythic tier on Diplomacy checks against outsiders with an alignment subtype that matches at least one portion of your alignment, and on Intimidate checks against outsiders with an alignment subtype that opposes at least one portion of your alignment. If you have the Leadership feat, you add half your mythic tier to your Leadership score for the purpose of attracting an outsider cohort. In addition, if you are at least 7th level, you can expend two uses of your mythic power to cast lesser planar ally as a spell-like ability, treating your mythic tier as your caster level. If you are at least 11th level and 6th tier, you can expend three uses of your mythic power to cast planar ally. If you are at least 15th level and 9th tier, you can expend four uses of your mythic power to cast greater planar ally. You must provide the required offering to bargain for your ally's service."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/support/cac_abilities_ma.lst",
+    "sha256": "15e5f094e559cc5f4ad3a2dc055ccd2bea3b0a0497d8359444e27dcd30659720",
+    "line": 4,
+    "record_key": "Mythic Path Ability ~ Interplanar Prestige"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

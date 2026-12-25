@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Vulpine Pounce",
+    "category": "Combat",
+    "name": "Vulpine Pounce",
+    "description": "You can change shape mid-charge and pounce on an opponent in the same round When you change shape into your kitsune form and use the charge action in the same round, you can make a full attack against your opponent",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Swift Kitsune Shapechanger",
+      "PRERACE:1,Kitsune,RACESUBTYPE=Kitsune",
+      "PRETOTALAB:10"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_feats.lst",
+    "sha256": "2ca3704a63d2a5912499b6ed059129a44941c78bebb8c2c0aeaaf76491251e1a",
+    "line": 25,
+    "record_key": "Vulpine Pounce"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:58Z",
+  "data": {
+    "key": "Vanity ~ Telekinetic",
+    "name": "Telekinetic (4 PP)",
+    "description": "This wayfinder functions as normal, except the user can cast mage hand at will in place of light.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vanity ~ Telekinetic"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vanity.Vanities.WAYFINDER ENHANCEMENTS.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "This wayfinder functions as normal, except the user can cast mage hand at will in place of light."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities.lst",
+    "sha256": "9f96472c5059e7b152310d9963cfded64a51c47c1a4c683d9914433817dd96a2",
+    "line": 47,
+    "record_key": "Vanity ~ Telekinetic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

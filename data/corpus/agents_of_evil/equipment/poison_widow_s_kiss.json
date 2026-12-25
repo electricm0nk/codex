@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 7000.0,
+    "description": "Ingested; Fort DC 24; Onset 1d4 days (1/day); Effect 1d3 Con, see text; Cure 3 consecutive saves",
+    "key": "Poison (Widow's Kiss)",
+    "name": "Poison (Widow's Kiss)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "7000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ingested; Fort DC 24; Onset 1d4 days (1/day); Effect 1d3 Con, see text; Cure 3 consecutive saves"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_equip_general.lst",
+    "record_key": "Poison (Widow's Kiss)",
+    "sha256": "5d19deabc1c7f110200f8c7413729cb3874a8034a31ffc5b4c7fa0224c0ac7ca"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

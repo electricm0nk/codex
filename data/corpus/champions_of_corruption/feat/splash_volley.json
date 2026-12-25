@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "member_types": [
+      "Teamwork"
+    ],
+    "key": "Splash Volley",
+    "category": "Betrayal",
+    "name": "Splash Volley",
+    "description": "Your allies are used to being in the splash zone of your hurled weapons, and try to ensure that at least your opponent gets hit. You initiate this feat whenever you throw a splash weapon into a square within the reach of an ally who also has this feat but miss your target. Rather than you rolling to see where the weapon lands, the abettor can try to redirect it as an immediate action by making a melee touch attack against any adjacent foe. If the abettor's attack hits that foe, the splash weapon impacts in the nearest square the targeted foe occupies.",
+    "prerequisites": [
+      "PRETEXT:Base attack bonus +1.",
+      "PRETOTALAB:1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_feats.lst",
+    "sha256": "8c192ddaa64e9a89fafcba66210d233a1ab0a29f5fa9bb24881b636843588e2b",
+    "line": 24,
+    "record_key": "Splash Volley"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Drow ~ Daylight Adaptation",
+    "name": "Daylight Adaptation",
+    "description": "Some drow with a hint of other racial heritages spend significant time on the surface and maintain their darkvision, but no longer have the light blindness trait.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drow ~ Daylight Adaptation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Drow Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Drow ~ Daylight Adaptation],[!PREFACT:1,ABILITIES,Drow_ReplaceSpellResistance=True,Drow_ReplaceLightBlindness=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Some drow with a hint of other racial heritages spend significant time on the surface and maintain their darkvision, but no longer have the light blindness trait."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces spell resistance.|!PREABILITY:1,CATEGORY=Special Ability,Drow ~ Daylight Adaptation"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "FACT",
+        "value": "Drow_ReplaceSpellResistance|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Drow_ReplaceLightBlindness|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 49,
+    "record_key": "Drow ~ Daylight Adaptation"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

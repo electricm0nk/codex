@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Social Talent ~ Skill Familiarity",
+    "name": "Skill Familiarity",
+    "class": "Social Talent",
+    "description": "The vigilante choses four skills when he gains this talent. He can take 10 on checks with his chosen skills even when distracted or threatened. If he takes 10 on checks with these skills while not distracted or threatened, he gains a +%1 bonus on the check.|SkillFamiliarityBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Social Talent ~ Skill Familiarity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Social Talent.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "VigilanteTalentLVL,9"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Social Talent ~ Skill Familiarity"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SkillFamiliarityBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The vigilante choses four skills when he gains this talent. He can take 10 on checks with his chosen skills even when distracted or threatened. If he takes 10 on checks with these skills while not distracted or threatened, he gains a +%1 bonus on the check.|SkillFamiliarityBonus"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "SELECT",
+        "value": "4"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SkillFamiliarityBonus|max(2,VigilanteLvl/4)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23 "
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 180,
+    "record_key": "Social Talent ~ Skill Familiarity"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:41Z",
+  "data": {
+    "key": "Anvil Trick ~ Quick Fix",
+    "name": "Quick Fix",
+    "description": "You can spend 1 minute to remove the broken condition from a metal the item for 1 hour. At the end of the hour it regains the broken condition and loses an additional 1d6 hit points (unless properly fixed by then).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Anvil Trick ~ Quick Fix"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You can spend 1 minute to remove the broken condition from a metal the item for 1 hour. At the end of the hour it regains the broken condition and loses an additional 1d6 hit points (unless properly fixed by then)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities.lst",
+    "sha256": "98a17bc591e922ed07f258aeeedd9d98638b586d8fb8ba74328990792fca6af8",
+    "line": 16,
+    "record_key": "Anvil Trick ~ Quick Fix"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

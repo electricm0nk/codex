@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:43:59Z",
+  "data": {
+    "key": "Domain Power ~ Sheltering Walls",
+    "name": "Sheltering Walls",
+    "description": "As a standard action, you can touch an ally to summon a floating blockade of stone, granting the ally the benefits of partial cover for %1 rounds. This ability does not grant the ally enough cover to attempt a Stealth check or avoid provoking attacks of opportunity. If the ally benefits from any other form of cover against an attack, the bonuses to AC and on Reflex saving throws increase by 1. You can use this power %2 times per day.|1+(DomainLVL/6)|3+WIS",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Sheltering Walls"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike.DomainPower"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can touch an ally to summon a floating blockade of stone, granting the ally the benefits of partial cover for %1 rounds. This ability does not grant the ally enough cover to attempt a Stealth check or avoid provoking attacks of opportunity. If the ally benefits from any other form of cover against an attack, the bonuses to AC and on Reflex saving throws increase by 1. You can use this power %2 times per day.|1+(DomainLVL/6)|3+WIS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities.lst",
+    "sha256": "ee576ae8538f6486b8b6a4aaf0d2c514351eedf5a25331fd374a856bdbda6084",
+    "line": 38,
+    "record_key": "Domain Power ~ Sheltering Walls"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

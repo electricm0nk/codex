@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Constable ~ Apprehend",
+    "name": "Apprehend",
+    "class": "Cavalier",
+    "description": "A constable gains Improved Unarmed Strike as a bonus feat and can attempt a grapple combat maneuver check in place of the attack at the end of a charge. The constable receives a +%1 bonus on Perception checks and combat maneuver checks to disarm, grapple, or trip opponents.|(CavalierLVL+3)/5|PRECLASS:1,Cavalier=2 The constable does not treat crowds as difficult terrain.|PRECLASS:1,Cavalier=4",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Constable ~ Apprehend"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Features.ConstableClassFeatures.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A constable gains Improved Unarmed Strike as a bonus feat and can attempt a grapple combat maneuver check in place of the attack at the end of a charge."
+      },
+      {
+        "key": "DESC",
+        "value": " The constable receives a +%1 bonus on Perception checks and combat maneuver checks to disarm, grapple, or trip opponents.|(CavalierLVL+3)/5|PRECLASS:1,Cavalier=2"
+      },
+      {
+        "key": "DESC",
+        "value": " The constable does not treat crowds as difficult terrain.|PRECLASS:1,Cavalier=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Improved Unarmed Strike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 57,
+    "record_key": "Constable ~ Apprehend"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

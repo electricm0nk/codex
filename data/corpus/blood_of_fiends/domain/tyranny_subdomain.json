@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:05Z",
+  "data": {
+    "key": "Tyranny Subdomain",
+    "name": "Tyranny Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREALIGN",
+        "value": "LG,LN,LE"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Tyranny Subdomain],[PREVARLT:LawDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Law Domain ~ Touch of Law|PREVARGTEQ:DomainLawAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Tyranny Subdomain ~ Delayed Lash|PREVARGTEQ:DomainLawAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LawDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainLawLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainLawDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainLawTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainLawAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LawDomain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainLawLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainLawDC|10+(DomainLawLVL/2)+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainLawTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainLawAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Tyranny Subdomain=1|Command|Tyranny Subdomain=2|Align Weapon (Law Only)|Tyranny Subdomain=3|Bestow Curse|Tyranny Subdomain=4|Order's Wrath|Tyranny Subdomain=5|Dispel Chaos|Tyranny Subdomain=6|Hold Monster|Tyranny Subdomain=7|Symbol of Persuasion|Tyranny Subdomain=8|Shield of Law|Tyranny Subdomain=9|Summon Monster IX (Law Spell Only)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_domains.lst",
+    "sha256": "2e595ebd06115ad8086c86b019bf5c14a80965f9fe62a2d3484560f494ab2732",
+    "line": 12,
+    "record_key": "Tyranny Subdomain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

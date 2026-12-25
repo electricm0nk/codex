@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 800.0,
+    "description": "Inhaled; Fort DC 13; Onset 1 min; Freq 1 min (6); Effect -5 concentration/1 hr, 1 Int dmg; Cure 1 save",
+    "key": "Poison (Brain Blot)",
+    "name": "Poison (Brain Blot)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "800"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "SPROP",
+        "value": "Inhaled; Fort DC 13; Onset 1 min; Freq 1 min (6); Effect -5 concentration/1 hr, 1 Int dmg; Cure 1 save"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_equip_general.lst",
+    "record_key": "Poison (Brain Blot)",
+    "sha256": "1a68c63e80b4663f1f34c95318d96b3b6083d2e3b4c3a1f2b121e0f1bd1cebb7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

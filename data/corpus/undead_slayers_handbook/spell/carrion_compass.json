@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Carrion Compass",
+    "school": "Divination",
+    "level": 1,
+    "description": "You animate one of the target's fetid organs so that it leads you to the undead creature's most recent controller or the cause of the creature's undeath. The organ floats in front of you at chest level and slowly leads you to the undead creature's most recent controller (if none, creator, or, failing that, place of creation) at a rate of 30 feet per round, always staying within your range of vision. If the creature was self-created, or if the it's most recent controller no longer exists, the spell fails. Once the organ is within 10 feet of its intended destination, the spell ends, and the organ falls to the ground. If the undead creature to which the organ belonged is destroyed, the spell ends and the organ falls to the ground."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_spells.lst",
+    "sha256": "7b0c2f51a326d431fafd1f93593db53d3a57930f43a32ffe17df56b7ef6cd3c3",
+    "line": 12,
+    "record_key": "Carrion Compass"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

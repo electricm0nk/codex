@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:55Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Banshee ~ Wail",
+    "delivery": "Extraordinary",
+    "description": "A banshee's wail is its most notorious and devastating attack, DC %1",
+    "description_variables": [
+      "10+(HD/2)+CHA"
+    ],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap17:monster_ability:banshee_wail",
+    "name": "Wail",
+    "owners": [
+      "second_darkness_ap17:monster:banshee"
+    ],
+    "rename": null,
+    "source_page": "p.80",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap17/ap17_abilities_race.lst",
+    "sha256": "c7d955ef0736ff8be7ea9864b97c5b6d9141e9d8644e1461247f1cac1a1b5c88",
+    "line": 9,
+    "record_key": "Banshee ~ Wail"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

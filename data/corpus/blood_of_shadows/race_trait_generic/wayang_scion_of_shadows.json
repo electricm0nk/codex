@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Wayang ~ Scion of Shadows",
+    "name": "Scion of Shadows",
+    "description": "Some wayangs retain an uncommonly powerful connection to the Plane of Shadow. A wayang with this racial trait counts as an outsider (native) and a humanoid (wayang) for any effect related to race, including feat prerequisites and spells that affect humanoids. In addition, attacks made against such a wayang in dim light have a 50%% miss chance instead of the normal 20%% miss chance. This ability doesn't grant total concealment; it only increases the miss chance.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wayang ~ Scion of Shadows"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Wayang Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Wayang ~ Scion of Shadows],[!PREFACT:1,ABILITIES,Wayang_ReplaceLightAndDark=True,Wayang_ReplaceShadowResistance=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Some wayangs retain an uncommonly powerful connection to the Plane of Shadow. A wayang with this racial trait counts as an outsider (native) and a humanoid (wayang) for any effect related to race, including feat prerequisites and spells that affect humanoids. In addition, attacks made against such a wayang in dim light have a 50%% miss chance instead of the normal 20%% miss chance. This ability doesn't grant total concealment; it only increases the miss chance."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces light and dark and shadow resistance.|!PREABILITY:1,CATEGORY=Special Ability,Wayang ~ Scion of Shadows"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Racial Heritage ~ Outsider|Racial Heritage ~ Native"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|Attacks made against you in dim light have a 50%% miss chance instead of the normal 20%% miss chance. This ability doesn't grant total concealment; it only increases the miss chance."
+      },
+      {
+        "key": "FACT",
+        "value": "Wayang_ReplaceLightAndDark|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Wayang_ReplaceShadowResistance|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 43,
+    "record_key": "Wayang ~ Scion of Shadows"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

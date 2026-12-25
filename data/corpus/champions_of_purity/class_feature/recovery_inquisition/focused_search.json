@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Recovery Inquisition ~ Focused Search",
+    "name": "Focused Search",
+    "class": "Inquisitor",
+    "description": "Once per day, you may designate a person or object as your focus. This takes 1 minute of concentration, during which time you must either picture this item or person if familiar to you, or meditate on the item's or person's description if not. Until you choose a new focus, you gain a bonus equal to half your inquisitor level on Perception checks to see or hear your focus, or when using Survival to track your focus or a creature with your focus in its possession. This bonus stacks with that gained from the track special ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Recovery Inquisition ~ Focused Search"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Recovery Inquisition.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you may designate a person or object as your focus. This takes 1 minute of concentration, during which time you must either picture this item or person if familiar to you, or meditate on the item's or person's description if not. Until you choose a new focus, you gain a bonus equal to half your inquisitor level on Perception checks to see or hear your focus, or when using Survival to track your focus or a creature with your focus in its possession. This bonus stacks with that gained from the track special ability."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_abilities_class.lst",
+    "sha256": "d0b571d6765b2455ccd038a6096114b9c926d10d58f9d43c8c1acd60aeb7b212",
+    "line": 45,
+    "record_key": "Recovery Inquisition ~ Focused Search"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

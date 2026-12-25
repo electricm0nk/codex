@@ -1,0 +1,91 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:12Z",
+  "data": {
+    "key": "Kobold ~ Dragonmaw",
+    "name": "Dragonmaw",
+    "description": "Your draconic heritage makes you smile--not just because it makes you happy, but also because your powerful jaws and teeth are proof of your kinship to a chromatic dragon. You gain a bite attack that deals 1d4 points of damage. Once per day, you can deal 1d6 points of additional energy damage with your bite attack. The damage type depends on your scale color: acid damage for black or green, electricity for blue, fire for red, or cold for white. If you have a different scale color, you still gain the bite attack, but can't do the additional energy damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kobold ~ Dragonmaw"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Kobold Racial Trait.SpecialAttack.Special Attack"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Dragonmaw],[!PREFACT:1,ABILITIES,Kobold_ReplaceArmor=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your draconic heritage makes you smile--not just because it makes you happy, but also because your powerful jaws and teeth are proof of your kinship to a chromatic dragon. You gain a bite attack that deals 1d4 points of damage. Once per day, you can deal 1d6 points of additional energy damage with your bite attack. The damage type depends on your scale color: acid damage for black or green, electricity for blue, fire for red, or cold for white. If you have a different scale color, you still gain the bite attack, but can't do the additional energy damage."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the armor racial trait.|!PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Dragonmaw"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "ABILITYSELECTION|Kobold Scale Color|QUALIFIED"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Kobold Scale Color|AUTOMATIC|%LIST"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragonmaw Bite Type|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|1"
+      },
+      {
+        "key": "FACT",
+        "value": "Kobold_ReplaceArmor|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities_race.lst",
+    "sha256": "aa8e06b0e5542aa40299e2e9af2238af405a83bea1c0070427e4693d3b98168e",
+    "line": 28,
+    "record_key": "Kobold ~ Dragonmaw"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

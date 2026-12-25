@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Half-Elf ~ Lesser Spell-Like Abilities",
+    "name": "Lesser Spell-Like Abilities",
+    "description": "Half-elves with this trait can cast dancing lights, darkness, and faerie fire once each per day. The caster level for these effects is equal to the user's character level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Elf ~ Lesser Spell-Like Abilities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Elf Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Half-Elf ~ Lesser Spell-Like Abilities],[!PREFACT:1,ABILITIES,HalfElf_ReplaceAdaptability=True,HalfElf_ReplaceMultitalented=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Half-elves with this trait can cast dancing lights, darkness, and faerie fire once each per day. The caster level for these effects is equal to the user's character level."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces adaptability and multitalented.|!PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Lesser Spell-Like Abilities"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spell-Like Ability|AUTOMATIC|Racial SLA ~ Dancing Lights|Racial SLA ~ Darkness|Racial SLA ~ Faerie Fire"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceAdaptability|True"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceMultitalented|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 53,
+    "record_key": "Half-Elf ~ Lesser Spell-Like Abilities"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

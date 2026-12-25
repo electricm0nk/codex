@@ -1,0 +1,85 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/CHAMPIONS_OF_BALANCE_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Crisis of Conscience",
+      "category": "Story",
+      "name": "Crisis of Conscience",
+      "description": "Your internal struggle and contradictory actions have left you teetering on a knife's edge between good and evil. When someone tries to discern your alignment, loyalties, or intentions (magically or otherwise), you gain a +2 bonus on opposed skill checks and on Will saves to resist such effects."
+    },
+    {
+      "key": "Planar Hunter",
+      "category": "General",
+      "name": "Planar Hunter",
+      "description": "After careful study of otherworldly environments, you can use your knowledge to guide your attacks and overcome an outsider's natural resistances. You gain a +2 bonus on weapon attack rolls against outsiders that you identify as being from native to one of your planar favored terrains, such as with a successful Knowledge (planes) check. You also ignore up to 5 points of damage reduction when making weapon attacks against outsiders native to that plane, except for damage reduction without a type (such as DR 10/-)."
+    },
+    {
+      "key": "Practiced Leadership",
+      "category": "General",
+      "name": "Practiced Leadership",
+      "description": "By relying on the authority of your shared organization as well as your own leadership skills, your cohort demonstrates improved devotion and tactical acumen. As long as you and your cohort maintain membership in good standing within the same organization, your cohort gains a +4 morale bonus on Will saves against enchantment spells and effects. Additionally, your cohort is treated as though she possessed the same teamwork feats you do for the purpose of determining whether you receive a bonus from your teamwork feats. Your cohort doesn't receive any bonuses from these feats unless she actually possesses the feats."
+    },
+    {
+      "key": "Fabulist",
+      "category": "Grit",
+      "name": "Fabulist",
+      "description": "You enjoy telling tall tales and gain confidence when others believe them. You gain a +1 bonus on Perform (act, comedy, oratory, and sing) skill checks, and Perform is a class skill for you. In addition, each time you make a successful Bluff check to convince someone of a far-fetched or impossible story, you regain 1 grit point. Successfully lying to a friendly or helpful creature, or a creature that has fewer Hit Dice than half your character level, doesn't restore grit."
+    },
+    {
+      "key": "Gun Twirling",
+      "category": "Grit",
+      "name": "Gun Twirling",
+      "description": "You can spin and juggle a small firearm, making it difficult to predict where you will shoot. You can spend 1 grit point to make a feint attempt using a one-handed firearm for which you have Weapon Focus (instead of a melee weapon). The target of this feint must be within 30 feet of you and be able to see you. If you have the Quick Draw feat, you can holster a one-handed firearm as a free action as long as you have at least 1 grit point."
+    },
+    {
+      "key": "Named Bullet",
+      "category": "Grit",
+      "name": "Named Bullet",
+      "description": "You can craft ammunition intended to kill specific foes. Whenever you craft ammunition using Gunsmithing, you may inscribe a bullet or alchemical cartridge with the name of its intended target. The ammunition gains the bane weapon special ability against the chosen creature only. If the ammunition is used to attack any other target, the attack roll is instead made with a -2 penalty. Crafting a named bullet costs 1 grit point and reduces your maximum grit points by 1 until the named bullet is fired or destroyed."
+    },
+    {
+      "key": "Summon Neutral Monster",
+      "category": "General",
+      "name": "Summon Neutral Monster",
+      "description": "You can summon creatures that embody the forces of balance. When casting a summon monster spell, you gain access to a list of neutral creatures. You may also summon creatures from the standard summon monster list and apply the counterpoised creature simple template to applicable creatures instead of the celestial or fiendish template. Creatures you summon from the list and creatures you summon with the counterpoised template gain a +2 resistance bonus on Will saves."
+    },
+    {
+      "key": "Discovery (Balanced Summoning)",
+      "category": "Discovery",
+      "name": "Discovery (Balanced Summoning)",
+      "description": "You maintain balance by calling on opposing forces when summoning. Whenever you cast a summon monster spell, you can summon two creatures from a single list 1 or more levels lower than the level of the spell. The two creatures must have alignments that are opposite along at least one axis (chaotic and lawful or evil and good)."
+    },
+    {
+      "key": "Discovery (Beyond Morality)",
+      "category": "Discovery",
+      "name": "Discovery (Beyond Morality)",
+      "description": "As long as you are neutral, you may choose to be treated as the most favorable alignment when affected by spells whose effects vary based on alignment (such as holy word). If you are neutral in relation to evil and good, you may choose to be treated as good or evil. If you are neutral in relation to chaos and law, you may choose to be treated as lawful or chaotic. You may only choose to be treated as one alignment type along a single axis at a time."
+    },
+    {
+      "key": "Discovery (Creative Destruction)",
+      "category": "Discovery",
+      "name": "Discovery (Creative Destruction)",
+      "description": "You have learned how to use destructive energy to empower yourself. When you cast an evocation spell that deals damage, you gain a number of temporary hit points equal to the total number of dice used to determine the damage caused by the spell. Temporary hit points gained from this discovery do not stack and disappear after 1 hour."
+    },
+    {
+      "key": "Discovery (Defensive Feedback)",
+      "category": "Discovery",
+      "name": "Discovery (Defensive Feedback)",
+      "description": "Rather than dissipate damaging energy, you can redirect some of it back to its source. When an abjuration spell you cast prevents damage (with damage reduction or energy resistance), if the attacking creature is within 30 feet of the protected creature, the foe takes 1d6 points of damage for every 10 points of damage prevented."
+    },
+    {
+      "key": "Discovery (Idealize)",
+      "category": "Discovery",
+      "name": "Discovery (Idealize)",
+      "description": "In your quest for self-perfection, you have discovered a way to further enhance yourself and others. When a transmutation spell you cast grants an enhancement bonus to an ability score, that bonus increases by 2. At 20th level, the bonus increases by 4."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:52Z",
+  "data": {
+    "key": "Danse Macabre Constitution Drain",
+    "name": "Danse Macabre Constitution Drain",
+    "description": "Living creatures hit by a danse macabre's incorporeal scythe attack must succeed on a DC %1 Fortitude save or take 1d8 points of Constitution drain|ConstitutionDrainDC",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Constitution Drain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ConstitutionDrainDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Living creatures hit by a danse macabre's incorporeal scythe attack must succeed on a DC %1 Fortitude save or take 1d8 points of Constitution drain|ConstitutionDrainDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ConstitutionDrainDC|10+(HD/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.80"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11/ap11_abilities.lst",
+    "sha256": "0b357e3f029057480889535a758b8b5163bb54e7e8ffab7a49e57ed54c2e4312",
+    "line": 20,
+    "record_key": "Danse Macabre Constitution Drain"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

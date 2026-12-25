@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Joyless Toil",
+    "category": "Combat",
+    "name": "Joyless Toil",
+    "description": "Your strikes render your enemy distracted and unable to focus on productive action. Joyless Toil forces a foe damaged by your unarmed attack to attempt a Fortitude saving throw (DC ) in addition to taking damage normally. You must declare that you are using this feat before you make your attack roll-thus, a failed attack roll wastes the attempt. An opponent who fails this saving throw is nauseated for 1 round or until the opponent is attacked. You can attempt to use Joyless Toil times per day, but you can use it no more than once per round. Constructs, incorporeal creatures, mindless creatures, plants, undead, and creatures that are immune to critical hits cannot be affected by this ability.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Improved Unarmed Strike",
+      "PRETEXT:Dex 13, Wis 13, Improved Unarmed Strike, base attack bonus +8.",
+      "PRETOTALAB:8",
+      "PREVARGTEQ:PreStatScore_DEX,13",
+      "PREVARGTEQ:PreStatScore_WIS,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_feats.lst",
+    "sha256": "b2e21788dc11732d036d7312add2daaa33c816424a844f1a25c1b1d84fff691e",
+    "line": 14,
+    "record_key": "Joyless Toil"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

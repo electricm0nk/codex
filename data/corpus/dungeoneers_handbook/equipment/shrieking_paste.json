@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 35.0,
+    "description": "Any light source or movement within 10 feet of the paste causes it to shriek for ld3 rounds.",
+    "key": "Shrieking Paste",
+    "name": "Shrieking Paste",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Alchemical.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "35"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "SPROP",
+        "value": "Any light source or movement within 10 feet of the paste causes it to shriek for ld3 rounds."
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 29,
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_equip_general.lst",
+    "record_key": "Shrieking Paste",
+    "sha256": "baba45b9486faf3336ea212274cd9b78a7fece62025af7adce2847d28c9be492"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

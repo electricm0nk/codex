@@ -1,0 +1,61 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/LEGACY_OF_FIRE_PLAYERS_GUIDE_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Sandwalker",
+      "category": "General",
+      "name": "Sandwalker",
+      "description": "You are at home on the shifting waves of sand."
+    },
+    {
+      "key": "All Gnolls Must Die",
+      "category": "Achievement",
+      "name": "All Gnolls Must Die",
+      "description": "Your name is whispered by black lips throughout the Uwaga Highlands as a bringer of death and pain--few are the gnolls who don't quake when they hear stories of your deeds."
+    },
+    {
+      "key": "Flame-Tested Survivor",
+      "category": "Achievement",
+      "name": "Flame-Tested Survivor",
+      "description": "You have burned in the hottest flames, and your flesh bears the proof--fire holds little fear for you anymore."
+    },
+    {
+      "key": "Gifted Mesmerist",
+      "category": "Achievement",
+      "name": "Gifted Mesmerist",
+      "description": "Your magic knows the pathways of the mind, and you have become so skilled at casting a certain mind-affecting spell that you can cast it as a spell-like ability."
+    },
+    {
+      "key": "Graverisen",
+      "category": "Achievement",
+      "name": "Graverisen",
+      "description": "Death is no stranger to you, for you have risen from the grave to continue your quest many times."
+    },
+    {
+      "key": "Healer's Touch",
+      "category": "Achievement",
+      "name": "Healer's Touch",
+      "description": "The magic of life flows through your body like a river."
+    },
+    {
+      "key": "History of Scars",
+      "category": "Achievement",
+      "name": "History of Scars",
+      "description": "Your scars bear witness to countless battles."
+    },
+    {
+      "key": "Relentless Butcher",
+      "category": "Achievement",
+      "name": "Relentless Butcher",
+      "description": "You revel in the glory of dismemberment and maiming."
+    }
+  ]
+}

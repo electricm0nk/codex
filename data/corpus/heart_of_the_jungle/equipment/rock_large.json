@@ -1,0 +1,75 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 0.0,
+    "description": null,
+    "key": "Rock (Large)",
+    "name": "Rock (Large)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Rock"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Rock"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Simple.Ranged.Standard.Bludgeoning.Thrown.Rock"
+      },
+      {
+        "key": "COST",
+        "value": "0.0"
+      },
+      {
+        "key": "WT",
+        "value": "200"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "4d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "140"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ],
+    "weight_lbs": 200.0
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 5,
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_equip_general.lst",
+    "record_key": "Rock (Large)",
+    "sha256": "d1e05e87b054b54fc97f21d9e5405b9fe4bd985d20b514f6e5a49724746521e6"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

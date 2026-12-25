@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Uncanny Ally",
+    "category": "General",
+    "name": "Uncanny Ally",
+    "description": "You have learned to use your senses to protect others. When you are conscious and able to move freely, allies adjacent to you who can see and hear you gain the benefit of your uncanny dodge. If you have improved uncanny dodge, as a free action at the beginning of your turn, you can designate one adjacent ally to receive the benefit of that ability as well. The ally can be sneak attacked by foes with 4 more rogue levels than your character level or your ally’s character level, whichever is lower.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Alertness",
+      "PREABILITY:1,CATEGORY=Special Ability,Uncanny Dodge"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_feats.lst",
+    "sha256": "df66703f20c4239e6300f1006076b2dc4eb44d5104faa918542433dc0fd7844f",
+    "line": 14,
+    "record_key": "Uncanny Ally"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

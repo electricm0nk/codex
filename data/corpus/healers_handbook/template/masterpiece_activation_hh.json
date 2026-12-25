@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:42:49Z",
+  "data": {
+    "key": "Masterpiece Activation HH",
+    "name": "Masterpiece Activation HH",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Endless Waltz of the Eldest|PREMULT:1,[PRESPELL:1,Endless Waltz of the Eldest)],[PREABILITY:1,CATEGORY=FEAT,Endless Waltz of the Eldest]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_templates.lst",
+    "sha256": "13885d0f2c6081b634c6e2a844b96d77217792386792377bb1188c3e226832c3",
+    "line": 6,
+    "record_key": "Masterpiece Activation HH"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Touvette Defender",
+    "category": "General",
+    "name": "Touvette Defender",
+    "description": "For your kingdom and the General, you may strike down enemies who threaten your homeland.",
+    "prerequisites": [
+      "PRETEXT:Touvette affinity"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/gttrk_feats.lst",
+    "sha256": "572138c3d07e7b8568a13ebf3fbfd6ce596d2a89c4dd694eee965bb188543224",
+    "line": 8,
+    "record_key": "Touvette Defender"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

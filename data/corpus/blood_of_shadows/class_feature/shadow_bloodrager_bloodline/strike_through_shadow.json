@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Shadow Bloodrager Bloodline ~ Strike Through Shadow",
+    "name": "Strike Through Shadow",
+    "class": "Bloodrager",
+    "description": "You can declare a single melee attack as a strike through shadow. This attack moves through its target's shadow and strikes from below or inside its armor. You make this attack against the target's touch AC. You can use this ability %1 times per day|1+(BloodragerLVL>=15)+(BloodragerLVL>=18)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadow Bloodrager Bloodline ~ Strike Through Shadow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Shadow Bloodrager Bloodline ~ Power LVL 12.Bloodrager Bloodline Power.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Shadow"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Shadow_BloodlineProgressionLVL,12"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Shadow_BloodlinePower12LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can declare a single melee attack as a strike through shadow. This attack moves through its target's shadow and strikes from below or inside its armor. You make this attack against the target's touch AC. You can use this ability %1 times per day|1+(BloodragerLVL>=15)+(BloodragerLVL>=18)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|ShadowBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 56,
+    "record_key": "Shadow Bloodrager Bloodline ~ Strike Through Shadow"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "First World Innovator ~ Mutagen",
+    "name": "Primal Reagent (Mutagen)",
+    "class": "Alchemist",
+    "description": "Expending 1 dose of primal reagents grants the First World innovator an additional effect for the duration of the mutagen, determined at random (by rolling 1d4)- halve all benefits provided by the mutagen; imbibing the mutagen immediately either heals 1d4 points of ability damage to one ability score (if applicable) or restores a number of hit points equal to 2d8 plus the First World innovator's alchemist level; the mutagen grants the First World innovator his choice of the benefits of the lingering spirit (UM), preserve organs (UM), or spontaneous healing (UM) alchemist discoveries; or the mutagen grants the First World innovator his choice of the benefits of the feral mutagen, tentacle (UM), vestigial arm (UM), or wings (UM)alchemist discoveries. He cannot select a discovery if he does not meet its prerequisites. &nl; The alchemist can expend multiple doses of primal reagents to apply multiple effects. When throwing a bomb, he can expend 2 doses to change both the bomb's damage type and damage dealt. When imbibing an elixir or potion, he can expend an additional number of doses equal to the extract's or potion's spell level to increase its caster level by 2 instead of 1. When imbibing a mutagen, he can expend 2 doses to roll twice for additional effects, applying both results.|PRECLASS:1,Alchemist=6 &nl; Whenever the First World innovator would use a dose of primal reagents to alter the damage type of a bomb, the bomb deals acid, cold, electricity, fire, force, or sonic damage (determine the type randomly) instead of its normal damage. Additionally, whenever the First World innovator would use a dose of primal reagents to gain an additional effect for a mutagen, he may roll 1d6 for the effect, adding to the list of options above: the mutagen grants immunity to poison and paralysis; or one numeric benefit of the mutagen (such as the natural armor bonus) selected by the First World innovator increases by 1d3.|PRECLASS:1,Alchemist=10",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "First World Innovator ~ Mutagen"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.FirstWorldInnovatorClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Primal_Reagent_4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "DESC",
+        "value": "Expending 1 dose of primal reagents grants the First World innovator an additional effect for the duration of the mutagen, determined at random (by rolling 1d4)- halve all benefits provided by the mutagen; imbibing the mutagen immediately either heals 1d4 points of ability damage to one ability score (if applicable) or restores a number of hit points equal to 2d8 plus the First World innovator's alchemist level; the mutagen grants the First World innovator his choice of the benefits of the lingering spirit (UM), preserve organs (UM), or spontaneous healing (UM) alchemist discoveries; or the mutagen grants the First World innovator his choice of the benefits of the feral mutagen, tentacle (UM), vestigial arm (UM), or wings (UM)alchemist discoveries. He cannot select a discovery if he does not meet its prerequisites."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; The alchemist can expend multiple doses of primal reagents to apply multiple effects. When throwing a bomb, he can expend 2 doses to change both the bomb's damage type and damage dealt. When imbibing an elixir or potion, he can expend an additional number of doses equal to the extract's or potion's spell level to increase its caster level by 2 instead of 1. When imbibing a mutagen, he can expend 2 doses to roll twice for additional effects, applying both results.|PRECLASS:1,Alchemist=6"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; Whenever the First World innovator would use a dose of primal reagents to alter the damage type of a bomb, the bomb deals acid, cold, electricity, fire, force, or sonic damage (determine the type randomly) instead of its normal damage. Additionally, whenever the First World innovator would use a dose of primal reagents to gain an additional effect for a mutagen, he may roll 1d6 for the effect, adding to the list of options above: the mutagen grants immunity to poison and paralysis; or one numeric benefit of the mutagen (such as the natural armor bonus) selected by the First World innovator increases by 1d3.|PRECLASS:1,Alchemist=10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 12,
+    "record_key": "First World Innovator ~ Mutagen"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

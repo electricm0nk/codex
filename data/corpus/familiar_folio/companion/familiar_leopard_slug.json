@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:05:10Z",
+  "data": {
+    "ability_keys": [],
+    "corpus_key": "Familiar (Leopard Slug)",
+    "external_ability_refs": [],
+    "key": "familiar_folio:companion:familiar_leopard_slug",
+    "monster_class": "Vermin:1",
+    "name": "Familiar (Leopard Slug)",
+    "natural_armor": null,
+    "natural_attacks": [],
+    "race_subtype": "Familiar|Augmented Vermin|FamiliarBase",
+    "race_type": "Vermin",
+    "reach_feet": 0,
+    "record_type": "creature",
+    "size": "D",
+    "source_page": "p.30",
+    "speeds": [
+      {
+        "feet": 10,
+        "mode": "Walk"
+      },
+      {
+        "feet": 10,
+        "mode": "Climb"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": -10
+      },
+      {
+        "ability": "DEX",
+        "amount": -6
+      },
+      {
+        "ability": "CON",
+        "amount": 2
+      },
+      {
+        "ability": "WIS",
+        "amount": -4
+      },
+      {
+        "ability": "CHA",
+        "amount": -2
+      }
+    ],
+    "type_segments": [
+      "Companion",
+      "Familiar",
+      "Vermin"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_races_companion.lst",
+    "sha256": "ba1879256e2088799efc8260d0eac96273f302a6e57aa13a86b716f5eb170c2e",
+    "line": 9,
+    "record_key": "Familiar (Leopard Slug)"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

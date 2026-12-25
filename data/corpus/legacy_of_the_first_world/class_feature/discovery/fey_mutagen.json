@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Discovery ~ Fey Mutagen",
+    "name": "Fey Mutagen",
+    "class": "Alchemist",
+    "description": "The alchemist gains the ability to create a fey mutagen, a mixture that lends him some of the grace and power of the First World. When imbibed, a fey mutagen grants a +2 alchemical bonus to the alchemist's Dexterity and Charisma, a -2 penalty to his Strength, and DR 2/cold iron. This otherwise works like the standard mutagen class feature and interacts with other effects as though it were a mutagen.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Fey Mutagen"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialQuality.AlchemistDiscovery.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "The alchemist gains the ability to create a fey mutagen, a mixture that lends him some of the grace and power of the First World. When imbibed, a fey mutagen grants a +2 alchemical bonus to the alchemist's Dexterity and Charisma, a -2 penalty to his Strength, and DR 2/cold iron. This otherwise works like the standard mutagen class feature and interacts with other effects as though it were a mutagen."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|DEX,CHA|2|TYPE=Alchemical"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|-2"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|DR|Cold Iron|2|TYPE=Alchemical"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 20,
+    "record_key": "Discovery ~ Fey Mutagen"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:tempbonus",
+    "derived:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

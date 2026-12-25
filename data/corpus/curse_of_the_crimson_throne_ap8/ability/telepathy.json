@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Nosferatu Telepathy",
+    "name": "Telepathy",
+    "description": "A nosferatu can communicate telepathically with any creature within 60 feet that speaks the same language it does. In addition, a nosferatu can use this ability to communicate with any animal, magical beast, or vermin.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nosferatu Telepathy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A nosferatu can communicate telepathically with any creature within 60 feet that speaks the same language it does. In addition, a nosferatu can use this ability to communicate with any animal, magical beast, or vermin."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.269"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8/ap8_abilities.lst",
+    "sha256": "3f7714ecbf5d5b4bca8c8ab9a84904c6c9d7209a5c7d25592455aa46fe514123",
+    "line": 25,
+    "record_key": "Nosferatu Telepathy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

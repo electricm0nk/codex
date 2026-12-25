@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
+    "key": "Discovery (Infectious Charms)",
+    "category": "Discovery",
+    "name": "Discovery (Infectious Charms)",
+    "description": "Anytime you target and affect a single creature with a charm or compulsion spell and that creature is within 30 feet of another opponent, your spell has a chance of affecting the second creature as well. When a transmutation spell you cast grants an enhancement bonus to an ability score, that bonus increases by 2. At 20th level, the bonus increases by 4.",
+    "prerequisites": [
+      "PREVARGTEQ:FeatQualifier_WizardLVL,11"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_feats.lst",
+    "sha256": "cb76b7fb28862ad1cd360d84ef7fd538694c47b245b8cd0ea3e8d913eb5d8994",
+    "line": 13,
+    "record_key": "Discovery (Infectious Charms)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

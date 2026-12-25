@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Streets Mystery ~ Face in the Crowds",
+    "name": "Face in the Crowd",
+    "class": "Oracle",
+    "description": "You gain a +4 bonus on Stealth checks, and can attempt a Stealth check in a crowd even while being observed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Streets Mystery ~ Face in the Crowds"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.StreetsRevelation.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +4 bonus on Stealth checks, and can attempt a Stealth check in a crowd even while being observed."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Stealth|4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 131,
+    "record_key": "Streets Mystery ~ Face in the Crowds"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

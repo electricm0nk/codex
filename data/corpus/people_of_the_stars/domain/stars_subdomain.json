@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:47:55Z",
+  "data": {
+    "key": "Stars Subdomain",
+    "name": "Stars Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Stars Subdomain],[PREVARLT:VoidDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Void Domain ~ Guarded Mind"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Stars Subdomain ~ The Stars Are Right|PREVARGTEQ:DomainVoidLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "VoidDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainVoidLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainVoidDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainVoidTimes|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VoidDomain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainVoidLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainVoidDC|10+(DomainVoidLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainVoidTimes|DomainPowerTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Stars Subdomain=1|Feather Fall|Stars Subdomain=2|Hypnotic Pattern|Stars Subdomain=3|Fly|Stars Subdomain=4|Planar Binding (Lesser)|Stars Subdomain=5|Overland Flight|Stars Subdomain=6|Planar Binding|Stars Subdomain=7|Sunbeam|Stars Subdomain=8|Planar Binding (Greater)|Stars Subdomain=9|Meteor Swarm"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_domains.lst",
+    "sha256": "7923f86b58b51859403cd78ed290b37508f6aecd3b96071c81515e7b8467f279",
+    "line": 8,
+    "record_key": "Stars Subdomain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

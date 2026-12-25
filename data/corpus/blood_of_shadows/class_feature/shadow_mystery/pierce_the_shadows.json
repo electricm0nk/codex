@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Shadow Mystery ~ Pierce the Shadows",
+    "name": "Pierce the Shadows",
+    "class": "Oracle",
+    "description": "The shadows step aside from your baleful gaze, affording you sight in even the deepest darkness. You gain darkvision 60 feet. If you already have darkvision, increase your existing darkvision by 60 feet instead.|!PRECLASS:1,Oracle=11 The shadows step aside from your baleful gaze, affording you sight in even the deepest darkness. You can see perfectly in darkness of any kind, even in absolute darkness or the darkness created by a deeper darkness spell.|PRECLASS:1,Oracle=15",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadow Mystery ~ Pierce the Shadows"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialAttack.OracleRevelation.ShadowRevelation.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The shadows step aside from your baleful gaze, affording you sight in even the deepest darkness. You gain darkvision 60 feet. If you already have darkvision, increase your existing darkvision by 60 feet instead.|!PRECLASS:1,Oracle=11"
+      },
+      {
+        "key": "DESC",
+        "value": " The shadows step aside from your baleful gaze, affording you sight in even the deepest darkness. You can see perfectly in darkness of any kind, even in absolute darkness or the darkness created by a deeper darkness spell.|PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (120')"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 94,
+    "record_key": "Shadow Mystery ~ Pierce the Shadows"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

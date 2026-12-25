@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Lunar Mystery ~ Prophetic Armor",
+    "name": "Prophetic Armor",
+    "class": "Oracle",
+    "description": "You are so in tune with your primal nature that your instincts often act to save you from danger that your civilized mind isn't even aware of. You may use your Charisma modifier (instead of your Dexterity modifier) as part of your Armor Class and all Reflex saving throws. Your armor's maximum Dexterity bonus applies to your Charisma, instead.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lunar Mystery ~ Prophetic Armor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.LunarRevelation.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You are so in tune with your primal nature that your instincts often act to save you from danger that your civilized mind isn't even aware of. You may use your Charisma modifier (instead of your Dexterity modifier) as part of your Armor Class and all Reflex saving throws. Your armor's maximum Dexterity bonus applies to your Charisma, instead."
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|-DEX"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ACAbilityStat|-DEX"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ACAbilityStat|CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_abilities_class.lst",
+    "sha256": "b527d5c1a0d395d2de6ecebc6ae710e214a038fe141e7c67f689f7c7ae90e637",
+    "line": 65,
+    "record_key": "Lunar Mystery ~ Prophetic Armor"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

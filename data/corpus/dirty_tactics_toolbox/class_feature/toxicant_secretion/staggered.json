@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Toxicant Secretion ~ Staggered",
+    "name": "Staggered",
+    "class": "Toxicant Secretion",
+    "description": "Your toxic secretion imposes the staggered condition.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Toxicant Secretion ~ Staggered"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ToxicantSecritionChoice.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Toxicant Secretion ~ Dazed"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Alchemist=9"
+      },
+      {
+        "key": "DESC",
+        "value": "Your toxic secretion imposes the staggered condition."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+    "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+    "line": 24,
+    "record_key": "Toxicant Secretion ~ Staggered"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:42:50Z",
+  "data": {
+    "key": "Human ~ Powerful Presence",
+    "name": "Powerful Presence",
+    "description": "A human with this trait treats her Charisma score as 2 points higher for the purpose of meeting feat prerequisites. In addition, humans with this racial trait gain Persuasive as a bonus feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Human ~ Powerful Presence"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTrait.SpecialAttack.Extraordinary.Human Racial Trait.HumanBonusFeat"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Human ~ Powerful Presence],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.HumanBonusFeat]"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "A human with this trait treats her Charisma score as 2 points higher for the purpose of meeting feat prerequisites. In addition, humans with this racial trait gain Persuasive as a bonus feat."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PreStatScore_CHA|2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Persuasive"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_race.lst",
+    "sha256": "a37828e88c8ce743cc72f4877b6d94f92057dea50296b470abb8420ab3d2b1d2",
+    "line": 13,
+    "record_key": "Human ~ Powerful Presence"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

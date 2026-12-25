@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Unchained Monk Bonus Feat ~ Dragon Ferocity",
+    "name": "Dragon Ferocity",
+    "class": "Unchained Monk Bonus Feat",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Unchained Monk Bonus Feat ~ Dragon Ferocity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "UnchainedMonkBonusFeat"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Dragon Ferocity"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MonkBonusFeatLVL,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Dragon Ferocity"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/support/lod_abilities_class_pu.lst",
+    "sha256": "6cfe34502104afdeaf1ce85c90985adbdf9bb41e269cde3478e1be9a49cd2c54",
+    "line": 12,
+    "record_key": "Unchained Monk Bonus Feat ~ Dragon Ferocity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

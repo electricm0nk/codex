@@ -1,0 +1,143 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/CURSE_OF_THE_CRIMSON_THRONE_AP10_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AP10",
+      "key": "Totem Spear",
+      "name": "Totem Spear",
+      "category": "ArmsArmor",
+      "cost_gp": 25.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP10",
+      "key": "Bracelet (Bronze)",
+      "name": "Bracelet (Bronze)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP10",
+      "key": "Necklace (Copper)",
+      "name": "Necklace (Copper)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP10",
+      "key": "Elixir of Shadewalking",
+      "name": "Elixir of Shadewalking",
+      "category": "MagicItems",
+      "cost_gp": 3500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP10",
+      "key": "Shoanti War Paint (Black)",
+      "name": "Shoanti War Paint (Black)",
+      "category": "MagicItems",
+      "cost_gp": 1800.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP10",
+      "key": "Shoanti War Paint (Blue)",
+      "name": "Shoanti War Paint (Blue)",
+      "category": "MagicItems",
+      "cost_gp": 900.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP10",
+      "key": "Shoanti War Paint (Green)",
+      "name": "Shoanti War Paint (Green)",
+      "category": "MagicItems",
+      "cost_gp": 900.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP10",
+      "key": "Shoanti War Paint (Orange)",
+      "name": "Shoanti War Paint (Orange)",
+      "category": "MagicItems",
+      "cost_gp": 900.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP10",
+      "key": "Shoanti War Paint (Red)",
+      "name": "Shoanti War Paint (Red)",
+      "category": "MagicItems",
+      "cost_gp": 900.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP10",
+      "key": "Shoanti War Paint (Silver)",
+      "name": "Shoanti War Paint (Silver)",
+      "category": "MagicItems",
+      "cost_gp": 900.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP10",
+      "key": "Shoanti War Paint (White)",
+      "name": "Shoanti War Paint (White)",
+      "category": "MagicItems",
+      "cost_gp": 1800.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP10",
+      "key": "Shoanti War Paint (Yellow)",
+      "name": "Shoanti War Paint (Yellow)",
+      "category": "MagicItems",
+      "cost_gp": 900.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP10",
+      "key": "Bone House",
+      "name": "Bone House",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

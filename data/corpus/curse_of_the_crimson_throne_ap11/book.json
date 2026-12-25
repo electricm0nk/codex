@@ -1,0 +1,150 @@
+{
+  "campaign": "Curse of the Crimson Throne, Chapter 5 - Skeletons of Scarwall (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "curse_of_the_crimson_throne_ap11",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "ap11_abilities.lst"
+      ],
+      "held": 12,
+      "pcgen": 12
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "ap11_equip_arms_armor.lst",
+        "ap11_equip_magic_items.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "monster": {
+      "excluded": {},
+      "files": [
+        "ap11_races.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "template": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "curse_of_the_crimson_throne_ap11:template:umbral_half_dragon"
+        ]
+      },
+      "files": [
+        "ap11_templates.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 9,
+    "isogl": true,
+    "records_processed": 17,
+    "records_redacted": 1,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 63,
+        "date": "2008-08"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 45,
+        "code": "AP11"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 55
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 55
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 55
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 55,
+        "code": "AP11"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 55
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 51
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 3
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 3
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 25,
+        "monster_name": "Curse of the Crimson Throne, Chapter 5 - Skeletons of Scarwall"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 25,
+        "code": "AP11",
+        "label": "Curse of the Crimson Throne, Chapter 5 - Skeletons of Scarwall"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 25,
+        "code": "AP11"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap11 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11 (after the join's generators), then check",
+      "what": "template: 1 unit(s) not made in the lane",
+      "where": "data/corpus/curse_of_the_crimson_throne_ap11/template/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11/*.pcc"
+    }
+  ]
+}

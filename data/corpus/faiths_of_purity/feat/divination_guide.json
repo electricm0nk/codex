@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Divination Guide",
+    "category": "General",
+    "name": "Divination Guide",
+    "description": "Consulting the agents of your deity, you gain more guidance than most would.",
+    "prerequisites": [
+      "PREMULT:1,[PRECLASS:1,SPELLCASTER=3],[PREVARGTEQ:CasterLevel_Highest,3]",
+      "PRESPELL:1,Augury,Divination"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_purity/fop_feats.lst",
+    "sha256": "453eb61cc286fb5e7288cac3f8305d02fde3d200c65e6bcf69447a3d0cfaae18",
+    "line": 11,
+    "record_key": "Divination Guide"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

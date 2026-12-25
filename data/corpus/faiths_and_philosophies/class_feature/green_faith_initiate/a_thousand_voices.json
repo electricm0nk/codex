@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Green Faith Initiate ~ A Thousand Voices",
+    "name": "A Thousand Voices",
+    "class": "Druid",
+    "description": "The Green Faith initiate can communicate with any creature with a language or any stone, as if using tonnues and stone tell, for up to (CASTERLEVEL) minutes per day. These minutes do not need to be consecutive, but must be spent in 1-minute increments.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Green Faith Initiate ~ A Thousand Voices"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DruidClassFeatures.ArchetypeDruid.SpecialQuality.Supernatural.DruidThousandFaces"
+      },
+      {
+        "key": "DESC",
+        "value": "The Green Faith initiate can communicate with any creature with a language or any stone, as if using tonnues and stone tell, for up to (CASTERLEVEL) minutes per day. These minutes do not need to be consecutive, but must be spent in 1-minute increments."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 30,
+    "record_key": "Green Faith Initiate ~ A Thousand Voices"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

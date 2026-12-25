@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Order of Vengeance ~ Eye for an Eye",
+    "name": "Eye for an Eye",
+    "class": "Order of Vengeance",
+    "description": "The cavalier gains Critical Focus as a bonus feat. The cavalier can grant a critical feat (in place of a teamwork feat) to her allies using the tactician ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of Vengeance ~ Eye for an Eye"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier gains Critical Focus as a bonus feat. The cavalier can grant a critical feat (in place of a teamwork feat) to her allies using the tactician ability."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 43,
+    "record_key": "Order of Vengeance ~ Eye for an Eye"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

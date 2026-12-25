@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 1000.0,
+    "description": "Take a bit longer to die from negative hit points",
+    "key": "Ioun Stone (Tourmaline Sphere)",
+    "name": "Ioun Stone (Tourmaline Sphere)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Ioun"
+      },
+      {
+        "key": "COST",
+        "value": "1000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "SPROP",
+        "value": "Take a bit longer to die from negative hit points"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 11,
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_equip.lst",
+    "record_key": "Ioun Stone (Tourmaline Sphere)",
+    "sha256": "5e06efcde7612ecd0c1617d104b626fb1b09d470f7284fa323d2bad1149091d4"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

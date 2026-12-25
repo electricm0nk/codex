@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Armored Battlemage ~ Heavy Armor",
+    "name": "Heavy Armor",
+    "class": "Armored Battlemage",
+    "description": "An armored battlemage gains this ability at 7th level instead of 13th. This ability alters heavy armor.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Armored Battlemage ~ Heavy Armor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magus Class Features.ArmoredBattlemageClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "An armored battlemage gains this ability at 7th level instead of 13th. This ability alters heavy armor."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+    "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+    "line": 54,
+    "record_key": "Armored Battlemage ~ Heavy Armor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

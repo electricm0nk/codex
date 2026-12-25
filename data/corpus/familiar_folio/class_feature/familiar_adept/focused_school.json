@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Familiar Adept ~ Focused School",
+    "name": "Focused School",
+    "class": "Wizard",
+    "description": "A familiar adept's training is focused more deeply on his familiar and his school of magic. His familiar gains the ability to use the wizard's 1st-level school ability %1 times per day without it counting against the wizard's daily uses.|1+WizardLVL/5",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Familiar Adept ~ Focused School"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wizard Class Feature.FamiliarAdeptClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A familiar adept's training is focused more deeply on his familiar and his school of magic. His familiar gains the ability to use the wizard's 1st-level school ability %1 times per day without it counting against the wizard's daily uses.|1+WizardLVL/5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 153,
+    "record_key": "Familiar Adept ~ Focused School"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

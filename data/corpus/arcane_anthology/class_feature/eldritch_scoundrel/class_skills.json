@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Eldritch Scoundrel ~ Class Skills",
+    "name": "Class Skills",
+    "class": "Rogue",
+    "description": "An eldritch scoundrel gains 4 skill ranks (plus a number of ranks equal to her Intelligence modifier) at each level instead of a normal 8. She gains Knowledge (arcana) and Spellcraft as class skills, but not Diplomacy and Disguise. This alters the rogue's skills.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Eldritch Scoundrel ~ Class Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.RogueClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An eldritch scoundrel gains 4 skill ranks (plus a number of ranks equal to her Intelligence modifier) at each level instead of a normal 8. She gains Knowledge (arcana) and Spellcraft as class skills, but not Diplomacy and Disguise. This alters the rogue's skills."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=1|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=2|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=3|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=4|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=5|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=6|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=7|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=8|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=9|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=10|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=11|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=12|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=13|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=14|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=15|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=16|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=17|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=18|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=19|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Rogue;LEVEL=20|-4"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Acrobatics|Appraise|Bluff|Climb|TYPE=Craft|Disable Device|Escape Artist|Intimidate|Knowledge (arcana)|Knowledge (Dungeoneering)|Knowledge (Local)|Linguistics|Perception|TYPE=Perform|TYPE=Profession|Sense Motive|Sleight of Hand|Spellcraft|Stealth|Swim|Use Magic Device"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 47,
+    "record_key": "Eldritch Scoundrel ~ Class Skills"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

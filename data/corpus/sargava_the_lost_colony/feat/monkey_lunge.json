@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Monkey Lunge",
+    "category": "Combat",
+    "name": "Monkey Lunge",
+    "description": "You can quickly recover from your lunges, helping you to avoid counterattacks.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Lunge",
+      "PRESKILL:1,Acrobatics=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_feats.lst",
+    "sha256": "da281ae315c02403cf6ded790c7b1d82dd702d45b56d0c752aebcdbeaffc89c3",
+    "line": 12,
+    "record_key": "Monkey Lunge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

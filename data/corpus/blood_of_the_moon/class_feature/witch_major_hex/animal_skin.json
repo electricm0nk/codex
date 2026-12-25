@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Witch Major Hex ~ Animal Skin",
+    "name": "Animal Skin",
+    "class": "Witch",
+    "description": "DC %1 |WitchHexDC_AnimalSkin The witch can become any animal of a size from Tiny to Large whose skin she wears. This ability is similar to beast shape II, except she takes on the appearance of the specific individual from which the skin came.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Major Hex ~ Animal Skin"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Feature.SpecialQuality.WitchHex.MajorHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchMajorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,10]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_AnimalSkin|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_AnimalSkin"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch can become any animal of a size from Tiny to Large whose skin she wears. This ability is similar to beast shape II, except she takes on the appearance of the specific individual from which the skin came."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Animal Skin"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_AnimalSkin|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_AnimalSkin|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Animal Skin)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_abilities_class.lst",
+    "sha256": "b527d5c1a0d395d2de6ecebc6ae710e214a038fe141e7c67f689f7c7ae90e637",
+    "line": 16,
+    "record_key": "Witch Major Hex ~ Animal Skin"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

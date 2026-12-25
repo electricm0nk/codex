@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Discovery ~ Tainted Infusion",
+    "name": "Tainted Infusion",
+    "class": "Alchemist",
+    "description": "When preparing an extract with the infusion discovery, you can lace the extract with one of you bombs as long as the extract has a duration greater than instantaneous. If you choose, you can reduce the duration of the extract to 1 round. As soon as the extract's duration expires, it detonates, dealing 150%% of the bomb's damage to the drinker. This effect does not produce a splash radius. Producing a tainted extract consumes both an infusion slot and a daily bomb use.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Tainted Infusion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialAttack.AlchemistDiscovery"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Discovery ~ Delayed Bomb,Discovery ~ Infusion"
+      },
+      {
+        "key": "DESC",
+        "value": "When preparing an extract with the infusion discovery, you can lace the extract with one of you bombs as long as the extract has a duration greater than instantaneous. If you choose, you can reduce the duration of the extract to 1 round. As soon as the extract's duration expires, it detonates, dealing 150%% of the bomb's damage to the drinker. This effect does not produce a splash radius. Producing a tainted extract consumes both an infusion slot and a daily bomb use."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+    "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+    "line": 48,
+    "record_key": "Discovery ~ Tainted Infusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

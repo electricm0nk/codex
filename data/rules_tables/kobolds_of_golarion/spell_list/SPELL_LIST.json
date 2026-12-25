@@ -1,0 +1,76 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "kobolds_of_golarion/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "kobolds_of_golarion",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Blightburn Weapon",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 4,
+      "description": "You transform the target weapon into pure blightburn. The weapon functions as normal, but any creature that touches it, or that it strikes, takes 2d6 points of fire damage each round it remains in contact. In addition, the weapon emanates an aura of radiation that causes blightburn sickness. This is as the disease, but with a 10-foot radius and a save DC equal to this spell's save DC."
+    },
+    {
+      "key": "Chameleon Scales",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 0,
+      "description": "You temporarily alter the color of your skin, hide, or scales to another option legal for your race. You take no penalty for using Disguise to appear as a member of a different race as long as that race has the same type and color of skin, hide, or scales as you."
+    },
+    {
+      "key": "Dark-Light",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 3,
+      "description": "You evoke a powerful light that affects all sighted creatures that do not posses light sensitivity. Those that succeed on their saves are dazzled for 1 round per level; those who fail are blinded for the same duration."
+    },
+    {
+      "key": "Enlarge Tail",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "When attacking with your tail or tail weapons, you gain 5 feet of reach, a +1 bonus on attack rolls, and a +2 bonus on damage rolls."
+    },
+    {
+      "key": "Lead Plating",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 2,
+      "description": "You enclose the target in a thin sheath of lead. This doesn't restrict the target's movement or functionality, but protects it from the effects of radiation and prevents the penetration of many divination spells. The lead doesn't coat the target's equipment."
+    },
+    {
+      "key": "Shadow Dragon Aspect",
+      "name_pi_line": null,
+      "school": "Illusion",
+      "level": 4,
+      "description": "You wreathe yourself in the quasi-real form of a dragon. You gain two claw attacks (1d6+(CASTERLEVEL) slashing damage) and a bite attack (1d8+(CASTERLEVEL) piercing damage). These are primary attacks. In addition, you gain shadowy wings, granting you a fly speed equal to your base speed (good maneuverability). Your shadowy natural weapons are only half as strong as the real things, though creatures that believe them to be real are affected at full strength. A creature is permitted one Will save the first time you strike it. If it succeeds, the creature takes half damage from such attacks for the duration of the spell. If you overcome a creature's spell resistance on your first attack, that creature remains vulnerable for the spell's duration; otherwise, it's immune."
+    },
+    {
+      "key": "Strip Scales",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 4,
+      "description": "You reduce the target's racial natural armor bonus by (CASTERLEVEL/3) points."
+    },
+    {
+      "key": "Unseen Engineers",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 2,
+      "description": "You conjure an invisible team of tiny engineers to construct a trap at alarming speed. Originating at your location, the team must remain within range of you or the spell ends. The engineers construct a mechanical trap of your choice. Construction takes a number of rounds equal to the trap's challenge rating. The engineers must have the materials available. At the end of the construction time, use your Craft(traps) skill with a +5 bonus to determine the success of their work. If the engineers succeed, the trap is complete and the spell ends. If they fail, the materials are deposited at that location and the spell ends. If the spell's duration ends before the trap is complete, the engineers automatically fail. The engineers move at your base speed and can carry only materials required in the construction of the desired trap. They can't attack in any way or be killed, and dissipate if they take 12 points of damage from area attacks (they get no saves against attacks)."
+    },
+    {
+      "key": "Defoliate",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 1,
+      "description": "You hurl a tiny ball of negative energy, destroying plant life in either a 60-ft. line or a 10-ft.-radius spread."
+    }
+  ]
+}

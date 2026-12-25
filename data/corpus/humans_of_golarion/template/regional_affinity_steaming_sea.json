@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:44:12Z",
+  "data": {
+    "key": "Regional Affinity (Steaming Sea)",
+    "name": "Regional Affinity (Steaming Sea)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.178"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Azlanti,Elven,Hallit,Skald"
+      },
+      {
+        "key": "REGION",
+        "value": "Steaming Sea"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/humans_of_golarion/hog_templates.lst",
+    "sha256": "3e780c0ffd0c4ca8140f2de897b530281b22b458bb2f52d6501d60c2ac1046dd",
+    "line": 58,
+    "record_key": "Regional Affinity (Steaming Sea)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

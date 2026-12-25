@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sacred Attendant ~ Inspiring Camaraderie",
+    "name": "Inspiring Camaraderie",
+    "class": "Cleric",
+    "description": "At 8th level, as a swift action whenever a sacred attendant casts a cure spell (a spell with \"cure\" in its name) that targets a single ally, the sacred attendant can infuse that ally with inspired vigor. For %1 rounds, the ally's attack rolls gain a +%2 competence bonus. These rounds begin as soon as the sacred attendant uses this ability and elapse consecutively. The sacred attendant can use this ability %3 times per day.|max((classlevel(\"Cleric\")/2),1)|classlevel(\"Cleric\")|InspiringCamaraderieTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sacred Attendant ~ Inspiring Camaraderie"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cleric Class Features.SacredAttendantClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InspiringCamaraderieTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, as a swift action whenever a sacred attendant casts a cure spell (a spell with \"cure\" in its name) that targets a single ally, the sacred attendant can infuse that ally with inspired vigor. For %1 rounds, the ally's attack rolls gain a +%2 competence bonus. These rounds begin as soon as the sacred attendant uses this ability and elapse consecutively. The sacred attendant can use this ability %3 times per day.|max((classlevel(\"Cleric\")/2),1)|classlevel(\"Cleric\")|InspiringCamaraderieTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InspiringCamaraderieTimes|1+min((classlevel(\"Cleric\")-8)/4,3)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 203,
+    "record_key": "Sacred Attendant ~ Inspiring Camaraderie"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

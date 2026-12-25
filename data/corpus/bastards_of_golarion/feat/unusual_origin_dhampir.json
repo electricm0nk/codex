@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Unusual Origin (Dhampir)",
+    "category": "General",
+    "name": "Unusual Origin (Dhampir)",
+    "description": "Your heritage is strange or difficult to trace, and people fear your otherworldly powers You gain a natural bite attack that deals 1d4 points of damage. Once per day upon making a successful bite attack, you can choose to deal an additional 1d4 points of bleed damage to the creature struck.",
+    "prerequisites": [
+      "PREMULT:2,[PRELEVEL:MAX=1],[PREFACT:1,TEMPLATES,IsDhampir=true]",
+      "PRETEXT:Dhampir, you can only take this feat at 1st level"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_feats.lst",
+    "sha256": "b789568018cbb847d78e3c8e3daedeedc7892500d67530474830f681eb0af229",
+    "line": 19,
+    "record_key": "Unusual Origin (Dhampir)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

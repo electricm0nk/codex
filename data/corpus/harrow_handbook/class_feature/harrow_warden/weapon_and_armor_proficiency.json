@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Harrow Warden ~ Weapon and Armor Proficiency",
+    "name": "Weapon and Armor Proficiency",
+    "class": "Monk",
+    "description": "The harrow warden is proficient with all simple weapons, as well as with the klar, rapier, short sword, and starknife. Additionally, harrow wardens treat starknives as monk weapons.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Harrow Warden ~ Weapon and Armor Proficiency"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Feature.HarrowWardenClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "The harrow warden is proficient with all simple weapons, as well as with the klar, rapier, short sword, and starknife. Additionally, harrow wardens treat starknives as monk weapons."
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Klar|Rapier|Sword (Short)|Starknife|TYPE=Auto"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Weapon Prof ~ Auto|Weapon Prof ~ Simple"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 9,
+    "record_key": "Harrow Warden ~ Weapon and Armor Proficiency"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

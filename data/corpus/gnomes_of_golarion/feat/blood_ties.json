@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Blood Ties",
+    "category": "General",
+    "name": "Blood Ties",
+    "description": "Pointing out your shared kinship with someone gives you the chance to win over creatures associated with your bloodline. When attempting a Diplomacy check to influence a creature with a plausible connection to your sorcerous bloodline, you may instead make a Bluff check. For example, a gnome sorcerer with the draconic bloodline may use this feat against dragons and their kin, but no other creatures.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Sorcerer Bloodline",
+      "PRERACE:1,Gnome,RACESUBTYPE=Gnome",
+      "PRESKILL:1,Bluff=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/gnomes_of_golarion/gnog_feats.lst",
+    "sha256": "f8915e5d2d1599f1328d715946079b485759ee8a0d7ddf5eeac908b44a0b8095",
+    "line": 12,
+    "record_key": "Blood Ties"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

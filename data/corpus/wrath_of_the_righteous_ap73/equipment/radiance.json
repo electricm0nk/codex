@@ -1,0 +1,75 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": null,
+    "description": "Radiance was once a powerful weapon, yet since Yaniel's death the blade has become inert. When handled by a paladin, however, the blade suddenly glows with golden light and functions as a +1 cold iron longsword that radiates light as a torch on command. The weapon shifts and changes its form to match the paladin's deity's favored weapon (in the hands of a paladin who doesn't worship a deity, the weapon remains a +1 longsword). Certain events and tasks can awaken Radiance's latent powers, eventually transforming it into a full-fledged holy avenger--these events are noted in the following adventures in Wrath of the Righteous as they occur.\nIn addition, Radiance is a legendary item that bonds with a mythic paladin as soon as it is wielded in combat--in this adventure, Radiance bonds if a paladin uses it in the final encounter against Vorlesh's babaus. The weapon has two daily uses of legendary power that recharge each day, but does not currently possess any legendary attributes, for it has yet to be wielded by a mythic paladin. As Radiance has its own ability to grow in power, it cannot be given the upgradable legendary item ability.",
+    "key": "Radiance",
+    "name": "Radiance",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Radiance"
+      },
+      {
+        "key": "KEY",
+        "value": "Radiance"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Cold Iron.Special Ability ~ +1 ~ Weapon.Legendary Item"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|strong abjuration"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|20th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "DESC",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "DESC",
+        "value": "Radiance was once a powerful weapon, yet since Yaniel's death the blade has become inert. When handled by a paladin, however, the blade suddenly glows with golden light and functions as a +1 cold iron longsword that radiates light as a torch on command. The weapon shifts and changes its form to match the paladin's deity's favored weapon (in the hands of a paladin who doesn't worship a deity, the weapon remains a +1 longsword). Certain events and tasks can awaken Radiance's latent powers, eventually transforming it into a full-fledged holy avenger--these events are noted in the following adventures in Wrath of the Righteous as they occur.&nl;In addition, Radiance is a legendary item that bonds with a mythic paladin as soon as it is wielded in combat--in this adventure, Radiance bonds if a paladin uses it in the final encounter against Vorlesh's babaus. The weapon has two daily uses of legendary power that recharge each day, but does not currently possess any legendary attributes, for it has yet to be wielded by a mythic paladin. As Radiance has its own ability to grow in power, it cannot be given the upgradable legendary item ability."
+      },
+      {
+        "key": "INFO",
+        "value": "Destruction|A paladin must knowingly slay an angel with the blade, at which point the sword can be destroyed normally with damage."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/ap73/ap73_equip.lst",
+    "record_key": "Radiance",
+    "sha256": "a72df55526c91519aa0357c70fc6428ec4b6f73f31cf4604aeeaeb1e6bd2cf32"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

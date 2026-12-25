@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Devil Impostor ~ Devil's Flesh",
+    "name": "Devil's Flesh",
+    "class": "Summoner",
+    "description": "A devil impostor’s eidolon adopts several fiendish traits. The devil impostor’s eidolon gains the skilled (Bluff) and resistance (fire) evolutions (or immunity [fire] if it already has resistance to fire). The eidolon can select additional evolutions available to the devil subtype.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Devil Impostor ~ Devil's Flesh"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Summoner Class Feature.DevilImpostorClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MasterIsDevilImposter|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "A devil impostor’s eidolon adopts several fiendish traits. The devil impostor’s eidolon gains the skilled (Bluff) and resistance (fire) evolutions (or immunity [fire] if it already has resistance to fire). The eidolon can select additional evolutions available to the devil subtype."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MasterIsDevilImposter|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/support/aoe_abilities_class_pu.lst",
+    "sha256": "d5a54422ce99b2c07eab3686e021f9e0e173949a85ffa8939f864e585ca6c7de",
+    "line": 13,
+    "record_key": "Devil Impostor ~ Devil's Flesh"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

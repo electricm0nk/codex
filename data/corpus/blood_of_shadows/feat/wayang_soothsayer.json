@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Wayang Soothsayer",
+    "category": "General",
+    "name": "Wayang Soothsayer",
+    "description": "You embody the ideals of wayang society and culture. You gain the shadow speaker racial trait. If you already have the shadow speaker racial trait, you can increase the number of times per day that you can use shadow speaker by 1, and increase the insight bonus granted from each type of use by 1.",
+    "prerequisites": [
+      "PREMULT:1,[PREVAREQ:TL,1],[PREVAREQ:TL,11]",
+      "PREFACT:1,TEMPLATES,IsWayang=true",
+      "PRETEXT:Wayang."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_feats.lst",
+    "sha256": "83ca7c2a06fb0b54c4a6becca508de3fdb0bab555a21ed7fc89d5e0fd1b8cdb2",
+    "line": 35,
+    "record_key": "Wayang Soothsayer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

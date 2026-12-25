@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:03Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Aluum ~ Immunity to Magic",
+    "delivery": "Extraordinary",
+    "description": "An aluum is immune to any spell or spell-like ability that allows spell resistance. In addition, certain spells and effects function differently against the creature. A magical attack that uses negative energy (such as inflict light wounds or enervation) deals no damage, but speeds up the golem's attacks and movement as if it were under the effects of a haste spell, lasting 1 round per spell level of the attack (attacks that do not have a spell level have no effect on the aluum). A magical attack that uses positive energy slows the aluum as if by a slow spell and dispels any haste effect currently affecting it. A magic jar spell confuses the creature for 1d6 rounds.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "dark_markets:monster_ability:aluum_immunity_to_magic",
+    "name": "Immunity to Magic",
+    "owners": [
+      "dark_markets:monster:aluum"
+    ],
+    "rename": null,
+    "source_page": "p.58",
+    "traits": [
+      "Immunity"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_race.lst",
+    "sha256": "4d1cdb46b0d62bb0fbd1800ae2820c13ca23e23cc5393d7adb6737393da3c548",
+    "line": 7,
+    "record_key": "Aluum ~ Immunity to Magic"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

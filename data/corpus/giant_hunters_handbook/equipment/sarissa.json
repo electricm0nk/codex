@@ -1,0 +1,79 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 12.0,
+    "description": "3x Reach. Threatens spaces 10 to 15 feet away, but not adjacent squares or squares 5 to 10 feet away. Can be used to attack in only one direction each round. Only threatens foes within this cone and within its extended reach.",
+    "key": "Sarissa",
+    "name": "Sarissa",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Sarissa"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Reach.TwoHanded.Martial.Standard.Piercing.Spear.Weapon Group Spears"
+      },
+      {
+        "key": "COST",
+        "value": "12"
+      },
+      {
+        "key": "WT",
+        "value": "12"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Quality ~ Brace.Material ~ Steel.Material ~ Wood"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "SPROP",
+        "value": "3x Reach. Threatens spaces 10 to 15 feet away, but not adjacent squares or squares 5 to 10 feet away. Can be used to attack in only one direction each round. Only threatens foes within this cone and within its extended reach."
+      }
+    ],
+    "weight_lbs": 12.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 15,
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_equip_arms_armor.lst",
+    "record_key": "Sarissa",
+    "sha256": "d61e03845a873674f1f4cc0ab32abd6f57e59b28fb52bbaff1872f33e8446f97"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Vested Power ~ Heroic Defiance",
+    "name": "Heroic Defiance",
+    "class": "Vested Power",
+    "description": "(1 investiture point) Activating this vested power is a free action on the invested regent’s turn; until the start of his next turn, the invested regent is treated as if he had the chosen feat. This power can also be activated as an immediate action when it isn’t the invested regent’s turn.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vested Power ~ Heroic Defiance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VestedPower"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Monk=6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "(1 investiture point) Activating this vested power is a free action on the invested regent’s turn; until the start of his next turn, the invested regent is treated as if he had the chosen feat. This power can also be activated as an immediate action when it isn’t the invested regent’s turn."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 84,
+    "record_key": "Vested Power ~ Heroic Defiance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

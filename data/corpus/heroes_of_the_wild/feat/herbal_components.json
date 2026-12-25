@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Herbal Components",
+    "category": "General",
+    "name": "Herbal Components",
+    "description": "Your time in the wild has made you adept at finding cheap, natural substitutes for spell components that would be impossible to find outside of civilized society. Once per day, you can attempt a Profession (Herbalist) or Survival check to use herbal substitutes for the required material components of a single spell that normally cost up to 25 gp (DC = 5 + the gp value of component). These components can be used only for your own spells and can't be sold. They decay within a week if not used.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Eschew Materials",
+      "PRETEXT:Eschew Materials."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_feats.lst",
+    "sha256": "79bbe813d42825c80cefb2f7ad5df444a0a5d89a01b08ad8982d7547e7aa95bd",
+    "line": 22,
+    "record_key": "Herbal Components"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

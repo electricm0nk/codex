@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 1.0,
+    "description": "This bitter coffee cultivar increases the drinker's alertness to nearby threats. For 1 hour after drinking two cups of Yenchaburian hybrid coffee, you gain a +2 competence bonus on Perception checks to notice a creature that is using Stealth. You can benefit from yenchaburian hybrid coffee only once per day.",
+    "key": "Yenchaburian Hybrid Coffee (Cup)",
+    "name": "Yenchaburian Hybrid Coffee (Cup)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Liquid.Food.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "DESC",
+        "value": "This bitter coffee cultivar increases the drinker's alertness to nearby threats. For 1 hour after drinking two cups of Yenchaburian hybrid coffee, you gain a +2 competence bonus on Perception checks to notice a creature that is using Stealth. You can benefit from yenchaburian hybrid coffee only once per day."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 74,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_general.lst",
+    "record_key": "Yenchaburian Hybrid Coffee (Cup)",
+    "sha256": "f3e90d75e53dc1b5667b24071dddef0bf0ff3b2f6504ddbcdd17900a8f3448aa"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

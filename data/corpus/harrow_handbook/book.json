@@ -1,0 +1,288 @@
+{
+  "campaign": "The Harrow Handbook",
+  "generated_by": "scripts/book_lane.py",
+  "id": "harrow_handbook",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "support/hh_abilities_um.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "hh_abilities_class.lst"
+      ],
+      "held": 86,
+      "pcgen": 86
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "harrow_handbook:equipment:fate_reader_s_lenses"
+        ]
+      },
+      "files": [
+        "hh_equip.lst",
+        "hh_equip_arms_armor.lst"
+      ],
+      "held": 11,
+      "pcgen": 12
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "harrow_handbook:feat:varisian_tattoo"
+        ]
+      },
+      "files": [
+        "hh_feats.lst"
+      ],
+      "held": 9,
+      "pcgen": 10
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "hh_spells.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "hh_templates.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 112,
+    "records_redacted": 22,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/harrow_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 116,
+        "date": "2014-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 73,
+        "module": "harrow_handbook"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 55,
+        "file": "hh_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 82,
+        "code": "HH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 92
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 92
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 92
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 92,
+        "code": "HH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 92
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 88
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 70,
+        "variant": "HarrowHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 70
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 70
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 70
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 28
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 28
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 87,
+        "variant": "HarrowHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 87,
+        "variant": "HarrowHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 87,
+        "variant": "HarrowHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 64,
+        "code": "HH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 28,
+        "code": "HH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 28,
+        "code": "HH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 58,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "The Harrow Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/harrow_handbook/hh_spells.lst",
+        "spell_id": "harrow_handbook",
+        "table_id": "harrow_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 28,
+        "spell_id": "harrow_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 28,
+        "spell_file": "hh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 28
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 28
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 28,
+        "code": "HH"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id harrow_handbook --pcgen-path pathfinder/paizo/player_companion/harrow_handbook (after the join's generators), then check",
+      "what": "equipment: 1 unit(s) not made in the lane",
+      "where": "data/corpus/harrow_handbook/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id harrow_handbook --pcgen-path pathfinder/paizo/player_companion/harrow_handbook (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/harrow_handbook/feat/"
+    }
+  ]
+}

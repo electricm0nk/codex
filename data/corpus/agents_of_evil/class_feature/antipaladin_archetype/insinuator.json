@@ -1,0 +1,244 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Antipaladin Archetype ~ Insinuator",
+    "name": "Insinuator",
+    "class": "Antipaladin Archetype",
+    "description": "Between the selfless nobility of paladins and the chaotic menace of antipaladins, there exists a path of dedicated self-interest. Shunning the ties that bind them to a single deity, insinuators embrace whatever forces help them achieve their own agenda and glory, borrowing power to emulate divine warriors.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Antipaladin Archetype ~ Insinuator"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.AntipaladinArchetype"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "Between the selfless nobility of paladins and the chaotic menace of antipaladins, there exists a path of dedicated self-interest. Shunning the ties that bind them to a single deity, insinuators embrace whatever forces help them achieve their own agenda and glory, borrowing power to emulate divine warriors."
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Antipaladin=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Antipaladin Archetype ~ Insinuator],[!PREFACT:1,ABILITIES,Antipaladin_Archetype_AuraOfEvil=True,Antipaladin_Archetype_DetectGood=True,Antipaladin_Archetype_SmiteGood=True,Antipaladin_Archetype_TouchOfCorruption=True,Antipaladin_Archetype_AuraOfCowardice=True,Antipaladin_Archetype_PlagueBringer=True,Antipaladin_Archetype_Cruelty=True,Antipaladin_Archetype_ChannelNegativeEnergy=True,Antipaladin_Archetype_FiendishBoon=True,Antipaladin_Archetype_Spells=True,Antipaladin_Archetype_AuraOfDespair=True,Antipaladin_Archetype_AuraOfVengeance=True,Antipaladin_Archetype_AuraOfSin=True,Antipaladin_Archetype_AuraOfDepravity=True,Antipaladin_Archetype_UnholyChampion=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|No Spellcasting ~ Antipaladin|PRECLASS:1,Antipaladin=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Code of Conduct|PRECLASS:1,Antipaladin=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Invocation|PRECLASS:1,Antipaladin=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Detect Balance|PRECLASS:1,Antipaladin=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Smite Impudence|PRECLASS:1,Antipaladin=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Selfish Healing|PRECLASS:1,Antipaladin=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Aura of Ego|PRECLASS:1,Antipaladin=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Stubborn Health|PRECLASS:1,Antipaladin=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Greeds|PRECLASS:1,Antipaladin=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Channel Energy|PRECLASS:1,Antipaladin=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Bonus Feats|PRECLASS:1,Antipaladin=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Ambitious Bond|PRECLASS:1,Antipaladin=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Aura of Ambition|PRECLASS:1,Antipaladin=8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Aura of Glory|PRECLASS:1,Antipaladin=11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Aura of Belief|PRECLASS:1,Antipaladin=14"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Aura of Indomitability|PRECLASS:1,Antipaladin=17"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Personal Champion|PRECLASS:1,Antipaladin=20"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insinuator ~ Ex-Insinuators|PRECLASS:1,Antipaladin=1"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_Archetype_AuraOfEvil|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_Archetype_DetectGood|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_Archetype_SmiteGood|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_Archetype_TouchOfCorruption|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_Archetype_AuraOfCowardice|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_Archetype_PlagueBringer|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_Archetype_Cruelty|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_Archetype_ChannelNegativeEnergy|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_Archetype_FiendishBoon|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_Archetype_Spells|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_Archetype_AuraOfDespair|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_Archetype_AuraOfVengeance|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_Archetype_AuraOfSin|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_Archetype_AuraOfDepravity|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_Archetype_UnholyChampion|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_CF_AuraOfEvil|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_CF_SmiteGood|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_CF_TouchOfCorruption|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_CF_AuraOfCowardice|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_CF_PlagueBringer|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_CF_Cruelty|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_CF_Spells|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_CF_AuraOfDespair|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_CF_AuraOfVengeance|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_CF_AuraOfSin|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_CF_AuraOfDepravity|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Antipaladin_CF_UnholyChampion|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+    "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+    "line": 13,
+    "record_key": "Antipaladin Archetype ~ Insinuator"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:53Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Collapse",
+    "delivery": "Supernatural",
+    "description": "As a full-round action, a cutlass spider may withdraw the magical energy holding its body together and fall into a heap of blades and wooden pieces.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap15:monster_ability:collapse",
+    "name": "Collapse",
+    "owners": [
+      "second_darkness_ap15:monster:cutlass_spider"
+    ],
+    "rename": null,
+    "source_page": "p.84",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_abilities_race.lst",
+    "sha256": "dc3f7647931797c6a66d1584b0d45bc25a4a1eca44bbfe13ca7832120c31fb48",
+    "line": 14,
+    "record_key": "Collapse"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

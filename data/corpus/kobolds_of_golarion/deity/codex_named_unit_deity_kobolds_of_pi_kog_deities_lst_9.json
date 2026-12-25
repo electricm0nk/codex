@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:39Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_kobolds_of_pi_kog_deities_lst_9)",
+    "name": "Codex-Named Unit (deity_kobolds_of_pi_kog_deities_lst_9)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Evil,Luck,Trickery|PREALIGN:NE,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Patron of sadists and mariliths, promotes torture"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_deities.lst",
+    "sha256": "e3e252b145ae1e25b0bd7591ef5997ef103fae622cc2273126f8e7593fc5cb40",
+    "line": 9,
+    "record_key": "Codex-Named Unit (deity_kobolds_of_pi_kog_deities_lst_9)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "kobolds_of_golarion:kog_deities.lst:9"
+  }
+}

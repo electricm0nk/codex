@@ -9,53 +9,57 @@
           "city_of_strangers:class:bloatmage"
         ]
       },
+      "files": [
+        "cos_classes.lst"
+      ],
       "held": 0,
       "pcgen": 1
     },
     "class_feature": {
       "excluded": {},
+      "files": [
+        "cos_abilities_class.lst"
+      ],
       "held": 7,
       "pcgen": 7
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "cos_equip.lst"
+      ],
       "held": 6,
       "pcgen": 6
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "cos_feats.lst"
+      ],
       "held": 1,
       "pcgen": 1
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "city_of_strangers:monster:caulborn"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "cos_races.lst"
+      ],
+      "held": 1,
       "pcgen": 1
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "city_of_strangers:monster_ability:caulborn_consume_thoughts",
-          "city_of_strangers:monster_ability:caulborn_cooperative_scrying",
-          "city_of_strangers:monster_ability:caulborn_hive_mind",
-          "city_of_strangers:monster_ability:caulborn_premonition",
-          "city_of_strangers:monster_ability:caulborn_psychic_deflection",
-          "city_of_strangers:monster_ability:caulborn_racial_memory",
-          "city_of_strangers:monster_ability:caulborn_thoughtsense"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "cos_abilities_race.lst"
+      ],
+      "held": 7,
       "pcgen": 7
     }
   },
   "license": {
     "copyright_lines": 12,
     "isogl": true,
-    "records_processed": 14,
+    "records_processed": 22,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       4,
@@ -79,6 +83,11 @@
       {
         "at": 50,
         "date": "2010-01"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 17
       }
     ],
     "class_feature_primary_files": [
@@ -145,6 +154,35 @@
         "at": 36
       }
     ],
+    "monster_data_package": [
+      {
+        "at": 30
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 30
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 54,
+        "monster_name": "City of Strangers"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 54,
+        "code": "CoS",
+        "label": "City of Strangers"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 54,
+        "code": "CoS"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 54,
@@ -170,16 +208,6 @@
       "command": "python3 scripts/book_lane.py run --id city_of_strangers --pcgen-path pathfinder/paizo/campaign_setting/city_of_strangers (after the join's generators), then check",
       "what": "class: 1 unit(s) not made in the lane",
       "where": "data/corpus/city_of_strangers/class/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id city_of_strangers --pcgen-path pathfinder/paizo/campaign_setting/city_of_strangers (after the join's generators), then check",
-      "what": "monster: 1 unit(s) not made in the lane",
-      "where": "data/corpus/city_of_strangers/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id city_of_strangers --pcgen-path pathfinder/paizo/campaign_setting/city_of_strangers (after the join's generators), then check",
-      "what": "monster_ability: 7 unit(s) not made in the lane",
-      "where": "data/corpus/city_of_strangers/monster_ability/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/city_of_strangers\"/*.pcc",

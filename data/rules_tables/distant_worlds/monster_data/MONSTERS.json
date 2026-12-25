@@ -1,0 +1,377 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "distant_worlds/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "distant_worlds",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Aballonian",
+      "name": "Aballonian",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        },
+        {
+          "mode": "Climb",
+          "feet": 20
+        }
+      ],
+      "race_type": "Construct",
+      "race_subtype": null,
+      "challenge_rating": "7",
+      "monster_class": "Construct:10",
+      "source_page": "p.58",
+      "natural_attacks": [
+        {
+          "name": "Claw",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 8
+        },
+        {
+          "ability": "DEX",
+          "amount": 4
+        },
+        {
+          "ability": "CON",
+          "amount": 0
+        },
+        {
+          "ability": "INT",
+          "amount": 6
+        },
+        {
+          "ability": "WIS",
+          "amount": 0
+        },
+        {
+          "ability": "CHA",
+          "amount": 0
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Aballonian ~ Rebuild",
+        "Aballonian ~ Shortwave",
+        "Aballonian ~ Spark",
+        "Aballonian ~ Sunlight Dependency"
+      ],
+      "external_ability_refs": [],
+      "source_file": "dw_races",
+      "source_line": 6
+    },
+    {
+      "key": "Brethedan",
+      "name": "Brethedan",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Fly",
+          "feet": 30
+        }
+      ],
+      "race_type": "Aberration",
+      "race_subtype": null,
+      "challenge_rating": "5",
+      "monster_class": "Aberration:7",
+      "source_page": "p.59",
+      "natural_attacks": [
+        {
+          "name": "Slam",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 8
+        },
+        {
+          "ability": "DEX",
+          "amount": 0
+        },
+        {
+          "ability": "CON",
+          "amount": 10
+        },
+        {
+          "ability": "INT",
+          "amount": 2
+        },
+        {
+          "ability": "WIS",
+          "amount": 4
+        },
+        {
+          "ability": "CHA",
+          "amount": 0
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Brethedan ~ Adaptation",
+        "Brethedan ~ Combine",
+        "Brethedan ~ Constrict",
+        "Brethedan ~ Engulf"
+      ],
+      "external_ability_refs": [],
+      "source_file": "dw_races",
+      "source_line": 7
+    },
+    {
+      "key": "Contemplative of Ashok",
+      "name": "Contemplative of Ashok",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 5
+        },
+        {
+          "mode": "Fly",
+          "feet": 30
+        }
+      ],
+      "race_type": "Monstrous Humanoid",
+      "race_subtype": null,
+      "challenge_rating": "2",
+      "monster_class": "Monstrous Humanoid:4",
+      "source_page": "p.60",
+      "natural_attacks": [
+        {
+          "name": "Claw",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -4
+        },
+        {
+          "ability": "DEX",
+          "amount": 2
+        },
+        {
+          "ability": "CON",
+          "amount": -2
+        },
+        {
+          "ability": "INT",
+          "amount": 14
+        },
+        {
+          "ability": "WIS",
+          "amount": 6
+        },
+        {
+          "ability": "CHA",
+          "amount": 10
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Contemplative of Ashok ~ Spell-Like Abilities"
+      ],
+      "external_ability_refs": [],
+      "source_file": "dw_races",
+      "source_line": 8
+    },
+    {
+      "key": "Dragonkin",
+      "name": "Dragonkin",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        },
+        {
+          "mode": "Fly",
+          "feet": 120
+        }
+      ],
+      "race_type": "Dragon",
+      "race_subtype": null,
+      "challenge_rating": "9",
+      "monster_class": "Dragon:10",
+      "source_page": "p.61",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        },
+        {
+          "name": "Claw",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 12
+        },
+        {
+          "ability": "DEX",
+          "amount": 4
+        },
+        {
+          "ability": "CON",
+          "amount": 10
+        },
+        {
+          "ability": "INT",
+          "amount": 0
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": 6
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Dragonkin ~ Rider Bond",
+        "Dragonkin ~ Breath Weapon"
+      ],
+      "external_ability_refs": [],
+      "source_file": "dw_races",
+      "source_line": 9
+    },
+    {
+      "key": "Oma",
+      "name": "Oma",
+      "size": "C",
+      "speeds": [
+        {
+          "mode": "Fly",
+          "feet": 200
+        }
+      ],
+      "race_type": "Magical Beast",
+      "race_subtype": null,
+      "challenge_rating": "16",
+      "monster_class": "Magical Beast:20",
+      "source_page": "p.62",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": "4d6"
+        },
+        {
+          "name": "Tail Slap",
+          "damage_dice": "4d6"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 42
+        },
+        {
+          "ability": "DEX",
+          "amount": -4
+        },
+        {
+          "ability": "CON",
+          "amount": 18
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": -6
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Oma ~ Capsize",
+        "Oma ~ Carrier",
+        "Oma ~ Starflight"
+      ],
+      "external_ability_refs": [],
+      "source_file": "dw_races",
+      "source_line": 10
+    },
+    {
+      "key": "Shobad",
+      "name": "Shobad",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        }
+      ],
+      "race_type": "Monstrous Humanoid",
+      "race_subtype": null,
+      "challenge_rating": "4",
+      "monster_class": "Monstrous Humanoid:5",
+      "source_page": "p.63",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 10
+        },
+        {
+          "ability": "DEX",
+          "amount": 2
+        },
+        {
+          "ability": "CON",
+          "amount": 8
+        },
+        {
+          "ability": "INT",
+          "amount": 0
+        },
+        {
+          "ability": "WIS",
+          "amount": 0
+        },
+        {
+          "ability": "CHA",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "dw_races",
+      "source_line": 11
+    }
+  ]
+}

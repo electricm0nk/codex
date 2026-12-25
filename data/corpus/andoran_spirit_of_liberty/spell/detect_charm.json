@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Detect Charm",
+    "school": "Divination",
+    "level": 1,
+    "description": "You detect the strength and location of each charm, compulsion, and possession aura on all creatures in the area."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_spells.lst",
+    "sha256": "fc2813a03a50049e7a2244ec0ab445694f0ff6408464a46dcf91bd513ea401a6",
+    "line": 9,
+    "record_key": "Detect Charm"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

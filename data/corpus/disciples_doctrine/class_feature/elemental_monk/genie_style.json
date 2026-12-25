@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Elemental Monk ~ Genie Style",
+    "name": "Genie Style",
+    "class": "Monk",
+    "description": "As a swift action an elemental monk can gain the benefits of one of the following style feats, based on one of the five types of genies. When she does so, she automatically enters that feat's stance: Djinni Style, Efreeti Style, Janni Style, Marid Style, or Shaitan Style. She also gains the benefits of a feat from the following list, as appropriate for that style's feat path: Djinni Spirit, Efreeti Stance, Janni Tempest, Marid Spirit, and Shaitan Skin.|PRECLASS:1,Monk=6 Additionally, she gains the benefits of a feat from the following list, as appropriate for that style's feat path: Djinni Spin, Efreeti Touch, Janni Rush, Marid Coldsnap, and Shaitan Earthblast.|PRECLASS:1,Monk=10 Her elemental resistance from the chosen feat instead becomes immunity to that element, so long as she is not denied her Dex bonus to AC.While she is using Janni Style, she gains the effects of enlarge person or reduce person (her choice), even if she is not humanoid. This is a spell-like ability with a caster level equal to the elemental monk's level.|PRECLASS:1,Monk=18",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Monk ~ Genie Style"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MonkClassFeatures.ElementalMonkClassFeatures.SpecialQuality.Extraordinary.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action an elemental monk can gain the benefits of one of the following style feats, based on one of the five types of genies. When she does so, she automatically enters that feat's stance: Djinni Style, Efreeti Style, Janni Style, Marid Style, or Shaitan Style."
+      },
+      {
+        "key": "DESC",
+        "value": " She also gains the benefits of a feat from the following list, as appropriate for that style's feat path: Djinni Spirit, Efreeti Stance, Janni Tempest, Marid Spirit, and Shaitan Skin.|PRECLASS:1,Monk=6"
+      },
+      {
+        "key": "DESC",
+        "value": " Additionally, she gains the benefits of a feat from the following list, as appropriate for that style's feat path: Djinni Spin, Efreeti Touch, Janni Rush, Marid Coldsnap, and Shaitan Earthblast.|PRECLASS:1,Monk=10"
+      },
+      {
+        "key": "DESC",
+        "value": " Her elemental resistance from the chosen feat instead becomes immunity to that element, so long as she is not denied her Dex bonus to AC.While she is using Janni Style, she gains the effects of enlarge person or reduce person (her choice), even if she is not humanoid. This is a spell-like ability with a caster level equal to the elemental monk's level.|PRECLASS:1,Monk=18"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 14,
+    "record_key": "Elemental Monk ~ Genie Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -54,6 +54,26 @@
         "module": "bonus_bestiary"
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 0,
+        "monster_name": "Bonus Bestiary"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 1,
+        "code": "BB",
+        "label": "Bonus Bestiary"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 0,
+        "const": "BOOK_BB",
+        "shape": 1
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 13,

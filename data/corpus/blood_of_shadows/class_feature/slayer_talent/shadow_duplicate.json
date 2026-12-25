@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Slayer Talent ~ Shadow Duplicate",
+    "name": "Shadow Duplicate",
+    "class": "Slayer",
+    "description": "As an immediate action when the slayer is hit, the slayer can create a single shadow duplicate of herself, as per mirror image. The GM randomly determines whether the attack hit the slayer or the shadow duplicate. The shadow duplicate lasts for %1 rounds, or until the shadow duplicate is dispelled or destroyed. This ability does not stack with the mirror image spell. The caster level for this ability is %1. A slayer can use this ability %2 times per day.|SlayerTalentLVL|1+floor(SlayerTalentLVL/5)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slayer Talent ~ Shadow Duplicate"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpecialQuality.SpellLike.SlayerTalent"
+      },
+      {
+        "key": "DESC",
+        "value": "As an immediate action when the slayer is hit, the slayer can create a single shadow duplicate of herself, as per mirror image. The GM randomly determines whether the attack hit the slayer or the shadow duplicate. The shadow duplicate lasts for %1 rounds, or until the shadow duplicate is dispelled or destroyed. This ability does not stack with the mirror image spell. The caster level for this ability is %1. A slayer can use this ability %2 times per day.|SlayerTalentLVL|1+floor(SlayerTalentLVL/5)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 176,
+    "record_key": "Slayer Talent ~ Shadow Duplicate"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

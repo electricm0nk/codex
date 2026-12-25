@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Painful Cures",
+    "category": "General",
+    "name": "Painful Cures",
+    "description": "Your healing spells exacerbate rather than alleviate pain. Whenever you use a spell to restore hit points to a living creature, you can cause that creature to be wracked with waves of searing pain. If you do, the spell gains the evil and pain (Pathfinder RPG Ultimate Magic 251) descriptors. The target takes nonlethal damage equal to the number of hit points restored. If the target fails its saving throw or chooses not to attempt one against your healing spell, it takes a -2 penalty on saving throws and skill checks for 10 minutes per caster level. If the spell does not normally allow a saving throw, it instead allows a Fortitude saving throw to negate this penalty (but not the nonlethal damage dealt).",
+    "prerequisites": [
+      "PREALIGN:LE,NE,CE",
+      "PRETEXT:Evil alignment."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_feats.lst",
+    "sha256": "d3fed3da033503d90e2afb6e1e732c322107a28df606678ef852e1229148b934",
+    "line": 25,
+    "record_key": "Painful Cures"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

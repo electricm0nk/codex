@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Elemental Mystery ~ Desert Mirage",
+    "name": "Desert Mirage",
+    "class": "Oracle",
+    "description": "Air and fire shroud you from your enemies' vision and superheat your strikes in combat. You can surround yourself with heated air as a swift action, gaining concealment (as per the blur spell). While you are using this ability, your melee attacks each deal an additional 2 points of fire damage.|PRECLASS:1,Oracle=7 You can use this ability for %1 minutes per day; this duration does not need to be consecutive, but it must be spent in 1-minute increments.|OracleLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Mystery ~ Desert Mirage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.ElementalRevelation.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=3"
+      },
+      {
+        "key": "DESC",
+        "value": "Air and fire shroud you from your enemies' vision and superheat your strikes in combat. You can surround yourself with heated air as a swift action, gaining concealment (as per the blur spell)."
+      },
+      {
+        "key": "DESC",
+        "value": "While you are using this ability, your melee attacks each deal an additional 2 points of fire damage.|PRECLASS:1,Oracle=7"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability for %1 minutes per day; this duration does not need to be consecutive, but it must be spent in 1-minute increments.|OracleLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 173,
+    "record_key": "Elemental Mystery ~ Desert Mirage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

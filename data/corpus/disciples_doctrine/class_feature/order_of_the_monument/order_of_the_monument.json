@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Order of the Monument",
+    "name": "Order of the Monument",
+    "class": null,
+    "description": "The cavalier chooses either Knowledge (local) or Knowledge (religion). He can attempt skill checks with his chosen skill untrained. If he has ranks in the skill, he receives a %1 bonus on the check as long as the check involves his chosen settlement or a faith with a significant presence in his chosen settlement.|max(1,CavalierLvl/2)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierClassFeatures.CavalierOrder.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OrderChallengeBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier chooses either Knowledge (local) or Knowledge (religion). He can attempt skill checks with his chosen skill untrained. If he has ranks in the skill, he receives a %1 bonus on the check as long as the check involves his chosen settlement or a faith with a significant presence in his chosen settlement.|max(1,CavalierLvl/2)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Order of the Monument ~ Edicts|PREVARGTEQ:OrderAbilityLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Cavalier Class Feature|AUTOMATIC|Order of the Monument ~ Sworn Defender|PREVARGTEQ:OrderAbilityLVL,2|PREVAREQ:OrderAbility2,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Cavalier Class Feature|AUTOMATIC|Order of the Monument ~ Protector of the People|PREVARGTEQ:OrderAbilityLVL,8|PREVAREQ:OrderAbility8,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Cavalier Class Feature|AUTOMATIC|Order of the Monument ~ Bastion of the Monument|PREVARGTEQ:OrderAbilityLVL,15|PREVAREQ:OrderAbility15,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OrderChallengeBonus|CavalierLVL/4"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (local)|Knowledge (religion)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|Whenever an order of the monument cavalier issues a challenge, he gains a +%1 dodge bonus to his AC against attacks made by the target of his challenge when the cavalier is flanked, as well as a +%1 morale bonus on saving throws against fear and mind-affecting effects.|1+OrderChallengeBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 148,
+    "record_key": "Order of the Monument"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

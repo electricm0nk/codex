@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Lighten Object (Mass)",
+    "school": "Transmutation",
+    "level": 5,
+    "description": "Decrease target objects' weight by half."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_balance/fob_spells.lst",
+    "sha256": "59fad0078ec087ea83d113b61cc96ce86b01dd62dbf8a78f0d23c6312e9d66e0",
+    "line": 11,
+    "record_key": "Lighten Object (Mass)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

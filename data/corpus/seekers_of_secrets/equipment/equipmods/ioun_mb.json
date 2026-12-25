@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "Deals 1hp of damage to user/round of combat, and bores into the user's head if you sleep or fall unconscious",
+    "key": "IOUN_MB",
+    "name": "IOUN_MB",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Ioun Mindborer"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ioun"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SPROP",
+        "value": "Deals 1hp of damage to user/round of combat, and bores into the user's head if you sleep or fall unconscious"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 61,
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_equipmods.lst",
+    "record_key": "IOUN_MB",
+    "sha256": "f6ab7f19ae00f1c3fcc6ed2ec5e640b8ad03cb8589b5b451111b0609be62f148"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

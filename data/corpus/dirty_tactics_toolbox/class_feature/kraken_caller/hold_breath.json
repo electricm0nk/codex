@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Kraken Caller ~ Hold Breath",
+    "name": "Hold Breath",
+    "class": "Druid",
+    "description": "A kraken caller can hold her breath for %1 minutes before she risks drowning.|CON",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kraken Caller ~ Hold Breath"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Feature.SpecialQuality.Extraordinary.DruidTracklessStep"
+      },
+      {
+        "key": "DESC",
+        "value": "A kraken caller can hold her breath for %1 minutes before she risks drowning.|CON"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+    "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+    "line": 65,
+    "record_key": "Kraken Caller ~ Hold Breath"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

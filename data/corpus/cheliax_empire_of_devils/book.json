@@ -1,0 +1,246 @@
+{
+  "campaign": "Cheliax, Empire of Devils",
+  "generated_by": "scripts/book_lane.py",
+  "id": "cheliax_empire_of_devils",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "ceod_abilities.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "ceod_equip_arms_armor.lst",
+        "ceod_equip_magic_items.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "ceod_feats.lst"
+      ],
+      "held": 12,
+      "pcgen": 12
+    },
+    "language": {
+      "excluded": {},
+      "files": [
+        "ceod_languages.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "ceod_spells.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "ceod_templates.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "ceod_abilities.lst"
+      ],
+      "held": 19,
+      "pcgen": 19
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 52,
+    "records_redacted": 16,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/cheliax_empire_of_devils",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 58,
+        "date": "2009-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 47,
+        "module": "cheliax_empire_of_devils"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 42,
+        "code": "CEOD"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 52
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 52
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 52
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 52,
+        "code": "CEOD"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 52
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 48
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 43,
+        "variant": "Ceod"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 43
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 43
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 43
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 2
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 2
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 60,
+        "variant": "Ceod"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 60,
+        "variant": "Ceod"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 60,
+        "variant": "Ceod"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 38,
+        "code": "CEOD"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 2,
+        "code": "CEOD"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 2,
+        "code": "CEOD"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 32,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Cheliax, Empire of Devils",
+        "lst_rel": "pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_spells.lst",
+        "spell_id": "cheliax_empire_of_devils",
+        "table_id": "cheliax_empire_of_devils/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 2,
+        "spell_id": "cheliax_empire_of_devils"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 2,
+        "spell_file": "ceod_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 2
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 2
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 2,
+        "code": "CEOD"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

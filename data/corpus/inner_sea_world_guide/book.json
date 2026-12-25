@@ -139,6 +139,11 @@
         "module": "inner_sea_world_guide"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 7
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 14,
@@ -203,6 +208,26 @@
       {
         "at": 11,
         "shape": 2
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 4,
+        "monster_name": "Inner Sea World Guide"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 5,
+        "code": "ISWG",
+        "label": "Inner Sea World Guide"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 4,
+        "const": "BOOK_ISWG",
+        "shape": 1
       }
     ],
     "rule_set_book_content_dump": [

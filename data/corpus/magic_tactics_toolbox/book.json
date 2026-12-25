@@ -1,0 +1,274 @@
+{
+  "campaign": "Magic Tactics Toolbox",
+  "generated_by": "scripts/book_lane.py",
+  "id": "magic_tactics_toolbox",
+  "kinds": {
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "magtt_abilities_class.lst",
+        "support/magtt_abilities_class_dh.lst",
+        "support/magtt_abilities_class_dtt.lst",
+        "support/magtt_abilities_class_oa.lst"
+      ],
+      "held": 103,
+      "pcgen": 103
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "magtt_equip_magic_items.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "magtt_feats.lst"
+      ],
+      "held": 45,
+      "pcgen": 45
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "magtt_spells.lst"
+      ],
+      "held": 37,
+      "pcgen": 37
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "magtt_templates.lst",
+        "support/magtt_templates_dtt.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 199,
+    "records_redacted": 16,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Dungeoneer's Handbook",
+      "path": "pathfinder/paizo/player_companion/dungeoneers_handbook",
+      "status": "held:dungeoneers_handbook"
+    },
+    {
+      "campaign": "Dirty Tactics Toolbox",
+      "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox",
+      "status": "lane:dirty_tactics_toolbox"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/magic_tactics_toolbox",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 127,
+        "date": "2016-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 83,
+        "module": "magic_tactics_toolbox"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 65,
+        "file": "magtt_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 91,
+        "code": "MagTT"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 101
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 101
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 101
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 101,
+        "code": "MagTT"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 101
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 97
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 79,
+        "variant": "MagicTacticsToolbox"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 79
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 79
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 79
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 38
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 38
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 96,
+        "variant": "MagicTacticsToolbox"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 96,
+        "variant": "MagicTacticsToolbox"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 96,
+        "variant": "MagicTacticsToolbox"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 74,
+        "code": "MagTT"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 38,
+        "code": "MagTT"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 38,
+        "code": "MagTT"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 68,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Magic Tactics Toolbox",
+        "lst_rel": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_spells.lst",
+        "spell_id": "magic_tactics_toolbox",
+        "table_id": "magic_tactics_toolbox/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 38,
+        "spell_id": "magic_tactics_toolbox"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 38,
+        "spell_file": "magtt_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 38
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 38
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 38,
+        "code": "MagTT"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

@@ -1,0 +1,89 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Hoaxer ~ Bad Deal",
+    "name": "Bad Deal",
+    "class": "Bard",
+    "description": "A hoaxer can use his performance to coax a bit of luck (good or bad) into a valuable-seeming object. As a standard action that provokes attacks of opportunity, the hoaxer can use 1 round of bardic performance to invest a single object in his possession with a hex he knows. This object must be light enough to hold in one hand, and cannot already have any magical properties. The object remains hexed as long as the hoaxer continues to spend 1 round of bardic performance each round as a swift action to maintain it, until the hoaxer drops the item, or until triggered. The hex triggers immediately upon being willingly accepted by another creature, targeting its new owner. A bad deal cannot be forced on a creature or slipped into its possession without its knowledge, but a hoaxer can lie or cheat to convince his mark to accept the object, or use spells like beguiling gift (APG). &nl; At 1st level, the hoaxer knows one witch hex from a select list. At 3rd level and every 3 bard levels thereafter, he can learn one additional hex. The save DC for a hoaxer’s hexes is %1. These hexes function identically to witch hexes, except they can only target single creatures, and the hoaxer can only use his hexes by investing them into objects. If the hoaxer learns hexes from any other source (such as the witch class), he cannot invoke them into an object. Beginning at 12th level, the hoaxer adds the certian major hexes to the list of hexes he can learn.|WitchHexDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hoaxer ~ Bad Deal"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Feature.HoaxerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexStat|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexAbilityLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "A hoaxer can use his performance to coax a bit of luck (good or bad) into a valuable-seeming object. As a standard action that provokes attacks of opportunity, the hoaxer can use 1 round of bardic performance to invest a single object in his possession with a hex he knows. This object must be light enough to hold in one hand, and cannot already have any magical properties. The object remains hexed as long as the hoaxer continues to spend 1 round of bardic performance each round as a swift action to maintain it, until the hoaxer drops the item, or until triggered. The hex triggers immediately upon being willingly accepted by another creature, targeting its new owner. A bad deal cannot be forced on a creature or slipped into its possession without its knowledge, but a hoaxer can lie or cheat to convince his mark to accept the object, or use spells like beguiling gift (APG). &nl; At 1st level, the hoaxer knows one witch hex from a select list. At 3rd level and every 3 bard levels thereafter, he can learn one additional hex. The save DC for a hoaxer’s hexes is %1. These hexes function identically to witch hexes, except they can only target single creatures, and the hoaxer can only use his hexes by investing them into objects. If the hoaxer learns hexes from any other source (such as the witch class), he cannot invoke them into an object. Beginning at 12th level, the hoaxer adds the certian major hexes to the list of hexes he can learn.|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Hoaxer Hex|1+(BardLVL>=3)+(BardLVL>=6)+(BardLVL>=9)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Major Hoaxer Hex|(BardLVL>=12)+(BardLVL>=15)+(BardLVL>=18)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexStat|CHA|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexAbilityLVL|BardLVL|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC|10+WitchHexStat+(WitchHexAbilityLVL/2)|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus (Witch Hex)"
+      },
+      {
+        "key": "SERVESAS",
+        "value": "ABILITY=Special Ability|Witch ~ Hex"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 57,
+    "record_key": "Hoaxer ~ Bad Deal"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

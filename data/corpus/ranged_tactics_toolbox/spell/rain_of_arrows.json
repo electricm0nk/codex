@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Rain of Arrows",
+    "school": "Conjuration",
+    "level": 8,
+    "description": "You conjure a cloud of magical arrows that rain down on any creatures and objects in the indicated area. You must have line of sight to the intended area. The arrows deal %1d6 points of piercing damage to each creature and object in a 15-foot radius centered on the targeted square or intersection. If the arrows used as a material component are all made of the same material (such as cold iron), the arrows created by the spell are also made of that material."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_spells.lst",
+    "sha256": "4316b7d77465e35f2a55fc617301544f0569b32f96d35452eff771240d2e4c0c",
+    "line": 16,
+    "record_key": "Rain of Arrows"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

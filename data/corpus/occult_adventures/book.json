@@ -133,6 +133,11 @@
         "module": "occult_adventures"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 8
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 4,
@@ -205,6 +210,26 @@
     "feat_gap_static": [
       {
         "at": 10,
+        "shape": 1
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 21,
+        "monster_name": "Occult Adventures"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 21,
+        "code": "OA",
+        "label": "Occult Adventures"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 21,
+        "const": "BOOK_OA",
         "shape": 1
       }
     ],

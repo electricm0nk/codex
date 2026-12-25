@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:33Z",
+  "data": {
+    "key": "Draconic Heritage ~ Metallic",
+    "name": "Metallic Heritage",
+    "description": "Choose acid, cold, electricity, or fire when you take this feat; the choice cannot be changed once made. As a swift action, you gain energy resistance 5 against your chosen element. This energy resistance lasts until the beginning of your next turn. You can use this ability %1 times per day.|3+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Draconic Heritage ~ Metallic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.DraconicHeritage"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose acid, cold, electricity, or fire when you take this feat; the choice cannot be changed once made. As a swift action, you gain energy resistance 5 against your chosen element. This energy resistance lasts until the beginning of your next turn. You can use this ability %1 times per day.|3+CHA"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Air|Earth|Fire|Water"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities.lst",
+    "sha256": "4f6faf5d16ae90a204e19f6b72710e2117e1f5a243598b6c2dd49be3f8594071",
+    "line": 37,
+    "record_key": "Draconic Heritage ~ Metallic"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

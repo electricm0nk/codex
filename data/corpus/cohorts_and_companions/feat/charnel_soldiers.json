@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Charnel Soldiers",
+    "category": "General",
+    "name": "Charnel Soldiers",
+    "description": "The mindless undead you command fight together like seasoned warriors. When you create undead, they gain one teamwork feat you know as a bonus feat, though they gain its benefits only when cooperating with you or with other undead that you have created. If you control undead with the Command Undead feat or a spell like command undead, they likewise gain one teamwork feat you know as a bonus feat as long as they remain under your control. Intelligent undead gain no benefit from this feat.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,TYPE=Teamwork",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Command Undead],[PRESPELL:1,Animate Dead,Control Undead,Create Undead,Create Greater Undead,Control Undead]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_feats.lst",
+    "sha256": "0a70e255e0294e262c62504b01d94f965b789837a46a11dffd6ce72584f0c9a1",
+    "line": 11,
+    "record_key": "Charnel Soldiers"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

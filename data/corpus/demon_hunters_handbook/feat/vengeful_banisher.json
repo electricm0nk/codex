@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Vengeful Banisher",
+    "category": "Story",
+    "name": "Vengeful Banisher",
+    "description": "[redacted PI]",
+    "prerequisites": [
+      "PRETEXT:Prerequisite: You witnessed at least one family member or a close friend being killed by demons or demonic cultists, or you have the Hated Foe or An Eye for an Eye background (see Ultimate Campaign)."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_feats.lst",
+    "sha256": "282b6828a48bdc8af4535a2dfe5510c6263ee2c061dc58a38dbbc2a610162141",
+    "line": 9,
+    "record_key": "Vengeful Banisher"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted"
+}

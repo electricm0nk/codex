@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Umbral Scion ~ Diminished Spellcasting",
+    "name": "Diminished Spellcasting",
+    "class": "Sorcerer",
+    "description": "An umbral scion can cast one fewer spell per day of each level than normal. If this reduces the number to 0, she can cast spells of that level only if her Charisma score grants her bonus spells of that level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Umbral Scion ~ Diminished Spellcasting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sorcerer Class Feature.Umbral Scion Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An umbral scion can cast one fewer spell per day of each level than normal. If this reduces the number to 0, she can cast spells of that level only if her Charisma score grants her bonus spells of that level."
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Sorcerer;LEVEL=ALL|-1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 194,
+    "record_key": "Umbral Scion ~ Diminished Spellcasting"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

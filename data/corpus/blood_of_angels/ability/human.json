@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:17Z",
+  "data": {
+    "key": "Revered Guidance Race ~ Human",
+    "name": "Human",
+    "description": "You were selected by your celestial ancestor to be a guide for humans, and serve as a beacon of hope in times of despair.  You gain a +4 racial bonus on Diplomacy checks made to influnce humans.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Revered Guidance Race ~ Human"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Revered Guidance (Human)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ReveredGuidanceRace"
+      },
+      {
+        "key": "DESC",
+        "value": "You were selected by your celestial ancestor to be a guide for humans, and serve as a beacon of hope in times of despair.  You gain a +4 racial bonus on Diplomacy checks made to influnce humans."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_abilities.lst",
+    "sha256": "afff69d81c3cc28e56cc123168c660c11b6ff88421e51e4c143308aa6a2c7f65",
+    "line": 65,
+    "record_key": "Revered Guidance Race ~ Human"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

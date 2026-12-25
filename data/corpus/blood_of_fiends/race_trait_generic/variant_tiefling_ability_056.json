@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:05Z",
+  "data": {
+    "key": "Variant Tiefling Ability 056",
+    "name": "Spit Acid",
+    "description": "Once per day, you can spit acid. This glob deals 1d4 points of acid damage and has a range increment of 5 feet.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Variant Tiefling Ability 056"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Variant Tiefling Ability 056"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Tiefling Racial Trait.Variant Tiefling Ability.SpecialAttack.Special Attack"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Tiefling ~ Variant Ability"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Tiefling_VariantAbility056_SpitAcid_Times|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you can spit acid. This glob deals 1d4 points of acid damage and has a range increment of 5 feet."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Tiefling_VariantAbility056_SpitAcid_Times|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Variant Tiefling Ability"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Tiefling_VariantAbility056_SpitAcid_Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(1d4 acid damage, %1/day)|Tiefling_VariantAbility056_SpitAcid_Times"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_race.lst",
+    "sha256": "e5f1c1a596559946aa9b3fbb9c50b2c9a9291262b75592848fd175f55d04d960",
+    "line": 245,
+    "record_key": "Variant Tiefling Ability 056"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

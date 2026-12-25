@@ -1,0 +1,234 @@
+{
+  "campaign": "Blood of Fiends",
+  "generated_by": "scripts/book_lane.py",
+  "id": "blood_of_fiends",
+  "kinds": {
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "bof_abilities_class.lst"
+      ],
+      "held": 33,
+      "pcgen": 33
+    },
+    "domain": {
+      "excluded": {},
+      "files": [
+        "bof_domains.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "bof_feats.lst"
+      ],
+      "held": 19,
+      "pcgen": 19
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "bof_abilities_race.lst"
+      ],
+      "held": 103,
+      "pcgen": 103
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "bof_spells.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "bof_templates.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "bof_abilities.lst"
+      ],
+      "held": 36,
+      "pcgen": 36
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 198,
+    "records_redacted": 1,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/blood_of_fiends",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 69,
+        "date": "2012-04"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 110,
+        "module": "blood_of_fiends"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 45,
+        "file": "bof_abilities_class.lst"
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 51,
+        "variant": "BloodOfFiends"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 51
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 51
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 51
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 65
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 65
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 69,
+        "variant": "BloodOfFiends"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 69,
+        "variant": "BloodOfFiends"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 69,
+        "variant": "BloodOfFiends"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 101,
+        "code": "BOF"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 65,
+        "code": "BOF"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 65,
+        "code": "BOF"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 95,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Blood of Fiends",
+        "lst_rel": "pathfinder/paizo/player_companion/blood_of_fiends/bof_spells.lst",
+        "spell_id": "blood_of_fiends",
+        "table_id": "blood_of_fiends/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 65,
+        "spell_id": "blood_of_fiends"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 65,
+        "spell_file": "bof_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 65
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 65
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 65,
+        "code": "BOF"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/blood_of_fiends\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/blood_of_fiends/*.pcc"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"var":"v7c45146daa24836e","label":"Deception Patron Familiar","declared_by":["familiar_folio:class_feature:patron_familiar_distracting"],"contributions":[{"rule_id":"familiar_folio:class_feature:patron_familiar_distracting","expr":{"Const":1},"when":"Always"}],"provenance":{}}

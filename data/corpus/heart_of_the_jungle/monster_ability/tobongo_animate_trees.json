@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:11Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Tobongo ~ Animate Trees",
+    "delivery": "SpellLike",
+    "description": "A tobongo can animate any trees within 180 feet at will, controlling up to two trees at a time. It takes 1 full round for a tree to uproot itself, after which it moves at a speed of 10 feet and fights as a standard treant (although it has only one slam attack and lacks the treant's animation and rockthrowing abilities). If the tobongo that animated it terminates the animation, moves out of range, or is incapacitated, the tree immediately takes root wherever it is and returns to its normal state.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "heart_of_the_jungle:monster_ability:tobongo_animate_trees",
+    "name": "Animate Trees",
+    "owners": [
+      "heart_of_the_jungle:monster:treant_tobongo"
+    ],
+    "rename": null,
+    "source_page": "p.61",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_abilities_race.lst",
+    "sha256": "a6c6a249b888d4daa37279c1beb048c9fff01c41063f75a0876191af2bdd05df",
+    "line": 21,
+    "record_key": "Tobongo ~ Animate Trees"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

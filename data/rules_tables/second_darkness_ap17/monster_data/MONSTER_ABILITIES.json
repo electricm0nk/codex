@@ -1,0 +1,401 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "second_darkness_ap17/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "second_darkness_ap17",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Banshee ~ Hear Heartbeat",
+      "name": "Hear Heartbeat",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Sense"
+      ],
+      "description": "A banshee can sense the beating hearts of living creatures with horrific ease.",
+      "description_variables": [],
+      "source_page": "p.80",
+      "owners": [
+        "Banshee"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 7,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Banshee ~ Unholy Fortitude",
+      "name": "Unholy Fortitude",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": null,
+      "description_variables": [],
+      "source_page": "p.80",
+      "owners": [
+        "Banshee"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 8,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Banshee ~ Wail",
+      "name": "Wail",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A banshee's wail is its most notorious and devastating attack, DC %1",
+      "description_variables": [
+        "10+(HD/2)+CHA"
+      ],
+      "source_page": "p.80",
+      "owners": [
+        "Banshee"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 9,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Banshee ~ Fear",
+      "name": "Fear",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "The touch of a banshee infuses the living with overwhelming waves of fear.",
+      "description_variables": [],
+      "source_page": "p.80",
+      "owners": [
+        "Banshee"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 10,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Banshee ~ Sunlight Powerlessness",
+      "name": "Sunlight Powerlessness",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Weakness"
+      ],
+      "description": "A banshee is powerless in natural sunlight (not merely a daylight spell) and flees from it",
+      "description_variables": [],
+      "source_page": "p.80",
+      "owners": [
+        "Banshee"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 11,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Lure",
+      "name": "Lure",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "A leucrotta can use its voice to create a powerful compulsion to approach it if the listener isn't aware of the danger, DC %1",
+      "description_variables": [
+        "10+(HD/2)+CHA"
+      ],
+      "source_page": "p.82",
+      "owners": [
+        "Leucrotta"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 15,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Powerful Bite",
+      "name": "Powerful Bite",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A leucrotta's bite is powerful indeed, capable of slicing through metal and cutting through bone with terrifying ease",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Leucrotta"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 16,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Voice Mimicry",
+      "name": "Voice Mimicry",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A leucrotta can perfectly imitate the voice of any creature it has heard talking",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Leucrotta"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 17,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Vulnerability To Darkness",
+      "name": "Vulnerability To Darkness",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Weakness"
+      ],
+      "description": null,
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Mandragora"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 21,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Blood Drain ~ Mandragora",
+      "name": "Blood Drain",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A mandragora drains blood, dealing 1 point of Strength damage, whenever it successfully bites a victim.",
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Mandragora"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 22,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Shriek ~ Mandragora",
+      "name": "Shriek",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Once per day as a standard action, a mandragora can give voice to an unsettling shriek that sounds not unlike the cry of a frightened baby.",
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Mandragora"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 23,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Alluring Scent",
+      "name": "Alluring Scent",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Aura"
+      ],
+      "description": "The Menotherian constantly exudes intoxicating pheromones that cause creatures in her vicinity to grow relaxed and react favorably toward her, DC %1",
+      "description_variables": [
+        "10+(HD/2)+CON",
+        "Base"
+      ],
+      "source_page": "p.86",
+      "owners": [
+        "Menotherian"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 27,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Implant Swarm",
+      "name": "Implant Swarm",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Once per day as a standard action, the Menotherian can use her stinger to implant a cluster of eggs in a target, DC %1",
+      "description_variables": [
+        "10+(HD/2)+CON",
+        "Base"
+      ],
+      "source_page": "p.86",
+      "owners": [
+        "Menotherian"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 28,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Mind Control",
+      "name": "Mind Control",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "The Menotherian can inject a concentrated form of its alluring scent directly into the brain of a helpless or willing humanoid creature.",
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Menotherian"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 29,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Alternate Form ~ Menotherian",
+      "name": "Alternate Form",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "The Menotherian can change into her elf-like form or back again at will as a move-equivalent action.",
+      "description_variables": [],
+      "source_page": "p.87",
+      "owners": [
+        "Menotherian"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 30,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Aura of Corruption",
+      "name": "Aura of Corruption",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [
+        "Aura"
+      ],
+      "description": "Treerazer exudes an aura of corruption to a radius of 120 feet, DC %1",
+      "description_variables": [
+        "10+(HD/2)+CON",
+        "Base"
+      ],
+      "source_page": "p.88",
+      "owners": [
+        "Treerazer"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 34,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Defoliation",
+      "name": "Defoliation",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "As a standard action once every 1d4 rounds, Treerazer can exude a pulse of defoliating energy in a 30-footradius spread, DC %1",
+      "description_variables": [
+        "10+(HD/2)+CON",
+        "Base"
+      ],
+      "source_page": "p.88",
+      "owners": [],
+      "source_file": "ap17_abilities_race",
+      "source_line": 35,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Unholy Aura",
+      "name": "Unholy Aura",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "Aura"
+      ],
+      "description": "DC 25",
+      "description_variables": [],
+      "source_page": "p.88",
+      "owners": [
+        "Treerazer"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 36,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Freedom of Movement ~ Treerazer",
+      "name": "Freedom of Movement",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [
+        "ModifyMovement"
+      ],
+      "description": "Treerazer constantly uses this ability, as the spell (CL 20th).",
+      "description_variables": [],
+      "source_page": "p.89",
+      "owners": [
+        "Treerazer"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 37,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Summon Demon ~ Treerazer",
+      "name": "Summon Demon",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Once per day, Treerazer can automatically summon 1 shemhazian or 1d6 hezrous.",
+      "description_variables": [],
+      "source_page": "p.89",
+      "owners": [
+        "Treerazer"
+      ],
+      "source_file": "ap17_abilities_race",
+      "source_line": 38,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

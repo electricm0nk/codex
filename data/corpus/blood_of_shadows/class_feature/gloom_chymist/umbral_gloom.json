@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Gloom Chymist ~ Umbral Gloom",
+    "name": "Umbral Gloom",
+    "class": "Alchemist",
+    "description": "Whenever a gloom chymist makes a gloom, he can have it increase or decrease the light level by one step within its splash radius, in addition to its other effects. This change lasts for a number of rounds equal to the gloom chymist's Intelligence modifier.|INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gloom Chymist ~ Umbral Gloom"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClass Feature.Gloom Chymist Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a gloom chymist makes a gloom, he can have it increase or decrease the light level by one step within its splash radius, in addition to its other effects. This change lasts for a number of rounds equal to the gloom chymist's Intelligence modifier.|INT"
+      },
+      {
+        "key": "DESC",
+        "value": "The gloom chymist can expend two uses of his daily glooms to increase or decrease light levels as per daylight or deeper darkness, respectively, using his alchemist level as the caster level.|PREVARGTEQ:AlchemistLVL,8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 28,
+    "record_key": "Gloom Chymist ~ Umbral Gloom"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

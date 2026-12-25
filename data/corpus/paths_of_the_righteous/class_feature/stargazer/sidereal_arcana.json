@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Stargazer ~ Sidereal Arcana",
+    "name": "Sidereal Arcana",
+    "class": "Stargazer",
+    "description": "As he studies the skies, the stargazer binds himself to constellations from the Cosmic Caravan, drawing on their unearthly power. At 2nd level and every 2 class levels thereafter, the stargazer gains one sidereal arcana of his choice from the list below.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Stargazer ~ Sidereal Arcana"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Stargazer Class Feature.SpecialQuality.Supernatural.SpellLike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "DESC",
+        "value": "As he studies the skies, the stargazer binds himself to constellations from the Cosmic Caravan, drawing on their unearthly power. At 2nd level and every 2 class levels thereafter, the stargazer gains one sidereal arcana of his choice from the list below."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Sidereal Arcana|StargazerLVL/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ui.lst",
+    "sha256": "ed99190703d917f7a40ac1092c74c4f04c4f6421069d6990ec77852dd0ba58e2",
+    "line": 15,
+    "record_key": "Stargazer ~ Sidereal Arcana"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

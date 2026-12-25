@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 3400.0,
+    "description": "Adds a +1 Will Resistance bonus.  Multiple stones stack up to +5 bonus.",
+    "key": "Ioun Stone (Amber Spindle - Cracked ~ Will)",
+    "name": "Ioun Stone (Amber Spindle - Cracked ~ Will)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ioun Stone, [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Ioun.Cracked"
+      },
+      {
+        "key": "COST",
+        "value": "3400"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AmberStoneStack|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ioun Stone / Amber Spindle - Cracked ~ Will"
+      },
+      {
+        "key": "SPROP",
+        "value": "Adds a +1 Will Resistance bonus.  Multiple stones stack up to +5 bonus."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_equip_magic_items.lst",
+    "record_key": "Ioun Stone (Amber Spindle - Cracked ~ Will)",
+    "sha256": "f0303bb12970bb5db8b27a2a4822884aa7aef1507c1271d95b949d6332e641fb"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

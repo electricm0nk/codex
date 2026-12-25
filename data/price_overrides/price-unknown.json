@@ -5043,5 +5043,696 @@
       "converter",
       "d20pfsrd:https://www.d20pfsrd.com/?s=gray+render+hide"
     ]
+  },
+  {
+    "key": "Gloom",
+    "reason": "the PCGen row (blood_of_shadows/bos_equip_arms_armor.lst:22) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=gloom"
+    ]
+  },
+  {
+    "key": "Poison (Spider Vine Posion)",
+    "reason": "the PCGen row (heart_of_the_jungle/hotj_equip_general.lst:6) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=poison+%28spider+vine+posion%29"
+    ]
+  },
+  {
+    "key": "Closing Offer",
+    "reason": "the PCGen row (agents_of_evil/aoe_equip_arms_armor.lst:3) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/closing-offer/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=closing+offer"
+    ]
+  },
+  {
+    "key": "Fiend's Relief",
+    "reason": "the PCGen row (agents_of_evil/aoe_equip_arms_armor.lst:4) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/fiend-s-relief/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=fiend%27s+relief"
+    ]
+  },
+  {
+    "key": "Grave Marker Arrow",
+    "reason": "the PCGen row (agents_of_evil/aoe_equip_arms_armor.lst:5) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/grave-marker-arrow/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=grave+marker+arrow"
+    ]
+  },
+  {
+    "key": "Snakebite",
+    "reason": "the PCGen row (agents_of_evil/aoe_equip_arms_armor.lst:6) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/eroeme-intelligent-monstrous-humanoid-bane-greatsword/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=snakebite"
+    ]
+  },
+  {
+    "key": "Withershot",
+    "reason": "the PCGen row (agents_of_evil/aoe_equip_arms_armor.lst:7) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/withershot/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=withershot"
+    ]
+  },
+  {
+    "key": "Legion Armor",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:7) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/legion-armor/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=legion+armor"
+    ]
+  },
+  {
+    "key": "Trained Barding",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:8) carries no COST token and prices the item only through eqmods (an Enhancement Cost) that the Market does not sum; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/trained-barding/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=trained+barding"
+    ]
+  },
+  {
+    "key": "Elemental Bulwark (Acid)",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:9) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=elemental+bulwark+%28acid%29"
+    ]
+  },
+  {
+    "key": "Elemental Bulwark (Cold)",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:10) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=elemental+bulwark+%28cold%29"
+    ]
+  },
+  {
+    "key": "Elemental Bulwark (Electricity)",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:11) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=elemental+bulwark+%28electricity%29"
+    ]
+  },
+  {
+    "key": "Elemental Bulwark (Fire)",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:12) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=elemental+bulwark+%28fire%29"
+    ]
+  },
+  {
+    "key": "Raiment of the Shining Crusade",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:13) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/raiment-of-the-shining-crusade/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=raiment+of+the+shining+crusade"
+    ]
+  },
+  {
+    "key": "Arachnid Harness",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:14) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/arachnid-harness/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=arachnid+harness"
+    ]
+  },
+  {
+    "key": "Armor of the Pure Legion",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:15) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/armor-of-the-pure-legion/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=armor+of+the+pure+legion"
+    ]
+  },
+  {
+    "key": "Shifting Jerkin",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:16) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/shifting-jerkin/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=shifting+jerkin"
+    ]
+  },
+  {
+    "key": "Stone-Eater Armor",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:17) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/stone-eater-armor/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=stone-eater+armor"
+    ]
+  },
+  {
+    "key": "Gunner's Buckler",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:36) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=gunner%27s+buckler"
+    ]
+  },
+  {
+    "key": "Challenging Shield",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:37) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-shields/challenging-shield/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=challenging+shield"
+    ]
+  },
+  {
+    "key": "Lens of the Dark Tapestry",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:38) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=lens+of+the+dark+tapestry"
+    ]
+  },
+  {
+    "key": "Phalanx Shield",
+    "reason": "the PCGen row (armor_masters_handbook/amh_equip_arms_armor.lst:39) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-shields/phalanx-shield/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=phalanx+shield"
+    ]
+  },
+  {
+    "key": "Storval's Fang",
+    "reason": "the PCGen row (disciples_doctrine/dd_equip_general.lst:30) carries no COST token and prices the item only through eqmods (an Enhancement Cost) that the Market does not sum; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=storval%27s+fang"
+    ]
+  },
+  {
+    "key": "Icon of Order",
+    "reason": "the PCGen row (divine_anthology/da_equip_arms_armor.lst:5) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-shields/icon-of-order/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=icon+of+order"
+    ]
+  },
+  {
+    "key": "Chomper",
+    "reason": "the PCGen row (rival_guide/rg_equip_magic.lst:20) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=chomper"
+    ]
+  },
+  {
+    "key": "Seraphic Pistol",
+    "reason": "the PCGen row (champions_of_purity/cop_equip.lst:9) carries no COST token; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/seraphic-pistol/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=seraphic+pistol"
+    ]
+  },
+  {
+    "key": "Drug (Euphoric Healing)",
+    "reason": "the PCGen row (champions_of_corruption/coc_equip_general.lst:16) states COST:0; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=drug+%28euphoric+healing%29"
+    ]
+  },
+  {
+    "key": "Blade of the Willing Martyr",
+    "reason": "the PCGen row (seekers_of_secrets/sos_equip_arms_armor.lst:7) states COST:0 and prices the item only through eqmods (an Enhancement Cost) that the Market does not sum; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=blade+of+the+willing+martyr"
+    ]
+  },
+  {
+    "key": "Feast of Rats",
+    "reason": "the PCGen row (blood_of_shadows/bos_equip_arms_armor.lst:19) states COST:0 and prices the item only through eqmods (an Enhancement Cost) that the Market does not sum; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/shadowcraft-weapon/divine-shadowcraft-weapons/feast-of-rats/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=feast+of+rats"
+    ]
+  },
+  {
+    "key": "Torment of the Midnight Lord",
+    "reason": "the PCGen row (blood_of_shadows/bos_equip_arms_armor.lst:20) states COST:0 and prices the item only through eqmods (an Enhancement Cost) that the Market does not sum; the d20pfsrd site search names a page (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/shadowcraft-weapon/divine-shadowcraft-weapons/torment-of-the-midnight-lord/); its price is not carried into d20pfsrd-prices.json by this join",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=torment+of+the+midnight+lord"
+    ]
+  },
+  {
+    "key": "Stake of the Righteous",
+    "reason": "the PCGen row (blood_of_the_night/botn_equip_general.lst:18) states COST:0 and prices the item only through eqmods (an Enhancement Cost) that the Market does not sum; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=stake+of+the+righteous"
+    ]
+  },
+  {
+    "key": "Frying Pan",
+    "reason": "the PCGen row (ap55/ap55_equip_arms_armor.lst:16) is a .COPY= of Club (Base), whose COST is 0 (an improvised or everyday object used as a weapon); the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=frying+pan"
+    ]
+  },
+  {
+    "key": "Lavender's Luxuriant Liniment",
+    "reason": "the PCGen row (ap8/ap8_equip_general.lst:7) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=lavender%27s+luxuriant+liniment"
+    ]
+  },
+  {
+    "key": "Runeslave Cauldron",
+    "reason": "the PCGen row (rise_of_the_runelords_ae/rotr_equip.lst:28) carries no COST token; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/runeslave-cauldron/) names it an artifact and states no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=runeslave+cauldron",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/runeslave-cauldron/"
+    ]
+  },
+  {
+    "key": "Runewell (Minor)",
+    "reason": "the PCGen row (rise_of_the_runelords_ae/rotr_equip.lst:29) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=runewell+%28minor%29"
+    ]
+  },
+  {
+    "key": "Runewell Amulet",
+    "reason": "the PCGen row (rise_of_the_runelords_ae/rotr_equip.lst:30) carries no COST token; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/runewell-amulet-minor-artifact/) names it an artifact and states no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=runewell+amulet",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/runewell-amulet-minor-artifact/"
+    ]
+  },
+  {
+    "key": "Runewell of Greed",
+    "reason": "the PCGen row (rise_of_the_runelords_ae/rotr_equip.lst:31) carries no COST token; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/runewell-of-greed/) names it an artifact and states no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=runewell+of+greed",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/runewell-of-greed/"
+    ]
+  },
+  {
+    "key": "Radiance",
+    "reason": "the PCGen row (ap73/ap73_equip.lst:7) carries no COST token (a .COPY= of Longsword (Base)) and prices the item only through eqmods (cold iron, +1, Legendary Item) that the converter does not sum (an ITEMCOST prerequisite it does not evaluate); the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=radiance"
+    ]
+  },
+  {
+    "key": "Hat (Pirate)",
+    "reason": "the PCGen row (pirates_of_the_inner_sea/potis_equip_general.lst:37) carries no COST token; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=hat+%28pirate%29"
+    ]
+  },
+  {
+    "key": "Daring Doomsayer's Placard",
+    "reason": "the PCGen row (varisia_birthplace_of_legends/vbol_equip_arms_armor.lst:32) is a .COPY= of Club (Base), whose COST is 0 (an improvised or everyday object used as a weapon); the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=daring+doomsayer%27s+placard"
+    ]
+  },
+  {
+    "key": "Anathema Archive",
+    "reason": "an artifact (PCGen rise_of_the_runelords_ae/rotr_equip.lst:7: TYPE Major Artifact.Artifact.Magic, no COST); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/anathema-archive/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=anathema+archive",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/anathema-archive/"
+    ]
+  },
+  {
+    "key": "Anima Focus",
+    "reason": "an artifact (PCGen rise_of_the_runelords_ae/rotr_equip.lst:8: TYPE Major Artifact.Artifact.Magic, no COST); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/anima-focus/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=anima+focus",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/anima-focus/"
+    ]
+  },
+  {
+    "key": "Chellen (Sword of Greed)",
+    "reason": "an artifact (PCGen rise_of_the_runelords_ae/rotr_equip.lst:11: TYPE Major Artifact.Artifact.Magic, no COST); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=chellen+%28sword+of+greed%29"
+    ]
+  },
+  {
+    "key": "Revelation Quill",
+    "reason": "an artifact (PCGen rise_of_the_runelords_ae/rotr_equip.lst:24: TYPE Minor Artifact.Magic, no COST); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/revelation-quill/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=revelation+quill",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/revelation-quill/"
+    ]
+  },
+  {
+    "key": "Soul Lens",
+    "reason": "an artifact (PCGen rise_of_the_runelords_ae/rotr_equip.lst:38: TYPE Magic.Minor Artifact, no COST); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=soul+lens"
+    ]
+  },
+  {
+    "key": "Bracers of the Immortal Hunt",
+    "reason": "an artifact (PCGen mythic_origins/mo_equipment.lst:22: TYPE Artifact.Major.Wrist.Bracer, no COST); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=bracers+of+the+immortal+hunt"
+    ]
+  },
+  {
+    "key": "Madu (Shield Bash)",
+    "reason": "the weapon-mode twin of the madu (PCGen players_guide/lofpg_equip_general.lst:8: COST:0); its price is on the shield rows, Madu (Leather) and Madu (Steel)",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=madu+%28shield+bash%29",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/weapons/weapon-descriptions/madu/"
+    ]
+  },
+  {
+    "key": "Sling (Stiched)",
+    "reason": "d20pfsrd lists it at '—' (no cost) (https://www.d20pfsrd.com/equipment/weapons/weapon-descriptions/stitched-sling/); the PCGen row (halflings_of_golarion/haog_equip_arms_armor.lst:10) states COST:0; a price of 0 is not a positive price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=sling+%28stiched%29",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/weapons/weapon-descriptions/stitched-sling/"
+    ]
+  },
+  {
+    "key": "Shieldbash (Buckler)",
+    "reason": "an attack form or class feature, not a purchasable item (PCGen inner_sea_primer/isp_equip_arms_and_armor.lst:10: COST:0, the buckler bash of a class ability); d20pfsrd states no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=shieldbash+%28buckler%29"
+    ]
+  },
+  {
+    "key": "Throwing Arrow Cord",
+    "reason": "d20pfsrd lists it at '—' (no cost) (https://www.d20pfsrd.com/equipment/weapons/weapon-descriptions/throwing-arrow-cord/); the PCGen row (ranged_tactics_toolbox/rtt_equip_arms_armor.lst:25) states COST:0; a price of 0 is not a positive price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=throwing+arrow+cord",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/weapons/weapon-descriptions/throwing-arrow-cord/"
+    ]
+  },
+  {
+    "key": "Klar (as a Weapon)",
+    "reason": "the weapon-mode twin of the klar (PCGen varisia_birthplace_of_legends/vbol_equip_arms_armor.lst:17: COST:0); its price is on the shield row, Klar (as a Shield), 12 gp",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=klar+%28as+a+weapon%29",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/weapons/weapon-descriptions/klar/"
+    ]
+  },
+  {
+    "key": "Boot",
+    "reason": "the PCGen row (varisia_birthplace_of_legends/vbol_equip_arms_armor.lst:23) states COST:0; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=boot"
+    ]
+  },
+  {
+    "key": "Mug",
+    "reason": "the PCGen row (varisia_birthplace_of_legends/vbol_equip_arms_armor.lst:26) is a .COPY= of Boot, whose COST is 0 (an improvised or everyday object used as a weapon); the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=mug"
+    ]
+  },
+  {
+    "key": "Rolling Pin",
+    "reason": "the PCGen row (varisia_birthplace_of_legends/vbol_equip_arms_armor.lst:27) is a .COPY= of Boot, whose COST is 0 (an improvised or everyday object used as a weapon); the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=rolling+pin"
+    ]
+  },
+  {
+    "key": "Stool",
+    "reason": "the PCGen row (varisia_birthplace_of_legends/vbol_equip_arms_armor.lst:29) is a .COPY= of Boot, whose COST is 0 (an improvised or everyday object used as a weapon); the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=stool"
+    ]
+  },
+  {
+    "key": "Sacred Keepsake",
+    "reason": "the PCGen row (halflings_of_golarion/haog_equip_general.lst:16) states COST:0; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=sacred+keepsake"
+    ]
+  },
+  {
+    "key": "Fixed Dice",
+    "reason": "the PCGen row (varisia_birthplace_of_legends/vbol_equip_general.lst:21) states COST:0; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=fixed+dice"
+    ]
+  },
+  {
+    "key": "Gem of Dreams",
+    "reason": "an artifact (PCGen dungeons_of_golarion/dung_equip_magic_items.lst:3: TYPE Artifact.Major, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/gem-of-dreams/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=gem+of+dreams",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/gem-of-dreams/"
+    ]
+  },
+  {
+    "key": "Bone House",
+    "reason": "an artifact (PCGen ap10/ap10_equip_magic_items.lst:19: TYPE Magic.Artifact, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/bonehouse/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=bone+house",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/bonehouse/"
+    ]
+  },
+  {
+    "key": "Serithtial",
+    "reason": "an artifact (PCGen ap11/ap11_equip_arms_armor.lst:7: TYPE Weapon.Resizable.Artifact.Martial.Exotic.Melee.Slashing.Sword.Masterwork.Enhancement.Magic, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=serithtial"
+    ]
+  },
+  {
+    "key": "Armor of Skulls",
+    "reason": "an artifact (PCGen ap12/ap12_equip_arms_armor.lst:6: TYPE Artifact.Armor.Medium.Suit, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/armor-of-skulls-major-artifact/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=armor+of+skulls",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/armor-of-skulls-major-artifact/"
+    ]
+  },
+  {
+    "key": "Bound Blade",
+    "reason": "an artifact (PCGen ap12/ap12_equip_arms_armor.lst:7: TYPE Artifact.Weapon.Resizable.Melee.Martial.Exotic.Standard.Slashing.Sword.Masterwork.Enhancement.Magic.Plus3.Adamantine, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/bound-blade-major-artifact/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=bound+blade",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/bound-blade-major-artifact/"
+    ]
+  },
+  {
+    "key": "Staff of the Slain",
+    "reason": "an artifact (PCGen ap12/ap12_equip_arms_armor.lst:8: TYPE Artifact.Weapon.Resizable.Melee.TwoHanded.Simple.Double.Standard.Bludgeoning.Quarterstaff.Masterwork.Enhancement.Magic.Plus5, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/staff-of-the-slain-major-artifact/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=staff+of+the+slain",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/staff-of-the-slain-major-artifact/"
+    ]
+  },
+  {
+    "key": "Crown of Fangs",
+    "reason": "an artifact (PCGen ap12/ap12_equip_magic_items.lst:6: TYPE Artifact.Headgear, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/crown-of-fangs-major-artifact/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=crown+of+fangs",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/crown-of-fangs-major-artifact/"
+    ]
+  },
+  {
+    "key": "Howling Horn",
+    "reason": "an artifact (PCGen ap12/ap12_equip_magic_items.lst:7: TYPE Artifact, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/howling-horn-major-artifact/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=howling+horn",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/howling-horn-major-artifact/"
+    ]
+  },
+  {
+    "key": "Shredskin",
+    "reason": "an artifact (PCGen ap12/ap12_equip_magic_items.lst:8: TYPE Artifact.Clothing, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shredskin-major-artifact/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=shredskin",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shredskin-major-artifact/"
+    ]
+  },
+  {
+    "key": "Throne of Nalt",
+    "reason": "an artifact (PCGen ap12/ap12_equip_magic_items.lst:9: TYPE Artifact, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=throne+of+nalt"
+    ]
+  },
+  {
+    "key": "Maleficus Spike",
+    "reason": "an artifact (PCGen ap17/ap17_equip_magic_items.lst:7: TYPE Artifact, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/maleficus-spike/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=maleficus+spike",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/maleficus-spike/"
+    ]
+  },
+  {
+    "key": "The Enthroned King",
+    "reason": "an artifact (PCGen ap118/ap118_equip.lst:16: TYPE Artifact.Minor.Intelligent, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/the-enthroned-king-minor-artifact/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=the+enthroned+king",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/the-enthroned-king-minor-artifact/"
+    ]
+  },
+  {
+    "key": "Shard of Envy",
+    "reason": "an artifact (PCGen ap61/ap61_equip.lst:24: TYPE Artifact.Major.Container, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shard-of-envy-major-artifact/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=shard+of+envy",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shard-of-envy-major-artifact/"
+    ]
+  },
+  {
+    "key": "Shard of Gluttony",
+    "reason": "an artifact (PCGen ap61/ap61_equip.lst:25: TYPE Artifact.Major.Container, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shard-of-gluttony-major-artifact/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=shard+of+gluttony",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shard-of-gluttony-major-artifact/"
+    ]
+  },
+  {
+    "key": "Shard of Greed",
+    "reason": "an artifact (PCGen ap61/ap61_equip.lst:26: TYPE Artifact.Major.Container, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shard-of-greed-major-artifact/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=shard+of+greed",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shard-of-greed-major-artifact/"
+    ]
+  },
+  {
+    "key": "Shard of Lust",
+    "reason": "an artifact (PCGen ap61/ap61_equip.lst:27: TYPE Artifact.Major.Container, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shard-of-lust-major-artifact/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=shard+of+lust",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shard-of-lust-major-artifact/"
+    ]
+  },
+  {
+    "key": "Shard of Pride",
+    "reason": "an artifact (PCGen ap61/ap61_equip.lst:28: TYPE Artifact.Major.Container, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shard-of-pride-major-artifact/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=shard+of+pride",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shard-of-pride-major-artifact/"
+    ]
+  },
+  {
+    "key": "Shard of Sloth",
+    "reason": "an artifact (PCGen ap61/ap61_equip.lst:29: TYPE Artifact.Major.Container, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shard-of-sloth-major-artifact/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=shard+of+sloth",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shard-of-sloth-major-artifact/"
+    ]
+  },
+  {
+    "key": "Shard of Wrath",
+    "reason": "an artifact (PCGen ap61/ap61_equip.lst:30: TYPE Artifact.Major.Container, COST:0); artifacts carry no price; d20pfsrd's page (https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shard-of-wrath-major-artifact/) states none",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=shard+of+wrath",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/shard-of-wrath-major-artifact/"
+    ]
+  },
+  {
+    "key": "Terendelev's Scale (Cloudwalking)",
+    "reason": "an artifact (PCGen ap73/ap73_equip.lst:12, a .COPY= of Terendelev's Scale (ap73/ap73_equip.lst:11): TYPE Magic.Wondrous.Minor.Artifact, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=terendelev%27s+scale+%28cloudwalking%29"
+    ]
+  },
+  {
+    "key": "Terendelev's Scale (Disguise)",
+    "reason": "an artifact (PCGen ap73/ap73_equip.lst:13, a .COPY= of Terendelev's Scale (ap73/ap73_equip.lst:11): TYPE Magic.Wondrous.Minor.Artifact, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=terendelev%27s+scale+%28disguise%29"
+    ]
+  },
+  {
+    "key": "Terendelev's Scale (Resistance)",
+    "reason": "an artifact (PCGen ap73/ap73_equip.lst:14, a .COPY= of Terendelev's Scale (ap73/ap73_equip.lst:11): TYPE Magic.Wondrous.Minor.Artifact, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=terendelev%27s+scale+%28resistance%29"
+    ]
+  },
+  {
+    "key": "Terendelev's Scale (Sacred Weaponry)",
+    "reason": "an artifact (PCGen ap73/ap73_equip.lst:15, a .COPY= of Terendelev's Scale (ap73/ap73_equip.lst:11): TYPE Magic.Wondrous.Minor.Artifact, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=terendelev%27s+scale+%28sacred+weaponry%29"
+    ]
+  },
+  {
+    "key": "Wardstone Shard",
+    "reason": "an artifact (PCGen ap73/ap73_equip.lst:17: TYPE Magic.Wondrous.Minor.Artifact, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=wardstone+shard"
+    ]
+  },
+  {
+    "key": "Tome of Heretical Revelation",
+    "reason": "the PCGen row (faiths_and_philosophies/fap_equip_general.lst:22) states COST:0; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=tome+of+heretical+revelation"
+    ]
+  },
+  {
+    "key": "Warden's Cudgel",
+    "reason": "the PCGen row (faiths_and_philosophies/fap_equip_general.lst:26) states COST:0 and prices the item only through eqmods (an Enhancement Cost, +1, greenwood) that the converter does not sum (an ITEMCOST prerequisite it does not evaluate); the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=warden%27s+cudgel"
+    ]
   }
 ]

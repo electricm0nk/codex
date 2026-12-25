@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Busker Stunt ~ Fascinate",
+    "name": "Fascinate",
+    "class": "Busker Stunt",
+    "description": "A busker can use this stunt to cause up to %1 creatures to become fascinated with him. Each creature to be fascinated must be within 90 feet, able to see and hear the busker, and capable of paying attention to him. The busker must also be able to see the creatures affected. The distraction of a nearby combat or other dangers prevents this ability from working. Each creature within range receives a Will save (DC %2) to negate the effect. If a creature's saving throw succeeds, the busker cannot attempt to fascinate that creature again for 24 hours. If its saving throw fails, the creature sits quietly and observes the busker's performance for as long as he continues to maintain it. While fascinated, a target takes a -4 penalty on all skill checks made as reactions, such as Perception checks. Any potential threat to the target allows the target to make a new saving throw against the effect. Any obvious threat, such as someone drawing a weapon, casting a spell, or aiming a weapon at the target, automatically breaks the effect. Fascinate is an enchantment (compulsion), mind-affecting ability. Fascinate relies on audible and visual components in order to function.|FascinateCreatures|FascinateDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Busker Stunt ~ Fascinate"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "BardClassFeatures.SpecialAttack.Supernatural.BardicPerformance.Bardic Performance"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FascinateCreatures|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FascinateDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A busker can use this stunt to cause up to %1 creatures to become fascinated with him. Each creature to be fascinated must be within 90 feet, able to see and hear the busker, and capable of paying attention to him. The busker must also be able to see the creatures affected. The distraction of a nearby combat or other dangers prevents this ability from working. Each creature within range receives a Will save (DC %2) to negate the effect. If a creature's saving throw succeeds, the busker cannot attempt to fascinate that creature again for 24 hours. If its saving throw fails, the creature sits quietly and observes the busker's performance for as long as he continues to maintain it. While fascinated, a target takes a -4 penalty on all skill checks made as reactions, such as Perception checks. Any potential threat to the target allows the target to make a new saving throw against the effect. Any obvious threat, such as someone drawing a weapon, casting a spell, or aiming a weapon at the target, automatically breaks the effect. Fascinate is an enchantment (compulsion), mind-affecting ability. Fascinate relies on audible and visual components in order to function.|FascinateCreatures|FascinateDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FascinateCreatures|(BardicPerformanceLVL+2)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FascinateDC|10+(BardicPerformanceLVL/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Busker Stunts"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 19,
+    "record_key": "Busker Stunt ~ Fascinate"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

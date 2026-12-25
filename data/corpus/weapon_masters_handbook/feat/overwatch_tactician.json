@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Chernasardo Warden"
+    ],
+    "key": "Overwatch Tactician",
+    "category": "Combat",
+    "name": "Overwatch Tactician",
+    "description": "You quickly prepare to react to your enemies' actions. While using Overwatch Style, you can ready two ranged attacks as a standard action, rather than a fullround action.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Overwatch Style,Precise Shot,Rapid Shot",
+      "PREABILITY:1,CATEGORY=FEAT,Weapon Focus",
+      "PRETEXT:Prerequisites: Overwatch Style, Precise Shot, Rapid Shot, Weapon Focus with the chosen weapon."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 35,
+    "record_key": "Overwatch Tactician"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

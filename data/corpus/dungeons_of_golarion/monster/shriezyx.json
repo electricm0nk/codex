@@ -1,0 +1,87 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T05:02:50Z",
+  "data": {
+    "ability_keys": [
+      "dungeons_of_pi:monster_ability:shriezyx_fear_of_fire",
+      "dungeons_of_pi:monster_ability:shriezyx_poison",
+      "dungeons_of_pi:monster_ability:shriezyx_slowing_toxin"
+    ],
+    "challenge_rating": "4",
+    "corpus_key": "Shriezyx",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "dungeons_of_pi:monster:shriezyx",
+    "monster_class": "Aberration:7",
+    "name": "Shriezyx",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d6",
+        "name": "Bite"
+      },
+      {
+        "damage_dice": "0",
+        "name": "Web"
+      },
+      {
+        "damage_dice": null,
+        "name": "Claw"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Aberration",
+    "size": "M",
+    "source_page": "p.31",
+    "speeds": [
+      {
+        "feet": 30,
+        "mode": "Walk"
+      },
+      {
+        "feet": 30,
+        "mode": "Climb"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 2
+      },
+      {
+        "ability": "DEX",
+        "amount": 6
+      },
+      {
+        "ability": "CON",
+        "amount": 2
+      },
+      {
+        "ability": "INT",
+        "amount": -8
+      },
+      {
+        "ability": "WIS",
+        "amount": 2
+      },
+      {
+        "ability": "CHA",
+        "amount": -8
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_races.lst",
+    "sha256": "75e0d6a5c049daf974aa6ab599c009e9e5385a4aead15a5d9b2f3e3ae2d2f20d",
+    "line": 3,
+    "record_key": "Shriezyx"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

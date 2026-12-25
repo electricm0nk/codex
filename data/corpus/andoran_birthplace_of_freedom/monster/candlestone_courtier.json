@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:52:51Z",
+  "data": {
+    "ability_keys": [
+      "pi_birthplace_of_freedom:monster_ability:candlestone_courtier_fey_bargain",
+      "pi_birthplace_of_freedom:monster_ability:candlestone_courtier_spellthrust",
+      "pi_birthplace_of_freedom:monster_ability:misdirection_constant"
+    ],
+    "challenge_rating": "12",
+    "corpus_key": "Candlestone Courtier",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": true,
+    "key": "pi_birthplace_of_freedom:monster:candlestone_courtier",
+    "monster_class": "Fey:19",
+    "name": "Candlestone Courtier",
+    "natural_attacks": [],
+    "race_subtype": null,
+    "race_type": "Fey",
+    "size": "M",
+    "source_page": "p.52",
+    "speeds": [
+      {
+        "feet": 30,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 6
+      },
+      {
+        "ability": "DEX",
+        "amount": 18
+      },
+      {
+        "ability": "CON",
+        "amount": 10
+      },
+      {
+        "ability": "INT",
+        "amount": 6
+      },
+      {
+        "ability": "WIS",
+        "amount": 6
+      },
+      {
+        "ability": "CHA",
+        "amount": 12
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_races.lst",
+    "sha256": "d698ea0ef914406c0d658d1539ab73050b1264e4099197f2e022706c132a976d",
+    "line": 8,
+    "record_key": "Candlestone Courtier"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

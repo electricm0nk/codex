@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Snowball",
+    "school": "Conjuration",
+    "level": 1,
+    "description": "Ranged touch attack deals (min(CASTERLEVEL,5))d6 of cold damage and target is staggered for 1 round."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_spells.lst",
+    "sha256": "2aaab40135c42935adfa19612846998994557afdec7a6797d4fe17cb10e5e302",
+    "line": 10,
+    "record_key": "Snowball"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

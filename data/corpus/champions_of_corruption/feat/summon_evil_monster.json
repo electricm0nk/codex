@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Summon Evil Monster",
+    "category": "General",
+    "name": "Summon Evil Monster",
+    "description": "You can summon the aid of creatures driven their very nature to destroy goodness. When casting a summon monster spell, you gain access to a list of powerful, evil creatures you can summon.",
+    "prerequisites": [
+      "PREALIGN:LE,NE,CE",
+      "PRETEXT:Evil alignment."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_feats.lst",
+    "sha256": "8c192ddaa64e9a89fafcba66210d233a1ab0a29f5fa9bb24881b636843588e2b",
+    "line": 28,
+    "record_key": "Summon Evil Monster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

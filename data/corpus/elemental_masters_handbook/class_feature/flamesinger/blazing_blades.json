@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Flamesinger ~ Blazing Blades",
+    "name": "Blazing Blades",
+    "class": "Bard",
+    "description": "The flamesinger's song causes allies' weapons to burst into flames. To be affected, an ally must be able to hear the bard perform and be within 30 feet. An affected creature's successful attacks with manufactured or natural weapons deal %1d4 additional points of fire damage. These flames do not harm the weapon or its wielder. This damage stacks with other sources of fire damage, such as the flaming special weapon ability. This is a fire effect that relies on audible components.|min(4,(1+(BardLVL+1)/6))",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Flamesinger ~ Blazing Blades"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Features.FlamesingerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The flamesinger's song causes allies' weapons to burst into flames. To be affected, an ally must be able to hear the bard perform and be within 30 feet. An affected creature's successful attacks with manufactured or natural weapons deal %1d4 additional points of fire damage. These flames do not harm the weapon or its wielder. This damage stacks with other sources of fire damage, such as the flaming special weapon ability. This is a fire effect that relies on audible components.|min(4,(1+(BardLVL+1)/6))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Bardic Performance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 31,
+    "record_key": "Flamesinger ~ Blazing Blades"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Shatter Resolve",
+    "category": "General",
+    "name": "Shatter Resolve",
+    "description": "Damaging a foe with negative energy causes despair.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Channel Negative Energy",
+      "PREDEITY:[redacted PI]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_corruption/foc_feats.lst",
+    "sha256": "2262345ba38f8b3e8285916fcc7f77c1b9334c18018393a4eb2a98c5a330f5aa",
+    "line": 17,
+    "record_key": "Shatter Resolve"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

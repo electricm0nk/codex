@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Drunken Rager ~ Improved Staggering Evasion",
+    "name": "Improved Staggering Evasion",
+    "class": "Barbarian",
+    "description": "As long as she has at least 2 drunken rage points, a drunken rager gains improved evasion, as the rogue advanced talent of the same name.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drunken Rager ~ Improved Staggering Evasion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BarbarianClassFeatures.SpecialQuality.Extraordinary.ArchetypeAbility.BarbarianImprovedUncannyDodge"
+      },
+      {
+        "key": "DESC",
+        "value": "As long as she has at least 2 drunken rage points, a drunken rager gains improved evasion, as the rogue advanced talent of the same name."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_abilities_class.lst",
+    "sha256": "2d8c5d7c2ae919a1697aa50f8db6fcf81506b9e54c27d9c81aab1e6e7a55aff2",
+    "line": 15,
+    "record_key": "Drunken Rager ~ Improved Staggering Evasion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

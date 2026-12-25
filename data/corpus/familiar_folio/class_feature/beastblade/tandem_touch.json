@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Beastblade ~ Tandem Touch",
+    "name": "Tandem Touch",
+    "class": "Magus",
+    "description": "While the beastblade's familiar is holding the charge for a touch spell, the beastblade can cast another spell without discharging the familiar's held charge.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Beastblade ~ Tandem Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magus Class Features.BeastbladeClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "While the beastblade's familiar is holding the charge for a touch spell, the beastblade can cast another spell without discharging the familiar's held charge."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 89,
+    "record_key": "Beastblade ~ Tandem Touch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

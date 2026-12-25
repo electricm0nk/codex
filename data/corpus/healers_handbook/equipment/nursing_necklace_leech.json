@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 10000.0,
+    "description": "This large, vermin-shaped medallion can crawl free from its setting to heal the wearer’s ills. On command, the vermin can animate to perform any function allowable by the Heal skill on the wearer only. The vermin has a +12 bonus on Heal checks for these purposes and acts as if it had unlimited uses of a healer’s kit (the circumstance bonus for using a healer’s kit is factored into the vermin’s bonus on Heal checks). Alternatively, the vermin can aid a healer working to treat the wearer. In this case, the vermin grants the healer a +10 circumstance bonus on Heal checks for this purpose. Once per day on command, the vermin can suck impurities from the blood. This ends any ongoing poison effect if the vermin succeeds at a Heal skill check with a DC equal to the poison’s saving throw DC. On a failure, the wearer still receives a +4 competence bonus on her next saving throw against the poison.",
+    "key": "Nursing Necklace (Leech)",
+    "name": "Nursing Necklace (Leech)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Amulet.LesserMedium"
+      },
+      {
+        "key": "COST",
+        "value": "10000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "This large, vermin-shaped medallion can crawl free from its setting to heal the wearer’s ills. On command, the vermin can animate to perform any function allowable by the Heal skill on the wearer only. The vermin has a +12 bonus on Heal checks for these purposes and acts as if it had unlimited uses of a healer’s kit (the circumstance bonus for using a healer’s kit is factored into the vermin’s bonus on Heal checks). Alternatively, the vermin can aid a healer working to treat the wearer. In this case, the vermin grants the healer a +10 circumstance bonus on Heal checks for this purpose. Once per day on command, the vermin can suck impurities from the blood. This ends any ongoing poison effect if the vermin succeeds at a Heal skill check with a DC equal to the poison’s saving throw DC. On a failure, the wearer still receives a +4 competence bonus on her next saving throw against the poison. "
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint transmutation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|3rd"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|neck"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|5,000 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, cure light wounds, delay poison, summon swarm"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 15,
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_equip_magic_items.lst",
+    "record_key": "Nursing Necklace (Leech)",
+    "sha256": "871cb5f271363cc5bddd0774df39b22e736155eab012cfc0f6e6bd8699cae556"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

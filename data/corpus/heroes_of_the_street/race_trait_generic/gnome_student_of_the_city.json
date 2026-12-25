@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:43:59Z",
+  "data": {
+    "key": "Gnome ~ Student of the City",
+    "name": "Student of the City",
+    "description": "Gnomes of the city learn all they can from newcomers and tend to make contacts in all quarters. They gain a +2 racial bonus on Knowledge (local) checks, and can use that skill to gather information in place of Diplomacy.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gnome ~ Student of the City"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Gnome Racial Trait.SpecialQuality.Soecial Quality.Applied Bonus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Student of the City],[!PREFACT:1,ABILITIES,Gnome_ReplaceObsessive=true]"
+      },
+      {
+        "key": "DESC",
+        "value": "Gnomes of the city learn all they can from newcomers and tend to make contacts in all quarters. They gain a +2 racial bonus on Knowledge (local) checks, and can use that skill to gather information in place of Diplomacy."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces obsessive.|!PREABILITY:1,CATEGORY=Sepcial Ability,Gnome ~ Student of the City"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (local)|2|TYPE=Racial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "FACT",
+        "value": "Gnome_ReplaceObsessive|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_race.lst",
+    "sha256": "306d104ec01f8922afba2947e997c73771b5c76d7be6ebe75c85686795ffa883",
+    "line": 14,
+    "record_key": "Gnome ~ Student of the City"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

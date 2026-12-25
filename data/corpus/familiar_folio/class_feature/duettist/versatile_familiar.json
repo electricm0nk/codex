@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Duettist ~ Versatile Familiar",
+    "name": "Versatile Familiar",
+    "class": "Bard",
+    "description": "A duettist's familiar learns to use performance to supplement its skills. A duettist's familiar benefits from its master's versatile performance class feature. This ability alters versatile performance [Not able to show benefits on Familiar character sheet].",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Duettist ~ Versatile Familiar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Features.DuettistClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A duettist's familiar learns to use performance to supplement its skills. A duettist's familiar benefits from its master's versatile performance class feature. This ability alters versatile performance [Not able to show benefits on Familiar character sheet]."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 23,
+    "record_key": "Duettist ~ Versatile Familiar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

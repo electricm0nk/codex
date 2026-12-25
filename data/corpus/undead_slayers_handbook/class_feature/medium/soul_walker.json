@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Medium ~ Soul Walker",
+    "name": "Soul Walker",
+    "class": "Witch",
+    "description": "A medium can drift into the spirit world, becoming incorporeal for %1 minutes. When she does so, the medium gains the incorporeal subtype, taking only half damage from corporeal magical attacks and no damage from nonmagical weapons and objects. Her spells deal only half damage to corporeal creatures, but spells and abilities that do not deal damage function normally. The duration of this ability need not be continuous, but it must be used in 1-minute increments.|CASTERLEVEL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium ~ Soul Walker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A medium can drift into the spirit world, becoming incorporeal for %1 minutes. When she does so, the medium gains the incorporeal subtype, taking only half damage from corporeal magical attacks and no damage from nonmagical weapons and objects. Her spells deal only half damage to corporeal creatures, but spells and abilities that do not deal damage function normally. The duration of this ability need not be continuous, but it must be used in 1-minute increments.|CASTERLEVEL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 70,
+    "record_key": "Medium ~ Soul Walker"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:57Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Kelpie's Wrath ~ Summon Draugr",
+    "delivery": "SpellLike",
+    "description": "level 7, 11-20 draugr [Bestiary 2] 100%%",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "skull_and_shackles_ap55:monster_ability:kelpie_s_wrath_summon_draugr",
+    "name": "Summon Draugr",
+    "owners": [
+      "skull_and_shackles_ap55:monster:kelpie_s_wrath"
+    ],
+    "rename": null,
+    "source_page": "p.86",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/ap55_abilities_race.lst",
+    "sha256": "e34da5dbb7effabb3a334d82a73c7e8775810bf0177088d8b6d41381fcf5ec21",
+    "line": 30,
+    "record_key": "Kelpie's Wrath ~ Summon Draugr"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

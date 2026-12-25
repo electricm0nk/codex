@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Quillbreaker Defense",
+    "category": "Combat",
+    "name": "Quillbreaker Defense",
+    "description": "You know how to put armor spikes to defensive use by thrusting them into the path of an oncoming attack just in time. If you are wearing armor spikes, as an immediate action when you take damage from a nonmagical attack, you can give your armor spikes the broken condition to reduce the amount of damage you take by 5. If your armor spikes are already broken, they are destroyed instead. If you are wearing masterwork armor spikes, you instead reduce the damage by 10.",
+    "prerequisites": [
+      "PRETEXT:Proficiency with armor spikes.",
+      "PREWEAPONPROF:1,Spiked Armor"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_feats.lst",
+    "sha256": "cb76b7fb28862ad1cd360d84ef7fd538694c47b245b8cd0ea3e8d913eb5d8994",
+    "line": 23,
+    "record_key": "Quillbreaker Defense"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

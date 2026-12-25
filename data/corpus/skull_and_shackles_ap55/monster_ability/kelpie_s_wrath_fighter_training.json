@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:57Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Kelpie's Wrath ~ Fighter Training",
+    "delivery": "Extraordinary",
+    "description": "The herald counts its Hit Dice as fighter levels for the purpose of qualifying for feats and other abilities.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "skull_and_shackles_ap55:monster_ability:kelpie_s_wrath_fighter_training",
+    "name": "Fighter Training",
+    "owners": [
+      "skull_and_shackles_ap55:monster:kelpie_s_wrath"
+    ],
+    "rename": null,
+    "source_page": "p.86",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/ap55_abilities_race.lst",
+    "sha256": "e34da5dbb7effabb3a334d82a73c7e8775810bf0177088d8b6d41381fcf5ec21",
+    "line": 29,
+    "record_key": "Kelpie's Wrath ~ Fighter Training"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

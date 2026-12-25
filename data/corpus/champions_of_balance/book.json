@@ -1,0 +1,339 @@
+{
+  "campaign": "Champions of Balance",
+  "generated_by": "scripts/book_lane.py",
+  "id": "champions_of_balance",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "cob_abilities.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "champions_of_balance:class:envoy_of_balance"
+        ]
+      },
+      "files": [
+        "cob_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "cob_abilities_class.lst"
+      ],
+      "held": 66,
+      "pcgen": 66
+    },
+    "domain": {
+      "excluded": {},
+      "files": [
+        "cob_domains.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "cob_equip_general.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "cob_feats.lst"
+      ],
+      "held": 12,
+      "pcgen": 12
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "cob_abilities_race.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "cob_spells.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "cob_templates.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "cob_abilities.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 126,
+    "records_redacted": 4,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Dragon Empires Gazetteer",
+      "path": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer",
+      "status": "held:dragon_empires_gazetteer"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/champions_of_balance",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 75,
+        "date": "2014-03"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 115,
+        "module": "champions_of_balance"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 35
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 49,
+        "file": "cob_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 55,
+        "code": "COB"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 65
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 65
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 65
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 65,
+        "code": "COB"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 65
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 62
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 56,
+        "variant": "ChampionsOfBalance"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 56
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 56
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 56
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 70
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 70
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 28
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 28
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 49,
+        "monster_name": "Champions of Balance"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 49,
+        "code": "COB",
+        "label": "Champions of Balance"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 49,
+        "code": "COB"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 74,
+        "variant": "ChampionsOfBalance"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 74,
+        "variant": "ChampionsOfBalance"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 74,
+        "variant": "ChampionsOfBalance"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 106,
+        "code": "COB"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 70,
+        "code": "COB"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 70,
+        "code": "COB"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 100,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Champions of Balance",
+        "lst_rel": "pathfinder/paizo/player_companion/champions_of_balance/cob_spells.lst",
+        "spell_id": "champions_of_balance",
+        "table_id": "champions_of_balance/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 70,
+        "spell_id": "champions_of_balance"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 70,
+        "spell_file": "cob_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 70
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 70
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 70,
+        "code": "COB"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_balance --pcgen-path pathfinder/paizo/player_companion/champions_of_balance (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_balance/class/"
+    }
+  ]
+}

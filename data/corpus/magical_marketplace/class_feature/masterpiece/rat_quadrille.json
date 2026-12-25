@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Masterpiece ~ Rat Quadrille",
+    "name": "Rat Quadrille",
+    "class": "Masterpiece",
+    "description": "This repetitive, distracting melody wears down foes. You tap out or sing a diverting tune that sticks in the mind of the target, causing the target to take a -2 penalty on attack rolls and a -4 penalty on concentration checks for 10 minutes. A successful Will save halves the penalties and reduces the duration to 1 minute.  Use: 3 bardic performance rounds. Action: Standard action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Rat Quadrille"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Rat Quadrille"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DESC",
+        "value": "This repetitive, distracting melody wears down foes."
+      },
+      {
+        "key": "DESC",
+        "value": " You tap out or sing a diverting tune that sticks in the mind of the target, causing the target to take a -2 penalty on attack rolls and a -4 penalty on concentration checks for 10 minutes. A successful Will save halves the penalties and reduces the duration to 1 minute.  Use: 3 bardic performance rounds. Action: Standard action."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities_class.lst",
+    "sha256": "846127760d48ac05a4f56b030eabb02cf15ddb6c81d750860ae52df90f052fa8",
+    "line": 78,
+    "record_key": "Masterpiece ~ Rat Quadrille"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

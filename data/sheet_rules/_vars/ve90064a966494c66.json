@@ -1,0 +1,1 @@
+{"var":"ve90064a966494c66","label":"Riders Bond Trait","declared_by":["heroes_of_the_high_court:trait:trait_rider_s_bond"],"contributions":[{"rule_id":"heroes_of_the_high_court:trait:trait_rider_s_bond","expr":{"Const":1},"when":"Always"}],"provenance":{}}

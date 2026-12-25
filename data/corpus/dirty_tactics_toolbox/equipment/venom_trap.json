@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 300.0,
+    "description": "Type mechanical; Perception DC 15; Disable Device DC 21; Trigger location; Reset manual; Effect Atk +11 melee (2d6+4 plus poison) and half base speed, DC 20 Disable Device, DC 22 Escape Artist, or DC 26 Strength to escape.",
+    "key": "Venom Trap",
+    "name": "Venom Trap",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "300"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "21"
+      },
+      {
+        "key": "SPROP",
+        "value": "Type mechanical; Perception DC 15; Disable Device DC 21; Trigger location; Reset manual; Effect Atk +11 melee (2d6+4 plus poison) and half base speed, DC 20 Disable Device, DC 22 Escape Artist, or DC 26 Strength to escape."
+      }
+    ],
+    "weight_lbs": 10.0
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 23,
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_equip_general.lst",
+    "record_key": "Venom Trap",
+    "sha256": "945c04664ba9c08d4fd3975aa70b9f4fbe39e79ecef1397ce2ec15d809b607fb"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

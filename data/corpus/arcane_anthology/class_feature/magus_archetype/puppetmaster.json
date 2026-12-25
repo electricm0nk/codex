@@ -1,0 +1,176 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Magus Archetype ~ Puppetmaster",
+    "name": "Puppetmaster",
+    "class": "Magus Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Magus Archetype ~ Puppetmaster"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.MagusArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Magus=1"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Magus Class Feature|AUTOMATIC|Puppetmaster ~ Skills|PRECLASS:1,Magus=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Magus Class Feature|AUTOMATIC|Puppetmaster ~ Spells|PRECLASS:1,Magus=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Magus Class Feature|AUTOMATIC|Puppetmaster ~ Arcane Pool|PRECLASS:1,Magus=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Magus Class Feature|AUTOMATIC|Puppetmaster ~ Puppet Combat|PRECLASS:1,Magus=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Magus Class Feature|AUTOMATIC|Puppetmaster ~ Charmstrike|PRECLASS:1,Magus=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Magus Class Feature|AUTOMATIC|Puppetmaster ~ The Show Must Go On|PRECLASS:1,Magus=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Magus Class Feature|AUTOMATIC|Puppetmaster ~ Scene Stealer|PRECLASS:1,Magus=1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Magus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Magus Archetype ~ Puppetmaster],[!PREFACT:1,ABILITIES,Magus_Archetype_KnowledgePool=True,Magus_Archetype_GreaterSpellAccess=True,Magus_Archetype_ArcanePool=True,Magus_Archetype_SpellCombat=True,Magus_Archetype_ImprovedSpellCombat=True,Magus_Archetype_GreaterSpellCombat=True,Magus_Archetype_Spellstrike=True,Magus_Archetype_FighterTraining=True,Magus_Archetype_ArmorProficiency=True,Magus_Archetype_TrueMagus=True]"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_KnowledgePool|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_GreaterSpellAccess|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_ArcanePool|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_SpellCombat|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_ImprovedSpellCombat|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_GreaterSpellCombat|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_Spellstrike|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_FighterTraining|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_ArmorProficiency|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_TrueMagus|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_KnowledgePool|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_GreaterSpellAccess|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_ArcanePool|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_SpellCombat|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_ImprovedSpellCombat|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_GreaterSpellCombat|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_Spellstrike|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_FighterTraining|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_ArmorProficiency|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_TrueMagus|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 15,
+    "record_key": "Magus Archetype ~ Puppetmaster"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

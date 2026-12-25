@@ -1,0 +1,287 @@
+{
+  "campaign": "Ironfang Invasion, Chapter 2 - Fangs of War",
+  "generated_by": "scripts/book_lane.py",
+  "id": "ironfang_invasion_ap116",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "ap116_abilities_feat.lst"
+      ],
+      "held": 15,
+      "pcgen": 15
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "ironfang_invasion_ap116:class:chernasardo_warden"
+        ]
+      },
+      "files": [
+        "ap116_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "ap116_abilities_class.lst"
+      ],
+      "held": 42,
+      "pcgen": 42
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "ap116_equip.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "ap116_abilities_feat.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "ap116_spells.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 16,
+    "isogl": true,
+    "records_processed": 64,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Ironfang Invasion Player's Guide",
+      "path": "pathfinder/paizo/adventure_path/ironfang_invasion/players_guide",
+      "status": "held:ironfang_invasion_players_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Weapon Master's Handbook",
+      "path": "pathfinder/paizo/player_companion/weapon_masters_handbook",
+      "status": "held:weapon_masters_handbook"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 91,
+        "date": "2017-03"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 57,
+        "module": "ironfang_invasion_ap116"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 24
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 44,
+        "file": "ap116_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 63,
+        "code": "AP116"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 73
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 73
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 73
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 73,
+        "code": "AP116"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 73
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 69
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 54,
+        "variant": "IronfangInvasionAp116"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 54
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 54
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 54
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 12
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 12
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 71,
+        "variant": "IronfangInvasionAp116"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 71,
+        "variant": "IronfangInvasionAp116"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 71,
+        "variant": "IronfangInvasionAp116"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 48,
+        "code": "AP116"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 12,
+        "code": "AP116"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 12,
+        "code": "AP116"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 42,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Ironfang Invasion, Chapter 2 - Fangs of War",
+        "lst_rel": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_spells.lst",
+        "spell_id": "ironfang_invasion_ap116",
+        "table_id": "ironfang_invasion_ap116/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 12,
+        "spell_id": "ironfang_invasion_ap116"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 12,
+        "spell_file": "ap116_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 12
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 12
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 12,
+        "code": "AP116"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id ironfang_invasion_ap116 --pcgen-path pathfinder/paizo/adventure_path/ironfang_invasion/ap116 (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/ironfang_invasion_ap116/class/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/ironfang_invasion/ap116\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/*.pcc"
+    }
+  ]
+}

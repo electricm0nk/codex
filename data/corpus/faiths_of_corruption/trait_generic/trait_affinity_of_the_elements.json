@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:16Z",
+  "data": {
+    "key": "Trait ~ Affinity of the Elements",
+    "name": "Affinity of the Elements",
+    "description": "Add 1 to the DC of saving throws made to resist the effects of spells cast by you that have either the air, earth, fire, or water descriptor, depending on which elemental lord you worship. Which bonus you receive is chosen when you take the trait and may not be changed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Affinity of the Elements"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,PANTHEON.Elemental Lords"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Affinity of the Elements],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ReligionTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "Add 1 to the DC of saving throws made to resist the effects of spells cast by you that have either the air, earth, fire, or water descriptor, depending on which elemental lord you worship. Which bonus you receive is chosen when you take the trait and may not be changed."
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|DESCRIPTOR.Air|1|TYPE=Trait|PREDEITY:1,Hshurha"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|DESCRIPTOR.Earth|1|TYPE=Trait|PREDEITY:1,Ayrzul"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|DESCRIPTOR.Fire|1|TYPE=Trait|PREDEITY:1,Ymeri"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|DESCRIPTOR.Water|1|TYPE=Trait|PREDEITY:1,Kalizandri"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_corruption/foc_abilities.lst",
+    "sha256": "9c49ace529a355837bee1ebcdd3ff3555ffa8904910ac609064dcd506cf63f1b",
+    "line": 35,
+    "record_key": "Trait ~ Affinity of the Elements"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

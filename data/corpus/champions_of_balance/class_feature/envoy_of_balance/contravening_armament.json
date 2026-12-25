@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Envoy of Balance ~ Contravening Armament",
+    "name": "Contravening Armament",
+    "class": "Envoy of Balance",
+    "description": "An envoy of balance's natural and manufactured weapons bypass alignment-based damage reduction. As a standard action, she can touch an ally to transfer this ability to him for 1 minute, during which time the envoy of balance can't benefit from the ability. The envoy of balance can transfer this ability %1 times per.|max(1,floor(EnvoyOfBalanceLVL/2))",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Envoy of Balance ~ Contravening Armament"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.EoBClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "An envoy of balance's natural and manufactured weapons bypass alignment-based damage reduction. As a standard action, she can touch an ally to transfer this ability to him for 1 minute, during which time the envoy of balance can't benefit from the ability. The envoy of balance can transfer this ability %1 times per.|max(1,floor(EnvoyOfBalanceLVL/2))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 62,
+    "record_key": "Envoy of Balance ~ Contravening Armament"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

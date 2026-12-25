@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Crisis of Conscience",
+    "category": "Story",
+    "name": "Crisis of Conscience",
+    "description": "Your internal struggle and contradictory actions have left you teetering on a knife's edge between good and evil. When someone tries to discern your alignment, loyalties, or intentions (magically or otherwise), you gain a +2 bonus on opposed skill checks and on Will saves to resist such effects.",
+    "prerequisites": [
+      "PREALIGN:LN,TN,CN",
+      "PRETEXT:Alignment has shifted away from good or evil since 1st level."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_feats.lst",
+    "sha256": "0ba88e206d721185b8d99a304e1b57a25741a1009a694d2d2692c9c914ddb8ed",
+    "line": 14,
+    "record_key": "Crisis of Conscience"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

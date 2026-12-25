@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:17Z",
+  "data": {
+    "key": "Revelation Domain ~ Burn Shroud",
+    "name": "Burn Shroud",
+    "description": "As a standard action, you can make an unarmed touch attack against a creature. The target takes 1d4 + %1 points of fire damage (minimum 1). If the target is currently the subject of a polymorph effect that changes its appearance (such as by alter self, shapechange, or an innate shapechanging ability such as that possessed by doppelgangers), it instead takes 1d6 + %1 points of fire damage (minimum 1). You can use this ability %2 times per day.|DomainRevelationLVL/2|DomainRevelationTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Revelation Domain ~ Burn Shroud"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can make an unarmed touch attack against a creature. The target takes 1d4 + %1 points of fire damage (minimum 1). If the target is currently the subject of a polymorph effect that changes its appearance (such as by alter self, shapechange, or an innate shapechanging ability such as that possessed by doppelgangers), it instead takes 1d6 + %1 points of fire damage (minimum 1). You can use this ability %2 times per day.|DomainRevelationLVL/2|DomainRevelationTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|DomainRevelationTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_abilities.lst",
+    "sha256": "afff69d81c3cc28e56cc123168c660c11b6ff88421e51e4c143308aa6a2c7f65",
+    "line": 142,
+    "record_key": "Revelation Domain ~ Burn Shroud"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

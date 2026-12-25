@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Gird Ally",
+    "school": "Abjuration",
+    "level": 2,
+    "description": "You create a magical field around summoned creatures you control that deflects attacks made against them. The targets gain a +%1 deflection bonus to their AC. A summoner can target his eidolon with this spell."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_spells.lst",
+    "sha256": "37fdbb6b46f01f851a921ffd589bb4eefc7a36813c4253c2214510e58713fe29",
+    "line": 13,
+    "record_key": "Gird Ally"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

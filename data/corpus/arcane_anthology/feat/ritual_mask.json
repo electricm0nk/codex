@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "member_types": [
+      "EnlightenedBloodrager"
+    ],
+    "key": "Ritual Mask",
+    "category": "General",
+    "name": "Ritual Mask",
+    "description": "While benefiting from the Nameless One feat, your masked identity affords you a greater spiritual connection when you act as the primary caster for an occult ritual you know. For any such occult ritual, you can attempt all required skill checks even if untrained in such a skill. If you are trained in such a skill, you instead gain a +3 bonus on your skill check.\n In addition, if you have the spirit class feature (as per the shaman class), you can use the ritualistic focus afforded by this feat to enhance your connection to any spirits with which you have communed. Once per day, when you use a supernatural ability granted to you by your spirit (such as a shaman spirit's hex or spirit abilities or a medium's spirit powers), you can increase your effective class level by 1 when determining the effects of that supernatural ability. You are able to use the mystic nature of your mask to enhance your occult powers.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Nameless One"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_feats.lst",
+    "sha256": "ff135a19a689fb0a25a2cc47dd491e6c76a94270fad2ceaedec8b60827d8ea73",
+    "line": 16,
+    "record_key": "Ritual Mask"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

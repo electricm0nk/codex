@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Deep Marshal ~ Weapon and Armor Proficiency",
+    "name": "Weapon and Armor Proficiency",
+    "class": "Magus",
+    "description": "A deep marshal is proficient with light armor, medium armor, and shields (except tower shields). A deep marshal can cast magus spells while wearing light armor or medium armor without incurring the normal spell failure chance.|PREVARGTEQ:MagusArmorProficiencyLVL,1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deep Marshal ~ Weapon and Armor Proficiency"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.MagusClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MagusArmorProficiencyLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A deep marshal is proficient with light armor, medium armor, and shields (except tower shields). A deep marshal can cast magus spells while wearing light armor or medium armor without incurring the normal spell failure chance.|PREVARGTEQ:MagusArmorProficiencyLVL,1"
+      },
+      {
+        "key": "DESC",
+        "value": "In addition, a deep marshal gains the heavy armor magus ability at 9th level.|PREVARGTEQ:MagusArmorProficiencyLVL,9"
+      },
+      {
+        "key": "DESC",
+        "value": "This ability alters the magus's armor proficiencies, the medium armor class feature, and the heavy armor class feature."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Magus Light Armor|!PREEQUIP:1,TYPE=Shield,Buckler|PREEQUIP:2,TYPE=Armor,TYPE=Light"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Magus Medium Armor|!PREEQUIP:1,TYPE=Shield,Buckler|PREEQUIP:2,TYPE=Armor,TYPE=Medium"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Magus Heavy Armor|!PREEQUIP:1,TYPE=Shield,Buckler|PREEQUIP:2,TYPE=Armor,TYPE=Heavy|PREVARGTEQ:MagusArmorProficiencyLVL,9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|TYPE=ArmorProfMedium|TYPE=ShieldProf"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MagusArmorProficiencyLVL|MagusLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 40,
+    "record_key": "Deep Marshal ~ Weapon and Armor Proficiency"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

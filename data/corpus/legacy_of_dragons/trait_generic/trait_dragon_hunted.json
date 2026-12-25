@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:15Z",
+  "data": {
+    "key": "Trait ~ Dragon-Hunted",
+    "name": "Dragon-Hunted",
+    "description": "You gain a +1 trait bonus on Will saves against fear effects, and against any saving throw from a spell or effect created by a dragon.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Dragon-Hunted"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.SocialTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.SocialTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Dragon-Hunted]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 trait bonus on Will saves against fear effects, and against any saving throw from a spell or effect created by a dragon."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+1 on Will saves vs. fear effects."
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+1 on saves vs. spells and effects created by a dragon."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities.lst",
+    "sha256": "4f6faf5d16ae90a204e19f6b72710e2117e1f5a243598b6c2dd49be3f8594071",
+    "line": 15,
+    "record_key": "Trait ~ Dragon-Hunted"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

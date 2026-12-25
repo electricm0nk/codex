@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:49Z",
+  "data": {
+    "key": "Aristocracy Subdomain",
+    "name": "Aristocracy Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Aristocracy Subdomain],[PREVARLT:NobilityDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Noble Visage|PREVARGTEQ:DomainNobilityAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Leadership|PREVARGTEQ:DomainNobilityAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NobilityDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainNobilityLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainNobilityDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainNobilityTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainNobilityAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NobilityDomain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainNobilityLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainNobilityDC|10+(DomainNobilityLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainNobilityTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainNobilityAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Aristocracy Subdomain=1|Divine Favor|Aristocracy Subdomain=2|Enthrall|Aristocracy Subdomain=3|Enter Image|Aristocracy Subdomain=4|Discern Lies|Aristocracy Subdomain=5|Command (Greater)|Aristocracy Subdomain=6|Geas/Quest|Aristocracy Subdomain=7|Repulsion|Aristocracy Subdomain=8|Demand|Aristocracy Subdomain=9|Overwhelming Presence"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Nobility"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_domains.lst",
+    "sha256": "9bd6f3bfc46b9881a378da6850c5b8f63b82ecc2596d3604fef5478f4819f5e4",
+    "line": 13,
+    "record_key": "Aristocracy Subdomain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

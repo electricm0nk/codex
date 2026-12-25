@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Experienced Vagabond",
+    "category": "General",
+    "name": "Experienced Vagabond",
+    "description": "You spent significant time as a vagabond and know your way around their society. When dealing with criminals, vagabonds, unsavory characters, or other members of a country's underclass, you gain a +1 bonus on Bluff, Gather Information, Knowledge (local), and Sense Motive checks. When traveling with at least one other person who has this feat, you gain a +2 circumstance bonus on Listen and Spot checks to avoid being surprised at the start of combat.",
+    "prerequisites": [
+      "PRESKILL:2,Bluff=2,Knowledge (Local)=2",
+      "PRETEXT:Prerequisites: Bluff 2 ranks, Knowledge (local) 2 ranks, member of an underclass"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_feats.lst",
+    "sha256": "c47ecbf70fe1c10eb12e380a090bd1ded50741c183312318c850f02309403c3e",
+    "line": 6,
+    "record_key": "Experienced Vagabond"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

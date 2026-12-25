@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Reflexive Caster",
+    "category": "General",
+    "name": "Reflexive Caster",
+    "description": "You are ready to defend yourself with a spell at a moment's notice. If you fail a Perception check that results in you being unable to act in a surprise round, you still roll initiative normally. You can act on your initiative count in the surprise round, but can only take a standard action to cast an abjuration spell that targets only yourself.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Combat Reflexes",
+      "PRECLASS:1,SPELLCASTER.Arcane=5,Divine=5,Psychic=5",
+      "PRETEXT:Combat Reflexes, caster level 5th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 40,
+    "record_key": "Reflexive Caster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

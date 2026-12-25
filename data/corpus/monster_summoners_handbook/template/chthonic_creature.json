@@ -1,0 +1,91 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:45:42Z",
+  "data": {
+    "key": "Chthonic Creature",
+    "name": "Chthonic Creature",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DR",
+        "value": "3/-|PRELEVEL:MIN=5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChthonicCreatureResistanceBonus|0"
+      },
+      {
+        "key": "!PRERACE",
+        "value": "1,RACETYPE=Outsider"
+      },
+      {
+        "key": "!PRERACE",
+        "value": "1,RACESUBTYPE=Air,Cold,Earth,Fire,Water"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|-|2|PRELEVEL:MIN=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PRELEVEL:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChthonicCreatureResistanceBonus|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChthonicCreatureResistanceBonus|5|PRELEVEL:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChthonicCreatureResistanceBonus|5|PRELEVEL:MIN=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus|ChthonicCreatureResistanceBonus|TYPE=Resistance"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Chthonic Creature ~ Bonus Damage|Chthonic Creature ~ Movement Bonus|Resistance to Acid"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Earth"
+      },
+      {
+        "key": "FACT",
+        "value": "AppliedName|Chthonic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_templates.lst",
+    "sha256": "debf2e788a4b5c9e6f51a64640790f0b23c5f37705bb09276028808ba8f08fc1",
+    "line": 13,
+    "record_key": "Chthonic Creature"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

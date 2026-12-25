@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:18:40Z",
+  "data": {
+    "key": "Trait ~ Earthsense",
+    "name": "Earthsense",
+    "description": "As a swift action, you can gain tremorsense to a range of 60 feet until the beginning of your next turn. You can use this ability %1 times per day.|min(4,floor(TL/5))+1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Earthsense"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Oread Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Earthsense]"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsOread=true"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, you can gain tremorsense to a range of 60 feet until the beginning of your next turn. You can use this ability %1 times per day.|min(4,floor(TL/5))+1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_abilities.lst",
+    "sha256": "6ad37392d1b7ff2381242fddd8e82110e89eac5464e90e99e49ed84d77a0c3e9",
+    "line": 33,
+    "record_key": "Trait ~ Earthsense"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

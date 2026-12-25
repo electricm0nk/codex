@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Eerily Centered",
+    "category": "General",
+    "name": "Eerily Centered",
+    "description": "Little can shake your peaceful temperament. You gain a +4 racial bonus on saving throws against spells and effects with the emotion descriptor. Effects with the fear descriptor or that grant you a morale bonus affect you for only half the normal duration (minimum 1 round), and such effects that you can activate on yourself (such as a barbarian's rage) require you to expend daily uses or rounds of those abilities at twice the normal rate.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Bleachling",
+      "PREFACT:1,TEMPLATES,IsGnome=true"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_feats.lst",
+    "sha256": "3941700591b4e2e0d560465f334a95eb0c677db42a8cd913d54255984b09549f",
+    "line": 7,
+    "record_key": "Eerily Centered"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

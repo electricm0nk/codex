@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_dungeons_of_pi_dung_equip_magic_items_lst_4)",
+    "category": "MagicItems",
+    "name": "Codex-Named Unit (equipment_dungeons_of_pi_dung_equip_magic_items_lst_4)",
+    "cost_gp": 0.0,
+    "weight_lbs": 8.0,
+    "description": "[redacted PI]"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_equip_magic_items.lst",
+    "sha256": "fa68c00dc6697b2c8e9a68ae522c9f7e24cd69624d13141d32757cbfb3f8af78",
+    "line": 4,
+    "record_key": "Codex-Named Unit (equipment_dungeons_of_pi_dung_equip_magic_items_lst_4)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dungeons_of_golarion:dung_equip_magic_items.lst:4"
+  }
+}

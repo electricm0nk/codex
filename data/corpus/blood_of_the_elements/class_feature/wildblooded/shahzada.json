@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Wildblooded ~ Shahzada",
+    "name": "Shahzada",
+    "class": "Wildblooded",
+    "description": "You are descended from the ranks of noble marids, making your blood royal as well as magical.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wildblooded ~ Shahzada"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wildblooded Bloodline"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Marid"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Marid_Description|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You are descended from the ranks of noble marids, making your blood royal as well as magical."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shahzada Bloodline ~ Bloodline Arcana|Shahzada Bloodline ~ Bloodline Powers"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shahzada Bloodline ~ Sweeping Waves|PREVARGTEQ:Sorcerer_Marid_BloodlineProgressionLVL,15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Marid_Description|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_Archetype_BloodlinePower15|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_CF_BloodlinePower15|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_abilities_class.lst",
+    "sha256": "f0d2fe196e1c8e42ad1b593d24449078995501195f0311654082893f218b7069",
+    "line": 21,
+    "record_key": "Wildblooded ~ Shahzada"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

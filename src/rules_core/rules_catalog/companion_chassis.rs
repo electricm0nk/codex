@@ -1462,15 +1462,27 @@ mod tests {
             }]
         );
 
+        // A fourth consumer, joined later: `legacy_of_dragons`
+        // (`lod_classes_companion` lines 7 and 10), same two shapes.
+        let lod = companion_book("legacy_of_dragons").expect("legacy_of_dragons is registered");
+        assert_eq!(lod.companion_classes.len(), 2);
+        let drake = lod.companion_class_resolve("Drake Companion").expect("Drake Companion");
+        assert_eq!(drake.hit_dice, Some(12));
+        assert_eq!(drake.max_level, Some("20"));
+        let lod_level_one = lod.companion_class_resolve("1").expect("bare level-advancement row");
+        assert_eq!(lod_level_one.hit_dice, None);
+        assert_eq!(lod_level_one.ability_grants.len(), 1);
+        assert_eq!(lod_level_one.ability_grants[0].name, "CMB Output");
+
         // Every OTHER registered book carries none -- the type is additive,
         // never assumed present.
         for book in &*COMPANION_BOOKS {
-            if !["core_rulebook", "ultimate_magic", "book_of_the_damned_volume_1"]
+            if !["core_rulebook", "ultimate_magic", "book_of_the_damned_volume_1", "legacy_of_dragons"]
                 .contains(&book.corpus_book)
             {
                 assert!(
                     book.companion_classes.is_empty(),
-                    "{}: expected no companion_classes rows outside the 3 named consumers",
+                    "{}: expected no companion_classes rows outside the 4 named consumers",
                     book.corpus_book
                 );
             }

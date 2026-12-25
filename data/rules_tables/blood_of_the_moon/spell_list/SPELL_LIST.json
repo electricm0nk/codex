@@ -1,0 +1,34 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "blood_of_the_moon/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "blood_of_the_moon",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Accursed Glare",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 3,
+      "description": "You channel a fell curse through your glare. If the target fails its saving throw, it begins to obsessively secondguess its actions and attract bad luck. Whenever the target attempts an attack roll or saving throw while the curse lasts, it must roll twice and take the lower result. While you cast this spell, an ally within range of the subject can attempt an Intimidate check as a move action [DC = save DC of this spell]; on a success, the ally adds its own glare to yours, granting you a +2 bonus on your caster level check to overcome spell resistance (if any). Multiple allies can attempt Intimidate checks; this bonus stacks."
+    },
+    {
+      "key": "Share Skin",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 6,
+      "description": "You can possess an animal's body in a manner that functions like magic jar, except as noted here. Your body vanishes while the effect lasts and you don't require a receptacle."
+    },
+    {
+      "key": "Share Skin (Greater)",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 8,
+      "description": "You can possess an creature's body in a manner that functions like magic jar, except as noted here. Your body vanishes while the effect lasts and you don't require a receptacle."
+    }
+  ]
+}

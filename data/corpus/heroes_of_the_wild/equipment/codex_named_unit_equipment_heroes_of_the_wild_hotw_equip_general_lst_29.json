@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_heroes_of_the_wild_hotw_equip_general_lst_29)",
+    "category": "General",
+    "name": "Codex-Named Unit (equipment_heroes_of_the_wild_hotw_equip_general_lst_29)",
+    "cost_gp": 50.0,
+    "weight_lbs": 0.0,
+    "description": "Profession (Herbalist) DC 18; Terrain - deserts"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_equip_general.lst",
+    "sha256": "b13484e9e4a935fa544fbd0f1b49334eded8edb05816784531c1726bee29b311",
+    "line": 29,
+    "record_key": "Codex-Named Unit (equipment_heroes_of_the_wild_hotw_equip_general_lst_29)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "heroes_of_the_wild:hotw_equip_general.lst:29"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sorcerer Archetype ~ Sorcerer of Sleep",
+    "name": "Sorcerer of Sleep",
+    "class": "Sorcerer Archetype",
+    "description": "Some sorcerers have trouble accessing their innate gifts and must find another way to unlock them. For a sorcerer of sleep, the mind-altering drug pesh is the key. The garbled visions the drug provides allow a sorcerer of sleep to reach an ideal state for channeling her arcane power. The arcane and dreamspun bloodlines are the sorcerer heritages most often associated with pesh, though a sorcerer of sleep might exhibit any bloodline; pesh is a tool to enhance her gifts, rather than their source.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sorcerer Archetype ~ Sorcerer of Sleep"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SorcererArchetype"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "Some sorcerers have trouble accessing their innate gifts and must find another way to unlock them. For a sorcerer of sleep, the mind-altering drug pesh is the key. The garbled visions the drug provides allow a sorcerer of sleep to reach an ideal state for channeling her arcane power. The arcane and dreamspun bloodlines are the sorcerer heritages most often associated with pesh, though a sorcerer of sleep might exhibit any bloodline; pesh is a tool to enhance her gifts, rather than their source."
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Sorcerer=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Sorcerer Archetype ~ Sorcerer of Sleep],[!PREFACT:1,ABILITIES,Sorcerer_Archetype_BloodlineArcana=True,Sorcerer_Archetype_EschewMaterials=True,Sorcerer_Archetype_BloodlinePower1=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sorcerer of Sleep ~ Pesh Expert|PRECLASS:1,Sorcerer=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sorcerer of Sleep ~ Sahir-Afiyun|PRECLASS:1,Sorcerer=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sorcerer of Sleep ~ Pesh Touch|PRECLASS:1,Sorcerer=1"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_Archetype_BloodlineArcana|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_Archetype_EschewMaterials|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_Archetype_BloodlinePower1|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_CF_BloodlineArcana|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_CF_EschewMaterials|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_CF_BloodlinePower1|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 110,
+    "record_key": "Sorcerer Archetype ~ Sorcerer of Sleep"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

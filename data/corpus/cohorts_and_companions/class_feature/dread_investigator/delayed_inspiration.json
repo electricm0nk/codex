@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dread Investigator ~ Delayed Inspiration",
+    "name": "Delayed Inspiration",
+    "class": "Alchemist",
+    "description": "A dread investigator gains inspiration at 4th level instead of 1st and gains studied combat and studied strike at 7th level instead of 4th. A dread investigator's studied strike deals 1d6 fewer points of damage than normal.  This alters inspiration, studied combat, and studied strike.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dread Investigator ~ Delayed Inspiration"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Feature.DreadInvestigatorClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "A dread investigator gains inspiration at 4th level instead of 1st and gains studied combat and studied strike at 7th level instead of 4th. A dread investigator's studied strike deals 1d6 fewer points of damage than normal.  This alters inspiration, studied combat, and studied strike."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvestigatorStudiedStrikeDice|-1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 47,
+    "record_key": "Dread Investigator ~ Delayed Inspiration"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

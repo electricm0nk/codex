@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Style"
+    ],
+    "key": "Wyvern Fury Style",
+    "category": "Combat",
+    "name": "Wyvern Fury Style",
+    "description": "You can combine sweeping attacks with a whip and quick stabs with a blade, imitating a wyvern's powerful bite and tail tipped with a stinger. While using this style, you can make attacks with a dagger, punching dagger, scorpion whip, spiked gauntlet, or whip when using a flurry of blows or brawler's flurry. Only one of these attacks can be made with a whip or scorpion whip. [Normal] You can make a flurry of blows attack using unarmed strikes and monk weapons, and you can make a brawler's flurry attack using unarmed strikes, weapons from the close fighter weapon group, and monk weapons.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Flurry of Blows,Brawler ~ Brawler's Flurry",
+      "PRESKILL:1,Acrobatics=3",
+      "PRETEXT:Exotic Weapon Proficiency (whip), Acrobatics 3 ranks, brawler's flurry class feature or flurry of blows class feature.",
+      "PREWEAPONPROF:1,Whip"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst",
+    "sha256": "fa75872701a7bce55e74407b9bca5440cf8e426e07a22ae35b20a1f86f690a30",
+    "line": 25,
+    "record_key": "Wyvern Fury Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

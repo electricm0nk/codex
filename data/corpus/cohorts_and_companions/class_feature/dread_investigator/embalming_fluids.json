@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dread Investigator ~ Embalming Fluids",
+    "name": "Embalming Fluids",
+    "class": "Alchemist",
+    "description": "A dread investigator adds the following spells to his class list of extracts: 1st-hide from undead, sanctify corpse; 2nd-gentle repose, lesser animate dead; 3rd-animate dead, speak with dead; 4th-rest eternal. A dread investigator can use these extracts to affect dead bodies as if using the infusion discovery to affect another creature.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dread Investigator ~ Embalming Fluids"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Feature.DreadInvestigatorClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "A dread investigator adds the following spells to his class list of extracts: 1st-hide from undead, sanctify corpse; 2nd-gentle repose, lesser animate dead; 3rd-animate dead, speak with dead; 4th-rest eternal. A dread investigator can use these extracts to affect dead bodies as if using the infusion discovery to affect another creature."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Alchemist=1|Hide from Undead,Sanctify Corpse|Alchemist=2|Gentle Repose,Animate Dead (Lesser)|Alchemist=3|Animate Dead,Speak with Dead|Alchemist=4|Rest Eternal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 48,
+    "record_key": "Dread Investigator ~ Embalming Fluids"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

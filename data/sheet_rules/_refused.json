@@ -1,7 +1,42 @@
 {
-  "records": 55636,
-  "converted": 55636,
-  "refused": 0,
-  "by_token_type": {},
-  "entries": []
+  "records": 67290,
+  "converted": 67286,
+  "refused": 4,
+  "by_token_type": {
+    "no_corpus_record": 4
+  },
+  "entries": [
+    {
+      "id": "arcane_anthology\u003aspell\u003ajatembe_s_ire",
+      "book": "arcane_anthology",
+      "kind": "spell",
+      "token_types": [
+        "no_corpus_record"
+      ]
+    },
+    {
+      "id": "arcane_anthology\u003aequipment\u003athe_last_azlanti_s_analects",
+      "book": "arcane_anthology",
+      "kind": "equipment",
+      "token_types": [
+        "no_corpus_record"
+      ]
+    },
+    {
+      "id": "seekers_of_secrets\u003aclass\u003acodex_named_unit_class_adventurers_guide_ag_classes_lst_297",
+      "book": "seekers_of_secrets",
+      "kind": "class",
+      "token_types": [
+        "no_corpus_record"
+      ]
+    },
+    {
+      "id": "skull_and_shackles_ap55\u003aspell\u003afreedom_of_movement_self_only",
+      "book": "skull_and_shackles_ap55",
+      "kind": "spell",
+      "token_types": [
+        "no_corpus_record"
+      ]
+    }
+  ]
 }

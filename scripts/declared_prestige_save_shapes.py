@@ -48,6 +48,8 @@ CLASSES = [
     "Pure Legion Enforcer",
     "Sentinel",
     "Ulfen Guard",
+    "Daivrat",
+    "Winter Witch",
 ]
 SAVES = ["Fortitude", "Reflex", "Will"]
 # Operator rulings on conflict slots. Sentinel's Fortitude: good (ruling Q-6, 2026-12-09; its

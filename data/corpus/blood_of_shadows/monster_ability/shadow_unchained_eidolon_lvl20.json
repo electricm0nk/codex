@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:54Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Shadow ~ Unchained Eidolon LVL20",
+    "delivery": null,
+    "description": "At 20th level, shadow eidolons increase the range of their darkvision to 120 feet and gain the ability to cast shadow step as a spell-like ability at will. Three times per day, a shadow eidolon can quicken this spell-like ability, functioning as the Quicken Spell-Like Ability feat.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl20",
+    "name": "Eidolon Progession Lv.20",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "ShadowLVL20"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/support/bos_abilities_race_pu.lst",
+    "sha256": "877ef35262b2dc0ea9e1f686fda7cb633ddf4f2660ea798abac75cab0ba3ae10",
+    "line": 23,
+    "record_key": "Shadow ~ Unchained Eidolon LVL20"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ]
+}

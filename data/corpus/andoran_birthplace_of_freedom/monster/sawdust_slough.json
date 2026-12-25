@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:52:51Z",
+  "data": {
+    "ability_keys": [
+      "pi_birthplace_of_freedom:monster_ability:sawdust_slough_choking_chaff",
+      "pi_birthplace_of_freedom:monster_ability:sawdust_slough_flammable"
+    ],
+    "challenge_rating": "4",
+    "corpus_key": "Sawdust Slough",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "pi_birthplace_of_freedom:monster:sawdust_slough",
+    "monster_class": "Plant:6",
+    "name": "Sawdust Slough",
+    "natural_attacks": [
+      {
+        "damage_dice": null,
+        "name": "Slam"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Plant",
+    "size": "L",
+    "source_page": "p.59",
+    "speeds": [
+      {
+        "feet": 20,
+        "mode": "Walk"
+      },
+      {
+        "feet": 20,
+        "mode": "Climb"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 8
+      },
+      {
+        "ability": "DEX",
+        "amount": -2
+      },
+      {
+        "ability": "CON",
+        "amount": 10
+      },
+      {
+        "ability": "WIS",
+        "amount": -10
+      },
+      {
+        "ability": "CHA",
+        "amount": -10
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_races.lst",
+    "sha256": "d698ea0ef914406c0d658d1539ab73050b1264e4099197f2e022706c132a976d",
+    "line": 12,
+    "record_key": "Sawdust Slough"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

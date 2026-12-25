@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Masterpiece (Endless Waltz of the Eldest)",
+    "category": "Masterpiece",
+    "name": "Masterpiece (Endless Waltz of the Eldest)",
+    "description": "This elegant but dizzyingly fast gnome waltz calls for rapidly changing roles inspired by the many faces that the legendary Eldest of the First World wear.",
+    "prerequisites": [
+      "PREVARGTEQ:MasterpieceLVL,1",
+      "PRESKILL:2,Perform (String Instruments)=4,Perform (Dance)=4"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_feats.lst",
+    "sha256": "d3fed3da033503d90e2afb6e1e732c322107a28df606678ef852e1229148b934",
+    "line": 43,
+    "record_key": "Masterpiece (Endless Waltz of the Eldest)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

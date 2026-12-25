@@ -1,0 +1,1 @@
+{"var":"v06b54e748a13a549","label":"Favored Yokai Identify Bonus","declared_by":["dragon_empires_primer:class_feature:ranger_yokai_hunter_favored_yokai"],"contributions":[{"rule_id":"dragon_empires_primer:class_feature:ranger_yokai_hunter_favored_yokai","expr":{"Sum":[{"Var":"v06bbd3f49a5f1543"},{"AbilityMod":"Cha"}]},"when":"Always"}],"provenance":{}}

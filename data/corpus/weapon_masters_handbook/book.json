@@ -1,0 +1,204 @@
+{
+  "campaign": "Weapon Master's Handbook",
+  "generated_by": "scripts/book_lane.py",
+  "id": "weapon_masters_handbook",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "_pfs/pfs_wmh_abilities.lst",
+        "support/wmh_abilities_isc.lst",
+        "support/wmh_abilities_isg.lst",
+        "support/wmh_abilities_iswg.lst",
+        "wmh_abilities.lst"
+      ],
+      "held": 166,
+      "pcgen": 166
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "wmh_equip.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "weapon_masters_handbook:equipment_modifier:driving",
+          "weapon_masters_handbook:equipment_modifier:heart_piercing",
+          "weapon_masters_handbook:equipment_modifier:leveraging",
+          "weapon_masters_handbook:equipment_modifier:liberating",
+          "weapon_masters_handbook:equipment_modifier:quaking",
+          "weapon_masters_handbook:equipment_modifier:sharding",
+          "weapon_masters_handbook:equipment_modifier:special_ability_driving_weapon",
+          "weapon_masters_handbook:equipment_modifier:special_ability_heart_piercing_weapon",
+          "weapon_masters_handbook:equipment_modifier:special_ability_leveraging_weapon",
+          "weapon_masters_handbook:equipment_modifier:special_ability_liberating_weapon",
+          "weapon_masters_handbook:equipment_modifier:special_ability_quaking_weapon",
+          "weapon_masters_handbook:equipment_modifier:special_ability_sharding_weapon",
+          "weapon_masters_handbook:equipment_modifier:special_ability_vampiric_weapon",
+          "weapon_masters_handbook:equipment_modifier:vampiric"
+        ]
+      },
+      "files": [
+        "wmh_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 14
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "wmh_feats.lst"
+      ],
+      "held": 70,
+      "pcgen": 70
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "wmh_abilities.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 256,
+    "records_redacted": 43,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Inner Sea Combat",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_combat",
+      "status": "held:inner_sea_combat"
+    },
+    {
+      "campaign": "Inner Sea Gods",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_gods",
+      "status": "held:inner_sea_gods"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/weapon_masters_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 148,
+        "date": "2015-12"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 111,
+        "code": "WMH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 121
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 121
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 121
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 121,
+        "code": "WMH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 121
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 117
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 98,
+        "variant": "WeaponMastersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 98
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 98
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 98
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 115,
+        "variant": "WeaponMastersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 115,
+        "variant": "WeaponMastersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 115,
+        "variant": "WeaponMastersHandbook"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id weapon_masters_handbook --pcgen-path pathfinder/paizo/player_companion/weapon_masters_handbook (after the join's generators), then check",
+      "what": "equipment_modifier: 14 unit(s) not made in the lane",
+      "where": "data/corpus/weapon_masters_handbook/equipment_modifier/"
+    }
+  ]
+}

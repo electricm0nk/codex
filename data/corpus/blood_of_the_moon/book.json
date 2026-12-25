@@ -1,0 +1,271 @@
+{
+  "campaign": "Blood of the Moon",
+  "generated_by": "scripts/book_lane.py",
+  "id": "blood_of_the_moon",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "_pfs/pfs_botm_abilities_traits.lst",
+        "botm_abilities.lst"
+      ],
+      "held": 77,
+      "pcgen": 77
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "botm_abilities_class.lst"
+      ],
+      "held": 36,
+      "pcgen": 36
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "botm_equip_general.lst",
+        "botm_equip_magic_items.lst"
+      ],
+      "held": 21,
+      "pcgen": 21
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "botm_feats.lst"
+      ],
+      "held": 16,
+      "pcgen": 16
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "botm_abilities_race.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "botm_spells.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "botm_abilities.lst"
+      ],
+      "held": 19,
+      "pcgen": 19
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 173,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/blood_of_the_moon",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 73,
+        "date": "2013-04"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 113,
+        "module": "blood_of_the_moon"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 48,
+        "file": "botm_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 53,
+        "code": "BotM"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 63
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 63
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 63
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 63,
+        "code": "BotM"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 63
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 60
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 54,
+        "variant": "BloodOfTheMoon"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 54
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 54
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 54
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 68
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 68
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 72,
+        "variant": "BloodOfTheMoon"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 72,
+        "variant": "BloodOfTheMoon"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 72,
+        "variant": "BloodOfTheMoon"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 104,
+        "code": "BotM"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 68,
+        "code": "BotM"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 68,
+        "code": "BotM"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 98,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Blood of the Moon",
+        "lst_rel": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_spells.lst",
+        "spell_id": "blood_of_the_moon",
+        "table_id": "blood_of_the_moon/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 68,
+        "spell_id": "blood_of_the_moon"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 68,
+        "spell_file": "botm_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 68
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 68
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 68,
+        "code": "BotM"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/blood_of_the_moon\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/blood_of_the_moon/*.pcc"
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/ELEMENTAL_MASTERS_HANDBOOK_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "EMH",
+      "key": "Battered Pistol (Dragon)",
+      "name": "Battered Pistol (Dragon)",
+      "category": "ArmsArmor",
+      "cost_gp": 40.0,
+      "weight_lbs": 3.0,
+      "description": "Misfire 1-2 (5 ft.); Scatter 15' cone",
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Density Hammer",
+      "name": "Density Hammer",
+      "category": "ArmsArmor",
+      "cost_gp": 40.0,
+      "weight_lbs": 14.0,
+      "description": "Wielder has limited immunity to petrification effects",
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Aquemir",
+      "name": "Aquemir",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Light of Axtarr",
+      "name": "Light of Axtarr",
+      "category": "General",
+      "cost_gp": 180.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Corrosenze",
+      "name": "Corrosenze",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Deadground Dust",
+      "name": "Deadground Dust",
+      "category": "General",
+      "cost_gp": 70.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Somnigrip",
+      "name": "Somnigrip",
+      "category": "General",
+      "cost_gp": 45.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Esoteric Diadem (Lesser/Void)",
+      "name": "Esoteric Diadem (Lesser/Void)",
+      "category": "MagicItems",
+      "cost_gp": 18000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Esoteric Diadem (Lesser/Wood)",
+      "name": "Esoteric Diadem (Lesser/Wood)",
+      "category": "MagicItems",
+      "cost_gp": 18000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Esoteric Diadem (Void)",
+      "name": "Esoteric Diadem (Void)",
+      "category": "MagicItems",
+      "cost_gp": 50000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Esoteric Diadem (Wood)",
+      "name": "Esoteric Diadem (Wood)",
+      "category": "MagicItems",
+      "cost_gp": 50000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Esoteric Diadem (Greater/Void)",
+      "name": "Esoteric Diadem (Greater/Void)",
+      "category": "MagicItems",
+      "cost_gp": 98000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Esoteric Diadem (Greater/Wood)",
+      "name": "Esoteric Diadem (Greater/Wood)",
+      "category": "MagicItems",
+      "cost_gp": 98000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Figurine of Wondrous Power (Hematite Cougar)",
+      "name": "Figurine of Wondrous Power (Hematite Cougar)",
+      "category": "MagicItems",
+      "cost_gp": 10000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Gemcarver's Tools",
+      "name": "Gemcarver's Tools",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Rod (Fossilizing)",
+      "name": "Rod (Fossilizing)",
+      "category": "MagicItems",
+      "cost_gp": 26400.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Blazing Eyes",
+      "name": "Blazing Eyes",
+      "category": "MagicItems",
+      "cost_gp": 42000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Blazing Hand",
+      "name": "Blazing Hand",
+      "category": "MagicItems",
+      "cost_gp": 16000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Hoarfrost Bones",
+      "name": "Hoarfrost Bones",
+      "category": "MagicItems",
+      "cost_gp": 85000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Quicksilver Blood",
+      "name": "Quicksilver Blood",
+      "category": "MagicItems",
+      "cost_gp": 62000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Smoldering Blood",
+      "name": "Smoldering Blood",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Vaporous Lungs",
+      "name": "Vaporous Lungs",
+      "category": "MagicItems",
+      "cost_gp": 10800.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "EMH",
+      "key": "Whirlpool Maw",
+      "name": "Whirlpool Maw",
+      "category": "MagicItems",
+      "cost_gp": 19000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

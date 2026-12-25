@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Orc Bloodline ~ Bloodline Arcana",
+    "name": "Bloodline Arcana",
+    "class": "Sorcerer",
+    "description": "You gain the orc subtype, including darkvision 60 feet and light sensitivity. If you already have darkvision, its range increases to 90 feet. Whenever you cast a spell that deals damage, that spell deals +1 point of damage per die rolled.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Orc Bloodline ~ Bloodline Arcana"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Sorcerer Bloodline Arcana.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_OrcBloodlineArcana_DarkvisionRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UMR_DarkvisionEx_Range|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain the orc subtype, including darkvision 60 feet and light sensitivity. If you already have darkvision, its range increases to 90 feet. Whenever you cast a spell that deals damage, that spell deals +1 point of damage per die rolled."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Orc Bloodline ~ Orc Subtype|!PRERACE:1,Half-Orc"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Universal Monster Rule ~ Light Sensitivity|PREVAREQ:RemoveLightSensitive,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_OrcBloodlineArcana_DarkvisionRange|30"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|Sorcerer_OrcBloodlineArcana_DarkvisionRange|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|30"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(spells deal +1 point of damage per die)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_abilities_class.lst",
+    "sha256": "f1fe6b2a00bb445ecb7351c7e4f69cc0a7a2d7fe0627212ccdc3ac96dc4632d0",
+    "line": 14,
+    "record_key": "Orc Bloodline ~ Bloodline Arcana"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

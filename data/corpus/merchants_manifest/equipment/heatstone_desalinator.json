@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 10.0,
+    "description": "Most desalination equipment is rare, slow, and energy-intensive enough that magic is the preferred method for turning salt water into fresh drinking water. The power provided by this device's heatstones accelerates the desalination process considerably. The user of a heatstone desalinator can place 1 gallon of salt water into the device and receive a gallon of fresh water in 1 minute, with no additional effort required on her own part.",
+    "key": "Heatstone Desalinator",
+    "name": "Heatstone Desalinator",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "Most desalination equipment is rare, slow, and energy-intensive enough that magic is the preferred method for turning salt water into fresh drinking water. The power provided by this device's heatstones accelerates the desalination process considerably. The user of a heatstone desalinator can place 1 gallon of salt water into the device and receive a gallon of fresh water in 1 minute, with no additional effort required on her own part."
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 48,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_general.lst",
+    "record_key": "Heatstone Desalinator",
+    "sha256": "f3e90d75e53dc1b5667b24071dddef0bf0ff3b2f6504ddbcdd17900a8f3448aa"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Alley Witch ~ Speak to the City",
+    "name": "Speak to the City",
+    "class": "Witch",
+    "description": "An alley witch builds a special rapport with a single city. At 1st level, she can select one settlement whose type is large town size or larger. Within this settlement, she gains a +%1 bonus on initiative checks, as well as Knowledge (local), Perception, Stealth, and Sense Motive checks. The alley witch can build a rapport with a new city after 30 days of remaining there; this severs her bond to her previous settlement. |((WitchLVL+4)/5)*2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alley Witch ~ Speak to the City"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Features.Alley WitchClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An alley witch builds a special rapport with a single city. At 1st level, she can select one settlement whose type is large town size or larger. Within this settlement, she gains a +%1 bonus on initiative checks, as well as Knowledge (local), Perception, Stealth, and Sense Motive checks. The alley witch can build a rapport with a new city after 30 days of remaining there; this severs her bond to her previous settlement. |((WitchLVL+4)/5)*2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 209,
+    "record_key": "Alley Witch ~ Speak to the City"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

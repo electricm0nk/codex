@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Slayer Talent ~ Extinguishing Strike",
+    "name": "Extinguishing Strike*",
+    "class": "Slayer",
+    "description": "When a slayer with this talent hits a creature with a melee attack that deals sneak attack damage, any nonmagical light sources worn or carried by the creature are automatically extinguished. Once per day, the slayer can use this ability to also attempt a dispel check (as per dispel magic) against any magical sources of light a target carries, using her slayer level as the caster level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slayer Talent ~ Extinguishing Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpecialAttack.Extraordinary.SlayerTalent"
+      },
+      {
+        "key": "DESC",
+        "value": "When a slayer with this talent hits a creature with a melee attack that deals sneak attack damage, any nonmagical light sources worn or carried by the creature are automatically extinguished. Once per day, the slayer can use this ability to also attempt a dispel check (as per dispel magic) against any magical sources of light a target carries, using her slayer level as the caster level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 168,
+    "record_key": "Slayer Talent ~ Extinguishing Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

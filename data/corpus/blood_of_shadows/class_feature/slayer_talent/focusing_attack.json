@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Slayer Talent ~ Focusing Attack",
+    "name": "Focusing Attack*",
+    "class": "Slayer",
+    "description": "When a slayer selects this talent, she must choose the confused, shaken, or sickened condition. When the slayer has the selected condition and hits a creature with a melee attack that deals sneak attack damage, the slayer no longer has that condition. A slayer can take this talent up to three times. Each time, she must select a different condition that she is able to remove from herself with a melee attack that deals sneak attack damage. Even if the slayer has taken this talent multiple times, she can remove only a single effect on herself with each melee attack that deals sneak attack damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slayer Talent ~ Focusing Attack"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpecialAttack.Extraordinary.SlayerTalent"
+      },
+      {
+        "key": "DESC",
+        "value": "When a slayer selects this talent, she must choose the confused, shaken, or sickened condition. When the slayer has the selected condition and hits a creature with a melee attack that deals sneak attack damage, the slayer no longer has that condition. A slayer can take this talent up to three times. Each time, she must select a different condition that she is able to remove from herself with a melee attack that deals sneak attack damage. Even if the slayer has taken this talent multiple times, she can remove only a single effect on herself with each melee attack that deals sneak attack damage."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|confused|shaken|sickened"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|Sneak Attack using Focusing Attack can remove the %LIST condition from you."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 170,
+    "record_key": "Slayer Talent ~ Focusing Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

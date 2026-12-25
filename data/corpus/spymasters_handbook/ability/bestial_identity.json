@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:49:16Z",
+  "data": {
+    "key": "Agathiel ~ Bestial Identity",
+    "name": "Bestial Identity",
+    "description": "An agathiel's vigilante identity must invoke the appearance and behavior of a single Small or Medium creature of the animal type. The vigilante can attempt to appear to be a normal member of this animal type, but doing so imposes a -10 penalty on his Disguise check. The bonus provided by seamless guise still applies to the vigilante's attempts to appear to be an ordinary animal. Once the vigilante's animal form is selected, it cannot be changed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Agathiel ~ Bestial Identity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vigilante Class Features.AgathielClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "An agathiel's vigilante identity must invoke the appearance and behavior of a single Small or Medium creature of the animal type. The vigilante can attempt to appear to be a normal member of this animal type, but doing so imposes a -10 penalty on his Disguise check. The bonus provided by seamless guise still applies to the vigilante's attempts to appear to be an ordinary animal. Once the vigilante's animal form is selected, it cannot be changed."
+      },
+      {
+        "key": "DESC",
+        "value": "When an agathiel assumes his vigilante identity, he physically transforms into an animal, though he always retains unusual traits that set him apart from ordinary animals, as if using beast shape I, except the vigilante gains no ability adjustments and can select only a single animal ability from those listed in the spell's description. His social identity remains his true form, and unlike with beast shape I, an agathiel can remain in his animal form indefinitely. The agathiel's vigilante identity is considered a polymorph effect, and while in his vigilante identity, the agathiel is immune to other polymorph effects. Unlike with normal polymorph effects, the agathiel's equipment does not meld into his form, and instead changes shape to fit his animal form and provides the same function, though any equipment requiring hands cannot be used until he returns to his social identity.|PRECLASS:1,Vigilante=4"
+      },
+      {
+        "key": "DESC",
+        "value": "When assuming his vigilante identity, the vigilante can select two abilities provided by beast shape I, or select a single ability provided by beast shape II.|PRECLASS:1,Vigilante=8|!PRECLASS:1,Vigilante=12"
+      },
+      {
+        "key": "DESC",
+        "value": "When assuming his vigilante identity, the vigilante can select two abilities provided by beast shape II, or a single ability provided by beast shape III.|PRECLASS:1,Vigilante=12|!PRECLASS:1,Vigilante=16"
+      },
+      {
+        "key": "DESC",
+        "value": "When assuming his vigilante identity, the vigilante can select three abilities provided by beast shape III, or a single ability provided by beast shape IV.|PRECLASS:1,Vigilante=16"
+      },
+      {
+        "key": "DESC",
+        "value": "This ability alters dual identity."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/smh_abilities.lst",
+    "sha256": "1ece96e9956121eed5f3d2437716760b3f5a164c4c2e65aa448983fba69fa6b1",
+    "line": 81,
+    "record_key": "Agathiel ~ Bestial Identity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

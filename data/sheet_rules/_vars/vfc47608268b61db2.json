@@ -1,0 +1,1 @@
+{"var":"vfc47608268b61db2","label":"Arcanotoxin Charisma","declared_by":["black_markets:class_feature:arcanotoxin_charisma_damage"],"contributions":[{"rule_id":"black_markets:class_feature:arcanotoxin_charisma_damage","expr":{"Const":1},"when":"Always"}],"provenance":{}}

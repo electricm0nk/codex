@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Hinterlander ~ Imbue Arrow",
+    "name": "Imbue Arrow",
+    "class": "Hinterlander",
+    "description": "A hinterlander gains the ability to place a spell that affects an area upon an arrow. This functions exactly like the arcane archer ability of the same name.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hinterlander ~ Imbue Arrow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Hinterlander Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "A hinterlander gains the ability to place a spell that affects an area upon an arrow. This functions exactly like the arcane archer ability of the same name."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 116,
+    "record_key": "Hinterlander ~ Imbue Arrow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

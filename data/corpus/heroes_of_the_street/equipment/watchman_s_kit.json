@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 3.0,
+    "description": "This kit includes a badge (tin brooch worth 5 sp), flint and steel, a shield sconce, a signal whistle, and torches (10).",
+    "key": "Watchman's Kit",
+    "name": "Watchman's Kit",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Kit"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "SPROP",
+        "value": "This kit includes a badge (tin brooch worth 5 sp), flint and steel, a shield sconce, a signal whistle, and torches (10)."
+      }
+    ],
+    "weight_lbs": 10.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 32,
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_equip_general.lst",
+    "record_key": "Watchman's Kit",
+    "sha256": "5b07ea46f8385ca8e3429b7a31a2850c502a96a638c78f922d7563c8b761d3c7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

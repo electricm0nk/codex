@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:24Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_9)",
+    "name": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_9)",
+    "description": "You are best friends with Sandru; you've grown up together, and while Sandru has had a much more exciting life than you so far, you hope one day to follow in his footsteps and see the world - or perhaps even become an adventurer yourself. You've picked up a lot from your friend, but particularly his skill in interacting with others. You gain a +2 trait bonus on Bluff checks, and Bluff is always considered a class skill for you. In addition, in situations where Sandru is in danger, you gain a +1 trait bonus on all attack rolls against foes that threaten your friend.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait.Sandru"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You are best friends with Sandru; you've grown up together, and while Sandru has had a much more exciting life than you so far, you hope one day to follow in his footsteps and see the world - or perhaps even become an adventurer yourself. You've picked up a lot from your friend, but particularly his skill in interacting with others. You gain a +2 trait bonus on Bluff checks, and Bluff is always considered a class skill for you. In addition, in situations where Sandru is in danger, you gain a +1 trait bonus on all attack rolls against foes that threaten your friend."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff|2|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Bluff"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/jade_regent/players_guide/jrpg_abilities.lst",
+    "sha256": "ab4204ef0ddc866956687f5148ce058106976076f6dcd5f937bd60e37205923c",
+    "line": 9,
+    "record_key": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_9)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "jade_regent_players_guide:jrpg_abilities.lst:9"
+  }
+}

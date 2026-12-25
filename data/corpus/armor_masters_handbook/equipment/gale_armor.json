@@ -1,0 +1,73 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 30.0,
+    "description": "Wearer can use air walk up to 10 rounds/day, permanently under the effect of glide, if flying, increases maneuverability by one category.",
+    "key": "Gale Armor",
+    "name": "Gale Armor",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "1",
+          "TYPE=Armor",
+          "PREVAREQ:DisableArmorBonus,0"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Silken Ceremonial Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Light.ArmorProfLight.Suit.Standard"
+      },
+      {
+        "key": "COST",
+        "value": "30"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Cloth.Special Ability ~ +3 ~ Armor.Special Ability ~ Enhancement Cost|6000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "0"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wearer can use air walk up to 10 rounds/day, permanently under the effect of glide, if flying, increases maneuverability by one category."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 33,
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_equip_arms_armor.lst",
+    "record_key": "Gale Armor",
+    "sha256": "a4941ffa8b769fd874f8f6794852784ea684e867126e5b62496632a220a710f4"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

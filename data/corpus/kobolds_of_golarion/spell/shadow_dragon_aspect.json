@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Shadow Dragon Aspect",
+    "school": "Illusion",
+    "level": 4,
+    "description": "You wreathe yourself in the quasi-real form of a dragon. You gain two claw attacks (1d6+(CASTERLEVEL) slashing damage) and a bite attack (1d8+(CASTERLEVEL) piercing damage). These are primary attacks. In addition, you gain shadowy wings, granting you a fly speed equal to your base speed (good maneuverability). Your shadowy natural weapons are only half as strong as the real things, though creatures that believe them to be real are affected at full strength. A creature is permitted one Will save the first time you strike it. If it succeeds, the creature takes half damage from such attacks for the duration of the spell. If you overcome a creature's spell resistance on your first attack, that creature remains vulnerable for the spell's duration; otherwise, it's immune."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_spells.lst",
+    "sha256": "4836edcc6308c567a44f45b55249802a87738166e69249998297a2e6df84829b",
+    "line": 17,
+    "record_key": "Shadow Dragon Aspect"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

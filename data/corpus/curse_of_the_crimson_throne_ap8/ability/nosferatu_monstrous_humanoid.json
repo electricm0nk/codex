@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Nosferatu ~ Monstrous Humanoid",
+    "name": "Nosferatu ~ Monstrous Humanoid",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Nosferatu ~ Monstrous Humanoid"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8/ap8_abilities.lst",
+    "sha256": "3f7714ecbf5d5b4bca8c8ab9a84904c6c9d7209a5c7d25592455aa46fe514123",
+    "line": 28,
+    "record_key": "Nosferatu ~ Monstrous Humanoid"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

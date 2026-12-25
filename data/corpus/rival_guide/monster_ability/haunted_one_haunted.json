@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:19Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Haunted One ~ Haunted",
+    "delivery": "Extraordinary",
+    "description": "If at any point a haunted one's rider spirit feels the haunted one needs \"persuasion\" to follow its demands, the spirit can inflict 1d6 points of Constitution damage upon the haunted one as a free action, up to once per round. The haunted one can resist this Constitution damage by making a DC 20 Fortitude save-with a successful save, the spirit cannot attempt to harm the haunted one in this manner again for 24 hours.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "rival_guide:monster_ability:haunted_one_haunted",
+    "name": "Haunted",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.29",
+    "traits": [
+      "HauntedOne"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_abilities_race.lst",
+    "sha256": "629ebabe739b0154473332d946b6f422fd2de543672333e1968fc89f591c8c67",
+    "line": 22,
+    "record_key": "Haunted One ~ Haunted"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

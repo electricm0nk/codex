@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Extradimension School ~ Reshape Space",
+    "name": "Reshape Space",
+    "class": "Extradimension School",
+    "description": "Whenever you cast a spell that creates an extradimensional space or demiplane, increase the duration by %1 units (rounds, minutes, hours, etc.).|max(1,ConjurationSchoolLVL/2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Extradimension School ~ Reshape Space"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WizardClassFeatures.SpecialQuality.Supernatural.ArcaneSchoolPower.ArcaneSchoolPowerLVL1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you cast a spell that creates an extradimensional space or demiplane, increase the duration by %1 units (rounds, minutes, hours, etc.).|max(1,ConjurationSchoolLVL/2)"
+      },
+      {
+        "key": "DESC",
+        "value": "You can make one spell that creates an extradimensional space or demiplane permanent. You can have no more than one such spell made permanent in this way at a time. If you designate another spell as permanent, the previous permanent spell ends.|PREVARGTEQ:ConjurationSchoolLVL,20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 9,
+    "record_key": "Extradimension School ~ Reshape Space"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:16Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_faiths_of_corruption_foc_abilities_lst_37)",
+    "name": "Codex-Named Unit (trait_faiths_of_corruption_foc_abilities_lst_37)",
+    "description": "Because your soul is pledged to one of the Horsemen, you gain a +2 trait bonus on Fortitude saves against level-draining effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait.SaveBonus"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,PANTHEON.Horsemen"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "Because your soul is pledged to one of the Horsemen, you gain a +2 trait bonus on Fortitude saves against level-draining effects."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 trait bonus on Fortitude saves against level-draining effects"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_corruption/foc_abilities.lst",
+    "sha256": "9c49ace529a355837bee1ebcdd3ff3555ffa8904910ac609064dcd506cf63f1b",
+    "line": 37,
+    "record_key": "Codex-Named Unit (trait_faiths_of_corruption_foc_abilities_lst_37)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "faiths_of_corruption:foc_abilities.lst:37"
+  }
+}

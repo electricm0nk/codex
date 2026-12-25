@@ -1,0 +1,87 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:22:07Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_disciples_doctrine_dd_abilities_lst_31)",
+    "name": "Codex-Named Unit (trait_disciples_doctrine_dd_abilities_lst_31)",
+    "description": "The creature gains a +%1 bonus on saving throws against cold dangers, disease, heat dangers, starvation, and thirst.|StormQuahAspect",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.FaithTrait"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.Animal Focus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StormQuahAspect|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The creature gains a +%1 bonus on saving throws against cold dangers, disease, heat dangers, starvation, and thirst.|StormQuahAspect"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StormQuahAspect|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StormQuahAspect|2|PRELEVEL:MIN=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StormQuahAspect|2|PRELEVEL:MIN=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalFocusSnakeDisabled|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 trait bonus against cold, disease, heat, starvation and thirst|StormQuahAspect"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities.lst",
+    "sha256": "c3051a5b224d38c2b98a90e5a162878f6641d7186b5c90f279c5aba3fd00a69d",
+    "line": 31,
+    "record_key": "Codex-Named Unit (trait_disciples_doctrine_dd_abilities_lst_31)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "disciples_doctrine:dd_abilities.lst:31"
+  }
+}

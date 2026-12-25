@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Dorn-Dergar Master",
+    "category": "Combat",
+    "name": "Dorn-Dergar Master",
+    "description": "You can use a dorn-dergar with only one hand. You can use a dorn-dergar as a one-handed weapon. When using it one-handed, changing whether it's a normal or reach weapon is a full-round action. If you have the Darting Viper feat, changing its reach is a move action.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Two-Weapon Fighting",
+      "PRETOTALAB:4",
+      "PREWEAPONPROF:1,Dorn-Dergar (Dwarven)"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dwarves_of_golarion/dog_feats.lst",
+    "sha256": "c6b3d5971beb691649cfa8699a5b61857e376ab729b65943c51c552ee4c1c0ea",
+    "line": 11,
+    "record_key": "Dorn-Dergar Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

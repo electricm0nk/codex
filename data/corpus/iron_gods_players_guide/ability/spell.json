@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:03:23Z",
+  "data": {
+    "key": "Against the Technic League ~ Spell",
+    "name": "Spell",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Against the Technic League ~ Spell"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Against the Technic League"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|Increase the save DC of your spells by 1 against targets you know are associated with the Technic League."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/iron_gods/players_guide/ig_abilities.lst",
+    "sha256": "c6d8f03d3ef857826d0127c88cbf1010af7b92874f92957f6bae7570a7863238",
+    "line": 15,
+    "record_key": "Against the Technic League ~ Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

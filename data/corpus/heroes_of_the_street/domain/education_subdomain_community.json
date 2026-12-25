@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:43:58Z",
+  "data": {
+    "key": "Education Subdomain (Community)",
+    "name": "Education Subdomain (Community)",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Education Subdomain (Community)],[PREVARLT:CommunityDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Calming Touch|!PREABILITY:1,CATEGORY=Internal,DisableDomainLVL1 (Community)|PREVARGTEQ:DomainCommunityAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Teaching Moment|PREVARGTEQ:DomainCommunityAbilityTriggerLVL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Domain Base ~ Community"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Education Subdomain (Community)=1|Know The Enemy|Education Subdomain (Community)=2|Fox's Cunning|Education Subdomain (Community)=3|Prayer|Education Subdomain (Community)=4|Imbue with Spell Ability|Education Subdomain (Community)=5|Telepathic Bond|Education Subdomain (Community)=6|Battlemind Link|Education Subdomain (Community)=7|Refuge|Education Subdomain (Community)=8|Circle of Clarity|Education Subdomain (Community)=9|Miracle"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Community"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_domains.lst",
+    "sha256": "b85fd0b04a8048bb0b2f119edc5f3f345cdd6a1cb3ec46e3c09f417d84847ec1",
+    "line": 13,
+    "record_key": "Education Subdomain (Community)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

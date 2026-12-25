@@ -1,0 +1,75 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:05:08Z",
+  "data": {
+    "ability_keys": [
+      "kingmaker_players_guide:companion:companion_advancement_elk"
+    ],
+    "corpus_key": "Companion (Elk)",
+    "external_ability_refs": [],
+    "key": "kingmaker_players_guide:companion:companion_elk",
+    "monster_class": "Companion:2",
+    "name": "Companion (Elk)",
+    "natural_armor": null,
+    "natural_attacks": [
+      {
+        "damage_dice": null,
+        "name": "Gore"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Companion",
+    "reach_feet": 5,
+    "record_type": "creature",
+    "size": "M",
+    "source_page": "p.7",
+    "speeds": [
+      {
+        "feet": 50,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 2
+      },
+      {
+        "ability": "DEX",
+        "amount": 6
+      },
+      {
+        "ability": "CON",
+        "amount": 4
+      },
+      {
+        "ability": "INT",
+        "amount": -8
+      },
+      {
+        "ability": "WIS",
+        "amount": 4
+      },
+      {
+        "ability": "CHA",
+        "amount": -6
+      }
+    ],
+    "type_segments": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/kingmaker/players_guide/kmpg_races_companion.lst",
+    "sha256": "9f9d0498de6f6ccf255726d723542383122d7b53a21ad8bc9bee5a6fc00ec53a",
+    "line": 9,
+    "record_key": "Companion (Elk)"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

@@ -1,0 +1,1 @@
+{"var":"v2cdb03b206289ad5","label":"Domain Banishment LVL","declared_by":["blood_of_angels:ability:inquisitor_domain_banishment_inquisition"],"contributions":[{"rule_id":"blood_of_angels:ability:inquisitor_domain_banishment_inquisition","expr":{"Var":"v925c9ebdb6fe293e"},"when":"Always"}],"provenance":{}}

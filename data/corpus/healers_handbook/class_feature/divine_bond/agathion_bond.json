@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Divine Bond ~ Agathion Bond",
+    "name": "Agathion Bond",
+    "class": "Divine Bond",
+    "description": "As a standard action, the paladin can call forth an agathion spirit that bonds to her healing hands for %1 minutes, causing her to manifest physical traits evocative of one kind of agathion. This bond allows the paladin to add +%2 hit points that she restores with her spells, her lay on hands ability, and her channel energy ability. The paladin can use this ability %3 times per day.|AgathionBondDuration|AgathionBondBonus|AgathionBondTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Divine Bond ~ Agathion Bond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PaladinClassFeatures.SpecialQuality.SpellLike.DivineBond.Divine Bond"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "Paladin_CF_BondedWeapon,0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AgathionBondDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AgathionBondBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AgathionBondTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, the paladin can call forth an agathion spirit that bonds to her healing hands for %1 minutes, causing her to manifest physical traits evocative of one kind of agathion. This bond allows the paladin to add +%2 hit points that she restores with her spells, her lay on hands ability, and her channel energy ability. The paladin can use this ability %3 times per day.|AgathionBondDuration|AgathionBondBonus|AgathionBondTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AgathionBondDuration|DivineBondLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AgathionBondBonus|CHA+min((1+((DivineBondLVL-5)/3)),5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AgathionBondTimes|min((1+((DivineBondLVL-5)/4)),4)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|AgathionBondTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 103,
+    "record_key": "Divine Bond ~ Agathion Bond"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

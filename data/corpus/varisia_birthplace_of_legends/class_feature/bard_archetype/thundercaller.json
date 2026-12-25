@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Bard Archetype ~ Thundercaller",
+    "name": "Thundercaller",
+    "class": "Bard Archetype",
+    "description": "Among the mystical leaders of the Shoanti are those who speak for the spirits of the land, who bear the knowledge of the ancients, and whose voices ring like thunder, calling the sky's wrath down upon their enemies.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bard Archetype ~ Thundercaller"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.BardArchetype.BardBardicKnowledge.BardInspireCompetence.BardSuggestion.BardMassSuggestion.BardDirgeOfDoom.BardFrighteningTune"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Bard=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Bard Archetype ~ Thundercaller],[!PREABILITY:1,CATEGORY=Archetype,TYPE.BardInspireCourage,TYPE.BardInspireCompetence,TYPE.BardInspireGreatness,TYPE.BardInspireHeroics,TYPE.BardCountersong,TYPE.BardBardicKnowledge,TYPE.BardLoreMaster]"
+      },
+      {
+        "key": "DESC",
+        "value": "Among the mystical leaders of the Shoanti are those who speak for the spirits of the land, who bear the knowledge of the ancients, and whose voices ring like thunder, calling the sky's wrath down upon their enemies."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Bard Class Feature|AUTOMATIC|Thundercaller ~ Bound to the Land|PRECLASS:1,Bard=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Bard Class Feature|AUTOMATIC|Thundercaller ~ Thunder Call|PRECLASS:1,Bard=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Bard Class Feature|AUTOMATIC|Thundercaller ~ Incite Rage|PRECLASS:1,Bard=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Bard Class Feature|AUTOMATIC|Thundercaller ~ Call Lightning|PRECLASS:1,Bard=8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Bard Class Feature|AUTOMATIC|Thundercaller ~ Call Lightning Storm|PRECLASS:1,Bard=14"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Bard"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_abilities_class.lst",
+    "sha256": "297886494de334763fd7e7cbbcc8a335a7ae40023e29929c86fed0d355563dd5",
+    "line": 8,
+    "record_key": "Bard Archetype ~ Thundercaller"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

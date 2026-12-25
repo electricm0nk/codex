@@ -1,0 +1,264 @@
+{
+  "campaign": "Second Darkness, Chapter 4 - Endless Night (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "second_darkness_ap16",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "ap16_equip_general.lst",
+        "ap16_equip_magic_items.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "ap16_feats.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {},
+      "files": [
+        "ap16_races.lst"
+      ],
+      "held": 5,
+      "pcgen": 5
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "ap16_abilities_race.lst"
+      ],
+      "held": 26,
+      "pcgen": 26
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "ap16_spells.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 8,
+    "isogl": true,
+    "records_processed": 41,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/second_darkness/ap16",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 85,
+        "date": "2008-11"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 53,
+        "module": "second_darkness_ap16"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 57,
+        "code": "AP16"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 67
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 67
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 67
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 67,
+        "code": "AP16"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 67
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 63
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 50,
+        "variant": "SecondDarknessAp16"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 50
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 50
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 50
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 8
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 8
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 14
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 14
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 36,
+        "monster_name": "Second Darkness, Chapter 4 - Endless Night"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 36,
+        "code": "AP16",
+        "label": "Second Darkness, Chapter 4 - Endless Night"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 36,
+        "code": "AP16"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 67,
+        "variant": "SecondDarknessAp16"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 67,
+        "variant": "SecondDarknessAp16"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 67,
+        "variant": "SecondDarknessAp16"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 44,
+        "code": "AP16"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 8,
+        "code": "AP16"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 8,
+        "code": "AP16"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 38,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Second Darkness, Chapter 4 - Endless Night (Conversion)",
+        "lst_rel": "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_spells.lst",
+        "spell_id": "second_darkness_ap16",
+        "table_id": "second_darkness_ap16/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 8,
+        "spell_id": "second_darkness_ap16"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 8,
+        "spell_file": "ap16_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 8
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 8
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 8,
+        "code": "AP16"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/second_darkness/ap16\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/second_darkness/ap16/*.pcc"
+    }
+  ]
+}

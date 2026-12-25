@@ -82,46 +82,18 @@ use codex::rules_core::rules_catalog::pathfinder_unchained::class_chassis::PuCla
 
 use crate::class_catalog::ClassCatalogEntryDto;
 
-/// The `classes`-family book directories that hold at least one conventional
-/// class. Shared, deliberately identical -- same books, same ORDER -- to
-/// `codex::rules_core::pilot_compute::generic_class_chassis`'s own list: the
-/// two modules serve the same population, one for the browser and one for
-/// character creation. SD-36 Epic F2a appended `core_rulebook` and
-/// `advanced_players_guide` LAST in both lists: their 18 prestige classes,
-/// CRB's NPC and `Ex-*` classes and APG's base and `Ex-*` classes join the
-/// browser; the ten CRB base classes the tabled catalog already prints are not
-/// re-listed (see [`generic_class_catalog_entries`]).
-const CLASS_FAMILY_BOOKS: [&str; 21] = [
-    "adventurers_guide",
-    "book_of_the_damned_volume_1",
-    "book_of_the_damned_volume_2",
-    "inner_sea_combat",
-    "inner_sea_gods",
-    "inner_sea_intrigue",
-    "inner_sea_magic",
-    "inner_sea_world_guide",
-    "occult_adventures",
-    "ultimate_combat",
-    "ultimate_intrigue",
-    "ultimate_magic",
-    "ultimate_wilderness",
-    "ultimate_psionics",
-    // A Campaign Setting book added through the one book table: one prestige class (Technomancer).
-    "technology_guide",
-    // Campaign Setting books of the first book lane batch: one prestige class each (Mystery Cultist,
-    // Bloatmage, Balanced Scale of Abadar).
-    "chronicle_of_the_righteous",
-    "city_of_strangers",
-    "dark_markets",
-    // Its class lines only modify other books' classes (no class record of its own today).
-    "melee_tactics_toolbox",
-    "core_rulebook",
-    "advanced_players_guide",
-];
+// The `classes`-family book directories that hold at least one conventional
+// class: the one list `codex::rules_core::pilot_compute::generic_class_chassis` holds (generated
+// from each book's `book.json` by `scripts/book_registry.py`), so the browser and character
+// creation read the same books in the same ORDER. SD-36 Epic F2a appended `core_rulebook` and
+// `advanced_players_guide` LAST: their 18 prestige classes, CRB's NPC and `Ex-*` classes and
+// APG's base and `Ex-*` classes join the browser; the ten CRB base classes the tabled catalog
+// already prints are not re-listed (see [`generic_class_catalog_entries`]).
+use codex::rules_core::pilot_compute::CLASS_FAMILY_BOOKS;
 
 /// [`CLASS_FAMILY_BOOKS`] keyed by game system (SD-37 E1.2): the list above is the
 /// [`GameSystem::Pathfinder1e`] entry; no other system registers a class-family book yet.
-const CLASS_FAMILY_BOOK_REGISTRY: BookRegistry<&str> = BookRegistry::pathfinder_only(&CLASS_FAMILY_BOOKS);
+const CLASS_FAMILY_BOOK_REGISTRY: BookRegistry<&str> = BookRegistry::pathfinder_only(CLASS_FAMILY_BOOKS);
 
 /// One conventional class's evaluated progression, still in the raw record
 /// form the module test suite checks before it is mapped into
@@ -252,9 +224,13 @@ mod tests {
     #[test]
     fn class_family_books_end_with_crb_then_apg_and_every_shadowed_slug_is_named() {
         let n = CLASS_FAMILY_BOOKS.len();
-        // 16 + melee_tactics_toolbox (no class record of its own today) + technology_guide + the first
-        // book lane batch's 3 books.
-        assert_eq!(n, 21);
+        // Every book whose book.json names the generated list, then the two core books.
+        let listed = std::fs::read_dir(repo().join("data/corpus"))
+            .expect("corpus")
+            .filter_map(|e| std::fs::read_to_string(e.ok()?.path().join("book.json")).ok())
+            .filter(|text| serde_json::from_str::<serde_json::Value>(text).is_ok_and(|m| m["registry"]["class_family_books"].is_array()))
+            .count();
+        assert_eq!(n, listed + 2);
         assert_eq!(&CLASS_FAMILY_BOOKS[n - 2..], &["core_rulebook", "advanced_players_guide"]);
         let (records, _) = load_generic_class_progressions(&repo());
         let mut first: std::collections::BTreeMap<String, String> = Default::default();
@@ -268,18 +244,28 @@ mod tests {
             }
         }
         shadowed.sort();
+        // The big join's books add five, each a reprint the newer printing shadows (`SOURCEDATE:` in
+        // `registry.book_source_dates`): undead_slayers_handbook 2014-04 over core_rulebook 2009-08,
+        // inner_sea_intrigue 2016-06 over taldor_echoes_of_glory 2009-01, adventurers_guide 2017-06 over
+        // seekers_of_secrets 2009-10 (two) and andoran_spirit_of_liberty 2009-11.
         let expected: Vec<(String, String, String)> = [
+            ("arcane_trickster", "undead_slayers_handbook", "core_rulebook"),
             ("codex_named_unit_class_adventurers_guide_ag_classes_lst_170", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_279", "adventurers_guide", "seekers_of_secrets"),
             ("codex_named_unit_class_adventurers_guide_ag_classes_lst_325", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_397", "adventurers_guide", "andoran_spirit_of_liberty"),
             ("codex_named_unit_class_inner_sea_magic_ism_classes_lst_62", "adventurers_guide", "inner_sea_magic"),
+            ("lion_blade", "inner_sea_intrigue", "taldor_echoes_of_glory"),
+            ("student_of_war", "adventurers_guide", "seekers_of_secrets"),
         ]
         .iter()
         .map(|(s, a, b)| (s.to_string(), a.to_string(), b.to_string()))
         .collect();
         assert_eq!(shadowed, expected, "(slug, first book, shadowed book)");
         // Distinct slugs: the same 126 `generic_class_chassis` resolves (122 + the Technomancer + the
-        // first book lane batch's 3 prestige classes).
-        assert_eq!(first.len(), 126);
+        // first book lane batch's 3 prestige classes + the fourth batch's Envoy of Balance).
+        // 127 -> 156: the big join's records, 164 less the 8 shadowed pairs above.
+        assert_eq!(first.len(), 156);
     }
 
     #[test]
@@ -327,8 +313,9 @@ mod tests {
         // `advanced_players_guide` (+17: 6 base, Antipaladin, 2 `Ex-*`, 8
         // prestige; Eidolon is `Monster`) appended -- the same +44 as
         // `generic_class_chassis`'s 78 -> 122, since neither book repeats a slug.
-        // + technology_guide's Technomancer: 126. + the first book lane batch's 3 prestige classes: 129.
-        assert_eq!(records.len(), 129);
+        // + technology_guide's Technomancer: 126. + the first book lane batch's 3 prestige classes: 129. + Envoy of Balance: 130.
+        // 130 -> 164, the assertion's own `left`: the big join's books' class records.
+        assert_eq!(records.len(), 164);
     }
 
     #[test]
@@ -415,8 +402,9 @@ mod tests {
         // + technology_guide's Technomancer: 113.
         // + 1: the two Cyphermage printings now share a neutral slug, and only one book declares
         // the name product identity, so one prints the name and the other the neutral name: 114.
-        // + the first book lane batch's 3 prestige classes: 117.
-        assert_eq!(distinct.len(), 117);
+        // + the first book lane batch's 3 prestige classes: 117. + the fourth batch's Envoy of Balance: 118.
+        // 118 -> 149, the assertion's own `left`: the big join's books' classes.
+        assert_eq!(distinct.len(), 149);
         // None shares a display name with an existing CRB/PU row (would
         // silently merge into an unrelated progression otherwise).
         let crb_pu_names = [

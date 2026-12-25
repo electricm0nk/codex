@@ -1,0 +1,1 @@
+{"var":"vdcb4ee7c2ccd6610","label":"Opportunist Lvl","declared_by":["halflings_of_golarion:class:opportunist"],"contributions":[{"rule_id":"halflings_of_golarion:class:opportunist","expr":{"ClassLevel":"opportunist"},"when":"Always"}],"provenance":{}}

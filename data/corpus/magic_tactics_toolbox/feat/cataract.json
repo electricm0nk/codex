@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Cataract",
+    "category": "Blood Hex",
+    "name": "Cataract",
+    "description": "You can curse the eyes of a wounded enemy. As a full-round action, you can curse a creature you've dealt damage to since the beginning of your last turn. The creature must succeed at a Fortitude save (DC ) or its eyes become milky and its vision is obscured. For 1 round, any target the creature makes a ranged touch attack against gains concealment for the purposes of that attack. You can target a creature with the same blood hex at most once every 24 hours, whether it is affected by the blood hex or not. You can use blood hexes per day. You can use the same blood hex multiple times, as long as you don't exceed your total uses of blood hexes for the day. [Special] A shaman or witch with this blood hex can use it against any creature she has dealt damage to in the past minute. A shaman or witch can use this blood hex as a standard action. A shaman or witch can use blood hexes an unlimited number of times per day, but still cannot target the same creature with the same blood hex more than once every 24 hours. This hex can be extended normally using the cackle hex or the chant hex.",
+    "prerequisites": [
+      "PREVARGTEQ:PreStatScore_INT,13",
+      "PRESKILL:2,Perception=5,Use Magic Device=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 17,
+    "record_key": "Cataract"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

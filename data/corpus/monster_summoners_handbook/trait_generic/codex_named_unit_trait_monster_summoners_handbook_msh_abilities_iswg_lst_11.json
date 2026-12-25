@@ -1,0 +1,71 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:09:44Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_monster_summoners_handbook_msh_abilities_iswg_lst_11)",
+    "name": "Codex-Named Unit (trait_monster_summoners_handbook_msh_abilities_iswg_lst_11)",
+    "description": "You gain a +2 trait bonus on Knowledge checks to identify devils (and their special powers and weaknesses) and a +1 trait bonus on weapon damage rolls against devils.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 trait bonus on Knowledge checks to identify devils (and their special powers and weaknesses) and a +1 trait bonus on weapon damage rolls against devils."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Knowledge (Planes)=ID devils|2|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+1 on damage vs. devils"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/support/msh_abilities_iswg.lst",
+    "sha256": "b91075f58359dbaf465b8a5f5e95584cb25c8586a68702f6882cf9c2206d7e2a",
+    "line": 11,
+    "record_key": "Codex-Named Unit (trait_monster_summoners_handbook_msh_abilities_iswg_lst_11)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "monster_summoners_handbook:msh_abilities_iswg.lst:11"
+  }
+}

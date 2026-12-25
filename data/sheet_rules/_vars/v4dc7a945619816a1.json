@@ -1,0 +1,1 @@
+{"var":"v4dc7a945619816a1","label":"Shaman Restoration Spirit","declared_by":["healers_handbook:class_feature:shaman_spirit_restoration"],"contributions":[{"rule_id":"healers_handbook:class_feature:shaman_spirit_restoration","expr":{"Const":1},"when":"Always"}],"provenance":{}}

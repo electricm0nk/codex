@@ -238,6 +238,10 @@ pub fn rule_for_explanation(package: &SheetRulePackage, class_slug: &str, explan
     let min_scoped_len = class_words.len() + 1;
 
     let mut best: Vec<Candidate> = Vec::new();
+    // Made once per package: splitting every slug into words on each call was most of a held set's time.
+    let class_features = package
+        .class_feature_words
+        .get_or_init(|| package.slugs_of_kind(CLASS_FEATURE_KIND).map(|slug| (slug.to_owned(), words(slug))).collect());
 
     // The sliding window: try the fullest tail first, then progressively shorter dot-segment
     // suffixes. Every window position's qualifying matches compete on the same scale below, so
@@ -257,15 +261,15 @@ pub fn rule_for_explanation(package: &SheetRulePackage, class_slug: &str, explan
         // raw tail first is what lets an exact match to one of THESE win outright, before any
         // collapsed/looser interpretation below gets a vote.
         let raw_query: Vec<String> = class_words.iter().cloned().chain(tail_words.iter().cloned()).collect();
-        for slug in package.slugs_of_kind(CLASS_FEATURE_KIND) {
+        for (slug, candidate_words) in class_features {
+            let slug = slug.as_str();
             // Refuses the bare class slug (the class's own principal rule) explicitly, on top
             // of the length check below already excluding it -- belt and suspenders, per the
             // spec's own "under any circumstance" wording.
             if slug == class_slug || !slug.starts_with(&scope_prefix) {
                 continue;
             }
-            let candidate_words = words(slug);
-            let (lcp, exact) = longest_common_prefix(&raw_query, &candidate_words);
+            let (lcp, exact) = longest_common_prefix(&raw_query, candidate_words);
             if lcp < min_scoped_len {
                 continue;
             }
@@ -297,12 +301,12 @@ pub fn rule_for_explanation(package: &SheetRulePackage, class_slug: &str, explan
         if tail_words.len() > class_words.len() && tail_words[..class_words.len()] == class_words[..] {
             let collapsed_tail = &tail_words[class_words.len()..];
             let collapsed_query: Vec<String> = class_words.iter().cloned().chain(collapsed_tail.iter().cloned()).collect();
-            for slug in package.slugs_of_kind(CLASS_FEATURE_KIND) {
+            for (slug, candidate_words) in class_features {
+                let slug = slug.as_str();
                 if slug == class_slug || !slug.starts_with(&scope_prefix) {
                     continue;
                 }
-                let candidate_words = words(slug);
-                let (lcp, exact) = longest_common_prefix(&collapsed_query, &candidate_words);
+                let (lcp, exact) = longest_common_prefix(&collapsed_query, candidate_words);
                 if lcp < min_scoped_len {
                     continue;
                 }
@@ -340,12 +344,13 @@ pub fn rule_for_explanation(package: &SheetRulePackage, class_slug: &str, explan
         // replaced -- "a bare class-slug-only candidate could never fully consume a real
         // (non-empty) tail" -- was wrong, and the spec's "never under any circumstance" guard
         // belongs here too, not only in the scoped tier.
-        for slug in package.slugs_of_kind(CLASS_FEATURE_KIND) {
-            if slug == class_slug {
+        for (slug, candidate_words) in class_features {
+            let slug = slug.as_str();
+            // An exact match is as long as the tail: a candidate of another length cannot be one.
+            if slug == class_slug || candidate_words.len() != tail_words.len() {
                 continue;
             }
-            let candidate_words = words(slug);
-            let (lcp, exact) = longest_common_prefix(&tail_words, &candidate_words);
+            let (lcp, exact) = longest_common_prefix(&tail_words, candidate_words);
             if lcp != tail_words.len() || lcp != candidate_words.len() {
                 continue;
             }

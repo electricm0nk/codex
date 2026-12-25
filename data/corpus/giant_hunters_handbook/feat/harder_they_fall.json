@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Teamwork"
+    ],
+    "key": "Harder They Fall",
+    "category": "Combat",
+    "name": "Harder They Fall",
+    "description": "You can work with an ally to move or knock over a foe that's too large for either of you to overcome alone. When you use aid another to grant an ally who also has this feat a +2 bonus on the attack roll for a bull rush or trip combat maneuver, the ally can attempt that maneuver even against foes two or more size categories larger than herself.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Combat Expertise,Power Attack",
+      "PRESTAT:2,STR=13,INT=13",
+      "PRETEXT:Str 13, Int 13, Combat Expertise, Power Attack"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_feats.lst",
+    "sha256": "f5137789cdccd1fdea8d4b55db8a50d38a8f5f9025516b6e9fe2f914b73690fd",
+    "line": 18,
+    "record_key": "Harder They Fall"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

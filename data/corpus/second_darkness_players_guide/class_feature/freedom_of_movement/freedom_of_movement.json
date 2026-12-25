@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Freedom of Movement ~ Liberator",
+    "name": "Freedom of Movement",
+    "class": "Freedom of Movement",
+    "description": "The liberator's focus against slavery and restriction to mobility develops into a potent resistance to restraint. He is now treated as if under the effects of a freedom of movement spell at all times. This ability cannot be dispelled. Once per day, he can also use freedom of movement as a spell-like ability (caster level equals his class level) to share this benefit with others.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Freedom of Movement ~ Liberator"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.ModifyMovement"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The liberator's focus against slavery and restriction to mobility develops into a potent resistance to restraint. He is now treated as if under the effects of a freedom of movement spell at all times. This ability cannot be dispelled. Once per day, he can also use freedom of movement as a spell-like ability (caster level equals his class level) to share this benefit with others."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_abilities_class.lst",
+    "sha256": "8a1d140b3ff4221dc9fc7413c2ea6580bcbc19f988226f9a701fe3903bc12fcc",
+    "line": 7,
+    "record_key": "Freedom of Movement ~ Liberator"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

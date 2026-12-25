@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:07:55Z",
+  "data": {
+    "key": "Familiar (Arctic Fox)",
+    "name": "Familiar (Arctic Fox)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/players_guide/rowpg_abilities.lst",
+    "sha256": "848e02c9382150ff0fc258e71ce2ffe47c3340bc9dca17163e70b98d22d9af5c",
+    "line": 18,
+    "record_key": "Familiar (Arctic Fox)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

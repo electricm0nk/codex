@@ -1,0 +1,61 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/PEOPLE_OF_THE_NORTH_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Cold Celerity",
+      "category": "General",
+      "name": "Cold Celerity",
+      "description": "You are a child of the frozen north, and you draw your strength from the biting cold and unforgiving conditions. When you are in conditions of severe cold (below 0° F), you gain a +2 bonus on initiative checks and a +1 bonus on attack rolls . In addition, you gain the same bonuses for 1 round after any round in which you take cold damage."
+    },
+    {
+      "key": "Trlbal Scars (Bearpelt)",
+      "category": "General",
+      "name": "Trlbal Scars (Bearpelt)",
+      "description": "You endured the grueling coming-of-age rituals of your tribe or following, and proudly bear the scars that grant you the blessings of your tribe's ancestors or totem. You gain 6 hit points. In addition, you gain a +1 bonus on Fortitude saves and a +2 bonus on Intimidate checks."
+    },
+    {
+      "key": "Trlbal Scars (Greattusk)",
+      "category": "General",
+      "name": "Trlbal Scars (Greattusk)",
+      "description": "You endured the grueling coming-of-age rituals of your tribe or following, and proudly bear the scars that grant you the blessings of your tribe's ancestors or totem. You gain 6 hit points. In addition, you gain a +2 bonus on combat maneuver checks to make bull rush or overrun maneuvers and a +2 bonus on Ride checks."
+    },
+    {
+      "key": "Trlbal Scars (Ice Chasm)",
+      "category": "General",
+      "name": "Trlbal Scars (Ice Chasm)",
+      "description": "You endured the grueling coming-of-age rituals of your tribe or following, and proudly bear the scars that grant you the blessings of your tribe's ancestors or totem. You gain 6 hit points. In addition, you gain a +1 bonus on Reflex saves and a +2 bonus on Climb checks."
+    },
+    {
+      "key": "Trlbal Scars (Night Hunt)",
+      "category": "General",
+      "name": "Trlbal Scars (Night Hunt)",
+      "description": "You endured the grueling coming-of-age rituals of your tribe or following, and proudly bear the scars that grant you the blessings of your tribe's ancestors or totem. You gain 6 hit points. In addition, you gain a +2 bonus on Perception and Survival checks."
+    },
+    {
+      "key": "Trlbal Scars (Raptorscale)",
+      "category": "General",
+      "name": "Trlbal Scars (Raptorscale)",
+      "description": "You endured the grueling coming-of-age rituals of your tribe or following, and proudly bear the scars that grant you the blessings of your tribe's ancestors or totem. You gain 6 hit points. In addition, your base land speed increases by 5 feet, and you gain a +2 bonus on Acrobatics checks."
+    },
+    {
+      "key": "Trlbal Scars (Slothjaw)",
+      "category": "General",
+      "name": "Trlbal Scars (Slothjaw)",
+      "description": "You endured the grueling coming-of-age rituals of your tribe or following, and proudly bear the scars that grant you the blessings of your tribe's ancestors or totem. You gain 6 hit points. In addition, you You gain a +1 bonus on Will saves and a +2 bonus on Handle Animal checks."
+    },
+    {
+      "key": "Witchbreaker",
+      "category": "Combat",
+      "name": "Witchbreaker",
+      "description": "Your training and skill in combating witches and hags have made you resistant to their magic, and you can disrupt their magical hatred. You gain a +2 bonus on saving throws against the hexes, spells, spell-like abilities, and supernatural abilities of witches and hags. In addition, whenever you score a critical hit against such a creature, any allies under the effects of a mind-affecting effect from that creature may attempt a new save against the effect as an immediate action."
+    }
+  ]
+}

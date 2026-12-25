@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Discovery ~ Antidote",
+    "name": "Antidote",
+    "class": "Alchemist",
+    "description": "The eldritch poisoner can sacrifice one use of her arcanotoxin to create an extract of",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Antidote"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialQuality.AlchemistDiscovery.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Archetype,Alchemist Archetype ~ Eldritch Poisoner"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "DESC",
+        "value": "The eldritch poisoner can sacrifice one use of her arcanotoxin to create an extract of"
+      },
+      {
+        "key": "DESC",
+        "value": "delay poison,|PREVARLT:AlchemistDiscoveryLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "neutralize poison,|PREVARGTEQ:AlchemistDiscoveryLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "which she can feed to an adjacent, willing creature as a standard action."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 37,
+    "record_key": "Discovery ~ Antidote"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

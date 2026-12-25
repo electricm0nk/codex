@@ -1,0 +1,373 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/BLOOD_OF_SHADOWS_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "BOS",
+      "key": "Brilliant Bulwark",
+      "name": "Brilliant Bulwark",
+      "category": "ArmsArmor",
+      "cost_gp": 9655.0,
+      "weight_lbs": 4.0,
+      "description": "Glows as a torch on command. Wielder can expend minutes of daylight duration to increase the save DC of the blinding ability by 1 for every 2 minutes expended.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Feast of Rats",
+      "name": "Feast of Rats",
+      "category": "ArmsArmor",
+      "cost_gp": 45425.0,
+      "weight_lbs": 1.0,
+      "description": "Damage and crit as by specific weapon form used. Can be thrown on ground to create a damaging fog cloud.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Torment of the Midnight Lord",
+      "name": "Torment of the Midnight Lord",
+      "category": "ArmsArmor",
+      "cost_gp": 64300.0,
+      "weight_lbs": 6.0,
+      "description": "Damage and crit as by specific weapon form used. Damage dealt resists all healing.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Gloom",
+      "name": "Gloom",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Eye-Stealing Locket",
+      "name": "Eye-Stealing Locket",
+      "category": "General",
+      "cost_gp": 24000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Faithful Lantern",
+      "name": "Faithful Lantern",
+      "category": "General",
+      "cost_gp": 2500.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Luminous Lockpicks",
+      "name": "Luminous Lockpicks",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Mesmerizing Tattoo",
+      "name": "Mesmerizing Tattoo",
+      "category": "General",
+      "cost_gp": 10800.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Palelight Torch",
+      "name": "Palelight Torch",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Penumbra Tattoo",
+      "name": "Penumbra Tattoo",
+      "category": "General",
+      "cost_gp": 24000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Radiant Panel",
+      "name": "Radiant Panel",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Rod (Delumination)",
+      "name": "Rod (Delumination)",
+      "category": "General",
+      "cost_gp": 35000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Rod (Eclipsed/Lesser)",
+      "name": "Rod (Eclipsed/Lesser)",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Rod (Eclipsed)",
+      "name": "Rod (Eclipsed)",
+      "category": "General",
+      "cost_gp": 5500.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Rod (Eclipsed/Greater)",
+      "name": "Rod (Eclipsed/Greater)",
+      "category": "General",
+      "cost_gp": 12250.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Rod (Snuffing/Lesser)",
+      "name": "Rod (Snuffing/Lesser)",
+      "category": "General",
+      "cost_gp": 9000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Rod (Snuffing)",
+      "name": "Rod (Snuffing)",
+      "category": "General",
+      "cost_gp": 32500.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Rod (Snuffing/Greater)",
+      "name": "Rod (Snuffing/Greater)",
+      "category": "General",
+      "cost_gp": 73000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Shadowbond Tunic",
+      "name": "Shadowbond Tunic",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Shawl of Shadowy Disguise",
+      "name": "Shawl of Shadowy Disguise",
+      "category": "General",
+      "cost_gp": 1350.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Soles of the Silent Stride",
+      "name": "Soles of the Silent Stride",
+      "category": "General",
+      "cost_gp": 8250.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Swirling Smoke Tattoo",
+      "name": "Swirling Smoke Tattoo",
+      "category": "General",
+      "cost_gp": 12500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Tome of Dissolution",
+      "name": "Tome of Dissolution",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Voidlight Lantern",
+      "name": "Voidlight Lantern",
+      "category": "General",
+      "cost_gp": 30000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Material ~ Shadowcraft",
+      "name": "Shadowcraft Weapon",
+      "category": "Equipmods",
+      "cost_gp": 12500.0,
+      "weight_lbs": null,
+      "description": "Malleable weapon. Must remain same basic type (melee or ranged, and light, one-handed, or two-handed). Deals minimum damage if target makes Will save.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Special Ability ~ Beaming ~ Ranged",
+      "name": "Beaming",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Creates orbs that fire searing light at foes",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Special Quality ~ Shadowcraft / Enervative ~ Weapon",
+      "name": "Enervative Shadowcraft Weapon",
+      "category": "Equipmods",
+      "cost_gp": 23500.0,
+      "weight_lbs": null,
+      "description": "Deals negative level on critical hit with failed Will save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Special Quality ~ Shadowcraft / Focused ~ Melee",
+      "name": "Focused Shadowcraft Weapon",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "As a swift action, can be used to increase the caster level of any spell of the shadow subschool or spell with the darkness or shadow descriptors by 1",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Special Quality ~ Shadowcraft / Lashing ~ Melee",
+      "name": "Lashing Shadowcraft Weapon",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Can increase reach by 5 feet on command",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Special Ability ~ Shadowshooting ~ Ranged",
+      "name": "Shadowshooting",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Creates shadowstuff ammunition. If target makes Will save, weapon deals minimum damage for that round.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Shadow Stuff",
+      "name": "Shadow Stuff",
+      "category": "Equipmods",
+      "cost_gp": 12500.0,
+      "weight_lbs": null,
+      "description": "Malleable weapon. Must remain same basic type (melee or ranged, and light, one-handed, or two-handed). Deals minimum damage if target makes Will save.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Beaming",
+      "name": "Beaming",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Creates orbs that fire searing light at foes",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Shadow Stuff Enervative",
+      "name": "Shadow Stuff Enervative",
+      "category": "Equipmods",
+      "cost_gp": 23500.0,
+      "weight_lbs": null,
+      "description": "Deals negative level on critical hit with failed Will save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Shadow Stuff Focused",
+      "name": "Shadow Stuff Focused",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "As a swift action, can be used to increase the caster level of any spell of the shadow subschool or spell with the darkness or shadow descriptors by 1",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Shadow Stuff Lashing",
+      "name": "Shadow Stuff Lashing",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Can increase reach by 5 feet on command",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOS",
+      "key": "Shadowshooting",
+      "name": "Shadowshooting",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Creates shadowstuff ammunition. If target makes Will save, weapon deals minimum damage for that round.",
+      "name_pi_citation": null
+    }
+  ]
+}

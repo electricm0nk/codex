@@ -1,0 +1,279 @@
+{
+  "campaign": "Blood of the Elements",
+  "generated_by": "scripts/book_lane.py",
+  "id": "blood_of_the_elements",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "bote_abilities.lst",
+        "bote_abilities_builder.lst"
+      ],
+      "held": 24,
+      "pcgen": 24
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "bote_abilities_class.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "bote_equip_general.lst"
+      ],
+      "held": 13,
+      "pcgen": 13
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "bote_feats.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "bote_abilities_race.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "bote_spells.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "bote_templates.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "bote_abilities.lst"
+      ],
+      "held": 25,
+      "pcgen": 25
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 81,
+    "records_redacted": 8,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/blood_of_the_elements",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 72,
+        "date": "2014-06"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 112,
+        "module": "blood_of_the_elements"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 47,
+        "file": "bote_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 52,
+        "code": "BOTE"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 62
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 62
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 62
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 62,
+        "code": "BOTE"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 62
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 59
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 53,
+        "variant": "BloodOfTheElements"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 53
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 53
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 53
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 67
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 67
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 71,
+        "variant": "BloodOfTheElements"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 71,
+        "variant": "BloodOfTheElements"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 71,
+        "variant": "BloodOfTheElements"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 103,
+        "code": "BOTE"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 67,
+        "code": "BOTE"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 67,
+        "code": "BOTE"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 97,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Blood of the Elements",
+        "lst_rel": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_spells.lst",
+        "spell_id": "blood_of_the_elements",
+        "table_id": "blood_of_the_elements/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 67,
+        "spell_id": "blood_of_the_elements"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 67,
+        "spell_file": "bote_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 67
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 67
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 67,
+        "code": "BOTE"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/blood_of_the_elements\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/blood_of_the_elements/*.pcc"
+    }
+  ]
+}

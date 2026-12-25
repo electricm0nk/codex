@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Patron Familiar ~ Diseased Touch",
+    "name": "Diseased Touch",
+    "class": "Patron Familiar",
+    "description": "Once per day, the familiar can inflict filth fever with its natural attacks for 1 round (Core Rulebook p.557).|!PRECLASS:1,Witch=10 Once per day, the familiar can inflict red ache with its natural attacks for 1 round (Core Rulebook p.557).|PRECLASS:1,Witch=10|!PRECLASS:1,Witch=20 Once per day, the familiar can inflict demon fever with its natural attacks for 1 round (Core Rulebook p.557).|PRECLASS:1,Witch=10|!PRECLASS:1,Witch=20",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Patron Familiar ~ Diseased Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, the familiar can inflict filth fever with its natural attacks for 1 round (Core Rulebook p.557).|!PRECLASS:1,Witch=10"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, the familiar can inflict red ache with its natural attacks for 1 round (Core Rulebook p.557).|PRECLASS:1,Witch=10|!PRECLASS:1,Witch=20"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, the familiar can inflict demon fever with its natural attacks for 1 round (Core Rulebook p.557).|PRECLASS:1,Witch=10|!PRECLASS:1,Witch=20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 126,
+    "record_key": "Patron Familiar ~ Diseased Touch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

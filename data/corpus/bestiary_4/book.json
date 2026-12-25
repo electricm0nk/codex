@@ -148,6 +148,24 @@
         "file": "b4_abilities_class.lst"
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 9,
+        "code": "B4",
+        "label": "Bestiary 4"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 9,
+        "code": "B4",
+        "comment": [
+          "        // Bestiary 4's companions and familiars — the",
+          "        // book's second family, beside the monsters the monster lane landed in",
+          "        // `52da4bc3`. Same wire code either way: it names the BOOK."
+        ]
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 5,
@@ -183,6 +201,26 @@
     "equipment_raw_token_books": [
       {
         "at": 19
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 7,
+        "monster_name": "Bestiary 4"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 8,
+        "code": "B4",
+        "label": "Bestiary 4"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 7,
+        "const": "BOOK_B4",
+        "shape": 1
       }
     ],
     "rule_set_book_content_dump": [

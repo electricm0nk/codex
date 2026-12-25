@@ -1,0 +1,170 @@
+{
+  "campaign": "Alchemy Manual",
+  "generated_by": "scripts/book_lane.py",
+  "id": "alchemy_manual",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "am_abilities.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "am_abilities_class.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "am_equip.lst"
+      ],
+      "held": 145,
+      "pcgen": 145
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "am_feats.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    }
+  },
+  "license": {
+    "copyright_lines": 7,
+    "isogl": true,
+    "records_processed": 160,
+    "records_redacted": 6,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/alchemy_manual",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 63,
+        "date": "2014-04"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 40,
+        "file": "am_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 47,
+        "code": "AM"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 57
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 57
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 57
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 57,
+        "code": "AM"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 57
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 53
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 46,
+        "variant": "AlchemyManual"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 46
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 46
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 46
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 63,
+        "variant": "AlchemyManual"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 63,
+        "variant": "AlchemyManual"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 63,
+        "variant": "AlchemyManual"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/alchemy_manual\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/alchemy_manual/*.pcc"
+    }
+  ]
+}

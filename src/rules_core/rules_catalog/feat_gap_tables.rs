@@ -53,6 +53,85 @@ pub fn feat_gap_rows_for(rule_set: RuleSetId) -> &'static [FeatCatalogRecord] {
         RuleSetId::ClassicTreasuresRevisited => &*CLASSIC_TREASURES_REVISITED_FEAT_GAP_ROWS,
         RuleSetId::PathfinderSocietyFieldGuide => &*PATHFINDER_SOCIETY_FIELD_GUIDE_FEAT_GAP_ROWS,
         RuleSetId::DarkMarkets => &*DARK_MARKETS_FEAT_GAP_ROWS,
+        RuleSetId::Asol => &*ANDORAN_SPIRIT_OF_LIBERTY_FEAT_GAP_ROWS,
+        RuleSetId::FactionGuide => &*FACTION_GUIDE_FEAT_GAP_ROWS,
+        RuleSetId::Bog => &*BASTARDS_OF_GOLARION_FEAT_GAP_ROWS,
+        RuleSetId::GuideToTheRiverKingdoms => &*GUIDE_TO_THE_RIVER_KINGDOMS_FEAT_GAP_ROWS,
+        RuleSetId::Ceod => &*CHELIAX_EMPIRE_OF_DEVILS_FEAT_GAP_ROWS,
+        RuleSetId::RivalGuide => &*RIVAL_GUIDE_FEAT_GAP_ROWS,
+        RuleSetId::CurseOfTheCrimsonThronePlayersGuide => &*CURSE_OF_THE_CRIMSON_THRONE_PLAYERS_GUIDE_FEAT_GAP_ROWS,
+        RuleSetId::SeekersOfSecrets => &*SEEKERS_OF_SECRETS_FEAT_GAP_ROWS,
+        RuleSetId::AgentsOfEvil => &*AGENTS_OF_EVIL_FEAT_GAP_ROWS,
+        RuleSetId::HellsRebelsPlayersGuide => &*HELLS_REBELS_PLAYERS_GUIDE_FEAT_GAP_ROWS,
+        RuleSetId::AlchemyManual => &*ALCHEMY_MANUAL_FEAT_GAP_ROWS,
+        RuleSetId::IronGodsPlayersGuide => &*IRON_GODS_PLAYERS_GUIDE_FEAT_GAP_ROWS,
+        RuleSetId::ArcaneAnthology => &*ARCANE_ANTHOLOGY_FEAT_GAP_ROWS,
+        RuleSetId::LegacyOfFirePlayersGuide => &*LEGACY_OF_FIRE_PLAYERS_GUIDE_FEAT_GAP_ROWS,
+        RuleSetId::ArmorMastersHandbook => &*ARMOR_MASTERS_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::RiseOfTheRunelordsRiseOfTheRunelordsAe => &*RISE_OF_THE_RUNELORDS_RISE_OF_THE_RUNELORDS_AE_FEAT_GAP_ROWS,
+        RuleSetId::BlackMarkets => &*BLACK_MARKETS_FEAT_GAP_ROWS,
+        RuleSetId::SecondDarknessAp15 => &*SECOND_DARKNESS_AP15_FEAT_GAP_ROWS,
+        RuleSetId::BloodOfAngels => &*BLOOD_OF_ANGELS_FEAT_GAP_ROWS,
+        RuleSetId::SecondDarknessAp16 => &*SECOND_DARKNESS_AP16_FEAT_GAP_ROWS,
+        RuleSetId::BloodOfFiends => &*BLOOD_OF_FIENDS_FEAT_GAP_ROWS,
+        RuleSetId::SecondDarknessAp17 => &*SECOND_DARKNESS_AP17_FEAT_GAP_ROWS,
+        RuleSetId::BloodOfShadows => &*BLOOD_OF_SHADOWS_FEAT_GAP_ROWS,
+        RuleSetId::SecondDarknessPlayersGuide => &*SECOND_DARKNESS_PLAYERS_GUIDE_FEAT_GAP_ROWS,
+        RuleSetId::BloodOfTheElements => &*BLOOD_OF_THE_ELEMENTS_FEAT_GAP_ROWS,
+        RuleSetId::IronfangInvasionAp115 => &*IRONFANG_INVASION_AP115_FEAT_GAP_ROWS,
+        RuleSetId::BloodOfTheMoon => &*BLOOD_OF_THE_MOON_FEAT_GAP_ROWS,
+        RuleSetId::IronfangInvasionAp116 => &*IRONFANG_INVASION_AP116_FEAT_GAP_ROWS,
+        RuleSetId::BloodOfTheNight => &*BLOOD_OF_THE_NIGHT_FEAT_GAP_ROWS,
+        RuleSetId::DragonEmpiresPrimer => &*DRAGON_EMPIRES_PRIMER_FEAT_GAP_ROWS,
+        RuleSetId::ChampionsOfBalance => &*CHAMPIONS_OF_BALANCE_FEAT_GAP_ROWS,
+        RuleSetId::DragonslayersHandbook => &*DRAGONSLAYERS_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::ChampionsOfCorruption => &*CHAMPIONS_OF_CORRUPTION_FEAT_GAP_ROWS,
+        RuleSetId::DungeoneersHandbook => &*DUNGEONEERS_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::CohortsAndCompanions => &*COHORTS_AND_COMPANIONS_FEAT_GAP_ROWS,
+        RuleSetId::Dog => &*DWARVES_OF_GOLARION_FEAT_GAP_ROWS,
+        RuleSetId::DemonHuntersHandbook => &*DEMON_HUNTERS_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::ElementalMastersHandbook => &*ELEMENTAL_MASTERS_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::DirtyTacticsToolbox => &*DIRTY_TACTICS_TOOLBOX_FEAT_GAP_ROWS,
+        RuleSetId::Eog => &*ELVES_OF_GOLARION_FEAT_GAP_ROWS,
+        RuleSetId::DisciplesDoctrine => &*DISCIPLES_DOCTRINE_FEAT_GAP_ROWS,
+        RuleSetId::FaithsAndPhilosophies => &*FAITHS_AND_PHILOSOPHIES_FEAT_GAP_ROWS,
+        RuleSetId::FaithsOfBalance => &*FAITHS_OF_BALANCE_FEAT_GAP_ROWS,
+        RuleSetId::FaithsOfCorruption => &*FAITHS_OF_CORRUPTION_FEAT_GAP_ROWS,
+        RuleSetId::FaithsOfPurity => &*FAITHS_OF_PURITY_FEAT_GAP_ROWS,
+        RuleSetId::FamiliarFolio => &*FAMILIAR_FOLIO_FEAT_GAP_ROWS,
+        RuleSetId::GiantHuntersHandbook => &*GIANT_HUNTERS_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::Gnog => &*GNOMES_OF_GOLARION_FEAT_GAP_ROWS,
+        RuleSetId::Goog => &*GOBLINS_OF_GOLARION_FEAT_GAP_ROWS,
+        RuleSetId::Haog => &*HALFLINGS_OF_GOLARION_FEAT_GAP_ROWS,
+        RuleSetId::HarrowHandbook => &*HARROW_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::HealersHandbook => &*HEALERS_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::HeroesOfTheHighCourt => &*HEROES_OF_THE_HIGH_COURT_FEAT_GAP_ROWS,
+        RuleSetId::HeroesOfTheStreet => &*HEROES_OF_THE_STREET_FEAT_GAP_ROWS,
+        RuleSetId::HeroesOfTheWild => &*HEROES_OF_THE_WILD_FEAT_GAP_ROWS,
+        RuleSetId::KnightsOfTheInnerSea => &*KNIGHTS_OF_THE_INNER_SEA_FEAT_GAP_ROWS,
+        RuleSetId::Kog => &*KOBOLDS_OF_GOLARION_FEAT_GAP_ROWS,
+        RuleSetId::LegacyOfDragons => &*LEGACY_OF_DRAGONS_FEAT_GAP_ROWS,
+        RuleSetId::LegacyOfTheFirstWorld => &*LEGACY_OF_THE_FIRST_WORLD_FEAT_GAP_ROWS,
+        RuleSetId::MagicTacticsToolbox => &*MAGIC_TACTICS_TOOLBOX_FEAT_GAP_ROWS,
+        RuleSetId::MagicalMarketplace => &*MAGICAL_MARKETPLACE_FEAT_GAP_ROWS,
+        RuleSetId::MerchantsManifest => &*MERCHANTS_MANIFEST_FEAT_GAP_ROWS,
+        RuleSetId::MonsterSummonersHandbook => &*MONSTER_SUMMONERS_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::Oog => &*ORCS_OF_GOLARION_FEAT_GAP_ROWS,
+        RuleSetId::PathfinderSocietyPrimer => &*PATHFINDER_SOCIETY_PRIMER_FEAT_GAP_ROWS,
+        RuleSetId::PathsOfTheRighteous => &*PATHS_OF_THE_RIGHTEOUS_FEAT_GAP_ROWS,
+        RuleSetId::PeopleOfTheNorth => &*PEOPLE_OF_THE_NORTH_FEAT_GAP_ROWS,
+        RuleSetId::PeopleOfTheStars => &*PEOPLE_OF_THE_STARS_FEAT_GAP_ROWS,
+        RuleSetId::Qgtte => &*QADIRA_GATEWAY_TO_THE_EAST_FEAT_GAP_ROWS,
+        RuleSetId::QuestsAndCampaigns => &*QUESTS_AND_CAMPAIGNS_FEAT_GAP_ROWS,
+        RuleSetId::RangedTacticsToolbox => &*RANGED_TACTICS_TOOLBOX_FEAT_GAP_ROWS,
+        RuleSetId::PeopleOfTheRiver => &*PEOPLE_OF_THE_RIVER_FEAT_GAP_ROWS,
+        RuleSetId::PeopleOfTheSands => &*PEOPLE_OF_THE_SANDS_FEAT_GAP_ROWS,
+        RuleSetId::SargavaTheLostColony => &*SARGAVA_THE_LOST_COLONY_FEAT_GAP_ROWS,
+        RuleSetId::SpymastersHandbook => &*SPYMASTERS_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::Teog => &*TALDOR_ECHOES_OF_GLORY_FEAT_GAP_ROWS,
+        RuleSetId::UndeadSlayersHandbook => &*UNDEAD_SLAYERS_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::Vbol => &*VARISIA_BIRTHPLACE_OF_LEGENDS_FEAT_GAP_ROWS,
+        RuleSetId::WeaponMastersHandbook => &*WEAPON_MASTERS_HANDBOOK_FEAT_GAP_ROWS,
         // END GENERATED book_registry feat_gap_arm
         _ => &[],
     }
@@ -165,4 +244,162 @@ pub static PATHFINDER_SOCIETY_FIELD_GUIDE_FEAT_GAP_ROWS: crate::rules_core::rule
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/PATHFINDER_SOCIETY_FIELD_GUIDE_FEAT_GAP_ROWS");
 pub static DARK_MARKETS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/DARK_MARKETS_FEAT_GAP_ROWS");
+pub static ANDORAN_SPIRIT_OF_LIBERTY_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ANDORAN_SPIRIT_OF_LIBERTY_FEAT_GAP_ROWS");
+pub static FACTION_GUIDE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/FACTION_GUIDE_FEAT_GAP_ROWS");
+pub static BASTARDS_OF_GOLARION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/BASTARDS_OF_GOLARION_FEAT_GAP_ROWS");
+pub static GUIDE_TO_THE_RIVER_KINGDOMS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/GUIDE_TO_THE_RIVER_KINGDOMS_FEAT_GAP_ROWS");
+pub static CHELIAX_EMPIRE_OF_DEVILS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/CHELIAX_EMPIRE_OF_DEVILS_FEAT_GAP_ROWS");
+pub static RIVAL_GUIDE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/RIVAL_GUIDE_FEAT_GAP_ROWS");
+pub static CURSE_OF_THE_CRIMSON_THRONE_PLAYERS_GUIDE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/CURSE_OF_THE_CRIMSON_THRONE_PLAYERS_GUIDE_FEAT_GAP_ROWS");
+pub static SEEKERS_OF_SECRETS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/SEEKERS_OF_SECRETS_FEAT_GAP_ROWS");
+pub static AGENTS_OF_EVIL_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/AGENTS_OF_EVIL_FEAT_GAP_ROWS");
+pub static HELLS_REBELS_PLAYERS_GUIDE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/HELLS_REBELS_PLAYERS_GUIDE_FEAT_GAP_ROWS");
+pub static ALCHEMY_MANUAL_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ALCHEMY_MANUAL_FEAT_GAP_ROWS");
+pub static IRON_GODS_PLAYERS_GUIDE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/IRON_GODS_PLAYERS_GUIDE_FEAT_GAP_ROWS");
+pub static ARCANE_ANTHOLOGY_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ARCANE_ANTHOLOGY_FEAT_GAP_ROWS");
+pub static LEGACY_OF_FIRE_PLAYERS_GUIDE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/LEGACY_OF_FIRE_PLAYERS_GUIDE_FEAT_GAP_ROWS");
+pub static ARMOR_MASTERS_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ARMOR_MASTERS_HANDBOOK_FEAT_GAP_ROWS");
+pub static RISE_OF_THE_RUNELORDS_RISE_OF_THE_RUNELORDS_AE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/RISE_OF_THE_RUNELORDS_RISE_OF_THE_RUNELORDS_AE_FEAT_GAP_ROWS");
+pub static BLACK_MARKETS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/BLACK_MARKETS_FEAT_GAP_ROWS");
+pub static SECOND_DARKNESS_AP15_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/SECOND_DARKNESS_AP15_FEAT_GAP_ROWS");
+pub static BLOOD_OF_ANGELS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/BLOOD_OF_ANGELS_FEAT_GAP_ROWS");
+pub static SECOND_DARKNESS_AP16_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/SECOND_DARKNESS_AP16_FEAT_GAP_ROWS");
+pub static BLOOD_OF_FIENDS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/BLOOD_OF_FIENDS_FEAT_GAP_ROWS");
+pub static SECOND_DARKNESS_AP17_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/SECOND_DARKNESS_AP17_FEAT_GAP_ROWS");
+pub static BLOOD_OF_SHADOWS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/BLOOD_OF_SHADOWS_FEAT_GAP_ROWS");
+pub static SECOND_DARKNESS_PLAYERS_GUIDE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/SECOND_DARKNESS_PLAYERS_GUIDE_FEAT_GAP_ROWS");
+pub static BLOOD_OF_THE_ELEMENTS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/BLOOD_OF_THE_ELEMENTS_FEAT_GAP_ROWS");
+pub static IRONFANG_INVASION_AP115_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/IRONFANG_INVASION_AP115_FEAT_GAP_ROWS");
+pub static BLOOD_OF_THE_MOON_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/BLOOD_OF_THE_MOON_FEAT_GAP_ROWS");
+pub static IRONFANG_INVASION_AP116_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/IRONFANG_INVASION_AP116_FEAT_GAP_ROWS");
+pub static BLOOD_OF_THE_NIGHT_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/BLOOD_OF_THE_NIGHT_FEAT_GAP_ROWS");
+pub static DRAGON_EMPIRES_PRIMER_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/DRAGON_EMPIRES_PRIMER_FEAT_GAP_ROWS");
+pub static CHAMPIONS_OF_BALANCE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/CHAMPIONS_OF_BALANCE_FEAT_GAP_ROWS");
+pub static DRAGONSLAYERS_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/DRAGONSLAYERS_HANDBOOK_FEAT_GAP_ROWS");
+pub static CHAMPIONS_OF_CORRUPTION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/CHAMPIONS_OF_CORRUPTION_FEAT_GAP_ROWS");
+pub static DUNGEONEERS_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/DUNGEONEERS_HANDBOOK_FEAT_GAP_ROWS");
+pub static COHORTS_AND_COMPANIONS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/COHORTS_AND_COMPANIONS_FEAT_GAP_ROWS");
+pub static DWARVES_OF_GOLARION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/DWARVES_OF_GOLARION_FEAT_GAP_ROWS");
+pub static DEMON_HUNTERS_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/DEMON_HUNTERS_HANDBOOK_FEAT_GAP_ROWS");
+pub static ELEMENTAL_MASTERS_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ELEMENTAL_MASTERS_HANDBOOK_FEAT_GAP_ROWS");
+pub static DIRTY_TACTICS_TOOLBOX_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/DIRTY_TACTICS_TOOLBOX_FEAT_GAP_ROWS");
+pub static ELVES_OF_GOLARION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ELVES_OF_GOLARION_FEAT_GAP_ROWS");
+pub static DISCIPLES_DOCTRINE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/DISCIPLES_DOCTRINE_FEAT_GAP_ROWS");
+pub static FAITHS_AND_PHILOSOPHIES_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/FAITHS_AND_PHILOSOPHIES_FEAT_GAP_ROWS");
+pub static FAITHS_OF_BALANCE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/FAITHS_OF_BALANCE_FEAT_GAP_ROWS");
+pub static FAITHS_OF_CORRUPTION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/FAITHS_OF_CORRUPTION_FEAT_GAP_ROWS");
+pub static FAITHS_OF_PURITY_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/FAITHS_OF_PURITY_FEAT_GAP_ROWS");
+pub static FAMILIAR_FOLIO_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/FAMILIAR_FOLIO_FEAT_GAP_ROWS");
+pub static GIANT_HUNTERS_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/GIANT_HUNTERS_HANDBOOK_FEAT_GAP_ROWS");
+pub static GNOMES_OF_GOLARION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/GNOMES_OF_GOLARION_FEAT_GAP_ROWS");
+pub static GOBLINS_OF_GOLARION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/GOBLINS_OF_GOLARION_FEAT_GAP_ROWS");
+pub static HALFLINGS_OF_GOLARION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/HALFLINGS_OF_GOLARION_FEAT_GAP_ROWS");
+pub static HARROW_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/HARROW_HANDBOOK_FEAT_GAP_ROWS");
+pub static HEALERS_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/HEALERS_HANDBOOK_FEAT_GAP_ROWS");
+pub static HEROES_OF_THE_HIGH_COURT_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/HEROES_OF_THE_HIGH_COURT_FEAT_GAP_ROWS");
+pub static HEROES_OF_THE_STREET_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/HEROES_OF_THE_STREET_FEAT_GAP_ROWS");
+pub static HEROES_OF_THE_WILD_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/HEROES_OF_THE_WILD_FEAT_GAP_ROWS");
+pub static KNIGHTS_OF_THE_INNER_SEA_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/KNIGHTS_OF_THE_INNER_SEA_FEAT_GAP_ROWS");
+pub static KOBOLDS_OF_GOLARION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/KOBOLDS_OF_GOLARION_FEAT_GAP_ROWS");
+pub static LEGACY_OF_DRAGONS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/LEGACY_OF_DRAGONS_FEAT_GAP_ROWS");
+pub static LEGACY_OF_THE_FIRST_WORLD_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/LEGACY_OF_THE_FIRST_WORLD_FEAT_GAP_ROWS");
+pub static MAGIC_TACTICS_TOOLBOX_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/MAGIC_TACTICS_TOOLBOX_FEAT_GAP_ROWS");
+pub static MAGICAL_MARKETPLACE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/MAGICAL_MARKETPLACE_FEAT_GAP_ROWS");
+pub static MERCHANTS_MANIFEST_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/MERCHANTS_MANIFEST_FEAT_GAP_ROWS");
+pub static MONSTER_SUMMONERS_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/MONSTER_SUMMONERS_HANDBOOK_FEAT_GAP_ROWS");
+pub static ORCS_OF_GOLARION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ORCS_OF_GOLARION_FEAT_GAP_ROWS");
+pub static PATHFINDER_SOCIETY_PRIMER_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/PATHFINDER_SOCIETY_PRIMER_FEAT_GAP_ROWS");
+pub static PATHS_OF_THE_RIGHTEOUS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/PATHS_OF_THE_RIGHTEOUS_FEAT_GAP_ROWS");
+pub static PEOPLE_OF_THE_NORTH_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/PEOPLE_OF_THE_NORTH_FEAT_GAP_ROWS");
+pub static PEOPLE_OF_THE_STARS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/PEOPLE_OF_THE_STARS_FEAT_GAP_ROWS");
+pub static QADIRA_GATEWAY_TO_THE_EAST_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/QADIRA_GATEWAY_TO_THE_EAST_FEAT_GAP_ROWS");
+pub static QUESTS_AND_CAMPAIGNS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/QUESTS_AND_CAMPAIGNS_FEAT_GAP_ROWS");
+pub static RANGED_TACTICS_TOOLBOX_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/RANGED_TACTICS_TOOLBOX_FEAT_GAP_ROWS");
+pub static PEOPLE_OF_THE_RIVER_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/PEOPLE_OF_THE_RIVER_FEAT_GAP_ROWS");
+pub static PEOPLE_OF_THE_SANDS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/PEOPLE_OF_THE_SANDS_FEAT_GAP_ROWS");
+pub static SARGAVA_THE_LOST_COLONY_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/SARGAVA_THE_LOST_COLONY_FEAT_GAP_ROWS");
+pub static SPYMASTERS_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/SPYMASTERS_HANDBOOK_FEAT_GAP_ROWS");
+pub static TALDOR_ECHOES_OF_GLORY_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/TALDOR_ECHOES_OF_GLORY_FEAT_GAP_ROWS");
+pub static UNDEAD_SLAYERS_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/UNDEAD_SLAYERS_HANDBOOK_FEAT_GAP_ROWS");
+pub static VARISIA_BIRTHPLACE_OF_LEGENDS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/VARISIA_BIRTHPLACE_OF_LEGENDS_FEAT_GAP_ROWS");
+pub static WEAPON_MASTERS_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/WEAPON_MASTERS_HANDBOOK_FEAT_GAP_ROWS");
 // END GENERATED book_registry feat_gap_static

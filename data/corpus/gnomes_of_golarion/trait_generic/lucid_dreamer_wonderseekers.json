@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:19Z",
+  "data": {
+    "key": "Lucid Dreamer ~ Wonderseekers",
+    "name": "Lucid Dreamer (Wonderseekers Faction)",
+    "description": "Your dreams are a special place of power that only you get to enjoy; driving away threats to your subconscious is as easy as slamming a door. You receive a +1 trait bonus on Knowledge (planes) checks and a +2 trait bonus on Will saves against effects on your dreaming mind or subconscious, such as a night hag's dream haunting ability, the nightmare spell, and illusions of the phantasm subschool.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lucid Dreamer ~ Wonderseekers"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.FactionTrait.MagicTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PREABILITY:1,CATEGORY=Special Ability,Lucid Dreamer ~ Wonderseekers],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.FactionTrait],[PREABILITY:1,CATEGORY=Background,Wonderseekers Faction]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your dreams are a special place of power that only you get to enjoy; driving away threats to your subconscious is as easy as slamming a door. You receive a +1 trait bonus on Knowledge (planes) checks and a +2 trait bonus on Will saves against effects on your dreaming mind or subconscious, such as a night hag's dream haunting ability, the nightmare spell, and illusions of the phantasm subschool."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Planes)|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Will Save Bonus|+2 trait bonus against effects on your dreaming mind or subconscious."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/gnomes_of_golarion/gnog_abilities_pfs.lst",
+    "sha256": "103bb0da98f73e218bb25fba7e16bf2b0101278734f9c5ef3ef1f160cd68844d",
+    "line": 14,
+    "record_key": "Lucid Dreamer ~ Wonderseekers"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

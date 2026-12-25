@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Thirst Subdomain",
+    "name": "Thirst Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Thirst Subdomain],[PREVARLT:SunDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Core Domain ~ Thirst Subdomain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Thirst Subdomain=1|Endure Elements|Thirst Subdomain=2|Heat Metal|Thirst Subdomain=3|Cup of Dust|Thirst Subdomain=4|Fire Shield|Thirst Subdomain=5|Flame Strike|Thirst Subdomain=6|Fire Seeds|Thirst Subdomain=7|Sunbeam|Thirst Subdomain=8|Sunburst|Thirst Subdomain=9|Horrid Wilting"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_domains.lst",
+    "sha256": "0c242ba51790e129964f4169510f574efbaf738e72c56b4950eea1f18156d23e",
+    "line": 15,
+    "record_key": "Thirst Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

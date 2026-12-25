@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:51Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Fighting Hiss",
+    "delivery": "Extraordinary",
+    "description": "a monstrous cockroach or cockroach swarm can make a loud hissing noise, DC 14 Will save or be shaken",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap13:monster_ability:fighting_hiss",
+    "name": "Fighting Hiss",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.85",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap13/ap13_abilities_race.lst",
+    "sha256": "ccb0f846b77b21e4c586a8d5f9b01df3a0fa24aa40cff7b1120021058645d9af",
+    "line": 28,
+    "record_key": "Fighting Hiss"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/SECOND_DARKNESS_PLAYERS_GUIDE_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Cypher Script",
+      "category": "General",
+      "name": "Cypher Script",
+      "description": "Through researching endless ancient arcane script, you have discovered a more efficient method to record spells."
+    },
+    {
+      "key": "Cypher Magic",
+      "category": "General",
+      "name": "Cypher Magic",
+      "description": "Your intimacy with runes and the mysteries of ancient arcana has taught you secrets to draw greater power from a variety of arcane writings."
+    },
+    {
+      "key": "Dark Adept",
+      "category": "General",
+      "name": "Dark Adept",
+      "description": "You gain additional spell-like abilities from your heritage"
+    }
+  ]
+}

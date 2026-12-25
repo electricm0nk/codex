@@ -1,0 +1,283 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "second_darkness_ap15/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "second_darkness_ap15",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Blast Shadow",
+      "name": "Blast Shadow",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        }
+      ],
+      "race_type": "Undead",
+      "race_subtype": "Fire",
+      "challenge_rating": "5",
+      "monster_class": "Undead:10",
+      "source_page": "p.82",
+      "natural_attacks": [
+        {
+          "name": "Claw",
+          "damage_dice": "1d8"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 4
+        },
+        {
+          "ability": "DEX",
+          "amount": 8
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": 6
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Blast Shadow Claws",
+        "Cloud of Smoke and Fire",
+        "Death Burst"
+      ],
+      "external_ability_refs": [
+        "Immunity To Fire",
+        "Vulnerability To Cold"
+      ],
+      "source_file": "ap15_races",
+      "source_line": 7
+    },
+    {
+      "key": "Cutlass Spider",
+      "name": "Cutlass Spider",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        },
+        {
+          "mode": "Climb",
+          "feet": 30
+        }
+      ],
+      "race_type": "Construct",
+      "race_subtype": null,
+      "challenge_rating": "6",
+      "monster_class": "Construct:8",
+      "source_page": "p.84",
+      "natural_attacks": [
+        {
+          "name": "Leg",
+          "damage_dice": "2d8"
+        },
+        {
+          "name": "Bite",
+          "damage_dice": "1d8"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 10
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "CHA",
+          "amount": -10
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Collapse",
+        "Cutlass Spider All-Around Vision",
+        "Cutlass Spider Hide",
+        "Shared Enhancement",
+        "Weapon Thief"
+      ],
+      "external_ability_refs": [],
+      "source_file": "ap15_races",
+      "source_line": 8
+    },
+    {
+      "key": "Forest Drake",
+      "name": "Forest Drake",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        },
+        {
+          "mode": "Fly",
+          "feet": 60
+        },
+        {
+          "mode": "Swim",
+          "feet": 30
+        }
+      ],
+      "race_type": "Dragon",
+      "race_subtype": "Air",
+      "challenge_rating": "5",
+      "monster_class": "Dragon:7",
+      "source_page": "p.86",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": "1d8"
+        },
+        {
+          "name": "Tail",
+          "damage_dice": "2d6"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 8
+        },
+        {
+          "ability": "DEX",
+          "amount": 4
+        },
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -2
+        },
+        {
+          "ability": "CHA",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Acidic Cloud Breath",
+        "Forest Drake Bite",
+        "Forest Drake Hide",
+        "Forest Drake Immunities",
+        "Forest Drake Water Breathing",
+        "Speed Surge"
+      ],
+      "external_ability_refs": [
+        "Flight Maneuverability",
+        "Scent"
+      ],
+      "source_file": "ap15_races",
+      "source_line": 9
+    },
+    {
+      "key": "Maftet",
+      "name": "Maftet",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        },
+        {
+          "mode": "Fly",
+          "feet": 60
+        }
+      ],
+      "race_type": "Monstrous Humanoid",
+      "race_subtype": null,
+      "challenge_rating": "6",
+      "monster_class": "Monstrous Humanoid:9",
+      "source_page": "p.88",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 4
+        },
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "WIS",
+          "amount": 4
+        },
+        {
+          "ability": "DEX",
+          "amount": -4
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Magic Weapon",
+          "save_dc_token": "11+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "1",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Cat's Grace",
+          "save_dc_token": "12+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "1",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Mage Armor",
+          "save_dc_token": "11+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "1",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Protection from Evil",
+          "save_dc_token": "11+CHA"
+        }
+      ],
+      "ability_keys": [
+        "Aerial Pounce",
+        "Paired Weapons",
+        "Raptor Dive",
+        "Runic Tattoos"
+      ],
+      "external_ability_refs": [
+        "Flight Maneuverability"
+      ],
+      "source_file": "ap15_races",
+      "source_line": 10
+    }
+  ]
+}

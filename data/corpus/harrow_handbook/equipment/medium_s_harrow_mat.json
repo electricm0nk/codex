@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 2500.0,
+    "description": "If used as an additional focus while casting harrowing or greater harrowing, treat caster level as 1 higher; when used to perform a harrowing over a grave, for each card drawn related to the past, the harrower can draw twice and choose which card to place.",
+    "key": "Medium's Harrow Mat",
+    "name": "Medium's Harrow Mat",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.HarrowMat"
+      },
+      {
+        "key": "COST",
+        "value": "2500"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "SPROP",
+        "value": "If used as an additional focus while casting harrowing or greater harrowing, treat caster level as 1 higher; when used to perform a harrowing over a grave, for each card drawn related to the past, the harrower can draw twice and choose which card to place."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 17,
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_equip.lst",
+    "record_key": "Medium's Harrow Mat",
+    "sha256": "4ea055374dc9c8972d4c3474cca06893b6c11fe0b61b80dab2b9ee84babb3c2c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

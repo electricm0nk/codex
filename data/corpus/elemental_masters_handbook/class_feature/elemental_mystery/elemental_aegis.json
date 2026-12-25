@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Elemental Mystery ~ Elemental Aegis",
+    "name": "Elemental Aegis",
+    "class": "Oracle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Mystery ~ Elemental Aegis"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.ElementalRevelation.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ElementalAegisBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Elemental Aegis Type|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElementalAegisBonus|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElementalAegisBonus|((OracleLVL-3)/4)*2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 174,
+    "record_key": "Elemental Mystery ~ Elemental Aegis"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

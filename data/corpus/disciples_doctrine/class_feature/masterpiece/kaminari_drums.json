@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Masterpiece ~ Kaminari Drums",
+    "name": "Kaminari Drums",
+    "class": "Masterpiece",
+    "description": "You beat a thunderous cacophony that strikes your foes with the fury of the kami of storms. You produce a thunderous, rolling clamor in imitation of a storm kami's drums, culminating in a resounding blow akin to a massive thunderclap. At the completion of this performance, you call down a smiting bolt of lightning and thunder to strike your enemies. This functions as flame strike, with a caster level equal to your bard level, but half the damage is electricity damage and the other half is not subject to any energy resistance.  Use: 5 bardic performance rounds. Action: 5 full rounds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Kaminari Drums"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Kaminari Drums"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DESC",
+        "value": "You beat a thunderous cacophony that strikes your foes with the fury of the kami of storms."
+      },
+      {
+        "key": "DESC",
+        "value": " You produce a thunderous, rolling clamor in imitation of a storm kami's drums, culminating in a resounding blow akin to a massive thunderclap. At the completion of this performance, you call down a smiting bolt of lightning and thunder to strike your enemies. This functions as flame strike, with a caster level equal to your bard level, but half the damage is electricity damage and the other half is not subject to any energy resistance.  Use: 5 bardic performance rounds. Action: 5 full rounds."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 205,
+    "record_key": "Masterpiece ~ Kaminari Drums"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

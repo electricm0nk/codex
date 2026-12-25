@@ -390,8 +390,15 @@ impl PrereqFacts {
     /// Why a character of `alignment` (`"LG"`) may not hold this feat, or `None`, including when the
     /// feat has no converted record to read.
     pub fn feat_alignment_unmet(&self, feat_key: &str, alignment: &str) -> Option<String> {
-        let id = self.feat_index.get(&crate::rules_core::feat_identity::fold(feat_key))?;
+        let id = self.feat_rule_id(feat_key)?;
         self.rule_alignment_unmet(id, alignment)
+    }
+
+    /// The converted feat rule a catalog key or engine token (`"Torch Bearer"`, `"feat:torch_bearer"`)
+    /// means: its words as a slug first, so two feats whose names fold to one identity
+    /// (`torch_bearer`, `torchbearer`) stay two; else its fold.
+    fn feat_rule_id(&self, feat_key: &str) -> Option<&crate::rules_core::sheet_rule::RuleId> {
+        self.feat_index.get(&feat_words(feat_key)).or_else(|| self.feat_index.get(&crate::rules_core::feat_identity::fold(feat_key)))
     }
 
     /// The same for a class, by its slug (`paladin`).
@@ -444,6 +451,11 @@ fn feat_rule_index(
     let mut out = std::collections::BTreeMap::new();
     let records: Vec<_> = package.rules_of_kind("feat").filter(|rule| !rule.id.contains('#')).collect();
     let printing = |rule: &SheetRule| package.find("feat", split_rule_id(&rule.id).2).cloned().unwrap_or_else(|| rule.id.clone());
+    // Each slug's words first (`torch_bearer`; a fold key holds no `_`), so a one-word slug keeps
+    // its own key when another slug folds to it (`torchbearer`); [`PrereqFacts::feat_rule_id`].
+    for rule in &records {
+        out.entry(feat_words(split_rule_id(&rule.id).2)).or_insert_with(|| printing(rule));
+    }
     // Slugs first, so another record's label never takes a feat's own slug key.
     for rule in &records {
         out.entry(feat_identity::fold(split_rule_id(&rule.id).2)).or_insert_with(|| printing(rule));
@@ -463,13 +475,18 @@ fn feat_rule_index(
     out
 }
 
+/// A feat key's words in slug form: `"feat:torch_bearer"` and `"Torch Bearer"` -> `torch_bearer`.
+fn feat_words(feat_key: &str) -> String {
+    let token = feat_key.strip_prefix("feat:").unwrap_or(feat_key);
+    crate::rules_core::sheet_rule::slug(token.split(':').next().unwrap_or(""))
+}
+
 /// The converted rule for one catalog record, or `None` when the package carries none.
 fn converted_feat_rule<'a>(
     facts: &'a PrereqFacts,
     feat_key: &str,
 ) -> Option<&'a SheetRule> {
-    use crate::rules_core::feat_identity;
-    let id = facts.feat_index.get(&feat_identity::fold(feat_key))?;
+    let id = facts.feat_rule_id(feat_key)?;
     facts.package.rule(id)
 }
 
@@ -637,11 +654,28 @@ mod prerequisite_tests {
             .filter_map(|rule| {
                 let (_, _, slug) = split_rule_id(&rule.id);
                 let found = package.find("feat", slug)?;
-                let kept = facts.feat_index.get(&crate::rules_core::feat_identity::fold(slug))?;
+                let kept = facts.feat_rule_id(slug)?;
                 (kept != found).then(|| (slug.to_owned(), kept.clone(), found.clone()))
             })
             .collect();
         assert!(wrong.is_empty(), "index keeps another printing than find: {wrong:?}");
+    }
+
+    /// Two feats whose names fold to one identity stay two (`torch_bearer` of inner_sea_gods, a
+    /// combat feat; `torchbearer` of dungeoneers_handbook, a hireling): the words before the fold
+    /// pick the record, in either key shape.
+    #[test]
+    fn two_feats_whose_names_fold_together_keep_their_own_records() {
+        let facts = character_prereq_facts(&character(1, 13, &[])).expect("data/sheet_rules/ must be loadable in a repo checkout");
+        let id = |key: &str| facts.feat_rule_id(key).map(String::as_str);
+        assert_eq!(id("Torch Bearer"), Some("inner_sea_gods:feat:torch_bearer"));
+        assert_eq!(id("feat:torch_bearer"), Some("inner_sea_gods:feat:torch_bearer"));
+        assert_eq!(id("Torchbearer"), Some("dungeoneers_handbook:feat:torchbearer"));
+        assert_eq!(id("feat:torchbearer"), Some("dungeoneers_handbook:feat:torchbearer"));
+        // A key whose words are no slug still resolves by its fold (the engine token drops the
+        // apostrophe the slug `gorgon_s_fist` keeps).
+        assert!(id("feat:gorgons_fist").is_some());
+        assert_eq!(id("feat:gorgons_fist"), id("Gorgon's Fist"));
     }
 
     /// A name means the record that carries it: the slug of a feat is never taken by another
@@ -737,7 +771,7 @@ mod prerequisite_tests {
         // + 14 gap rows of advanced_class_origins: 2404 -> 2418.
         // + 13 gap rows of occult_origins: 2418 -> 2431; + 20 of haunted_heroes_handbook: 2431 -> 2451;
         // + 21 of heroes_of_golarion: 2451 -> 2472; + 26 of blood_of_the_beast: 2472 -> 2498.
-        assert_eq!(reports.len(), 2539);
+        assert_eq!(reports.len(), 3477);
         let eligible = reports.iter().filter(|report| report.is_eligible).count();
         // 211 (of the original 690) + all 23 UCA Story Feats: every one of
         // UCA's records carries only a `PRETEXT:` prose prerequisite, which
@@ -961,7 +995,12 @@ mod prerequisite_tests {
         // template held, `template:ishuman`): three feats gated on a human are open to this human Fighter, listed by a
         // one-off print of the eligible rows before and after: Barrage of Styles, Defiant Luck and Surge of Success.
         // **531 -> 544** when the STC-50 batch 1 feat gap rows joined (2498 -> 2539 records; this test's failing-run count).
-        assert_eq!(eligible, 544, "a starting Fighter's real eligible-feat count");
+        // **544 -> 567** with the STC-50 batch 2 feat gap rows (J2, this test's failing-run count).
+        // **567 -> 593** with the batch 3 feat gap rows (J3, this test's failing-run count).
+        // **593 -> 621** with the batch 4 feat gap rows (J4, this test's failing-run count).
+        // **770 -> 771** when the index kept Torch Bearer (inner_sea_gods, no `PRE`) apart from Torchbearer
+        // (dungeoneers_handbook, `PRELEVEL:MIN=5`): both had read the second one's gate.
+        assert_eq!(eligible, 771, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine
@@ -978,7 +1017,7 @@ mod prerequisite_tests {
         // `Transfer Feat to Familiar`. It is still offered, with its one "not verified" note --
         // a catalog record with no converted rule is a number to report, never an exemption.
         let unconverted = reports.iter().filter(|report| !report.converted).count();
-        assert_eq!(unconverted, 1, "catalog records with no converted rule");
+        assert_eq!(unconverted, 7, "catalog records with no converted rule");
 
         for report in reports.iter().filter(|report| !report.is_eligible) {
             let reason = report.unavailable_reason().unwrap_or_default();
@@ -1031,8 +1070,12 @@ mod prerequisite_tests {
         // until this cycle. Re-derive:
         // `python3 -c "import json;print(json.load(open('data/sheet_rules/inner_sea_world_guide/feat/fey_foundling.json'))[0]['applies'])"`
         let known_level_ceiling_exceptions: std::collections::BTreeSet<&str> =
-            // `Child of Two Worlds` (aqua_feats.lst, STC-50 batch 1) carries the same `PRELEVEL:MAX=1` ceiling.
-            ["Wilding", "Fey Foundling", "Child of Two Worlds"].into_iter().collect();
+            // `Child of Two Worlds` (aqua_feats.lst, STC-50 batch 1) and `Jackal Heritage` (rg_feats.lst, batch 2)
+            // carry the same `PRELEVEL:MAX=1` ceiling; `Fiendish Facade` and `Monstrous Mask` (bof_feats.lst, batch 3)
+            // carry `PRELEVEL:MAX=2`.
+            ["Wilding", "Fey Foundling", "Child of Two Worlds", "Jackal Heritage", "Fiendish Facade", "Monstrous Mask"]
+                .into_iter()
+                .collect();
         let lost: Vec<&String> = weak_keys
             .difference(&strong_keys)
             .filter(|key| !known_level_ceiling_exceptions.contains(key.as_str()))

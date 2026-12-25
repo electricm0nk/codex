@@ -1,0 +1,315 @@
+{
+  "campaign": "Dirty Tactics Toolbox",
+  "generated_by": "scripts/book_lane.py",
+  "id": "dirty_tactics_toolbox",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "dtt_abilities.lst"
+      ],
+      "held": 15,
+      "pcgen": 15
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "dtt_abilities_class.lst"
+      ],
+      "held": 62,
+      "pcgen": 62
+    },
+    "companion": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dirty_tactics_toolbox:companion:calistrian_wasp_change_shape",
+          "dirty_tactics_toolbox:companion:calistrian_wasp_poison",
+          "dirty_tactics_toolbox:companion:familiar_wasp_calistrian",
+          "dirty_tactics_toolbox:companion:giant_wasp_poison"
+        ]
+      },
+      "files": [
+        "dtt_abilities_companion.lst",
+        "dtt_races_companion.lst"
+      ],
+      "held": 1,
+      "pcgen": 5
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "dtt_equip_arms_armor.lst",
+        "dtt_equip_general.lst"
+      ],
+      "held": 34,
+      "pcgen": 34
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "files": [
+        "dtt_equipmods.lst"
+      ],
+      "held": 20,
+      "pcgen": 20
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "dtt_feats.lst"
+      ],
+      "held": 39,
+      "pcgen": 39
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "dtt_spells.lst"
+      ],
+      "held": 16,
+      "pcgen": 16
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "dtt_templates.lst"
+      ],
+      "held": 23,
+      "pcgen": 23
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "dtt_abilities.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 219,
+    "records_redacted": 10,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 80,
+        "date": "2015-09"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 124,
+        "module": "dirty_tactics_toolbox"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 53,
+        "file": "dtt_abilities_class.lst"
+      }
+    ],
+    "companion_data_package": [
+      {
+        "at": 6
+      }
+    ],
+    "companion_data_replaced": [
+      {
+        "at": 6
+      }
+    ],
+    "companion_screen_label": [
+      {
+        "at": 22,
+        "code": "DTT",
+        "label": "Dirty Tactics Toolbox"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 22,
+        "code": "DTT"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 60,
+        "code": "DTT"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 70
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 70
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 70
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 70,
+        "code": "DTT"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 70
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 67
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 60,
+        "variant": "DirtyTacticsToolbox"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 60
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 60
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 60
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 79
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 79
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 79,
+        "variant": "DirtyTacticsToolbox"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 79,
+        "variant": "DirtyTacticsToolbox"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 79,
+        "variant": "DirtyTacticsToolbox"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 115,
+        "code": "DTT"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 79,
+        "code": "DTT"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 79,
+        "code": "DTT"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 109,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Dirty Tactics Toolbox",
+        "lst_rel": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_spells.lst",
+        "spell_id": "dirty_tactics_toolbox",
+        "table_id": "dirty_tactics_toolbox/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 79,
+        "spell_id": "dirty_tactics_toolbox"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 79,
+        "spell_file": "dtt_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 79
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 79
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 79,
+        "code": "DTT"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id dirty_tactics_toolbox --pcgen-path pathfinder/paizo/player_companion/dirty_tactics_toolbox (after the join's generators), then check",
+      "what": "companion: 4 unit(s) not made in the lane",
+      "where": "data/corpus/dirty_tactics_toolbox/companion/"
+    }
+  ]
+}

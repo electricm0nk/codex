@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:32:50Z",
+  "data": {
+    "key": "Alchemically Invisible Creature",
+    "name": "Alchemically Invisible Creature",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      },
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Alchemically Invisible Creature"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_templates.lst",
+    "sha256": "f966c29f9b6ce7c5032fc8b42e55871555e787c35267e393fc7c8ae1c7e8d4aa",
+    "line": 3,
+    "record_key": "Alchemically Invisible Creature"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

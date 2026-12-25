@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Druid Domain ~ Legend Subdomain",
+    "name": "Legend Subdomain",
+    "class": "Druid Domain",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Druid Domain ~ Legend Subdomain"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Domain ~ Subdomain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DruidDomainSelection.SpecialQuality"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "DruidLegendSubdomainAllowed,1"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Druid=1|Shield of Faith|Druid=2|Aid|Druid=3|Contagious Zeal|Druid=4|Righteous Vigor|Druid=5|Righteous Might|Druid=6|Unshakable Zeal|Druid=7|Holy Sword|Druid=8|Holy Aura|Druid=9|Gate|PREALIGN:LG,NG,CG,LN,TN,CN"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Druid=1|Shield of Faith|Druid=2|Aid|Druid=3|Contagious Zeal|Druid=4|Righteous Vigor|Druid=5|Righteous Might|Druid=6|Unshakable Zeal|Druid=7|Unholy Sword|Druid=8|Unholy Aura|Druid=9|Gate|PREALIGN:LE,NE,CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/support/da_abilities_class_ma_oa.lst",
+    "sha256": "ff32a8e186bc9e13eff68e8963c24c17782c224eb89c6843c28f49f9be1bc2c6",
+    "line": 12,
+    "record_key": "Druid Domain ~ Legend Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

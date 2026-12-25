@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Ankou's Shadow ~ Ankou's Vision",
+    "name": "Ankou's Vision",
+    "class": "Slayer",
+    "description": "An ankou's shadow can use see invisibility, as per the spell, as a swift action for %1 minutes per day. This duration does not need to be consecutive, but it must be used in 1-minute increments.|SlayerLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ankou's Shadow ~ Ankou's Vision"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Slayer Class Features.AnkousShadowClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "An ankou's shadow can use see invisibility, as per the spell, as a swift action for %1 minutes per day. This duration does not need to be consecutive, but it must be used in 1-minute increments.|SlayerLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 249,
+    "record_key": "Ankou's Shadow ~ Ankou's Vision"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

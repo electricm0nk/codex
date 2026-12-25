@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Divine Paragon ~ Devoted Domain",
+    "name": "Devoted Domain",
+    "class": "Cleric",
+    "description": "A divine paragon is intensely devoted to a single deity, and her alignment must be identical to her deity's alignment. She gains Deific Obedience as a bonus feat, even if she doesn't meet the feat's prerequisites. She gains access to her boons at an accelerated rate rather than the standard HD-based rate granted by Deific Obedience (and as such cannot benefit from the accelerated rate granted by the Diverse Obedience feat). When the divine paragon selects her domains, she must designate one of the two domains she gains as her devoted domain. She gains all of this domain's granted powers and domain spells normally. For her other domain, she gains only its domain spells-she does not gain any of the granted powers of that domain. Instead, she must choose from the evangelist, exalted, or sentinel boons granted by her deity (as detailed in Pathfinder Campaign Setting: Inner Sea Gods). [NOTE:PCGen is currently unable to delineate a non-devoted domain or remove powers from one. This must be done manually!] In order to retain access to her domain spells, the domain powers of her devoted domain, and the boons granted by Deific Obedience, the divine paragon must perform her obedience daily. If she fails to do so, she loses access to these abilities until she next performs her obedience (but she can still cast spells, channel energy, and perform other abilities granted by her cleric levels). This ability alters domains.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Divine Paragon ~ Devoted Domain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cleric Class Features.DivineParagonClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A divine paragon is intensely devoted to a single deity, and her alignment must be identical to her deity's alignment. She gains Deific Obedience as a bonus feat, even if she doesn't meet the feat's prerequisites. She gains access to her boons at an accelerated rate rather than the standard HD-based rate granted by Deific Obedience (and as such cannot benefit from the accelerated rate granted by the Diverse Obedience feat). When the divine paragon selects her domains, she must designate one of the two domains she gains as her devoted domain. She gains all of this domain's granted powers and domain spells normally. For her other domain, she gains only its domain spells-she does not gain any of the granted powers of that domain. Instead, she must choose from the evangelist, exalted, or sentinel boons granted by her deity (as detailed in Pathfinder Campaign Setting: Inner Sea Gods). [NOTE:PCGen is currently unable to delineate a non-devoted domain or remove powers from one. This must be done manually!] In order to retain access to her domain spells, the domain powers of her devoted domain, and the boons granted by Deific Obedience, the divine paragon must perform her obedience daily. If she fails to do so, she loses access to these abilities until she next performs her obedience (but she can still cast spells, channel energy, and perform other abilities granted by her cleric levels). This ability alters domains."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Deific Obedience"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Divine Paragon Boon Choice|1|PRECLASS:1,Cleric=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DeificBoonLVL|-TL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/support/da_abilities_class_isg.lst",
+    "sha256": "c33a1db8a4ac5892fdf9ea3fccab120b48363ad8012e8433f5fce9020cf19625",
+    "line": 11,
+    "record_key": "Divine Paragon ~ Devoted Domain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

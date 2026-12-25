@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Lingering Smite",
+    "category": "General",
+    "name": "Lingering Smite",
+    "description": "You can channel your divine energy through a melee weapon to cause lingering damage to undead creatures. When you use Channel Smite, you can damage your target slowly over a longer duration, rather than inflicting the normal effects of Channel Smite. Instead of the normal effects of successfully hitting with Channel Smite, you may choose the following effect. Starting on your target's next turn, it takes 1d8 points of damage each round at the beginning of its turn. This effect lasts for a number of rounds equal to the number of damage dice you use to roll your channel energy ability. Your target can attempt a Will save each round, as if energy, to negate the damage dealt to it by this feat on that round. If your initial attack misses, the use of channel energy is still expended with no effect. Multiple uses of Lingering Smite (including those from multiple sources) do not stack, and instead reset the duration of the effect.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Channel Energy",
+      "PREABILITY:1,CATEGORY=FEAT,Channel Smite",
+      "PREMULT:1,[PREVARGTEQ:ClericChannelEnergyLVL,5],[PREVARGTEQ:PaladinChannelLVL,5],[PREVARGTEQ:OracleChannelLVL,5]",
+      "PREMULT:1,[PREVARGTEQ:OracleChannelDieSize,6],[PREVARGTEQ:ClericChannelPositiveEnergyDieSize,6],[PREVARGTEQ:ClericChannelNegativeEnergyDieSize,6],[PREVARGTEQ:PaladinChannelDieSize,6],[PREVARGTEQ:ClassChannelPositiveEnergyDieSize,6],[PREVARGTEQ:ClassChannelNegativeEnergyDieSize,6]",
+      "PRETEXT:Channel Smite, channel energy 3d6."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_feats.lst",
+    "sha256": "28cb3a5af5678fc96dc0de9d9b4a76baee7a5ac6427cbd92d97281c995a4ad71",
+    "line": 17,
+    "record_key": "Lingering Smite"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

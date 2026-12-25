@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Perceive Betrayal",
+    "school": "Divination",
+    "level": 4,
+    "description": "By donning a silver circlet anointed with blood, you gain the ability to sense traitorous intent toward a single person to whom you defer, designated when you cast the spell. The spell alerts you when a creature with traitorous intent is within 200 feet, although it doesn’t identify the source. By concentrating, you can learn the strength of the greatest threat, based on the following categories. &nl; [Ill Will] Someone dislikes your liege, but isn’t planning to act against her. &nl; [Plotting] Someone is actively conspiring against your liege. &nl; [Imminent] Someone is in the process of carrying out a plot against your liege. Creatures that are immune to mind-affecting or thought-detecting effects cannot have their intent detected by perceive betrayal. [Material Components] 12 drops of blood [Spell Focus] a silver circlet worth 500 gp."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_spells.lst",
+    "sha256": "d8f458d6b9b3b37efe6144d56cd78a1b3ab7d3641b66f3972c8a8f1ab4c8be7d",
+    "line": 5,
+    "record_key": "Perceive Betrayal"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

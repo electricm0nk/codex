@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Negotiator ~ Binding Contract",
+    "name": "Binding Contract",
+    "class": "Bard",
+    "description": "The negotiator can bind another creature's promise to the negotiator with a geas.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Negotiator ~ Binding Contract"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BardClassFeatures.SpecialQuality.SpellLike.BardInspireGreatness"
+      },
+      {
+        "key": "DESC",
+        "value": "The negotiator can bind another creature's promise to the negotiator with a geas."
+      },
+      {
+        "key": "DESC",
+        "value": " This acts as lesser geas, except the creature must have Hit Dice equal to or less than the negotiator's level.|PREVARLT:BardLVL,18"
+      },
+      {
+        "key": "DESC",
+        "value": " This effect acts as geas/quest (no HD limit, no saving throw).|PREVARGTEQ:BardLVL,18"
+      },
+      {
+        "key": "DESC",
+        "value": " The target can negate this effect with a successful Will save (DC %1). The geas is discharged if the negotiator breaks his end of the bargain. Using this ability requires 3 rounds of continuous performance, and the target must be able to see and hear the bard throughout the performance.|10+floor(BardLVL/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 25,
+    "record_key": "Negotiator ~ Binding Contract"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,245 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "dark_markets/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "dark_markets",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Aluum",
+      "name": "Aluum",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        }
+      ],
+      "race_type": "Construct",
+      "race_subtype": null,
+      "challenge_rating": "10",
+      "monster_class": "Construct:12",
+      "source_page": "p.58",
+      "natural_attacks": [
+        {
+          "name": "Slam plus Paralysis",
+          "damage_dice": "2d10"
+        },
+        {
+          "name": "Touch",
+          "damage_dice": "0"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 17
+        },
+        {
+          "ability": "DEX",
+          "amount": 3
+        },
+        {
+          "ability": "WIS",
+          "amount": 1
+        },
+        {
+          "ability": "CHA",
+          "amount": -9
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Aluum ~ Immunity to Magic",
+        "Aluum ~ Paralysis"
+      ],
+      "external_ability_refs": [],
+      "source_file": "dm_races",
+      "source_line": 7
+    },
+    {
+      "key": "Dhabba",
+      "name": "Dhabba",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "1",
+      "monster_class": "Animal:2",
+      "source_page": "p.60",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": "1d6"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 3
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "CON",
+          "amount": 2
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "WIS",
+          "amount": 1
+        },
+        {
+          "ability": "CHA",
+          "amount": -5
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Dhabba ~ Poison"
+      ],
+      "external_ability_refs": [],
+      "source_file": "dm_races",
+      "source_line": 8
+    },
+    {
+      "key": "Eel (Sand)",
+      "name": "Eel (Sand)",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 50
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "5",
+      "monster_class": "Animal:8",
+      "source_page": "p.61",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 10
+        },
+        {
+          "ability": "DEX",
+          "amount": 5
+        },
+        {
+          "ability": "CON",
+          "amount": 2
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "WIS",
+          "amount": 1
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "dm_races",
+      "source_line": 9
+    },
+    {
+      "key": "Ghul",
+      "name": "Ghul",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 50
+        },
+        {
+          "mode": "Climb",
+          "feet": 20
+        }
+      ],
+      "race_type": "Undead",
+      "race_subtype": "Shapechanger",
+      "challenge_rating": "5",
+      "monster_class": "Undead:8",
+      "source_page": "p.62",
+      "natural_attacks": [
+        {
+          "name": "Claws",
+          "damage_dice": "1d6"
+        },
+        {
+          "name": "Bite",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 12
+        },
+        {
+          "ability": "DEX",
+          "amount": 5
+        },
+        {
+          "ability": "CON",
+          "amount": -10
+        },
+        {
+          "ability": "INT",
+          "amount": 4
+        },
+        {
+          "ability": "WIS",
+          "amount": 5
+        },
+        {
+          "ability": "CHA",
+          "amount": 8
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Ghul ~ Change Shape",
+        "Ghul ~ Cursed Claws",
+        "Ghul ~ Genie-Kin",
+        "Ghul ~ Rend",
+        "Ghul ~ Skills",
+        "Ghul ~ Bleed"
+      ],
+      "external_ability_refs": [],
+      "source_file": "dm_races",
+      "source_line": 10
+    }
+  ]
+}

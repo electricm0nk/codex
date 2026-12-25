@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 8.0,
+    "description": "This Pocketed Scarf grants you a +2 bonus when Hiding Tiny objects on your person.",
+    "key": "Scarf (Pocketed)",
+    "name": "Scarf (Pocketed)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Clothing.Container.Resizable"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Any"
+      },
+      {
+        "key": "COST",
+        "value": "8"
+      },
+      {
+        "key": "WT",
+        "value": "0.5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "SPROP",
+        "value": "This Pocketed Scarf grants you a +2 bonus when Hiding Tiny objects on your person."
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 11,
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_equip_general.lst",
+    "record_key": "Scarf (Pocketed)",
+    "sha256": "7f37a9c8e4c1fe8fa297c9288d3cc2abee042b608ef119658aa96194dc31b0b3"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

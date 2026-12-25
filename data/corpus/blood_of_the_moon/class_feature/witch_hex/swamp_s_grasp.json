@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Witch Hex ~ Swamp's Grasp",
+    "name": "Swamp's Grasp",
+    "class": "Witch",
+    "description": "DC %1 |WitchHexDC_SwampsGrasp The witch can cause an area to become an entangling quagmire. One io-foot square per witch level within 90 feet becomes difficult terrain for a number of rounds equal to 3 + the witch's Intelligence modifier. If the witch uses this hex again before the duration of the previous use has expired, the effects of the previous use of this hex end immediately.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Hex ~ Swamp's Grasp"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Feature.SpecialQuality.WitchHex.MinorHex"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_SwampsGrasp|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_SwampsGrasp"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch can cause an area to become an entangling quagmire. One io-foot square per witch level within 90 feet becomes difficult terrain for a number of rounds equal to 3 + the witch's Intelligence modifier. If the witch uses this hex again before the duration of the previous use has expired, the effects of the previous use of this hex end immediately."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Swamp's Grasp"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_SwampsGrasp|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_SwampsGrasp|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Swamp's Grasp)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_abilities_class.lst",
+    "sha256": "b527d5c1a0d395d2de6ecebc6ae710e214a038fe141e7c67f689f7c7ae90e637",
+    "line": 15,
+    "record_key": "Witch Hex ~ Swamp's Grasp"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

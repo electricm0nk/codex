@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Liberating Shot",
+    "category": "Weapon Mastery",
+    "name": "Liberating Shot",
+    "description": "You can use ranged weapons to help grappled allies escape their captors' clutches. When you hit an opponent with a ranged attack as part of an attack action and that opponent is grappling an ally, your grappled ally can use your attack roll result in place of her combat maneuver check result, whichever is higher, to escape from the grapple during her next turn.",
+    "prerequisites": [
+      "PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Deadly Aim],[PREABILITY:1,CATEGORY=Special Ability,TYPE=WeaponTraining]",
+      "PRESTAT:1,DEX=13",
+      "PRETEXT:Prerequisites: Dex 13, Deadly Aim, base attack bonus +7, weapon training class feature with a ranged weapon.",
+      "PRETOTALAB:7"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 72,
+    "record_key": "Liberating Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

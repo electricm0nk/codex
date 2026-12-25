@@ -1,0 +1,277 @@
+{
+  "campaign": "Blood of Angels",
+  "generated_by": "scripts/book_lane.py",
+  "id": "blood_of_angels",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "boa_abilities.lst"
+      ],
+      "held": 35,
+      "pcgen": 35
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "support/boa_abilities_class_acg.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "domain": {
+      "excluded": {},
+      "files": [
+        "boa_domains.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "boa_feats.lst"
+      ],
+      "held": 13,
+      "pcgen": 13
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "boa_abilities_race.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "boa_abilities_race.lst"
+      ],
+      "held": 103,
+      "pcgen": 103
+    },
+    "skill": {
+      "excluded": {},
+      "files": [
+        "boa_skills.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "boa_spells.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "boa_templates.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "boa_abilities.lst"
+      ],
+      "held": 20,
+      "pcgen": 20
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 182,
+    "records_redacted": 2,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/blood_of_angels",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 68,
+        "date": "2012-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 109,
+        "module": "blood_of_angels"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 82,
+        "file": "support/boa_abilities_class_acg.lst"
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 50,
+        "variant": "BloodOfAngels"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 50
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 50
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 50
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 64
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 64
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 26
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 26
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 47,
+        "monster_name": "Blood of Angels"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 47,
+        "code": "BOA",
+        "label": "Blood of Angels"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 47,
+        "code": "BOA"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 68,
+        "variant": "BloodOfAngels"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 68,
+        "variant": "BloodOfAngels"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 68,
+        "variant": "BloodOfAngels"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 100,
+        "code": "BOA"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 64,
+        "code": "BOA"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 64,
+        "code": "BOA"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 94,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Blood of Angels",
+        "lst_rel": "pathfinder/paizo/player_companion/blood_of_angels/boa_spells.lst",
+        "spell_id": "blood_of_angels",
+        "table_id": "blood_of_angels/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 64,
+        "spell_id": "blood_of_angels"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 64,
+        "spell_file": "boa_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 64
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 64
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 64,
+        "code": "BOA"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

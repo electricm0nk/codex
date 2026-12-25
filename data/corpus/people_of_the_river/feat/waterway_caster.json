@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Waterway Caster",
+    "category": "General",
+    "name": "Waterway Caster",
+    "description": "You have learned to cast spells while sailing on or swimming in even the most turbulent waters. You automatically succeed at any concentration checks required to cast a spell while being subjected to vigorous or violent motion while either swimming or on a ship. You gain a +4 bonus on concentration checks to cast spells underwater.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_feats.lst",
+    "sha256": "746d5df2f783cef41d8ebc9b7f17e774534c2ae5a06d164bb78a6db939b68a82",
+    "line": 26,
+    "record_key": "Waterway Caster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

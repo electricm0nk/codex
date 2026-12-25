@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:38:58Z",
+  "data": {
+    "key": "Cloak Trick ~ Distracting Cloak",
+    "name": "Distracting Cloak",
+    "description": "When you attempt a Bluff check to feint, you can use your cape to create a diversion instead of denying your opponent his Dexterity bonus to AC. Compare the result of your Bluff check against the feint DC of each opponent that can see you. You can attempt a Stealth check to hide from any opponent that you successfully feint against in this manner, even if that opponent is observing you. If you do not have cover or concealment against any of these targets at the start of each of their turns, they automatically spot you at that time.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cloak Trick ~ Distracting Cloak"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "When you attempt a Bluff check to feint, you can use your cape to create a diversion instead of denying your opponent his Dexterity bonus to AC. Compare the result of your Bluff check against the feint DC of each opponent that can see you. You can attempt a Stealth check to hide from any opponent that you successfully feint against in this manner, even if that opponent is observing you. If you do not have cover or concealment against any of these targets at the start of each of their turns, they automatically spot you at that time."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities.lst",
+    "sha256": "715bba890b379fc6ed46fb46d333a524c26fd694dd1c8295cbcc5f6ef7f408ed",
+    "line": 25,
+    "record_key": "Cloak Trick ~ Distracting Cloak"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

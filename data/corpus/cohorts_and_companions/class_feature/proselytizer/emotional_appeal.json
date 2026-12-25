@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Proselytizer ~ Emotional Appeal",
+    "name": "Emotional Appeal",
+    "class": "Warpriest",
+    "description": "A proselytizer has great power over the emotions of others, wielding his voice like a weapon to pierce the heart of listeners and bring them closer to communion with his deity's power. The warpriest adds the following spells to his warpriest spell list at the indicated levels. He casts these as divine warpriest spells: 1st-charm person, rally point, wrath; 2nd-castigate, heroism, suggestion; 3rd-charm monster, geas (lesser); 4th-forced repentance, serenity; 5th-castigate (mass), suggestion (mass); 6th-antipathy, sympathy.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Proselytizer ~ Emotional Appeal"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Warpriest Class Feature.ProselytizerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "A proselytizer has great power over the emotions of others, wielding his voice like a weapon to pierce the heart of listeners and bring them closer to communion with his deity's power. The warpriest adds the following spells to his warpriest spell list at the indicated levels. He casts these as divine warpriest spells: 1st-charm person, rally point, wrath; 2nd-castigate, heroism, suggestion; 3rd-charm monster, geas (lesser); 4th-forced repentance, serenity; 5th-castigate (mass), suggestion (mass); 6th-antipathy, sympathy."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Cleric=1|Charm Person,Rally Point,Wrath|Cleric=2|Castigate,Heroism,Suggestion|Cleric=3|Charm Monster,Geas (Lesser)|Cleric=4|Forced Repentance,Serenity|Cleric=5|Castigate (Mass),Suggestion (Mass)|Cleric=6|Antipathy,Sympathy"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 130,
+    "record_key": "Proselytizer ~ Emotional Appeal"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

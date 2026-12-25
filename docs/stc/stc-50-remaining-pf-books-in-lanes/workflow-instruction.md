@@ -100,31 +100,101 @@ time, and the tokens the agent call reports. Write them in the P0 receipt.
 
 ## 5. A batch join (J card)
 
+The order is fixed by the tools integration
+(`docs/stc/stc-50-remaining-pf-books-in-lanes/artifacts/track-b/tools-integration.md`). Each step names the tool fix
+that made it; the receipts are `artifacts/track-b/fix-<name>.md`.
+
 ```bash
 # .worktrees/stc50-J<n>, branch stc50/batch-<n> from origin/tranche-50 (J1) or origin/develop (J2 on)
-for id in <the batch's ids whose card is Done>; do git checkout origin/stc50/book/$id -- data/corpus/$id; done
-for id in <the batch's ids>; do sed -i 's|"classified_by_cycle": "STC-50 lane (scripts/book_lane.py run)"|"classified_by_cycle": "book lane (scripts/book_lane.py run)"|' data/corpus/$id/LICENSE.json; done
-                                             # lane branches made before fix round 1 of J1 carry the package name in
-                                             # LICENSE.json (the only package-name line on all 127 of them); lanes are not re-run
-python3 scripts/book_registry.py --join <the batch's ids>   # each new book.json gets the rows it needs and can derive
-                                             # (oracle env set); prints one `todo` line per row a person writes
-                                             # into that book.json `registry` (artifacts/track-b/B2.md, "by hand")
-python3 scripts/book_registry.py --write     # registration lists from every book.json
-# the whole-tree generators and the converter, once, in the order of
-# docs/stc/stc-48-paizo-books-first-ten/technical-design.md §3, then the enrichers and rules_tables_package --write
-python3 scripts/book_registry.py --join <the batch's ids> && python3 scripts/book_registry.py --write
-                                             # again: the gap tables the generators wrote admit the books to the
-                                             # gap lists; then gen_cache_equipment_gap and gen_cache_feat_gap (they read the compiled gap tables) run once more
+# 0. environment
+eval "$(bash scripts/fetch-pcgen-oracle.sh --quiet)"            # PCGEN_CORPUS_ROOT, PCGEN_REPO_DIR
+export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH        # book_lane_data (4.1)
+export CARGO_TARGET_DIR=$HOME/cargo-target/stc50-J<n>
+IDS="<the batch's ids whose card is Done>"
+P() { python3 -c "import json,sys;print(json.load(open(f'data/corpus/{sys.argv[1]}/book.json'))['pcgen_path'])" "$1"; }
+K() { python3 -c "import json,sys;k=sys.argv[1].split(',');[print(i) for i in sys.argv[2:] if any(json.load(open(f'data/corpus/{i}/book.json'))['kinds'].get(x,{}).get('pcgen') for x in k)]" "$@"; }
+# 1. lane data
+for id in $IDS; do git checkout origin/stc50/book/$id -- data/corpus/$id; done
+# 2. lane-data fix-ups (lane branches are not re-run)
+for id in $IDS; do sed -i 's|"classified_by_cycle": "STC-50 lane (scripts/book_lane.py run)"|"classified_by_cycle": "book lane (scripts/book_lane.py run)"|' data/corpus/$id/LICENSE.json; done
+                                             # licence text: lanes made before fix round 1 of J1 carry the package name
+for id in $(python3 -c "import sys;sys.path.insert(0,'scripts');import codex_neutral_name as N;[print(i) for i in sys.argv[1:] if N._without_terms(i)!=i]" $IDS); do
+  find data/corpus/$id -name 'codex_named_unit_*.json' -delete
+  python3 scripts/book_lane.py run --id $id --pcgen-path "$(P $id)"
+  python3 scripts/ingest_race_trait_generic.py --remediate --book $id
+  python3 scripts/book_lane.py check --id $id; done
+                                             # neutral names (fix-neutral-names): an id holding a blacklisted term
+                                             # (dungeons_of_golarion, bastards_of_golarion, cheliax_empire_of_devils)
+                                             # remakes its neutral-named records without the term; --remediate redacts
+                                             # a race-trait raw token the lane writer does not screen
+for id in $IDS; do case "$(P $id)" in
+  */adventure_path/*) python3 scripts/book_lane.py make --id $id --kind trait --kind ability --kind race_trait ;;
+  *) python3 scripts/book_lane.py make --id $id --kind trait ;; esac; done
+                                             # traits (fix-traits): lane branches made before it hold no trait
+                                             # records; an adventure-path part also gets its ability and race traits
+for id in $IDS; do python3 scripts/book_lane.py check --id $id 2>&1 | grep -q '^FAIL zero records' \
+  && { echo "LEFT OUT $id: zero records on disk and none to make"; rm -rf data/corpus/$id; }; done
+IDS=$(for id in $IDS; do [ -d data/corpus/$id ] && echo $id; done)
+                                             # an empty book leaves before the generators (fix-join-tools item 4)
+# 3. the added inventory (the transcribers, the class feature generator and the converter read it)
+python3 scripts/book_inventory_producer.py --out docs/work-inventory.pathfinder-1e-added.json $(printf -- '--book %s ' $IDS)
+# 4. monster, monster ability and companion tables (fix-monsters), before the registry: --join registers only a
+#    table that is on disk
+M=$(K monster,monster_ability $IDS); C=$(K companion $IDS)
+[ -n "$M" ] && python3 scripts/transcribe_monster_tables.py $M --no-normalise
+[ -n "$C" ] && python3 scripts/transcribe_companion_tables.py $C --no-normalise
+# 5. registry: every generated list (spell modules and spell lists, class family list, monster and companion
+#    package rows, gap lists once their tables exist)
+python3 scripts/book_registry.py --join $IDS && python3 scripts/book_registry.py --write
+                                             # prints one `todo` line per row a person writes into book.json `registry`
+for id in $IDS; do python3 scripts/book_lane.py files --id $id --kind feat --kind equipment; done
+                                             # the by-hand gap rows: copy each non-# path into BookInput.files
+                                             # (gen_feat_gap_tables.rs, gen_equipment_gap_tables.rs) and the feat
+                                             # BookSpec.files (cache_gen/feat_gap.rs); a # line is a todo entry
+# 6. spells (fix-spells)
+S=$(K spell $IDS)
+for id in $S; do cargo run --locked --release -p codex-ingest --bin ingest_spells -- $id; done
+[ -n "$S" ] && cargo run --locked --release -p codex-ingest --bin gen_cache_spell_lane_dump
+# 7. the whole-tree generators, release build
+G() { cargo run --locked --release -p codex-ingest --bin "$@"; }
+G gen_settled_corpus
+G gen_cache_equipment_gap                    # exit 1 "zero records written" here is expected: no gap table yet
+G gen_equipment_gap_tables                   # keeps settled prices and weights: no held table moves
+G gen_feat_gap_tables                        # a feat whose name holds a blacklisted term ships under its neutral name
+COORDS=$(mktemp)
+python3 -c "import json,sys;ids=set(sys.argv[1:]);[print(f\"{u['book']}:{u['source_file']}:{u['source_line']}\") for u in json.load(open('docs/work-inventory.pathfinder-1e-added.json'))['units'] if u['kind']=='class_feature' and u['book'] in ids]" $IDS > $COORDS
+CLASS_FEATURE_INVENTORY_JSON=docs/work-inventory.pathfinder-1e-added.json G gen_cache_class_feature -- --coordinates $COORDS
+python3 scripts/book_registry.py --join $IDS && python3 scripts/book_registry.py --write
+                                             # again: the gap tables just written admit the books to the gap lists
+G gen_cache_equipment_gap; G gen_cache_feat_gap   # a rerun that finds every record on disk exits 0
+cargo run --locked --release --bin rules_tables_package -- --write    # normalise once, the monster tables registered
+for id in $M; do G gen_book_cache -- $id; done
+for id in $C; do G gen_book_cache -- companion:$id; done
+# 8. enrichers, then the settled corpus after them
+G enrich_equipment_raw_tokens                # never with ENRICH_FORCE_MOD_REFRESH=1: refused without ENRICH_TARGET_LIST
+G enrich_class_raw_tokens
+G gen_class_feature_grants
+G gen_settled_corpus                         # after the enrichers: it reads their raw tokens
+cargo run --locked --release --bin rules_tables_package -- --write && cargo run --locked --release --bin rules_tables_package -- --check
+# 9. lane recount per book (registry and unchanged records kept; an empty book fails here and leaves the batch:
+#    git rm -r data/corpus/<id>, then steps 5 and 7 again)
+for id in $IDS; do python3 scripts/book_lane.py run --id $id --pcgen-path "$(P $id)"
+  python3 scripts/book_lane.py check --id $id --after-join; done
+# 10. converter (a class two books print gets its newest printing, fix-classes)
 cargo run --locked --release -p codex-ingest --bin sheet_rule_convert -- --write
-python3 scripts/book_counts.py --write      # B3: the added inventory, token coverage and record_vars generators,
-                                             # then the 13 count pins from data/rules_tables rows; prints each moved
-                                             # pin with its derive command, and the "by hand" pins (engine-computed:
-                                             # run each named test, its failure prints the new value). The new ids
-                                             # must already be in the added inventory before the converter:
-                                             # python3 scripts/book_inventory_producer.py --out docs/work-inventory.pathfinder-1e-added.json --book <ids>
-python3 scripts/book_counts.py --check      # exit 0 (artifacts/track-b/B3.md)
-python3 scripts/book_registry.py --check     # exit 0 (also the verify.sh stage book-registry)
-bash scripts/verify.sh --local --only <each stage of section 6>
+# 11. counts and pins
+python3 scripts/book_counts.py --write       # the added inventory, token coverage, record_vars, the 13 count pins
+python3 scripts/book_counts.py --pins-from-tests
+                                             # fix-auto-pins: moves each by-hand pin a failing assert_eq! names, the
+                                             # golden digests, the schema (RULES_SCHEMA_OUT) and wire fixtures, the
+                                             # market counts; read every `moved` line against `git diff` of its file
+python3 scripts/book_counts.py --check       # exit 0
+python3 scripts/book_registry.py --check     # exit 0
+# 12. the judgment rows, last: --pins-from-tests prints them after the moves (reviewed book collisions, cross-book
+#     feat key collisions, corpus trap baseline, price-unknown) with every refused pin (a const, a sum, a contains
+#     check); each is worked by hand and written in the receipt
+# 13. the section 6 stages: the one `verify.sh --local --only ...` command of section 6, as written there
+#     (CARGO_TARGET_DIR=$HOME/cargo-target/stc50-J<n>)
 ```
 
 Then: sample one book (`echo <ids> | tr ' ' '\n' | shuf -n1 --random-source=<(yes <n>)`): run its lane check again in

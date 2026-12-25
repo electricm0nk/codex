@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Knight of Coins ~ Extra Mercy Choice",
+    "name": "Extra Mercy",
+    "class": "Knight of Coins",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Knight of Coins ~ Extra Mercy Choice"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MercyOrBlessing"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Mercy|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Mercy|-1|PREABILITY:1,CATEGORY=Archetype,Paladin Archetype ~ Knight of Coins"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Extra Mercy Choice|1|PREABILITY:1,CATEGORY=Archetype,Paladin Archetype ~ Knight of Coins"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+    "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+    "line": 32,
+    "record_key": "Knight of Coins ~ Extra Mercy Choice"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

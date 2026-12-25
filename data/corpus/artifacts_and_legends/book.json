@@ -5,35 +5,50 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "aandl_abilities.lst"
+      ],
       "held": 2,
       "pcgen": 2
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "aandl_equip_arms_armor.lst",
+        "aandl_equip_magic_items.lst"
+      ],
       "held": 162,
       "pcgen": 162
     },
     "equipment_modifier": {
       "excluded": {},
+      "files": [
+        "aandl_equipmods.lst"
+      ],
       "held": 1,
       "pcgen": 1
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "aandl_feats.lst"
+      ],
       "held": 1,
       "pcgen": 1
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "artifacts_and_legends:spell:masterpiece_song_of_extinction"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "aandl_spells.lst"
+      ],
+      "held": 1,
       "pcgen": 1
     },
     "template": {
       "excluded": {},
+      "files": [
+        "aandl_templates.lst"
+      ],
       "held": 1,
       "pcgen": 1
     }
@@ -41,7 +56,7 @@
   "license": {
     "copyright_lines": 5,
     "isogl": true,
-    "records_processed": 167,
+    "records_processed": 168,
     "records_redacted": 24,
     "third_party_copyright_lines": [
       3,
@@ -85,6 +100,12 @@
       {
         "at": 47,
         "date": "2012-10"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 107,
+        "module": "artifacts_and_legends"
       }
     ],
     "equipment_catalog_book": [
@@ -145,6 +166,16 @@
         "at": 33
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 62
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 62
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 51,
@@ -162,15 +193,71 @@
         "at": 51,
         "variant": "ArtifactsAndLegends"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 98,
+        "code": "AandL"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 62,
+        "code": "AandL"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 62,
+        "code": "AandL"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 92,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Artifacts and Legends",
+        "lst_rel": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_spells.lst",
+        "spell_id": "artifacts_and_legends",
+        "table_id": "artifacts_and_legends/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 62,
+        "spell_id": "artifacts_and_legends"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 62,
+        "spell_file": "aandl_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 62
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 62
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 62,
+        "code": "AandL"
+      }
     ]
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id artifacts_and_legends --pcgen-path pathfinder/paizo/campaign_setting/artifacts_and_legends (after the join's generators), then check",
-      "what": "spell: 1 unit(s) not made in the lane",
-      "where": "data/corpus/artifacts_and_legends/spell/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/artifacts_and_legends\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

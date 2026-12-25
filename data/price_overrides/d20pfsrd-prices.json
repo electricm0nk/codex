@@ -274,5 +274,11 @@
     "price_gp": 10000.0,
     "url": "https://www.d20pfsrd.com/equipment/goods-and-services/technological-gear/",
     "fetched_at": "2026-12-14T17:45:00Z"
+  },
+  {
+    "key": "Rabbit's Blade",
+    "price_gp": 22307.0,
+    "url": "https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/rabbit-s-blade/",
+    "fetched_at": "2026-12-25T18:00:00Z"
   }
 ]

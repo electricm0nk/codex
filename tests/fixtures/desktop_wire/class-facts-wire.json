@@ -814,9 +814,9 @@
         "reason": null
       },
       "casterLevel": {
-        "status": "notACaster",
-        "value": null,
-        "source": "`rogue` at level 1 declares no SpellType and holds no rule naming a caster level"
+        "status": "caster",
+        "value": 1,
+        "source": "core_rulebook:class:rogue#bonus4"
       },
       "classSkills": {
         "status": "known",
@@ -873,9 +873,9 @@
         "reason": null
       },
       "casterLevel": {
-        "status": "notACaster",
-        "value": null,
-        "source": "`rogue` at level 7 declares no SpellType and holds no rule naming a caster level"
+        "status": "caster",
+        "value": 7,
+        "source": "core_rulebook:class:rogue#bonus4"
       },
       "classSkills": {
         "status": "known",
@@ -2540,9 +2540,9 @@
         "reason": null
       },
       "casterLevel": {
-        "status": "notACaster",
-        "value": null,
-        "source": "`unchained_rogue` at level 1 declares no SpellType and holds no rule naming a caster level"
+        "status": "caster",
+        "value": 1,
+        "source": "core_rulebook:class:rogue#bonus4"
       },
       "classSkills": {
         "status": "known",
@@ -2599,9 +2599,9 @@
         "reason": null
       },
       "casterLevel": {
-        "status": "notACaster",
-        "value": null,
-        "source": "`unchained_rogue` at level 7 declares no SpellType and holds no rule naming a caster level"
+        "status": "caster",
+        "value": 7,
+        "source": "core_rulebook:class:rogue#bonus4"
       },
       "classSkills": {
         "status": "known",
@@ -3615,6 +3615,7 @@
           {
             "label": "Light.Martial",
             "members": [
+              "Axe (Boarding)",
               "Axe (Throwing)",
               "Butterfly Sword",
               "Cat-O'-Nine-Tails",
@@ -3649,11 +3650,13 @@
               "Chakram",
               "Hammer (Light)",
               "Hunga Munga",
+              "Hurlbat",
               "Iron Brush",
               "Lungchuan Tamo",
               "Poisoned Sand Tube",
               "Sibat",
               "Starknife",
+              "Throwing Arrow Cord",
               "Trident",
               "Wushu Dart"
             ]
@@ -3712,6 +3715,7 @@
           {
             "label": "Light.Martial",
             "members": [
+              "Axe (Boarding)",
               "Axe (Throwing)",
               "Butterfly Sword",
               "Cat-O'-Nine-Tails",
@@ -3746,11 +3750,13 @@
               "Chakram",
               "Hammer (Light)",
               "Hunga Munga",
+              "Hurlbat",
               "Iron Brush",
               "Lungchuan Tamo",
               "Poisoned Sand Tube",
               "Sibat",
               "Starknife",
+              "Throwing Arrow Cord",
               "Trident",
               "Wushu Dart"
             ]
@@ -5263,7 +5269,7 @@
         "groups": [],
         "sets": [],
         "printed": [
-          "Weapon and Armor Proficiency: one weapon of the player's choice (42 options)"
+          "Weapon and Armor Proficiency: one weapon of the player's choice (51 options)"
         ],
         "reason": null
       },
@@ -5302,7 +5308,7 @@
         "groups": [],
         "sets": [],
         "printed": [
-          "Weapon and Armor Proficiency: one weapon of the player's choice (42 options)"
+          "Weapon and Armor Proficiency: one weapon of the player's choice (51 options)"
         ],
         "reason": null
       },

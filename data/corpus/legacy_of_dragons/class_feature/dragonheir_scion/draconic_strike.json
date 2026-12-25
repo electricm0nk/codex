@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dragonheir Scion ~ Draconic Strike",
+    "name": "Draconic Strike",
+    "class": "Fighter",
+    "description": "Whenever you damage a target with an attack augmented by Arcane Strike, the attack deals an additional 1d4 points of acid damage.|PREVAREQ:DragonheirScion_Acid,1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragonheir Scion ~ Draconic Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Features.DragonheirScionClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you damage a target with an attack augmented by Arcane Strike, the attack deals an additional 1d4 points of acid damage.|PREVAREQ:DragonheirScion_Acid,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you damage a target with an attack augmented by Arcane Strike, the attack deals an additional 1d4 points of damage of cold damage.|PREVAREQ:DragonheirScion_Cold,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you damage a target with an attack augmented by Arcane Strike, the attack deals an additional 1d4 points of damage of electricity damage.|PREVAREQ:DragonheirScion_Electricity,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you damage a target with an attack augmented by Arcane Strike, the attack deals an additional 1d4 points of damage of fire damage.|PREVAREQ:DragonheirScion_Fire,1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 255,
+    "record_key": "Dragonheir Scion ~ Draconic Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

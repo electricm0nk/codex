@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:14Z",
+  "data": {
+    "key": "Half-Elf ~ Aquatic",
+    "name": "Aquatic Half-Elf (Shoreborn)",
+    "description": "Children of both land and sea, the shoreborn revel in their freedom to travel and find joy in all forms of exploration and adventure.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Elf ~ Aquatic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Half-Elf Heritage"
+      },
+      {
+        "key": "DESC",
+        "value": "Children of both land and sea, the shoreborn revel in their freedom to travel and find joy in all forms of exploration and adventure."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Half-Elf ~ Aquatic|Bonus Language ~ Aquan"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_race.lst",
+    "sha256": "1c840847998d7194e9d4de5b932eb7d8aec0370af5cc6cfb26f069287aa2389f",
+    "line": 43,
+    "record_key": "Half-Elf ~ Aquatic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

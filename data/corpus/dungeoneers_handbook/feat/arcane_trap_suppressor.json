@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Arcane Trap Suppressor",
+    "category": "General",
+    "name": "Arcane Trap Suppressor",
+    "description": "Your magic can suppress magic traps longer than usual. When you target a magic trap with Dispel Magic or Greater Dispel Magic, if your caster level check exceeds the Disable Device DC of the trap, the trap is disabled for 1d4 minutes.",
+    "prerequisites": [
+      "PRESPELL:1,Dispel Magic,Dispel Magic (Greater)"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_feats.lst",
+    "sha256": "add9466074d26d1f4c2b6dfbf38d0f11a34ed10e78f9c351a6e83acefa5e351e",
+    "line": 9,
+    "record_key": "Arcane Trap Suppressor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

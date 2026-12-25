@@ -1,0 +1,39 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": null,
+    "description": null,
+    "key": "Runewell of Greed",
+    "name": "Runewell of Greed",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "WT",
+        "value": "900"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.425"
+      }
+    ],
+    "weight_lbs": 900.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 31,
+    "path": "pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_equip.lst",
+    "record_key": "Runewell of Greed",
+    "sha256": "89965f0bba0ccbd2e2a29cb8a20757db33cde342ca252aeccd879b62f4e4acb8"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

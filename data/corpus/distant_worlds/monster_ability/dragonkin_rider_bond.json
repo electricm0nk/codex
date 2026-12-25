@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:04Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Dragonkin ~ Rider Bond",
+    "delivery": "Supernatural",
+    "description": "A dragonkin can form a permanent bond with its rider. Once this bond is made, a dragonkin cannot form another rider bond until its current rider dies. A dragonkin and its rider can communicate with each other as if they both had telepathy 100 ft. In combat, when a rider is mounted on his dragonkin, both creatures roll initiative separately and treat the highest result as their single result.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "distant_worlds:monster_ability:dragonkin_rider_bond",
+    "name": "Rider Bond",
+    "owners": [
+      "distant_worlds:monster:dragonkin"
+    ],
+    "rename": null,
+    "source_page": "p.61",
+    "traits": [
+      "Dragonkin Racial Trait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/distant_worlds/dw_abilities_race.lst",
+    "sha256": "79ecf39c67a4e0e006ea125b2d7f02153ccb6bdf1fcac7282bcdf26cae8d752a",
+    "line": 30,
+    "record_key": "Dragonkin ~ Rider Bond"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

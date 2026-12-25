@@ -1,0 +1,197 @@
+{
+  "campaign": "Elves of Golarion",
+  "generated_by": "scripts/book_lane.py",
+  "id": "elves_of_golarion",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "eog_abilities.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "elves_of_golarion:class:brightness_seeker"
+        ]
+      },
+      "files": [
+        "eog_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "eog_abilities_class.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "eog_equip.lst"
+      ],
+      "held": 18,
+      "pcgen": 18
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "elves_of_golarion:equipment_modifier:clustershot",
+          "elves_of_golarion:equipment_modifier:healer_s_sorrow",
+          "elves_of_golarion:equipment_modifier:sparkfly_crystal_arrow",
+          "elves_of_golarion:equipment_modifier:special_ability_clustershot_ammunition",
+          "elves_of_golarion:equipment_modifier:special_ability_healer_s_sorrow_ammunition",
+          "elves_of_golarion:equipment_modifier:special_ability_sparkfly_crystal_arrow_ammunition"
+        ]
+      },
+      "files": [
+        "eog_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 6
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "eog_abilities_feat.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "eog_abilities.lst"
+      ],
+      "held": 16,
+      "pcgen": 16
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 52,
+    "records_redacted": 15,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/elves_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 106,
+        "date": "2008-12"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 26
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 50,
+        "file": "eog_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 74,
+        "code": "EOG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 84
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 84
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 84
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 84,
+        "code": "EOG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 84
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 80
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 60,
+        "variant": "Eog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 60
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 60
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 60
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 77,
+        "variant": "Eog"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 77,
+        "variant": "Eog"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 77,
+        "variant": "Eog"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id elves_of_golarion --pcgen-path pathfinder/paizo/player_companion/elves_of_golarion (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/elves_of_golarion/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id elves_of_golarion --pcgen-path pathfinder/paizo/player_companion/elves_of_golarion (after the join's generators), then check",
+      "what": "equipment_modifier: 6 unit(s) not made in the lane",
+      "where": "data/corpus/elves_of_golarion/equipment_modifier/"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Hellcat Pounce",
+    "category": "Combat",
+    "name": "Hellcat Pounce",
+    "description": "You attack unsuspecting foes twice.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Sneak Attack",
+      "PREABILITY:2,CATEGORY=FEAT,Hellcat Stealth,Skill Focus (Stealth)",
+      "PREVARGTEQ:SneakAttackDice,2"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_feats.lst",
+    "sha256": "af1881fb06744584d01557c864452018486fee41d801f1bd5f240a39cb66ab73",
+    "line": 18,
+    "record_key": "Hellcat Pounce"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Fighter Dawnflower Dervish ~ Burst of Speed",
+    "name": "Burst of Speed",
+    "class": "Fighter",
+    "description": "You take only a -1 penalty to your AC after charging.|PREVARLT:FighterLVL,7",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fighter Dawnflower Dervish ~ Burst of Speed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.FighterArmorTraining1"
+      },
+      {
+        "key": "DESC",
+        "value": "You take only a -1 penalty to your AC after charging.|PREVARLT:FighterLVL,7"
+      },
+      {
+        "key": "DESC",
+        "value": "You can charge with no penalty.|PREVARGTEQ:FighterLVL,7"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+    "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+    "line": 21,
+    "record_key": "Fighter Dawnflower Dervish ~ Burst of Speed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Student of War ~ Defensive Stance",
+    "name": "Stance / Defensive",
+    "class": "Student of War",
+    "description": "+%1 insight bonus on Armor Class and saving throws against the target.|SoWKnowEnemy|PREVARLT:SoWLvl,6",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Student of War ~ Defensive Stance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 insight bonus on Armor Class and saving throws against the target.|SoWKnowEnemy|PREVARLT:SoWLvl,6"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 insight bonus on Armor Class and saving throws against the target. You are treated as having the Mobility feat when provoking attacks of opportunity from the studied foe.|SoWKnowEnemy|PREVARGTEQ:SoWLvl,6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities_class.lst",
+    "sha256": "d90675e84213530db91416393815972a2a7aa60969584556b43add8202431fcc",
+    "line": 51,
+    "record_key": "Student of War ~ Defensive Stance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

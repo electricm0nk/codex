@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Favored Terrain ~ Elemental Planes",
+    "name": "Favored Terrain (Elemental Planes)",
+    "class": "Ranger",
+    "description": "You gain a +%1 bonus on Knowledge (Planes), Perception, Stealth, and Survival checks when using these skills on an elemental plane. Likewise, you get a +%1 bonus on initiative checks when in this terrain. If you desire, you leave no trail in this terrain and cannot be tracked.|FavoredTerrainElemental",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Terrain ~ Elemental Planes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RangerClassFeatures.SpecialQuality.Extraordinary.FavoredTerrain"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Archetype,Ranger Archetype ~ Elemental Envoy"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FavoredTerrainElemental|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 bonus on Knowledge (Planes), Perception, Stealth, and Survival checks when using these skills on an elemental plane. Likewise, you get a +%1 bonus on initiative checks when in this terrain. If you desire, you leave no trail in this terrain and cannot be tracked.|FavoredTerrainElemental"
+      },
+      {
+        "key": "MULT",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredTerrainElemental|FavoredTerrainBaseBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|+%1|FavoredTerrainElemental"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|You gain a +%1 bonus on Knowledge (Planes), Perception, Stealth, and Survival checks, Initiative checks and cannot be tracked in forest terrain|FavoredTerrainElemental"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 25,
+    "record_key": "Favored Terrain ~ Elemental Planes"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

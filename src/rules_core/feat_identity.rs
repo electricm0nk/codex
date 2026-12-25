@@ -170,6 +170,15 @@ mod tests {
         // -- correcting the KEY would be inventing data the source row does
         // not carry. Any OTHER pair still fails this test exactly as before.
         const KNOWN_TYPO_COLLISION: (&str, &str) = ("Blind-Fight", "Blind Fight");
+        // Two different feats, not a typo: inner_sea_gods `Torch Bearer` (isg_abilities_feat.lst:91, a combat
+        // feat) and dungeoneers_handbook `Torchbearer` (dh_feats.lst:16, a hireling). No engine
+        // producer is keyed off either (`grep -rni 'torch.\?bearer' src apps/desktop/src-tauri/src`:
+        // none), and the prerequisite gate keeps them apart by their words before the fold
+        // (`feat_prereqs` `two_feats_whose_names_fold_together_keep_their_own_records`).
+        const KNOWN_DISTINCT_COLLISION: (&str, &str) = ("Torch Bearer", "Torchbearer");
+        // One feat in two printings, one slug: inner_sea_gods `Charge Of The Righteous`
+        // (isg_abilities_feat.lst:26) and faiths_of_purity `Charge of the Righteous` (fop_feats.lst:14).
+        const KNOWN_CASE_REPRINT: (&str, &str) = ("Charge Of The Righteous", "Charge of the Righteous");
         let mut by_identity: HashMap<String, &'static str> = HashMap::new();
         let mut checked = 0;
         for book in all_feat_tables() {
@@ -177,8 +186,9 @@ mod tests {
                 checked += 1;
                 let identity = fold(entry.key);
                 if let Some(previous) = by_identity.insert(identity.clone(), entry.key) {
-                    let pair_is_known = (previous, entry.key) == KNOWN_TYPO_COLLISION
-                        || (entry.key, previous) == KNOWN_TYPO_COLLISION;
+                    let pair_is_known = [KNOWN_TYPO_COLLISION, KNOWN_DISTINCT_COLLISION, KNOWN_CASE_REPRINT]
+                        .iter()
+                        .any(|pair| (previous, entry.key) == *pair || (entry.key, previous) == *pair);
                     assert!(
                         previous == entry.key || pair_is_known,
                         "{previous:?} and {:?} both fold to {identity:?}; folding would make \
@@ -208,7 +218,7 @@ mod tests {
         // + 14 gap rows of advanced_class_origins: 2404 -> 2418.
         // + 13 gap rows of occult_origins: 2418 -> 2431; + 20 of haunted_heroes_handbook: 2431 -> 2451;
         // + 21 of heroes_of_golarion: 2451 -> 2472; + 26 of blood_of_the_beast: 2472 -> 2498.
-        assert_eq!(checked, 2539, "the whole ingested feat catalog must be checked");
+        assert_eq!(checked, 3477, "the whole ingested feat catalog must be checked");
     }
 
     /// A longer feat whose name merely begins with a grounded key must not

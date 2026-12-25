@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:55Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Blood Drain ~ Mandragora",
+    "delivery": "Extraordinary",
+    "description": "A mandragora drains blood, dealing 1 point of Strength damage, whenever it successfully bites a victim.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap17:monster_ability:blood_drain_mandragora",
+    "name": "Blood Drain",
+    "owners": [
+      "second_darkness_ap17:monster:mandragora"
+    ],
+    "rename": null,
+    "source_page": "p.84",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap17/ap17_abilities_race.lst",
+    "sha256": "c7d955ef0736ff8be7ea9864b97c5b6d9141e9d8644e1461247f1cac1a1b5c88",
+    "line": 22,
+    "record_key": "Blood Drain ~ Mandragora"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

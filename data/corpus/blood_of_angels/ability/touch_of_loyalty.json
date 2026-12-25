@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:17Z",
+  "data": {
+    "key": "Domain Power ~ Touch of Loyalty",
+    "name": "Touch of Loyalty",
+    "description": "You can touch a willing creature as a standard action, granting it a +4 sacred bonus on saving throws to resist charm and compulsion effects. This effect lasts for 1 hour or until you prematurely end it (a free action). You can use this ability %1 times per day.|DomainLawTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Touch of Loyalty"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.DomainPower"
+      },
+      {
+        "key": "DESC",
+        "value": "You can touch a willing creature as a standard action, granting it a +4 sacred bonus on saving throws to resist charm and compulsion effects. This effect lasts for 1 hour or until you prematurely end it (a free action). You can use this ability %1 times per day.|DomainLawTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1/day)|DomainLawTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|DomainLawTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_abilities.lst",
+    "sha256": "afff69d81c3cc28e56cc123168c660c11b6ff88421e51e4c143308aa6a2c7f65",
+    "line": 119,
+    "record_key": "Domain Power ~ Touch of Loyalty"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

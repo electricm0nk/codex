@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_kobolds_of_pi_kog_equip_general_lst_13)",
+    "category": "General",
+    "name": "Codex-Named Unit (equipment_kobolds_of_pi_kog_equip_general_lst_13)",
+    "cost_gp": 25.0,
+    "weight_lbs": 0.5,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_equip_general.lst",
+    "sha256": "78d6c31cecfddd0f1458e9b31bbce623cdba6aef9ab916e6542905dc2ffb8bc7",
+    "line": 13,
+    "record_key": "Codex-Named Unit (equipment_kobolds_of_pi_kog_equip_general_lst_13)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "kobolds_of_golarion:kog_equip_general.lst:13"
+  }
+}

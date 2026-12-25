@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Crepuscular Cowl",
+    "category": "General",
+    "name": "Crepuscular Cowl",
+    "description": "Your affinity with the Shadow Plane allows you to draw a cloak of concealing gloom around you, even in bright light. As a swift action, you can pull a haze of shadow around you, granting yourself concealment (20% miss chance) in bright light or normal light for 1 minute. You can use this ability times per day.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Shadowdancer ~ Shadow Call,Fetchling ~ Shadow Blending",
+      "PRESKILL:1,Stealth=9",
+      "PRETEXT:Stealth 9 ranks, shadow blending racial trait or shadow call shadowdancer prestige class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_feats.lst",
+    "sha256": "83ca7c2a06fb0b54c4a6becca508de3fdb0bab555a21ed7fc89d5e0fd1b8cdb2",
+    "line": 29,
+    "record_key": "Crepuscular Cowl"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

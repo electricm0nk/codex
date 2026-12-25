@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Whimsy Mystery ~ Misdirection Mastery",
+    "name": "Misdirection Mastery",
+    "class": "Oracle",
+    "description": "You gleefully evade attacks and confound foes with your capricious misdirection. You receive Misdirection Tactics as a bonus feat. You receive Misdirection Redirection as a bonus feat.|PRECLASS:1,Oracle=10 You receive Misdirection Attack as a bonus feat.|PRECLASS:1,Oracle=15 You do not need to meet the prerequisites to receive these feats.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Whimsy Mystery ~ Misdirection Mastery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WhimsyRevelation.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "You gleefully evade attacks and confound foes with your capricious misdirection. You receive Misdirection Tactics as a bonus feat."
+      },
+      {
+        "key": "DESC",
+        "value": "You receive Misdirection Redirection as a bonus feat.|PRECLASS:1,Oracle=10"
+      },
+      {
+        "key": "DESC",
+        "value": "You receive Misdirection Attack as a bonus feat.|PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "DESC",
+        "value": "You do not need to meet the prerequisites to receive these feats."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Misdirection Tactics"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Misdirection Redirection|PRECLASS:1,Oracle=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Misdirection Attack|PRECLASS:1,Oracle=15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_class_ui.lst",
+    "sha256": "eef7995062c8cb83a69d9c61e77a466beaf245bece77a00525ba279f0a85e3da",
+    "line": 14,
+    "record_key": "Whimsy Mystery ~ Misdirection Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

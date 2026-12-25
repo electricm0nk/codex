@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:52:57Z",
+  "data": {
+    "ability_keys": [
+      "city_of_strangers:monster_ability:caulborn_consume_thoughts",
+      "city_of_strangers:monster_ability:caulborn_cooperative_scrying",
+      "city_of_strangers:monster_ability:caulborn_hive_mind",
+      "city_of_strangers:monster_ability:caulborn_premonition",
+      "city_of_strangers:monster_ability:caulborn_psychic_deflection",
+      "city_of_strangers:monster_ability:caulborn_racial_memory",
+      "city_of_strangers:monster_ability:caulborn_thoughtsense"
+    ],
+    "challenge_rating": "7",
+    "corpus_key": "Caulborn",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "city_of_strangers:monster:caulborn",
+    "monster_class": "Outsider:9",
+    "name": "Caulborn",
+    "natural_attacks": [],
+    "race_subtype": "Extraplanar",
+    "race_type": "Outsider",
+    "size": "M",
+    "source_page": "p.62",
+    "speeds": [
+      {
+        "feet": 30,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 6
+      },
+      {
+        "ability": "DEX",
+        "amount": 9
+      },
+      {
+        "ability": "CON",
+        "amount": 6
+      },
+      {
+        "ability": "INT",
+        "amount": 14
+      },
+      {
+        "ability": "WIS",
+        "amount": 10
+      },
+      {
+        "ability": "CHA",
+        "amount": 8
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_races.lst",
+    "sha256": "8185090172b0fa86928c6453773eea56d624278a418554bc8f288bcd9e13a161",
+    "line": 5,
+    "record_key": "Caulborn"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

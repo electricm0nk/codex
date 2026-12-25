@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Monstrous Companion",
+    "category": "General",
+    "name": "Monstrous Companion",
+    "description": "You have formed a bond with a creature far more exotic than an animal. You can select a magical beast as a cohort in place of your animal companion class feature (for more information on monster cohorts see Bestiary 316).",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Animal Companion,TYPE.Mount,TYPE.Special Mount",
+      "PRESKILL:1,Handle Animal=7",
+      "PREMULT:1,[PREVARGT:AnimalCompanionLVL,6],[PREVARGT:SpecialMountLVL,6],[PREVARGT:CavalierMountLVL,6],[PREVARGT:HunterAnimalCompanionLVL,6]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_feats.lst",
+    "sha256": "0a70e255e0294e262c62504b01d94f965b789837a46a11dffd6ce72584f0c9a1",
+    "line": 15,
+    "record_key": "Monstrous Companion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

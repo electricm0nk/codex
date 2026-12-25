@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Blade of the Undying",
+    "name": "Blade of the Undying",
+    "description": "As a swift action, you can expend one use of mythic power to transform one of your arms into a scythe of bone, blood, and sinew. This weapon does damage as a +1 scythe of your size, and lasts for %1 rounds. By expending one additional use of mythic power, your blade gains the wounding ability. Although it only uses one hand, the scythe deals damage as though wielded with two hands. When you activate this ability, whatever you are holding in your hand is melded with your body for the duration of this effect. Any weapon used in your other hand counts as an off-hand attack, regardless of which arm you transform. You can only transform one limb at a time in this fashion.|MythicLevel",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Blade of the Undying"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, you can expend one use of mythic power to transform one of your arms into a scythe of bone, blood, and sinew. This weapon does damage as a +1 scythe of your size, and lasts for %1 rounds. By expending one additional use of mythic power, your blade gains the wounding ability. Although it only uses one hand, the scythe deals damage as though wielded with two hands. When you activate this ability, whatever you are holding in your hand is melded with your body for the duration of this effect. Any weapon used in your other hand counts as an off-hand attack, regardless of which arm you transform. You can only transform one limb at a time in this fashion.|MythicLevel"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 30,
+    "record_key": "Mythic Path Ability ~ Blade of the Undying"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

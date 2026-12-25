@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 6000.0,
+    "description": "This sharp wooden root looks green and alive. When plunged into the earth over a buried humanoid corpse, the root grows into a young tree in 1 hour. The appearance of the plant and the fruit it produces is a reflection of the personality the dead humanoid had in life, and the resulting tree and the buried corpse cannot be moved from the location without killing the tree. The tree produces 1d4 pieces of magical fruit each day, regardless of the local climate or weather. Each fruit provides nourishment as if it were a normal meal for a Medium creature and restores 1 hit point when eaten. Consumed fruit also grants additional effects depending on the alignment the corpse had while alive.",
+    "key": "Memoriam Root",
+    "name": "Memoriam Root",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.GreaterMinor"
+      },
+      {
+        "key": "COST",
+        "value": "6000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "This sharp wooden root looks green and alive. When plunged into the earth over a buried humanoid corpse, the root grows into a young tree in 1 hour. The appearance of the plant and the fruit it produces is a reflection of the personality the dead humanoid had in life, and the resulting tree and the buried corpse cannot be moved from the location without killing the tree. The tree produces 1d4 pieces of magical fruit each day, regardless of the local climate or weather. Each fruit provides nourishment as if it were a normal meal for a Medium creature and restores 1 hit point when eaten. Consumed fruit also grants additional effects depending on the alignment the corpse had while alive. "
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint transmutation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|3rd"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|3,000 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, goodberry, tree shape"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_equip_magic_items.lst",
+    "record_key": "Memoriam Root",
+    "sha256": "871cb5f271363cc5bddd0774df39b22e736155eab012cfc0f6e6bd8699cae556"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Builder Racial Trait ~ Shadowhunter",
+    "name": "Shadowhunter",
+    "description": "Deal 50%% weapon damage to incorporeal creatures with nonmagical weapons (including natural and unarmed attacks), +2 bonus on saves to remove negative levels, and recover physical ability damage from undead creatures at a rate of 2 points per ability score per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Builder Racial Trait ~ Shadowhunter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.RacialTrait.BuilderOffenseTrait.Standard"
+      },
+      {
+        "key": "DESC",
+        "value": "Deal 50%% weapon damage to incorporeal creatures with nonmagical weapons (including natural and unarmed attacks), +2 bonus on saves to remove negative levels, and recover physical ability damage from undead creatures at a rate of 2 points per ability score per day."
+      },
+      {
+        "key": "DESC",
+        "value": "[Cost: %1]|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_builder.lst",
+    "sha256": "e232fb492146be78e2240ec61f1c7e2fde7b97d3e92f513be1766b0baf7c43ae",
+    "line": 15,
+    "record_key": "Builder Racial Trait ~ Shadowhunter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

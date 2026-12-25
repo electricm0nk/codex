@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Mob Ruler",
+    "name": "Mob Ruler",
+    "description": "You can move a crowd to tranquility or whip it into a frenzy. By expending one use of mythic power, you can affect a large group of non-mythic creatures--anyone within %1 feet who can see or hear you--with either Rage or Calm Emotions (CL %2). If you expend two uses of mythic power, you can escalate an already riotous crowd into Confusion (as the spell) or direct their ire toward a target of your choosing (as Mass Suggestion).|MythicLevel*20|TL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Mob Ruler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Marshal"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,3"
+      },
+      {
+        "key": "DESC",
+        "value": "You can move a crowd to tranquility or whip it into a frenzy. By expending one use of mythic power, you can affect a large group of non-mythic creatures--anyone within %1 feet who can see or hear you--with either Rage or Calm Emotions (CL %2). If you expend two uses of mythic power, you can escalate an already riotous crowd into Confusion (as the spell) or direct their ire toward a target of your choosing (as Mass Suggestion).|MythicLevel*20|TL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 83,
+    "record_key": "Mythic Path Ability ~ Mob Ruler"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

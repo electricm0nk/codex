@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:51Z",
+  "data": {
+    "key": "Trait ~ Flounderer",
+    "name": "Flounderer",
+    "description": "You are adept at swimming and holding your breath. You gain a +1 trait bonus on Swim checks, and can hold your breath for %1 rounds before you risk drowning.|FoundererHeldBreathDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Flounderer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.FaithTrait"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Zogmugot"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Flounderer],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.FaithTrait]"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsGoblin=true"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FoundererHeldBreathDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You are adept at swimming and holding your breath. You gain a +1 trait bonus on Swim checks, and can hold your breath for %1 rounds before you risk drowning.|FoundererHeldBreathDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Swim|1|TYPE=Trait"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FoundererHeldBreathDuration|CON+3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/goblins_of_golarion/goog_abilities.lst",
+    "sha256": "6492405f24af055af4f1e69f700d0d460cd9b06d18f740cd68d5beca25c801f8",
+    "line": 26,
+    "record_key": "Trait ~ Flounderer"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

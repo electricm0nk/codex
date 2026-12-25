@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Thunder and Fang",
+    "category": "General",
+    "name": "Thunder and Fang",
+    "description": "You have mastered the ancient Shoanti Thunder and Fang fighting style, allowing you to fight with increased effectiveness when wielding an earth breaker and klar. You can use an earth breaker as though it were a one-handed weapon. When using an earth breaker in one hand and a klar in your off hand, you retain the shield bonus your klar grants to your Armor Class even when you use it to attack. Treat your klar as a light weapon for the purposes of determining your two-weapon fighting penalty.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Two-Weapon Fighting,Weapon Focus (Earth Breaker),Weapon Focus (Klar)",
+      "PRESTAT:1,STR=15"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_feats.lst",
+    "sha256": "a971226adbbe81acb1bb32affff1f94d2f9e27100a740b934d5967ae775df546",
+    "line": 9,
+    "record_key": "Thunder and Fang"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

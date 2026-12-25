@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:42:40Z",
+  "data": {
+    "key": "Slavery Subdomain ~ Master's Yoke",
+    "name": "Master's Yoke",
+    "description": "You can attempt to assert your dominance over any visible creature within 30 feet by declaring the target your property. The target can resist this effect with a Will save (DC %1). If the target fails the save, it is affected as if by dominate monster for %2 rounds, save that the target can choose to ignore any order you give and instead take 2 points of Constitution damage and become staggered for 1 round. You can use this ability %3 time(s) per day. This is a language-based mind-affecting effect.|DomainLawDC|DomainLawLVL|MastersYokeTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slavery Subdomain ~ Master's Yoke"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.DomainPower"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MastersYokeDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MastersYokeTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can attempt to assert your dominance over any visible creature within 30 feet by declaring the target your property. The target can resist this effect with a Will save (DC %1). If the target fails the save, it is affected as if by dominate monster for %2 rounds, save that the target can choose to ignore any order you give and instead take 2 points of Constitution damage and become staggered for 1 round. You can use this ability %3 time(s) per day. This is a language-based mind-affecting effect.|DomainLawDC|DomainLawLVL|MastersYokeTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MastersYokeDuration|DomainLawLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MastersYokeTimes|1+(DomainLawLVL-4)/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|MastersYokeTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/goblins_of_golarion/goog_abilities.lst",
+    "sha256": "6492405f24af055af4f1e69f700d0d460cd9b06d18f740cd68d5beca25c801f8",
+    "line": 14,
+    "record_key": "Slavery Subdomain ~ Master's Yoke"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
