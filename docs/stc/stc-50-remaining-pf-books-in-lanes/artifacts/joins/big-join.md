@@ -948,3 +948,103 @@ the citations are dropped).
   changed only in their `registry` (`python3 scripts/affected_tests.py` widens on them); the generated blocks render
   byte for byte as before except the five new lists, so no wider run was made here.
 - Equipment, spell and feat screen labels (the sweep table): not added, on the todo list.
+
+## Land, fix round 7: root fast tests (CODEX-213)
+
+Tree `.worktrees/stc50-big`, branch `stc50/big-join`, from 539d78a546. Logs in
+`/tmp/claude-1000/s/494601503006/scratchpad/slow7/` (`r<N>-*.log`; `monster_triples.py`, `redact.py`,
+`recount_license.py`). Every run local, through `scripts/run_tests.sh` (no guest configured),
+`CARGO_TARGET_DIR=$HOME/cargo-target/stc50-big`; the reruns after the fixes in `$HOME/cargo-target/stc50-big-r7` (same
+tree, deleted after), because r2 held the first build folder's lock. Race rules D-2: no full suite, no wide `verify.sh`.
+`python3 scripts/affected_tests.py --base origin/develop` was stopped at 120 s with no output.
+
+Which root fast tests had run green on this branch after the join: from rounds 4 to 6, only the slow rows (round 4,
+98 of 98, its Runs table), five `rules_core` modules (round 6 r10) and the desktop catalogs. The rest of the `codex` lib, every root
+integration target and `codex-ingest` had not run.
+
+### Runs
+
+| run | head | command (after `scripts/run_tests.sh --`) | result |
+|---|---|---|---|
+| r1 | 539d78a546 | `cargo test --locked --no-fail-fast -p codex --lib -- rules_core::` | 3372 passed, 5 failed, 54 ignored, 113 filtered out (642 s) |
+| r2 | 539d78a546 | `cargo test --locked --no-fail-fast -p codex-ingest` | 1343 passed, 0 failed, 22 ignored in 81 targets; stopped at the time box, 98 of 125 integration targets not reached (below) |
+| r3 | 539d78a546 | `cargo test --locked --no-fail-fast -p codex --test <the 10 root targets>` (character_records, class_features, both class_level_progression, class_levels, corpus_catalogs, race_rules, source_audits, both rules_catalog_*) | 3684 passed, 3 failed, 28 ignored |
+| r4 | the fixes | `cargo test --locked --no-fail-fast -p codex --lib --test corpus_catalogs --test source_audits -- <the 8 red tests' modules> rules_core::body_slots::` | lib 64 passed, 1 failed (the monster digest, as expected); corpus_catalogs 8 passed; source_audits 5 passed |
+| r5 | 16f6d3804f | `cargo test --locked --no-fail-fast -p codex --lib -- rules_core::rules_catalog::monster_chassis:: rules_core::rules_catalog::control_tests::` | 11 passed |
+| r6 | 16f6d3804f | `cargo run --locked --quiet -p codex-ingest --bin sheet_rule_convert -- --check` | verdict PASS, rc 0, no file changed |
+
+Counts: `grep -h '^test result' slow7/r<N>-*.log | awk '{p+=$4; f+=$6; i+=$8} END{print p, f, i}'`. Every root lib
+test that reads the records the brief names is under `rules_core::` (a grep of each module for class, prestige,
+archetype, feat, trait, spell, bloodline, equipment, monster, companion, book-list words matched all but 3 small
+modules), so r1 is one filter. Round 6's suspect is not stale: `generic_class_chassis` 12 of 12 and `class_census` 30
+of 30 fast tests pass in r1 (`grep -cE '^test rules_core::pilot_compute::generic_class_chassis::.* ok$' r1-lib-rules_core.log`).
+
+### Red, and fixed (commit 16f6d3804f)
+
+- `rules_catalog::control_tests::every_package_table_and_view_has_a_catalog_replacement`: 87 tables with no catalog
+  replacement, the monster (35 books x 2), companion (8 x 2) and companion class (1) tables of the joined books. The
+  `REPLACED` list was a hand list beside the generated package registration. Fixed at the source: three new lists of
+  `scripts/book_registry.py` (`monster_data_replaced`, `companion_data_replaced`, `companion_classes_replaced`), the
+  same `needs` as their `*_package` lists, so `--join` gives a new book its rows; 44 `book.json` registry entries take
+  the `at` of the book's `*_package` entry. Test, red first (KeyError), then green:
+  `test_join_registers_the_monster_and_companion_tables_a_transcriber_wrote` (`python3 -m unittest
+  scripts/tests/test_book_registry.py`: 14 passed). `book_registry.py --check`: 41 of 41 lists current.
+- `rules_catalog::monster_chassis::tests::widening_the_facet_vocabulary_does_not_reclassify_any_existing_record`: a
+  pin. 3806 -> 4116, and the digest 0x874e04c147eebb76 -> 0x85e9052e1a70f825 (r4's `left`). Additions only: the
+  (book, key, facet) triples of every `MONSTER_ABILITIES.json`, origin/develop (4bdd36822f) against HEAD, 3806 and
+  4116, 0 removed, 310 added in 27 books (`python3 slow7/monster_triples.py origin/develop HEAD`).
+- `rules_catalog::companion_chassis::tests::companion_class_record_generalizes_to_its_three_real_consumers`:
+  `legacy_of_dragons` is a fourth consumer (`lod_classes_companion` lines 7 and 10: Drake Companion HD 12, max level
+  20, and a bare level row granting CMB Output). The test now asserts its two rows and names it.
+- `derived_evaluator_fixture_check::companion_skill_seam_tests::every_registered_skill_ability_diff_bonus_states_the_same_formula_and_skills`:
+  the giant wasp familiar states `BONUS:SKILL|Fly,Swim|DEX-STR` (`dtt_races_companion.lst:11`, oracle at the pin), so
+  the zero-variance claim holds for the formula, not for the skills. The test names that one row. The evaluator was
+  already generic (`find` by the row's own skills).
+- `trait_pool::tests::every_live_trait_record_gets_the_same_pool_from_the_converted_package`: 18 blood_of_the_moon
+  traits, `TYPE:Trait.RaceTrait.Skinwalker Race Trait.SpecialQuality` (`botm_abilities.lst:15`). The converter's pool
+  (`Skinwalker Race Trait`) is right. The test's oracle took the whole rest of the chain, so it now takes the one
+  segment after the prefix. The other 1787 records agreed before (r1's message: `18 of 1805 records disagree`),
+  so none of them has a dot after its pool.
+- `corpus_catalogs::class_feature_corpus_keys_unique`: a duplicate (book, key) in arcane_anthology. The class-less
+  copy `class_feature/codex_named_unit_..._lst_35/codex_named_unit_..._lst_35.json` (J3, 45683ca482) was left behind
+  when the land wrote the record again under `class_feature/fighter/` (e9ba63ab56). `book.json` already counted 75
+  held, which is what is now on disk. The stale copy was removed. The generators write and never remove a record
+  whose path moved: a todo, not fixed here.
+- `corpus_catalogs::corpus_license_counts_match_records_on_disk::every_owned_books_stated_redaction_count_equals_the_redactions_on_disk`:
+  12 books' `LICENSE.json` `records_redacted` were stale against their folders (the generators wrote redacted records
+  after the lane recount), plus arcane_anthology after the removal. Both predicates (the test's and `book_lane.py`'s)
+  give the same count in every book (`python3 slow7/redact.py`). `book_lane.py run` would remake records (it rewrote
+  templates and added a todo with no lane binary on PATH), so it was reverted. Instead `slow7/recount_license.py`
+  calls `book_lane.py`'s own `records` and `write_license` for the 13 books, and only the counts and the note's
+  quoted counts change.
+- `source_audits::shipping_source_has_no_stubs_audit::no_zero_tolerance_forbidden_tokens_in_shipping_source`: two
+  comments with the word the audit forbids (`spell_catalog.rs:2456`, 32f8ba7e23; `body_slots.rs:804`, acb7577f25).
+  Reworded.
+
+Other checks on 16f6d3804f: `python3 scripts/book_counts.py --pins-only --check` rc 0 (pins 14, stale 0);
+`python3 scripts/test_inventory.py check` ok (1452 units = 1452 rows); `python3 scripts/package_name_guard.py
+--baseline scripts/package_name_guard_baseline.json` PASS.
+
+### r2: codex-ingest, not finished
+
+`codex-ingest` lib: 853 passed, 0 failed, 12 ignored (4756.8 s). With the 54 `src/bin` unit-test targets and the 26
+integration targets that finished, 81 results: 1343 passed, 0 failed, 22 ignored (`grep -h '^test result'
+r2-ingest.log | awk '{p+=$4; f+=$6; i+=$8} END{print NR, p, f, i}'`). 27 of the 125 integration targets started
+(`grep -oE 'Running tests/[a-z0-9_]+\.rs' r2-ingest.log | sort -u | wc -l`). The time box ran out, so
+`equipment_sets_pcg_population::equipment_sets_default_round_trips_every_pcg_fixture` was stopped after 58 min with no
+result. Cargo then went on to two more targets (both green), and r2 was stopped. The pcg import tests are slow here: the lib's three `pcg_import::fixtures_tests` that take 10 to 14 min
+in PR check run of #462 (`root462b.log`, opt-level 1) took about 80 min, and the round-trip test about 5 min there.
+The box was loaded (load average 9 to 16), so this is not attributed to the join; the PR check will show it.
+r2 ran on 539d78a546's code. The book.json and LICENSE.json edits above landed in the tree while it ran. They add
+registry keys and change two counts. No ingest test reads them by name: `grep -rn 'records_redacted\|_replaced'
+crates/codex-ingest` finds the writers of the counts (`gen_book_cache.rs`, `sf_corpus.rs`) and the word in three
+test names, nothing that reads a LICENSE count or a new registry key.
+
+### Not run, not green
+
+- 98 `codex-ingest` integration targets r2 did not reach (`comm -23 slow7/ingest_targets.txt slow7/ingest_ran.txt`,
+  in alphabetical order from `feat_*`), and `equipment_sets_pcg_population` (stopped). They are left to the PR check.
+- The root lib tests outside `rules_core::` (113: `campaign`, `saved_character`, `homebrew_authoring`, `support`) and
+  the unit tests of the root `src/bin/*` targets: they read no book record. They are the PR check's.
+- r1 and r3 are not rerun whole after the fixes. r4 and r5 reran the failed tests' modules. The files changed after
+  r1 and r3 are those tests, the registry lists, 13 LICENSE counts and one removed record.
