@@ -7,7 +7,7 @@ date: 2026-12-22
 
 # STC-50 — progress
 
-Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
+**Status: closed 2026-12-25** (closure Z1, CODEX-222). Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
 
 ## Launch values (set after P0, decisions.md D-9)
 
@@ -61,6 +61,8 @@ Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
 - 2026-12-25 10:40: pull request #463 opened from `stc50/big-join` (`542b463a01`) for batches 5 to 13 (D-18). Build after #462 green: `alpha-v0.50.202-4bdd3682`.
 - 2026-12-25 12:55: #463 round 1 red (`gh pr view 463 --json statusCheckRollup`): root job, one test; desktop job, two Market price tests. Run 8 had the root fix ready (`c13695d7df`, not pushed) and measured the import: this branch 608.7 s, `develop` 945.5 s for the 56 files of the check (agent figures, receipt section "Land, fix round 8"). Lead decision on CODEX-213 (todd-review): the cross-book .MOD wording stays. Todo rows T-54 to T-61 added (`1bfde32e93`). Fix round 1 started.
 - 2026-12-25 15:40: #463 fix round 1 pushed (`1e4c2e9fc9`, run `wf_368bb7be-13d`): of the 54 Market rows, 1 fixed at the source (a `.MOD` row of a held book now adds its cost), 1 priced from the cited price file, 52 listed in `price-unknown.json` with a reason; 2 of the 52 are priced by PCGen through a formula the converter does not read (todo). The desktop job steps ran locally with `--no-fail-fast`: 7 targets, 0 failed; frontend 255 of 255 files (agent figures, receipt section "Pull request #463, fix round 1"). Both desktop slow tier parts of round 1 ended green. Round 2 of the check runs.
+- 2026-12-25 18:27: #463 round 2 green on `1e4c2e9fc9` (7 of 7); merged into `develop`, merge commit `987183fa0b` (`gh pr view 463 --json mergeCommit`). In `develop` now: 128 books of this package (11 + 24 + 93); `blood_of_the_ancients` stays out (T-44). Build run 51864243788 runs.
+- 2026-12-25 closure Z1 (CODEX-222): `develop` merged into `tranche-50`; board read back (CODEX-213 to CODEX-221 and the two pilot book cards set Done with the pull request named); todo rows T-62 to T-68 (CODEX-432 to CODEX-438), T-61 done; retrospective `docs/retro/stc-50-remaining-pf-books-in-lanes-retrospective.md`; `docs/architecture/corpus-ingest.md` "How to onboard a book" rewritten for the lane path; release notes; sweep of `stc50/*` branches, trees and build folders; closing pull request opened. Package closed.
 
 ## Batches
 
@@ -68,7 +70,7 @@ Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
 |---|---|---|---|---|---|
 | 1 | 9 of 9 and 2 pilot books | #461 | round 1 red (package name guard), round 2 red (root and desktop tests), round 3 red (3 pins), round 4 green on `3f9a9c64a4` (`gh pr checks 461`: 13 of 13 pass) | 2026-12-23 23:10, merge commit `4d8403e04d` | `alpha-v0.50.201-4d8403e0` (build run 51506729131 green: `gh run view 51506729131`) |
 | 2 to 4 | 24 books (7, 8, 9) | #462 | round 1 red (2 root tests, 2 desktop tests), fixed in `482989b24a`; round 2 red (one slow class census test, a stale prestige literal 78), fixed in `2f7cbda5ab`; round 3 green on `2f7cbda5ab` (`gh pr view 462 --json statusCheckRollup`: 7 of 7 SUCCESS) | 2026-12-24 14:32, merge commit `4bdd36822f` | `alpha-v0.50.202-4bdd3682` (build run 51653480943 green) |
-| 5 to 13 | 93 books | #463 (ruling D-18) | round 1 on `542b463a01` red: root job 1 test (racial trait prose), desktop job 2 tests (54 Market rows without a price); fix round 1 pushed `1e4c2e9fc9`; round 2 runs (`gh pr view 463 --json statusCheckRollup`) | | |
+| 5 to 13 | 93 books | #463 (ruling D-18) | round 1 on `542b463a01` red: root job 1 test (racial trait prose), desktop job 2 tests (54 Market rows without a price); fix round 1 pushed `1e4c2e9fc9`; round 2 green on `1e4c2e9fc9` (`gh pr view 463 --json statusCheckRollup`: 7 of 7 SUCCESS) | 2026-12-25 about 18:30, merge commit `987183fa0b` | build run 51864243788 runs (`gh run view 51864243788`) |
 
 ## Open blockers
 
