@@ -1,0 +1,219 @@
+{
+  "campaign": "Pirates of the Inner Sea",
+  "generated_by": "scripts/book_lane.py",
+  "id": "pirates_of_the_inner_sea",
+  "kinds": {
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "pirates_of_the_inner_sea:class:inner_sea_pirate"
+        ]
+      },
+      "files": [
+        "potis_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "potis_abilities_class.lst"
+      ],
+      "held": 40,
+      "pcgen": 40
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "potis_equip_arms_armor.lst",
+        "potis_equip_general.lst"
+      ],
+      "held": 34,
+      "pcgen": 34
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "potis_spells.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "potis_abilities.lst"
+      ],
+      "held": 26,
+      "pcgen": 26
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 106,
+    "records_redacted": 12,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 137,
+        "date": "2012-04"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 93,
+        "module": "pirates_of_the_inner_sea"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 30
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 74,
+        "file": "potis_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 100,
+        "code": "POTIS"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 110
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 110
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 110
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 110,
+        "code": "POTIS"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 110
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 106
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 48
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 48
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 84,
+        "code": "POTIS"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 48,
+        "code": "POTIS"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 48,
+        "code": "POTIS"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 78,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Pirates of the Inner Sea",
+        "lst_rel": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_spells.lst",
+        "spell_id": "pirates_of_the_inner_sea",
+        "table_id": "pirates_of_the_inner_sea/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 48,
+        "spell_id": "pirates_of_the_inner_sea"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 48,
+        "spell_file": "potis_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 48
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 48
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 48,
+        "code": "POTIS"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id pirates_of_the_inner_sea --pcgen-path pathfinder/paizo/player_companion/pirates_of_the_inner_sea (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/pirates_of_the_inner_sea/class/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/pirates_of_the_inner_sea\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/*.pcc"
+    }
+  ]
+}

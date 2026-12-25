@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Divine Bond ~ Archon Bond",
+    "name": "Archon Bond",
+    "class": "Divine Bond",
+    "description": "As a standard action, the paladin can call forth an archon spirit that bonds to her brow, causing her eyes to glow with righteous fury for %1 minutes. While this bond is active, any hostile creature within a %2-foot radius of the paladin that looks at her must succeed at a Will saving throw (DC = 10 + 1/2 her paladin level + her Charisma modifier) or take a -2 penalty on attack rolls and saving throws and to AC for 24 hours. Whether or not the saving throw is successful, a creature cannot be affected by the same paladin's archon bond again for 24 hours, and the penalties from multiple archon bonds don't stack. Creatures that don't have eyesight are not affected by this ability. The paladin can use this ability %3 times per day.|ArchonBondDuration|ArchonBondBonus|ArchonBondTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Divine Bond ~ Archon Bond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PaladinClassFeatures.SpecialQuality.SpellLike.DivineBond.Divine Bond"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "Paladin_CF_BondedWeapon,0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArchonBondDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArchonBondBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArchonBondTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, the paladin can call forth an archon spirit that bonds to her brow, causing her eyes to glow with righteous fury for %1 minutes. While this bond is active, any hostile creature within a %2-foot radius of the paladin that looks at her must succeed at a Will saving throw (DC = 10 + 1/2 her paladin level + her Charisma modifier) or take a -2 penalty on attack rolls and saving throws and to AC for 24 hours. Whether or not the saving throw is successful, a creature cannot be affected by the same paladin's archon bond again for 24 hours, and the penalties from multiple archon bonds don't stack. Creatures that don't have eyesight are not affected by this ability. The paladin can use this ability %3 times per day.|ArchonBondDuration|ArchonBondBonus|ArchonBondTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArchonBondDuration|DivineBondLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArchonBondBonus|10+5*min(((DivineBondLVL-5)/3),5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArchonBondTimes|min((1+((DivineBondLVL-5)/4)),4)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|ArchonBondTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 105,
+    "record_key": "Divine Bond ~ Archon Bond"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

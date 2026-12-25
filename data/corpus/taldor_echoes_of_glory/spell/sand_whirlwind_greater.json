@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Sand Whirlwind (Greater)",
+    "school": "Conjuration",
+    "level": 5,
+    "description": "This spell functions as sand whirlwind except as noted above."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_spells.lst",
+    "sha256": "13198a3e9c9ad76cd844b3b4deb2d2ade881e5cd49b36a95f690287837b613d2",
+    "line": 8,
+    "record_key": "Sand Whirlwind (Greater)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

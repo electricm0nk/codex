@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:18:40Z",
+  "data": {
+    "key": "Trait ~ Expert Distractor",
+    "name": "Expert Distractor",
+    "description": "Whenever you damage an opponent that is casting a spell with a melee attack that deals fire damage (such as a flaming weapon or a torch), the DC of the concentration check for your opponent to cast the spell is equal to 10 + the non-fire damage dealt + double the fire damage dealt + the spell's level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Expert Distractor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Ifrit Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Expert Distractor]"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsIfrit=true"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you damage an opponent that is casting a spell with a melee attack that deals fire damage (such as a flaming weapon or a torch), the DC of the concentration check for your opponent to cast the spell is equal to 10 + the non-fire damage dealt + double the fire damage dealt + the spell's level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_abilities.lst",
+    "sha256": "6ad37392d1b7ff2381242fddd8e82110e89eac5464e90e99e49ed84d77a0c3e9",
+    "line": 34,
+    "record_key": "Trait ~ Expert Distractor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

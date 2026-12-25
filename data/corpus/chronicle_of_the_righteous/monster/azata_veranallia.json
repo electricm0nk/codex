@@ -1,0 +1,79 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:52:56Z",
+  "data": {
+    "ability_keys": [
+      "chronicle_of_the_righteous:monster_ability:veranallia_autumnal_embrace",
+      "chronicle_of_the_righteous:monster_ability:veranallia_detect_animals_or_plants",
+      "chronicle_of_the_righteous:monster_ability:veranallia_rebirth",
+      "chronicle_of_the_righteous:monster_ability:veranallia_speak_with_plants",
+      "chronicle_of_the_righteous:monster_ability:veranallia_transport_via_plants",
+      "chronicle_of_the_righteous:monster_ability:veranallia_undersized_weapons",
+      "chronicle_of_the_righteous:monster_ability:veranallia_winter_sickle"
+    ],
+    "challenge_rating": "20",
+    "corpus_key": "Azata (Veranallia)",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "chronicle_of_the_righteous:monster:azata_veranallia",
+    "monster_class": "Outsider (Fort/Will):24",
+    "name": "Azata (Veranallia)",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d8",
+        "name": "Vine"
+      }
+    ],
+    "race_subtype": "Azata|Chaotic|Extraplanar|Good",
+    "race_type": "Outsider",
+    "size": "L",
+    "source_page": "p.62",
+    "speeds": [
+      {
+        "feet": 50,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 18
+      },
+      {
+        "ability": "CHA",
+        "amount": 18
+      },
+      {
+        "ability": "DEX",
+        "amount": 16
+      },
+      {
+        "ability": "WIS",
+        "amount": 16
+      },
+      {
+        "ability": "CON",
+        "amount": 14
+      },
+      {
+        "ability": "INT",
+        "amount": 8
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_races.lst",
+    "sha256": "39a566061a54863e4c3183675aaf8dc326f7bfdde1f81faf48dd3dae449165c8",
+    "line": 15,
+    "record_key": "Azata (Veranallia)"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sidereal Arcana ~ The Newlyweds",
+    "name": "The Newlyweds",
+    "class": "Sidereal Arcana",
+    "description": "The sign of intertwined lovers grants the stargazer a romantic mystique. Whenever he uses a charm or language-dependent effect against someone who could be romantically attracted to him, the save DC increases by 2. In addition, he gains a +2 bonus on Bluff and Diplomacy checks against such individuals. Finally, the stargazer gains a +2 morale bonus on saving throws against charm effects created by demons.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sidereal Arcana ~ The Newlyweds"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SiderealArcana.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "DESC",
+        "value": "The sign of intertwined lovers grants the stargazer a romantic mystique. Whenever he uses a charm or language-dependent effect against someone who could be romantically attracted to him, the save DC increases by 2. In addition, he gains a +2 bonus on Bluff and Diplomacy checks against such individuals. Finally, the stargazer gains a +2 morale bonus on saving throws against charm effects created by demons."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ui.lst",
+    "sha256": "ed99190703d917f7a40ac1092c74c4f04c4f6421069d6990ec77852dd0ba58e2",
+    "line": 26,
+    "record_key": "Sidereal Arcana ~ The Newlyweds"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

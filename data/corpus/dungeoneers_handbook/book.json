@@ -1,0 +1,283 @@
+{
+  "campaign": "Dungeoneer's Handbook",
+  "generated_by": "scripts/book_lane.py",
+  "id": "dungeoneers_handbook",
+  "kinds": {
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "dh_abilities_class.lst"
+      ],
+      "held": 35,
+      "pcgen": 35
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "dh_equip_general.lst",
+        "dh_equip_magic_items.lst"
+      ],
+      "held": 29,
+      "pcgen": 29
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dungeoneers_handbook:equipment_modifier:breaking",
+          "dungeoneers_handbook:equipment_modifier:shatter",
+          "dungeoneers_handbook:equipment_modifier:special_ability_breaking_weapon",
+          "dungeoneers_handbook:equipment_modifier:special_ability_shattering_weapon"
+        ]
+      },
+      "files": [
+        "dh_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 4
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "dh_feats.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "dh_spells.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "dh_templates.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "dh_abilities.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 84,
+    "records_redacted": 1,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/dungeoneers_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 103,
+        "date": "2013-03"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 62,
+        "module": "dungeoneers_handbook"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 48,
+        "file": "dh_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 71,
+        "code": "DH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 81
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 81
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 81
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 81,
+        "code": "DH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 81
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 77
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 57,
+        "variant": "DungeoneersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 57
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 57
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 57
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 17
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 17
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 74,
+        "variant": "DungeoneersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 74,
+        "variant": "DungeoneersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 74,
+        "variant": "DungeoneersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 53,
+        "code": "DH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 17,
+        "code": "DH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 17,
+        "code": "DH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 47,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Dungeoneer's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_spells.lst",
+        "spell_id": "dungeoneers_handbook",
+        "table_id": "dungeoneers_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 17,
+        "spell_id": "dungeoneers_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 17,
+        "spell_file": "dh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 17
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 17
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 17,
+        "code": "DH"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id dungeoneers_handbook --pcgen-path pathfinder/paizo/player_companion/dungeoneers_handbook (after the join's generators), then check",
+      "what": "equipment_modifier: 4 unit(s) not made in the lane",
+      "where": "data/corpus/dungeoneers_handbook/equipment_modifier/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/dungeoneers_handbook\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/dungeoneers_handbook/*.pcc"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Wyrmwitch ~ Wyrmwitch's Hoard",
+    "name": "Wyrmwitch's Hoard",
+    "class": "Witch",
+    "description": "Unlike traditional witches, a wyrmwitch does not have a familiar. Instead, a wyrmwitch develops a metaphysical link with a bonded hoard of treasure that serves as a conduit to the wyrmwitch's patron. A wyrmwitch's hoard must have a value of %1 gp. Only nonmagical objects that are not alchemical items, weapons, armor, or useful tools can be part of a wyrmwitch's hoard. If the hoard falls below this value, the wyrmwitch cannot sleep on his hoard (see below) or add new spells to it until its value is restored. A wyrmwitch's spells come from this link with his hoard, and its ability to hold spells functions in a manner identical to the way a witch's spells are normally granted by a familiar. A wyrmwitch can add spells to his hoard in a similar fashion to the way conventional witches store spells in their familiars. A witch's familiar and a wyrmwitch's hoard can exchange spells in the same way two normal witch familiars do. Also, a witch can add a spell to his hoard from a wizard's spellbook, if the spellbook is kept in the hoard and the spell is on the witch's class spell list. The wyrmwitch must sleep on the spellbook in his hoard for a number of days equal to the spell's level, after which he must succeed at a Spellcraft check (DC = 15 + spell level) to learn the spell. No matter the result, the spell is erased from the spellbook. A wyrmwitch must commune with his hoard to ready his body and mind for casting spells. If he does not spend at least 8 hours resting atop his hoard prior to preparing spells, he must attempt a concentration check anytime he attempts to cast a spell (DC = 20 + the spell's level). If the wyrmwitch does prepare spells after properly sleeping on his hoard, he gains the ability to call on his hoard to cast any one spell it is holding and that he is capable of casting, even if the spell is not prepared. This spell is treated like any other spell cast by the wyrmwitch, including when determining casting time, duration, and other effects dependent on the wyrmwitch's level. This spell cannot be modified by metamagic feats or other abilities.|50+((WitchLVL-1)*100)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wyrmwitch ~ Wyrmwitch's Hoard"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Unlike traditional witches, a wyrmwitch does not have a familiar. Instead, a wyrmwitch develops a metaphysical link with a bonded hoard of treasure that serves as a conduit to the wyrmwitch's patron. A wyrmwitch's hoard must have a value of %1 gp. Only nonmagical objects that are not alchemical items, weapons, armor, or useful tools can be part of a wyrmwitch's hoard. If the hoard falls below this value, the wyrmwitch cannot sleep on his hoard (see below) or add new spells to it until its value is restored. A wyrmwitch's spells come from this link with his hoard, and its ability to hold spells functions in a manner identical to the way a witch's spells are normally granted by a familiar. A wyrmwitch can add spells to his hoard in a similar fashion to the way conventional witches store spells in their familiars. A witch's familiar and a wyrmwitch's hoard can exchange spells in the same way two normal witch familiars do. Also, a witch can add a spell to his hoard from a wizard's spellbook, if the spellbook is kept in the hoard and the spell is on the witch's class spell list. The wyrmwitch must sleep on the spellbook in his hoard for a number of days equal to the spell's level, after which he must succeed at a Spellcraft check (DC = 15 + spell level) to learn the spell. No matter the result, the spell is erased from the spellbook. A wyrmwitch must commune with his hoard to ready his body and mind for casting spells. If he does not spend at least 8 hours resting atop his hoard prior to preparing spells, he must attempt a concentration check anytime he attempts to cast a spell (DC = 20 + the spell's level). If the wyrmwitch does prepare spells after properly sleeping on his hoard, he gains the ability to call on his hoard to cast any one spell it is holding and that he is capable of casting, even if the spell is not prepared. This spell is treated like any other spell cast by the wyrmwitch, including when determining casting time, duration, and other effects dependent on the wyrmwitch's level. This spell cannot be modified by metamagic feats or other abilities.|50+((WitchLVL-1)*100)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 368,
+    "record_key": "Wyrmwitch ~ Wyrmwitch's Hoard"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

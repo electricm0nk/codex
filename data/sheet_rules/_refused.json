@@ -1,9 +1,9 @@
 {
-  "records": 59323,
-  "converted": 59320,
-  "refused": 3,
+  "records": 67290,
+  "converted": 67286,
+  "refused": 4,
   "by_token_type": {
-    "no_corpus_record": 3
+    "no_corpus_record": 4
   },
   "entries": [
     {
@@ -26,6 +26,14 @@
       "id": "seekers_of_secrets\u003aclass\u003acodex_named_unit_class_adventurers_guide_ag_classes_lst_297",
       "book": "seekers_of_secrets",
       "kind": "class",
+      "token_types": [
+        "no_corpus_record"
+      ]
+    },
+    {
+      "id": "skull_and_shackles_ap55\u003aspell\u003afreedom_of_movement_self_only",
+      "book": "skull_and_shackles_ap55",
+      "kind": "spell",
       "token_types": [
         "no_corpus_record"
       ]

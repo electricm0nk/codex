@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Restorer ~ Guide Across Lifetimes",
+    "name": "Guide Across Lifetimes",
+    "class": "Druid",
+    "description": "Once per day as a full-round action, a restorer can cast reincarnate without a material component.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Restorer ~ Guide Across Lifetimes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.RestorerClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day as a full-round action, a restorer can cast reincarnate without a material component."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 235,
+    "record_key": "Restorer ~ Guide Across Lifetimes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

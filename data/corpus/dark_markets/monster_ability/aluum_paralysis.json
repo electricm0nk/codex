@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:03Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Aluum ~ Paralysis",
+    "delivery": "Supernatural",
+    "description": "This special attack renders the victim immobile. Paralyzed creatures cannot move, speak, or take any physical actions. The creature is rooted to the spot, frozen and helpless. Paralysis works on the body, and a character can resist it with a Fortitude saving throw DC %1. Unlike hold person and similar effects, a paralysis effect does not allow a new save each round.",
+    "description_variables": [
+      "AluumParalysisDC"
+    ],
+    "facet": "SpecialAttack",
+    "key": "dark_markets:monster_ability:aluum_paralysis",
+    "name": "Paralysis",
+    "owners": [
+      "dark_markets:monster:aluum"
+    ],
+    "rename": null,
+    "source_page": "p.58",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_race.lst",
+    "sha256": "4d1cdb46b0d62bb0fbd1800ae2820c13ca23e23cc5393d7adb6737393da3c548",
+    "line": 8,
+    "record_key": "Aluum ~ Paralysis"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ]
+}

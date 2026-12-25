@@ -5,46 +5,60 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "bos_abilities_builder.lst"
+      ],
       "held": 10,
       "pcgen": 10
     },
     "class_feature": {
       "excluded": {},
+      "files": [
+        "_pfs/pfs_bos_abilities_class.lst",
+        "bos_abilities_class.lst"
+      ],
       "held": 109,
       "pcgen": 109
     },
     "domain": {
       "excluded": {},
+      "files": [
+        "bos_domains.lst"
+      ],
       "held": 2,
       "pcgen": 2
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "bos_equip_arms_armor.lst",
+        "bos_equip_general.lst"
+      ],
       "held": 24,
       "pcgen": 24
     },
     "equipment_modifier": {
       "excluded": {},
+      "files": [
+        "bos_equipmods.lst"
+      ],
       "held": 12,
       "pcgen": 12
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "bos_feats.lst"
+      ],
       "held": 20,
       "pcgen": 20
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl01",
-          "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl04",
-          "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl08",
-          "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl12",
-          "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl16",
-          "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl20"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "support/bos_abilities_race_pu.lst"
+      ],
+      "held": 6,
       "pcgen": 6
     },
     "race_trait": {
@@ -54,43 +68,31 @@
           "blood_of_shadows:race_trait:fetchling_bound_to_golarion"
         ]
       },
+      "files": [
+        "_pfs/pfs_bos_abilities_race.lst",
+        "bos_abilities_race.lst",
+        "support/bos_abilities_race_pu.lst"
+      ],
       "held": 48,
       "pcgen": 50
     },
     "spell": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_shadows:spell:alter_self_flexible_half_breed",
-          "blood_of_shadows:spell:baleful_shadow_transmutation",
-          "blood_of_shadows:spell:dancing_darkness",
-          "blood_of_shadows:spell:darkvault",
-          "blood_of_shadows:spell:fear_the_sun",
-          "blood_of_shadows:spell:first_world_revisions",
-          "blood_of_shadows:spell:ignoble_form",
-          "blood_of_shadows:spell:masochistic_shadow",
-          "blood_of_shadows:spell:motes_of_dusk_and_dawn",
-          "blood_of_shadows:spell:mydriatic_spontaneity",
-          "blood_of_shadows:spell:mydriatic_spontaneity_mass",
-          "blood_of_shadows:spell:penumbral_disguise",
-          "blood_of_shadows:spell:shadow_transmutation",
-          "blood_of_shadows:spell:shadow_transmutation_greater",
-          "blood_of_shadows:spell:shadow_trap",
-          "blood_of_shadows:spell:shadowform",
-          "blood_of_shadows:spell:shadowmind",
-          "blood_of_shadows:spell:shield_of_darkness",
-          "blood_of_shadows:spell:spotlight",
-          "blood_of_shadows:spell:touch_of_blindness",
-          "blood_of_shadows:spell:umbral_infusion",
-          "blood_of_shadows:spell:umbral_infusion_mass",
-          "blood_of_shadows:spell:umbral_strike",
-          "blood_of_shadows:spell:wall_of_split_illumination"
+          "blood_of_shadows:spell:alter_self_flexible_half_breed"
         ]
       },
-      "held": 0,
+      "files": [
+        "bos_spells.lst"
+      ],
+      "held": 23,
       "pcgen": 24
     },
     "template": {
       "excluded": {},
+      "files": [
+        "bos_templates.lst"
+      ],
       "held": 1,
       "pcgen": 1
     }
@@ -98,7 +100,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 226,
+    "records_processed": 255,
     "records_redacted": 6,
     "third_party_copyright_lines": []
   },
@@ -154,6 +156,12 @@
       {
         "at": 70,
         "date": "2016-02"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 111,
+        "module": "blood_of_shadows"
       }
     ],
     "class_feature_primary_files": [
@@ -220,6 +228,45 @@
         "at": 52
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 66
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 66
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 27
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 27
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 48,
+        "monster_name": "Blood of Shadows"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 48,
+        "code": "BOS",
+        "label": "Blood of Shadows"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 48,
+        "code": "BOS"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 70,
@@ -237,15 +284,71 @@
         "at": 70,
         "variant": "BloodOfShadows"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 102,
+        "code": "BOS"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 66,
+        "code": "BOS"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 66,
+        "code": "BOS"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 96,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Blood of Shadows",
+        "lst_rel": "pathfinder/paizo/player_companion/blood_of_shadows/bos_spells.lst",
+        "spell_id": "blood_of_shadows",
+        "table_id": "blood_of_shadows/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 66,
+        "spell_id": "blood_of_shadows"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 66,
+        "spell_file": "bos_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 66
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 66
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 66,
+        "code": "BOS"
+      }
     ]
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows (after the join's generators), then check",
-      "what": "monster_ability: 6 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_shadows/monster_ability/"
-    },
     {
       "command": "python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows (after the join's generators), then check",
       "what": "race_trait: 2 unit(s) not made in the lane",
@@ -253,13 +356,8 @@
     },
     {
       "command": "python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows (after the join's generators), then check",
-      "what": "spell: 24 unit(s) not made in the lane",
+      "what": "spell: 1 unit(s) not made in the lane",
       "where": "data/corpus/blood_of_shadows/spell/"
-    },
-    {
-      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows",
-      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
-      "where": "data/corpus/blood_of_shadows/"
     }
   ]
 }

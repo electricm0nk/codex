@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Bloodrager ~ Bloodline Tracker",
+    "name": "Bloodrager ~ Bloodline Tracker",
+    "class": "Bloodrager",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L1_LeadBlades|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L1_LeadBlades|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L2_MakeWhole|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L3_VersatileWeapon|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L4_FireShieldWarm|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_Cleave|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_CraftWondrousItem|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_ImprovedGrapple|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_ImprovedIronWill|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_IronWill|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_PowerAttack|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_Prodigy|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_Toughness|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 54,
+    "record_key": "Bloodrager ~ Bloodline Tracker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Opportunist ~ Excellent Aid",
+    "name": "Excellent Aid",
+    "class": "Opportunist",
+    "description": "You have an amazing talent for getting the most out of those who assist you. Increase the bonus you get from aid another by +%1. This increase does not apply to when you use aid another to help others, only when others aid you.|OpportunistExcellentAid",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Opportunist ~ Excellent Aid"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OpportunistClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OpportunistExcellentAid|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have an amazing talent for getting the most out of those who assist you. Increase the bonus you get from aid another by +%1. This increase does not apply to when you use aid another to help others, only when others aid you.|OpportunistExcellentAid"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OpportunistExcellentAid|(OpportunistLvl+1)/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/halflings_of_golarion/haog_abilities_classes.lst",
+    "sha256": "90f93852b083ded03a12aba480d8c15381edd2256cfb2f71fa9e15cb8b8a8d09",
+    "line": 14,
+    "record_key": "Opportunist ~ Excellent Aid"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

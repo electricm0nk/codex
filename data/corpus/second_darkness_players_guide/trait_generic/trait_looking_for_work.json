@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:17Z",
+  "data": {
+    "key": "Trait ~ Looking for Work",
+    "name": "Looking for Work",
+    "description": "Pick one of the following skills: Bluff, Craft (any), Diplomacy, Intimidate, Perform (any), Profession (gambler), or Spot. You gain a +1 trait bonus in that skill, and that skill is always considered a class skill for you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Looking for Work"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait"
+      },
+      {
+        "key": "DESC",
+        "value": "Pick one of the following skills: Bluff, Craft (any), Diplomacy, Intimidate, Perform (any), Profession (gambler), or Spot. You gain a +1 trait bonus in that skill, and that skill is always considered a class skill for you."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|SKILL|Bluff|Diplomacy|Intimidate|Perception|Profession (Gambler)|TYPE=Craft|TYPE=Perform"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|LIST|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "LIST"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_abilities.lst",
+    "sha256": "b62a8ed9d3918e55e3fe14315031edbcdcb022638f17fea12c777a3e4ff2c1dd",
+    "line": 60,
+    "record_key": "Trait ~ Looking for Work"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

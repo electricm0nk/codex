@@ -1,0 +1,54 @@
+{
+  "campaign": "Strange Aeons Players Guide",
+  "generated_by": "scripts/book_lane.py",
+  "id": "strange_aeons_players_guide",
+  "kinds": {
+    "trait": {
+      "excluded": {},
+      "files": [
+        "sa_abilities.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 10,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/strange_aeons/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 98,
+        "date": "2016-08"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

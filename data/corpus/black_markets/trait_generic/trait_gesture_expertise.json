@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:17:07Z",
+  "data": {
+    "key": "Trait ~ Gesture Expertise",
+    "name": "Gesture Expertise",
+    "description": "You are adept at nonverbal communication. You can use a sign language or gestural system to send complex messages quickly in combat, and with a successful DC 15 Linguistics check, you can express yourself clearly enough to communicate basic messages to people who do not understand your gestures. You gain a +2 trait bonus to send secret messages via gestures using the Bluff skill, and to understand gestures with the Linguistics skill.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Gesture Expertise"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.SocialTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.SocialTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Gesture Expertise]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "You are adept at nonverbal communication. You can use a sign language or gestural system to send complex messages quickly in combat, and with a successful DC 15 Linguistics check, you can express yourself clearly enough to communicate basic messages to people who do not understand your gestures. You gain a +2 trait bonus to send secret messages via gestures using the Bluff skill, and to understand gestures with the Linguistics skill."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Bluff=Send secret message via gestures|2|TYPE=Trait"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Linguistics=Understand gestures|2|TYPE=Trait"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities.lst",
+    "sha256": "0c2aa8b3ccd8a49ec6b4df25ecf26faf808bc4f9be9fe86bcc8a33b587e08f5e",
+    "line": 9,
+    "record_key": "Trait ~ Gesture Expertise"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

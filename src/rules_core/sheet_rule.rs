@@ -1113,8 +1113,8 @@ pub struct SheetRulePackage {
     by_kind_slug: BTreeMap<String, BTreeMap<String, Vec<RuleId>>>,
     /// `granter rule id -> rules it grants` (`Granter::Rule`).
     grants_from_rule: BTreeMap<RuleId, Vec<RuleId>>,
-    /// Rules with a fact-based granter (`Class`, `Race`, `Deity`, `Choice`).
-    fact_granted: Vec<RuleId>,
+    /// Rules with a fact-based granter (`Class`, `Race`, `Deity`, `Choice`), by the fact that grants them.
+    fact_granted: FactGranted,
     /// `"<lst path>:<line>"` (one [`Provenance::closure_rows`] entry) -> the rules that read
     /// that row. The join a live caller holding a `data/corpus/**/*.json` record needs to find
     /// that record's converted rules: a corpus record states its own `source.path` /
@@ -1139,6 +1139,8 @@ pub struct SheetRulePackage {
     /// by [`renamed_id_key`] -> the slug it carries now (`_id_aliases.json`). An old id or slug a
     /// saved character holds reads the record through it.
     renamed: BTreeMap<u64, String>,
+    /// Every `class_feature` slug with its join words, in slug order, made once (`sheet_line_join`).
+    pub(crate) class_feature_words: std::sync::OnceLock<Vec<(String, Vec<String>)>>,
 }
 
 /// Each converted book's `.pcc` `SOURCEDATE:` (`YYYY-MM`), read as the converter's
@@ -1206,30 +1208,123 @@ const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
     ("distant_worlds", "2014-08"),
     ("dragon_empires_gazetteer", "2012-02"),
     ("pathfinder_society_field_guide", "2011-08"),
+    ("andoran_spirit_of_liberty", "2009-11"),
+    ("bastards_of_golarion", "2014-02"),
     ("faction_guide", "2010-06"),
+    ("cheliax_empire_of_devils", "2009-08"),
     ("guide_to_the_river_kingdoms", "2010-03"),
+    ("dungeons_of_golarion", "2011-07"),
     ("heart_of_the_jungle", "2010-07"),
+    ("carrion_crown_players_guide", "2011-03"),
     ("rival_guide", "2011-05"),
+    ("council_of_thieves_players_guide", "2009-08"),
     ("seekers_of_secrets", "2009-10"),
     ("agents_of_evil", "2015-12"),
+    ("curse_of_the_crimson_throne_ap10", "2008-07"),
     ("alchemy_manual", "2014-04"),
+    ("curse_of_the_crimson_throne_ap11", "2008-08"),
     ("arcane_anthology", "2016-01"),
+    ("curse_of_the_crimson_throne_ap12", "2008-08"),
     ("armor_masters_handbook", "2016-05"),
+    ("curse_of_the_crimson_throne_ap7", "2008-03"),
+    ("curse_of_the_crimson_throne_ap8", "2008-04"),
     ("black_markets", "2015-10"),
+    ("curse_of_the_crimson_throne_ap9", "2008-05"),
     ("blood_of_angels", "2012-07"),
+    ("curse_of_the_crimson_throne_players_guide", "2008-02"),
     ("blood_of_fiends", "2012-04"),
+    ("hells_rebels_players_guide", "2015-09"),
     ("blood_of_shadows", "2016-02"),
+    ("hells_vengeance_players_guide", "2015-09"),
+    ("iron_gods_players_guide", "2014-01"),
     ("blood_of_the_elements", "2014-06"),
+    ("ironfang_invasion_players_guide", "2017-03"),
     ("blood_of_the_moon", "2013-04"),
+    ("jade_regent_players_guide", "2011-03"),
     ("blood_of_the_night", "2012-02"),
+    ("kingmaker_players_guide", "2010-03"),
     ("champions_of_balance", "2014-03"),
+    ("legacy_of_fire_players_guide", "2009-02"),
     ("champions_of_corruption", "2014-09"),
+    ("mummys_mask_mummys_mask_players_guide", "2014-03"),
     ("champions_of_purity", "2013-04"),
+    ("reign_of_winter_ap67", "2013-02"),
     ("cohorts_and_companions", "2015-06"),
+    ("reign_of_winter_players_guide", "2013-02"),
     ("demon_hunters_handbook", "2014-02"),
+    ("rise_of_the_runelords_players_guide_ae", "2012-07"),
     ("dirty_tactics_toolbox", "2015-09"),
+    ("rise_of_the_runelords_rise_of_the_runelords_ae", "2012-07"),
     ("disciples_doctrine", "2018-01"),
+    ("ruins_of_azlant_players_guide", "2017-08"),
     ("divine_anthology", "2016-10"),
+    ("second_darkness_ap13", "2008-08"),
+    ("second_darkness_ap14", "2008-10"),
+    ("second_darkness_ap15", "2008-10"),
+    ("second_darkness_ap16", "2008-11"),
+    ("second_darkness_ap17", "2008-12"),
+    ("second_darkness_ap18", "2009-01"),
+    ("second_darkness_players_guide", "2008-08"),
+    ("serpents_skull_players_guide", "2010-08"),
+    ("ironfang_invasion_ap115", "2017-02"),
+    ("ironfang_invasion_ap116", "2017-03"),
+    ("ironfang_invasion_ap117", "2017-04"),
+    ("ironfang_invasion_ap118", "2017-05"),
+    ("shattered_star_ap61", "2013-02"),
+    ("shattered_star_shattered_star_players_guide", "2012-08"),
+    ("skull_and_shackles_ap55", "2012-04"),
+    ("skull_and_shackles_players_guide", "2012-07"),
+    ("strange_aeons_players_guide", "2016-08"),
+    ("wrath_of_the_righteous_ap73", "2013-09"),
+    ("wrath_of_the_righteous_players_guide", "2013-08"),
+    ("dragon_empires_primer", "2012-01"),
+    ("dragonslayers_handbook", "2013-07"),
+    ("dungeoneers_handbook", "2013-03"),
+    ("dwarves_of_golarion", "2009-12"),
+    ("elemental_masters_handbook", "2017-08"),
+    ("elves_of_golarion", "2008-12"),
+    ("faiths_and_philosophies", "2013-08"),
+    ("faiths_of_balance", "2011-07"),
+    ("faiths_of_corruption", "2011-10"),
+    ("faiths_of_purity", "2011-04"),
+    ("familiar_folio", "2014-12"),
+    ("giant_hunters_handbook", "2013-07"),
+    ("gnomes_of_golarion", "2010-03"),
+    ("goblins_of_golarion", "2011-07"),
+    ("halflings_of_golarion", "2010-12"),
+    ("harrow_handbook", "2014-07"),
+    ("healers_handbook", "2017-02"),
+    ("heroes_of_the_high_court", "2017-02"),
+    ("heroes_of_the_street", "2015-10"),
+    ("heroes_of_the_wild", "2015-04"),
+    ("humans_of_golarion", "2014-08"),
+    ("inner_sea_primer", "2010-11"),
+    ("knights_of_the_inner_sea", "2012-09"),
+    ("kobolds_of_golarion", "2013-06"),
+    ("legacy_of_dragons", "2016-08"),
+    ("legacy_of_the_first_world", "2015-06"),
+    ("magic_tactics_toolbox", "2016-07"),
+    ("magical_marketplace", "2013-12"),
+    ("merchants_manifest", "2018-03"),
+    ("monster_summoners_handbook", "2015-07"),
+    ("mythic_origins", "2013-09"),
+    ("orcs_of_golarion", "2010-12"),
+    ("pathfinder_society_primer", "2013-07"),
+    ("paths_of_the_righteous", "2016-12"),
+    ("people_of_the_north", "2013-01"),
+    ("people_of_the_stars", "2014-08"),
+    ("pirates_of_the_inner_sea", "2012-04"),
+    ("qadira_gateway_to_the_east", "2009-08"),
+    ("quests_and_campaigns", "2013-12"),
+    ("ranged_tactics_toolbox", "2014-10"),
+    ("people_of_the_river", "2014-08"),
+    ("people_of_the_sands", "2014-02"),
+    ("sargava_the_lost_colony", "2010-07"),
+    ("spymasters_handbook", "2016-07"),
+    ("taldor_echoes_of_glory", "2009-01"),
+    ("undead_slayers_handbook", "2014-04"),
+    ("varisia_birthplace_of_legends", "2012-9"),
+    ("weapon_masters_handbook", "2015-12"),
     // END GENERATED book_registry book_source_dates
 ];
 
@@ -1353,12 +1448,13 @@ impl SheetRulePackage {
             vars: BTreeMap::new(),
             by_kind_slug: BTreeMap::new(),
             grants_from_rule: BTreeMap::new(),
-            fact_granted: Vec::new(),
+            fact_granted: FactGranted::default(),
             by_closure_row: BTreeMap::new(),
             taken_on_class: BTreeMap::new(),
             always_held: BTreeSet::new(),
             system,
             renamed: BTreeMap::new(),
+            class_feature_words: std::sync::OnceLock::new(),
         }
     }
 
@@ -1379,7 +1475,8 @@ impl SheetRulePackage {
     pub fn finish(&mut self) {
         self.by_kind_slug.clear();
         self.grants_from_rule.clear();
-        self.fact_granted.clear();
+        self.fact_granted = FactGranted::default();
+        self.class_feature_words = std::sync::OnceLock::new();
         self.by_closure_row.clear();
         self.taken_on_class.clear();
         self.always_held.clear();
@@ -1409,21 +1506,12 @@ impl SheetRulePackage {
                     .or_default()
                     .push(id.clone());
             }
-            let mut fact_based = false;
             for grant in &rule.granted_by {
-                match &grant.by {
-                    Granter::Rule(granter) => {
-                        self.grants_from_rule.entry(granter.clone()).or_default().push(id.clone())
-                    }
-                    Granter::ClassSpellList { .. } => {}
-                    Granter::Class { .. } | Granter::Race(_) | Granter::Deity(_) | Granter::Choice(_) => {
-                        fact_based = true
-                    }
+                if let Granter::Rule(granter) = &grant.by {
+                    self.grants_from_rule.entry(granter.clone()).or_default().push(id.clone())
                 }
             }
-            if fact_based {
-                self.fact_granted.push(id.clone());
-            }
+            self.fact_granted.file(id, rule);
         }
     }
 
@@ -2827,6 +2915,58 @@ pub fn evaluate_expr_from_facts(e: &Expr, facts: &CharacterFacts) -> Rat {
 /// grants and nothing seeds -- a template no race or choice applied, a monster ability no
 /// monster holds -- is never held: `applies` says whether THIS character may hold it, not that
 /// it does.
+/// The rules a fact grants (`Class`, `Race`, `Deity`, `Choice`), filed under that fact, so the held-set fixpoint
+/// reads only the ones the character's facts can satisfy instead of every one in the package (a scan of all of
+/// them, once per round per held set, was most of a character's compute time).
+#[derive(Debug, Default)]
+struct FactGranted {
+    by_class: BTreeMap<ClassId, Vec<RuleId>>,
+    /// Keyed by the race's slug, as [`CharacterFacts::race`] names it.
+    by_race: BTreeMap<String, Vec<RuleId>>,
+    by_deity: BTreeMap<RuleId, Vec<RuleId>>,
+    by_choice: BTreeMap<ChoiceId, Vec<RuleId>>,
+    /// Read for every character: a class grant at level 0 (met with no level in the class), and a rule that
+    /// also has a rule granter (`HeldSet::holds` reads counts-as, which the `grants_from_rule` walk does not).
+    always: Vec<RuleId>,
+}
+
+impl FactGranted {
+    fn file(&mut self, id: &RuleId, rule: &SheetRule) {
+        let fact_based = |by: &Granter| matches!(by, Granter::Class { .. } | Granter::Race(_) | Granter::Deity(_) | Granter::Choice(_));
+        if !rule.granted_by.iter().any(|grant| fact_based(&grant.by)) {
+            return;
+        }
+        if rule.granted_by.iter().any(|grant| matches!(grant.by, Granter::Rule(_) | Granter::Class { at_level: 0, .. })) {
+            self.always.push(id.clone());
+            return;
+        }
+        for grant in &rule.granted_by {
+            let bucket = match &grant.by {
+                Granter::Class { id: class, .. } => self.by_class.entry(class.clone()),
+                Granter::Race(race) => self.by_race.entry(slug(race)),
+                Granter::Deity(deity) => self.by_deity.entry(deity.clone()),
+                Granter::Choice(choice) => self.by_choice.entry(choice.clone()),
+                Granter::Rule(_) | Granter::ClassSpellList { .. } => continue,
+            }
+            .or_default();
+            if bucket.last() != Some(id) {
+                bucket.push(id.clone());
+            }
+        }
+    }
+
+    /// Every fact-granted rule one of whose granters `classes` and `facts` can satisfy (and maybe others).
+    fn candidates<'a>(&'a self, classes: &'a [(ClassId, i64)], facts: &'a CharacterFacts) -> impl Iterator<Item = &'a RuleId> + 'a {
+        let of = |ids: Option<&'a Vec<RuleId>>| ids.into_iter().flatten();
+        self.always
+            .iter()
+            .chain(classes.iter().flat_map(move |(class, _)| of(self.by_class.get(class))))
+            .chain(facts.race.iter().flat_map(move |race| of(self.by_race.get(race))))
+            .chain(facts.deity.iter().flat_map(move |deity| of(self.by_deity.get(deity))))
+            .chain(facts.choices.keys().flat_map(move |choice| of(self.by_choice.get(choice))))
+    }
+}
+
 pub fn held_set(package: &SheetRulePackage, seed: &HeldSeed, facts: &CharacterFacts) -> HeldSet {
     let held = held_set_skipping(package, seed, facts, &BTreeSet::new());
     let replaced = replaced_joins(package, seed, facts, &held);
@@ -2981,7 +3121,7 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
                 candidates.extend(granted.iter().cloned());
             }
         }
-        candidates.extend(package.fact_granted.iter().cloned());
+        candidates.extend(package.fact_granted.candidates(&seed_classes, facts).cloned());
         let mut additions: Vec<(RuleId, HeldRule)> = Vec::new();
         for id in candidates {
             if held.rules.contains_key(&id) {
@@ -3950,6 +4090,40 @@ mod evaluate_tests {
         let facts0 = CharacterFacts { level: 1, class_levels: vec![], ..Default::default() };
         let held0 = held_set(&package, &seed0, &facts0);
         assert!(!held0.holds("core_rulebook:class_feature:self_gated"));
+    }
+
+    /// The held-set fixpoint reads only the fact-granted rules the character's facts can satisfy: a
+    /// fighter is handed the fighter's rules and the always-read ones, never the 500 another class grants
+    /// (a scan of every fact-granted rule per round made the import of one file several times slower).
+    #[test]
+    fn the_fixpoint_reads_only_the_fact_granted_rules_the_characters_facts_can_meet() {
+        let mut package = SheetRulePackage::new();
+        let granted = |id: &str, by: Vec<Granter>| {
+            let mut rule = rule_with_value(SheetValue::Text);
+            rule.id = id.into();
+            rule.granted_by = by.into_iter().map(|by| Grant { by, when: Applies::Always }).collect();
+            rule
+        };
+        package.insert_rule(granted("core_rulebook:class_feature:fighter_one", vec![Granter::Class { id: "fighter".into(), at_level: 1 }]));
+        package.insert_rule(granted("core_rulebook:class_feature:fighter_five", vec![Granter::Class { id: "fighter".into(), at_level: 5 }]));
+        for n in 0..500 {
+            package.insert_rule(granted(&format!("core_rulebook:class_feature:wizard_{n}"), vec![Granter::Class { id: "wizard".into(), at_level: 1 }]));
+        }
+        package.insert_rule(granted("core_rulebook:race_trait:elf_one", vec![Granter::Race("Elf".into())]));
+        package.insert_rule(granted("core_rulebook:class_feature:by_rule_too", vec![Granter::Rule("core_rulebook:feat:x".into()), Granter::Deity("core_rulebook:deity:y".into())]));
+        package.finish();
+        let classes = vec![("fighter".to_string(), 3)];
+        let facts = CharacterFacts { level: 3, class_levels: classes.clone(), race: Some("human".into()), ..Default::default() };
+        let handed: BTreeSet<&str> = package.fact_granted.candidates(&classes, &facts).map(String::as_str).collect();
+        assert_eq!(
+            handed,
+            BTreeSet::from(["core_rulebook:class_feature:by_rule_too", "core_rulebook:class_feature:fighter_five", "core_rulebook:class_feature:fighter_one"])
+        );
+        let elf = CharacterFacts { race: Some("elf".into()), ..facts.clone() };
+        assert!(package.fact_granted.candidates(&classes, &elf).any(|id| id == "core_rulebook:race_trait:elf_one"));
+        let held = held_set(&package, &HeldSeed { classes: classes.clone(), ..Default::default() }, &facts);
+        assert!(held.holds("core_rulebook:class_feature:fighter_one") && !held.holds("core_rulebook:class_feature:fighter_five"));
+        assert!(!held.holds("core_rulebook:class_feature:wizard_0"));
     }
 
     /// An option gated "taken < 1" on a var ANOTHER rule declares, to which the option only

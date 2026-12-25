@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Lead Plating",
+    "school": "Conjuration",
+    "level": 2,
+    "description": "You enclose the target in a thin sheath of lead. This doesn't restrict the target's movement or functionality, but protects it from the effects of radiation and prevents the penetration of many divination spells. The lead doesn't coat the target's equipment."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_spells.lst",
+    "sha256": "4836edcc6308c567a44f45b55249802a87738166e69249998297a2e6df84829b",
+    "line": 16,
+    "record_key": "Lead Plating"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

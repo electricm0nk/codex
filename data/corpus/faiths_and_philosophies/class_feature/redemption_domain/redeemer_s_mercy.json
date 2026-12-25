@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Redemption Domain ~ Redeemer's Mercy",
+    "name": "Redeemer's Mercy",
+    "class": "Cleric",
+    "description": "Any weapon you wield gains the merciful magic weapon special ability. The weapon immediately reverts to its original abilities when you cease to wield it.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Redemption Domain ~ Redeemer's Mercy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Any weapon you wield gains the merciful magic weapon special ability. The weapon immediately reverts to its original abilities when you cease to wield it."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 96,
+    "record_key": "Redemption Domain ~ Redeemer's Mercy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_second_darkness_ap18_ap18_equip_arms_armor_lst_7)",
+    "category": "ArmsArmor",
+    "name": "Codex-Named Unit (equipment_second_darkness_ap18_ap18_equip_arms_armor_lst_7)",
+    "cost_gp": 97700.0,
+    "weight_lbs": 4.0,
+    "description": "Intelligent, Can cast poison (DC 18) upon any creature struck"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap18/ap18_equip_arms_armor.lst",
+    "sha256": "19ff00359d2b65fde4e7165d3dd56d46f04c3bb909b14071ca5461a35cf11b71",
+    "line": 7,
+    "record_key": "Codex-Named Unit (equipment_second_darkness_ap18_ap18_equip_arms_armor_lst_7)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "second_darkness_ap18:ap18_equip_arms_armor.lst:7"
+  }
+}

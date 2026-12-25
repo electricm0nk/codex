@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Survivor ~ Diminished Spellcasting",
     "name": "Diminished Spellcasting",
-    "class": "Survivor",
+    "class": "Druid",
     "description": "A survivor's number of spells per day for each spell level is one less than normal (for example, a 4th-level survivor can cast three cantrips, two 2nd-level spells, and one 1st-level spell per day). If this reduces the number of spells for a level to 0, she gains only the bonus spells for that level she would be entitled to based on her Wisdom score.",
     "raw_tokens": [
       {

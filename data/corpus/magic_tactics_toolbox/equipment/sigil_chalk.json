@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 2000.0,
+    "description": "5 uses, houur duration; +1 on attacks and skill rolls vs. specific monster type. May discharge after a failure for a +2d6 bonus added to failed roll for possible retroactive success.",
+    "key": "Sigil Chalk",
+    "name": "Sigil Chalk",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPROP",
+        "value": "5 uses, houur duration; +1 on attacks and skill rolls vs. specific monster type. May discharge after a failure for a +2d6 bonus added to failed roll for possible retroactive success."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 14,
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_equip_magic_items.lst",
+    "record_key": "Sigil Chalk",
+    "sha256": "a5d29180a7257e22827280df02fee1ef12c217a78e11163be8cc0408b4560408"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

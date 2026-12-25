@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:28Z",
+  "data": {
+    "corpus_key": "Companion (Seahorse) ~ Anchor",
+    "delivery": "Extraordinary",
+    "description": "As a move action, a seahorse can wrap its tail around a stationary object. The seahorse remains anchored to the object until it releases its grip (a free action) or is forcibly moved. An anchored seahorse gains a +4 bonus to its combat maneuver defense and on checks and saving throws against effects that would move it against its will.",
+    "description_variables": [],
+    "description_variants": [],
+    "facet": "SpecialQuality",
+    "key": "aquatic_adventures:companion:companion_seahorse_anchor",
+    "name": "Anchor",
+    "owners": [
+      "aquatic_adventures:companion:companion_seahorse"
+    ],
+    "record_type": "ability",
+    "source_page": null,
+    "stat_adjustments": [],
+    "type_segments": [
+      "SpecialQuality",
+      "Extraordinary"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_companion.lst",
+    "sha256": "f0780b2643c242449d114f7c444505217472a52e5bd9206db731614d2687dd73",
+    "line": 14,
+    "record_key": "Companion (Seahorse) ~ Anchor"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

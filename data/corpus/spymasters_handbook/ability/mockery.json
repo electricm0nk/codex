@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:49:16Z",
+  "data": {
+    "key": "Vigilante Talent ~ Mockery",
+    "name": "Mockery",
+    "description": "The vigilante gains Antagonize as a bonus feat. He can target a creature with the Intimidate version of Antagonize twice each day, rather than just once.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vigilante Talent ~ Mockery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vigilante Talent.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Vigilante Talent ~ Mockery"
+      },
+      {
+        "key": "DESC",
+        "value": "The vigilante gains Antagonize as a bonus feat. He can target a creature with the Intimidate version of Antagonize twice each day, rather than just once."
+      },
+      {
+        "key": "DESC",
+        "value": "The effects of the Intimidate version of Antagonize last a number of rounds equal to the vigilante's Charisma modifier (minimum 1).|max(1,CHA)|PERVARGTEQ:VigilanteTalentLVL,12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Antagonize"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/smh_abilities.lst",
+    "sha256": "1ece96e9956121eed5f3d2437716760b3f5a164c4c2e65aa448983fba69fa6b1",
+    "line": 115,
+    "record_key": "Vigilante Talent ~ Mockery"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

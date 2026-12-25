@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:51Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Cloak of Winds ~ Constant",
+    "delivery": "SpellLike",
+    "description": "You can use Cloak of Winds, as per the spell, as a constant ability. Constant spell-like abilities function at all times but can be dispelled. Constant spell-like abilities can be reactivated as a swift action.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "pi_birthplace_of_freedom:monster_ability:cloak_of_winds_constant",
+    "name": "Cloak of Winds",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_abilities_race.lst",
+    "sha256": "84147d0e4807b2c5acf94ebcce76ce60164ba04c9aafa693ef90bec450257101",
+    "line": 75,
+    "record_key": "Cloak of Winds ~ Constant"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ]
+}

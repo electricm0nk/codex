@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Chernasardo Warden ~ Guerrilla Tactics",
+    "name": "Guerrilla Tactics",
+    "class": "Chernasardo Warden",
+    "description": "You can gain the bonus of only one of the following guerrilla tactics at a time, but can switch between them as a swift action. If you become confused, frightened, panicked, or shaken, you cannot gain any bonuses from guerrilla tactics for as long as the condition persists.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chernasardo Warden ~ Guerrilla Tactics"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Chernasardo Warden Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You can gain the bonus of only one of the following guerrilla tactics at a time, but can switch between them as a swift action. If you become confused, frightened, panicked, or shaken, you cannot gain any bonuses from guerrilla tactics for as long as the condition persists."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_abilities_class.lst",
+    "sha256": "500526a634f2f2a8c3a128e2810255131df17805dd598e1378516ecde5cba210",
+    "line": 12,
+    "record_key": "Chernasardo Warden ~ Guerrilla Tactics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

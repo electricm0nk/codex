@@ -60,9 +60,10 @@
     "line": 14,
     "record_key": "Advanced Armor Training ~ Armored Juggernaut"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard",
+    "derived:dr"
   ],
   "license": "OGL",
   "pi_field": null,

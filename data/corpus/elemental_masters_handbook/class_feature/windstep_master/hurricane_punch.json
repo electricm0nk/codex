@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Windstep Master ~ Hurricane Punch",
+    "name": "Hurricane Punch",
+    "class": "Monk",
+    "description": "A windstep master gains Hurricane Punch as a bonus feat, even if he does not meet the prerequisites. While using this feat, he doesn't provoke an attack of opportunity, even if he doesn't have the Improved Bull Rush feat. While using the Hurricane Punch feat, the windstep master can bull rush a target|PRECLASS:1,Monk=4 up to two size categories larger.|PRECLASS:1,Monk=4|!PRECLASS:1,Monk=12 up to three size categories larger.|PRECLASS:1,Monk=12|!PRECLASS:1,Monk=20 of any size category.|PRECLASS:1,Monk=20 When the windstep master uses the Hurricane Punch feat to successfully bull rush a creature, he can push the creature back an additional|PRECLASS:1,Monk=8 5 feet.|PRECLASS:1,Monk=8|!PRECLASS:1,Monk=16 10 feet.|PRECLASS:1,Monk=16",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Windstep Master ~ Hurricane Punch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Features.WindstepMasterClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A windstep master gains Hurricane Punch as a bonus feat, even if he does not meet the prerequisites. While using this feat, he doesn't provoke an attack of opportunity, even if he doesn't have the Improved Bull Rush feat."
+      },
+      {
+        "key": "DESC",
+        "value": " While using the Hurricane Punch feat, the windstep master can bull rush a target|PRECLASS:1,Monk=4"
+      },
+      {
+        "key": "DESC",
+        "value": " up to two size categories larger.|PRECLASS:1,Monk=4|!PRECLASS:1,Monk=12"
+      },
+      {
+        "key": "DESC",
+        "value": " up to three size categories larger.|PRECLASS:1,Monk=12|!PRECLASS:1,Monk=20"
+      },
+      {
+        "key": "DESC",
+        "value": " of any size category.|PRECLASS:1,Monk=20"
+      },
+      {
+        "key": "DESC",
+        "value": " When the windstep master uses the Hurricane Punch feat to successfully bull rush a creature, he can push the creature back an additional|PRECLASS:1,Monk=8"
+      },
+      {
+        "key": "DESC",
+        "value": " 5 feet.|PRECLASS:1,Monk=8|!PRECLASS:1,Monk=16"
+      },
+      {
+        "key": "DESC",
+        "value": " 10 feet.|PRECLASS:1,Monk=16"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Hurricane Punch"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 147,
+    "record_key": "Windstep Master ~ Hurricane Punch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

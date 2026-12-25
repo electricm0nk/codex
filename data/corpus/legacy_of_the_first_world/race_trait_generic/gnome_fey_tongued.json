@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Gnome ~ Fey-Tongued",
+    "name": "Fey-Tongued",
+    "description": "Gnomes with this trait gain haunted fey aspect and speak with plants instead of dancing lights and speak with animals as spell-like abilities from the gnome magic racial trait.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gnome ~ Fey-Tongued"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Gnome Racial Trait.SpecialQuality.Special Quality.Applied Bonus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Fey-Tongued],[!PREFACT:1,ABILITIES,Gnome_ReplaceGnomeMagic=true]"
+      },
+      {
+        "key": "SERVESAS",
+        "value": "ABILITY=Special Ability|Gnome ~ Gnome Magic"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Gnome_GnomeMagic_IllusionDCBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Gnomes with this trait gain haunted fey aspect and speak with plants instead of dancing lights and speak with animals as spell-like abilities from the gnome magic racial trait."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait alters the gnome magic racial trait.|!PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Fey-Tongued"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spell-Like Ability|AUTOMATIC|Racial SLA ~ Ghost Sound|Racial SLA ~ Haunted Fey Aspect|Racial SLA ~ Prestidigitation|Racial SLA ~ Speak with Plants|PRESTAT:1,CHA=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|SCHOOL.Illusion|Gnome_GnomeMagic_IllusionDCBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Gnome_GnomeMagic_IllusionDCBonus|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "FACT",
+        "value": "Gnome_ReplaceGnomeMagic|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_race.lst",
+    "sha256": "e9527e642d5d4913098b3d856a6feabd9cc1a9cdd0f750ffde1c6ecf3a2ba5ed",
+    "line": 18,
+    "record_key": "Gnome ~ Fey-Tongued"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

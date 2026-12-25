@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:04:23Z",
+  "data": {
+    "key": "Havero Appendage ~ Ocular Tentacle",
+    "name": "Havero Appendage ~ Ocular Tentacle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ocular Tentacle"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HaveroAppendages.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "SAB",
+        "value": "Ocular Tentacle|PREVAREQ:HaveroOcularTentacle,1"
+      },
+      {
+        "key": "SAB",
+        "value": "Ocular Tentacles (%)|HaveroOcularTentacle|PREVARGT:HaveroOcularTentacle,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HaveroOcularTentacle|0"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perception|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HaveroOcularTentacle|1"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_abilities.lst",
+    "sha256": "f8e57df92858e31671b079d0b2a67929feba18e9503d28a4e85d4f9b22bffe08",
+    "line": 30,
+    "record_key": "Havero Appendage ~ Ocular Tentacle"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

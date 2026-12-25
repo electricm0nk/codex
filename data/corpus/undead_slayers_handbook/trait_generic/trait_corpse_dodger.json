@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:06:48Z",
+  "data": {
+    "key": "Trait ~ Corpse Dodger",
+    "name": "Corpse Dodger",
+    "description": "Once per day, you can cast hide from undead as a spell-like ability. The casting time is a swift action and the caster level for this effect is always 1st; this ability is otherwise identical to the spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Corpse Dodger"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Corpse Dodger]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=1|Hide from Undead"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you can cast hide from undead as a spell-like ability. The casting time is a swift action and the caster level for this effect is always 1st; this ability is otherwise identical to the spell."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities.lst",
+    "sha256": "7b5f33309c787bbcc115431ddf22600ed80e34cda5762323ddacfbc540490054",
+    "line": 26,
+    "record_key": "Trait ~ Corpse Dodger"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

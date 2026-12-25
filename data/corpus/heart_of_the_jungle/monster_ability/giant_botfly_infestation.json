@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:11Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Giant Botfly ~ Infestation",
+    "delivery": "Extraordinary",
+    "description": "Upon each successful sting attack, the giant botfly implants an egg in the victim subcutaneously. Each implanted egg reacts to the warmth of the victim's body, triggering its hatching. One day later, the egg releases a pupa that devours the host's flesh as it develops, growing to the size of a small mouse, at which point it reaches its larval stage. If left untreated, the larva continues to develop until it kills the host or 1 week has passed, at which point it burrows out of the body and drops to the ground, where it transforms into an adult giant botfly. Individual larvae may be squeezed or cut out of the host with a DC 10 Heal check, though each attempt inflicts 1d4 points of damage whether or not it's successful. A Cure Disease spell destroys all larvae without further harm to the host. Giant botfly larvae: Infestation; Fort DC %1; Onset 1 day; Frequency 1/day for 1 week; Effect 1 Con damage per larva.",
+    "description_variables": [
+      "GiantBotflyInfestationDC"
+    ],
+    "facet": "SpecialAttack",
+    "key": "heart_of_the_jungle:monster_ability:giant_botfly_infestation",
+    "name": "Infestation",
+    "owners": [
+      "heart_of_the_jungle:monster:botfly_giant"
+    ],
+    "rename": null,
+    "source_page": "p.59",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_abilities_race.lst",
+    "sha256": "a6c6a249b888d4daa37279c1beb048c9fff01c41063f75a0876191af2bdd05df",
+    "line": 11,
+    "record_key": "Giant Botfly ~ Infestation"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

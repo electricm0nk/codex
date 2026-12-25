@@ -1,0 +1,686 @@
+{
+  "kind": "equipment",
+  "records": {
+    "armor_of_skulls.json": {
+      "record": {
+        "ability_score_bonus": {
+          "ability": "STR,CON",
+          "bonus": 4
+        },
+        "armor_class_bonus_type": "Armor",
+        "armor_class_chain_bonus": 4,
+        "base_damage_dice": null,
+        "base_item": null,
+        "cost_gp": 0.0,
+        "critical_multiplier": null,
+        "critical_threat_range": null,
+        "damage_size_steps": 0,
+        "eqmod_references": [],
+        "identity": "Armor of Skulls",
+        "intelligent_item": null,
+        "is_modifier": false,
+        "is_natural_attack": false,
+        "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "20",
+            "spell": "Fear",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Freedom of Movement",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Protection from Energy",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Shout",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
+        "name": "Armor of Skulls",
+        "skill_check_bonus": null,
+        "spell_resistance_bonus": null,
+        "stat_effect": {
+          "armor_check_penalty": 1,
+          "armor_class_bonus": 4,
+          "max_dex": 3,
+          "spell_failure": 25.0
+        },
+        "stated_bonuses": [
+          {
+            "bonus_type": "Enhancement",
+            "target": "ability:strength",
+            "value": 4
+          },
+          {
+            "bonus_type": "Enhancement",
+            "target": "ability:constitution",
+            "value": 4
+          }
+        ],
+        "states_base_damage": false,
+        "var_bonuses": [
+          {
+            "bonus": 10,
+            "name": "ElectricityResistanceBonus"
+          }
+        ],
+        "weapon_enhancement": null,
+        "weight_divisor": null,
+        "weight_lbs": 35.0,
+        "wield_category": null
+      },
+      "source_ref": {
+        "line": 1,
+        "source_path": ""
+      }
+    },
+    "bound_blade.json": {
+      "record": {
+        "ability_score_bonus": {
+          "ability": "STR",
+          "bonus": 4
+        },
+        "armor_class_bonus_type": null,
+        "armor_class_chain_bonus": null,
+        "base_damage_dice": {
+          "count": 1,
+          "die_size": 10
+        },
+        "base_item": null,
+        "cost_gp": 0.0,
+        "critical_multiplier": 2,
+        "critical_threat_range": [
+          19,
+          20
+        ],
+        "damage_size_steps": 0,
+        "eqmod_references": [],
+        "identity": "Bound Blade",
+        "intelligent_item": null,
+        "is_modifier": false,
+        "is_natural_attack": false,
+        "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "20",
+            "spell": "Deathwatch",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Deeper Darkness",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Rage",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Slow",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
+        "name": "Bound Blade",
+        "skill_check_bonus": null,
+        "spell_resistance_bonus": null,
+        "stat_effect": {
+          "armor_check_penalty": null,
+          "armor_class_bonus": null,
+          "max_dex": null,
+          "spell_failure": null
+        },
+        "stated_bonuses": [
+          {
+            "bonus_type": "Enhancement",
+            "target": "ability:strength",
+            "value": 4
+          }
+        ],
+        "states_base_damage": true,
+        "var_bonuses": [
+          {
+            "bonus": 1,
+            "name": "NegLevels"
+          }
+        ],
+        "weapon_enhancement": {
+          "damage_bonus": 3,
+          "natural_attack_only": false,
+          "tohit_bonus": 3,
+          "weapon_prof_scope": null
+        },
+        "weight_divisor": null,
+        "weight_lbs": 6.0,
+        "wield_category": "TwoHanded"
+      },
+      "source_ref": {
+        "line": 1,
+        "source_path": ""
+      }
+    },
+    "crown_of_fangs.json": {
+      "record": {
+        "ability_score_bonus": {
+          "ability": "CHA,CON",
+          "bonus": 6
+        },
+        "armor_class_bonus_type": "Insight",
+        "armor_class_chain_bonus": 2,
+        "base_damage_dice": null,
+        "base_item": null,
+        "cost_gp": 0.0,
+        "critical_multiplier": null,
+        "critical_threat_range": null,
+        "damage_size_steps": 0,
+        "eqmod_references": [],
+        "identity": "Crown of Fangs",
+        "intelligent_item": null,
+        "is_modifier": false,
+        "is_natural_attack": false,
+        "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "20",
+            "spell": "Alter Self",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Dominate Person",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Major Image",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Mirror Image",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Mislead",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
+        "name": "Crown of Fangs",
+        "skill_check_bonus": null,
+        "spell_resistance_bonus": null,
+        "stat_effect": {
+          "armor_check_penalty": null,
+          "armor_class_bonus": 2,
+          "max_dex": null,
+          "spell_failure": null
+        },
+        "stated_bonuses": [
+          {
+            "bonus_type": "Insight",
+            "target": "save:reflex",
+            "value": 2
+          },
+          {
+            "bonus_type": "Enhancement",
+            "target": "ability:charisma",
+            "value": 6
+          },
+          {
+            "bonus_type": "Enhancement",
+            "target": "ability:constitution",
+            "value": 6
+          }
+        ],
+        "states_base_damage": false,
+        "var_bonuses": [],
+        "weapon_enhancement": null,
+        "weight_divisor": null,
+        "weight_lbs": 4.0,
+        "wield_category": null
+      },
+      "source_ref": {
+        "line": 1,
+        "source_path": ""
+      }
+    },
+    "howling_horn.json": {
+      "record": {
+        "ability_score_bonus": {
+          "ability": "DEX,CHA",
+          "bonus": 4
+        },
+        "armor_class_bonus_type": null,
+        "armor_class_chain_bonus": null,
+        "base_damage_dice": null,
+        "base_item": null,
+        "cost_gp": 0.0,
+        "critical_multiplier": null,
+        "critical_threat_range": null,
+        "damage_size_steps": 0,
+        "eqmod_references": [],
+        "identity": "Howling Horn",
+        "intelligent_item": null,
+        "is_modifier": false,
+        "is_natural_attack": false,
+        "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "20",
+            "spell": "Circle of Death",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Repulsion",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Waves of Exhaustion",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
+        "name": "Howling Horn",
+        "skill_check_bonus": null,
+        "spell_resistance_bonus": null,
+        "stat_effect": {
+          "armor_check_penalty": null,
+          "armor_class_bonus": null,
+          "max_dex": null,
+          "spell_failure": null
+        },
+        "stated_bonuses": [
+          {
+            "bonus_type": "Enhancement",
+            "target": "ability:dexterity",
+            "value": 4
+          },
+          {
+            "bonus_type": "Enhancement",
+            "target": "ability:charisma",
+            "value": 4
+          }
+        ],
+        "states_base_damage": false,
+        "var_bonuses": [],
+        "weapon_enhancement": null,
+        "weight_divisor": null,
+        "weight_lbs": 12.0,
+        "wield_category": null
+      },
+      "source_ref": {
+        "line": 1,
+        "source_path": ""
+      }
+    },
+    "ring_of_splendid_security.json": {
+      "record": {
+        "ability_score_bonus": null,
+        "armor_class_bonus_type": "Deflection",
+        "armor_class_chain_bonus": 5,
+        "base_damage_dice": null,
+        "base_item": null,
+        "cost_gp": 180000.0,
+        "critical_multiplier": null,
+        "critical_threat_range": null,
+        "damage_size_steps": 0,
+        "eqmod_references": [],
+        "identity": "Ring of Splendid Security",
+        "intelligent_item": null,
+        "is_modifier": false,
+        "is_natural_attack": false,
+        "is_shield": false,
+        "name": "Ring of Splendid Security",
+        "skill_check_bonus": null,
+        "spell_resistance_bonus": 22,
+        "stat_effect": {
+          "armor_check_penalty": null,
+          "armor_class_bonus": 5,
+          "max_dex": null,
+          "spell_failure": null
+        },
+        "stated_bonuses": [
+          {
+            "bonus_type": "Resistance",
+            "target": "save:fortitude",
+            "value": 5
+          },
+          {
+            "bonus_type": "Resistance",
+            "target": "save:reflex",
+            "value": 5
+          },
+          {
+            "bonus_type": "Resistance",
+            "target": "save:will",
+            "value": 5
+          }
+        ],
+        "states_base_damage": false,
+        "var_bonuses": [],
+        "weapon_enhancement": null,
+        "weight_divisor": null,
+        "weight_lbs": 0.0,
+        "wield_category": null
+      },
+      "source_ref": {
+        "line": 1,
+        "source_path": ""
+      }
+    },
+    "shredskin.json": {
+      "record": {
+        "ability_score_bonus": {
+          "ability": "WIS",
+          "bonus": 6
+        },
+        "armor_class_bonus_type": null,
+        "armor_class_chain_bonus": null,
+        "base_damage_dice": null,
+        "base_item": null,
+        "cost_gp": 0.0,
+        "critical_multiplier": null,
+        "critical_threat_range": null,
+        "damage_size_steps": 0,
+        "eqmod_references": [],
+        "identity": "Shredskin",
+        "intelligent_item": null,
+        "is_modifier": false,
+        "is_natural_attack": false,
+        "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "20",
+            "spell": "Deeper Darkness",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Shadow Walk",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Symbol of Pain",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
+        "name": "Shredskin",
+        "skill_check_bonus": null,
+        "spell_resistance_bonus": null,
+        "stat_effect": {
+          "armor_check_penalty": null,
+          "armor_class_bonus": null,
+          "max_dex": null,
+          "spell_failure": null
+        },
+        "stated_bonuses": [
+          {
+            "bonus_type": "Resistance",
+            "target": "save:fortitude",
+            "value": 5
+          },
+          {
+            "bonus_type": "Resistance",
+            "target": "save:reflex",
+            "value": 5
+          },
+          {
+            "bonus_type": "Resistance",
+            "target": "save:will",
+            "value": 5
+          },
+          {
+            "bonus_type": "Enhancement",
+            "target": "ability:wisdom",
+            "value": 6
+          }
+        ],
+        "states_base_damage": false,
+        "var_bonuses": [],
+        "weapon_enhancement": null,
+        "weight_divisor": null,
+        "weight_lbs": 20.0,
+        "wield_category": null
+      },
+      "source_ref": {
+        "line": 1,
+        "source_path": ""
+      }
+    },
+    "staff_of_the_slain.json": {
+      "record": {
+        "ability_score_bonus": {
+          "ability": "INT",
+          "bonus": 4
+        },
+        "armor_class_bonus_type": null,
+        "armor_class_chain_bonus": null,
+        "base_damage_dice": {
+          "count": 1,
+          "die_size": 6
+        },
+        "base_item": null,
+        "cost_gp": 0.0,
+        "critical_multiplier": 2,
+        "critical_threat_range": [
+          20,
+          20
+        ],
+        "damage_size_steps": 0,
+        "eqmod_references": [],
+        "identity": "Staff of the Slain",
+        "intelligent_item": null,
+        "is_modifier": false,
+        "is_natural_attack": false,
+        "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "20",
+            "spell": "Detect Magic",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Ventriloquism",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Hallucinatory Terrain",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Mirage Arcana",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Create Water",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Dimension Door",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Lightning Bolt",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Major Image",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Veil",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
+        "name": "Staff of the Slain",
+        "skill_check_bonus": null,
+        "spell_resistance_bonus": null,
+        "stat_effect": {
+          "armor_check_penalty": null,
+          "armor_class_bonus": null,
+          "max_dex": null,
+          "spell_failure": null
+        },
+        "stated_bonuses": [
+          {
+            "bonus_type": "Enhancement",
+            "target": "ability:intelligence",
+            "value": 4
+          }
+        ],
+        "states_base_damage": true,
+        "var_bonuses": [],
+        "weapon_enhancement": {
+          "damage_bonus": 5,
+          "natural_attack_only": false,
+          "tohit_bonus": 5,
+          "weapon_prof_scope": null
+        },
+        "weight_divisor": null,
+        "weight_lbs": 6.0,
+        "wield_category": "TwoHanded"
+      },
+      "source_ref": {
+        "line": 1,
+        "source_path": ""
+      }
+    },
+    "throne_of_nalt.json": {
+      "record": {
+        "ability_score_bonus": {
+          "ability": "CHA,WIS",
+          "bonus": 4
+        },
+        "armor_class_bonus_type": null,
+        "armor_class_chain_bonus": null,
+        "base_damage_dice": null,
+        "base_item": null,
+        "cost_gp": 0.0,
+        "critical_multiplier": null,
+        "critical_threat_range": null,
+        "damage_size_steps": 0,
+        "eqmod_references": [],
+        "identity": "Throne of Nalt",
+        "intelligent_item": null,
+        "is_modifier": false,
+        "is_natural_attack": false,
+        "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "20",
+            "spell": "Detect Evil",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Detect Good",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Discern Lies",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Command (Greater)",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Dismissal",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Planar Binding",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
+        "name": "Throne of Nalt",
+        "skill_check_bonus": null,
+        "spell_resistance_bonus": null,
+        "stat_effect": {
+          "armor_check_penalty": null,
+          "armor_class_bonus": null,
+          "max_dex": null,
+          "spell_failure": null
+        },
+        "stated_bonuses": [
+          {
+            "bonus_type": "Enhancement",
+            "target": "ability:charisma",
+            "value": 4
+          },
+          {
+            "bonus_type": "Enhancement",
+            "target": "ability:wisdom",
+            "value": 4
+          }
+        ],
+        "states_base_damage": false,
+        "var_bonuses": [],
+        "weapon_enhancement": null,
+        "weight_divisor": null,
+        "weight_lbs": 3475.0,
+        "wield_category": null
+      },
+      "source_ref": {
+        "line": 1,
+        "source_path": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "campaign": "Varisia, Birthplace of Legends",
+  "generated_by": "scripts/book_lane.py",
+  "id": "varisia_birthplace_of_legends",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "vbol_abilities.lst"
+      ],
+      "held": 23,
+      "pcgen": 23
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "vbol_abilities_class.lst"
+      ],
+      "held": 15,
+      "pcgen": 15
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "vbol_equip.lst",
+        "vbol_equip_arms_armor.lst",
+        "vbol_equip_general.lst"
+      ],
+      "held": 29,
+      "pcgen": 29
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "vbol_feats.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "vbol_abilities.lst",
+        "vbol_abilities_traits.lst"
+      ],
+      "held": 34,
+      "pcgen": 34
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 103,
+    "records_redacted": 40,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 147,
+        "date": "2012-9"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 81,
+        "file": "vbol_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 110,
+        "code": "VBOL"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 120
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 120
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 120
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 120,
+        "code": "VBOL"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 120
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 116
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 97,
+        "variant": "Vbol"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 97
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 97
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 97
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 114,
+        "variant": "Vbol"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 114,
+        "variant": "Vbol"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 114,
+        "variant": "Vbol"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

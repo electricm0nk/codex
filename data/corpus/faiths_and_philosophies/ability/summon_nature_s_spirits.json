@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:40:54Z",
+  "data": {
+    "key": "Juju Mystery ~ Summon Nature's Spirits",
+    "name": "Summon Nature's Spirits",
+    "description": "Once per day, as a standard action, you may cast a summon monster spell of a level up to the highest level you can cast. You may only summon elementals in this manner, but are treated as having the Augment Summoning feat when you do so.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Juju Mystery ~ Summon Nature's Spirits"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.JujuRevelation.SpellLike"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=5"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, as a standard action, you may cast a summon monster spell of a level up to the highest level you can cast. You may only summon elementals in this manner, but are treated as having the Augment Summoning feat when you do so."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities.lst",
+    "sha256": "1ac61601dc753354aa5cad06f38baeba3437024b98d0629c36ac17fcd4011850",
+    "line": 24,
+    "record_key": "Juju Mystery ~ Summon Nature's Spirits"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

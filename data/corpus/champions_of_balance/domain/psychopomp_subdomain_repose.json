@@ -79,9 +79,10 @@
     "line": 18,
     "record_key": "Psychopomp Subdomain (Repose)"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:simple_filename_kind_ingest"
+    "computed:pre_guard",
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,

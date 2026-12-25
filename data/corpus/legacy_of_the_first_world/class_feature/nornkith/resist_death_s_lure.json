@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Nornkith ~ Resist Death's Lure",
+    "name": "Resist Death's Lure",
+    "class": "Monk",
+    "description": "A nornkith gains a +4 morale bonus on saves against death effects, energy drain, and negative energy. She gains immunity to energy drain and negative energy.|PRECLASS:1,Monk=10",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nornkith ~ Resist Death's Lure"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Features.NornkithClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "A nornkith gains a +4 morale bonus on saves against death effects, energy drain, and negative energy."
+      },
+      {
+        "key": "DESC",
+        "value": "She gains immunity to energy drain and negative energy.|PRECLASS:1,Monk=10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 175,
+    "record_key": "Nornkith ~ Resist Death's Lure"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

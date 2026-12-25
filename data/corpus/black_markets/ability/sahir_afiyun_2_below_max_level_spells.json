@@ -56,9 +56,10 @@
     "line": 20,
     "record_key": "Sahir-Afiyun (2 Below Max Level Spells)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice",
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

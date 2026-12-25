@@ -1,0 +1,85 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/CHELIAX_EMPIRE_OF_DEVILS_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Belier's Bite",
+      "category": "Combat",
+      "name": "Belier's Bite",
+      "description": "Your unarmed strikes cause your opponents to bleed."
+    },
+    {
+      "key": "Cornugon Shield",
+      "category": "Combat",
+      "name": "Cornugon Shield",
+      "description": "You can use your spiked chain as both armor and weapon."
+    },
+    {
+      "key": "Cornugon Smash",
+      "category": "Combat",
+      "name": "Cornugon Smash",
+      "description": "Your terrible attacks strike fear into your enemies."
+    },
+    {
+      "key": "Cornugon Stun",
+      "category": "Combat",
+      "name": "Cornugon Stun",
+      "description": "You are able to make stunning attacks with special monk weapons."
+    },
+    {
+      "key": "Cornugon Trip",
+      "category": "Combat",
+      "name": "Cornugon Trip",
+      "description": "You can throw your spiked chain to make trip attacks."
+    },
+    {
+      "key": "Fury's Fall",
+      "category": "Combat",
+      "name": "Fury's Fall",
+      "description": "You can use your strength and agility to send foes crashing to the ground."
+    },
+    {
+      "key": "Fury's Snare",
+      "category": "Combat",
+      "name": "Fury's Snare",
+      "description": "You entangle your foe in your weapon."
+    },
+    {
+      "key": "Hamatula Grasp",
+      "category": "Combat",
+      "name": "Hamatula Grasp",
+      "description": "You deal terrible damage to impaled foes."
+    },
+    {
+      "key": "Hamatula Strike",
+      "category": "Combat",
+      "name": "Hamatula Strike",
+      "description": "You can catch your opponents on your weapon and hold them in place."
+    },
+    {
+      "key": "Hellcat Pounce",
+      "category": "Combat",
+      "name": "Hellcat Pounce",
+      "description": "You attack unsuspecting foes twice."
+    },
+    {
+      "key": "Hellcat Stealth",
+      "category": "Combat",
+      "name": "Hellcat Stealth",
+      "description": "You are difficult to see in the light."
+    },
+    {
+      "key": "Osyluth Guile",
+      "category": "Combat",
+      "name": "Osyluth Guile",
+      "description": "You are skilled at misdirecting an opponent's attack."
+    }
+  ]
+}

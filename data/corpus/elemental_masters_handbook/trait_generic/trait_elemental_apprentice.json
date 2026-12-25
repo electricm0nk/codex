@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:04Z",
+  "data": {
+    "key": "Trait ~ Elemental Apprentice",
+    "name": "Elemental Apprentice",
+    "description": "At character creation, select acid, cold, electricity, or fire (once chosen, this damage type can't be changed). Once per day as a free action, when you hit a creature with a melee weapon, you can convert an amount of damage dealt by your attack equal to your character level into the selected energy type. You cannot convert this damage if any damage from the attack would normally deal a different type of energy damage (such as that of a flaming weapon).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Elemental Apprentice"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CombatTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CombatTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Elemental Apprentice]"
+      },
+      {
+        "key": "DESC",
+        "value": "At character creation, select acid, cold, electricity, or fire (once chosen, this damage type can't be changed). Once per day as a free action, when you hit a creature with a melee weapon, you can convert an amount of damage dealt by your attack equal to your character level into the selected energy type. You cannot convert this damage if any damage from the attack would normally deal a different type of energy damage (such as that of a flaming weapon)."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Acid|Cold|Electricity|Fire"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities.lst",
+    "sha256": "acefe45b15967453df7d7ea8ac683c7e1767ef7470a1dd12b6ca2ba97914684f",
+    "line": 11,
+    "record_key": "Trait ~ Elemental Apprentice"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

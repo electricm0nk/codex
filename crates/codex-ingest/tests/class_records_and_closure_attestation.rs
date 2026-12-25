@@ -20,7 +20,7 @@ fn every_census_class_has_a_converted_class_record() {
     // still read 135 and was re-pinned in F3b2b.
     // 138 with technology_guide's Technomancer; 141 with the first book lane batch's 3 prestige classes.
     // 142 with batch 4's Envoy of Balance (champions_of_balance `cob_classes.lst`, a prestige class the converter makes).
-    assert_eq!(ids.len(), 142, "census carries 142 class ids");
+    assert_eq!(ids.len(), 171, "census carries 171 class ids");
     let misses: Vec<&String> = ids
         .iter()
         .filter(|id| package.find("class", id.strip_prefix("class:").unwrap_or(id)).is_none())

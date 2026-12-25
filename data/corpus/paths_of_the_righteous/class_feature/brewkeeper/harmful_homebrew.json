@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Brewkeeper ~ Harmful Homebrew",
+    "name": "Harmful Homebrew",
+    "class": "Brewkeeper",
+    "description": "A brewkeeper can enhance her attacks with a harmful homebrew. Whenever she hits a creature with a splash weapon or a touch spell, she can spend 1 brew point as a swift action to add an effect to the spell or splash weapon. These additional effects caused by a harmful homebrew apply regardless of whether or not the target succeeds at any saving throws associated with the touch spell or splash weapon's normal affects. The target can attempt a Fortitude save to avoid the effect of the harmful homebrew (DC = 10 + 1/2 the brewkeeper's caster level + the brewkeeper's highest mental ability score modifier). On a successful save, the target becomes sickened for 1 round (as if suffering, temporarily, the effects of intoxication), but on a failed save, the target is afflicted with the harmful homebrew's effect, as chosen by the brewkeeper from the options below. Conditions inflicted by hindering homebrews don't stack. At 3rd level, the brewkeeper can select one of the following effects when she successfully affects a creature with a harmful homebrew. Every 3 class levels thereafter, the brewkeeper can apply an additional harmful homebrew effect to her touch spell or splash weapon, for a total of three effects at 9th level.&nl; Entangled - The target becomes entangled in its gear until it spends a full-round action adjusting itself.&nl; Fatigued - The target is fatigued for 1 round.&nl; Prone- The target falls prone.&nl;",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Brewkeeper ~ Harmful Homebrew"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Brewkeeper Class Feature.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "A brewkeeper can enhance her attacks with a harmful homebrew. Whenever she hits a creature with a splash weapon or a touch spell, she can spend 1 brew point as a swift action to add an effect to the spell or splash weapon. These additional effects caused by a harmful homebrew apply regardless of whether or not the target succeeds at any saving throws associated with the touch spell or splash weapon's normal affects. The target can attempt a Fortitude save to avoid the effect of the harmful homebrew (DC = 10 + 1/2 the brewkeeper's caster level + the brewkeeper's highest mental ability score modifier). On a successful save, the target becomes sickened for 1 round (as if suffering, temporarily, the effects of intoxication), but on a failed save, the target is afflicted with the harmful homebrew's effect, as chosen by the brewkeeper from the options below. Conditions inflicted by hindering homebrews don't stack. At 3rd level, the brewkeeper can select one of the following effects when she successfully affects a creature with a harmful homebrew. Every 3 class levels thereafter, the brewkeeper can apply an additional harmful homebrew effect to her touch spell or splash weapon, for a total of three effects at 9th level.&nl; Entangled - The target becomes entangled in its gear until it spends a full-round action adjusting itself.&nl; Fatigued - The target is fatigued for 1 round.&nl; Prone- The target falls prone.&nl;"
+      },
+      {
+        "key": "DESC",
+        "value": "Confused - The target is confused for 1 round.&nl; Dazed - The target is dazed for 1 round.&nl; Staggered - The target is staggered for 1 round.&nl;|PREVARGTEQ:BrewkeeperLVL,6"
+      },
+      {
+        "key": "DESC",
+        "value": "Exhausted - The target is exhausted for 1 round, and then fatigued for 1 round after that. The brewkeeper must have applied the fatigued condition to the harmful homebrew before selecting this effect.&nl; Nauseated - The target is nauseated for 1 round.|PREVARGTEQ:BrewkeeperLVL,9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 32,
+    "record_key": "Brewkeeper ~ Harmful Homebrew"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:52:56Z",
+  "data": {
+    "ability_keys": [
+      "chronicle_of_the_righteous:monster_ability:spyglass_archon_hone_senses"
+    ],
+    "challenge_rating": "3",
+    "corpus_key": "Archon (Spyglass)",
+    "external_ability_refs": [
+      "Detect Evil ~ Constant",
+      "Magic Circle against Evil ~ Constant",
+      "Sneak Attack"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "chronicle_of_the_righteous:monster:archon_spyglass",
+    "monster_class": "Outsider (Ref/Will):4",
+    "name": "Archon (Spyglass)",
+    "natural_attacks": [],
+    "race_subtype": "Archon|Extraplanar|Good|Lawful",
+    "race_type": "Outsider",
+    "size": "M",
+    "source_page": "p.61",
+    "speeds": [
+      {
+        "feet": 40,
+        "mode": "Walk"
+      },
+      {
+        "feet": 40,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 4
+      },
+      {
+        "ability": "DEX",
+        "amount": 4
+      },
+      {
+        "ability": "CON",
+        "amount": 2
+      },
+      {
+        "ability": "INT",
+        "amount": 2
+      },
+      {
+        "ability": "CHA",
+        "amount": -2
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_races.lst",
+    "sha256": "39a566061a54863e4c3183675aaf8dc326f7bfdde1f81faf48dd3dae449165c8",
+    "line": 14,
+    "record_key": "Archon (Spyglass)"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

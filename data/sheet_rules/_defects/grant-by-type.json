@@ -1,10 +1,6 @@
 [
-  "advanced_class_guide\u003aability\u003adiv_bloodline\u003a Special Ability|TYPE\u003dDiv Bloodline ~ Power LVL 01",
-  "advanced_class_guide\u003aability\u003aharrow_bloodline\u003a Special Ability|TYPE\u003dHarrow Bloodline ~ Power LVL 01",
-  "advanced_class_guide\u003aability\u003ananite_bloodline\u003a Special Ability|TYPE\u003dNanite Bloodline ~ Power LVL 01",
-  "advanced_class_guide\u003aability\u003aoni_bloodline\u003a Special Ability|TYPE\u003dOni Bloodline ~ Power LVL 01",
-  "advanced_class_guide\u003aability\u003aorc_bloodline\u003a Special Ability|TYPE\u003dOrc Bloodline ~ Power LVL 01",
   "blood_of_fiends\u003aclass_feature\u003asorcerer_bloodline_daemon\u003a Special Ability|TYPE\u003dDaemon Bloodline ~ Power LVL 20",
+  "people_of_the_sands\u003aclass_feature\u003asorcerer_bloodline_div\u003a Special Ability|TYPE\u003dDiv Bloodline ~ Power LVL 20",
   "ultimate_magic\u003aability\u003acleric_archetype_words_of_power\u003a Words of Power|TYPE\u003dMetaLevel2",
   "ultimate_magic\u003aability\u003acleric_archetype_words_of_power\u003a Words of Power|TYPE\u003dMetaLevel3",
   "ultimate_magic\u003aability\u003acleric_archetype_words_of_power\u003a Words of Power|TYPE\u003dMetaLevel6",

@@ -1,0 +1,381 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "dark_markets/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "dark_markets",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Aluum ~ Immunity to Magic",
+      "name": "Immunity to Magic",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Immunity"
+      ],
+      "description": "An aluum is immune to any spell or spell-like ability that allows spell resistance. In addition, certain spells and effects function differently against the creature. A magical attack that uses negative energy (such as inflict light wounds or enervation) deals no damage, but speeds up the golem's attacks and movement as if it were under the effects of a haste spell, lasting 1 round per spell level of the attack (attacks that do not have a spell level have no effect on the aluum). A magical attack that uses positive energy slows the aluum as if by a slow spell and dispels any haste effect currently affecting it. A magic jar spell confuses the creature for 1d6 rounds.",
+      "description_variables": [],
+      "source_page": "p.58",
+      "owners": [
+        "Aluum"
+      ],
+      "source_file": "dm_abilities_race",
+      "source_line": 7,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Aluum ~ Paralysis",
+      "name": "Paralysis",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "This special attack renders the victim immobile. Paralyzed creatures cannot move, speak, or take any physical actions. The creature is rooted to the spot, frozen and helpless. Paralysis works on the body, and a character can resist it with a Fortitude saving throw DC %1. Unlike hold person and similar effects, a paralysis effect does not allow a new save each round.",
+      "description_variables": [
+        "AluumParalysisDC"
+      ],
+      "source_page": "p.58",
+      "owners": [
+        "Aluum"
+      ],
+      "source_file": "dm_abilities_race",
+      "source_line": 8,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Soul Shriek",
+      "name": "Soul Shriek",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "As a free action every 1d4 rounds, the aluum's enslaved souls may emit a keening wail in a 15-ft. cone in front of the aluum. Creatures in the cone take 6d6 points of sonic damage and are stunned for 1 round. Creatures that make their save (Will DC %1) take half damage and are not stunned. This is a sonic mind-affecting effect.",
+      "description_variables": [],
+      "source_page": "p.58",
+      "owners": [],
+      "source_file": "dm_abilities_race",
+      "source_line": 9,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Dhabba ~ Poison",
+      "name": "Poison",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Bite--injury; save Fort DC %1; initial damage nauseated for 1 round; secondary damage 1d4 Dex; cure 1 save.",
+      "description_variables": [
+        "DhabbaPoisonDC"
+      ],
+      "source_page": "p.60",
+      "owners": [
+        "Dhabba"
+      ],
+      "source_file": "dm_abilities_race",
+      "source_line": 13,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Erupt",
+      "name": "Erupt",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A sand eel that has buried itself in the sand can quickly erupt from the ground and attack. This counts as a charge, except the sand eel can only move its speed (not twice its speed), and it gains a +2 on its attack roll (in addition to the normal bonuses and penalties for charging).",
+      "description_variables": [],
+      "source_page": "p.61",
+      "owners": [],
+      "source_file": "dm_abilities_race",
+      "source_line": 17,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Sandwalking",
+      "name": "Sandwalking",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Sand eels travel across sand, quicksand, gravel, and other areas with loose, small debris as if traversing normal ground rather than difficult terrain.",
+      "description_variables": [],
+      "source_page": "p.61",
+      "owners": [],
+      "source_file": "dm_abilities_race",
+      "source_line": 18,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Ghul ~ Change Shape",
+      "name": "Change Shape",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A ghul's natural form is that of a donkey-hoofed undead janni. It always has the same appearance and traits in this form. It can also assume the form of a hyena. A ghul remains in one form until it chooses to assume the other one. A change in form cannot be dispelled, nor does a ghul revert to its natural form when killed. A ghul does not detect as undead while in its hyena form. A true seeing spell, however, reveals its undead form if it is in hyena form.",
+      "description_variables": [],
+      "source_page": "p.62",
+      "owners": [
+        "Ghul"
+      ],
+      "source_file": "dm_abilities_race",
+      "source_line": 24,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Ghul ~ Cursed Claws",
+      "name": "Cursed Claws",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A ghul's wickedly curved claws are as hard as steel and count as both cold iron and magic for the purpose of bypassing damage reduction.",
+      "description_variables": [],
+      "source_page": "p.62",
+      "owners": [
+        "Ghul"
+      ],
+      "source_file": "dm_abilities_race",
+      "source_line": 25,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Ghul ~ Genie-Kin",
+      "name": "Genie-Kin",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "For all effects related to race, a ghul is considered a genie even though it is no longer an outsider.",
+      "description_variables": [],
+      "source_page": "p.63",
+      "owners": [
+        "Ghul"
+      ],
+      "source_file": "dm_abilities_race",
+      "source_line": 26,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Ghul ~ Rend",
+      "name": "Rend",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A ghul that hits with both claw attacks latches onto the opponent's body and tears the flesh. This automatically deals an extra 2d6+6 points of damage.",
+      "description_variables": [],
+      "source_page": "p.63",
+      "owners": [
+        "Ghul"
+      ],
+      "source_file": "dm_abilities_race",
+      "source_line": 27,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Ghul ~ Skills",
+      "name": "Skills",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A ghul has a +4 racial bonus to Listen, Search, and Spot checks and a +8 racial bonus to Survival checks when following tracks. They have a +8 racial bonus to Climb checks and can always choose to take 10 while climbing, even if rushed or threatened.",
+      "description_variables": [],
+      "source_page": "p.63",
+      "owners": [
+        "Ghul"
+      ],
+      "source_file": "dm_abilities_race",
+      "source_line": 28,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Ghul ~ Bleed",
+      "name": "Bleed",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Any living creature damaged by a ghul's claws continues to bleed, losing 1 hit point per round thereafter. Multiple wounds do not result in cumulative bleeding loss. A critical hit does not multiply this bleed damage. Creatures immune to critical hits are immune to the bleed damage. The bleeding can be stopped by a DC 10 Heal check.",
+      "description_variables": [],
+      "source_page": "p.62",
+      "owners": [
+        "Ghul"
+      ],
+      "source_file": "dm_abilities_race",
+      "source_line": 29,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Greater Ghul ~ DR",
+      "name": "Damage Reduction",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [],
+      "description": null,
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "dm_abilities_race",
+      "source_line": 36,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Greater Ghul ~ Bonus Feats",
+      "name": "Bonus Feats",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [],
+      "description": null,
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "dm_abilities_race",
+      "source_line": 37,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Greater Ghul ~ Greater Invisibility",
+      "name": "Greater Invisibility",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [],
+      "description": null,
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "dm_abilities_race",
+      "source_line": 38,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Greater Ghul ~ Create Spawn",
+      "name": "Create Spawn",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Any humanoid slain by a great ghul becomes a ghoul on the next moonrise. Likewise, a slain janni becomes a ghul and a slain genie becomes a great ghul. Blessing or destroying the body (such as with acid or fire) prevents this reanimation.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "dm_abilities_race",
+      "source_line": 39,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Greater Ghul ~ Change Shape",
+      "name": "Change Shape",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Allowing any humanoid forms in addition to a ghul's natural form is that of a donkey-hoofed undead janni. It always has the same appearance and traits in this form. It can also assume the form of a hyena. A ghul remains in one form until it chooses to assume the other one. A change in form cannot be dispelled, nor does a ghul revert to its natural form when killed. A ghul does not detect as undead while in its hyena form. A true seeing spell, however, reveals its undead form if it is in hyena form.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "dm_abilities_race",
+      "source_line": 40,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Greater Ghul ~ Heat",
+      "name": "Heat",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [
+        "GenieSelection"
+      ],
+      "description": "As a free action, a great ghul can raise its body temperature to that of molten iron or lower it to that of cold, undead flesh. A great ghul's red-hot body deals 1d6 points of extra fire damage whenever it hits in melee, or in each round it maintains a hold when grappling. Only a great ghul that was once an efreeti can have this ability.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "dm_abilities_race",
+      "source_line": 44,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Greater Ghul ~ Metalmorph",
+      "name": "Metalmorph",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [
+        "GenieSelection"
+      ],
+      "description": "As a standard action, a great ghul may warp and deform any one metal object within 20 feet. This functions like warp wood, but affects only metal objects that fail a DC 18 Fortitude save (attended objects use their wielder's saves). Armor or shields lose half their bonus to AC (enhancement bonuses are unaffected), and weapons are rendered useless except as improvised clubs. The transformation lasts 1 minute, after which the affected metal reverts to its normal state. The save DC is Charisma-based. Only a great ghul that was once a shaitain can have this ability.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "dm_abilities_race",
+      "source_line": 45,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Greater Ghul ~ Water's Fury",
+      "name": "Water's Fury",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [
+        "GenieSelection"
+      ],
+      "description": "As a standard action, a great ghul may fire a jet of water in a 60-foot line. The water deals 1d6 hit points of damage and blinds anyone it hits for 1d6 rounds. A successful Reflex save (DC 18) means a creature takes half damage and is not blinded. The save DC is Charisma-based. Only a great ghul that was once a marid can have this ability.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "dm_abilities_race",
+      "source_line": 46,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Greater Ghul ~ Whirlwind",
+      "name": "Whirlwind",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [
+        "GenieSelection"
+      ],
+      "description": "As a standard action a great ghul can transform itself into a whirlwind of air, bone shards, and pieces of gristle, with its head floating about. A great ghul's movement while in whirlwind form does not provoke attacks of opportunity, even if the great ghul enters the space another creature occupies. Any creature sharing a space with the whirlwind or attacking it with natural weapons takes 1d6 hit points of damage. Any living creature that begins its turn in the whirlwind's space must succeed on a DC 18 Fortitude save or be nauseated for 1 round. The save DC is Charisma-based. Returning to its normal form is a standard action. Only a great ghul that was once a djinni can have this ability.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "dm_abilities_race",
+      "source_line": 47,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

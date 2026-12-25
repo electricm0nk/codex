@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:18:40Z",
+  "data": {
+    "key": "Trait ~ Agent of the Sultana",
+    "name": "Agent of the Sultana",
+    "description": "You gain a +2 bonus on Disable Device checks to disarm any traps that you know deal fire damage, and you gain a +2 bonus to confirm critical hits against creatures with the fire subtype.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Agent of the Sultana"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Agent of the Sultana]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "Plane of Earth"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 bonus on Disable Device checks to disarm any traps that you know deal fire damage, and you gain a +2 bonus to confirm critical hits against creatures with the fire subtype."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_abilities.lst",
+    "sha256": "6ad37392d1b7ff2381242fddd8e82110e89eac5464e90e99e49ed84d77a0c3e9",
+    "line": 18,
+    "record_key": "Trait ~ Agent of the Sultana"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dread Vanguard ~ Dark Emissary",
     "name": "Dark Emissary",
-    "class": "Dread Vanguard",
+    "class": "Antipaladin",
     "description": "A dread vanguard is a true messenger of the forces of darkness he serves. He dread vanguard can use his touch of corruption ability to mark a location with the stain of evil. This location can be any point in space, but the ability works best if placed on an altar, shrine, or other site important to a community. The location is affected as if by a desecrate spell and possibly other horrific effects.",
     "raw_tokens": [
       {

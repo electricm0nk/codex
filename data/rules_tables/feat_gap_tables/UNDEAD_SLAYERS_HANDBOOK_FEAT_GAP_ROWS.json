@@ -1,0 +1,55 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/UNDEAD_SLAYERS_HANDBOOK_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Align Equipment",
+      "category": "General",
+      "name": "Align Equipment",
+      "description": "You gain the ability to bless equipment with abilities that make them more effective against outsiders. You can imbue weapons, shields, and suits of armor with special abilities. See page 7 for a chart of powers and costs."
+    },
+    {
+      "key": "Bless Equipment",
+      "category": "General",
+      "name": "Bless Equipment",
+      "description": "You can bless armor and weapons with a touch to imbue them with magical properties. As a standard action, you may expend uses of your channel energy ability to touch a single weapon, suit of armor, or shield and temporarily grant it one weapon, armor, or shield special ability. See page 7 for a chart of powers and costs."
+    },
+    {
+      "key": "Greater Bless Equipment",
+      "category": "General",
+      "name": "Greater Bless Equipment",
+      "description": "Your blessings are longer lasting, and you can bless more than one item at a time. The duration of your equipment blessings doubles. In addition, as a standard action you may bless up to two pieces of equipment within range with a single blessing, expending uses of channeled energy as if you had only blessed one item."
+    },
+    {
+      "key": "Holy Water Assault",
+      "category": "Combat",
+      "name": "Holy Water Assault",
+      "description": "You have found new and effective uses for holy water in combating the undead. In addition to holy water's normal uses, you can use holy water to create a variety of other effects. To use holy water in a particular way, you must meet the additional requirements of that effect, such as a particular feat, ranks in a specific skill, or the ability to cast a certain spell (specified after the effect's name). Unless otherwise specified, using any of these abilities consumes one vial of holy water."
+    },
+    {
+      "key": "Improved Bless Equipment",
+      "category": "General",
+      "name": "Improved Bless Equipment",
+      "description": "You can channel even more energy into weapons and armor to grant them several divine powers at once. The number of uses of channeled energy you must expend to bless a piece of equipment using Bless Equipment and Align Equipment decreases by one (to a minimum of one use of channel energy per blessing). You can also bless a piece of equipment with up to two blessings at a time. Each blessing provides a different special ability drawn from the Bless Equipment list (and the Align Equipment list if you possess that feat). You must still have a high enough caster level to bless a piece of equipment with each of the selected blessings."
+    },
+    {
+      "key": "Lingering Smite",
+      "category": "General",
+      "name": "Lingering Smite",
+      "description": "You can channel your divine energy through a melee weapon to cause lingering damage to undead creatures. When you use Channel Smite, you can damage your target slowly over a longer duration, rather than inflicting the normal effects of Channel Smite. Instead of the normal effects of successfully hitting with Channel Smite, you may choose the following effect. Starting on your target's next turn, it takes 1d8 points of damage each round at the beginning of its turn. This effect lasts for a number of rounds equal to the number of damage dice you use to roll your channel energy ability. Your target can attempt a Will save each round, as if energy, to negate the damage dealt to it by this feat on that round. If your initial attack misses, the use of channel energy is still expended with no effect. Multiple uses of Lingering Smite (including those from multiple sources) do not stack, and instead reset the duration of the effect."
+    },
+    {
+      "key": "Weapon Versatility",
+      "category": "Combat",
+      "name": "Weapon Versatility",
+      "description": "You can use your favored weapons in unconventional ways. When wielding a weapon with which you have Weapon Focus, you can shift your grip as a swift action so that your weapon deals bludgeoning, piercing, or slashing damage instead of the damage type normally dealt by that weapon. You may switch back to the weapon's normal damage type or another damage type as a swift action. If your base attack bonus is +S or higher, using this feat is a free action instead."
+    }
+  ]
+}

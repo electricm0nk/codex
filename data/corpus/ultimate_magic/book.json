@@ -215,10 +215,37 @@
         "module": "ultimate_magic"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 11
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 3,
         "file": "um_abilities_class.lst"
+      }
+    ],
+    "companion_screen_label": [
+      {
+        "at": 12,
+        "code": "UM",
+        "label": "Ultimate Magic"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 12,
+        "code": "UM",
+        "comment": [
+          "        // None of these four codes",
+          "        // is invented here: `equipment_catalog` already declares",
+          "        // `const BOOK_UM: &str = \"UM\"`, `race_catalog` and `spell_catalog`",
+          "        // already declare `BOOK_ARG`/`BOOK_APG`, and `monster_catalog` already",
+          "        // declares `const BOOK_BOTD1: &str = \"BOTD1\"` for this book's monsters.",
+          "        // Every row here makes the companion catalog agree with a catalog the",
+          "        // player already reads rather than adding a second spelling."
+        ]
       }
     ],
     "equipment_gap_chain": [
@@ -282,6 +309,26 @@
     "feat_gap_static": [
       {
         "at": 5,
+        "shape": 1
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 15,
+        "monster_name": "Ultimate Magic"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 15,
+        "code": "UM",
+        "label": "Ultimate Magic"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 15,
+        "const": "BOOK_UM",
         "shape": 1
       }
     ],

@@ -183,6 +183,19 @@
         "file": "ha_abilities_class.lst"
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 3,
+        "code": "HA",
+        "label": "Horror Adventures"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 3,
+        "code": "HA"
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 8,
@@ -239,6 +252,29 @@
     "feat_gap_static": [
       {
         "at": 8,
+        "shape": 1
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 12,
+        "monster_name": "Horror Adventures"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 12,
+        "code": "HA",
+        "comment": [
+          "  // Ten held books `monster_catalog.rs` served with no label here (they reached the reader as their code)."
+        ],
+        "label": "Horror Adventures"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 12,
+        "const": "BOOK_HA",
         "shape": 1
       }
     ],

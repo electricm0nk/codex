@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:10:42Z",
+  "data": {
+    "key": "Trait ~ Vigilant Spycatcher",
+    "name": "Vigilant Spycatcher",
+    "description": "If you roll less than 10 on Perception checks to see through disguises, determine your result as if you had rolled 10.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Vigilant Spycatcher"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.SocialTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.SocialTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Vigilant Spycatcher]"
+      },
+      {
+        "key": "DESC",
+        "value": "If you roll less than 10 on Perception checks to see through disguises, determine your result as if you had rolled 10."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities.lst",
+    "sha256": "ee576ae8538f6486b8b6a4aaf0d2c514351eedf5a25331fd374a856bdbda6084",
+    "line": 24,
+    "record_key": "Trait ~ Vigilant Spycatcher"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

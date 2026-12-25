@@ -1,0 +1,71 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:53Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_ironfang_invasion_players_guide_ii_abilities_lst_13)",
+    "name": "Codex-Named Unit (trait_ironfang_invasion_players_guide_ii_abilities_lst_13)",
+    "description": "In forest or plains terrain, you may reduce a single target's effective level of concealment against you (from total concealment to concealment to not concealed) by studying your natural surroundings as a",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "In forest or plains terrain, you may reduce a single target's effective level of concealment against you (from total concealment to concealment to not concealed) by studying your natural surroundings as a"
+      },
+      {
+        "key": "DESC",
+        "value": "move action. |PREVARLT:TL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "swift action. |PREVARGTEQ:TL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "This reduced concealment ends immediately once the target moves from its current location."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/players_guide/ii_abilities.lst",
+    "sha256": "861fc248199824011a6d1f71c44a2999e9f83b6f912b053c1909e6c26abaafa1",
+    "line": 13,
+    "record_key": "Codex-Named Unit (trait_ironfang_invasion_players_guide_ii_abilities_lst_13)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "ironfang_invasion_players_guide:ii_abilities.lst:13"
+  }
+}

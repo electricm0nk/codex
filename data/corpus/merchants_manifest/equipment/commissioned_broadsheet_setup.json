@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 50.0,
+    "description": "It takes 2 to 4 weeks for printers reproducing large images or those who have only engraved-plate printing presses to prepare the plate for a commissioned broadsheet. Printers with movable-type printing presses can prepare a text-only broadsheet in as little as 4 hours.",
+    "key": "Commissioned Broadsheet (Setup)",
+    "name": "Commissioned Broadsheet (Setup)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Service"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "DESC",
+        "value": "It takes 2 to 4 weeks for printers reproducing large images or those who have only engraved-plate printing presses to prepare the plate for a commissioned broadsheet. Printers with movable-type printing presses can prepare a text-only broadsheet in as little as 4 hours. "
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 14,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_general.lst",
+    "record_key": "Commissioned Broadsheet (Setup)",
+    "sha256": "f3e90d75e53dc1b5667b24071dddef0bf0ff3b2f6504ddbcdd17900a8f3448aa"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

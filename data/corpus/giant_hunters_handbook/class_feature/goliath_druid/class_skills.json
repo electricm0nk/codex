@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Goliath Druid ~ Class Skills",
+    "name": "Class Skills",
+    "class": "Druid",
+    "description": "A goliath druid gains Bluff, Diplomacy, and Knowledge (local) as class skills, but does not gain Craft, Profession, and Ride as class skills.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Goliath Druid ~ Class Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goliath Druid Class Feature.Druid Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A goliath druid gains Bluff, Diplomacy, and Knowledge (local) as class skills, but does not gain Craft, Profession, and Ride as class skills."
+      },
+      {
+        "key": "CSKILL",
+        "value": "Bluff|Climb|Diplomacy|Fly|Handle Animal|Heal|Knowledge (geography)|Knowledge (local)|Knowledge (nature)|Perception|Spellcraft|Survival|Swim"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_abilities_class.lst",
+    "sha256": "c56ba23ca80b782d52b1e7dd4e5572662bbbbce990a4dc8ab19c97edcf7e3c68",
+    "line": 14,
+    "record_key": "Goliath Druid ~ Class Skills"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

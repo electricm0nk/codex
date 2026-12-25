@@ -36,9 +36,9 @@
     "line": 173,
     "record_key": "Celestial Boon ~ Lymnieris ~ Rite of Passage"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

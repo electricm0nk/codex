@@ -1,0 +1,332 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "chronicle_of_the_righteous/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "chronicle_of_the_righteous",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Cervinal ~ Gallop",
+      "name": "Gallop",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "When a cervinal uses a full-round action to run, it may move up to six times its speed.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Agathion (Cervinal)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 14,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Cervinal ~ Detect Scrying",
+      "name": "Detect Scrying",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [],
+      "description": "A cervinal has the constant spell-like ability detect scrying, as the spell.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Agathion (Cervinal)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 15,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Cervinal ~ Powerful Charge",
+      "name": "Powerful Charge",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A cervinal can make a special charge combat maneuver, dealing 2d8+%1 gore damage and possibly staggering his opponent.",
+      "description_variables": [
+        "STR+STR/2"
+      ],
+      "source_page": null,
+      "owners": [
+        "Agathion (Cervinal)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 16,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Cervinal ~ Stagger",
+      "name": "Stagger",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Any creature that takes damage from a cervinal's powerful charge attack must succeed at a DC %1 Fortitude save or be staggered for 1 round.",
+      "description_variables": [
+        "20+CON"
+      ],
+      "source_page": null,
+      "owners": [
+        "Agathion (Cervinal)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 17,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Cervinal ~ Undersized Weapons",
+      "name": "Undersized Weapons",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Although a cervinal is Large, its upper torso is the same size as that of a Medium humanoid. As a result, they wield weapons as if they were one size category smaller than their actual size (Medium for most cervinal).",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Agathion (Cervinal)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 18,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Balisse ~ Brand of the Impenitent",
+      "name": "Brand of the Impenitent",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Three times per day, a balisse angel can brand a judged individual within 30 feet. The target must succeed at a DC %1 Will save or be branded with a painless, glowing icon on its chest-usually the holy symbol of the deity or empyreal lord the balisse angel serves. This brand lasts for %2 days. Anyone who attacks the branded target gains a +2 sacred bonus on weapon attack and damage rolls and a +2 sacred bonus on caster level checks to overcome the target's spell resistance.",
+      "description_variables": [
+        "15+CHA",
+        "TL"
+      ],
+      "source_page": null,
+      "owners": [
+        "Angel (Balisse)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 21,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Choral Angel ~ Countersong",
+      "name": "Countersong",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "A choral angel can attempt a Perform (sing) check to counter magic effects that depend on sound. This ability functions as the bard ability of the same name.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Angel (Choral)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 24,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Choral Angel ~ Harmonize",
+      "name": "Harmonize",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [],
+      "description": "When choral angels work together, they can use their complementary voices to create mystical harmonies. Two or more choral angels within 60 feet of one another can use calm emotions or heroism as a spell-like ability, four or more choral angels can use shout, and six or more choral angels can use greater heroism or holy word. Only the choral angel who actually uses the spell-like ability in question must take a standard action to achieve this effect-the other choral angels need only take swift actions during the same round.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Angel (Choral)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 25,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Choral Angel ~ Piercing Hymn",
+      "name": "Piercing Hymn",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "As a standard action, a choral angel can launch a concentrated blast of sonic energy from its mouth. This attack has a range of 90 feet with no range increment. Any creature struck by a choral angel's piercing hymn must succeed at a DC %1 Fortitude save or be deafened for 1d4 minutes.",
+      "description_variables": [
+        "14+CHA"
+      ],
+      "source_page": null,
+      "owners": [
+        "Angel (Choral)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 26,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Spyglass Archon ~ Hone Senses",
+      "name": "Hone Senses",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Three times per day, a spyglass archon can concentrate its attention as a swift action. For %1 rounds, the range of the spyglass archon's darkvision is doubled, it gains a +6 bonus on Perception checks, and it gains blindsense out to a range of 15 feet.",
+      "description_variables": [
+        "TL"
+      ],
+      "source_page": null,
+      "owners": [
+        "Archon (Spyglass)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 29,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Veranallia ~ Autumnal Embrace",
+      "name": "Autumnal Embrace",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "At will, a veranallia can strike any creature within 30 feet barren or sterile. The target must succeed at a DC %1 Fortitude save or lose any ability it had to reproduce or bear children. This effect can only be removed by a heal, limited wish, miracle, or wish spell. Creatures that magically reproduce are not affected by this ability.",
+      "description_variables": [
+        "22+CHA"
+      ],
+      "source_page": null,
+      "owners": [
+        "Azata (Veranallia)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 32,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Veranallia ~ Detect Animals or Plants",
+      "name": "Detect Animals or Plants",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [],
+      "description": "A veranallia has the constant spell-like ability detect animals or plants, as the spell.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Azata (Veranallia)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 33,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Veranallia ~ Rebirth",
+      "name": "Rebirth",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Once per day, a veranallia can reincarnate a creature she deems worthy of the honor. The creature's original body decays and sinks into the ground, affecting the surrounding area in a 1/2-mile radius as though with plant growth (enrichment). Over the course of ld4 days, a white, flowery cocoon emerges from the affected ground and splits open, revealing the newly reincarnated creature inside. Creatures reincarnated by a veranallia always return to life as aasimars. This ability otherwise functions as the reincarnate spell.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Azata (Veranallia)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 34,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Veranallia ~ Speak with Plants",
+      "name": "Speak with Plants",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [],
+      "description": "A veranallia has the constant spell-like ability speak with plants, as the spell.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Azata (Veranallia)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 35,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Veranallia ~ Transport Via Plants",
+      "name": "Transport Via Plants",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [],
+      "description": "A veranallia has the constant spell-like ability transport via plants, as the spell.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Azata (Veranallia)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 36,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Veranallia ~ Undersized Weapons",
+      "name": "Undersized Weapons",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Although a veranallia is Large, its upper torso is the same size as that of a Medium humanoid. As a result, they wield weapons as if they were one size category smaller than their actual size (Medium for most veranallia).",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Azata (Veranallia)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 37,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Veranallia ~ Winter Sickle",
+      "name": "Winter Sickle",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "At will as a free action, a veranallia can create a jagged blade from her hoarfrost-covered vines that acts as a +3 icy burst sickle. One round after it leaves the veranallia's grasp, the weapon melts into a small puddle of water.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Azata (Veranallia)"
+      ],
+      "source_file": "cotr_abilities_race",
+      "source_line": 38,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:04Z",
+  "data": {
+    "key": "Devotion Reward ~ Bonus Feat",
+    "name": "8-9 Devotion Points (Bonus Feat)",
+    "description": "Each PC gains a bonus feat of his choice (the PC must qualify as normal for the feat's prerequisites).",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Devotion Reward 3"
+      },
+      {
+        "key": "KEY",
+        "value": "Devotion Reward ~ Bonus Feat"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Devotion"
+      },
+      {
+        "key": "TYPE",
+        "value": "Devotion Reward"
+      },
+      {
+        "key": "DESC",
+        "value": "Each PC gains a bonus feat of his choice (the PC must qualify as normal for the feat's prerequisites)."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|FEAT|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/ap73/ap73_abilities.lst",
+    "sha256": "4ad85e6bb862d65bccb330b9f604f18c9cec97941b41c4f584e7c804c67b645a",
+    "line": 7,
+    "record_key": "Devotion Reward ~ Bonus Feat"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

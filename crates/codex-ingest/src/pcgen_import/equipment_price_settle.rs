@@ -141,6 +141,18 @@ impl Oracle {
 
     /// The distinct `WT`s the `<identity>.MOD` rows of the equipment files in `held_dirs` state.
     pub fn mod_weights(&mut self, identities: &[&str], held_dirs: &BTreeSet<String>) -> Vec<f64> {
+        let mut out: Vec<f64> = Vec::new();
+        for tokens in self.mod_rows(identities, held_dirs) {
+            let wt = tokens.into_iter().find(|(k, _)| k == "WT").and_then(|(_, v)| v.trim().parse::<f64>().ok());
+            if let Some(wt) = wt.filter(|wt| !out.contains(wt)) {
+                out.push(wt);
+            }
+        }
+        out
+    }
+
+    /// The tokens of every `<identity>.MOD` row of the equipment files in `held_dirs`, files sorted.
+    pub fn mod_rows(&mut self, identities: &[&str], held_dirs: &BTreeSet<String>) -> Vec<Tokens> {
         let targets: Vec<String> = identities.iter().map(|id| format!("{id}.MOD")).collect();
         let files: Vec<String> = self
             .files
@@ -148,17 +160,13 @@ impl Oracle {
             .filter(|f| Path::new(f).parent().is_some_and(|d| held_dirs.contains(d.to_string_lossy().as_ref())))
             .cloned()
             .collect();
-        let mut out: Vec<f64> = Vec::new();
+        let mut out = Vec::new();
         for file in files {
             let Some(lines) = self.lines(&file) else { continue };
             for line in lines {
                 let first = line.split('\t').next().unwrap_or("").trim();
-                if !targets.iter().any(|t| t == first) {
-                    continue;
-                }
-                let wt = line_tokens(line).into_iter().find(|(k, _)| k == "WT").and_then(|(_, v)| v.trim().parse::<f64>().ok());
-                if let Some(wt) = wt.filter(|wt| !out.contains(wt)) {
-                    out.push(wt);
+                if targets.iter().any(|t| t == first) {
+                    out.push(line_tokens(line));
                 }
             }
         }
@@ -318,9 +326,21 @@ impl PriceContext {
             },
             None => None,
         };
+        // A held book's `.MOD` rows add their `EQMOD`s to the row, as PCGen loads it.
+        let mut own = line_tokens(&row);
+        let copied = first.split_once(".COPY=").map(|(_, c)| c.trim().to_string());
+        let named = own.iter().find(|(k, _)| k == "KEY").map(|(_, v)| v.clone());
+        let identities: Vec<&str> = [copied.as_deref(), named.as_deref(), Some(first.as_str())].into_iter().flatten().collect();
+        let added: Vec<(String, String)> =
+            oracle.mod_rows(&identities, &self.held_dirs).into_iter().flatten().filter(|(k, _)| k == "EQMOD").collect();
+        if !added.is_empty() && !own.iter().any(|(k, _)| k == "EQMOD") {
+            // The row's own `EQMOD`s replace its base's; keep the base's before the added ones.
+            own.extend(base_tokens.iter().flatten().filter(|(k, _)| k == "EQMOD").cloned());
+        }
+        own.extend(added);
         let lookup = |k: &str| self.eqmods_by_book.get(&(book.to_string(), k.to_string())).or_else(|| self.eqmods.get(k)).cloned();
         let spell = |name: &str| self.spell_costs.get(name).copied().unwrap_or(0.0);
-        match equipment_price_gp(&line_tokens(&row), base_tokens.as_deref(), &lookup, &spell) {
+        match equipment_price_gp(&own, base_tokens.as_deref(), &lookup, &spell) {
             Ok(price) => ConverterPrice::Priced(price),
             Err(Unpriced::ItemCostFormula(_)) => ConverterPrice::Unpriced("item_cost_formula"),
             Err(Unpriced::EqmodMissing(_)) => ConverterPrice::Unpriced("eqmod_missing"),
@@ -355,6 +375,33 @@ mod tests {
         assert_eq!(ctx.converter_price(&mut oracle, "b", None, Some(3)), ConverterPrice::NoLstCitation);
         assert_eq!(ctx.converter_price(&mut oracle, "b", Some("pathfinder/x_equip.lst"), None), ConverterPrice::NoLstCitation);
         assert_eq!(ctx.converter_price(&mut oracle, "b", Some("pathfinder/x_equip.lst"), Some(3)), ConverterPrice::CitationMiss);
+    }
+
+    /// A held book's `<identity>.MOD` row adds its `EQMOD`s to the cited row, as PCGen loads it
+    /// (ironfang_invasion ap116: `Club (Base).COPY=Korrigan Club` states the wood, its `.MOD` row the
+    /// enhancement cost); a book Codex does not hold adds nothing.
+    #[test]
+    fn a_held_books_mod_row_adds_its_eqmods_to_the_price() {
+        let root = std::env::temp_dir().join(format!("mod-eqmod-oracle-{}", std::process::id()));
+        let write = |rel: &str, text: &str| {
+            let path = root.join(rel);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(path, text).unwrap();
+        };
+        write(
+            "pathfinder/held/held_equip.lst",
+            "Club (Base)\tTYPE:Weapon\tCOST:0\nClub (Base).COPY=Korr\tEQMOD:Material ~ Wood\nKorr.MOD\tEQMOD:Special Ability ~ Enhancement Cost|5100\n",
+        );
+        write("pathfinder/unheld/unheld_equip.lst", "Korr.MOD\tEQMOD:Special Ability ~ Enhancement Cost|99\n");
+        let equipment = [
+            record("held", "pathfinder/held/held_equip.lst", serde_json::json!({ "key": "Korr" })),
+            record("held", "pathfinder/held/held_equip.lst", serde_json::json!({ "key": "Material ~ Wood", "category": "equipmods", "raw_tokens": [{ "key": "COST", "value": "0" }] })),
+            record("held", "pathfinder/held/held_equip.lst", serde_json::json!({ "key": "Special Ability ~ Enhancement Cost", "category": "equipmods", "raw_tokens": [{ "key": "COST", "value": "%CHOICE" }] })),
+        ];
+        let ctx = PriceContext::new(&equipment, &[]);
+        let mut oracle = Oracle::new(root.clone());
+        assert_eq!(ctx.converter_price(&mut oracle, "held", Some("pathfinder/held/held_equip.lst"), Some(2)), ConverterPrice::Priced(5100.0));
+        std::fs::remove_dir_all(&root).ok();
     }
 
     fn record(book: &str, path: &str, data: Value) -> Record {

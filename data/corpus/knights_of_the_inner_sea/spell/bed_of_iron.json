@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Bed of Iron",
+    "school": "Necromancy",
+    "level": 1,
+    "description": "Sleep comfortable in medium or heavy armor"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_spells.lst",
+    "sha256": "8d626bd9e0ca87abffc0279f9794d0fc9108c62c994e2fb569736f23b24eb66f",
+    "line": 10,
+    "record_key": "Bed of Iron"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

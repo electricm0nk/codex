@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Nameless Shadow ~ Seamless Guise",
+    "name": "Seamless Guise",
+    "class": "Rogue",
+    "description": "A nameless shadow knows how to behave in a way that appears perfectly proper and normal for his current identity. Should anyone suspect him of being anything other than what he appears to be while either in his social or nameless shadow identity, he can attempt a Disguise check with a +%1 circumstance bonus to appear as his current identity, and not as his other identity.|SeamlessGuiseBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nameless Shadow ~ Seamless Guise"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rogue Class Features.NamelessShadowClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SeamlessGuiseBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A nameless shadow knows how to behave in a way that appears perfectly proper and normal for his current identity. Should anyone suspect him of being anything other than what he appears to be while either in his social or nameless shadow identity, he can attempt a Disguise check with a +%1 circumstance bonus to appear as his current identity, and not as his other identity.|SeamlessGuiseBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SeamlessGuiseBonus|20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+    "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+    "line": 45,
+    "record_key": "Nameless Shadow ~ Seamless Guise"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

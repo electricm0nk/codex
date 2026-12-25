@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:44:53Z",
+  "data": {
+    "key": "Default",
+    "name": "Default",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Region of Origin|1|TYPE=Background"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities.lst",
+    "sha256": "c6d8aff27c34f63b8b00b90e1314de175557fc2f7775d86e664d54fc07e2749d",
+    "line": 7,
+    "record_key": "Default"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

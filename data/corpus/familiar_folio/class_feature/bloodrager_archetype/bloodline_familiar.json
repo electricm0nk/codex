@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Bloodrager Archetype ~ Bloodline Familiar",
+    "name": "Bloodline Familiar",
+    "class": "Bloodrager Archetype",
+    "description": "Those with an inherent connection to magic often attract creatures who feel a similar instinctive pull toward magical forces.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodrager Archetype ~ Bloodline Familiar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.BloodragerArchetype"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Archetype ~ Bloodline Familiar"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Bloodrager=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Bloodrager Archetype ~ Bloodline Familiar],[!PREFACT:1,ABILITIES,Bloodrager_Archetype_BloodlinePower1=True,Bloodrager_Archetype_Spells=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Those with an inherent connection to magic often attract creatures who feel a similar instinctive pull toward magical forces."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Familiar ~ Bloodrager Familiar|PRECLASS:1,Bloodrager=1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_Archetype_BloodlinePower1|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_Archetype_Spells|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_CF_BloodlinePower1|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 33,
+    "record_key": "Bloodrager Archetype ~ Bloodline Familiar"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

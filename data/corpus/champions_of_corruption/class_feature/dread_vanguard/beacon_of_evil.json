@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dread Vanguard ~ Beacon of Evil",
     "name": "Beacon of Evil",
-    "class": "Dread Vanguard",
+    "class": "Antipaladin",
     "description": "A dread vanguard unleashes the powers of his vile masters to strengthen both himself and his allies. He can use his touch of corruption ability to manifest the darkness in his soul as an area of flickering shadows with a 30-foot radius centered on him. This area provides bonuses to the dread vanguard and his allies based on his level. This ability replaces the dread vanguard's ability to cast spells",
     "raw_tokens": [
       {

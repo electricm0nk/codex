@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Genie Binder ~ Binding Pool",
+    "name": "Binding Pool",
+    "class": "Genie Binder",
+    "description": "Using a combination of blackmail, contracts, magical finesse, and negotiation, a genie binder can command genies and channel their magic. A genie binder has a binding pool equal to twice her genie binder class level, and the pool recharges each day, typically after she gets a restful night's sleep. As a free action before attempting a Charisma check or Charisma-based skill check to interact with a genie, the genie binder can expend 1 point from her binding pool to add 1d6 to the result.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Genie Binder ~ Binding Pool"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Genie Binder Class Features.ClassFeatures.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GenieBinderPool|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Using a combination of blackmail, contracts, magical finesse, and negotiation, a genie binder can command genies and channel their magic. A genie binder has a binding pool equal to twice her genie binder class level, and the pool recharges each day, typically after she gets a restful night's sleep. As a free action before attempting a Charisma check or Charisma-based skill check to interact with a genie, the genie binder can expend 1 point from her binding pool to add 1d6 to the result."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GenieBinderPool|GenieBinderLVL*2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Binder Pool"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|GenieBinderPool"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/support/emh_abilities_class_pu.lst",
+    "sha256": "f5409c0a69e663532c605c71a6a48177d2a1b8698ff613d78ccf7bb52be85cf1",
+    "line": 10,
+    "record_key": "Genie Binder ~ Binding Pool"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

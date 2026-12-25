@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:44Z",
+  "data": {
+    "key": "Trait ~ Blood of Pharaohs",
+    "name": "Blood of Pharaohs",
+    "description": "You gain a +1 trait bonus on Will saves. You also gain a +1 trait bonus on Knowledge (nobility) checks and that skill is always a class skill for you. In addition, you may choose Ancient Osiriani as one of your bonus languages.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Blood of Pharaohs"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Blood of Pharaohs],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 trait bonus on Will saves. You also gain a +1 trait bonus on Knowledge (nobility) checks and that skill is always a class skill for you. In addition, you may choose Ancient Osiriani as one of your bonus languages."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Blood of Pharaohs Language"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Will|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (nobility)|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (nobility)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities.lst",
+    "sha256": "50cbba18dffb66d208142aece1ad42ac23cee1670e1f7b3f64fcf803792cdfbf",
+    "line": 46,
+    "record_key": "Trait ~ Blood of Pharaohs"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

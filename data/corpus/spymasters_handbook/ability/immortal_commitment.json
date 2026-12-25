@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:49:16Z",
+  "data": {
+    "key": "Agathiel ~ Immortal Commitment",
+    "name": "Immortal Commitment",
+    "description": "Becoming an agathiel commits a portion of the vigilante's soul to Nirvana, and in turn invests him with a portion of the plane's power. An agathiel's social and vigilante identity alignments must both be within one step of neutral good. If either of the agathiel's alignments moves outside this range (because of his own actions or magical manipulation), he gains 1 permanent negative level and loses the ability to assume his vigilante identity until both of his alignments are within one step of neutral good. This negative level cannot be overcome in any way (including by restoration spells) until the agathiel's alignment reverts.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Agathiel ~ Immortal Commitment"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vigilante Class Features.AgathielClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Becoming an agathiel commits a portion of the vigilante's soul to Nirvana, and in turn invests him with a portion of the plane's power. An agathiel's social and vigilante identity alignments must both be within one step of neutral good. If either of the agathiel's alignments moves outside this range (because of his own actions or magical manipulation), he gains 1 permanent negative level and loses the ability to assume his vigilante identity until both of his alignments are within one step of neutral good. This negative level cannot be overcome in any way (including by restoration spells) until the agathiel's alignment reverts."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/smh_abilities.lst",
+    "sha256": "1ece96e9956121eed5f3d2437716760b3f5a164c4c2e65aa448983fba69fa6b1",
+    "line": 80,
+    "record_key": "Agathiel ~ Immortal Commitment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

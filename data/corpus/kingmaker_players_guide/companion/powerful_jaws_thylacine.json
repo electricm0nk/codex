@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:08Z",
+  "data": {
+    "corpus_key": "Powerful Jaws ~ Thylacine",
+    "delivery": "Extraordinary",
+    "description": "A thylacine's muscular jaws threaten a critical hit on a natural roll of 19 or 20.",
+    "description_variables": [],
+    "description_variants": [],
+    "facet": "SpecialAttack",
+    "key": "kingmaker_players_guide:companion:powerful_jaws_thylacine",
+    "name": "Powerful Jaws",
+    "owners": [
+      "kingmaker_players_guide:companion:companion_thylacine"
+    ],
+    "record_type": "ability",
+    "source_page": null,
+    "stat_adjustments": [],
+    "type_segments": [
+      "SpecialAttack",
+      "Extraordinary"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/kingmaker/players_guide/kmpg_abilities_companion.lst",
+    "sha256": "88e05c52bb2064eaf5230d570f0f37df9d42b26bd26b736a7b98e2e3c924735f",
+    "line": 12,
+    "record_key": "Powerful Jaws ~ Thylacine"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

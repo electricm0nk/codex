@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
+    "key": "Planned Spontaneity",
+    "category": "General",
+    "name": "Planned Spontaneity",
+    "description": "You have a measure of flexibility when preparing spells. Once per day when you prepare spells, you can designate one spell slot from each of up to three different spell levels that are lower than the highest-level spell that you can cast. In each designated slot you can memorize two different spells of the respective level. You can cast either spell as normal, but when you do, the spell consumes both of the spells prepared in that spell slot.",
+    "prerequisites": [
+      "PRESKILL:1,Knowledge (Arcana)=9",
+      "PRESPELLCAST:MEMORIZE=Y",
+      "PRESPELLTYPE:1,ANY=4"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_feats.lst",
+    "sha256": "d1967feba9f342f7660a42d14347c50b4e6edeb0e89b6f67b0b8528b27ab9de6",
+    "line": 18,
+    "record_key": "Planned Spontaneity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

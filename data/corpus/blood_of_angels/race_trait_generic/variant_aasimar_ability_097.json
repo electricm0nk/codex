@@ -52,9 +52,9 @@
     "line": 234,
     "record_key": "Variant Aasimar Ability 097"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

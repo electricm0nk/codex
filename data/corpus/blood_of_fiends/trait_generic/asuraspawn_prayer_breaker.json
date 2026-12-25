@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:17:54Z",
+  "data": {
+    "key": "AsuraSpawn ~ Prayer Breaker",
+    "name": "Prayer Breaker",
+    "description": "You have an instinctive flair for causing such pain to the faithful that they temporarily lose their connection with their god. If a divine spellcaster makes a concentration check to avoid losing a spell because of an injury you caused, increase the DC of that check by +2.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AsuraSpawn ~ Prayer Breaker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Tiefling Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,AsuraSpawn ~ Prayer Breaker],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRETEMPLATE:1,Tiefling ~ Asura-Spawn],[PREABILITY:1,CATEGORY=Special Ability,Adopted Race ~ Tiefling]"
+      },
+      {
+        "key": "DESC",
+        "value": "You have an instinctive flair for causing such pain to the faithful that they temporarily lose their connection with their god. If a divine spellcaster makes a concentration check to avoid losing a spell because of an injury you caused, increase the DC of that check by +2."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities.lst",
+    "sha256": "bc33b53641c499f4ba5215e8b20a6ff46cb7260a112fff3b8dc8604f000bc83a",
+    "line": 10,
+    "record_key": "AsuraSpawn ~ Prayer Breaker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

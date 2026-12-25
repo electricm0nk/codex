@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_people_of_the_sands_psand_abilities_class_lst_99)",
+    "name": "Codex-Named Unit (class_feature_people_of_the_sands_psand_abilities_class_lst_99)",
+    "class": "Alchemist",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "codex_named_unit_term_pi_blacklist_pi_screening_rs_52n Alchemist ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_52n Discovery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "codex_named_unit_term_pi_blacklist_pi_screening_rs_52n Alchemist Class Feature.ClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemicalDiscoveryCount|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemicalDiscoveryLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|codex_named_unit_term_pi_blacklist_pi_screening_rs_52n Alchemical Discovery|codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemicalDiscoveryCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemicalDiscoveryCount|MAX(4,(codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemistLVL/2))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemicalDiscoveryLVL|AlchemistLVL+codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemistLVL"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_52n Discovery ~ Bottled Ooze|PREVARGTEQ:codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemicalDiscoveryLVL,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_52n Discovery ~ Combine Extracts|PREVARGTEQ:codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemicalDiscoveryLVL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_52n Discovery ~ Dilution|PREVARGTEQ:codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemicalDiscoveryLVL,12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_52n Discovery ~ Elixir of Life|PREVARGTEQ:codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemicalDiscoveryLVL,16"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_52n Discovery ~ Healing Touch|PREMULT:2,[PREVARGTEQ:codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemicalDiscoveryLVL,6],[PREABILITY:1,CATEGORY=Special Ability,Discovery ~ Spontaneous Healing]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_52n Discovery ~ Mummification|PREMULT:2,[PREVARGTEQ:codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemicalDiscoveryLVL,10],[PREABILITY:1,CATEGORY=Special Ability,Discovery ~ Preserve Organs]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 99,
+    "record_key": "Codex-Named Unit (class_feature_people_of_the_sands_psand_abilities_class_lst_99)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "people_of_the_sands:psand_abilities_class.lst:99"
+  }
+}

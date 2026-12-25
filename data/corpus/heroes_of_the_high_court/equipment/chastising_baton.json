@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 5000.0,
+    "description": "Adds pain descriptor to compulsion spells cast by wielder, dealing 1d6 nonlethal damage and sickening for 1 round vs. any creature that saves.",
+    "key": "Chastising Baton",
+    "name": "Chastising Baton",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "DC",
+          "SUBSCHOOL.Compulsion",
+          "1"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Rod.Combat Gear"
+      },
+      {
+        "key": "COST",
+        "value": "5000"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "SPROP",
+        "value": "Adds pain descriptor to compulsion spells cast by wielder, dealing 1d6 nonlethal damage and sickening for 1 round vs. any creature that saves."
+      }
+    ],
+    "weight_lbs": 3.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 5,
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_equip_magic_items.lst",
+    "record_key": "Chastising Baton",
+    "sha256": "4c26a73a3b42555d4fea7915b894be3c5a3d0b69e69ba7bfa41fa517af292f4b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

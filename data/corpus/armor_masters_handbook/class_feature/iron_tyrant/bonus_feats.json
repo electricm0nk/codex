@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Iron Tyrant ~ Bonus Feats",
     "name": "Bonus Feats",
-    "class": "Iron Tyrant",
+    "class": "Antipaladin",
     "description": "At 3rd level and every 3 antipaladin levels thereafter, an iron tyrant gains a bonus feat in addition to those gained from normal advancement. This feat must be a combat feat that relates to the iron tyrant's armor or shield, such as Shield Focus, or one of the armor mastery feats on page 16.",
     "raw_tokens": [
       {

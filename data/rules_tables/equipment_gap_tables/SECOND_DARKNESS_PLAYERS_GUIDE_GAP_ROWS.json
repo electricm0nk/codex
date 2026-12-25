@@ -1,0 +1,143 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/SECOND_DARKNESS_PLAYERS_GUIDE_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "SDPG",
+      "key": "Luthier's Rapier",
+      "name": "Luthier's Rapier",
+      "category": "ArmsArmor",
+      "cost_gp": 5020.0,
+      "weight_lbs": 2.0,
+      "description": "+4 sacred bonus to Charisma, +4 morale bonus on saving throws against fear effects, 1/day for 10 minutes",
+      "name_pi_citation": null
+    },
+    {
+      "book": "SDPG",
+      "key": "Sporeblade",
+      "name": "Sporeblade",
+      "category": "ArmsArmor",
+      "cost_gp": 9515.0,
+      "weight_lbs": 2.0,
+      "description": "On a critical hit victim must make a DC 20 Fortitude save or take 1d4 CON and become fatigued for 1 hour",
+      "name_pi_citation": null
+    },
+    {
+      "book": "SDPG",
+      "key": "Spelunker's Mail",
+      "name": "Spelunker's Mail",
+      "category": "ArmsArmor",
+      "cost_gp": 5100.0,
+      "weight_lbs": 25.0,
+      "description": "Reduce your size by size category 10/day for 1 min.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "SDPG",
+      "key": "Poison (Riddleport Tea)",
+      "name": "Poison (Riddleport Tea)",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 0.0,
+      "description": "Ingested DC 15, Init.:confusion, Sec.:fatigue",
+      "name_pi_citation": null
+    },
+    {
+      "book": "SDPG",
+      "key": "Poison (Indigo Dreams)",
+      "name": "Poison (Indigo Dreams)",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 0.0,
+      "description": "Ingested DC 13, Init.:1d6 WIS, Sec.:2d6 WIS",
+      "name_pi_citation": null
+    },
+    {
+      "book": "SDPG",
+      "key": "Boots (Trackless)",
+      "name": "Boots (Trackless)",
+      "category": "MagicItems",
+      "cost_gp": 3500.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "SDPG",
+      "key": "Caver's Hammock",
+      "name": "Caver's Hammock",
+      "category": "MagicItems",
+      "cost_gp": 1200.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "SDPG",
+      "key": "Mushroom Vest",
+      "name": "Mushroom Vest",
+      "category": "MagicItems",
+      "cost_gp": 500.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "SDPG",
+      "key": "Portable Stalactite",
+      "name": "Portable Stalactite",
+      "category": "MagicItems",
+      "cost_gp": 800.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "SDPG",
+      "key": "Potion (Hero's Brew)",
+      "name": "Potion (Hero's Brew)",
+      "category": "MagicItems",
+      "cost_gp": 1400.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "SDPG",
+      "key": "Ring of Emancipation",
+      "name": "Ring of Emancipation",
+      "category": "MagicItems",
+      "cost_gp": 2100.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "SDPG",
+      "key": "Ring of the Stone Sibling",
+      "name": "Ring of the Stone Sibling",
+      "category": "MagicItems",
+      "cost_gp": 7400.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "SDPG",
+      "key": "Salt Lamp",
+      "name": "Salt Lamp",
+      "category": "MagicItems",
+      "cost_gp": 350.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

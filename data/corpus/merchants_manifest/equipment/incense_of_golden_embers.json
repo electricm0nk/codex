@@ -1,0 +1,75 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 2800.0,
+    "description": "When burned, this stick of incense releases a sharp smell and fills the surrounding air with bright orange and golden motes. A creature that lights this incense (a standard action that does not provoke attacks of opportunity) and breathes the smoke for 1 minute gains the fire subtype for 1 hour. This grants the creature immunity to fire and vulnerability to cold for the duration of the effect. The price listed is for a single stick of incense, which is enough for only one creature to use and benefit from as described.",
+    "key": "Incense of Golden Embers",
+    "name": "Incense of Golden Embers",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "2800"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|moderate necromancy"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|7th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|1,400 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, elemental body I"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Plural|No"
+      },
+      {
+        "key": "DESC",
+        "value": "When burned, this stick of incense releases a sharp smell and fills the surrounding air with bright orange and golden motes. A creature that lights this incense (a standard action that does not provoke attacks of opportunity) and breathes the smoke for 1 minute gains the fire subtype for 1 hour. This grants the creature immunity to fire and vulnerability to cold for the duration of the effect. The price listed is for a single stick of incense, which is enough for only one creature to use and benefit from as described."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 52,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Incense of Golden Embers",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

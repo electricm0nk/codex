@@ -1,0 +1,92 @@
+[
+  {
+    "key": "Witch White-Haired Witch ~ Rogue Talents",
+    "class": "Witch",
+    "level": 10,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+      "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+      "line": 10
+    }
+  },
+  {
+    "key": "Witch White-Haired Witch ~ White Hair",
+    "class": "Witch",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+      "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+      "line": 10
+    }
+  },
+  {
+    "key": "Witch White-Haired Witch ~ White Hair Constrict",
+    "class": "Witch",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+      "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+      "line": 32
+    }
+  },
+  {
+    "key": "Witch White-Haired Witch ~ White Hair Pull",
+    "class": "Witch",
+    "level": 6,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+      "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+      "line": 32
+    }
+  },
+  {
+    "key": "Witch White-Haired Witch ~ White Hair Strangle",
+    "class": "Witch",
+    "level": 8,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+      "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+      "line": 32
+    }
+  },
+  {
+    "key": "Witch White-Haired Witch ~ White Hair Trip",
+    "class": "Witch",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+      "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+      "line": 32
+    }
+  }
+]

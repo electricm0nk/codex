@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Mark of Blood",
+    "school": "Necromancy",
+    "level": 2,
+    "description": "You place a drop of your blood on a weapon and charge it with magic so that you transfer a small amount of your life essence to the next creature you strike with the weapon. Thereafter, you may spend a move action to know the direction and general distance of that creature. You must strike a creature within 1 minute of casting this spell or the magic is wasted."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_spells.lst",
+    "sha256": "cde518c6a200e0cdade09b8b1c1e9b3986a49077d7edd6a676dc3ec31f17240b",
+    "line": 16,
+    "record_key": "Mark of Blood"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

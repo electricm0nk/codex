@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Benefactor ~ Benefactor Hexes",
+    "name": "Benefactor Hexes",
+    "class": "Shaman",
+    "description": "A benefactor adds the Boon Reservoir, Expanded Boon, and Suppress Curse hexes to the list of shaman hexes she can choose from whenever she gains a new hex or a wandering hex. A benefactor cannot gain a hex that is a curse effect or that has the word \"curse\" in its name as a hex or a wandering hex.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Benefactor ~ Benefactor Hexes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Features.BenefactorClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "A benefactor adds the Boon Reservoir, Expanded Boon, and Suppress Curse hexes to the list of shaman hexes she can choose from whenever she gains a new hex or a wandering hex. A benefactor cannot gain a hex that is a curse effect or that has the word \"curse\" in its name as a hex or a wandering hex."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 290,
+    "record_key": "Benefactor ~ Benefactor Hexes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -48,9 +48,9 @@
     "line": 160,
     "record_key": "Ioun Stone / Scarlet and blue Sphere - Cracked"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

@@ -1,0 +1,43 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/DWARVES_OF_GOLARION_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Bounding Hammer",
+      "category": "Combat",
+      "name": "Bounding Hammer",
+      "description": "You can throw a hammer so it rebounds near you. As a standard action, you may throw a hammer at an opponent within 20 feet. If you hit (whether or not the attack damages the target), the hammer rebounds off of the creature and lands in your square. If you have the Snatch Arrows feat, you may choose to catch the hammer when it enters your square (though this does not give you the ability to immediately throw the hammer). This ability may not work against some creatures or in certain circumstances as determined by the GM; for example, your weapon does not bounce off incorporeal creatures (unless it has the ghost touch ability), it may stick to creatures with the adhesive ability, the slowing effect of fighting underwater prevents you from using this feat, and so on."
+    },
+    {
+      "key": "Darting Viper",
+      "category": "Combat",
+      "name": "Darting Viper",
+      "description": "When using a dorn-dergar, you can quickly attack both near and distant foes. You may change whether you're using the dorndergar as a normal or reach weapon as a swift action."
+    },
+    {
+      "key": "Dorn-Dergar Master",
+      "category": "Combat",
+      "name": "Dorn-Dergar Master",
+      "description": "You can use a dorn-dergar with only one hand. You can use a dorn-dergar as a one-handed weapon. When using it one-handed, changing whether it's a normal or reach weapon is a full-round action. If you have the Darting Viper feat, changing its reach is a move action."
+    },
+    {
+      "key": "Sliding Axe Throw",
+      "category": "Combat",
+      "name": "Sliding Axe Throw",
+      "description": "You may aim your thrown axe to avoid an enemy's shield and even trip your opponent. You can choose to take a -2 penalty on a ranged attack roll with an axe, bouncing it or sliding it along the ground. If the target is flat-footed, running, or charging, this attack ignores any bonuses to the target's AC from its shield. If the attack hits, you may immediately make a trip attempt against the target as a free action. If you fail to trip your opponent, your opponent does not get an attempt to trip you in return. This ability may not work in certain circumstances as determined by the GM, such as if the ground is soft, there is an obstacle or difficult terrain on the floor between you and your target, and so on."
+    },
+    {
+      "key": "Stance of the Xorn",
+      "category": "Combat",
+      "name": "Stance of the Xorn",
+      "description": "You have heightened awareness of enemies on all sides. Flanking creatures do not gain a +2 bonus to attack you (this does not prevent you from being sneak attacked or denied your Dexterity bonus). A condition that makes you lose your Dex bonus to AC also makes you lose the benefits of this feat."
+    }
+  ]
+}

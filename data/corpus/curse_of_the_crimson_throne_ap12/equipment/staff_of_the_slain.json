@@ -1,0 +1,120 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 0.0,
+    "description": "+1d6 electricity damage, can store a single targeted spell of up to 3rd level with a casting time of 1 action",
+    "key": "Staff of the Slain",
+    "name": "Staff of the Slain",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "STAT",
+          "INT",
+          "4",
+          "TYPE=Enhancement"
+        ]
+      },
+      {
+        "qualifiers": [
+          "WEAPON",
+          "DAMAGE,TOHIT",
+          "5",
+          "TYPE=Enhancement"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Quarterstaff"
+      },
+      {
+        "key": "TYPE",
+        "value": "Artifact.Weapon.Resizable.Melee.TwoHanded.Simple.Double.Standard.Bludgeoning.Quarterstaff.Masterwork.Enhancement.Magic.Plus5"
+      },
+      {
+        "key": "ALTTYPE",
+        "value": "Weapon.Resizable.Melee.Bludgeoning.Masterwork.Enhancement.Magic.Plus5"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "ALTCRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "ALTCRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "ALTDAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=ATWILL|CASTERLEVEL=20|Detect Magic|Ventriloquism"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=1|CASTERLEVEL=20|Hallucinatory Terrain|Mirage Arcana"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=3|CASTERLEVEL=20|Create Water|Dimension Door|Lightning Bolt|Major Image|Veil"
+      },
+      {
+        "key": "SPROP",
+        "value": "+1d6 electricity damage, can store a single targeted spell of up to 3rd level with a casting time of 1 action"
+      }
+    ],
+    "weight_lbs": 6.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12/ap12_equip_arms_armor.lst",
+    "record_key": "Staff of the Slain",
+    "sha256": "020439bd44d26cbbfea39a5a13a11a7e05837e88f6ace26296f6001008e7b4db"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

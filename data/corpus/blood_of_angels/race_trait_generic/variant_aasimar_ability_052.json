@@ -56,9 +56,9 @@
     "line": 189,
     "record_key": "Variant Aasimar Ability 052"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

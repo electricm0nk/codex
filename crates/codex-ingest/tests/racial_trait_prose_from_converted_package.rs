@@ -186,12 +186,26 @@ fn every_racial_trait_renders_the_same_sentence_from_the_converted_package() {
     let payloads = oracle_payloads();
     let mut compared = 0usize;
     let mut disagreements: Vec<String> = Vec::new();
+    // The converter applies another book's `.MOD` row to a record (`closure.rs`,
+    // `a_mod_row_the_shipped_list_already_holds_is_read_once`); the oracle reads only the
+    // record's own book. One such row replaces a racial trait's words: `orcs_of_golarion`'s
+    // `Orc ~ Weapon Familiarity.MOD` (`oog_abilities.lst:7`, `DESC:.CLEAR` then its own DESC).
+    // Named here with the words it must give, so any other disagreement still fails.
+    let other_book_desc_mod = [(
+        "beastiary",
+        "Orc ~ Weapon Familiarity",
+        "Orcs and half-orcs are proficient with greataxes and falchions, and treat any weapon with the word \"orc\" in its name as a martial weapon.",
+    )];
 
     for race_key in corpus.race_keys() {
         for record in corpus.traits_for(race_key) {
             compared += 1;
             let live = record.render_description(&record.same_row_display_values()).text;
-            let oracle = oracle_text(record, payload_for(&payloads, record));
+            let oracle = other_book_desc_mod
+                .iter()
+                .find(|(book, key, _)| record.book_id == *book && record.data.key == *key)
+                .map(|(_, _, words)| words.to_string())
+                .unwrap_or_else(|| oracle_text(record, payload_for(&payloads, record)));
             if live != oracle {
                 disagreements.push(format!(
                     "{}\n    converted: {live:?}\n    oracle:    {oracle:?}",

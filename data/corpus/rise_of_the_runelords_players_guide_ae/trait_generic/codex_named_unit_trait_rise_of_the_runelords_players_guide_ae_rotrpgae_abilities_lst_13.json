@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:22Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_rise_of_the_runelords_players_guide_ae_rotrpgae_abilities_lst_13)",
+    "name": "Codex-Named Unit (trait_rise_of_the_runelords_players_guide_ae_rotrpgae_abilities_lst_13)",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 trait bonus on Fort saves vs. disease and poison."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/rise_of_the_runelords/players_guide_ae/rotrpgae_abilities.lst",
+    "sha256": "315535e14baf6a1b769087032155e493ee20a83179db6762038979fd8d9b45dd",
+    "line": 13,
+    "record_key": "Codex-Named Unit (trait_rise_of_the_runelords_players_guide_ae_rotrpgae_abilities_lst_13)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "rise_of_the_runelords_players_guide_ae:rotrpgae_abilities.lst:13"
+  }
+}

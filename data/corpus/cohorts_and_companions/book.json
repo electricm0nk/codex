@@ -5,11 +5,17 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "support/cac_abilities_ma.lst"
+      ],
       "held": 2,
       "pcgen": 2
     },
     "class_feature": {
       "excluded": {},
+      "files": [
+        "cac_abilities_class.lst"
+      ],
       "held": 83,
       "pcgen": 83
     },
@@ -20,55 +26,58 @@
           "cohorts_and_companions:companion:evolution_rider_bond"
         ]
       },
+      "files": [
+        "cac_abilities_companion.lst"
+      ],
       "held": 0,
       "pcgen": 2
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "cac_equip_general.lst",
+        "cac_equip_magic_items.lst"
+      ],
       "held": 34,
       "pcgen": 34
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "cac_feats.lst"
+      ],
       "held": 14,
       "pcgen": 14
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "cohorts_and_companions:spell:daywalker",
-          "cohorts_and_companions:spell:plant_voice",
-          "cohorts_and_companions:spell:spore_burst"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "cac_spells.lst"
+      ],
+      "held": 3,
       "pcgen": 3
     },
     "template": {
       "excluded": {},
+      "files": [
+        "cac_templates.lst"
+      ],
       "held": 1,
       "pcgen": 1
     },
     "trait": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "cohorts_and_companions:trait:trait_betrayal_of_trust",
-          "cohorts_and_companions:trait:trait_blood_resonance",
-          "cohorts_and_companions:trait:trait_family_resemblance",
-          "cohorts_and_companions:trait:trait_family_trade",
-          "cohorts_and_companions:trait:trait_honor_bound",
-          "cohorts_and_companions:trait:trait_rivalry",
-          "cohorts_and_companions:trait:trait_tight_bonds"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "cac_abilities.lst"
+      ],
+      "held": 7,
       "pcgen": 7
     }
   },
   "license": {
     "copyright_lines": 16,
     "isogl": true,
-    "records_processed": 134,
+    "records_processed": 144,
     "records_redacted": 1,
     "third_party_copyright_lines": [
       3,
@@ -114,34 +123,6 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/cohorts_and_companions",
-  "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id cohorts_and_companions --pcgen-path pathfinder/paizo/player_companion/cohorts_and_companions (after the join's generators), then check",
-      "what": "companion: 2 unit(s) not made in the lane",
-      "where": "data/corpus/cohorts_and_companions/companion/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id cohorts_and_companions --pcgen-path pathfinder/paizo/player_companion/cohorts_and_companions (after the join's generators), then check",
-      "what": "spell: 3 unit(s) not made in the lane",
-      "where": "data/corpus/cohorts_and_companions/spell/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id cohorts_and_companions --pcgen-path pathfinder/paizo/player_companion/cohorts_and_companions (after the join's generators), then check",
-      "what": "trait: 7 unit(s) not made in the lane",
-      "where": "data/corpus/cohorts_and_companions/trait/"
-    },
-    {
-      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id cohorts_and_companions --pcgen-path pathfinder/paizo/player_companion/cohorts_and_companions",
-      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
-      "where": "data/corpus/cohorts_and_companions/"
-    },
-    {
-      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/cohorts_and_companions\"/*.pcc",
-      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
-      "where": "pathfinder/paizo/player_companion/cohorts_and_companions/*.pcc"
-    }
-  ],
   "registry": {
     "book_dirs": [
       {}
@@ -150,6 +131,12 @@
       {
         "at": 78,
         "date": "2015-06"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 121,
+        "module": "cohorts_and_companions"
       }
     ],
     "class_feature_primary_files": [
@@ -216,6 +203,16 @@
         "at": 58
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 76
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 76
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 77,
@@ -233,6 +230,80 @@
         "at": 77,
         "variant": "CohortsAndCompanions"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 112,
+        "code": "CAC"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 76,
+        "code": "CAC"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 76,
+        "code": "CAC"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 106,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Cohorts and Companions",
+        "lst_rel": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_spells.lst",
+        "spell_id": "cohorts_and_companions",
+        "table_id": "cohorts_and_companions/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 76,
+        "spell_id": "cohorts_and_companions"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 76,
+        "spell_file": "cac_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 76
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 76
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 76,
+        "code": "CAC"
+      }
     ]
-  }
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id cohorts_and_companions --pcgen-path pathfinder/paizo/player_companion/cohorts_and_companions (after the join's generators), then check",
+      "what": "companion: 2 unit(s) not made in the lane",
+      "where": "data/corpus/cohorts_and_companions/companion/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/cohorts_and_companions\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/cohorts_and_companions/*.pcc"
+    }
+  ]
 }

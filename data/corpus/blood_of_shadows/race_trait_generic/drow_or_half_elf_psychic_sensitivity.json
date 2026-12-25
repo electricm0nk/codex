@@ -68,9 +68,9 @@
     "line": 54,
     "record_key": "Drow or Half-Elf ~ Psychic Sensitivity"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

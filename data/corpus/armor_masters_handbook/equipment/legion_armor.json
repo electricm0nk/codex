@@ -3,7 +3,7 @@
   "completeness": "chassis_only",
   "data": {
     "category": "ArmsArmor",
-    "cost_gp": null,
+    "cost_gp": 250.0,
     "description": null,
     "key": "Legion Armor",
     "name": "Legion Armor",

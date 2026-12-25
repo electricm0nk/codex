@@ -5,29 +5,34 @@
   "kinds": {
     "equipment": {
       "excluded": {},
+      "files": [
+        "ctr_equip_arms_armor.lst",
+        "ctr_equip_magic_items.lst"
+      ],
       "held": 36,
       "pcgen": 36
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "ctr_feats.lst"
+      ],
       "held": 2,
       "pcgen": 2
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "classic_treasures_revisited:spell:retrieve_item",
-          "classic_treasures_revisited:spell:spherescry"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "ctr_spells.lst"
+      ],
+      "held": 2,
       "pcgen": 2
     }
   },
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 38,
+    "records_processed": 40,
     "records_redacted": 3,
     "third_party_copyright_lines": []
   },
@@ -48,6 +53,12 @@
       {
         "at": 51,
         "date": "2010-05"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 120,
+        "module": "classic_treasures_revisited"
       }
     ],
     "equipment_catalog_book": [
@@ -108,6 +119,16 @@
         "at": 37
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 75
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 75
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 55,
@@ -125,14 +146,69 @@
         "at": 55,
         "variant": "ClassicTreasuresRevisited"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 111,
+        "code": "CTR"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 75,
+        "code": "CTR"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 75,
+        "code": "CTR"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 105,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Classic Treasures Revisited",
+        "lst_rel": "pathfinder/paizo/campaign_setting/classic_treasures_revisited/ctr_spells.lst",
+        "spell_id": "classic_treasures_revisited",
+        "table_id": "classic_treasures_revisited/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 75,
+        "spell_id": "classic_treasures_revisited"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 75,
+        "spell_file": "ctr_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 75
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 75
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 75,
+        "code": "CTR"
+      }
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id classic_treasures_revisited --pcgen-path pathfinder/paizo/campaign_setting/classic_treasures_revisited (after the join's generators), then check",
-      "what": "spell: 2 unit(s) not made in the lane",
-      "where": "data/corpus/classic_treasures_revisited/spell/"
-    }
-  ]
+  "todo": []
 }

@@ -1,0 +1,85 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 45.0,
+    "description": "This armor consists of several sections of curved padding held together by an assembly of leather straps. Meant to be worn during martial arts sparring contests, the armor absorbs blows from training weapons and unarmed strikes. The wearer reduces nonlethal damage caused by physical attacks, including natural attacks, by 2 points of damage. The wearer also ignores the first point of lethal bludgeoning damage from natural attacks.",
+    "key": "Martial Arts Training Gear",
+    "name": "Martial Arts Training Gear",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "1",
+          "TYPE=Armor",
+          "PREVAREQ:DisableArmorBonus,0"
+        ]
+      },
+      {
+        "qualifiers": [
+          "VAR",
+          "ArmorCheckPenalty",
+          "0",
+          "TYPE=BaseArmor"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Padded"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Light.ArmorProfLight.Suit.Nonmetal"
+      },
+      {
+        "key": "COST",
+        "value": "45"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "0"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "5"
+      },
+      {
+        "key": "DESC",
+        "value": "This armor consists of several sections of curved padding held together by an assembly of leather straps. Meant to be worn during martial arts sparring contests, the armor absorbs blows from training weapons and unarmed strikes. The wearer reduces nonlethal damage caused by physical attacks, including natural attacks, by 2 points of damage. The wearer also ignores the first point of lethal bludgeoning damage from natural attacks."
+      }
+    ],
+    "weight_lbs": 5.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 20,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_arms_armor.lst",
+    "record_key": "Martial Arts Training Gear",
+    "sha256": "e003c82c4add1666cb301d529997d1a74a217e3f22a0b6fc43dd99552036c32b"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

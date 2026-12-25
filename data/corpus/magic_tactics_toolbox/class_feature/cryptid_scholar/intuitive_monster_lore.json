@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Cryptid Scholar ~ Intuitive Monster Lore",
+    "name": "Intuitive Monster Lore",
+    "class": "Investigator",
+    "description": "A cryptid scholar adds his Wisdom modifier on Knowledge skill checks in addition to his Intelligence modifier when attempting skill checks to identify the abilities and weaknesses of creatures. A cryptid scholar can take 10 on such checks, even when threatened or distracted.|PRECLASS:1,Investigator=5",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cryptid Scholar ~ Intuitive Monster Lore"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Features.CryptidScholarClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "A cryptid scholar adds his Wisdom modifier on Knowledge skill checks in addition to his Intelligence modifier when attempting skill checks to identify the abilities and weaknesses of creatures."
+      },
+      {
+        "key": "DESC",
+        "value": "A cryptid scholar can take 10 on such checks, even when threatened or distracted.|PRECLASS:1,Investigator=5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 108,
+    "record_key": "Cryptid Scholar ~ Intuitive Monster Lore"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

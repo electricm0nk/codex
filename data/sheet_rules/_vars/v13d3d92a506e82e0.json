@@ -1,0 +1,1 @@
+{"var":"v13d3d92a506e82e0","label":"Fighter Level Qualify","declared_by":["ultimate_combat:class_feature:kensai_fighter_training"],"contributions":[{"rule_id":"ultimate_combat:class_feature:kensai_fighter_training","expr":{"Var":"v52a397faad9789d8"},"when":"Always"}],"provenance":{}}

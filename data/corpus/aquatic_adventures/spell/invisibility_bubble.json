@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Invisibility Bubble",
+    "school": "Illusion",
+    "level": 2,
+    "description": "Render an underwater subject completely invisible."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_spells.lst",
+    "sha256": "cee887eeebbc275137a295dc030e9273026e68ee35646a70dcdfaff2ef9da288",
+    "line": 10,
+    "record_key": "Invisibility Bubble"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

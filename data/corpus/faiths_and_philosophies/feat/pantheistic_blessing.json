@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Pantheistic Blessing",
+    "category": "General",
+    "name": "Pantheistic Blessing",
+    "description": "You are granted a small bit of divine power as a result of your veneration of a pantheon of deities. When taking this feat, select a pantheon. You gain the listed spell-like ability for your selected pantheon, usable once per day. If the granted spell allows a saving throw, the DC is . Special: If you act out of line with the tenets of your pantheon's beliefs, you lose the ability to cast the granted spell-like ability until you have received an atonement for your transgression (as a cleric restoring lost class abilities).",
+    "prerequisites": [
+      "PREDEITY:1,N",
+      "PRESTAT:1,WIS=13",
+      "PRETEXT:Wis 13, must worship a pantheon of deities."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_feats.lst",
+    "sha256": "b961fea1c827f2c38ab1b1820b746b0d8f54d1676503e9d0f11e812c1fde1a4c",
+    "line": 28,
+    "record_key": "Pantheistic Blessing"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

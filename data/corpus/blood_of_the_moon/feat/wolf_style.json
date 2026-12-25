@@ -3,6 +3,9 @@
   "completeness": "chassis_only",
   "ingested_at": "2026-12-23T16:39:31Z",
   "data": {
+    "member_types": [
+      "Style"
+    ],
     "key": "Wolf Style",
     "category": "Combat",
     "name": "Wolf Style",

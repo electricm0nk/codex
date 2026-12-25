@@ -1,0 +1,71 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:38Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_pi_birthplace_of_legends_vbol_abilities_traits_lst_8)",
+    "name": "Codex-Named Unit (trait_pi_birthplace_of_legends_vbol_abilities_traits_lst_8)",
+    "description": "You bear the elaborate tattoos of your people, marking you as a free son or daughter of the road. You gain a +1 trait bonus on saving throws against charm and compulsion effects. Additionally, you are proficient with bladed scarves and starknives.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You bear the elaborate tattoos of your people, marking you as a free son or daughter of the road. You gain a +1 trait bonus on saving throws against charm and compulsion effects. Additionally, you are proficient with bladed scarves and starknives."
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Bladed Scarf|Starknife"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+1 trait bonus on saving throws against charm and compulsion effects"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_abilities_traits.lst",
+    "sha256": "f9972059bd0b582e13069bdb276e289598b09fccf0598f9cc074f04a2a38a89f",
+    "line": 8,
+    "record_key": "Codex-Named Unit (trait_pi_birthplace_of_legends_vbol_abilities_traits_lst_8)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "varisia_birthplace_of_legends:vbol_abilities_traits.lst:8"
+  }
+}

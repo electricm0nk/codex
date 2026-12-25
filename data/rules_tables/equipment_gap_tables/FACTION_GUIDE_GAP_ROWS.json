@@ -25,7 +25,7 @@
       "name": "Midsummer Sickle",
       "category": "ArmsArmor",
       "cost_gp": 6.0,
-      "weight_lbs": 1.0,
+      "weight_lbs": 0.5,
       "description": "Druids may use as a divine focus. Can only store spells on the druid spell list or from the Air, Earth, Fire, or Water domains or nature bond domain lists.",
       "name_pi_citation": null
     },

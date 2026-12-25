@@ -1,0 +1,71 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:17Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_people_of_the_north_potn_abilities_lst_25)",
+    "name": "Codex-Named Unit (trait_people_of_the_north_potn_abilities_lst_25)",
+    "description": "Your people are beset on all sides by threats, and you have developed a keen sense for danger. You gain a +2 trait bonus on initiative checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.RaceTrait.Human Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsHuman=true],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Human]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Human Ethnicity (Kellid)"
+      },
+      {
+        "key": "DESC",
+        "value": "Your people are beset on all sides by threats, and you have developed a keen sense for danger. You gain a +2 trait bonus on initiative checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|2|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities.lst",
+    "sha256": "4c6384f504aeba948462bae361eeec665b086c0799fb8708db70d3c806a7edbc",
+    "line": 25,
+    "record_key": "Codex-Named Unit (trait_people_of_the_north_potn_abilities_lst_25)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "people_of_the_north:potn_abilities.lst:25"
+  }
+}

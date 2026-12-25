@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:16:42Z",
+  "data": {
+    "key": "Trait ~ Armored Rider",
+    "name": "Armored Rider",
+    "description": "You gain a +1 trait bonus on Ride checks, and Ride is a class skill for you. You don't take an armor check penalty on Ride checks while wearing light or medium armor.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Armored Rider"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CombatTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CombatTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Armored Rider]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 trait bonus on Ride checks, and Ride is a class skill for you. You don't take an armor check penalty on Ride checks while wearing light or medium armor."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Ride|1|TYPE=Trait"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Ride|-ARMORACCHECK|PREVARLT:var(\"COUNT[EQTYPE.ARMOR.EQUIPPED.IS.HEAVY]\"),1"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Ride"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities.lst",
+    "sha256": "8ed30bdbad1d9b2b374650c2ae65d45e182ddd201827e0a6ea8f9b5dbc9f1bde",
+    "line": 76,
+    "record_key": "Trait ~ Armored Rider"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

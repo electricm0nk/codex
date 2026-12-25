@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Lion Blade ~ Master of Disguise",
+    "name": "Master of Disguise",
+    "class": "Lion Blade",
+    "description": "The first skill a Lion Blade learns is to perfectly alter her appearance in order to blend in to any crowd and any environment. A Lion Blade no longer suffers penalties to Disguise checks made to change her gender, race, or age.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lion Blade ~ Master of Disguise"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.Lion Blade Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The first skill a Lion Blade learns is to perfectly alter her appearance in order to blend in to any crowd and any environment. A Lion Blade no longer suffers penalties to Disguise checks made to change her gender, race, or age."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_abilities_class.lst",
+    "sha256": "29cb4f74d51e78a82c6a90686967ac23d62a21e888f2d3a2baa51ba2f61d2e93",
+    "line": 6,
+    "record_key": "Lion Blade ~ Master of Disguise"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

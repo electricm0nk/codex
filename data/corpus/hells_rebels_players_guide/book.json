@@ -1,0 +1,93 @@
+{
+  "campaign": "Hell's Rebels Player's Guide",
+  "generated_by": "scripts/book_lane.py",
+  "id": "hells_rebels_players_guide",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "hrpg_abilities.lst"
+      ],
+      "held": 21,
+      "pcgen": 21
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "hrpg_feats.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "hrpg_abilities.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 32,
+    "records_redacted": 8,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/hells_rebels/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 69,
+        "date": "2015-09"
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 45,
+        "variant": "HellsRebelsPlayersGuide"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 45
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 45
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 45
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 62,
+        "variant": "HellsRebelsPlayersGuide"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 62,
+        "variant": "HellsRebelsPlayersGuide"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 62,
+        "variant": "HellsRebelsPlayersGuide"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

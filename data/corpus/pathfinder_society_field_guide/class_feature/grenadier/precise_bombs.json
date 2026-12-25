@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-22T23:41:03Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Grenadier ~ Precise Bombs",
     "name": "Precise Bombs",
-    "class": "Grenadier",
+    "class": "Alchemist",
     "description": "At 2nd level, a grenadier gains the precise bombs alchemist discovery as a bonus discovery.  This ability replaces poison use.",
     "raw_tokens": [
       {

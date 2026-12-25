@@ -1,0 +1,288 @@
+{
+  "campaign": "Dragonslayer's Handbook",
+  "generated_by": "scripts/book_lane.py",
+  "id": "dragonslayers_handbook",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "dsh_abilities.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "dsh_abilities_class.lst"
+      ],
+      "held": 29,
+      "pcgen": 29
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "dsh_equip.lst",
+        "dsh_equip_arms_armor.lst"
+      ],
+      "held": 41,
+      "pcgen": 41
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dragonslayers_handbook:feat:masterpiece_fafnheir_and_the_first_king"
+        ]
+      },
+      "files": [
+        "dsh_feats.lst"
+      ],
+      "held": 16,
+      "pcgen": 17
+    },
+    "language": {
+      "excluded": {},
+      "files": [
+        "dsh_languages.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "dsh_spells.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "dsh_templates.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "dsh_abilities.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 109,
+    "records_redacted": 12,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/dragonslayers_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 102,
+        "date": "2013-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 61,
+        "module": "dragonslayers_handbook"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 47,
+        "file": "dsh_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 70,
+        "code": "DSH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 80
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 80
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 80
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 80,
+        "code": "DSH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 80
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 76
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 56,
+        "variant": "DragonslayersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 56
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 56
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 56
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 16
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 16
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 73,
+        "variant": "DragonslayersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 73,
+        "variant": "DragonslayersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 73,
+        "variant": "DragonslayersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 52,
+        "code": "DSH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 16,
+        "code": "DSH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 16,
+        "code": "DSH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 46,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Dragonslayer's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_spells.lst",
+        "spell_id": "dragonslayers_handbook",
+        "table_id": "dragonslayers_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 16,
+        "spell_id": "dragonslayers_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 16,
+        "spell_file": "dsh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 16
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 16
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 16,
+        "code": "DSH"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id dragonslayers_handbook --pcgen-path pathfinder/paizo/player_companion/dragonslayers_handbook (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/dragonslayers_handbook/feat/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/dragonslayers_handbook\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/dragonslayers_handbook/*.pcc"
+    }
+  ]
+}

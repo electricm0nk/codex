@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Mindwyrm Mesmer ~ Energy Type",
+    "name": "Mindwyrm Mesmer Energy",
+    "class": "Mindwyrm Mesmer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mindwyrm Mesmer ~ Energy Type"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Mindwyrm Mesmer Associated Element|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/support/lod_abilities_class_oa.lst",
+    "sha256": "aa9b5faa6c5d00fd9b87a875c9fd49c0322b08ce27fe2e647a1850243811b313",
+    "line": 14,
+    "record_key": "Mindwyrm Mesmer ~ Energy Type"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

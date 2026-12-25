@@ -83,11 +83,13 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/player_companion/agents_of_evil",
     "pathfinder/paizo/player_companion/alchemy_manual",
     "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom",
+    "pathfinder/paizo/player_companion/andoran_spirit_of_liberty",
     "pathfinder/paizo/player_companion/animal_archive",
     "pathfinder/paizo/campaign_setting/aquatic_adventures",
     "pathfinder/paizo/player_companion/arcane_anthology",
     "pathfinder/paizo/player_companion/armor_masters_handbook",
     "pathfinder/paizo/campaign_setting/artifacts_and_legends",
+    "pathfinder/paizo/player_companion/bastards_of_golarion",
     "pathfinder/paizo/roleplaying_game/beginner_box",
     "pathfinder/paizo/roleplaying_game/bestiary",
     "pathfinder/paizo/roleplaying_game/bestiary_2",
@@ -106,9 +108,11 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/roleplaying_game/bonus_bestiary",
     "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_1",
     "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2",
+    "pathfinder/paizo/adventure_path/carrion_crown/players_guide",
     "pathfinder/paizo/player_companion/champions_of_balance",
     "pathfinder/paizo/player_companion/champions_of_corruption",
     "pathfinder/paizo/player_companion/champions_of_purity",
+    "pathfinder/paizo/player_companion/cheliax_empire_of_devils",
     "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous",
     "pathfinder/paizo/campaign_setting/cities_of_golarion",
     "pathfinder/paizo/campaign_setting/city_of_strangers",
@@ -116,6 +120,14 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/player_companion/cohorts_and_companions",
     "pathfinder/paizo/roleplaying_game/core_essentials",
     "pathfinder/paizo/roleplaying_game/core_rulebook",
+    "pathfinder/paizo/adventure_path/council_of_thieves/players_guide",
+    "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10",
+    "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11",
+    "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12",
+    "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap7",
+    "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8",
+    "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap9",
+    "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide",
     "pathfinder/paizo/campaign_setting/dark_markets",
     "pathfinder/paizo/player_companion/demon_hunters_handbook",
     "pathfinder/paizo/player_companion/dirty_tactics_toolbox",
@@ -123,33 +135,109 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/campaign_setting/distant_worlds",
     "pathfinder/paizo/player_companion/divine_anthology",
     "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer",
+    "pathfinder/paizo/player_companion/dragon_empires_primer",
+    "pathfinder/paizo/player_companion/dragonslayers_handbook",
+    "pathfinder/paizo/player_companion/dungeoneers_handbook",
+    "pathfinder/paizo/campaign_setting/dungeons_of_golarion",
+    "pathfinder/paizo/player_companion/dwarves_of_golarion",
+    "pathfinder/paizo/player_companion/elemental_masters_handbook",
+    "pathfinder/paizo/player_companion/elves_of_golarion",
     "pathfinder/paizo/campaign_setting/faction_guide",
+    "pathfinder/paizo/player_companion/faiths_and_philosophies",
+    "pathfinder/paizo/player_companion/faiths_of_balance",
+    "pathfinder/paizo/player_companion/faiths_of_corruption",
+    "pathfinder/paizo/player_companion/faiths_of_purity",
+    "pathfinder/paizo/player_companion/familiar_folio",
+    "pathfinder/paizo/player_companion/giant_hunters_handbook",
+    "pathfinder/paizo/player_companion/gnomes_of_golarion",
+    "pathfinder/paizo/player_companion/goblins_of_golarion",
     "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms",
+    "pathfinder/paizo/player_companion/halflings_of_golarion",
+    "pathfinder/paizo/player_companion/harrow_handbook",
     "pathfinder/paizo/player_companion/haunted_heroes_handbook",
+    "pathfinder/paizo/player_companion/healers_handbook",
     "pathfinder/paizo/campaign_setting/heart_of_the_jungle",
+    "pathfinder/paizo/adventure_path/hells_rebels/players_guide",
+    "pathfinder/paizo/adventure_path/hells_vengeance/players_guide",
     "pathfinder/paizo/player_companion/heroes_of_golarion",
+    "pathfinder/paizo/player_companion/heroes_of_the_high_court",
+    "pathfinder/paizo/player_companion/heroes_of_the_street",
+    "pathfinder/paizo/player_companion/heroes_of_the_wild",
     "pathfinder/paizo/roleplaying_game/horror_adventures",
+    "pathfinder/paizo/player_companion/humans_of_golarion",
     "pathfinder/paizo/campaign_setting/inner_sea_bestiary",
     "pathfinder/paizo/campaign_setting/inner_sea_combat",
     "pathfinder/paizo/campaign_setting/inner_sea_faiths",
     "pathfinder/paizo/campaign_setting/inner_sea_gods",
     "pathfinder/paizo/campaign_setting/inner_sea_intrigue",
     "pathfinder/paizo/campaign_setting/inner_sea_magic",
+    "pathfinder/paizo/player_companion/inner_sea_primer",
     "pathfinder/paizo/campaign_setting/inner_sea_races",
     "pathfinder/paizo/campaign_setting/inner_sea_taverns",
     "pathfinder/paizo/campaign_setting/inner_sea_temples",
     "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+    "pathfinder/paizo/adventure_path/iron_gods/players_guide",
+    "pathfinder/paizo/adventure_path/ironfang_invasion/ap115",
+    "pathfinder/paizo/adventure_path/ironfang_invasion/ap116",
+    "pathfinder/paizo/adventure_path/ironfang_invasion/ap117",
+    "pathfinder/paizo/adventure_path/ironfang_invasion/ap118",
+    "pathfinder/paizo/adventure_path/ironfang_invasion/players_guide",
+    "pathfinder/paizo/adventure_path/jade_regent/players_guide",
+    "pathfinder/paizo/adventure_path/kingmaker/players_guide",
+    "pathfinder/paizo/player_companion/knights_of_the_inner_sea",
+    "pathfinder/paizo/player_companion/kobolds_of_golarion",
+    "pathfinder/paizo/player_companion/legacy_of_dragons",
+    "pathfinder/paizo/adventure_path/legacy_of_fire/players_guide",
+    "pathfinder/paizo/player_companion/legacy_of_the_first_world",
+    "pathfinder/paizo/player_companion/magic_tactics_toolbox",
+    "pathfinder/paizo/player_companion/magical_marketplace",
     "pathfinder/paizo/player_companion/martial_arts_handbook",
     "pathfinder/paizo/player_companion/melee_tactics_toolbox",
+    "pathfinder/paizo/player_companion/merchants_manifest",
     "pathfinder/paizo/roleplaying_game/monster_codex",
     "pathfinder/paizo/player_companion/monster_hunters_handbook",
+    "pathfinder/paizo/player_companion/monster_summoners_handbook",
+    "pathfinder/paizo/adventure_path/mummys_mask/mummys_mask_players_guide",
     "pathfinder/paizo/roleplaying_game/mythic_adventures",
+    "pathfinder/paizo/player_companion/mythic_origins",
     "pathfinder/paizo/roleplaying_game/occult_adventures",
     "pathfinder/paizo/player_companion/occult_origins",
+    "pathfinder/paizo/player_companion/orcs_of_golarion",
     "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide",
+    "pathfinder/paizo/player_companion/pathfinder_society_primer",
     "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+    "pathfinder/paizo/player_companion/paths_of_the_righteous",
+    "pathfinder/paizo/player_companion/people_of_the_north",
+    "pathfinder/paizo/player_companion/people_of_the_river",
+    "pathfinder/paizo/player_companion/people_of_the_sands",
+    "pathfinder/paizo/player_companion/people_of_the_stars",
+    "pathfinder/paizo/player_companion/pirates_of_the_inner_sea",
+    "pathfinder/paizo/player_companion/qadira_gateway_to_the_east",
+    "pathfinder/paizo/player_companion/quests_and_campaigns",
+    "pathfinder/paizo/player_companion/ranged_tactics_toolbox",
+    "pathfinder/paizo/adventure_path/reign_of_winter/ap67",
+    "pathfinder/paizo/adventure_path/reign_of_winter/players_guide",
+    "pathfinder/paizo/adventure_path/rise_of_the_runelords/players_guide_ae",
+    "pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae",
     "pathfinder/paizo/campaign_setting/rival_guide",
+    "pathfinder/paizo/adventure_path/ruins_of_azlant/players_guide",
+    "pathfinder/paizo/player_companion/sargava_the_lost_colony",
+    "pathfinder/paizo/adventure_path/second_darkness/ap13",
+    "pathfinder/paizo/adventure_path/second_darkness/ap14",
+    "pathfinder/paizo/adventure_path/second_darkness/ap15",
+    "pathfinder/paizo/adventure_path/second_darkness/ap16",
+    "pathfinder/paizo/adventure_path/second_darkness/ap17",
+    "pathfinder/paizo/adventure_path/second_darkness/ap18",
+    "pathfinder/paizo/adventure_path/second_darkness/players_guide",
     "pathfinder/paizo/campaign_setting/seekers_of_secrets",
+    "pathfinder/paizo/adventure_path/serpents_skull/players_guide",
+    "pathfinder/paizo/adventure_path/shattered_star/ap61",
+    "pathfinder/paizo/adventure_path/shattered_star/shattered_star_players_guide",
+    "pathfinder/paizo/adventure_path/skull_and_shackles/ap55",
+    "pathfinder/paizo/adventure_path/skull_and_shackles/players_guide",
+    "pathfinder/paizo/player_companion/spymasters_handbook",
+    "pathfinder/paizo/adventure_path/strange_aeons/players_guide",
+    "pathfinder/paizo/player_companion/taldor_echoes_of_glory",
     "pathfinder/paizo/campaign_setting/technology_guide",
     "pathfinder/paizo/roleplaying_game/ultimate_campaign",
     "pathfinder/paizo/roleplaying_game/ultimate_combat",
@@ -158,6 +246,11 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/roleplaying_game/ultimate_magic",
     "pathfinder/dreamscarred_press/ultimate_psionics",
     "pathfinder/paizo/roleplaying_game/ultimate_wilderness",
+    "pathfinder/paizo/player_companion/undead_slayers_handbook",
+    "pathfinder/paizo/player_companion/varisia_birthplace_of_legends",
+    "pathfinder/paizo/player_companion/weapon_masters_handbook",
+    "pathfinder/paizo/adventure_path/wrath_of_the_righteous/ap73",
+    "pathfinder/paizo/adventure_path/wrath_of_the_righteous/players_guide",
 ]);
 // END GENERATED book_registry book_dirs
 
@@ -193,6 +286,18 @@ pub fn no_pcgen_data(system: GameSystem) -> String {
 /// every SF inventory unit id (`core:feat:toughness`).
 pub fn book_id(book: &SystemBook) -> &'static str {
     book.dir.rsplit('/').next().unwrap_or(book.dir)
+}
+
+/// The id of a Pathfinder book table row ([`BOOK_DIRS`]), the name of its `data/corpus` folder
+/// (decisions D-7): the last folder, but an adventure path part is `<path folder>_<part folder>`
+/// (`.../adventure_path/kingmaker/players_guide` -> `kingmaker_players_guide`), as
+/// `scripts/book_lane.py` `lane_id` names it.
+pub fn pathfinder_book_id(dir: &str) -> String {
+    let parts: Vec<&str> = dir.trim_matches('/').split('/').collect();
+    match parts[..] {
+        [_, _, "adventure_path", path, part, ..] => format!("{path}_{part}"),
+        _ => parts.last().copied().unwrap_or_default().to_string(),
+    }
 }
 
 /// [`resolve_book_includes`] for the [`CONVERTED_BOOKS`] only, with the same exclusion guard.
@@ -381,6 +486,18 @@ fn game_mode_rows(text: &str) -> Vec<GameModeRow> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::BTreeSet;
+
+    /// decisions D-7: the book id of a Pathfinder book table row is its folder name, but an
+    /// adventure path part is `<path folder>_<part folder>`: two parts named `players_guide`
+    /// are two books, and every row of the table has its own id.
+    #[test]
+    fn an_adventure_path_part_is_named_by_its_path_and_part_folder() {
+        assert_eq!(pathfinder_book_id("pathfinder/paizo/adventure_path/kingmaker/players_guide"), "kingmaker_players_guide");
+        assert_eq!(pathfinder_book_id("pathfinder/paizo/campaign_setting/inner_sea_primer"), "inner_sea_primer");
+        let ids: BTreeSet<String> = BOOK_DIRS.books(GameSystem::Pathfinder1e).iter().map(|d| pathfinder_book_id(d)).collect();
+        assert_eq!(ids.len(), BOOK_DIRS.books(GameSystem::Pathfinder1e).len());
+    }
 
     /// The exclusion guard: a registered book whose `.pcc` reaches a file of an excluded book
     /// is refused by name, even though the file exists and the include resolves.

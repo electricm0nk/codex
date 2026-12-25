@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Oracle ~ Reclusive",
+    "name": "Reclusive",
+    "class": "Oracle",
+    "description": "You are reclusive and paranoid to the point that your allies cannot easily help you in times of stress or unease. Whenever you are in combat, your allies must succeed at a melee touch attack to affect you with touch spells, and you must attempt saving throws to resist all spells cast by anyone other than yourself, even those cast by allies. Instantaneous spells you cast only on yourself affect you as though your caster level were 1 higher. Any spells you cast only on yourself affect you as if they were modified by the Extend Spell feat. This does not increase their level or casting time.|PRECLASS:1,OracleCurseLVL=5 You are immune to charm spells and spell-like abilities.|PRECLASS:1,OracleCurseLVL=10 You gain spell resistance %1.|OracleCurseLVL+10|PRECLASS:1,OracleCurseLVL=15",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Oracle ~ Reclusive"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleCurse"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "You are reclusive and paranoid to the point that your allies cannot easily help you in times of stress or unease. Whenever you are in combat, your allies must succeed at a melee touch attack to affect you with touch spells, and you must attempt saving throws to resist all spells cast by anyone other than yourself, even those cast by allies. Instantaneous spells you cast only on yourself affect you as though your caster level were 1 higher."
+      },
+      {
+        "key": "DESC",
+        "value": "Any spells you cast only on yourself affect you as if they were modified by the Extend Spell feat. This does not increase their level or casting time.|PRECLASS:1,OracleCurseLVL=5"
+      },
+      {
+        "key": "DESC",
+        "value": "You are immune to charm spells and spell-like abilities.|PRECLASS:1,OracleCurseLVL=10"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain spell resistance %1.|OracleCurseLVL+10|PRECLASS:1,OracleCurseLVL=15"
+      },
+      {
+        "key": "SR",
+        "value": "OracleCurseLVL+10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 198,
+    "record_key": "Oracle ~ Reclusive"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

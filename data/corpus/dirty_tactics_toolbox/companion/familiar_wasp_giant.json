@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:53:30Z",
+  "data": {
+    "ability_keys": [],
+    "corpus_key": "Familiar (Wasp (Giant))",
+    "external_ability_refs": [],
+    "key": "dirty_tactics_toolbox:companion:familiar_wasp_giant",
+    "monster_class": "Vermin:1",
+    "name": "Familiar (Wasp (Giant))",
+    "natural_armor": 3,
+    "natural_attacks": [
+      {
+        "damage_dice": "1d2",
+        "name": "Sting"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Vermin",
+    "reach_feet": 0,
+    "record_type": "creature",
+    "size": "T",
+    "source_page": "p.17",
+    "speeds": [
+      {
+        "feet": 10,
+        "mode": "Walk"
+      },
+      {
+        "feet": 40,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": -8
+      },
+      {
+        "ability": "DEX",
+        "amount": 6
+      },
+      {
+        "ability": "INT",
+        "amount": 0
+      },
+      {
+        "ability": "WIS",
+        "amount": 0
+      },
+      {
+        "ability": "CHA",
+        "amount": -8
+      }
+    ],
+    "type_segments": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_races_companion.lst",
+    "sha256": "f7b14cec63d7145ef32b03441b0d037c6d82d29971f251df2b6e55fc6ae306bc",
+    "line": 11,
+    "record_key": "Familiar (Wasp (Giant))"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

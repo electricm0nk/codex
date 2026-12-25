@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:47Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_pi_gateway_to_the_east_qgtte_deities_lst_6)",
+    "name": "Codex-Named Unit (deity_pi_gateway_to_the_east_qgtte_deities_lst_6)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Healing,Knowledge,Law,Rune,Strength|PREALIGN:LN,LG,LE,TN"
+      },
+      {
+        "key": "DESC",
+        "value": "God Of History, Knowledge, Self-Perfection"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Pathfinder Chronicles"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Unarmed Strike"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_deities.lst",
+    "sha256": "fad32a1eb24e68e359ae2d14eee026c0ad1860499133afb832624fb693a91ba1",
+    "line": 6,
+    "record_key": "Codex-Named Unit (deity_pi_gateway_to_the_east_qgtte_deities_lst_6)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "qadira_gateway_to_the_east:qgtte_deities.lst:6"
+  }
+}

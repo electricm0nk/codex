@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:36Z",
+  "data": {
+    "key": "Trait ~ Methodical Mind",
+    "name": "Methodical Mind",
+    "description": "When you awake with nothing but hazy memories, you begin carefully cataloging your thoughts to determine the reasons for your condition and where you might be. This comforts you, and you know deep down that you have always relied on your ordered mind and pragmatic approach to face challenges. You use this focus and sensibility to your advantage as you investigate your current dire situation. Choose three Knowledge skills. You gain a +1 trait bonus on Knowledge checks of these kinds and on concentration checks. In addition, choose one Knowledge skill. When researching, you are considered to have Skill Focus for that Knowledge skill when determining what die you roll to reduce a library's knowledge points (kp). See Pathfinder RPG Ultimate Intrigue for more information on research rules.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Methodical Mind"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Methodical Mind],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "When you awake with nothing but hazy memories, you begin carefully cataloging your thoughts to determine the reasons for your condition and where you might be. This comforts you, and you know deep down that you have always relied on your ordered mind and pragmatic approach to face challenges. You use this focus and sensibility to your advantage as you investigate your current dire situation. Choose three Knowledge skills. You gain a +1 trait bonus on Knowledge checks of these kinds and on concentration checks. In addition, choose one Knowledge skill. When researching, you are considered to have Skill Focus for that Knowledge skill when determining what die you roll to reduce a library's knowledge points (kp). See Pathfinder RPG Ultimate Intrigue for more information on research rules."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TYPE=Knowledge"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|%LIST|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+1 trait bonus on Knowledge %1 checks of these kinds and on concentration checks. In addition, choose one Knowledge skill. When researching, you are considered to have Skill Focus for that Knowledge skill when determining what die you roll to reduce a library's knowledge points (kp). See Pathfinder RPG Ultimate Intrigue for more information on research rules.|%LIST"
+      },
+      {
+        "key": "SELECT",
+        "value": "3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/strange_aeons/players_guide/sa_abilities.lst",
+    "sha256": "4410c54fbf55c9fd4b84ba55ab235f56f6bada9698f3b7ba2301dbc0e48f083c",
+    "line": 9,
+    "record_key": "Trait ~ Methodical Mind"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

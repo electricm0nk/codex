@@ -48,9 +48,9 @@
     "line": 386,
     "record_key": "Slotted Ioun Stone Resonant Power ~ 72"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

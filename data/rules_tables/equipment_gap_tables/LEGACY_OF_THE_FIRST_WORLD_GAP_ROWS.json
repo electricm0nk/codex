@@ -1,0 +1,113 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/LEGACY_OF_THE_FIRST_WORLD_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "LOTFW",
+      "key": "Chroma Grenade",
+      "name": "Chroma Grenade",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 2.0,
+      "description": "Lighting the fuse is a move action; 1d3 rounds later, the grenade explodes, spewing sparks and gases that fill a 10-foot-radius area. Creatures in the area are dazzled and take a -2 penalty on saving throws against illusion (pattern) spells for 3 rounds (DC 15 Will negates).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOTFW",
+      "key": "Vine Tube",
+      "name": "Vine Tube",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOTFW",
+      "key": "Charm of the Thriceborn",
+      "name": "Charm of the Thriceborn",
+      "category": "MagicItems",
+      "cost_gp": 2400.0,
+      "weight_lbs": null,
+      "description": "At start of day, owner rolls 3 d20s, keeping the results. During the day, owner can replace a d20 roll with one of these results.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOTFW",
+      "key": "Clandestine Horseshoes",
+      "name": "Clandestine Horseshoes",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": 12.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOTFW",
+      "key": "Hood of Privacy",
+      "name": "Hood of Privacy",
+      "category": "MagicItems",
+      "cost_gp": 120000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOTFW",
+      "key": "Ribbon of the Three",
+      "name": "Ribbon of the Three",
+      "category": "MagicItems",
+      "cost_gp": 60000.0,
+      "weight_lbs": null,
+      "description": "The wearer is constantly under the effect of threefold face.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOTFW",
+      "key": "Rod (Thriceborn/Lesser)",
+      "name": "Rod (Thriceborn/Lesser)",
+      "category": "MagicItems",
+      "cost_gp": 2500.0,
+      "weight_lbs": 5.0,
+      "description": "Wielder can cast up to three spells per day through rod, forcing target to roll 3 save and take middle result. Affects spells up to 3rd level. Can't be used with metamagic rods or the Persistent Spell feat.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOTFW",
+      "key": "Rod (Thriceborn)",
+      "name": "Rod (Thriceborn)",
+      "category": "MagicItems",
+      "cost_gp": 6500.0,
+      "weight_lbs": 5.0,
+      "description": "Wielder can cast up to three spells per day through rod, forcing target to roll 3 save and take middle result. Affects spells up to 6th level. Can't be used with metamagic rods or the Persistent Spell feat.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOTFW",
+      "key": "Rod (Thriceborn/Greater)",
+      "name": "Rod (Thriceborn/Greater)",
+      "category": "MagicItems",
+      "cost_gp": 19500.0,
+      "weight_lbs": 5.0,
+      "description": "Wielder can cast up to three spells per day through rod, forcing target to roll 3 save and take middle result. Affects spells up to 9th level. Can't be used with metamagic rods or the Persistent Spell feat.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "LOTFW",
+      "key": "Whispering Gloves",
+      "name": "Whispering Gloves",
+      "category": "MagicItems",
+      "cost_gp": 1000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

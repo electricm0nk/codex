@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Astral",
+    "name": "Astral",
+    "class": null,
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Astral"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Bloodrager Draconic Bloodline"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Draconic Bloodline Choice"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BloodragerDraconicBloodline_Astral|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BloodragerDraconicBloodline_Astral|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BloodragerDraconicBloodline_BW_Line|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BloodragerDraconicBloodline_Bludgeoning|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BloodragerDraconicBloodline_Esoteric|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 107,
+    "record_key": "Astral"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

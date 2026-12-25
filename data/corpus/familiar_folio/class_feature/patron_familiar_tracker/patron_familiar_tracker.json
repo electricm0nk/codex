@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Patron Familiar Tracker",
+    "name": "Patron Familiar Tracker",
+    "class": null,
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Patron Familiar ~ Supernatural Speed|PREABILITY:1,CATEGORY=Special Ability,Witch Patron ~ Agility"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Patron Familiar ~ Animal Speaker|PREABILITY:1,CATEGORY=Special Ability,Witch Patron ~ Animals"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Patron Familiar ~ Distracting|PREABILITY:1,CATEGORY=Special Ability,Witch Patron ~ Deception"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Patron Familiar ~ Elemental Touch|PREABILITY:1,CATEGORY=Special Ability,Witch Patron ~ Elements"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Patron Familiar ~ Endure Afflictions|PREABILITY:1,CATEGORY=Special Ability,Witch Patron ~ Endurance"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Patron Familiar ~ Diseased Touch|PREABILITY:1,CATEGORY=Special Ability,Witch Patron ~ Plague"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Patron Familiar ~ Fearsome Shadows|PREABILITY:1,CATEGORY=Special Ability,Witch Patron ~ Shadow"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Patron Familiar ~ Strength of Mind|PREABILITY:1,CATEGORY=Special Ability,Witch Patron ~ Strength"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Patron Familiar ~ Shapechanging Familiar|PREABILITY:1,CATEGORY=Special Ability,Witch Patron ~ Transformation"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Patron Familiar ~ Familiar's Illusions|PREABILITY:1,CATEGORY=Special Ability,Witch Patron ~ Trickery"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Patron Familiar ~ Amphibious Familiar|PREABILITY:1,CATEGORY=Special Ability,Witch Patron ~ Water"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Patron Familiar ~ Preternatural Wisdom|PREABILITY:1,CATEGORY=Special Ability,Witch Patron ~ Wisdom"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 119,
+    "record_key": "Patron Familiar Tracker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

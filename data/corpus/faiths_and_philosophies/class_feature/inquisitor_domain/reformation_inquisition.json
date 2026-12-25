@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Inquisitor Domain ~ Reformation Inquisition",
+    "name": "Reformation Inquisition",
+    "class": "Inquisitor Domain",
+    "description": "You can speak with divine persuasiveness.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisitor Domain ~ Reformation Inquisition"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InquisitorDomain.Inquisition"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainReformationLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainReformationDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainReformationTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can speak with divine persuasiveness."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Reformation Domain ~ Inspired Rhetoric"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Reformation Domain ~ Blessed Correction|PREVARGTEQ:DomainReformationLVL,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Reformation Domain ~ Awaken Discontent|PREVARGTEQ:DomainReformationLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainReformationLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainReformationDC|10+(DomainReformationLVL/2)+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainReformationTimes|DomainPowerTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 99,
+    "record_key": "Inquisitor Domain ~ Reformation Inquisition"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

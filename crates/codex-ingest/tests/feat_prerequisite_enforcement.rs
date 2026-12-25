@@ -233,40 +233,47 @@ fn the_pre_kind_census_is_the_real_one() {
         // (this test's own failing-run output; `grep -o 'PRE[A-Z]*:' anar_feats.lst | sort | uniq -c`
         // gives PRERACE 11 = 9 + 2 negated).
         // Land of batches 2 to 4 (24 books): every kind re-set from this test's own failing-run output (`left`).
-        ("!PREABILITY", 42),
-        ("!PREALIGN", 6),
+        // The land of batches 1 to 13: every kind re-set from this test's failing-run output (`left`); five new
+        // kinds, declared unmodelled in `pre_tokens.rs`.
+        ("PREBASESIZEEQ", 3),
+        ("PREDEITYDOMAIN", 1),
+        ("PREGENDER", 1),
+        ("PRELANG", 3),
+        ("PRESUBCLASS", 1),
+        ("!PREABILITY", 51),
+        ("!PREALIGN", 7),
         // Land of batches 2 to 4: the first negated PRECLASS (this test's failing-run output).
-        ("!PRECLASS", 1),
+        ("!PRECLASS", 2),
         // martial_arts_handbook's 67 feats add PREABILITY +77, PRECLASS +6, PREMULT +22, PREPCLEVEL +1,
         // PREPROFWITHSHIELD +1, PRERACE +3, PRESKILL +8, PRETEXT +35, PRETOTALAB +34 and PREVARGTEQ +49
         // (this test's own failing-run output; 236 clauses, every kind already modelled except PRETEXT and
         // PREPROFWITHSHIELD, declared unmodelled in `pre_tokens.rs`).
         ("!PRERACE", 3),
-        ("PREABILITY", 2153),
-        ("PREALIGN", 38),
+        ("PREABILITY", 2582),
+        ("PREALIGN", 44),
         // heroes_of_golarion's 21 feats add PREATT +2 (new, modelled as a base-attack floor in `pre_tokens.rs`),
         // PREVARNEQ +1 (new, declared unmodelled), PREABILITY +15, PRECLASS +1, PREDEITY +2, PREFACT +13,
         // PREMULT +6, PRESKILL +5, PRESTAT +1, PRETEXT +3, PREVARGTEQ +2, PREWEAPONPROF +2 (this test's own
         // failing-run output, diffed per kind).
         ("PREATT", 2),
-        ("PRECHECKBASE", 4),
-        ("PRECLASS", 203),
-        ("PREDEITY", 91),
+        ("PRECHECKBASE", 22),
+        ("PRECLASS", 241),
+        ("PREDEITY", 112),
         ("PREDEITYALIGN", 2),
         ("PREDOMAIN", 5),
         ("PREDR", 1),
-        ("PREFACT", 273),
+        ("PREFACT", 311),
         ("PREHANDSGTEQ", 1),
         ("PREHD", 9),
         ("PRELEGSGTEQ", 1),
-        ("PRELEVEL", 51),
+        ("PRELEVEL", 70),
         ("PRELEVELMAX", 2),
-        ("PREMOVE", 5),
-        ("PREMULT", 605),
-        ("PREPCLEVEL", 15),
+        ("PREMOVE", 8),
+        ("PREMULT", 705),
+        ("PREPCLEVEL", 19),
         ("PREPROFWITHARMOR", 7),
-        ("PREPROFWITHSHIELD", 10),
-        ("PRERACE", 76),
+        ("PREPROFWITHSHIELD", 11),
+        ("PRERACE", 102),
         ("PRERULE", 4),
         ("PRESIZEEQ", 2),
         // blood_of_the_beast's 26 feats add PRESIZEGT +1 (new, declared unmodelled), !PREABILITY +1, PREABILITY +27,
@@ -274,29 +281,29 @@ fn the_pre_kind_census_is_the_real_one() {
         // PREVARGTEQ +8, PREWEAPONPROF +1 (this test's own failing-run output, diffed per kind): +89 clauses.
         ("PRESIZEGT", 1),
         ("PRESIZEGTEQ", 3),
-        ("PRESIZELTEQ", 7),
+        ("PRESIZELTEQ", 12),
         // STC-50 batch 1 feats add PREREGION 3 (new, declared unmodelled) and move 11 kinds (this test's failing-run output).
         // STC-50 batch 2 feats move 16 kinds (J2, this test's failing-run output).
         ("PREREGION", 3),
-        ("PRESKILL", 484),
-        ("PRESPELL", 46),
-        ("PRESPELLCAST", 15),
+        ("PRESKILL", 637),
+        ("PRESPELL", 59),
+        ("PRESPELLCAST", 20),
         ("PRESPELLDESCRIPTOR", 2),
-        ("PRESPELLSCHOOL", 1),
+        ("PRESPELLSCHOOL", 2),
         ("PRESPELLSCHOOLSUB", 2),
-        ("PRESPELLTYPE", 21),
-        ("PRESTAT", 293),
+        ("PRESPELLTYPE", 27),
+        ("PRESTAT", 357),
         ("PRETEMPLATE", 45),
-        ("PRETEXT", 555),
-        ("PRETOTALAB", 533),
-        ("PREVAREQ", 18),
+        ("PRETEXT", 900),
+        ("PRETOTALAB", 634),
+        ("PREVAREQ", 23),
         ("PREVARGT", 22),
-        ("PREVARGTEQ", 1276),
-        ("PREVARLT", 4),
+        ("PREVARGTEQ", 1458),
+        ("PREVARLT", 5),
         ("PREVARLTEQ", 2),
         ("PREVARNEQ", 1),
         ("PREVISION", 2),
-        ("PREWEAPONPROF", 28),
+        ("PREWEAPONPROF", 42),
     ]
     .into_iter()
     .map(|(kind, count)| (kind.to_owned(), count))
@@ -358,13 +365,15 @@ fn the_pre_kind_census_is_the_real_one() {
     // (this test's own failing-run output).
     // 6116 -> 6204: the STC-50 batch 2 feats (J2, this test's own failing-run output).
     // 6204 -> 6976: the land of batches 2 to 4 (the census above, set from this test's own failing-run output).
-    assert_eq!(total, 6976);
+    // 6976 -> 8594 (modelled 6051 -> 7220): the land of batches 1 to 13 (the census above; the modelled sum is that
+    // census over `MODELLED_KINDS`).
+    assert_eq!(total, 8594);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 6051); // 5367 -> 5418 with the STC-50 batch 2 feats (J2); -> 6051 with batches 2 to 4 (the census above)
+    assert_eq!(modelled, 7220); // 5367 -> 5418 with the STC-50 batch 2 feats (J2); -> 6051 with batches 2 to 4 (the census above)
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the
@@ -413,7 +422,7 @@ fn the_number_of_records_carrying_any_prerequisite_is_the_real_one() {
     // + 46 of the STC-50 batch 2 feat gap rows (J2, this test's failing run).
     // + 129 of the batch 3 feat gap rows (J3, this test's failing run).
     // + 92 of the batch 4 feat gap rows (J4, this test's failing run).
-    assert_eq!(with_any, 2591, "of 2825"); // + 26 of blood_of_the_beast's 26; // + 15 of haunted_heroes_handbook's 20; // + 13 of occult_origins (every row carries one); // + 14 of advanced_class_origins (every row carries one)
+    assert_eq!(with_any, 3197, "of 2825"); // + 26 of blood_of_the_beast's 26; // + 15 of haunted_heroes_handbook's 20; // + 13 of occult_origins (every row carries one); // + 14 of advanced_class_origins (every row carries one)
 }
 
 // ---------------------------------------------------------------------------
@@ -622,7 +631,7 @@ fn every_ineligible_feat_states_a_reason_for_every_build() {
         let level = input.chosen.class_levels[0].level;
         let facts = prereq_facts(input);
         let reports = evaluate_every_catalog_feat(&facts);
-        assert_eq!(reports.len(), 2825); // + 26 of blood_of_the_beast: 2472 -> 2498; // + 21 of heroes_of_golarion: 2451 -> 2472; // + 20 of haunted_heroes_handbook: 2431 -> 2451; // + 13 of occult_origins: 2418 -> 2431; // + 14 of advanced_class_origins: 2404 -> 2418; // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324; + 13 of animal_archive: 2324 -> 2337; + 67 of martial_arts_handbook: 2337 -> 2404.
+        assert_eq!(reports.len(), 3477); // + 26 of blood_of_the_beast: 2472 -> 2498; // + 21 of heroes_of_golarion: 2451 -> 2472; // + 20 of haunted_heroes_handbook: 2431 -> 2451; // + 13 of occult_origins: 2418 -> 2431; // + 14 of advanced_class_origins: 2404 -> 2418; // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324; + 13 of animal_archive: 2324 -> 2337; + 67 of martial_arts_handbook: 2337 -> 2404.
         for report in &reports {
             if report.is_eligible {
                 assert_eq!(report.unavailable_reason(), None);

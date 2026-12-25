@@ -1,0 +1,166 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/HALFLINGS_OF_GOLARION_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "HAOG",
+      "key": "Sling (Double)",
+      "name": "Sling (Double)",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HAOG",
+      "key": "Sling (Stiched)",
+      "name": "Sling (Stiched)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HAOG",
+      "key": "Little Starstones",
+      "name": "Little Starstones",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0005,
+      "weight_lbs": 0.2,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HAOG",
+      "key": "Little Starstones (10)",
+      "name": "Little Starstones (10)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.005,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HAOG",
+      "key": "Sharpstones",
+      "name": "Sharpstones",
+      "category": "ArmsArmor",
+      "cost_gp": 0.1,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HAOG",
+      "key": "Sharpstones (10)",
+      "name": "Sharpstones (10)",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HAOG",
+      "key": "Softstones",
+      "name": "Softstones",
+      "category": "ArmsArmor",
+      "cost_gp": 0.01,
+      "weight_lbs": 0.4,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HAOG",
+      "key": "Softstones (10)",
+      "name": "Softstones (10)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.1,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HAOG",
+      "key": "Spongestones",
+      "name": "Spongestones",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.2,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HAOG",
+      "key": "Spongestones (10)",
+      "name": "Spongestones (10)",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HAOG",
+      "key": "Dragon Punch Whiskey (Cup)",
+      "name": "Dragon Punch Whiskey (Cup)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HAOG",
+      "key": "Codex-Named Unit (equipment_halflings_of_pi_haog_equip_general_lst_11)",
+      "name": "Codex-Named Unit (equipment_halflings_of_pi_haog_equip_general_lst_11)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": [
+        "haog_equip_general",
+        11
+      ]
+    },
+    {
+      "book": "HAOG",
+      "key": "Luglurch Ale (Gallon)",
+      "name": "Luglurch Ale (Gallon)",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HAOG",
+      "key": "Luglurch Ale (Mug)",
+      "name": "Luglurch Ale (Mug)",
+      "category": "General",
+      "cost_gp": 0.4,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HAOG",
+      "key": "Sacred Keepsake",
+      "name": "Sacred Keepsake",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

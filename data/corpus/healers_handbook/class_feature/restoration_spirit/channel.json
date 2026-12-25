@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Restoration Spirit ~ Channel",
+    "name": "Channel",
+    "class": "Shaman",
+    "description": "You can unleash a wave of positive energy. You must choose to deal %1d%2 points of positive energy damage to undead creatures or to heal living creatures of %1d%2 points of damage. Creatures that take damage from channeled energy receive a DC %3 Will save to halve the damage. You can use this ability %4 times per day.|ShamanChannelDice|ShamanChannelDieSize|ShamanChannelDC|ShamanChannelTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Restoration Spirit ~ Channel"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Feature.SpecialQuality.Supernatural.ChannelEnergy.Channel Energy.Channel Energy Positive.Channel Positive Energy"
+      },
+      {
+        "key": "SERVESAS",
+        "value": "ABILITY=Special Ability|Channel Positive Energy"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanChannelTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanChannelLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanChannelDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanChannelDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanChannelDieSize|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can unleash a wave of positive energy. You must choose to deal %1d%2 points of positive energy damage to undead creatures or to heal living creatures of %1d%2 points of damage. Creatures that take damage from channeled energy receive a DC %3 Will save to halve the damage. You can use this ability %4 times per day.|ShamanChannelDice|ShamanChannelDieSize|ShamanChannelDC|ShamanChannelTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanChannelTimes|1+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanChannelLVL|ShamanSpiritLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanChannelDieSize|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanChannelDice|(ShamanChannelLVL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanChannelDC|10+(ShamanChannelLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanChannelLVL|ShamanChannelLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1d%2, DC %3, %4/day)|ShamanChannelDice|ShamanChannelDieSize|ShamanChannelDC|ShamanChannelTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|ShamanChannelTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 126,
+    "record_key": "Restoration Spirit ~ Channel"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

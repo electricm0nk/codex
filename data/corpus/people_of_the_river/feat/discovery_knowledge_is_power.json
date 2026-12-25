@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
+    "key": "Discovery (Knowledge Is Power)",
+    "category": "Discovery",
+    "name": "Discovery (Knowledge Is Power)",
+    "description": "Your understanding of physical forces gives you power over them. You add your Intelligence modifier on combat maneuver checks and to your CMD. You also add your Intelligence modifier on Strength checks to break or lift objects.",
+    "prerequisites": [
+      "PREVARGTEQ:FeatQualifier_WizardLVL,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_feats.lst",
+    "sha256": "746d5df2f783cef41d8ebc9b7f17e774534c2ae5a06d164bb78a6db939b68a82",
+    "line": 13,
+    "record_key": "Discovery (Knowledge Is Power)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

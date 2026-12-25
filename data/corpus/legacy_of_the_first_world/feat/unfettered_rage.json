@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Unfettered Rage",
+    "category": "General",
+    "name": "Unfettered Rage",
+    "description": "When no allies are nearby, you can safely unleash the full extent of your fury. While raging, when you make a full attack with a melee weapon, you can expend an extra round of rage and make one additional attack at your highest base attack bonus, taking a -2 penalty on all of your attacks and a -2 penalty to your AC until your next turn. You cannot use this ability if there are any allies within 5 feet of you or of any squares you threaten. This benefit does not stack with similar effects, such as haste.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Rage",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_feats.lst",
+    "sha256": "3941700591b4e2e0d560465f334a95eb0c677db42a8cd913d54255984b09549f",
+    "line": 16,
+    "record_key": "Unfettered Rage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

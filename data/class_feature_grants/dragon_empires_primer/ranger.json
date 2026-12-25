@@ -1,0 +1,47 @@
+[
+  {
+    "key": "Ranger Yokai Hunter ~ Favored Yokai",
+    "class": "Ranger",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+      "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+      "line": 11
+    }
+  },
+  {
+    "key": "Ranger Yokai Hunter ~ Resist Yokai",
+    "class": "Ranger",
+    "level": 12,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+      "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+      "line": 11
+    }
+  },
+  {
+    "key": "Ranger Yokai Hunter ~ Yokai Sense",
+    "class": "Ranger",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+      "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+      "line": 11
+    }
+  }
+]

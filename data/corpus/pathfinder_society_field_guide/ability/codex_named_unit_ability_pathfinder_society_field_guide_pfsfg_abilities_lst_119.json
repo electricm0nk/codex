@@ -56,9 +56,9 @@
     "line": 119,
     "record_key": "Codex-Named Unit (ability_pathfinder_society_field_guide_pfsfg_abilities_lst_119)"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "PI-REDACTED",
   "pi_field": "description,name,raw_tokens",

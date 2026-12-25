@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T12:40:01Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Insinuator ~ Code of Conduct",
     "name": "Code of Conduct",
-    "class": "Insinuator",
+    "class": "Antipaladin",
     "description": "An insinuator must always work toward his own self-interest, enrichment, or glory, and must also abide by the moral strictures of whatever outsider they have chosen to invoke that day (see invocation below). If the insinuator breaks an invoked outsider’s code, he cannot invoke outsiders of that same alignment until he seeks atonement, although outsiders of other alignments may still heed his call.",
     "raw_tokens": [
       {

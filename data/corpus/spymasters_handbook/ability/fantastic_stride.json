@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:49:16Z",
+  "data": {
+    "key": "Vigilante Talent ~ Fantastic Stride",
+    "name": "Fantastic Stride",
+    "description": "The vigilante gains Spring Attack as a bonus feat, ignoring its prerequisites. At 10th level and every 4 levels thereafter, the vigilante can designate one additional creature when he uses Spring Attack. The vigilante's movement this round does not provoke attacks of opportunity from any of these secondary creatures.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vigilante Talent ~ Fantastic Stride"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vigilante Talent.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Vigilante Talent ~ Fantastic Stride"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "VigilanteTalentLVL,6"
+      },
+      {
+        "key": "DESC",
+        "value": "The vigilante gains Spring Attack as a bonus feat, ignoring its prerequisites. At 10th level and every 4 levels thereafter, the vigilante can designate one additional creature when he uses Spring Attack. The vigilante's movement this round does not provoke attacks of opportunity from any of these secondary creatures."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Spring Attack"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/smh_abilities.lst",
+    "sha256": "1ece96e9956121eed5f3d2437716760b3f5a164c4c2e65aa448983fba69fa6b1",
+    "line": 112,
+    "record_key": "Vigilante Talent ~ Fantastic Stride"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -36,9 +36,9 @@
     "line": 41,
     "record_key": "Equipment ~ Scarlet and blue Sphere"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

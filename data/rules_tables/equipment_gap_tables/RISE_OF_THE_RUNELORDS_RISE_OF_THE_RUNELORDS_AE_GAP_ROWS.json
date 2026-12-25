@@ -1,0 +1,378 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/RISE_OF_THE_RUNELORDS_RISE_OF_THE_RUNELORDS_AE_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "RotR",
+      "key": "Anathema Archive",
+      "name": "Anathema Archive",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Anima Focus",
+      "name": "Anima Focus",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Boots of the Mire",
+      "name": "Boots of the Mire",
+      "category": "General",
+      "cost_gp": 3500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Chellen (Sword of Greed)",
+      "name": "Chellan, Sword of Greed",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Elixir of the Peaks",
+      "name": "Elixir of the Peaks",
+      "category": "General",
+      "cost_gp": 2450.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Fanged Falchion",
+      "name": "Fanged Falchion",
+      "category": "General",
+      "cost_gp": 22375.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Fog-Cutting Lenses",
+      "name": "Fog-Cutting Lenses",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Impaler of Thorns",
+      "name": "Impaler of Thorns",
+      "category": "General",
+      "cost_gp": 9000.0,
+      "weight_lbs": 9.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Ioun Stone (Amber Spindle)",
+      "name": "Ioun Stone (Amber Spindle)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Ioun Stone (Crimson Sphere)",
+      "name": "Ioun Stone (Crimson Sphere)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Ioun Stone (Emerald Ellipsoid)",
+      "name": "Ioun Stone (Emerald Ellipsoid)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Ioun Stone (Onyx Rhomboid)",
+      "name": "Ioun Stone (Onyx Rhomboid)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Codex-Named Unit (equipment_rise_of_the_runelords_rise_of_the_runelords_ae_rotr_equip_lst_21)",
+      "name": "Codex-Named Unit (equipment_rise_of_the_runelords_rise_of_the_runelords_ae_rotr_equip_lst_21)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": [
+        "rotr_equip",
+        21
+      ]
+    },
+    {
+      "book": "RotR",
+      "key": "Medusa Mask",
+      "name": "Medusa Mask",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Repear's Mask",
+      "name": "Repear's Mask",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Revelation Quill",
+      "name": "Revelation Quill",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Robe of Runes",
+      "name": "Robe of Runes",
+      "category": "General",
+      "cost_gp": 44000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Codex-Named Unit (equipment_rise_of_the_runelords_rise_of_the_runelords_ae_rotr_equip_lst_26)",
+      "name": "Codex-Named Unit (equipment_rise_of_the_runelords_rise_of_the_runelords_ae_rotr_equip_lst_26)",
+      "category": "General",
+      "cost_gp": 198000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": [
+        "rotr_equip",
+        26
+      ]
+    },
+    {
+      "book": "RotR",
+      "key": "Runechill Hatchet",
+      "name": "Runechill Hatchet",
+      "category": "General",
+      "cost_gp": 5312.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Runeslave Cauldron",
+      "name": "Runeslave Cauldron",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 900.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Runewell (Minor)",
+      "name": "Runewell (Minor)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 900.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Runewell Amulet",
+      "name": "Runewell Amulet",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Runewell of Greed",
+      "name": "Runewell of Greed",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 900.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Sadist's Lash",
+      "name": "Sadist's Lash",
+      "category": "General",
+      "cost_gp": 22301.0,
+      "weight_lbs": 1.0,
+      "description": "Deliver enchantment spells with range touch. Additionally, target DC 15 Will save or suffers -5 penalty on Will saves against all enchantment effects created by wielder.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Codex-Named Unit (equipment_rise_of_the_runelords_rise_of_the_runelords_ae_rotr_equip_lst_33)",
+      "name": "Codex-Named Unit (equipment_rise_of_the_runelords_rise_of_the_runelords_ae_rotr_equip_lst_33)",
+      "category": "General",
+      "cost_gp": 3500.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": [
+        "rotr_equip",
+        33
+      ]
+    },
+    {
+      "book": "RotR",
+      "key": "Codex-Named Unit (equipment_rise_of_the_runelords_rise_of_the_runelords_ae_rotr_equip_lst_34)",
+      "name": "Codex-Named Unit (equipment_rise_of_the_runelords_rise_of_the_runelords_ae_rotr_equip_lst_34)",
+      "category": "General",
+      "cost_gp": 35000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": [
+        "rotr_equip",
+        34
+      ]
+    },
+    {
+      "book": "RotR",
+      "key": "Codex-Named Unit (equipment_rise_of_the_runelords_rise_of_the_runelords_ae_rotr_equip_lst_35)",
+      "name": "Codex-Named Unit (equipment_rise_of_the_runelords_rise_of_the_runelords_ae_rotr_equip_lst_35)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": [
+        "rotr_equip",
+        35
+      ]
+    },
+    {
+      "book": "RotR",
+      "key": "Skinsaw Mask",
+      "name": "Skinsaw Mask",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Snakeskin Tunic",
+      "name": "Snakeskin Tunic",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Soul Lens",
+      "name": "Soul Lens",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Staff of Heaven and Earth",
+      "name": "Staff of Heaven and Earth",
+      "category": "General",
+      "cost_gp": 54000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Staff of Hungry Shadows",
+      "name": "Staff of Hungry Shadows",
+      "category": "General",
+      "cost_gp": 102500.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Staff of Mithral Might",
+      "name": "Staff of Mithral Might",
+      "category": "General",
+      "cost_gp": 55850.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Stalker's Mask",
+      "name": "Stalker's Mask",
+      "category": "General",
+      "cost_gp": 3500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RotR",
+      "key": "Talons of Leng",
+      "name": "Talons of Leng",
+      "category": "General",
+      "cost_gp": 67000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

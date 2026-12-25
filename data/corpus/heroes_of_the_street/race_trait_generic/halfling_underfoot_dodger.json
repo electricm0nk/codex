@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:43:59Z",
+  "data": {
+    "key": "Halfling ~ Underfoot Dodger",
+    "name": "Underfoot Dodger",
+    "description": "City-dwelling halflings do not treat crowd squares as difficult terrain and they gain a +5 bonus on Acrobatics checks to move through the spaces of larger foes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Halfling ~ Underfoot Dodger"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Halfling Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Underfoot Dodger],[!PREFACT:1,ABILITIES,Halfling_ReplaceFearless=true,Halfling_ReplaceWeaponFamiliarity=true]"
+      },
+      {
+        "key": "DESC",
+        "value": "City-dwelling halflings do not treat crowd squares as difficult terrain and they gain a +5 bonus on Acrobatics checks to move through the spaces of larger foes."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces fearless and weapon familiarity.|!PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Underfoot Dodger"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "FACT",
+        "value": "Halfling_ReplaceFearless|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Halfling_ReplaceWeaponFamiliarity|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_race.lst",
+    "sha256": "306d104ec01f8922afba2947e997c73771b5c76d7be6ebe75c85686795ffa883",
+    "line": 17,
+    "record_key": "Halfling ~ Underfoot Dodger"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

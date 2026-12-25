@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Masterpiece (Ancients' Flight)",
+    "school": null,
+    "level": 5,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_spells.lst",
+    "sha256": "e70c3547c809ab10706ff1a90668ebcfed848a273916cfa6d1b3224bdfaf79a6",
+    "line": 25,
+    "record_key": "Masterpiece (Ancients' Flight)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

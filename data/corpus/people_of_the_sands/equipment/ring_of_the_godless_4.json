@@ -1,0 +1,43 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 38000.0,
+    "description": null,
+    "key": "Ring of the Godless +4",
+    "name": "Ring of the Godless +4",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Rod"
+      },
+      {
+        "key": "COST",
+        "value": "38000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 31,
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_equip_general.lst",
+    "record_key": "Ring of the Godless +4",
+    "sha256": "78b65372731601ff86e67497594f109bd91e99f4f3f65f6648bbe999cc4e101c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

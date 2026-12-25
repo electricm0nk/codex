@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Disciple of Wholeness ~ Healing Ki",
+    "name": "Healing Ki",
+    "class": "Monk",
+    "description": "A disciple of wholeness can touch a creature as a swift action and spend 1 point from her ki pool to restore a number of hit points equal to 1d4 + %1 to that creature. If she has the wholeness of body class feature or ki power, she can spend 2 points to restore a number of hit points equal to 1d8 + %2 to a touched creature. She does not gain the ability to spend ki to gain an extra attack during a flurry of blows.|DiscipleOfWholenessHealingKiBonus|classlevel(\"Monk\")/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Disciple of Wholeness ~ Healing Ki"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Features.Disciple of WholenessClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DiscipleOfWholenessHealingKiBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A disciple of wholeness can touch a creature as a swift action and spend 1 point from her ki pool to restore a number of hit points equal to 1d4 + %1 to that creature. If she has the wholeness of body class feature or ki power, she can spend 2 points to restore a number of hit points equal to 1d8 + %2 to a touched creature. She does not gain the ability to spend ki to gain an extra attack during a flurry of blows.|DiscipleOfWholenessHealingKiBonus|classlevel(\"Monk\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DiscipleOfWholenessHealingKiBonus|max(1,classlevel(\"Monk\")/2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 244,
+    "record_key": "Disciple of Wholeness ~ Healing Ki"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

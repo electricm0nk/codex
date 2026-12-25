@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
+    "key": "Discovery (Faith Magic)",
+    "category": "Discovery",
+    "name": "Discovery (Faith Magic)",
+    "description": "[NOT IMPLEMENTED] Select one spell granted by a domain belonging to the god you worship. This spell must be at least 2 levels lower than the highest-level wizard spell you can cast. When you first prepare your spells for the day, you can prepare this spell once, using a spell slot 1 level higher than the spell's actual level. This is cast as a divine spell.",
+    "prerequisites": [
+      "PREVARGTEQ:FeatQualifier_WizardLVL,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 5,
+    "record_key": "Discovery (Faith Magic)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

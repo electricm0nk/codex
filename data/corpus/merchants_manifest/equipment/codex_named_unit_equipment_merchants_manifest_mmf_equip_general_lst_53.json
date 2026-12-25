@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_general_lst_53)",
+    "category": "General",
+    "name": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_general_lst_53)",
+    "cost_gp": 130.0,
+    "weight_lbs": 1.5,
+    "description": "[redacted PI]"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_general.lst",
+    "sha256": "f3e90d75e53dc1b5667b24071dddef0bf0ff3b2f6504ddbcdd17900a8f3448aa",
+    "line": 53,
+    "record_key": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_general_lst_53)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "merchants_manifest:mmf_equip_general.lst:53"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Discovery ~ Grease Bomb",
+    "name": "Grease Bomb*",
+    "class": "Alchemist",
+    "description": "When the alchemist creates a bomb, he can choose to have it create a grease slick upon detonation. When a grease bomb detonates, it coats an area equal to the bomb's splash radius in grease (as the grease spell) for %1 rounds. The DC of the Reflex save to avoid falling after a failed Acrobatics check is %2. A grease bomb can't affect items or armor.|AlchemistDiscoveryLVL|10+floor(AlchemistDiscoveryLVL/2)+INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Grease Bomb"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.AlchemistDiscovery.AlchemistBombModifier"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DiscoveryQualifyLVL,6"
+      },
+      {
+        "key": "DESC",
+        "value": "When the alchemist creates a bomb, he can choose to have it create a grease slick upon detonation. When a grease bomb detonates, it coats an area equal to the bomb's splash radius in grease (as the grease spell) for %1 rounds. The DC of the Reflex save to avoid falling after a failed Acrobatics check is %2. A grease bomb can't affect items or armor.|AlchemistDiscoveryLVL|10+floor(AlchemistDiscoveryLVL/2)+INT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities_class.lst",
+    "sha256": "9a1163c48c3c793d5e274e7e7d7582b63f0b9d0fce8d41e90ccebd64693f4976",
+    "line": 11,
+    "record_key": "Discovery ~ Grease Bomb"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

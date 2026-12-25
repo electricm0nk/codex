@@ -52,6 +52,7 @@ use std::fmt::Write as _;
 use std::path::PathBuf;
 
 use codex_ingest::pcgen_import::pcgen_desc;
+use codex::rules_core::codex_neutral_name::neutral_key;
 use codex::rules_core::pi_screening::{self, declared_product_identity};
 use codex::rules_core::pi_table_sweep::screen_generated_table;
 use codex::rules_core::rules_catalog::feats_all::FeatCatalogRecord;
@@ -408,6 +409,302 @@ const BOOK_INPUTS: &[BookInput] = &[
         files: &["pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_feats.lst"],
     },
     BookInput {
+        rule_set: RuleSetId::Asol,
+        slug: "andoran_spirit_of_liberty",
+        files: &["pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::Bog,
+        slug: "bastards_of_golarion",
+        files: &["pathfinder/paizo/player_companion/bastards_of_golarion/bog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::Ceod,
+        slug: "cheliax_empire_of_devils",
+        files: &["pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::CurseOfTheCrimsonThronePlayersGuide,
+        slug: "curse_of_the_crimson_throne_players_guide",
+        files: &["pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::HellsRebelsPlayersGuide,
+        slug: "hells_rebels_players_guide",
+        files: &["pathfinder/paizo/adventure_path/hells_rebels/players_guide/hrpg_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::IronGodsPlayersGuide,
+        slug: "iron_gods_players_guide",
+        files: &["pathfinder/paizo/adventure_path/iron_gods/players_guide/ig_abilities_feat.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::LegacyOfFirePlayersGuide,
+        slug: "legacy_of_fire_players_guide",
+        files: &["pathfinder/paizo/adventure_path/legacy_of_fire/players_guide/lofpg_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::RiseOfTheRunelordsRiseOfTheRunelordsAe,
+        slug: "rise_of_the_runelords_rise_of_the_runelords_ae",
+        files: &["pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::SecondDarknessAp15,
+        slug: "second_darkness_ap15",
+        files: &["pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::SecondDarknessAp16,
+        slug: "second_darkness_ap16",
+        files: &["pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::SecondDarknessAp17,
+        slug: "second_darkness_ap17",
+        files: &["pathfinder/paizo/adventure_path/second_darkness/ap17/ap17_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::SecondDarknessPlayersGuide,
+        slug: "second_darkness_players_guide",
+        files: &["pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::IronfangInvasionAp115,
+        slug: "ironfang_invasion_ap115",
+        files: &["pathfinder/paizo/adventure_path/ironfang_invasion/ap115/ap115_abilities_feat.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::IronfangInvasionAp116,
+        slug: "ironfang_invasion_ap116",
+        files: &["pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_abilities_feat.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::DragonEmpiresPrimer,
+        slug: "dragon_empires_primer",
+        files: &["pathfinder/paizo/player_companion/dragon_empires_primer/dep_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::DragonslayersHandbook,
+        slug: "dragonslayers_handbook",
+        files: &["pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::DungeoneersHandbook,
+        slug: "dungeoneers_handbook",
+        files: &["pathfinder/paizo/player_companion/dungeoneers_handbook/dh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::Dog,
+        slug: "dwarves_of_golarion",
+        files: &["pathfinder/paizo/player_companion/dwarves_of_golarion/dog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::ElementalMastersHandbook,
+        slug: "elemental_masters_handbook",
+        files: &["pathfinder/paizo/player_companion/elemental_masters_handbook/emh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::Eog,
+        slug: "elves_of_golarion",
+        files: &["pathfinder/paizo/player_companion/elves_of_golarion/eog_abilities_feat.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::FaithsAndPhilosophies,
+        slug: "faiths_and_philosophies",
+        files: &["pathfinder/paizo/player_companion/faiths_and_philosophies/fap_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::FaithsOfBalance,
+        slug: "faiths_of_balance",
+        files: &["pathfinder/paizo/player_companion/faiths_of_balance/fob_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::FaithsOfCorruption,
+        slug: "faiths_of_corruption",
+        files: &["pathfinder/paizo/player_companion/faiths_of_corruption/foc_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::FaithsOfPurity,
+        slug: "faiths_of_purity",
+        files: &["pathfinder/paizo/player_companion/faiths_of_purity/fop_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::FamiliarFolio,
+        slug: "familiar_folio",
+        files: &["pathfinder/paizo/player_companion/familiar_folio/ff_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::GiantHuntersHandbook,
+        slug: "giant_hunters_handbook",
+        files: &["pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::Gnog,
+        slug: "gnomes_of_golarion",
+        files: &["pathfinder/paizo/player_companion/gnomes_of_golarion/gnog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::Goog,
+        slug: "goblins_of_golarion",
+        files: &["pathfinder/paizo/player_companion/goblins_of_golarion/goog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::Haog,
+        slug: "halflings_of_golarion",
+        files: &["pathfinder/paizo/player_companion/halflings_of_golarion/haog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::HarrowHandbook,
+        slug: "harrow_handbook",
+        files: &["pathfinder/paizo/player_companion/harrow_handbook/hh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::HealersHandbook,
+        slug: "healers_handbook",
+        files: &["pathfinder/paizo/player_companion/healers_handbook/hhb_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::HeroesOfTheHighCourt,
+        slug: "heroes_of_the_high_court",
+        files: &["pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::HeroesOfTheStreet,
+        slug: "heroes_of_the_street",
+        files: &["pathfinder/paizo/player_companion/heroes_of_the_street/hots_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::HeroesOfTheWild,
+        slug: "heroes_of_the_wild",
+        files: &["pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::KnightsOfTheInnerSea,
+        slug: "knights_of_the_inner_sea",
+        files: &["pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::Kog,
+        slug: "kobolds_of_golarion",
+        files: &["pathfinder/paizo/player_companion/kobolds_of_golarion/kog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::LegacyOfDragons,
+        slug: "legacy_of_dragons",
+        files: &["pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::LegacyOfTheFirstWorld,
+        slug: "legacy_of_the_first_world",
+        files: &["pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::MagicTacticsToolbox,
+        slug: "magic_tactics_toolbox",
+        files: &["pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::MagicalMarketplace,
+        slug: "magical_marketplace",
+        files: &["pathfinder/paizo/player_companion/magical_marketplace/mm_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::MerchantsManifest,
+        slug: "merchants_manifest",
+        files: &["pathfinder/paizo/player_companion/merchants_manifest/mmf_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::MonsterSummonersHandbook,
+        slug: "monster_summoners_handbook",
+        files: &["pathfinder/paizo/player_companion/monster_summoners_handbook/msh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::Oog,
+        slug: "orcs_of_golarion",
+        files: &["pathfinder/paizo/player_companion/orcs_of_golarion/oog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::PathfinderSocietyPrimer,
+        slug: "pathfinder_society_primer",
+        files: &["pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::PathsOfTheRighteous,
+        slug: "paths_of_the_righteous",
+        files: &[
+            "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_feats.lst",
+            "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_feats_ism.lst",
+        ],
+    },
+    BookInput {
+        rule_set: RuleSetId::PeopleOfTheNorth,
+        slug: "people_of_the_north",
+        files: &["pathfinder/paizo/player_companion/people_of_the_north/potn_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::PeopleOfTheStars,
+        slug: "people_of_the_stars",
+        files: &["pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_feat.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::Qgtte,
+        slug: "qadira_gateway_to_the_east",
+        files: &["pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::QuestsAndCampaigns,
+        slug: "quests_and_campaigns",
+        files: &["pathfinder/paizo/player_companion/quests_and_campaigns/qac_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::RangedTacticsToolbox,
+        slug: "ranged_tactics_toolbox",
+        files: &["pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::PeopleOfTheRiver,
+        slug: "people_of_the_river",
+        files: &["pathfinder/paizo/player_companion/people_of_the_river/potr_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::PeopleOfTheSands,
+        slug: "people_of_the_sands",
+        files: &["pathfinder/paizo/player_companion/people_of_the_sands/psand_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::SargavaTheLostColony,
+        slug: "sargava_the_lost_colony",
+        files: &["pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::SpymastersHandbook,
+        slug: "spymasters_handbook",
+        files: &[
+            "pathfinder/paizo/player_companion/spymasters_handbook/smh_feats.lst",
+            "pathfinder/paizo/player_companion/spymasters_handbook/support/smh_feats_oa.lst",
+        ],
+    },
+    BookInput {
+        rule_set: RuleSetId::Teog,
+        slug: "taldor_echoes_of_glory",
+        files: &["pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::UndeadSlayersHandbook,
+        slug: "undead_slayers_handbook",
+        files: &["pathfinder/paizo/player_companion/undead_slayers_handbook/ush_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::Vbol,
+        slug: "varisia_birthplace_of_legends",
+        files: &["pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::WeaponMastersHandbook,
+        slug: "weapon_masters_handbook",
+        files: &["pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst"],
+    },
+    BookInput {
         rule_set: RuleSetId::FactionGuide,
         slug: "faction_guide",
         files: &["pathfinder/paizo/campaign_setting/faction_guide/pcfg_feats.lst"],
@@ -526,6 +823,19 @@ struct ParsedRecord {
     /// at all -- its identity cannot be redacted -- so a caller must drop
     /// the whole record rather than emit it.
     name_is_pi: bool,
+    /// The record's 1-based line in its `.lst` file: a coordinate of its neutral name.
+    line: u32,
+}
+
+/// Renames a record whose key or name holds a blacklisted term under the neutral name of its
+/// coordinates (`decisions.md §24`: never derived from the name). Returns whether it did.
+fn rename_blacklisted(record: &mut ParsedRecord, book: &str, rel: &str) -> bool {
+    if pi_screening::any_term_hit(&record.key).or_else(|| pi_screening::any_term_hit(&record.name)).is_none() {
+        return false;
+    }
+    record.key = neutral_key("feat", book, rel, record.line);
+    record.name = record.key.clone();
+    true
 }
 
 fn tab_fields(line: &str) -> Vec<&str> {
@@ -547,7 +857,7 @@ fn has_token(fields: &[&str], token: &str) -> bool {
 /// testable rather than asserted.
 fn parse_lst(text: &str) -> Vec<ParsedRecord> {
     let mut out = Vec::new();
-    for line in text.lines() {
+    for (at, line) in text.lines().enumerate() {
         let fields = tab_fields(line);
         let Some(first) = fields.first() else { continue };
         let first = first.trim();
@@ -705,7 +1015,7 @@ fn parse_lst(text: &str) -> Vec<ParsedRecord> {
             })
             .collect();
 
-        out.push(ParsedRecord { key, name, category, description, prerequisites, name_is_pi });
+        out.push(ParsedRecord { key, name, category, description, prerequisites, name_is_pi, line: at as u32 + 1 });
     }
     out
 }
@@ -778,6 +1088,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut prereq_books: std::collections::BTreeSet<&'static str> = std::collections::BTreeSet::new();
     let mut totals: Vec<(&str, usize)> = Vec::new();
     let mut name_pi_dropped: usize = 0;
+    let mut renamed: usize = 0;
 
     for input in BOOK_INPUTS {
         let mut rows: Vec<ParsedRecord> = Vec::new();
@@ -790,7 +1101,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let path = root.join(rel);
             let text =
                 std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
-            for record in parse_lst(&text) {
+            for mut record in parse_lst(&text) {
                 let already = held
                     .get(&format!("{:?}", input.rule_set))
                     .map(|s| s.contains(&record.key) || s.contains(&record.name))
@@ -807,6 +1118,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     name_pi_dropped += 1;
                     continue;
                 }
+                renamed += usize::from(rename_blacklisted(&mut record, input.slug, rel));
                 rows.push(record);
             }
         }
@@ -849,6 +1161,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let total: usize = totals.iter().map(|(_, n)| *n).sum();
     if name_pi_dropped > 0 {
         eprintln!("gen_feat_gap_tables: {name_pi_dropped} record(s) dropped -- NAMEISPI:YES declared");
+    }
+    if renamed > 0 {
+        eprintln!("gen_feat_gap_tables: {renamed} record(s) renamed under a neutral name -- blacklisted term in key or name");
     }
 
     let prereq_generated = format!(
@@ -900,6 +1215,22 @@ mod pi_screen_tests {
         let records = parse_lst(text);
         assert_eq!(records.len(), 1);
         assert!(records[0].name_is_pi, "a NAMEISPI:YES row must be flagged for the caller to drop");
+    }
+
+    /// A feat whose key or name holds a blacklisted term cannot ship under it, and the generated
+    /// file's screen is a HARD STOP. It ships under the neutral name of its coordinates (book, file,
+    /// line), as the equipment gap generator does.
+    #[test]
+    fn a_feat_whose_name_holds_a_blacklisted_term_ships_under_its_neutral_name() {
+        let text = "# a comment\nWorldwound Strider\tTYPE:General\tDESC:You know the wastes.\n";
+        let mut records = parse_lst(text);
+        assert_eq!(records[0].line, 2);
+        assert!(rename_blacklisted(&mut records[0], "champions_of_purity", "pathfinder/x/cop_feats.lst"));
+        assert_eq!(records[0].key, "Codex-Named Unit (feat_champions_of_purity_cop_feats_lst_2)");
+        assert_eq!(records[0].name, records[0].key);
+        let mut clean = parse_lst("Ordinary Trick\tTYPE:General\n");
+        assert!(!rename_blacklisted(&mut clean[0], "champions_of_purity", "cop_feats.lst"));
+        assert_eq!(clean[0].key, "Ordinary Trick");
     }
 
     #[test]

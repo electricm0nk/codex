@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 200.0,
+    "description": "+2 on all Charisma checks and Charisma-based skill checks for 1 hour, –2 on saves vs charm and fascination effects originating from fey.",
+    "key": "Lover's Breath",
+    "name": "Lover's Breath",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Alchemical"
+      },
+      {
+        "key": "COST",
+        "value": "200"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "28"
+      },
+      {
+        "key": "SPROP",
+        "value": "+2 on all Charisma checks and Charisma-based skill checks for 1 hour, –2 on saves vs charm and fascination effects originating from fey."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 4,
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_equip_general.lst",
+    "record_key": "Lover's Breath",
+    "sha256": "2a8e48203bade74806a8f22fdbaeb6d3d502662e8f6463992055d69cb504129a"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

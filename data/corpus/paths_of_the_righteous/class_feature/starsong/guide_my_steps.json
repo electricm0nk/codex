@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Starsong ~ Guide My Steps",
+    "name": "Guide My Steps",
+    "class": "Sphere Singer",
+    "description": "The sphere singer learns to use song as a guide to her goal. To use this starsong, she must spend 3 rounds performing and expend 6 rounds of starsong performance. At the end of this performance, the sphere singer gains the benefits of find the path at a caster level equal to her character level. If the sphere singer chooses, she can perform guide my steps without a clear destination in mind. At the GM’s discretion, the sphere singer may be guided to something particularly interesting, such as a new romantic opportunity, a good place to watch the sunset, or an exotic monster’s den; otherwise, she merely wanders aimlessly until the effects end.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Starsong ~ Guide My Steps"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Sphere Singer Class Feature.SpecialQuality.Supernatural.BardicPerformance.Bardic Performance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "The sphere singer learns to use song as a guide to her goal. To use this starsong, she must spend 3 rounds performing and expend 6 rounds of starsong performance. At the end of this performance, the sphere singer gains the benefits of find the path at a caster level equal to her character level. If the sphere singer chooses, she can perform guide my steps without a clear destination in mind. At the GM’s discretion, the sphere singer may be guided to something particularly interesting, such as a new romantic opportunity, a good place to watch the sunset, or an exotic monster’s den; otherwise, she merely wanders aimlessly until the effects end."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_oa_ui.lst",
+    "sha256": "eab2b1bf160a41a86ad1bba928d1c0bb209a6e4178d83ac4c9faef8cb6906f86",
+    "line": 16,
+    "record_key": "Starsong ~ Guide My Steps"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

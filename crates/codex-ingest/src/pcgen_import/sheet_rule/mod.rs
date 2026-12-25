@@ -2422,7 +2422,9 @@ mod term_level_refusal_gate {
         // `SPELLS (PI-redacted token)` 78 -> 79 (this test's failing run).
         // 481 -> 459 (land of batches 2 to 4): the 22 guide_to_the_river_kingdoms templates leave degraded, their
         // `SUBREGION` now reads under the REGION metadata row (`unmapped:SUBREGION` 22 in `_report.json` before).
-        assert_eq!(degraded.len(), 459, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 539 -> 535 (big join fix round 4, b587c43fb1): the four second_darkness monster lines leave degraded,
+        // `FAVCLASS` has a Metadata row; `jq .degraded_records data/sheet_rules/_report.json`.
+        assert_eq!(degraded.len(), 535, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);
@@ -2456,7 +2458,9 @@ mod term_level_refusal_gate {
         // lines with them (this test's own failing-run output).
         // 564 -> 569: the STC-50 batch 1 degraded records (J1, this test's own failing-run output); 569 -> 570 batch 2 (J2);
         // 570 -> 576 batch 3 (J3, this test's own failing-run output).
-        assert_eq!(numbered_count, 576, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
+        // 672 -> 617 (big join fix round 4, b587c43fb1): the four second_darkness monster records that left the
+        // degraded count above (`FAVCLASS` has a row) take their 55 numbered lines with them (this test's own failing-run output).
+        assert_eq!(numbered_count, 617, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
     }
 
     /// The report's own sums: a degraded record is a CONVERTED record, and the per-shape

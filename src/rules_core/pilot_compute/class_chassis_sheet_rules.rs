@@ -799,7 +799,7 @@ mod tests {
         let book_refs: Vec<&str> = books.iter().map(String::as_str).collect();
         let all = records(&book_refs);
         // + 1: technology_guide's Technomancer (177 -> 178).
-        assert_eq!(all.len(), 184, "measured chassis-bearing population moved off 184");
+        assert_eq!(all.len(), 217, "measured chassis-bearing population moved off 217");
         let missing: Vec<String> = all
             .values()
             .filter(|chassis| chassis.hit_die.is_none())
@@ -850,7 +850,7 @@ mod tests {
         let book_refs: Vec<&str> = books.iter().map(String::as_str).collect();
         let all = records(&book_refs);
         // + 1: technology_guide's Technomancer (177 -> 178).
-        assert_eq!(all.len(), 184, "measured chassis-bearing population moved off 184");
+        assert_eq!(all.len(), 217, "measured chassis-bearing population moved off 217");
         let mut missing: Vec<String> = all
             .values()
             .filter(|chassis| chassis.skill_ranks_per_level.is_none())
@@ -931,7 +931,7 @@ mod tests {
     /// than folding as good or poor; correcting them is a source-data
     /// question, not a classifier one. See
     /// `docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f2-f3/f3a-save-shapes.md`.
-    const NAMED_UNRECOGNIZED_SAVES: [(&str, usize); 14] = [
+    const NAMED_UNRECOGNIZED_SAVES: [(&str, usize); 20] = [
         ("adventurers_guide:class:mammoth_rider", 0), // (classlevel+2)/2
         ("inner_sea_combat:class:pure_legion_enforcer", 0), // classlevel+3/2
         ("inner_sea_combat:class:pure_legion_enforcer", 1), // classlevel+1/3
@@ -946,6 +946,12 @@ mod tests {
         ("inner_sea_gods:class:sentinel", 0),      // classlevel+1/2
         ("inner_sea_gods:class:sentinel", 1),      // classlevel+1/3
         ("inner_sea_gods:class:sentinel", 2),      // classlevel+1/3
+        ("qadira_gateway_to_the_east:class:daivrat", 0), // classlevel+1/3
+        ("qadira_gateway_to_the_east:class:daivrat", 1), // classlevel+1/3
+        ("qadira_gateway_to_the_east:class:daivrat", 2), // classlevel+1/2
+        ("reign_of_winter_players_guide:class:winter_witch", 0), // classlevel+1/3
+        ("reign_of_winter_players_guide:class:winter_witch", 1), // classlevel+1/3
+        ("reign_of_winter_players_guide:class:winter_witch", 2), // classlevel+1/2
     ];
 
     #[test]
@@ -957,7 +963,7 @@ mod tests {
         // 5 ids without one are named by
         // `registry_ids_without_a_chassis_record_are_named`).
         // + 1: technology_guide's Technomancer (135 -> 136).
-        assert_eq!(records.len(), 142, "registry chassis-record population moved off 142");
+        assert_eq!(records.len(), 174, "registry chassis-record population moved off 174");
         let mut not_good_or_poor = Vec::new();
         for (id, chassis) in &records {
             for index in 0..3 {
@@ -1131,7 +1137,7 @@ mod tests {
         // Over every chassis record the registry knows: HP is Unknown exactly
         // where the hit die is absent (0 of 135 today), named by class.
         let (records, _) = registry_chassis_records();
-        assert_eq!(records.len(), 142); // 135 + technology_guide's Technomancer + 3 STC-50 batch 1 classes + 2 batch 2 + 1 batch 4 (Envoy of Balance)
+        assert_eq!(records.len(), 174); // 135 + technology_guide's Technomancer + 3 STC-50 batch 1 classes + 2 batch 2 + 1 batch 4 (Envoy of Balance)
         let mut unknown_hp = Vec::new();
         for (id, chassis) in &records {
             match (chassis.hit_die, chassis.hit_points(1, true, 0)) {
@@ -1171,7 +1177,7 @@ mod tests {
         // Over every chassis record the registry knows: skill points are
         // Known for 135 of 135 (Unknown for none; any Unknown is named).
         let (records, _) = registry_chassis_records();
-        assert_eq!(records.len(), 142); // 135 + technology_guide's Technomancer + 3 STC-50 batch 1 classes + 2 batch 2 + 1 batch 4 (Envoy of Balance)
+        assert_eq!(records.len(), 174); // 135 + technology_guide's Technomancer + 3 STC-50 batch 1 classes + 2 batch 2 + 1 batch 4 (Envoy of Balance)
         let unknown: Vec<&String> = records
             .iter()
             .filter(|(_, c)| matches!(c.skill_points(1, 0), Err(u) if u.id == SKILL_POINTS_UNKNOWN))

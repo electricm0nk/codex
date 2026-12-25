@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Leshy Tender ~ Stat Bonus",
+    "name": "Leshy Stat Bonus",
+    "class": "Leshy Tender",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Leshy Tender ~ Stat Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "LeshyTenderChoice1.LeshyTenderChoice2.LeshyTenderChoice3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LeshyStatBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeshyStatBonus|1|PREMULT:2,[PREVARGTEQ:DruidLVL,4],[PREVARLT:GourdLeshyFamiliar,1,FungusLeshyFamiliar,1,SeaweedLeshyFamiliar,1]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeshyStatBonus|1|PREMULT:2,[PREVARGTEQ:DruidLVL,8],[PREVARLT:FungusLeshyFamiliar,1,SeaweedLeshyFamiliar,1]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeshyStatBonus|1|PREMULT:2,[PREVARGTEQ:DruidLVL,12],[PREVARLT:SeaweedLeshyFamiliar,1]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 68,
+    "record_key": "Leshy Tender ~ Stat Bonus"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

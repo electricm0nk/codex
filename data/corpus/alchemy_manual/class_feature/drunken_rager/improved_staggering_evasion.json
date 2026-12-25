@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T12:40:01Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Drunken Rager ~ Improved Staggering Evasion",
     "name": "Improved Staggering Evasion",
-    "class": "Drunken Rager",
+    "class": "Barbarian",
     "description": "As long as she has at least 2 drunken rage points, a drunken rager gains improved evasion, as the rogue advanced talent of the same name.",
     "raw_tokens": [
       {

@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Corpse Hunter ~ Disrupt Control",
+    "name": "Disrupt Control",
+    "class": "Ranger",
+    "description": "A corpse hunter can infuse his attacks with divine power capable of harming an undead creature as well as its controller. As a standard action, the corpse hunter can make a single melee attack against an undead creature, or a single ranged attack against an undead creature within 30 feet. If the attack is successful, he deals",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Corpse Hunter ~ Disrupt Control"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A corpse hunter can infuse his attacks with divine power capable of harming an undead creature as well as its controller. As a standard action, the corpse hunter can make a single melee attack against an undead creature, or a single ranged attack against an undead creature within 30 feet. If the attack is successful, he deals"
+      },
+      {
+        "key": "DESC",
+        "value": "1d4|PREVARLT:RangerLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "1d6|PREVARGTEQ:RangerLVL,10|PREVARLT:RangerLVL,15"
+      },
+      {
+        "key": "DESC",
+        "value": "1d8|PREVARGTEQ:RangerLVL,15|PREVARLT:RangerLVL,20"
+      },
+      {
+        "key": "DESC",
+        "value": "2d4|PREVARGTEQ:RangerLVL,20"
+      },
+      {
+        "key": "DESC",
+        "value": " points of Charisma damage to the target undead creature in addition to normal damage. If the target undead creature is being controlled by another creature within 120 feet, the controller takes the Charisma damage as well; unlike the initial target, the controller may attempt a Will save (DC %1) to halve the damage she would take from this attack. A corpse hunter can use this ability %2 times per day.|10+floor(RangerLVL/2)+WIS|min(4,floor(RangerLVL/5))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 57,
+    "record_key": "Corpse Hunter ~ Disrupt Control"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

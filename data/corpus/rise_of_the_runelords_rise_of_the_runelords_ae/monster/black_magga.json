@@ -1,0 +1,71 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:49Z",
+  "data": {
+    "ability_keys": [],
+    "challenge_rating": "15",
+    "corpus_key": "Black Magga",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "rise_of_the_runelords_rise_of_the_runelords_ae:monster:black_magga",
+    "monster_class": "Outsider (Fort/Ref):15",
+    "name": "Black Magga",
+    "natural_attacks": [
+      {
+        "damage_dice": null,
+        "name": "Tentacle"
+      }
+    ],
+    "race_subtype": "Aquatic|Native",
+    "race_type": "Outsider",
+    "size": "G",
+    "source_page": "p.406",
+    "speeds": [
+      {
+        "feet": 20,
+        "mode": "Walk"
+      },
+      {
+        "feet": 60,
+        "mode": "Swim"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 26
+      },
+      {
+        "ability": "CON",
+        "amount": 20
+      },
+      {
+        "ability": "INT",
+        "amount": 14
+      },
+      {
+        "ability": "WIS",
+        "amount": 8
+      },
+      {
+        "ability": "CHA",
+        "amount": 10
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_races.lst",
+    "sha256": "72c194b7d1b295db25fb70ae0597fcd3e97bdbf6ffb0075a62cbca9d71a78a25",
+    "line": 7,
+    "record_key": "Black Magga"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

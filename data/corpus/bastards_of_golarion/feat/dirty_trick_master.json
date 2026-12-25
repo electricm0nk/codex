@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Dirty Trick Master",
+    "category": "Combat",
+    "name": "Dirty Trick Master",
+    "description": "You are adept at stifling your enemies and can expertly make a bad situation even worse. When you successfully perform a dirty trick maneuver against an opponent still affected by a previous dirty trick (your own or another's), you can cause the condition to worsen.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Greater Dirty Trick,Improved Dirty Trick",
+      "PRETEXT:Greater Dirty Trick, Improved Dirty Trick, base attack bonus +11.",
+      "PRETOTALAB:11"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_feats.lst",
+    "sha256": "b789568018cbb847d78e3c8e3daedeedc7892500d67530474830f681eb0af229",
+    "line": 15,
+    "record_key": "Dirty Trick Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

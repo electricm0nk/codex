@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 10.0,
+    "description": "+4 on Slight of Hand checks",
+    "key": "Hollow-Heeled Boot",
+    "name": "Hollow-Heeled Boot",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Clothing.Resizable.Boot.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Any"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "13"
+      },
+      {
+        "key": "SPROP",
+        "value": "+4 on Slight of Hand checks"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 16,
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_equip_general.lst",
+    "record_key": "Hollow-Heeled Boot",
+    "sha256": "5b07ea46f8385ca8e3429b7a31a2850c502a96a638c78f922d7563c8b761d3c7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 22307.0,
+    "description": "When wielder is threatening two or more strong foes and has no nearby allies, can gain use of Cleave or Great Cleave feats.",
+    "key": "Rabbit's Blade",
+    "name": "Rabbit's Blade",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "WEAPON",
+          "TOHIT,DAMAGE",
+          "2",
+          "TYPE=CONDITION"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Rabbit's Blade"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Rabbit's Blade"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +2 ~ Weapon.Special Quality ~ Broken ~ Weapon.Special Ability ~ Enhancement Cost|14000.Material ~ Steel"
+      },
+      {
+        "key": "SPROP",
+        "value": "When wielder is threatening two or more strong foes and has no nearby allies, can gain use of Cleave or Great Cleave feats."
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_equip_arms_armor.lst",
+    "record_key": "Rabbit's Blade",
+    "sha256": "31aef8bd60e594fabae6f7df8f0965d3ddc8e0d8a6b9d9397d2db203c880f68c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

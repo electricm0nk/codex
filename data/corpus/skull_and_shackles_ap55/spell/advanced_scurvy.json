@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Advanced Scurvy",
+    "school": "Necromancy",
+    "level": 1,
+    "description": "The subject contracts an advanced form of scurvy. They become fatigued, take a -1 penalty on strength and dexterity-based checks, add +1 point of damage to any bleed effects they receive and heal at half rate."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/ap55_spells.lst",
+    "sha256": "8de4b2b9cbb8195964e86080d61bbca7dc1fe85aac168f27082d7a710d63f40a",
+    "line": 7,
+    "record_key": "Advanced Scurvy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

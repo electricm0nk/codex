@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Skald Archetype ~ Wyrm Singer",
+    "name": "Wyrm Singer",
+    "class": "Skald Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Skald Archetype ~ Wyrm Singer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SkaldArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Skald=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Skald Archetype ~ Wyrm Singer],[!PREFACT:1,ABILITIES,Skald_Archetype_RagingSong=True,Skald_Archetype_SongOfTheFallen=True,Skald_Archetype_RagePower12=True]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wyrm Singer ~ Draconic Rage|PRECLASS:1,Skald=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wyrm Singer ~ Wyrm Saga|PRECLASS:1,Skald=14"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wyrm Singer ~ Breath Weapon|PRECLASS:1,Skald=12"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_RagingSong|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_SongOfTheFallen|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_RagePower12|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_RagingSong|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_SongOfTheFallen|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_RagePower12|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 355,
+    "record_key": "Skald Archetype ~ Wyrm Singer"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

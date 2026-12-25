@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:45:43Z",
+  "data": {
+    "key": "Saga Activation Magic Toolbox",
+    "name": "Saga Activation Magic Toolbox",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Saga ~ Lay of Scholar-King|PREMULT:1,[PRESPELL:1,Saga (Lay of Scholar-King)],[PREABILITY:1,CATEGORY=FEAT,Saga (Lay of Scholar-King)]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Saga ~ Saga of the Witch Queen|PREMULT:1,[PRESPELL:1,Saga (Saga of the Witch Queen)],[PREABILITY:1,CATEGORY=FEAT,Saga (Saga of the Witch Queen)]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_templates.lst",
+    "sha256": "033a4c1d5dda62b5da563ccf7adf852a6250272f614145f23828dd4aad01fcce",
+    "line": 7,
+    "record_key": "Saga Activation Magic Toolbox"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

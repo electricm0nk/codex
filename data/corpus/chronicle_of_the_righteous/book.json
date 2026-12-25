@@ -5,6 +5,9 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "cotr_abilities_faith.lst"
+      ],
       "held": 183,
       "pcgen": 183
     },
@@ -14,81 +17,66 @@
           "chronicle_of_the_righteous:class:mystery_cultist"
         ]
       },
+      "files": [
+        "cotr_classes.lst"
+      ],
       "held": 0,
       "pcgen": 1
     },
     "class_feature": {
       "excluded": {},
+      "files": [
+        "cotr_abilities_class.lst"
+      ],
       "held": 9,
       "pcgen": 9
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "cotr_equip_arms_armor.lst",
+        "cotr_equip_general.lst"
+      ],
       "held": 7,
       "pcgen": 7
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "cotr_feats.lst"
+      ],
       "held": 1,
       "pcgen": 1
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "chronicle_of_the_righteous:monster:agathion_cervinal",
-          "chronicle_of_the_righteous:monster:angel_balisse",
-          "chronicle_of_the_righteous:monster:angel_choral",
-          "chronicle_of_the_righteous:monster:archon_spyglass",
-          "chronicle_of_the_righteous:monster:azata_veranallia"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "cotr_races.lst"
+      ],
+      "held": 5,
       "pcgen": 5
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "chronicle_of_the_righteous:monster_ability:balisse_brand_of_the_impenitent",
-          "chronicle_of_the_righteous:monster_ability:cervinal_detect_scrying",
-          "chronicle_of_the_righteous:monster_ability:cervinal_gallop",
-          "chronicle_of_the_righteous:monster_ability:cervinal_powerful_charge",
-          "chronicle_of_the_righteous:monster_ability:cervinal_stagger",
-          "chronicle_of_the_righteous:monster_ability:cervinal_undersized_weapons",
-          "chronicle_of_the_righteous:monster_ability:choral_angel_countersong",
-          "chronicle_of_the_righteous:monster_ability:choral_angel_harmonize",
-          "chronicle_of_the_righteous:monster_ability:choral_angel_piercing_hymn",
-          "chronicle_of_the_righteous:monster_ability:spyglass_archon_hone_senses",
-          "chronicle_of_the_righteous:monster_ability:veranallia_autumnal_embrace",
-          "chronicle_of_the_righteous:monster_ability:veranallia_detect_animals_or_plants",
-          "chronicle_of_the_righteous:monster_ability:veranallia_rebirth",
-          "chronicle_of_the_righteous:monster_ability:veranallia_speak_with_plants",
-          "chronicle_of_the_righteous:monster_ability:veranallia_transport_via_plants",
-          "chronicle_of_the_righteous:monster_ability:veranallia_undersized_weapons",
-          "chronicle_of_the_righteous:monster_ability:veranallia_winter_sickle"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "cotr_abilities_race.lst"
+      ],
+      "held": 17,
       "pcgen": 17
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "chronicle_of_the_righteous:spell:blood_of_the_martyr",
-          "chronicle_of_the_righteous:spell:charitable_impulse",
-          "chronicle_of_the_righteous:spell:elemental_assessor",
-          "chronicle_of_the_righteous:spell:sanctify_weapons",
-          "chronicle_of_the_righteous:spell:summon_stampede",
-          "chronicle_of_the_righteous:spell:vinetrap"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "cotr_spells.lst"
+      ],
+      "held": 6,
       "pcgen": 6
     }
   },
   "license": {
     "copyright_lines": 14,
     "isogl": true,
-    "records_processed": 200,
+    "records_processed": 228,
     "records_redacted": 80,
     "third_party_copyright_lines": [
       3,
@@ -145,6 +133,21 @@
       {
         "at": 48,
         "date": "2013-05"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 118,
+        "module": "chronicle_of_the_righteous"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 16,
+        "comment": [
+          "    // Campaign Setting books of the first book lane batch: one prestige class each (Mystery Cultist,",
+          "    // Bloatmage, Balanced Scale of Abadar)."
+        ]
       }
     ],
     "class_feature_primary_files": [
@@ -211,6 +214,45 @@
         "at": 34
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 73
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 73
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 29
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 29
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 53,
+        "monster_name": "Chronicle of the Righteous"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 53,
+        "code": "CotR",
+        "label": "Chronicle of the Righteous"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 53,
+        "code": "CotR"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 52,
@@ -228,6 +270,67 @@
         "at": 52,
         "variant": "ChronicleOfTheRighteous"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 109,
+        "code": "CotR"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 73,
+        "code": "CotR"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 73,
+        "code": "CotR"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 103,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Chronicle of the Righteous",
+        "lst_rel": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_spells.lst",
+        "spell_id": "chronicle_of_the_righteous",
+        "table_id": "chronicle_of_the_righteous/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 73,
+        "spell_id": "chronicle_of_the_righteous"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 73,
+        "spell_file": "cotr_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 73
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 73
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 73,
+        "code": "CotR"
+      }
     ]
   },
   "schema_version": 1,
@@ -236,21 +339,6 @@
       "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
       "what": "class: 1 unit(s) not made in the lane",
       "where": "data/corpus/chronicle_of_the_righteous/class/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
-      "what": "monster: 5 unit(s) not made in the lane",
-      "where": "data/corpus/chronicle_of_the_righteous/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
-      "what": "monster_ability: 17 unit(s) not made in the lane",
-      "where": "data/corpus/chronicle_of_the_righteous/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
-      "what": "spell: 6 unit(s) not made in the lane",
-      "where": "data/corpus/chronicle_of_the_righteous/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/chronicle_of_the_righteous\"/*.pcc",

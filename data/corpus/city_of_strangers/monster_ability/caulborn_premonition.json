@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:57Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Caulborn ~ Premonition",
+    "delivery": "Supernatural",
+    "description": "Once per day as an immediate action, a caulborn can receive a flash of insight that allows it to attempt to avoid a single attack. This premonition grants the caulborn a +2 insight bonus to AC and on Reflex saves.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "city_of_strangers:monster_ability:caulborn_premonition",
+    "name": "Premonition",
+    "owners": [
+      "city_of_strangers:monster:caulborn"
+    ],
+    "rename": null,
+    "source_page": "p.62",
+    "traits": [
+      "Caulborn Racial Trait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_abilities_race.lst",
+    "sha256": "49efa083524b5c1eb8c135acba6ff3f942963ea23bed0b4a0981d61b2efcd37d",
+    "line": 12,
+    "record_key": "Caulborn ~ Premonition"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

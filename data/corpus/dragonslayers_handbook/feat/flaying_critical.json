@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Flaying Critical",
+    "category": "Combat",
+    "name": "Flaying Critical",
+    "description": "Your critical hits weaken your opponents' defenses. Whenever you score a critical hit, your opponent takes a -1 penalty to its natural armor bonus for the duration of the encounter. This penalty is cumulative, but cannot reduce an opponent's natural armor bonus below 0.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Critical Focus",
+      "PRETEXT:Critical Focus, base attack bonus +11.",
+      "PRETOTALAB:11"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_feats.lst",
+    "sha256": "5653e6c12997eb422f158953e525b43b4d98d4ae67346e123bf4a81d85b1a12a",
+    "line": 18,
+    "record_key": "Flaying Critical"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

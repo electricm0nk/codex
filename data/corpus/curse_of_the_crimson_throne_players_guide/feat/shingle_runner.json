@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Shingle Runner",
+    "category": "General",
+    "name": "Shingle Runner",
+    "description": "As a child, you spent a lot of time in the Shingles, the interconnected rooftops that span much of Korvosa. You are particularly adept at climbing, jumping, and avoiding falls",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Acrobatic",
+      "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_feats.lst",
+    "sha256": "82a7734116c7781633806a2c65abfd7f379bc9aca7d7e64ade858cc4a4dacf8b",
+    "line": 13,
+    "record_key": "Shingle Runner"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

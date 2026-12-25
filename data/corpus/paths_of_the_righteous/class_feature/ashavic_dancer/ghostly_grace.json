@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Ashavic Dancer ~ Ghostly Grace",
+    "name": "Ghostly Grace",
+    "class": "Ashavic Dancer",
+    "description": "During an Ashavic dancer's Ashavic performance, all weapon attacks he makes are treated as if they had the ghost touch weapon special ability, and his spells have their full effect against incorporeal creatures, as per the Ectoplasmic Spell feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ashavic Dancer ~ Ghostly Grace"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Ashavic Dancer Class Feature.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "DESC",
+        "value": "During an Ashavic dancer's Ashavic performance, all weapon attacks he makes are treated as if they had the ghost touch weapon special ability, and his spells have their full effect against incorporeal creatures, as per the Ectoplasmic Spell feat."
+      },
+      {
+        "key": "DESC",
+        "value": "Allies within 30 feet also receive these benefits during his Ashavic performance.|PREVARGTEQ:AshavicDancerLVL,9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 10,
+    "record_key": "Ashavic Dancer ~ Ghostly Grace"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Pirate Trick ~ Burst of Speed",
+    "name": "Burst of Speed",
+    "class": "Pirate Trick",
+    "description": "You have learned to coax speed out of your ship when it really counts. With a DC 20 Profession (sailor) check, you double your ship's base movement for 1 round. You can use this ability once per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pirate Trick ~ Burst of Speed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.PirateTrick"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Inner Sea Pirate ~ Advanced Tricks"
+      },
+      {
+        "key": "DESC",
+        "value": "You have learned to coax speed out of your ship when it really counts. With a DC 20 Profession (sailor) check, you double your ship's base movement for 1 round. You can use this ability once per day."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+    "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+    "line": 29,
+    "record_key": "Pirate Trick ~ Burst of Speed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

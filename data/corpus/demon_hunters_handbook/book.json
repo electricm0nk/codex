@@ -5,61 +5,50 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "dhh_abilities.lst"
+      ],
       "held": 8,
       "pcgen": 8
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "dhh_equip.lst"
+      ],
       "held": 21,
       "pcgen": 21
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "dhh_feats.lst"
+      ],
       "held": 7,
       "pcgen": 7
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "demon_hunters_handbook:spell:anti_summoning_shield",
-          "demon_hunters_handbook:spell:burst_with_light",
-          "demon_hunters_handbook:spell:protection_from_outsiders",
-          "demon_hunters_handbook:spell:righteous_blood",
-          "demon_hunters_handbook:spell:telepathic_censure"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "demon_hunters_handbook:spell:detect_demon"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "dhh_spells.lst"
+      ],
+      "held": 6,
       "pcgen": 6
     },
     "trait": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "demon_hunters_handbook:trait:trait_abyssal_eavesdropper",
-          "demon_hunters_handbook:trait:trait_chance_encounter",
-          "demon_hunters_handbook:trait:trait_child_of_the_crusades",
-          "demon_hunters_handbook:trait:trait_exposed_to_awfulness",
-          "demon_hunters_handbook:trait:trait_planar_negotiator",
-          "demon_hunters_handbook:trait:trait_riftwarden_orphan",
-          "demon_hunters_handbook:trait:trait_stolen_fury",
-          "demon_hunters_handbook:trait:trait_touched_by_divinity",
-          "demon_hunters_handbook:trait:trait_true_name_caller"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "demon_hunters_handbook:trait:trait_demon_proof_mind"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "dhh_abilities.lst"
+      ],
+      "held": 10,
       "pcgen": 10
     }
   },
   "license": {
     "copyright_lines": 15,
     "isogl": true,
-    "records_processed": 36,
-    "records_redacted": 3,
+    "records_processed": 52,
+    "records_redacted": 6,
     "third_party_copyright_lines": [
       3,
       4,
@@ -83,29 +72,6 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/demon_hunters_handbook",
-  "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id demon_hunters_handbook --pcgen-path pathfinder/paizo/player_companion/demon_hunters_handbook (after the join's generators), then check",
-      "what": "spell: 5 unit(s) not made in the lane",
-      "where": "data/corpus/demon_hunters_handbook/spell/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id demon_hunters_handbook --pcgen-path pathfinder/paizo/player_companion/demon_hunters_handbook (after the join's generators), then check",
-      "what": "trait: 9 unit(s) not made in the lane",
-      "where": "data/corpus/demon_hunters_handbook/trait/"
-    },
-    {
-      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id demon_hunters_handbook --pcgen-path pathfinder/paizo/player_companion/demon_hunters_handbook",
-      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
-      "where": "data/corpus/demon_hunters_handbook/"
-    },
-    {
-      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/demon_hunters_handbook\"/*.pcc",
-      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
-      "where": "pathfinder/paizo/player_companion/demon_hunters_handbook/*.pcc"
-    }
-  ],
   "registry": {
     "book_dirs": [
       {}
@@ -114,6 +80,12 @@
       {
         "at": 79,
         "date": "2014-02"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 123,
+        "module": "demon_hunters_handbook"
       }
     ],
     "equipment_catalog_book": [
@@ -174,6 +146,16 @@
         "at": 59
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 78
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 78
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 78,
@@ -191,6 +173,75 @@
         "at": 78,
         "variant": "DemonHuntersHandbook"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 114,
+        "code": "DHH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 78,
+        "code": "DHH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 78,
+        "code": "DHH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 108,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Demon Hunter's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_spells.lst",
+        "spell_id": "demon_hunters_handbook",
+        "table_id": "demon_hunters_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 78,
+        "spell_id": "demon_hunters_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 78,
+        "spell_file": "dhh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 78
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 78
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 78,
+        "code": "DHH"
+      }
     ]
-  }
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/demon_hunters_handbook\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/demon_hunters_handbook/*.pcc"
+    }
+  ]
 }

@@ -11672,7 +11672,8 @@ mod tests {
         // `load_generic_class_progressions` count `class_catalog_generic`'s own test pins at 126).
         // 126 -> 129: the first book lane batch's 3 books joined `CLASS_FAMILY_BOOKS`, one prestige class each.
         // 129 -> 130: champions_of_balance joined with its Envoy of Balance (the land of batches 2 to 4).
-        assert_eq!(names.len(), 130, "must cover all 130, not a partial sweep");
+        // 130 -> 164: the big join's books joined `CLASS_FAMILY_BOOKS` with their prestige classes (the assertion's own `left`, fix round 4 of the big join).
+        assert_eq!(names.len(), 164, "must cover every generic class, not a partial sweep");
 
         let mut checked = 0usize;
         for (name, slug) in &names {
@@ -11687,8 +11688,8 @@ mod tests {
             checked += 1;
         }
         assert_eq!(
-            checked, 130,
-            "must have exercised all 130 conventional class records, not a partial sweep"
+            checked, names.len(),
+            "must have exercised every conventional class record, not a partial sweep"
         );
     }
 
@@ -16309,6 +16310,9 @@ mod tests {
             no_record,
             [
                 "Apprentice Chapbook of Rul Thaven",
+                // harrow_handbook's `hh_equip.lst:16`: its corpus record is listed as left to the whole-tree
+                // generators (`kinds.equipment.excluded` in its book.json), which have not made it yet.
+                "Fate-Reader's Lenses",
                 "Insights of Far-Seeing Taernis",
                 "Journeyman Book of Rul Thaven",
                 "Lab Journal of Constance Inflix",
@@ -16746,7 +16750,8 @@ mod tests {
         // table since (E1.x), re-derived from this assertion's own `left` (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none`).
         // (597, 525, 72) -> (660, 548, 112): the weapon and ammunition gap rows of book lane batches 2 to 4, from
         // this assertion's own `left` (the same command).
-        assert_eq!((rows.len(), weapons.len(), others.len()), (660, 548, 112));
+        // (660, 548, 112) -> (744, 612, 132): the big join's weapon and ammunition gap rows (the assertion's own `left`, fix round 4 of the big join).
+        assert_eq!((rows.len(), weapons.len(), others.len()), (744, 612, 132));
         let (dir, root) = enhancement_rows_aldric("nrg-shelf");
         let keys: Vec<&str> = rows.iter().map(|row| row.entry.key.as_str()).collect();
         let loaded = no_required_gear_hold_alone(&root, &keys);
@@ -19918,7 +19923,7 @@ mod tests {
         // + 14 gap rows of advanced_class_origins: 2404 -> 2418.
         // + 13 gap rows of occult_origins: 2418 -> 2431; + 20 of haunted_heroes_handbook: 2431 -> 2451.
         // + 21 of heroes_of_golarion: 2451 -> 2472; + 26 of blood_of_the_beast: 2472 -> 2498.
-        assert_eq!(response.entries.len(), 2825, "no record may be filtered away");
+        assert_eq!(response.entries.len(), 3477, "no record may be filtered away");
         for entry in &response.entries {
             let eligibility = entry
                 .eligibility
@@ -19963,7 +19968,7 @@ mod tests {
     #[test]
     fn the_character_less_catalog_sends_no_eligibility_key() {
         let response = crate::feat_catalog::build_feat_catalog();
-        assert_eq!(response.entries.len(), 2825); // + 26 of blood_of_the_beast; + 14 gap rows of advanced_class_origins; + 13 of occult_origins; + 20 of haunted_heroes_handbook; + 21 of heroes_of_golarion
+        assert_eq!(response.entries.len(), 3477); // + 26 of blood_of_the_beast; + 14 gap rows of advanced_class_origins; + 13 of occult_origins; + 20 of haunted_heroes_handbook; + 21 of heroes_of_golarion
         assert!(response.entries.iter().all(|entry| entry.eligibility.is_none()));
         let json = serde_json::to_string(&response.entries[0]).expect("serialises");
         assert!(!json.contains("eligibility"), "{json}");

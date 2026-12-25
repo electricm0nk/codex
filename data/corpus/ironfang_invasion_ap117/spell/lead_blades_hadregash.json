@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Lead Blades (Hadregash)",
+    "school": "Transmutation",
+    "level": 3,
+    "description": "Melee weapons damage as if one size bigger."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap117/ap117_spells.lst",
+    "sha256": "3ef4886c6e2f61df9fffe5484084484ce976f04de9e72e5ea881d762e81436bc",
+    "line": 18,
+    "record_key": "Lead Blades (Hadregash)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

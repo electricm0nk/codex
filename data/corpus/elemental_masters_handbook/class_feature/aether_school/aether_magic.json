@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Aether School ~ Aether Magic",
+    "name": "Aether Magic",
+    "class": "Aether School",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aether School ~ Aether Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "WizardClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Wizard=0|Telekinetic Projectile|Wizard=2|Spiritual Weapon|Wizard=4|Spiritual Ally|Wizard=5|Ethereal Envelope|Wizard=6|Animate Objects|Wizard=7|Ectoplasmic Eruption|Wizard=9|Telekinetic Storm"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 284,
+    "record_key": "Aether School ~ Aether Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

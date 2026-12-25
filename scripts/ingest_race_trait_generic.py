@@ -95,6 +95,9 @@ from pi_scrub import (  # noqa: E402
     blacklist_term_hit_including_concatenated,
 )
 
+# The name and description screen: the scan `declared_pi_shipping_audit` runs (a term inside a word, `Varisian`).
+pi_term_hit = blacklist_term_hit_including_concatenated
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INVENTORY_PATH = os.path.join(REPO_ROOT, "docs/work-inventory.json")
 REDACTED_PI_MARKER = "[redacted PI]"  # src/rules_core/shape_b_v1.rs::REDACTED_PI_MARKER
@@ -154,7 +157,7 @@ def row_tokens(line: str) -> list[dict[str, str]]:
     """Skip the identity column, split each remaining field on its first `:`.
     Mirrors `ingest_ability.py::row_tokens` / `cache_gen::class_feature::
     row_tokens` exactly."""
-    fields = [f.strip() for f in line.split("\t") if f.strip()]
+    fields = [f.lstrip() for f in line.rstrip("\r\n").split("\t") if f.strip()]  # a value keeps its trailing spaces (byte-exact)
     fields = fields[1:]
     tokens = []
     for field in fields:
@@ -346,7 +349,7 @@ def remediate(root: str, book_filter: str | None, dry_run: bool, out_path: str |
 
         name = rec["data"]["name"]
         key = rec["data"]["key"]
-        name_hit = normalized_term_hit(name) or normalized_term_hit(key)
+        name_hit = pi_term_hit(name) or pi_term_hit(key)
         if name_declared or name_hit:
             report["name_pi_newly_detected"].append(
                 f"{book}:{os.path.basename(src_rel)}:{src_line}"
@@ -355,10 +358,10 @@ def remediate(root: str, book_filter: str | None, dry_run: bool, out_path: str |
 
         description = desc_value(tokens)
         free_text = extract_free_text(raw_line)
-        desc_hit = normalized_term_hit(free_text) if free_text else None
+        desc_hit = pi_term_hit(free_text) if free_text else None
         pi_redacted = desc_declared or bool(desc_hit)
         stored_description = description
-        if pi_redacted and description is not None:
+        if pi_redacted:  # the marker also when the row has no DESC token (the shipping audit wants it)
             stored_description = REDACTED_PI_MARKER
             for t in tokens:
                 if t["key"] == "DESC":
@@ -585,7 +588,7 @@ def main() -> int:
         raw_line = read_row(path, line)
         tokens = row_tokens(raw_line)
         name_declared, desc_declared = declared_pi(tokens)
-        name_hit = normalized_term_hit(name) or normalized_term_hit(key)
+        name_hit = pi_term_hit(name) or pi_term_hit(key)
         if name_declared or name_hit:
             report["name_pi_skipped"] += 1
             report["pi_skipped_records"].append(
@@ -596,10 +599,10 @@ def main() -> int:
 
         description = desc_value(tokens)
         free_text = extract_free_text(raw_line)
-        desc_hit = normalized_term_hit(free_text) if free_text else None
+        desc_hit = pi_term_hit(free_text) if free_text else None
         pi_redacted = desc_declared or bool(desc_hit)
         stored_description = description
-        if pi_redacted and description is not None:
+        if pi_redacted:  # the marker also when the row has no DESC token (the shipping audit wants it)
             stored_description = REDACTED_PI_MARKER
             for t in tokens:
                 if t["key"] == "DESC":

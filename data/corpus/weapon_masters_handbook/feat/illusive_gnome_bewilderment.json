@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Illusive Gnome Bewilderment",
+    "category": "Combat",
+    "name": "Illusive Gnome Bewilderment",
+    "description": "You can use your gnome weapons in unusual ways. While using Illusive Gnome Style, when you successfully use Bluff to feint against an opponent, you can pick one special weapon feature from among those listed by Illusive Gnome Surprise and deny the opponent its Dexterity modifier to AC, as normal for feinting; alternatively, you can pick two special weapon features instead of one.",
+    "prerequisites": [
+      "PREABILITY:5,CATEGORY=FEAT,Combat Expertise,Gnome Weapon Focus,Illusive Gnome Style,Illusive Gnome Surprise,Improved Feint",
+      "PREABILITY:2,CATEGORY=Special Ability,TYPE.Weapon Familiarity,TYPE.Gnome Magic",
+      "PREMULT:1,[PRESTAT:1,INT=13],[PREVARGTEQ:CombatFeatIntRequirement,13]",
+      "PRETEXT:Prerequisites: Int 13, Combat Expertise, Gnome Weapon FocusARG, Illusive Gnome Style, Illusive Gnome Surprise, Improved Feint, gnome magic and weapon familiarity racial traits."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 18,
+    "record_key": "Illusive Gnome Bewilderment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

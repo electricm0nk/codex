@@ -1,0 +1,211 @@
+{
+  "campaign": "Curse of the Crimson Throne Player's Guide (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "curse_of_the_crimson_throne_players_guide",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "cotctpg_abilities.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "companion": {
+      "excluded": {},
+      "files": [
+        "cotctpg_races_companion.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "cotctpg_equip_arms_armor.lst",
+        "cotctpg_equip_general.lst"
+      ],
+      "held": 16,
+      "pcgen": 16
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "cotctpg_feats.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "language": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "curse_of_the_crimson_throne_players_guide:language:shoanti"
+        ]
+      },
+      "files": [
+        "cotctpg_languages.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "cotctpg_abilities.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 39,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 68,
+        "date": "2008-02"
+      }
+    ],
+    "companion_data_package": [
+      {
+        "at": 0
+      }
+    ],
+    "companion_data_replaced": [
+      {
+        "at": 0
+      }
+    ],
+    "companion_screen_label": [
+      {
+        "at": 17,
+        "code": "COTCTPG",
+        "label": "Curse of the Crimson Throne Player's Guide",
+        "shape": 1
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 17,
+        "code": "COTCTPG",
+        "comment": [
+          "        // Each code is the book's `SOURCESHORT:` and the code",
+          "        // `equipment_catalog` (or, for LoD, `spell_catalog`) already serves it under."
+        ]
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 49,
+        "code": "COTCTPG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 59
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 59
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 59
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 59,
+        "code": "COTCTPG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 59
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 55
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 44,
+        "variant": "CurseOfTheCrimsonThronePlayersGuide"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 44
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 44
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 44
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 61,
+        "variant": "CurseOfTheCrimsonThronePlayersGuide"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 61,
+        "variant": "CurseOfTheCrimsonThronePlayersGuide"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 61,
+        "variant": "CurseOfTheCrimsonThronePlayersGuide"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_players_guide --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide (after the join's generators), then check",
+      "what": "language: 1 unit(s) not made in the lane",
+      "where": "data/corpus/curse_of_the_crimson_throne_players_guide/language/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/*.pcc"
+    }
+  ]
+}

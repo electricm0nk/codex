@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:51Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Sawdust Slough ~ Flammable",
+    "delivery": "Extraordinary",
+    "description": "Sawdust sloughs and the particulate cloud surrounding them are highly flammable, causing any damaging flame around them to flare up in gouts of fire. Any creature adjacent to a sawdust slough (including creatures engulfed by it) when it takes fire damage must succeed at a DC %1 Reflex save or take half as much fire damage as that dealt to the sawdust slough.",
+    "description_variables": [
+      "CON+13"
+    ],
+    "facet": "SpecialQuality",
+    "key": "pi_birthplace_of_freedom:monster_ability:sawdust_slough_flammable",
+    "name": "Flammable",
+    "owners": [
+      "pi_birthplace_of_freedom:monster:sawdust_slough"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_abilities_race.lst",
+    "sha256": "84147d0e4807b2c5acf94ebcce76ce60164ba04c9aafa693ef90bec450257101",
+    "line": 52,
+    "record_key": "Sawdust Slough ~ Flammable"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

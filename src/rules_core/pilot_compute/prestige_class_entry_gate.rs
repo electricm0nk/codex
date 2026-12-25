@@ -360,7 +360,8 @@ mod prestige_class_entry_gate_tests {
         // extract() function had, and its fix.
         // 74 -> 75: technology_guide's Technomancer. 75 -> 78: the 3 prestige classes of the first book
         // lane batch (chronicle_of_the_righteous, city_of_strangers, dark_markets). 78 -> 79: champions_of_balance's Envoy of Balance.
-        assert_eq!(entries.len(), 79, "population drifted from the fixture the script wrote");
+        // 79 -> 108: the land (batches 1 to 13); an adventure-path part's class is matched by its `<path>_<part>` id.
+        assert_eq!(entries.len(), 108, "population drifted from the fixture the script wrote");
         assert!(entries.iter().all(|e| e.class_id.starts_with("class:")));
         // SD-35 `AT-35-E6-001`: the gate decides the CONVERTED record, so a registry row
         // whose record the package does not carry is a row this gate silently stops

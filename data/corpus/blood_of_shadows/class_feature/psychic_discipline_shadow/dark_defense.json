@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Psychic Discipline Shadow ~ Dark Defense",
     "name": "Dark Defense",
-    "class": "Psychic Discipline Shadow",
+    "class": "Psychic",
     "description": "At 5th level, light and darkness become your allies, moving around you to protect you from your enemies. You gain a +2 deflection bonus to Armor Class against any attack while you benefit from concealment against that attack. If you have full concealment from that attack, this deflection bonus increases to +4.",
     "raw_tokens": [
       {

@@ -5,87 +5,54 @@
   "kinds": {
     "feat": {
       "excluded": {},
+      "files": [
+        "abof_feats.lst"
+      ],
       "held": 8,
       "pcgen": 8
     },
     "monster": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "andoran_birthplace_of_freedom:monster:agathion_cervapral",
           "andoran_birthplace_of_freedom:monster:bee_man_of_bellis",
-          "andoran_birthplace_of_freedom:monster:candlestone_courtier",
-          "andoran_birthplace_of_freedom:monster:fellsig",
-          "andoran_birthplace_of_freedom:monster:gremlin_erinat",
-          "andoran_birthplace_of_freedom:monster:ragewight",
-          "andoran_birthplace_of_freedom:monster:sawdust_slough",
           "andoran_birthplace_of_freedom:monster:talmandor"
         ]
       },
-      "held": 0,
+      "files": [
+        "abof_races.lst"
+      ],
+      "held": 6,
       "pcgen": 8
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "andoran_birthplace_of_freedom:monster_ability:bee_man_apian_emissaries",
-          "andoran_birthplace_of_freedom:monster_ability:bee_man_poison",
-          "andoran_birthplace_of_freedom:monster_ability:bee_man_speak_with_vermin",
-          "andoran_birthplace_of_freedom:monster_ability:bee_man_swarmlike",
-          "andoran_birthplace_of_freedom:monster_ability:bee_man_taboo_name",
-          "andoran_birthplace_of_freedom:monster_ability:candlestone_courtier_fey_bargain",
-          "andoran_birthplace_of_freedom:monster_ability:candlestone_courtier_spellthrust",
-          "andoran_birthplace_of_freedom:monster_ability:cervapral_enchantment_sense",
-          "andoran_birthplace_of_freedom:monster_ability:cervapral_mercies",
-          "andoran_birthplace_of_freedom:monster_ability:cervapral_pronghorn",
-          "andoran_birthplace_of_freedom:monster_ability:cervapral_sprint",
-          "andoran_birthplace_of_freedom:monster_ability:cloak_of_winds_constant",
-          "andoran_birthplace_of_freedom:monster_ability:erinat_discordant_aura",
-          "andoran_birthplace_of_freedom:monster_ability:erinat_lashing_chains",
-          "andoran_birthplace_of_freedom:monster_ability:erinat_malicious_mischief",
-          "andoran_birthplace_of_freedom:monster_ability:fellsig_lava_ball",
-          "andoran_birthplace_of_freedom:monster_ability:fellsig_molten_heart",
-          "andoran_birthplace_of_freedom:monster_ability:misdirection_constant",
-          "andoran_birthplace_of_freedom:monster_ability:ragewight_create_spawn",
-          "andoran_birthplace_of_freedom:monster_ability:ragewight_savage_fury",
-          "andoran_birthplace_of_freedom:monster_ability:sawdust_slough_choking_chaff",
-          "andoran_birthplace_of_freedom:monster_ability:sawdust_slough_flammable",
-          "andoran_birthplace_of_freedom:monster_ability:silverblooded_damage_reduction",
-          "andoran_birthplace_of_freedom:monster_ability:silverblooded_lycanthrope",
-          "andoran_birthplace_of_freedom:monster_ability:silverblooded_lycanthrope_lunar_sympathy",
-          "andoran_birthplace_of_freedom:monster_ability:talmandor_benevolent_mercy",
-          "andoran_birthplace_of_freedom:monster_ability:talmandor_channel_positive_energy",
-          "andoran_birthplace_of_freedom:monster_ability:talmandor_coruscating_charge",
-          "andoran_birthplace_of_freedom:monster_ability:talmandor_protective_aura",
-          "andoran_birthplace_of_freedom:monster_ability:talmandor_quell_the_profane",
-          "andoran_birthplace_of_freedom:monster_ability:talmandor_sacred_slasher",
-          "andoran_birthplace_of_freedom:monster_ability:talmandor_twin_talons"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "abof_abilities_race.lst"
+      ],
+      "held": 32,
       "pcgen": 32
     },
     "race_trait": {
       "excluded": {},
+      "files": [
+        "abof_abilities_race.lst"
+      ],
       "held": 1,
       "pcgen": 1
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "andoran_birthplace_of_freedom:spell:alter_self_male_human_only",
-          "andoran_birthplace_of_freedom:spell:alter_self_small_humanoid_child_only",
-          "andoran_birthplace_of_freedom:spell:displacement_self_only",
-          "andoran_birthplace_of_freedom:spell:quickened_empowered_chain_lightning",
-          "andoran_birthplace_of_freedom:spell:summon_monster_ix_talmandor",
-          "andoran_birthplace_of_freedom:spell:summon_nature_s_ally_iii_cervapral",
-          "andoran_birthplace_of_freedom:spell:summon_nature_s_ally_iv_bee_man"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "abof_spells.lst"
+      ],
+      "held": 7,
       "pcgen": 7
     },
     "template": {
       "excluded": {},
+      "files": [
+        "abof_templates.lst"
+      ],
       "held": 1,
       "pcgen": 1
     }
@@ -93,8 +60,8 @@
   "license": {
     "copyright_lines": 11,
     "isogl": true,
-    "records_processed": 10,
-    "records_redacted": 0,
+    "records_processed": 55,
+    "records_redacted": 7,
     "third_party_copyright_lines": [
       3,
       4,
@@ -149,6 +116,12 @@
         "date": "2015-05"
       }
     ],
+    "catalog_module": [
+      {
+        "at": 103,
+        "module": "andoran_birthplace_of_freedom"
+      }
+    ],
     "feat_gap_arm": [
       {
         "at": 31,
@@ -170,6 +143,45 @@
         "at": 31
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 58
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 58
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 25
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 25
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 52,
+        "monster_name": "ABOF"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 52,
+        "code": "ABOF",
+        "label": "ABOF"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 52,
+        "code": "ABOF"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 49,
@@ -187,24 +199,75 @@
         "at": 49,
         "variant": "Abof"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 94,
+        "code": "ABOF"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 58,
+        "code": "ABOF"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 58,
+        "code": "ABOF"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 88,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Andoran, Birthplace of Freedom",
+        "lst_rel": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_spells.lst",
+        "spell_id": "andoran_birthplace_of_freedom",
+        "table_id": "andoran_birthplace_of_freedom/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 58,
+        "spell_id": "andoran_birthplace_of_freedom"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 58,
+        "spell_file": "abof_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 58
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 58
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 58,
+        "code": "ABOF"
+      }
     ]
   },
   "schema_version": 1,
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id andoran_birthplace_of_freedom --pcgen-path pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom (after the join's generators), then check",
-      "what": "monster: 8 unit(s) not made in the lane",
+      "what": "monster: 2 unit(s) not made in the lane",
       "where": "data/corpus/andoran_birthplace_of_freedom/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id andoran_birthplace_of_freedom --pcgen-path pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom (after the join's generators), then check",
-      "what": "monster_ability: 32 unit(s) not made in the lane",
-      "where": "data/corpus/andoran_birthplace_of_freedom/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id andoran_birthplace_of_freedom --pcgen-path pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom (after the join's generators), then check",
-      "what": "spell: 7 unit(s) not made in the lane",
-      "where": "data/corpus/andoran_birthplace_of_freedom/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom\"/*.pcc",

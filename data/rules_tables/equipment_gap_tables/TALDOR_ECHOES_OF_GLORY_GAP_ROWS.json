@@ -1,0 +1,103 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/TALDOR_ECHOES_OF_GLORY_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "TEOG",
+      "key": "Costume Bureau",
+      "name": "Costume Bureau",
+      "category": "General",
+      "cost_gp": 7000.0,
+      "weight_lbs": 500.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TEOG",
+      "key": "Gossip Glass",
+      "name": "Gossip Glass",
+      "category": "General",
+      "cost_gp": 3600.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TEOG",
+      "key": "Missive Stone",
+      "name": "Missive Stone",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TEOG",
+      "key": "The Pendulate Divan of Emperor Fortigre",
+      "name": "The Pendulate Divan of Emperor Fortigre",
+      "category": "General",
+      "cost_gp": 66000.0,
+      "weight_lbs": 100.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TEOG",
+      "key": "Philanderous Compact",
+      "name": "Philanderous Compact",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TEOG",
+      "key": "Raucous Canard",
+      "name": "Raucous Canard",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TEOG",
+      "key": "Ring of the Sublime",
+      "name": "Ring of the Sublime",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 0.0,
+      "description": "the ring of the sublime protects its wearer from fear effects as if constantly under the effects of remove fear.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TEOG",
+      "key": "Soaring Cathedra",
+      "name": "Soaring Cathedra",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 250.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TEOG",
+      "key": "Talisman of the Summoned Steed",
+      "name": "Talisman of the Summoned Steed",
+      "category": "General",
+      "cost_gp": 3600.0,
+      "weight_lbs": 0.0,
+      "description": "When the command word is spoken, it transforms into a saddled and thoroughbred light horse that serves you willingly. The command word also returns it to talisman form. If slain, the horse reverts to talisman form and cannot be activated again for 24 hours.",
+      "name_pi_citation": null
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:53:04Z",
+  "data": {
+    "ability_keys": [
+      "distant_worlds:monster_ability:aballonian_rebuild",
+      "distant_worlds:monster_ability:aballonian_shortwave",
+      "distant_worlds:monster_ability:aballonian_spark",
+      "distant_worlds:monster_ability:aballonian_sunlight_dependency"
+    ],
+    "challenge_rating": "7",
+    "corpus_key": "Aballonian",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "distant_worlds:monster:aballonian",
+    "monster_class": "Construct:10",
+    "name": "Aballonian",
+    "natural_attacks": [
+      {
+        "damage_dice": null,
+        "name": "Claw"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Construct",
+    "size": "M",
+    "source_page": "p.58",
+    "speeds": [
+      {
+        "feet": 40,
+        "mode": "Walk"
+      },
+      {
+        "feet": 20,
+        "mode": "Climb"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 8
+      },
+      {
+        "ability": "DEX",
+        "amount": 4
+      },
+      {
+        "ability": "CON",
+        "amount": 0
+      },
+      {
+        "ability": "INT",
+        "amount": 6
+      },
+      {
+        "ability": "WIS",
+        "amount": 0
+      },
+      {
+        "ability": "CHA",
+        "amount": 0
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/distant_worlds/dw_races.lst",
+    "sha256": "1c585b4a906c9462917b1deb1ff902bda52e0244cf864daf2930c3f4c1fe140e",
+    "line": 6,
+    "record_key": "Aballonian"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

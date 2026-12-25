@@ -1,0 +1,353 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/PIRATES_OF_THE_INNER_SEA_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "POTIS",
+      "key": "Brass Knife",
+      "name": "Brass Knife",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Hook Hand",
+      "name": "Hook Hand",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Bayonet",
+      "name": "Bayonet",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Boarding Pike",
+      "name": "Boarding Pike",
+      "category": "ArmsArmor",
+      "cost_gp": 8.0,
+      "weight_lbs": 9.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Axe (Boarding)",
+      "name": "Axe (Boarding)",
+      "category": "ArmsArmor",
+      "cost_gp": 6.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Cat-O'-Nine-Tails",
+      "name": "Cat-O'-Nine-Tails",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Cutlass",
+      "name": "Cutlass",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Boarding Gaff",
+      "name": "Boarding Gaff",
+      "category": "ArmsArmor",
+      "cost_gp": 8.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Harpoon",
+      "name": "Harpoon",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 16.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Grappling Hook ~ Weapon",
+      "name": "Grappling Hook",
+      "category": "ArmsArmor",
+      "cost_gp": 6.0,
+      "weight_lbs": 14.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Chest (Small Treasure)",
+      "name": "Chest (Small Treasure)",
+      "category": "General",
+      "cost_gp": 3.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Chest (Medium Treasure)",
+      "name": "Chest (Medium Treasure)",
+      "category": "General",
+      "cost_gp": 7.0,
+      "weight_lbs": 50.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Chest (Large Treasure)",
+      "name": "Chest (Large Treasure)",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 100.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Chest (Huge Treasure)",
+      "name": "Chest (Huge Treasure)",
+      "category": "General",
+      "cost_gp": 37.0,
+      "weight_lbs": 250.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Eye Patch",
+      "name": "Eye Patch",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Flag (Ensign of Courtesy/Small)",
+      "name": "Flag (Ensign of Courtesy/Small)",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Flag (Ensign of Courtesy/Large)",
+      "name": "Flag (Ensign of Courtesy/Large)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Flag (Personal Signal/Small)",
+      "name": "Flag (Personal Signal/Small)",
+      "category": "General",
+      "cost_gp": 4.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Flag (Personal Signal/Large)",
+      "name": "Flag (Personal Signal/Large)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Peg Leg",
+      "name": "Peg Leg",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Prosthetic Arm",
+      "name": "Prosthetic Arm",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Prosthetic Foot",
+      "name": "Prosthetic Foot",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Prosthetic Hand",
+      "name": "Prosthetic Hand",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Prosthetic Leg",
+      "name": "Prosthetic Leg",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Tattoo",
+      "name": "Tattoo",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Tar Bomb",
+      "name": "Tar Bomb",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Astrolabe",
+      "name": "Astrolabe",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Nautical Chart",
+      "name": "Nautical Chart",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Sextant",
+      "name": "Sextant",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Hat (Pirate)",
+      "name": "Hat (Pirate)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Pirate Clothes (Basic)",
+      "name": "Pirate Clothes (Basic)",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Pirate Clothes (Fancy)",
+      "name": "Pirate Clothes (Fancy)",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Grog (Cup)",
+      "name": "Grog (Cup)",
+      "category": "General",
+      "cost_gp": 0.01,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTIS",
+      "key": "Grog (Gallon)",
+      "name": "Grog (Gallon)",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

@@ -6,7 +6,7 @@
     "key": "Armor of the Pure Legion",
     "category": "ArmsArmor",
     "name": "Armor of the Pure Legion",
-    "cost_gp": null,
+    "cost_gp": 150.0,
     "weight_lbs": null,
     "description": null
   },

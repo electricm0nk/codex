@@ -3,6 +3,10 @@
   "completeness": "full",
   "ingested_at": "2026-12-23T16:39:31Z",
   "data": {
+    "member_types": [
+      "Style",
+      "FirstMothersFangCombatFeat"
+    ],
     "key": "Archon Style",
     "category": "Combat",
     "name": "Archon Style",

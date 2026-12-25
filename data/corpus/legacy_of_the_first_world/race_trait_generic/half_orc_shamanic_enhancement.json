@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Half-Orc ~ Shamanic Enhancement",
+    "name": "Shamanic Enhancement",
+    "description": "Certain half-orcs know rituals to enhance the strength and brutality of their allies. These half-orcs gain a +2 racial bonus on Spellcraft checks. In addition, when such a half-orc acquires an animal companion, bonded mount, cohort, familiar, or spirit animal, that creature gains a +2 bonus to Strength, Dexterity, or Constitution, as selected by the half-orc.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Orc ~ Shamanic Enhancement"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Orc Racial Trait.SpecialQuality.Special Quality.Applied Bonus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Half-Orc ~ City-Raised],[!PREFACT:1,ABILITIES,HalfOrc_ReplaceIntimidating=true,HalfOrc_ReplaceWeaponFamiliarity=true]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HalfOrc_ShamanicEnhancement_CompanionBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Certain half-orcs know rituals to enhance the strength and brutality of their allies. These half-orcs gain a +2 racial bonus on Spellcraft checks. In addition, when such a half-orc acquires an animal companion, bonded mount, cohort, familiar, or spirit animal, that creature gains a +2 bonus to Strength, Dexterity, or Constitution, as selected by the half-orc."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces weapon familiarity and intimidating.|!PREABILITY:1,CATEGORY=Special Ability,Half-Orc ~ Shamanic Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spellcraft|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalfOrc_ShamanicEnhancement_CompanionBonus|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfOrc_ReplaceIntimidating|true"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfOrc_ReplaceWeaponFamiliarity|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_race.lst",
+    "sha256": "e9527e642d5d4913098b3d856a6feabd9cc1a9cdd0f750ffde1c6ecf3a2ba5ed",
+    "line": 29,
+    "record_key": "Half-Orc ~ Shamanic Enhancement"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

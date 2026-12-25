@@ -1,0 +1,128 @@
+{
+  "campaign": "Iron Gods Player's Guide",
+  "generated_by": "scripts/book_lane.py",
+  "id": "iron_gods_players_guide",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "ig_abilities.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "ig_abilities_feat.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "language": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "iron_gods_players_guide:language:androffan"
+        ]
+      },
+      "files": [
+        "ig_languages.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "skill": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "iron_gods_players_guide:skill:craft_mechanical"
+        ]
+      },
+      "files": [
+        "ig_skills.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "ig_abilities.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 11,
+    "records_redacted": 4,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/iron_gods/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 71,
+        "date": "2014-01"
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 46,
+        "variant": "IronGodsPlayersGuide"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 46
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 46
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 46
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 63,
+        "variant": "IronGodsPlayersGuide"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 63,
+        "variant": "IronGodsPlayersGuide"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 63,
+        "variant": "IronGodsPlayersGuide"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id iron_gods_players_guide --pcgen-path pathfinder/paizo/adventure_path/iron_gods/players_guide (after the join's generators), then check",
+      "what": "language: 1 unit(s) not made in the lane",
+      "where": "data/corpus/iron_gods_players_guide/language/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id iron_gods_players_guide --pcgen-path pathfinder/paizo/adventure_path/iron_gods/players_guide (after the join's generators), then check",
+      "what": "skill: 1 unit(s) not made in the lane",
+      "where": "data/corpus/iron_gods_players_guide/skill/"
+    }
+  ]
+}

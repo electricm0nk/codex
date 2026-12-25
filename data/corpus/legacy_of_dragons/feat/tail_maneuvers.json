@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Tail Maneuvers",
+    "category": "General",
+    "name": "Tail Maneuvers",
+    "description": "You can use your tail to help you maneuver more adroitly on the battlefield. If you don't use your tail to make an attack, you gain a +2 bonus to your CMD and on any combat maneuver checks you attempt until the beginning of your next turn.",
+    "prerequisites": [
+      "PRERACE:1,RACETYPE=Dragon",
+      "PRETEXT:Dragon creature type, tail attack.",
+      "PREWEAPONPROF:1,Tail Slap"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst",
+    "sha256": "fa75872701a7bce55e74407b9bca5440cf8e426e07a22ae35b20a1f86f690a30",
+    "line": 20,
+    "record_key": "Tail Maneuvers"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Outslug Weave",
+    "category": "Combat",
+    "name": "Outslug Weave",
+    "description": "You land precise attacks from afar. While using Outslug Style, you don't take a -2 penalty to your AC when using the Lunge feat. The bonuses to AC and on weapon damage rolls that you gain from Outslug Style increase to +2.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Lunge,Outslug Style",
+      "PREABILITY:1,CATEGORY=FEAT,Weapon Focus",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Combat Expertise],[PREABILITY:1,CATEGORY=Special Ability,Brawler ~ Brawler's Cunning]",
+      "PREMULT:1,[PRESTAT:1,INT=13],[PREVARGTEQ:CombatFeatIntRequirement,13]",
+      "PRETEXT:Prerequisites: Int 13; Combat Expertise or brawler's cunningACG class feature; Lunge; Outslug Style; Weapon Focus with the chosen weapon."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 48,
+    "record_key": "Outslug Weave"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

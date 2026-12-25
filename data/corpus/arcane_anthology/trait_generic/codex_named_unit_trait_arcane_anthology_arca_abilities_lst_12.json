@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:16:21Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_arcane_anthology_arca_abilities_lst_12)",
+    "name": "Codex-Named Unit (trait_arcane_anthology_arca_abilities_lst_12)",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.MagicTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spell-Like Ability|AUTOMATIC|Detect Magic"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SLA_DetectMagic_Times|3|TYPE=Base"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities.lst",
+    "sha256": "438da97b7ccfe56f3366c8b553563e491e1fc7861731b700d8bd85de5ee5f324",
+    "line": 12,
+    "record_key": "Codex-Named Unit (trait_arcane_anthology_arca_abilities_lst_12)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "arcane_anthology:arca_abilities.lst:12"
+  }
+}

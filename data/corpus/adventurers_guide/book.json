@@ -115,6 +115,11 @@
         "module": "adventurers_guide"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 0
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 8,

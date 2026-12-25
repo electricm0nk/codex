@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Bloodline Familiar ~ Sorcerer Familiar",
+    "name": "Bloodline Familiar",
+    "class": "Sorcerer",
+    "description": "The character gains a familiar (as a wizard's familiar), treating her class level as her wizard level for the purposes of this ability. This familiar has an additional ability based on the master's bloodline.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodline Familiar ~ Sorcerer Familiar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sorcerer Class Features.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The character gains a familiar (as a wizard's familiar), treating her class level as her wizard level for the purposes of this ability. This familiar has an additional ability based on the master's bloodline."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bloodline Familiar Tracker"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BloodlineCasterLVL|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FamiliarMasterLVL|SorcererLVL"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Familiar|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Standard Familiar List"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 35,
+    "record_key": "Bloodline Familiar ~ Sorcerer Familiar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

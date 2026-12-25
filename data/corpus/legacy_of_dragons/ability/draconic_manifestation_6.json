@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:33Z",
+  "data": {
+    "key": "Draconic Manifestation ~ Primal",
+    "name": "Draconic Manifestation",
+    "description": "You radiate a 5-foot aura of elemental damage. Creatures within the aura take %1 points of acid damage every round.|DraconicManifestationElementalAura|PREVARGTEQ:BloodragerDraconicBloodline_Acid,1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Draconic Manifestation ~ Primal"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DraconicManifestationElementalAura|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You radiate a 5-foot aura of elemental damage. Creatures within the aura take %1 points of acid damage every round.|DraconicManifestationElementalAura|PREVARGTEQ:BloodragerDraconicBloodline_Acid,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You radiate a 5-foot aura of elemental damage. Creatures within the aura take %1 points of cold damage every round.|DraconicManifestationElementalAura|PREVARGTEQ:BloodragerDraconicBloodline_Cold,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You radiate a 5-foot aura of elemental damage. Creatures within the aura take %1 points of electricity damage every round.|DraconicManifestationElementalAura|PREVARGTEQ:BloodragerDraconicBloodline_Electricity,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You radiate a 5-foot aura of elemental damage. Creatures within the aura take %1 points of fire damage every round.|DraconicManifestationElementalAura|PREMULT:1,[PREVARGTEQ:BloodragerDraconicBloodline_Fire,1],[PREVARGTEQ:BloodragerDraconicBloodline_Bludgeoning,1],[PREVARGTEQ:BloodragerDraconicBloodline_Piercing,1]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DraconicManifestationElementalAura|(SorcererLVL+BloodragerLVL)/4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities.lst",
+    "sha256": "4f6faf5d16ae90a204e19f6b72710e2117e1f5a243598b6c2dd49be3f8594071",
+    "line": 32,
+    "record_key": "Draconic Manifestation ~ Primal"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

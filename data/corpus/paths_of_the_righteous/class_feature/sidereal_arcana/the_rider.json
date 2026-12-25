@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sidereal Arcana ~ The Rider",
+    "name": "The Rider",
+    "class": "Sidereal Arcana",
+    "description": "The stargazer can conjure a steed that deters those who would harm him. Once per day, the stargazer can use phantom steed as a spell-like ability; this spell-like ability has the light descriptor, and only the stargazer can ride the mount. The steed is made of starlight, and sheds light as a torch. While riding his star-steed, he is under the effects of sanctuary heightened to 4th level; if he breaks this sanctuary, he can reactivate it after 1 minute. The caster level of these effects is equal to his character level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sidereal Arcana ~ The Rider"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SiderealArcana.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "DESC",
+        "value": "The stargazer can conjure a steed that deters those who would harm him. Once per day, the stargazer can use phantom steed as a spell-like ability; this spell-like ability has the light descriptor, and only the stargazer can ride the mount. The steed is made of starlight, and sheds light as a torch. While riding his star-steed, he is under the effects of sanctuary heightened to 4th level; if he breaks this sanctuary, he can reactivate it after 1 minute. The caster level of these effects is equal to his character level."
+      },
+      {
+        "key": "SPELLS",
+        "value": "Sidereal Arcana|TIMES=1|CASTERLEVEL=TL|Phantom Steed"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ui.lst",
+    "sha256": "ed99190703d917f7a40ac1092c74c4f04c4f6421069d6990ec77852dd0ba58e2",
+    "line": 29,
+    "record_key": "Sidereal Arcana ~ The Rider"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

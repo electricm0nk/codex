@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Summon Nature's Ally IV (Bee-Man)",
+    "school": "Conjuration",
+    "level": null,
+    "description": "This spell functions as summon nature's ally I, except that you summon 1 wasp swarm or 1d4+1 giant bees."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_spells.lst",
+    "sha256": "31353cf035533b080e698272eab9c09383211a003d40965b9542345df57001f1",
+    "line": 12,
+    "record_key": "Summon Nature's Ally IV (Bee-Man)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

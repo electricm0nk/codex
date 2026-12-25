@@ -144,5 +144,81 @@ class CompanionWriteBookTargetsThePackage(unittest.TestCase):
         self.assertFalse(pathlib.Path(self.root, "data").exists())
 
 
+class _AddedBookTree(unittest.TestCase):
+    """A temp repo root holding the two inventories and the two chassis book lists; the transcribers read the
+    inventories relative to the current directory, so the test runs from the temp root."""
+
+    def setUp(self) -> None:
+        import os
+
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.root = self._tmp.name
+        old = os.getcwd()
+        os.chdir(self.root)
+        self.addCleanup(os.chdir, old)
+        docs = pathlib.Path(self.root, "docs")
+        docs.mkdir()
+        (docs / "work-inventory.json").write_text(json.dumps({"corpus_root": self.root, "units": []}))
+        unit = {"book": "zz_book", "origin": "declared", "visible": True}
+        units = [
+            dict(unit, kind="monster", corpus_key="Zz Beast", name="Zz Beast", source_file="zz_races.lst", source_line=3),
+            dict(unit, kind="monster_ability", corpus_key="Zz Beast ~ Bite", name="Bite",
+                 source_file="zz_abilities_race.lst", source_line=5),
+            dict(unit, kind="companion", corpus_key="Companion (Zz)", name="Zz", source_file="zz_races_companion.lst",
+                 source_line=7),
+            dict(unit, kind="feat", corpus_key="Zz Feat", name="Zz Feat", source_file="zz_feats.lst", source_line=2),
+            dict(unit, book="other_book", kind="monster", corpus_key="Other", name="Other", source_file="o.lst",
+                 source_line=1),
+        ]
+        (docs / "work-inventory.pathfinder-1e-added.json").write_text(
+            json.dumps({"books": [{"id": "zz_book", "dir": "pathfinder/paizo/campaign_setting/zz_book"}], "units": units})
+        )
+        for chassis, rows in (("monster_chassis/MONSTER_BOOKS", []), ("companion_chassis/COMPANION_BOOKS", [])):
+            path = pathlib.Path(self.root, "data/rules_tables", f"{chassis}.json")
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({"format": "codex.rules_tables/1", "table": chassis, "rows": rows}))
+
+    def index_rows(self, chassis: str) -> list:
+        return json.loads(pathlib.Path(self.root, "data/rules_tables", f"{chassis}.json").read_text())["rows"]
+
+
+class AnAddedBookRunsThroughTheMonsterTranscriber(_AddedBookTree):
+    """A book a lane brought in has no `BOOKS` row and no `docs/work-inventory.json` units: its folder and its
+    units come from the added-books inventory, and its chassis book row is written once."""
+
+    def test_folder_and_units_come_from_the_added_inventory(self) -> None:
+        self.assertEqual(tmt.book_relative("zz_book"), "pathfinder/paizo/campaign_setting/zz_book")
+        self.assertEqual(tmt.book_relative("bonus_bestiary"), tmt.BOOKS["bonus_bestiary"])
+        self.assertIsNone(tmt.book_relative("no_such_book"))
+        keys = sorted(u["corpus_key"] for u in tmt.book_units("zz_book"))
+        self.assertEqual(keys, ["Zz Beast", "Zz Beast ~ Bite"])
+
+    def test_the_chassis_book_row_is_written_once(self) -> None:
+        tmt.ensure_index_row("zz_book", self.root)
+        tmt.ensure_index_row("zz_book", self.root)
+        self.assertEqual(
+            self.index_rows("monster_chassis/MONSTER_BOOKS"),
+            [{"corpus_book": "zz_book", "monsters": "zz_book/monster_data/MONSTERS",
+              "monster_abilities": "zz_book/monster_data/MONSTER_ABILITIES", "cross_table_owner_names": []}],
+        )
+
+
+class AnAddedBookRunsThroughTheCompanionTranscriber(_AddedBookTree):
+    def test_companion_units_come_from_the_added_inventory(self) -> None:
+        import classify_companion_rows as ccr
+
+        self.assertEqual([u["corpus_key"] for u in ccr.companion_units("zz_book")], ["Companion (Zz)"])
+
+    def test_the_chassis_book_row_is_written_once_and_names_the_class_table_only_when_written(self) -> None:
+        ttc.ensure_index_row("zz_book", self.root)
+        ttc.ensure_index_row("zz_book", self.root)
+        self.assertEqual(
+            self.index_rows("companion_chassis/COMPANION_BOOKS"),
+            [{"corpus_book": "zz_book", "companions": "zz_book/companion_data/COMPANIONS",
+              "companion_abilities": "zz_book/companion_data/COMPANION_ABILITIES", "companion_classes": ""}],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

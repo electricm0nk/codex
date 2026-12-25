@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
+    "key": "Sluggish Jinx",
+    "category": "Jinx",
+    "name": "Sluggish Jinx",
+    "description": "Your jinx makes creatures slow and clumsy. Your jinx's penalty on saving throws also applies to the target's initiative and attack rolls.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Halfling Jinx"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/halflings_of_golarion/haog_feats.lst",
+    "sha256": "1f1552e500a5e71d376f47447c30065abfc9101473aefd6ae0f5d11f5e6d624f",
+    "line": 28,
+    "record_key": "Sluggish Jinx"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

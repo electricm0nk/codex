@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:03Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Aerial Creature ~ Movement Bonus",
+    "delivery": "Extraordinary",
+    "description": "[NOT IMPLEMENTED] An aerial creature gains a fly speed equal to its highest speed with perfect maneuverability (maximum fly speed of 10 feet per HD)",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "monster_summoners_handbook:monster_ability:aerial_creature_movement_bonus",
+    "name": "Aerial Creature ~ Movement Bonus",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.18",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_race.lst",
+    "sha256": "635d8a85af6b205653d55c67d57035d03ed1f6b955cdf572e4366aabe509bac1",
+    "line": 12,
+    "record_key": "Aerial Creature ~ Movement Bonus"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:prose_expr",
+    "display:no_magnitude_token"
+  ]
+}

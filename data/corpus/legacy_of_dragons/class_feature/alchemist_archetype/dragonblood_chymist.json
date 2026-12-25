@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Alchemist Archetype ~ Dragonblood Chymist",
+    "name": "Dragonblood Chymist",
+    "class": "Alchemist Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alchemist Archetype ~ Dragonblood Chymist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.AlchemistArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Alchemist=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Alchemist Archetype ~ Dragonblood Chymist],[!PREFACT:1,ABILITIES,Alchemist_Archetype_Mutagen=True,Alchemist_Archetype_Discovery2=True,Alchemist_Archetype_Discovery12=True,Alchemist_Archetype_Discovery16=True,Alchemist_Archetype_ThrowAnything=True,Alchemist_Archetype_PoisonResistance=True,Alchemist_Archetype_PoisonUse=True,Alchemist_Archetype_SwiftPoisoning=True]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Dragonblood Chymist ~ Dragonblood Mutagen|PRECLASS:1,Alchemist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Dragonblood Chymist ~ Explosive Breath|PRECLASS:1,Alchemist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Dragonblood Chymist ~ Draconic Resistances|PRECLASS:1,Alchemist=2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_Archetype_Mutagen|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_Archetype_Discovery2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_Archetype_Discovery12|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_Archetype_Discovery16|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_Archetype_ThrowAnything|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_Archetype_PoisonResistance|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_Archetype_PoisonUse|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_Archetype_SwiftPoisoning|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_CF_Discovery2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_CF_Discovery12|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_CF_Discovery16|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_CF_ThrowAnything|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_CF_PoisonResistance|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_CF_PoisonUse|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Alchemist_CF_SwiftPoisoning|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 209,
+    "record_key": "Alchemist Archetype ~ Dragonblood Chymist"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

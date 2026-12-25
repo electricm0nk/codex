@@ -173,9 +173,9 @@ class CheckerTest(unittest.TestCase):
 
 
 class AnchorLengthTest(unittest.TestCase):
-    def test_a_list_whose_length_moved_is_still_read(self):
+    def test_the_class_family_list_is_read_as_a_slice(self):
         place = next(p for p in C.PLACES if p.id == "class_family_books")
-        text = 'const CLASS_FAMILY_BOOKS: [&str; 18] = [\n    "newbook",\n];\n'
+        text = 'pub const CLASS_FAMILY_BOOKS: &[&str] = &[\n    "newbook",\n];\n'
         self.assertIn('"newbook"', C._block(text, place))
 
 

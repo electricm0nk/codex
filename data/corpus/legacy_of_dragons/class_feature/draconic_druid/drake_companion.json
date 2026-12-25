@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Draconic Druid ~ Drake Companion",
+    "name": "Drake Companion",
+    "class": "Druid",
+    "description": "A draconic druid gains a drake companion instead of an animal companion.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Draconic Druid ~ Drake Companion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.DraconicDruidClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeCompanionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeCompanionChargeLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeCompanionChargeLVL_Druid|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A draconic druid gains a drake companion instead of an animal companion."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Companion ~ Drake Companion"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DrakeCompanionChargeLVL|DrakeCompanionChargeLVL_Druid"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DrakeCompanionChargeLVL_Druid|DruidLVL"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Drake Companion|RACESUBTYPE=DrakeCompanionBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 237,
+    "record_key": "Draconic Druid ~ Drake Companion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

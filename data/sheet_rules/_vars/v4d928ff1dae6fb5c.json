@@ -1,0 +1,1 @@
+{"var":"v4d928ff1dae6fb5c","label":"Dragonheir Scion Electricity","declared_by":[],"contributions":[{"rule_id":"legacy_of_dragons:class_feature:dragonheir_scion_blue_dragon_bloodline","expr":{"Const":1},"when":"Always"},{"rule_id":"legacy_of_dragons:class_feature:dragonheir_scion_bronze_dragon_bloodline","expr":{"Const":1},"when":"Always"}],"provenance":{}}

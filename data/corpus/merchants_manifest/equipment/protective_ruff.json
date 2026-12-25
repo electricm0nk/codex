@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 1000.0,
+    "description": "This lace collar fits snugly around the wearer's neck. When an effect would damage an item worn in any of the wearer's item slots, up to 10 points of damage are redirected to the ruff. (Damaging effects that do not involve hit points, such as rusting grasp, are not affected.) A protective ruff has 10 hit points and hardness 5. When the ruff is reduced to 0 hit points, it stops functioning; if reduced to less than 0 hit points, it is destroyed as normal. While worn, a protective ruff with 1 or more hit points regenerates at the rate of 1 hit point per hour.",
+    "key": "Protective Ruff",
+    "name": "Protective Ruff",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Neck"
+      },
+      {
+        "key": "COST",
+        "value": "1000"
+      },
+      {
+        "key": "WT",
+        "value": ".5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint transmutation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|3rd"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|neck"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|500 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, mending"
+      },
+      {
+        "key": "DESC",
+        "value": "This lace collar fits snugly around the wearer's neck. When an effect would damage an item worn in any of the wearer's item slots, up to 10 points of damage are redirected to the ruff. (Damaging effects that do not involve hit points, such as rusting grasp, are not affected.) A protective ruff has 10 hit points and hardness 5. When the ruff is reduced to 0 hit points, it stops functioning; if reduced to less than 0 hit points, it is destroyed as normal. While worn, a protective ruff with 1 or more hit points regenerates at the rate of 1 hit point per hour."
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 19,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Protective Ruff",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

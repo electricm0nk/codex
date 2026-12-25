@@ -136,9 +136,10 @@ pub(crate) fn class_books() -> Vec<String> {
 /// reading on each printing (`ClassChassis::printing`, `reprint::stamp_class_printings`):
 ///
 /// 1. the resolver proved the printings one object -> its newest printing answers (Hellknight:
-///    identical class rows, Adventurer's Guide 2017-06 over Inner Sea World Guide 2011-03);
-/// 2. not proved (Cyphermage, Red Mantis Assassin: rows differ in non-`SOURCE` tokens, no
-///    `DESC:`), but every printing states the SAME chassis ([`ClassChassis::same_chassis`]): no
+///    identical class rows, Adventurer's Guide 2017-06 over Inner Sea World Guide 2011-03).
+///    A class printed again under its name, key and type is one class whatever its numbers
+///    (`reprint::newest_class_printing`: Cyphermage, Red Mantis Assassin, Steel Falcon);
+/// 2. not proved, but every printing states the SAME chassis ([`ClassChassis::same_chassis`]): no
 ///    printing can change a number, and the newest by its book's `SOURCEDATE:` is cited (the
 ///    first in the list when dates are missing or tie);
 /// 3. otherwise nothing answers (the fold then names the class's saves and hit points Unknown),
@@ -920,7 +921,7 @@ mod tests {
 
     /// SD-36 F3 polish P3, the pin: every class slug more than one book states (denominator:
     /// every conventional chassis-bearing class record in every book), named, and each one's
-    /// printings state the same chassis -- so neither this table nor
+    /// printings state the same chassis, or the converter names its newest printing -- so neither this table nor
     /// `generic_class_chassis`'s book-precedence table can print a number that depends on which
     /// printing answered. A printing that differs fails here, naming the slug.
     #[test]
@@ -936,18 +937,29 @@ mod tests {
         assert_eq!(
             shared,
             vec![
+                // The lane books of batches 5 to 13: undead_slayers_handbook reprints the Arcane Trickster,
+                // andoran_spirit_of_liberty a class adventurers_guide reprints, taldor_echoes_of_glory the Lion Blade.
+                ("arcane_trickster", vec!["core_rulebook", "undead_slayers_handbook"]),
                 ("codex_named_unit_class_adventurers_guide_ag_classes_lst_170", vec!["adventurers_guide", "inner_sea_world_guide"]),
                 // STC-50 batch 2 (J2): seekers_of_secrets prints two classes adventurers_guide reprints
                 // (this test's failing-run print).
                 ("codex_named_unit_class_adventurers_guide_ag_classes_lst_279", vec!["adventurers_guide", "seekers_of_secrets"]),
                 ("codex_named_unit_class_adventurers_guide_ag_classes_lst_325", vec!["adventurers_guide", "inner_sea_world_guide"]),
+                ("codex_named_unit_class_adventurers_guide_ag_classes_lst_397", vec!["adventurers_guide", "andoran_spirit_of_liberty"]),
                 ("codex_named_unit_class_inner_sea_magic_ism_classes_lst_62", vec!["adventurers_guide", "inner_sea_magic"]),
+                ("lion_blade", vec!["inner_sea_intrigue", "taldor_echoes_of_glory"]),
                 ("student_of_war", vec!["adventurers_guide", "seekers_of_secrets"]),
             ],
             "the shared-slug population moved"
         );
         for (slug, group) in printings.iter().filter(|(_, p)| p.len() > 1) {
-            for other in &group[1..] {
+            // A revised reprint states another chassis: the converter's newest-printing verdict answers it.
+            let verdict = group.iter().find_map(|p| p.printing.as_ref()?.newest.clone());
+            if let Some(newest) = &verdict {
+                let cited = resolve_printings(group.clone()).map(|c| format!("{}:class:{}", c.book, c.slug));
+                assert_eq!(cited.as_ref(), Some(newest), "{slug}: the verdict's printing answers");
+            }
+            for other in group[1..].iter().filter(|_| verdict.is_none()) {
                 assert!(
                     group[0].same_chassis(other),
                     "{slug}: {} and {} state different chassis -- the fold would print a number \
@@ -962,9 +974,9 @@ mod tests {
 
     /// SD-36 F6c (P3): the chassis cites the converter's newest-printing verdict, in any input
     /// order. Hellknight: the resolver proved one object, Adventurer's Guide (2017-06) over Inner
-    /// Sea World Guide (2011-03). Cyphermage: not proved one object (its rows differ in non-`SOURCE`
-    /// tokens and state no `DESC:`), but both printings state the same chassis, so the newest by
-    /// `SOURCEDATE:` is cited: Adventurer's Guide (2017-06) over Inner Sea Magic (2011-07).
+    /// Sea World Guide (2011-03). Cyphermage: its rows differ in non-`SOURCE` tokens and state no
+    /// `DESC:`, so the class rule (`reprint::newest_class_printing`: one class name, key and type)
+    /// names the newest by `SOURCEDATE:`: Adventurer's Guide (2017-06) over Inner Sea Magic (2011-07).
     #[test]
     fn the_chassis_cites_the_newest_printing_in_any_order() {
         let printings = printings_by_slug();
@@ -985,7 +997,8 @@ mod tests {
         assert_eq!(ag.newest.as_deref(), Some("adventurers_guide:class:codex_named_unit_class_adventurers_guide_ag_classes_lst_170"), "{ag:?}");
         assert_eq!(ag.source_date.as_deref(), Some("2017-06"));
         let ism = reading("inner_sea_magic", "codex_named_unit_class_inner_sea_magic_ism_classes_lst_62").expect("cyphermage printing reading");
-        assert_eq!(ism.newest, None, "the resolver does not prove the two Cyphermage rows one object: {ism:?}");
+        let newest = Some("adventurers_guide:class:codex_named_unit_class_inner_sea_magic_ism_classes_lst_62");
+        assert_eq!(ism.newest.as_deref(), newest, "one class name, key and type in two dated books: the newest printing: {ism:?}");
         assert_eq!(ism.source_date.as_deref(), Some("2011-07"));
         assert_eq!(chassis_record("class:codex_named_unit_class_inner_sea_magic_ism_classes_lst_62").map(|c| c.book.as_str()), Some("adventurers_guide"));
     }

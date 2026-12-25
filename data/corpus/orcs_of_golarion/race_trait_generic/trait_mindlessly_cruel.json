@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:47:00Z",
+  "data": {
+    "key": "Trait ~ Mindlessly Cruel",
+    "name": "Mindlessly Cruel",
+    "description": "You take delight in delivering vicious blows with cruel weapons. Whenever you have a morale bonus on weapon attack rolls, you also receive a +1 trait bonus on weapon damage rolls.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Mindlessly Cruel"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Orc Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Mindlessly Cruel],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsOrc=true],[PREFACT:1,TEMPLATES,IsHalfOrc=true],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Orc],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Half-Orc]"
+      },
+      {
+        "key": "DESC",
+        "value": "You take delight in delivering vicious blows with cruel weapons. Whenever you have a morale bonus on weapon attack rolls, you also receive a +1 trait bonus on weapon damage rolls."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|Whenever you have a morale bonus on weapon attack rolls, you also receive a +1 trait bonus on weapon damage rolls."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|DAMAGE|1|TYPE=Trait|PREVAREQ:Raging,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_abilities_race.lst",
+    "sha256": "c22c599b2a13572387a20dc1f1b91a386dc3cceed28f003f5c9d272b97262dc2",
+    "line": 39,
+    "record_key": "Trait ~ Mindlessly Cruel"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

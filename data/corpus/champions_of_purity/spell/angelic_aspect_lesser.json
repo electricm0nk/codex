@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Angelic Aspect (Lesser)",
+    "school": "Transmutation",
+    "level": 2,
+    "description": "You take on an aspect of an angelic being, including some of its physical characteristics. You gain low-light vision, resistance to acid 5, resistance to cold 5, and the benefits of Protection from Evil."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_spells.lst",
+    "sha256": "cd99be095f1e33a8e80fdf69ad593dbc1d20681dbc37616e656c30fb9c51420c",
+    "line": 11,
+    "record_key": "Angelic Aspect (Lesser)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

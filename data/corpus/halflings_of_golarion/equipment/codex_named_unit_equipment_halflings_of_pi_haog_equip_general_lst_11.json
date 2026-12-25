@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_halflings_of_pi_haog_equip_general_lst_11)",
+    "category": "General",
+    "name": "Codex-Named Unit (equipment_halflings_of_pi_haog_equip_general_lst_11)",
+    "cost_gp": 10.0,
+    "weight_lbs": 0.5,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/halflings_of_golarion/haog_equip_general.lst",
+    "sha256": "aeebf419309ef72dbd2ef874c5039416ade3854524ba5d8bafc3b729e0aeedf9",
+    "line": 11,
+    "record_key": "Codex-Named Unit (equipment_halflings_of_pi_haog_equip_general_lst_11)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "halflings_of_golarion:haog_equip_general.lst:11"
+  }
+}

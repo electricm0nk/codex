@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:20Z",
+  "data": {
+    "key": "Trait ~ Scrounger",
+    "name": "Scrounger",
+    "description": "Others may call it junk, but you call it a bargain. You can buy objects with the broken condition at half price (instead of the normal three-quarters price). The value of the unbroken version of these objects cannot exceed %1gp. The price you pay for a broken object can never exceed %2gp (for example, at 5th level you can spend up to 10 gp on a broken object, meaning you can buy any object that, if not broken, has a value of 20 gp or less).|HalflingScroungeValueMax|HalflingScroungeValueMin",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Scrounger"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Halfling Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Scrounger],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsHalfling=true],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Halfling]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HalflingScroungeValueMin|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HalflingScroungeValueMax|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Others may call it junk, but you call it a bargain. You can buy objects with the broken condition at half price (instead of the normal three-quarters price). The value of the unbroken version of these objects cannot exceed %1gp. The price you pay for a broken object can never exceed %2gp (for example, at 5th level you can spend up to 10 gp on a broken object, meaning you can buy any object that, if not broken, has a value of 20 gp or less).|HalflingScroungeValueMax|HalflingScroungeValueMin"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalflingScroungeValueMin|TL*2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalflingScroungeValueMax|TL*4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/halflings_of_golarion/haog_abilities.lst",
+    "sha256": "2790e2ca057221f2a4728d57f150222c2c6bb30c65319d52f20545167b167496",
+    "line": 16,
+    "record_key": "Trait ~ Scrounger"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

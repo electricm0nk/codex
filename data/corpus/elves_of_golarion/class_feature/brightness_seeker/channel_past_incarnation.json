@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Brightness Seeker ~ Channel Past Incarnation",
+    "name": "Channel Past Incarnation",
+    "class": "Brightness Seeker",
+    "description": "At 2nd level, Brightness Seekers establish a mystical connection with their previous lives spent as simple creatures of the forest or field. Once per day, a Brightness Seeker may spend 1 hour meditating to manifest one of the special qualities detailed below. This special quality remains for 1 day or until the Brightness Seeker changes form or dismisses it.; Bite and claws (1d6 points of damage each); Blindsense 30 ft. (sound-based, like a bat); Darkvision 60 ft.; Scent; Temperature-adapted (as endure elements); Thick hide (+3 natural armor bonus to AC); Waterborn (swim speed 40 ft., can breathe water and air); Wings (average maneuverability, fly speed 40 ft.)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Brightness Seeker ~ Channel Past Incarnation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Brightness Seeker Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, Brightness Seekers establish a mystical connection with their previous lives spent as simple creatures of the forest or field. Once per day, a Brightness Seeker may spend 1 hour meditating to manifest one of the special qualities detailed below. This special quality remains for 1 day or until the Brightness Seeker changes form or dismisses it.; Bite and claws (1d6 points of damage each); Blindsense 30 ft. (sound-based, like a bat); Darkvision 60 ft.; Scent; Temperature-adapted (as endure elements); Thick hide (+3 natural armor bonus to AC); Waterborn (swim speed 40 ft., can breathe water and air); Wings (average maneuverability, fly speed 40 ft.)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elves_of_golarion/eog_abilities_class.lst",
+    "sha256": "a7d4091c0ede011027cf1943d9c3a1fb7ac7473752fb8c47156af56ed4b8e736",
+    "line": 7,
+    "record_key": "Brightness Seeker ~ Channel Past Incarnation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

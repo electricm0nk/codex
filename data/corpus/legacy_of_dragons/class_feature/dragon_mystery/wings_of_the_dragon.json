@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dragon Mystery ~ Wings of the Dragon",
+    "name": "Wings of the Dragon",
+    "class": "Oracle",
+    "description": "Like the great dragons, you can take to the skies and terrorize opponents from above. As a swift action, you can manifest leathery dragon wings that grant you a fly speed of 60 feet (clumsy maneuverability).|!PRECLASS:1,Oracle=10 (poor maneuverability).|PRECLASS:1,Oracle=10 You can use these wings for %1 minutes per day.|OracleLVL|!PRECLASS:1,Oracle=11 You can use these wings for %1 minutes per day.|OracleLVL*10|PRECLASS:1,Oracle=11|!PRECLASS:1,Oracle=15 This duration does not need to be consecutive, but it must be spent in 1-minute increments.|!PRECLASS:1,Oracle=15 You can use the wings indefinitely.|PRECLASS:1,Oracle=15",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Mystery ~ Wings of the Dragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.DragonRevelation.Extraordinary"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=7"
+      },
+      {
+        "key": "DESC",
+        "value": "Like the great dragons, you can take to the skies and terrorize opponents from above. As a swift action, you can manifest leathery dragon wings that grant you a fly speed of 60 feet"
+      },
+      {
+        "key": "DESC",
+        "value": " (clumsy maneuverability).|!PRECLASS:1,Oracle=10"
+      },
+      {
+        "key": "DESC",
+        "value": " (poor maneuverability).|PRECLASS:1,Oracle=10"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use these wings for %1 minutes per day.|OracleLVL|!PRECLASS:1,Oracle=11"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use these wings for %1 minutes per day.|OracleLVL*10|PRECLASS:1,Oracle=11|!PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "DESC",
+        "value": " This duration does not need to be consecutive, but it must be spent in 1-minute increments.|!PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use the wings indefinitely.|PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 188,
+    "record_key": "Dragon Mystery ~ Wings of the Dragon"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

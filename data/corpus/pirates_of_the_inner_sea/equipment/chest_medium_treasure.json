@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 7.0,
+    "description": null,
+    "key": "Chest (Medium Treasure)",
+    "name": "Chest (Medium Treasure)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Chest, Medium Treasure"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Container.General"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Any"
+      },
+      {
+        "key": "COST",
+        "value": "7"
+      },
+      {
+        "key": "WT",
+        "value": "50"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ],
+    "weight_lbs": 50.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 9,
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_equip_general.lst",
+    "record_key": "Chest (Medium Treasure)",
+    "sha256": "02e18fe09af53b271d44f8fa0894bac32ef863709f5852b58f4bf84f9a2beda0"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

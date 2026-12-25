@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Improved Uncivilized Tactics",
+    "category": "Combat",
+    "name": "Improved Uncivilized Tactics",
+    "description": "You are skilled at twisting your foe's limbs out of joint. You don't provoke an attack of opportunity when attempting a combat maneuver check to use Uncivilized Tactics. In addition, you receive a +2 bonus on such checks.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Power Attack,Uncivilized Tactics",
+      "PRESTAT:1,STR=13",
+      "PRETEXT:Str 13, Power Attack, Uncivilized Tactics."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_feats.lst",
+    "sha256": "79bbe813d42825c80cefb2f7ad5df444a0a5d89a01b08ad8982d7547e7aa95bd",
+    "line": 23,
+    "record_key": "Improved Uncivilized Tactics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,113 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/MONSTER_SUMMONERS_HANDBOOK_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "MSH",
+      "key": "Armor of Fragmenting Stone",
+      "name": "Armor of Fragmenting Stone",
+      "category": "ArmsArmor",
+      "cost_gp": 1500.0,
+      "weight_lbs": 60.0,
+      "description": "Summon Medium earth elemental 1/day for up to 7 rounds.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MSH",
+      "key": "Sword of Tempests",
+      "name": "Sword of Tempests",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 6.0,
+      "description": "3/day, with confirmed critical, can summon Medium air elemental for up to 7 rounds.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MSH",
+      "key": "Bracers of Celestial Intervention",
+      "name": "Bracers of Celestial Intervention",
+      "category": "MagicItems",
+      "cost_gp": 16000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MSH",
+      "key": "Caller's Feather",
+      "name": "Caller's Feather",
+      "category": "MagicItems",
+      "cost_gp": 2000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MSH",
+      "key": "Periapt of Temporary Familiar",
+      "name": "Periapt of Temporary Familiar",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MSH",
+      "key": "Rod (Giant Summoning/Lesser)",
+      "name": "Rod (Giant Summoning/Lesser)",
+      "category": "MagicItems",
+      "cost_gp": 3000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MSH",
+      "key": "Rod (Giant Summoning)",
+      "name": "Rod (Giant Summoning)",
+      "category": "MagicItems",
+      "cost_gp": 11000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MSH",
+      "key": "Rod (Giant Summoning/Greater)",
+      "name": "Rod (Giant Summoning/Greater)",
+      "category": "MagicItems",
+      "cost_gp": 24500.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MSH",
+      "key": "Summoner's Robe",
+      "name": "Summoner's Robe",
+      "category": "MagicItems",
+      "cost_gp": 50000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MSH",
+      "key": "Visage of the Bound",
+      "name": "Visage of the Bound",
+      "category": "MagicItems",
+      "cost_gp": 22900.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

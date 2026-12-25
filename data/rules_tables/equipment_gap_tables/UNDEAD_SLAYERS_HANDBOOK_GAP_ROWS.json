@@ -1,0 +1,273 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/UNDEAD_SLAYERS_HANDBOOK_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "USH",
+      "key": "Lifecollar Coat",
+      "name": "Lifecollar Coat",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Shield of Sunrise",
+      "name": "Shield of Sunrise",
+      "category": "ArmsArmor",
+      "cost_gp": 9.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Axe of Forced Life",
+      "name": "Axe of Forced Life",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Lady's Spiral",
+      "name": "Lady's Spiral",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Master's Woe Stiletto",
+      "name": "Master's Woe Stiletto",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Bottled Sunlight",
+      "name": "Bottled Sunlight",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Carrion Bait",
+      "name": "Carrion Bait",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Drug (Synthetic Mumia)",
+      "name": "Drug (Synthetic Mumia)",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 0.0,
+      "description": "Type ingested or injury; Addiction moderate, Fortitude DC 14; Effects  1 hr; +2  on saves against spells and effects with the curse or disease descriptor, fatigue; Damage 1d2 Wis damage",
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Ectoplasmic Tracer",
+      "name": "Ectoplasmic Tracer",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 7.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Garlic Tablets",
+      "name": "Garlic Tablets",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Ghost Hunter's Kit",
+      "name": "Ghost Hunter's Kit",
+      "category": "General",
+      "cost_gp": 670.0,
+      "weight_lbs": 22.0,
+      "description": "This sturdy satchel includes 10 candles, three flasks of holy water, one potion of lesser restoration, a crowbar, a folding shovel, four sunrods, one spiritbane spike, and a wooden holy symbol.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Gravedigger's Kit",
+      "name": "Gravedigger's Kit",
+      "category": "General",
+      "cost_gp": 265.0,
+      "weight_lbs": 22.0,
+      "description": "This kit includes 20 feet of chain, a good lock, 1 dose of alchemical cement, a folding shovel, a stubborn nail, and a leather-bound copy of the Pharasmin holy text, The Bones Land in a Spiral.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Light Kit",
+      "name": "Light Kit",
+      "category": "General",
+      "cost_gp": 170.0,
+      "weight_lbs": 6.0,
+      "description": "This small kit contains an ioun torch, flash powder, a pair of sunrods, four torches, and six tindertwigs",
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Necrobane Formaldehyde",
+      "name": "Necrobane Formaldehyde",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Necrosalt",
+      "name": "Necrosalt",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Pyramid Buster's Kit",
+      "name": "Pyramid Buster's Kit",
+      "category": "General",
+      "cost_gp": 310.0,
+      "weight_lbs": 8.0,
+      "description": "This kit contains three sticks of chalk, five sheets of parchment, 1 dose of synthetic mumia, a flask of alchemist's fire, a tangleburn bag, and a pair of sunrods.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Seance Kit",
+      "name": "Seance Kit",
+      "category": "General",
+      "cost_gp": 290.0,
+      "weight_lbs": 12.0,
+      "description": "This stained mahogany box contains a nonmagical spirit planchette set (see  Pathfinder Adventure Path  #43, or treat as a board game worth 25 gp), 10 candles, 10 candlesticks, one entertainer's outfit, one harrow deck, one magnet, 10 sticks of incense, one scroll of augury, and two scrolls of prestidigitation.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Skeleton Slayer's Kit",
+      "name": "Skeleton Slayer's Kit",
+      "category": "General",
+      "cost_gp": 120.0,
+      "weight_lbs": 32.0,
+      "description": "This kit contains three flasks of acid, a club, a sling, 10 sling bullets, two flasks of holy water, a tanglefoot bag, 50 feet of hemp rope, a crowbar, and a wooden holy symbol.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Spiritbane Spike",
+      "name": "Spiritbane Spike",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Undeath Aid Kit",
+      "name": "Undeath Aid Kit",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 0.5,
+      "description": "This small leather satchel contains 1 dose of each of antiplague, antitoxin, padzahr, soul stimulant, and twitch tonic·",
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Warding Ash",
+      "name": "Warding Ash",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Zombie Slayer's Kit",
+      "name": "Zombie Slayer's Kit",
+      "category": "General",
+      "cost_gp": 170.0,
+      "weight_lbs": 31.0,
+      "description": "This large satchel contains a shovel, two flasks of oil, a bullseye lantern, a flask of alchemist's fire, two flasks of holy water, 50 feet of hemp rope, a crowbar, a hammer and 10 nails, two vials of antiplague, and a wooden holy symbol.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Gloves of Stolen Unlife",
+      "name": "Gloves of Stolen Unlife",
+      "category": "General",
+      "cost_gp": 3040.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Hood of the Living",
+      "name": "Hood of the Living",
+      "category": "General",
+      "cost_gp": 2840.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Infiltrator's Onyx",
+      "name": "Infiltrator's Onyx",
+      "category": "General",
+      "cost_gp": 800.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "USH",
+      "key": "Ring of Protected Life",
+      "name": "Ring of Protected Life",
+      "category": "General",
+      "cost_gp": 9000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Winter Mystery ~ Ice Shape",
+    "name": "Ice Shape",
+    "class": "Oracle",
+    "description": "You are able to sculpt ice and snow into almost any shape. This ability functions like stone shape, but targeting only ice and snow, not stone. You can use this ability %1 times per day.|IceShapeTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Winter Mystery ~ Ice Shape"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WinterRevelation.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "IceShapeTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to sculpt ice and snow into almost any shape. This ability functions like stone shape, but targeting only ice and snow, not stone. You can use this ability %1 times per day.|IceShapeTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|IceShapeTimes|3+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities_class.lst",
+    "sha256": "047d587c19d2ae9de6917e6f67cadc4e2ecce197dad2bb81a157d78bce93965d",
+    "line": 21,
+    "record_key": "Winter Mystery ~ Ice Shape"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Meditation Master",
+    "category": "Meditation",
+    "name": "Meditation Master",
+    "description": "When fully focused on your inner self, you can enter a deep meditative state that allows you a more perfect control over your mind and body. When you meditate for at least 1 hour after getting at least 8 hours of rest, you gain special insight into your situation that is nearly impartial, granting you the edge in whatever endeavor matters most during the day. After meditating, you gain a +1 insight bonus that you can apply to any d20 roll over the course of the next 24 hours without using an action. The bonus maybe applied after the roll is made, but must be applied before the results of the roll are determined. Once the bonus has been used for the day, you cannot use it again until after you meditate again after another 8 hours of rest. An unused bonus fades after 24 hours.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_feats.lst",
+    "sha256": "b961fea1c827f2c38ab1b1820b746b0d8f54d1676503e9d0f11e812c1fde1a4c",
+    "line": 24,
+    "record_key": "Meditation Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

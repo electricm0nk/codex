@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:52Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Moonflower Hide",
+    "delivery": null,
+    "description": null,
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "second_darkness_ap14:monster_ability:moonflower_hide",
+    "name": "Moonflower Hide",
+    "owners": [
+      "second_darkness_ap14:monster:moonflower"
+    ],
+    "rename": null,
+    "source_page": "p.82",
+    "traits": [
+      "RacialTrait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_abilities_race.lst",
+    "sha256": "49454ba945286503b2fdc808357e0d7634faeab31a067eb3a60e86b8068d164c",
+    "line": 15,
+    "record_key": "Moonflower Hide"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

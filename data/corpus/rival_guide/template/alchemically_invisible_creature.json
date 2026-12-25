@@ -27,9 +27,9 @@
     "line": 3,
     "record_key": "Alchemically Invisible Creature"
   },
-  "wiring_class": "display",
+  "wiring_class": "static",
   "wiring_class_signals": [
-    "display:simple_filename_kind_ingest"
+    "static:literal_magnitudes_only"
   ],
   "license": "OGL",
   "pi_field": null,

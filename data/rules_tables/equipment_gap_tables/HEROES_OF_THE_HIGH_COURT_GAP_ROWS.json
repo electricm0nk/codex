@@ -1,0 +1,203 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/HEROES_OF_THE_HIGH_COURT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "HOTHC",
+      "key": "Long Gloves",
+      "name": "Long Gloves",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": null,
+      "description": "+4 on saves vs contact poisons on objects touched.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Lover's Breath",
+      "name": "Lover's Breath",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": null,
+      "description": "+2 on all Charisma checks and Charisma-based skill checks for 1 hour, –2 on saves vs charm and fascination effects originating from fey.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Ostentatious Garment",
+      "name": "Ostentatious Garment",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Veil",
+      "name": "Veil",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": null,
+      "description": "+2 on Bluff checks; wearer treats all other creatures as having concealment, has 50% chance to avoid gaze attacks, as if averting eyes.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Bastion Crown",
+      "name": "Bastion Crown",
+      "category": "MagicItems",
+      "cost_gp": 4500.0,
+      "weight_lbs": 2.0,
+      "description": "Wearer is immune to talents that add effects to a sneak attack, but not the extra damage from sneak attacks; +4 on saves vs. death effects and assassin death attack ability; wearer can cast neutralize poison on self 1/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Booming Scepter",
+      "name": "Booming Scepter",
+      "category": "MagicItems",
+      "cost_gp": 25695.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Chastising Baton",
+      "name": "Chastising Baton",
+      "category": "MagicItems",
+      "cost_gp": 5000.0,
+      "weight_lbs": 3.0,
+      "description": "Adds pain descriptor to compulsion spells cast by wielder, dealing 1d6 nonlethal damage and sickening for 1 round vs. any creature that saves.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Choker of Body Alteration",
+      "name": "Choker of Body Alteration",
+      "category": "MagicItems",
+      "cost_gp": 2400.0,
+      "weight_lbs": null,
+      "description": "Choker can make a minor physical alterations to wearer, granting +2 on Disguise checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Crown of False Rule",
+      "name": "Crown of False Rule",
+      "category": "MagicItems",
+      "cost_gp": 30000.0,
+      "weight_lbs": 5.0,
+      "description": "Wearer is considered the rightful political ruler of wherever they are for the purposes of magical spells or effects.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Headband of Social Competence",
+      "name": "Headband of Social Competence",
+      "category": "MagicItems",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Kerchief of Remembrance",
+      "name": "Kerchief of Remembrance",
+      "category": "MagicItems",
+      "cost_gp": 600.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Laurel of the Champion",
+      "name": "Laurel of the Champion",
+      "category": "MagicItems",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Lucky Button",
+      "name": "Lucky Button",
+      "category": "MagicItems",
+      "cost_gp": 1200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Paper Flower",
+      "name": "Paper Flower",
+      "category": "MagicItems",
+      "cost_gp": 800.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Phantom Entourage",
+      "name": "Phantom Entourage",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Throne of Ardent Defense",
+      "name": "Throne of Ardent Defense",
+      "category": "MagicItems",
+      "cost_gp": 16000.0,
+      "weight_lbs": 350.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Throne of Fetters",
+      "name": "Throne of Fetters",
+      "category": "MagicItems",
+      "cost_gp": 16000.0,
+      "weight_lbs": 500.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Throne of Pleasing Mien",
+      "name": "Throne of Pleasing Mien",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": 350.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTHC",
+      "key": "Token of Gallantry",
+      "name": "Token of Gallantry",
+      "category": "MagicItems",
+      "cost_gp": 2400.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

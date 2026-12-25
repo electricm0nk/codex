@@ -1,0 +1,89 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Abyssal Resistance",
+    "name": "Abyssal Resistance",
+    "class": null,
+    "description": "You gain a +%1 profane bonus on saves made to resist effects that employ a written medium.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Abraxas You gain a +%1 profane bonus on saves made to avoid traps.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Andirifkhu You gain a +%1 profane bonus on saves made to resist sonic or language-dependent effects.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Areshkagal You gain a +%1 profane bonus on saves made to resist any effect that causes nausea.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Cyth-V'sug You gain a +%1 profane bonus on saves made to resist all fire-based spells or effects.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Flauros You gain a +%1 profane bonus on saves made to resist transmutation spells and effects.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Haagenti You gain a +%1 profane bonus on saves made to resist poison.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Jubilex You gain a +%1 profane bonus on all skill and grapple checks made to escape bindings or grapples.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Mazmezz You gain a +%1 profane bonus on all Will saves made to resist spells of the charm subschool and against blindness effects.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Nocticula You gain a +%1 profane bonus on all Will saves made to resist illusions of the figment subschool.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Shax You gain a +%1 profane bonus on all Will saves made to resist enchantments of the compulsion subschool.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Socothbenoth You gain a +%1 profane bonus on all saves made to resist the supernatural abilities of undead creatures.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Zura",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Resistance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64-65"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 profane bonus on saves made to resist effects that employ a written medium.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Abraxas"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 profane bonus on saves made to avoid traps.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Andirifkhu"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 profane bonus on saves made to resist sonic or language-dependent effects.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Areshkagal"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 profane bonus on saves made to resist any effect that causes nausea.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Cyth-V'sug"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 profane bonus on saves made to resist all fire-based spells or effects.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Flauros"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 profane bonus on saves made to resist transmutation spells and effects.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Haagenti"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 profane bonus on saves made to resist poison.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Jubilex"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 profane bonus on all skill and grapple checks made to escape bindings or grapples.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Mazmezz"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 profane bonus on all Will saves made to resist spells of the charm subschool and against blindness effects.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Nocticula"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 profane bonus on all Will saves made to resist illusions of the figment subschool.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Shax"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 profane bonus on all Will saves made to resist enchantments of the compulsion subschool.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Socothbenoth"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 profane bonus on all saves made to resist the supernatural abilities of undead creatures.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Zura"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_abilities_class.lst",
+    "sha256": "790bd21fb156c63390030046fbacc98da232988b545dff2b9c0b75d33c4b73ad",
+    "line": 20,
+    "record_key": "Abyssal Resistance"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

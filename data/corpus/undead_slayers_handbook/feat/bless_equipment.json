@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Bless Equipment",
+    "category": "General",
+    "name": "Bless Equipment",
+    "description": "You can bless armor and weapons with a touch to imbue them with magical properties. As a standard action, you may expend uses of your channel energy ability to touch a single weapon, suit of armor, or shield and temporarily grant it one weapon, armor, or shield special ability. See page 7 for a chart of powers and costs.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Channel Positive Energy,TYPE.Channel Negative Energy",
+      "PRESPELLTYPE:1,ANY=3",
+      "PRETEXT:Caster level 3rd, channel energy class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_feats.lst",
+    "sha256": "28cb3a5af5678fc96dc0de9d9b4a76baee7a5ac6427cbd92d97281c995a4ad71",
+    "line": 13,
+    "record_key": "Bless Equipment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

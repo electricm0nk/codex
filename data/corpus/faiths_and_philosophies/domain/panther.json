@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:40:54Z",
+  "data": {
+    "key": "Panther",
+    "name": "Panther",
+    "raw_tokens": [
+      {
+        "key": "PRECLASS",
+        "value": "1,Druid=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Panther Domain ~ Hunter's Senses|PREVARGTEQ:DomainPantherAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Panther Domain ~ Move in Darkness|PREVARGTEQ:DomainPantherAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPantherLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPantherDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPantherTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPantherAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainPantherLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainPantherDC|10+(DomainPantherLVL/2)+WIS|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainPantherTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainPantherAbilityTriggerLVL|DomainAbilityTriggerLVL|TYPE=Domain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Panther=1|True Strike|Panther=2|Darkness|Panther=3|Deeper Darkness|Panther=4|Moonstruck|Panther=5|Commune with Nature|Panther=6|Mislead|Panther=7|True Seeing|Panther=8|Nine Lives|Panther=9|Spell Immunity (Greater)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_domains.lst",
+    "sha256": "e701ccd1d19b79c49d0e24d1f3922aac022d11d86d8904a4c349a5cc6797a795",
+    "line": 14,
+    "record_key": "Panther"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

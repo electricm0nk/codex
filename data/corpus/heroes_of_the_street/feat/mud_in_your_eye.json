@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Mud in Your Eye",
+    "category": "Combat",
+    "name": "Mud in Your Eye",
+    "description": "You are used to fighting in muck and slime, and happily hurl it in your foes' eyes in the heat of battle. As a standard action when in urban or subterranean terrain, you can scoop filth, sewage, mud, or similar grime off a nearby surface and hurl it at a foe as a ranged touch attack with a range increment of 5 feet. If the attack hits, you can immediately attempt a dirty trick combat maneuver against the target as a free action; this dirty trick can be used only to blind the target. As a ranged touch attack, this action provokes attacks of opportunity, even if your dirty trick attempts normally wouldn't provoke such attacks (such as via the Improved Dirty Trick feat). [Special] A character with favored terrain (as the ranger class feature) can use this feat when in any of his favored terrains in addition to urban and subterranean.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Throw Anything",
+      "PRETEXT:Throw Anything."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_feats.lst",
+    "sha256": "e1fbc8ce6aaa79a49a0e60a4929e9326c6d1591f68371653399d2f6275b1539b",
+    "line": 16,
+    "record_key": "Mud in Your Eye"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,1 @@
+{"var":"v77ec9ec372de6334","label":"Dragon Scale Bonus Feat","declared_by":["legacy_of_dragons:class_feature:scaled_fist_bonus_feats"],"contributions":[{"rule_id":"legacy_of_dragons:class_feature:scaled_fist_bonus_feats","expr":{"Const":1},"when":"Always"}],"provenance":{}}

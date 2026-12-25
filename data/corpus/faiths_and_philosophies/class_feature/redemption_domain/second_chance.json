@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Redemption Domain ~ Second Chance",
+    "name": "Second Chance",
+    "class": "Cleric",
+    "description": "You can give an enemy a second chance to correct the error of its ways. Once per day as a standard action, you can cast atonement as a spell-like ability, targeting a creature that has violated the tenets of a religion you both share or that freely desires to convert to your alignment. If costly material components are required for the atonement, you may choose to accept a permanent negative level as a sacrifice in place of those components. The target of this effect also receives the benefits of a cure serious wounds spell as part of the effects of the atonement.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Redemption Domain ~ Second Chance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "You can give an enemy a second chance to correct the error of its ways. Once per day as a standard action, you can cast atonement as a spell-like ability, targeting a creature that has violated the tenets of a religion you both share or that freely desires to convert to your alignment. If costly material components are required for the atonement, you may choose to accept a permanent negative level as a sacrifice in place of those components. The target of this effect also receives the benefits of a cure serious wounds spell as part of the effects of the atonement."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 97,
+    "record_key": "Redemption Domain ~ Second Chance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

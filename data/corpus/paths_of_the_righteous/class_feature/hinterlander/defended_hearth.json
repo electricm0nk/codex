@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Hinterlander ~ Defended Hearth",
+    "name": "Defended Hearth",
+    "class": "Hinterlander",
+    "description": "A hinterlander can designate a settlement as a defended hearth, allowing him to sense the presence of unnatural creatures within 5 miles of it. Aberrations, constructs, dragons, magical beasts, monstrous humanoids, outsiders, and undead constitute unnatural presences for this purpose. Though the hinterlander is aware of potential danger, he doesn't know the exact nature or location of the creature unless he can perceive it. The defended hearth must be a settled area with a population of 2,000 or fewer individuals, and the hinterlander must spend 24 hours carefully studying the entire area to activate this ability, after which he gains a +%1 favored terrain bonus in that settlement, which stacks with any other favored terrain bonus he receives in that area. A hinterlander can have %2 defended hearths. When he reaches his maximum number of defended hearths, he can select a new defended hearth by abandoning an existing one and performing the ritual for a new area.|DefendedHearthBonus|max(1,WIS)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hinterlander ~ Defended Hearth"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Hinterlander Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DefendedHearthBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "A hinterlander can designate a settlement as a defended hearth, allowing him to sense the presence of unnatural creatures within 5 miles of it. Aberrations, constructs, dragons, magical beasts, monstrous humanoids, outsiders, and undead constitute unnatural presences for this purpose. Though the hinterlander is aware of potential danger, he doesn't know the exact nature or location of the creature unless he can perceive it. The defended hearth must be a settled area with a population of 2,000 or fewer individuals, and the hinterlander must spend 24 hours carefully studying the entire area to activate this ability, after which he gains a +%1 favored terrain bonus in that settlement, which stacks with any other favored terrain bonus he receives in that area. A hinterlander can have %2 defended hearths. When he reaches his maximum number of defended hearths, he can select a new defended hearth by abandoning an existing one and performing the ritual for a new area.|DefendedHearthBonus|max(1,WIS)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DefendedHearthBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DefendedHearthBonus|2|PREVARGTEQ:HinterlanderLVL,10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 115,
+    "record_key": "Hinterlander ~ Defended Hearth"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

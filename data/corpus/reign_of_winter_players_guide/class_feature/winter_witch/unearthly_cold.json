@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Winter Witch ~ Unearthly Cold",
+    "name": "Unearthly Cold",
+    "class": "Winter Witch",
+    "description": "At 8th level, a winter witch's spells, spell-like abilities, and supernatural abilities that deal cold damage become horrendously cold. Half the cold damage caused by these effects comes from an otherworldly power and is not subject to being reduced by resistance or immunity to cold-based attacks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Winter Witch ~ Unearthly Cold"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.WinterWitchClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, a winter witch's spells, spell-like abilities, and supernatural abilities that deal cold damage become horrendously cold. Half the cold damage caused by these effects comes from an otherworldly power and is not subject to being reduced by resistance or immunity to cold-based attacks."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/players_guide/rowpg_abilities_class.lst",
+    "sha256": "35de243179ae1e400fb7e541d1a04aaae611580cfbb587df79a0c3491afb5403",
+    "line": 65,
+    "record_key": "Winter Witch ~ Unearthly Cold"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

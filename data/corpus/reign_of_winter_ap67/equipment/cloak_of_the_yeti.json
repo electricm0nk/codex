@@ -1,0 +1,68 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 4000.0,
+    "description": "provides constant Endure Elements in cold weather",
+    "key": "Cloak of the Yeti",
+    "name": "Cloak of the Yeti",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "SKILL",
+          "Intimidate",
+          "2",
+          "TYPE=Competence"
+        ]
+      },
+      {
+        "qualifiers": [
+          "VAR",
+          "AC_Natural_Armor",
+          "1",
+          "TYPE=Base"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Cloak"
+      },
+      {
+        "key": "COST",
+        "value": "4000"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      },
+      {
+        "key": "SPROP",
+        "value": "provides constant Endure Elements in cold weather"
+      }
+    ],
+    "weight_lbs": 5.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 16,
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_equip_magic_items.lst",
+    "record_key": "Cloak of the Yeti",
+    "sha256": "c36c854a1daf56f092965164937ca3e82012ff69e5142da3ebfc5825f1ce8b45"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

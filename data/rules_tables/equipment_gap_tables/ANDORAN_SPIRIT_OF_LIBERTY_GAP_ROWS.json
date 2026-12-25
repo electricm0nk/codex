@@ -1,0 +1,103 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/ANDORAN_SPIRIT_OF_LIBERTY_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "ASoL",
+      "key": "Feather Token (Floating Feather)",
+      "name": "Feather Token (Floating Feather)",
+      "category": "General",
+      "cost_gp": 450.0,
+      "weight_lbs": 0.02,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ASoL",
+      "key": "Feather Token (Lance)",
+      "name": "Feather Token (Lance)",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 0.02,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ASoL",
+      "key": "Feather Token (Returning Raven)",
+      "name": "Feather Token (Returning Raven)",
+      "category": "General",
+      "cost_gp": 800.0,
+      "weight_lbs": 0.02,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ASoL",
+      "key": "Feather Token (Sky Hook)",
+      "name": "Feather Token (Sky Hook)",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 0.02,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ASoL",
+      "key": "Feather Token (Tar and Feathers)",
+      "name": "Feather Token (Tar and Feathers)",
+      "category": "General",
+      "cost_gp": 600.0,
+      "weight_lbs": 0.02,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ASoL",
+      "key": "Figurine of Wondrous Power (Serpentine Eagle)",
+      "name": "Figurine of Wondrous Power (Serpentine Eagle)",
+      "category": "General",
+      "cost_gp": 9100.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ASoL",
+      "key": "Golden Eagle Epaulets",
+      "name": "Golden Eagle Epaulets",
+      "category": "General",
+      "cost_gp": 3000.0,
+      "weight_lbs": 0.02,
+      "description": "If you are reduced to 0 or fewer hit points, once per day the epaulets automatically activate a sanctuary spell (Will DC 11) on you.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "ASoL",
+      "key": "Talon Sword",
+      "name": "Talon Sword",
+      "category": "General",
+      "cost_gp": 35.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ASoL",
+      "key": "Talonstrike Sword",
+      "name": "Talonstrike Sword",
+      "category": "General",
+      "cost_gp": 35.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

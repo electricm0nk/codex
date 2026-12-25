@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-22T23:41:03Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Lore Warden ~ Know Weakness",
     "name": "Know Weakness",
-    "class": "Lore Warden",
+    "class": "Fighter",
     "description": "At 19th level, a lore warden can automatically conf irm a critical hit once per round when he threatens a critical hit. This ability replaces armor mastery.",
     "raw_tokens": [
       {

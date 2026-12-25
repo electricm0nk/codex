@@ -42,6 +42,20 @@
       "fortitude": "good",
       "reflex": "poor",
       "will": "good"
+    },
+    {
+      "class_id": "class:daivrat",
+      "source_file": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_classes.lst",
+      "fortitude": "poor",
+      "reflex": "poor",
+      "will": "good"
+    },
+    {
+      "class_id": "class:winter_witch",
+      "source_file": "pathfinder/paizo/adventure_path/reign_of_winter/players_guide/rowpg_classes.lst",
+      "fortitude": "poor",
+      "reflex": "poor",
+      "will": "good"
     }
   ]
 }

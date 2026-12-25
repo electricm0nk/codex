@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Solar Mystery ~ Astral Caravan",
+    "name": "Astral Caravan",
+    "class": "Oracle",
+    "description": "As a full-round action, you can step into the planar border where the Astral Plane abuts the Material Plane, pulling up to %1 additional people with you. You can't travel fully into the Astral Plane or any of the other planes it borders, but while using this ability you can cover incredible distances, traversing 50 miles per hour, as per the shadow walk spell. You can travel for up to %1 hours per day. This duration need not be continuous, but it must be spent in 1-hour increments.|OracleLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Solar Mystery ~ Astral Caravan"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.SolarRevelation.Supernatural.HoursPerDayOracleRevelation"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "As a full-round action, you can step into the planar border where the Astral Plane abuts the Material Plane, pulling up to %1 additional people with you. You can't travel fully into the Astral Plane or any of the other planes it borders, but while using this ability you can cover incredible distances, traversing 50 miles per hour, as per the shadow walk spell. You can travel for up to %1 hours per day. This duration need not be continuous, but it must be spent in 1-hour increments.|OracleLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 130,
+    "record_key": "Solar Mystery ~ Astral Caravan"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

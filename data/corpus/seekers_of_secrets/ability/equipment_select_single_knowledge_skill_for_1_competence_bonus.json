@@ -36,9 +36,9 @@
     "line": 430,
     "record_key": "Equipment ~ Select Single Knowledge Skill for +1 Competence Bonus"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

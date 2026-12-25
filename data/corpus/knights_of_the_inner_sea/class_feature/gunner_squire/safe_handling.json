@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Gunner Squire ~ Safe Handling",
+    "name": "Safe Handling",
+    "class": "Gunslinger",
+    "description": "As a full-round action, a gunner s quire can temporarily ensure the safety of a firearm she is holding, reducing its misfire chance by 1 (to a minimum of 0) on the next attack roll made with that firearm. This reduction does not stack with itself. This reduction occurs after any increases are calculated for firing with the broken condition, or for any other effect that might increase the misfire value of a firearm.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gunner Squire ~ Safe Handling"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.GunslingerClassFeatures.SpecialQuality.Extraordinary.GunslingerNimble"
+      },
+      {
+        "key": "DESC",
+        "value": "As a full-round action, a gunner s quire can temporarily ensure the safety of a firearm she is holding, reducing its misfire chance by 1 (to a minimum of 0) on the next attack roll made with that firearm. This reduction does not stack with itself. This reduction occurs after any increases are calculated for firing with the broken condition, or for any other effect that might increase the misfire value of a firearm."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities_class.lst",
+    "sha256": "2850b88ac63d14f9de097e498ea8fa2566cb615cf867a5a4bd568ff9a01f7b03",
+    "line": 32,
+    "record_key": "Gunner Squire ~ Safe Handling"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

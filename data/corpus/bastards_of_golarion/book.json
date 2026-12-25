@@ -1,0 +1,300 @@
+{
+  "campaign": "Bastards of Golarion",
+  "generated_by": "scripts/book_lane.py",
+  "id": "bastards_of_golarion",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "bog_abilities.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "bog_abilities_class.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "bog_equip_general.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "bog_feats.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "language": {
+      "excluded": {},
+      "files": [
+        "bog_languages.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "race_trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "bastards_of_golarion:race_trait:half_elf_ekuaje",
+          "bastards_of_golarion:race_trait:half_elf_mordant_spire",
+          "bastards_of_golarion:race_trait:half_orc_darklands",
+          "bastards_of_golarion:race_trait:spireborn_mordant_envoy"
+        ]
+      },
+      "files": [
+        "bog_abilities_race.lst"
+      ],
+      "held": 20,
+      "pcgen": 24
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "bog_spells.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "bog_templates.lst"
+      ],
+      "held": 16,
+      "pcgen": 16
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "bog_abilities.lst"
+      ],
+      "held": 30,
+      "pcgen": 30
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 93,
+    "records_redacted": 19,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/bastards_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 57,
+        "date": "2014-02"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 46,
+        "module": "bastards_of_golarion"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 39,
+        "file": "bog_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 41,
+        "code": "BOG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 51
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 51
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 51
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 51,
+        "code": "BOG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 51
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 47
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 42,
+        "variant": "Bog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 42
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 42
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 42
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 1
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 1
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 59,
+        "variant": "Bog"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 59,
+        "variant": "Bog"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 59,
+        "variant": "Bog"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 37,
+        "code": "BOG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 1,
+        "code": "BOG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 1,
+        "code": "BOG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 31,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Bastards of Golarion",
+        "lst_rel": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_spells.lst",
+        "spell_id": "bastards_of_golarion",
+        "table_id": "bastards_of_golarion/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 1,
+        "spell_id": "bastards_of_golarion"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 1,
+        "spell_file": "bog_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 1
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 1
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 1,
+        "code": "BOG"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id bastards_of_golarion --pcgen-path pathfinder/paizo/player_companion/bastards_of_golarion (after the join's generators), then check",
+      "what": "race_trait: 4 unit(s) not made in the lane",
+      "where": "data/corpus/bastards_of_golarion/race_trait/"
+    }
+  ]
+}

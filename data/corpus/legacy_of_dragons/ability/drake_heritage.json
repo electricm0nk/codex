@@ -1,0 +1,45 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:33Z",
+  "data": {
+    "key": "Draconic Heritage ~ Drake",
+    "name": "Drake Heritage",
+    "description": "As a swift action, you gain a +10 enhancement bonus to your base speed for 1 round. You can use this ability %1 times per day.|3+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Draconic Heritage ~ Drake"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.DraconicHeritage"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, you gain a +10 enhancement bonus to your base speed for 1 round. You can use this ability %1 times per day.|3+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities.lst",
+    "sha256": "4f6faf5d16ae90a204e19f6b72710e2117e1f5a243598b6c2dd49be3f8594071",
+    "line": 40,
+    "record_key": "Draconic Heritage ~ Drake"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

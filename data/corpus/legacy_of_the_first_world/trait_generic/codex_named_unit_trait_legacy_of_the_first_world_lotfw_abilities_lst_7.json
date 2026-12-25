@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:43Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_legacy_of_the_first_world_lotfw_abilities_lst_7)",
+    "name": "Codex-Named Unit (trait_legacy_of_the_first_world_lotfw_abilities_lst_7)",
+    "description": "You have been exposed to fey magic and know tricks to avoid it. Once per day, when you fail a saving throw against a fey's spell-like or supernatural ability, you may reroll the save. You must take the second result, even if it is worse.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.2"
+      },
+      {
+        "key": "DESC",
+        "value": "You have been exposed to fey magic and know tricks to avoid it. Once per day, when you fail a saving throw against a fey's spell-like or supernatural ability, you may reroll the save. You must take the second result, even if it is worse."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities.lst",
+    "sha256": "046956083ee46ba5aaebca44f1ac66ce45df6cfbe99ba2394b18fc1308b1bf32",
+    "line": 7,
+    "record_key": "Codex-Named Unit (trait_legacy_of_the_first_world_lotfw_abilities_lst_7)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "legacy_of_the_first_world:lotfw_abilities.lst:7"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Whimsy Mystery ~ Flicker",
+    "name": "Flicker",
+    "class": "Oracle",
+    "description": "You can flicker from sight for a short time, allowing you to escape or set up a prank. As a swift action, you can disappear for %1 rounds. This ability functions as invisibility. You can use this revelation %2 times per day.|FlickerDuration|max(1,OracleLVL/2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Whimsy Mystery ~ Flicker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WhimsyRevelation.SpellLike.PerDayOracleRevelation"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FlickerDuration|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "You can flicker from sight for a short time, allowing you to escape or set up a prank. As a swift action, you can disappear for %1 rounds. This ability functions as invisibility. You can use this revelation %2 times per day.|FlickerDuration|max(1,OracleLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FlickerDuration|OracleLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_class_ui.lst",
+    "sha256": "eef7995062c8cb83a69d9c61e77a466beaf245bece77a00525ba279f0a85e3da",
+    "line": 13,
+    "record_key": "Whimsy Mystery ~ Flicker"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

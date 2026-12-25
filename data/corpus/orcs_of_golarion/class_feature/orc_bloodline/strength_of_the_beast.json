@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Orc Bloodline ~ Strength of the Beast",
+    "name": "Strength of the Beast",
+    "class": "Sorcerer",
+    "description": "You gain a +%1 inherent bonus to your Strength.|Sorcerer_OrcStrengthOfTheBeast_StrBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Orc Bloodline ~ Strength of the Beast"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Orc Bloodline ~ Power LVL 09.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Orc"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Orc_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Orc_BloodlinePower9LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_OrcStrengthOfTheBeast_StrBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 inherent bonus to your Strength.|Sorcerer_OrcStrengthOfTheBeast_StrBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|Sorcerer_OrcStrengthOfTheBeast_StrBonus|TYPE=Inherent"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_OrcStrengthOfTheBeast_StrBonus|floor((Sorcerer_Orc_BloodlinePower9LVL-5)/4)*2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|OrcBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_abilities_class.lst",
+    "sha256": "f1fe6b2a00bb445ecb7351c7e4f69cc0a7a2d7fe0627212ccdc3ac96dc4632d0",
+    "line": 20,
+    "record_key": "Orc Bloodline ~ Strength of the Beast"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

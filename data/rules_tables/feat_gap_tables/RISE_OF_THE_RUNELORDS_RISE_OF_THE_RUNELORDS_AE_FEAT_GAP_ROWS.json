@@ -1,0 +1,12 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/RISE_OF_THE_RUNELORDS_RISE_OF_THE_RUNELORDS_AE_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": []
+}

@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 16500.0,
+    "description": "Each marionette is attuned to a single creature type or subtype from the ranger's list of favored enemies; can be used to cause confusion or hamper spells and spell-like abilities of attuned creatures.",
+    "key": "Mute Marionette",
+    "name": "Mute Marionette",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "16500"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "SPROP",
+        "value": "Each marionette is attuned to a single creature type or subtype from the ranger's list of favored enemies; can be used to cause confusion or hamper spells and spell-like abilities of attuned creatures."
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 18,
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_equip.lst",
+    "record_key": "Mute Marionette",
+    "sha256": "4ea055374dc9c8972d4c3474cca06893b6c11fe0b61b80dab2b9ee84babb3c2c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

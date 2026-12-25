@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:10:17Z",
+  "data": {
+    "key": "Trait ~ Inhabitant of Illusion",
+    "name": "Inhabitant of Illusion",
+    "description": "Your experience with illusions allows you to discern them easily. When you first encounter an illusion, you can attempt a Will saving throw with a –2 penalty to disbelieve it, even if you don’t suspect the illusion. The GM rolls this saving throw in secret.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Inhabitant of Illusion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.MagicTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.MagicTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Inhabitant of Illusion]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      },
+      {
+        "key": "DESC",
+        "value": "Your experience with illusions allows you to discern them easily. When you first encounter an illusion, you can attempt a Will saving throw with a –2 penalty to disbelieve it, even if you don’t suspect the illusion. The GM rolls this saving throw in secret."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities.lst",
+    "sha256": "7d20364214bddca02f5ff2892d2db0520274339365b15fd465429aa205afb43b",
+    "line": 47,
+    "record_key": "Trait ~ Inhabitant of Illusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

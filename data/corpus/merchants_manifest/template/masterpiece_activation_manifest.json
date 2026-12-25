@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Masterpiece Activation Manifest",
+    "name": "Masterpiece Activation Manifest",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Lingering Leitmotif|PREMULT:1,[PRESPELL:1,Masterpiece (Lingering Leitmotif)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Lingering Leitmotif)]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Song of the Stonebearers|PREMULT:1,[PRESPELL:1,Masterpiece (Song of the Stonebearers)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Song of the Stonebearers)]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_templates.lst",
+    "sha256": "c10d50bf50de284dd96ff98508ada13d29f5e4cc575988e9bbc441b36ea68223",
+    "line": 12,
+    "record_key": "Masterpiece Activation Manifest"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

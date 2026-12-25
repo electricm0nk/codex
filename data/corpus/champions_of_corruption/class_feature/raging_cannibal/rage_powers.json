@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Raging Cannibal ~ Rage Powers",
     "name": "Rage Powers",
-    "class": "Raging Cannibal",
+    "class": "Barbarian",
     "description": "The following rage powers complement the raging cannibal archetype: animal fury, internal fortitude, intimidating glare, primal scent, scent, and terrifying howl.",
     "raw_tokens": [
       {

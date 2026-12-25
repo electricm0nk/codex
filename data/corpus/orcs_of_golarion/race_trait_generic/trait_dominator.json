@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:47:00Z",
+  "data": {
+    "key": "Trait ~ Dominator",
+    "name": "Dominator (Belkzen)",
+    "description": "The blood of dominance runs thick in the savage home of orcs, and your prowess in fighting is a thing of cruel artistry. You receive a +2 trait bonus on all attempts to demoralize an opponent in combat using your Intimidate skill.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Dominator"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Dominator],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "Belkzen"
+      },
+      {
+        "key": "DESC",
+        "value": "The blood of dominance runs thick in the savage home of orcs, and your prowess in fighting is a thing of cruel artistry. You receive a +2 trait bonus on all attempts to demoralize an opponent in combat using your Intimidate skill."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+2 trait bonus on Intimidate to demoralize"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_abilities_race.lst",
+    "sha256": "c22c599b2a13572387a20dc1f1b91a386dc3cceed28f003f5c9d272b97262dc2",
+    "line": 53,
+    "record_key": "Trait ~ Dominator"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

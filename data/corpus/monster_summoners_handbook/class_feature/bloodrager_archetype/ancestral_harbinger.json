@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Bloodrager Archetype ~ Ancestral Harbinger",
+    "name": "Ancestral Harbinger",
+    "class": "Bloodrager Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodrager Archetype ~ Ancestral Harbinger"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.BloodragerArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Bloodrager=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Bloodrager Archetype ~ Ancestral Harbinger],[!PREFACT:1,ABILITIES,Bloodrager_Archetype_UncannyDodge=True,Bloodrager_Archetype_ImprovedUncannyDodge=True,Bloodrager_Archetype_BloodlineFeat6=True,Bloodrager_Archetype_BloodlineFeat18=True,Bloodrager_Archetype_BloodlineFeat12=True]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ancestral Harbinger ~ Spirit Guardian|PRECLASS:1,Bloodrager=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ancestral Harbinger ~ Spirit Servants|PRECLASS:1,Bloodrager=5"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_Archetype_UncannyDodge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_Archetype_ImprovedUncannyDodge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_Archetype_BloodlineFeat6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_Archetype_BloodlineFeat18|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_Archetype_BloodlineFeat12|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_CF_UncannyDodge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_CF_ImprovedUncannyDodge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_CF_BloodlineFeat6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_CF_BloodlineFeat18|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_CF_BloodlineFeat15|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+    "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+    "line": 17,
+    "record_key": "Bloodrager Archetype ~ Ancestral Harbinger"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

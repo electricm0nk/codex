@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:00Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Dwarf Caiman ~ Hold Breath",
+    "delivery": null,
+    "description": "A dwarf caiman can hold its breath for a number of rounds equal to 4 x its Constitution score before it risks drowning.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "faiths_and_philosophies:monster_ability:dwarf_caiman_hold_breath",
+    "name": "Hold Breath",
+    "owners": [
+      "faiths_and_philosophies:monster:dwarf_caiman",
+      "faiths_and_philosophies:monster:familiar_dwarf_caiman"
+    ],
+    "rename": null,
+    "source_page": "p.",
+    "traits": [
+      "Racial Trait",
+      "Dwarf Caiman Racial Trait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_race.lst",
+    "sha256": "2e731d8bcb23bfbe3394d4fab4acaac548a02d2bfcd7cc6ed5ff574ca01d6dca",
+    "line": 13,
+    "record_key": "Dwarf Caiman ~ Hold Breath"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

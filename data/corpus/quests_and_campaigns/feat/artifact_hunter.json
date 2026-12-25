@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Artifact Hunter",
+    "category": "Story",
+    "name": "Artifact Hunter",
+    "description": "You seek an artifact-either a specific one or merely any item of legendary prowess with dogged tenacity. You gain a +2 bonus on Use Magic Device checks when emulating a class feature, ability score, race, or alignment. If you have 10 or more ranks in Use Magic Device, this bonus increases to +4. In addition, once per day, instead of attempting a Use Magic Device check normally, you can choose to determine the result as if you had rolled a 15. If you have 10 or more ranks in Use Magic Device, you can use this ability twice per day. Goal: Claim ownership of an artifact. Completion Benefit: You learn how to coax the most out of your magic items. Three times per day when you activate a use-activated or command word magic item, you can increase the item's effective caster level by +2 as a free action. You can use this ability once per round.",
+    "prerequisites": [
+      "PRETEXT:Prerequisite: You must have come within sight of a legendary artifact at some point in your past."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/quests_and_campaigns/qac_feats.lst",
+    "sha256": "c8056a0d1424d297fc9c8d0732928498a165c569a3c47a1998fbcad6a2c76728",
+    "line": 7,
+    "record_key": "Artifact Hunter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

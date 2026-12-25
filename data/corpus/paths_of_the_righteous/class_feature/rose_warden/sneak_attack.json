@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Rose Warden ~ Sneak Attack",
+    "name": "Sneak Attack",
+    "class": "Rose Warden",
+    "description": "This ability is exactly like the rogue ability of the same name. If a rose warden gets sneak attack bonuses from other sources, the bonuses on damage rolls stack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rose Warden ~ Sneak Attack"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Rose Warden Class Feature.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SneakAttackDice|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "This ability is exactly like the rogue ability of the same name. If a rose warden gets sneak attack bonuses from other sources, the bonuses on damage rolls stack."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SneakAttackDice|RoseWardenLVL/2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sneak Attack"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 148,
+    "record_key": "Rose Warden ~ Sneak Attack"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -40,8 +40,9 @@
     "line": 34,
     "record_key": "Order of the Scales ~ Mobile Wall"
   },
-  "wiring_class": "display",
+  "wiring_class": "derived",
   "wiring_class_signals": [
+    "derived:prose_formula_segment",
     "display:no_magnitude_token"
   ],
   "license": "OGL",

@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Style"
+    ],
+    "key": "Linnorm Style",
+    "category": "Combat",
+    "name": "Linnorm Style",
+    "description": "Your open stance invites opponents to attack you, and like a linnorm's death curse, your retributive strikes punish those foolish enough to accept the invitation. While using this style, you take a -2 penalty to your AC against melee attacks. After a creature makes a melee attack against you, you can choose to add your Wisdom bonus to the damage from your unarmed strikes against that creature, rather than your Strength bonus. If you can normally add your Dexterity bonus to the attack's damage, you can instead replace it with your Wisdom bonus. This lasts until the beginning of the target creature's next turn.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Improved Unarmed Strike",
+      "PREMULT:1,[PRETOTALAB:3],[PRECLASS:1,Monk=3]",
+      "PRETEXT:Wis 13, Improved Unarmed Strike, base attack bonus +3 or monk level 3rd.",
+      "PREVARGTEQ:PreStatScore_WIS,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst",
+    "sha256": "fa75872701a7bce55e74407b9bca5440cf8e426e07a22ae35b20a1f86f690a30",
+    "line": 15,
+    "record_key": "Linnorm Style"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

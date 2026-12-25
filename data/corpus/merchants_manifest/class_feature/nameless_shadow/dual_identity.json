@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Nameless Shadow ~ Dual Identity",
+    "name": "Dual Identity",
+    "class": "Rogue",
+    "description": "A nameless shadow hides his true identity, allowing him to move about social circles and nobility without carrying the stigma of his ruthless actions. In effect, the nameless shadow has two identities: one is a polite member of society while the other is a skilled and cunning warrior. To keep up this charade, the nameless shadow usually has two names: his true name, used in polite company, and his nameless shadow name, used to strike fear in the hearts of those who oppose him. Knowledge checks about one do not reveal information about the other, unless the nameless shadow's true identity revealed to the world at large. The nameless shadow can start each day in either of his identities, referred to simply as social or nameless shadow. Changing from one identity to another takes 1 minute and must be done out of sight from other creatures to preserve the nameless shadow's secret. Changing identities is more than just changing outfits and clothing (although that is certainly a part of it); the process often also involves applying make-up, altering his hair, and adjusting other personal effects. Furthermore, the change is as much a state of mind as of body, so items such as a hat of disguise and similar spells and effects that change the user's appearance do not reduce the time required to change identities. Most social talents require the nameless shadow to be in his social identity, but a nameless shadow who uses nameless shadow talents in his social identity risks exposing his secret. Despite being a single person, a nameless shadow's dual nature allows him to have two alignments, one for each of his identities. When in an identity, he is treated as having that identity's alignment for all spells, magic items, and abilities that rely on alignment. For the purpose of meeting a qualification for a feat, class, or any ability, he is only eligible if both of his alignments meet the requirements. A nameless shadow's two alignments cannot be more than one step from each other on a single alignment axis. For example, a nameless shadow with a lawful neutral social identity could have a nameless shadow identity that is lawful good, lawful neutral, lawful evil, neutral, neutral good, or neutral evil. If a nameless shadow is the target of an effect that would change his alignment, it changes both of his alignments to the new alignment. Any attempts to scry or otherwise locate the nameless shadow work only if the nameless shadow is currently in the identity the creature is attempting to locate (or if the creature knows that the two identities are the same individual). Otherwise, the spell or effect has no effect, revealing nothing but darkness, as if the target were invalid or did not exist.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nameless Shadow ~ Dual Identity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rogue Class Features.NamelessShadowClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A nameless shadow hides his true identity, allowing him to move about social circles and nobility without carrying the stigma of his ruthless actions. In effect, the nameless shadow has two identities: one is a polite member of society while the other is a skilled and cunning warrior. To keep up this charade, the nameless shadow usually has two names: his true name, used in polite company, and his nameless shadow name, used to strike fear in the hearts of those who oppose him. Knowledge checks about one do not reveal information about the other, unless the nameless shadow's true identity revealed to the world at large. The nameless shadow can start each day in either of his identities, referred to simply as social or nameless shadow. Changing from one identity to another takes 1 minute and must be done out of sight from other creatures to preserve the nameless shadow's secret. Changing identities is more than just changing outfits and clothing (although that is certainly a part of it); the process often also involves applying make-up, altering his hair, and adjusting other personal effects. Furthermore, the change is as much a state of mind as of body, so items such as a hat of disguise and similar spells and effects that change the user's appearance do not reduce the time required to change identities. Most social talents require the nameless shadow to be in his social identity, but a nameless shadow who uses nameless shadow talents in his social identity risks exposing his secret. Despite being a single person, a nameless shadow's dual nature allows him to have two alignments, one for each of his identities. When in an identity, he is treated as having that identity's alignment for all spells, magic items, and abilities that rely on alignment. For the purpose of meeting a qualification for a feat, class, or any ability, he is only eligible if both of his alignments meet the requirements. A nameless shadow's two alignments cannot be more than one step from each other on a single alignment axis. For example, a nameless shadow with a lawful neutral social identity could have a nameless shadow identity that is lawful good, lawful neutral, lawful evil, neutral, neutral good, or neutral evil. If a nameless shadow is the target of an effect that would change his alignment, it changes both of his alignments to the new alignment. Any attempts to scry or otherwise locate the nameless shadow work only if the nameless shadow is currently in the identity the creature is attempting to locate (or if the creature knows that the two identities are the same individual). Otherwise, the spell or effect has no effect, revealing nothing but darkness, as if the target were invalid or did not exist."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+    "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+    "line": 44,
+    "record_key": "Nameless Shadow ~ Dual Identity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

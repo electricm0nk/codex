@@ -58,7 +58,7 @@
         "value": "Druids may use as a divine focus. Can only store spells on the druid spell list or from the Air, Earth, Fire, or Water domains or nature bond domain lists."
       }
     ],
-    "weight_lbs": 1.0
+    "weight_lbs": 0.5
   },
   "ingested_at": "2026-12-23T12:44:40Z",
   "license": "OGL",

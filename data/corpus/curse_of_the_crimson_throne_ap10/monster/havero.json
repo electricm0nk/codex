@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:40Z",
+  "data": {
+    "ability_keys": [],
+    "challenge_rating": "24",
+    "corpus_key": "Havero",
+    "external_ability_refs": [
+      "Alien Mind",
+      "Appendages",
+      "Fast Healing",
+      "Havero Immunities and Resistances",
+      "Havero No Breath",
+      "Light Sensitivity",
+      "Telepathic Savant"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "curse_of_the_crimson_throne_ap10:monster:havero",
+    "monster_class": "Aberration:34",
+    "name": "Havero",
+    "natural_attacks": [],
+    "race_subtype": null,
+    "race_type": "Aberration",
+    "size": "C",
+    "source_page": "p.86",
+    "speeds": [
+      {
+        "feet": 20,
+        "mode": "Walk"
+      },
+      {
+        "feet": 60,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 28
+      },
+      {
+        "ability": "DEX",
+        "amount": 2
+      },
+      {
+        "ability": "CON",
+        "amount": 18
+      },
+      {
+        "ability": "INT",
+        "amount": -6
+      },
+      {
+        "ability": "WIS",
+        "amount": 18
+      },
+      {
+        "ability": "CHA",
+        "amount": 20
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_races.lst",
+    "sha256": "e471cdb4b2f119682f9911dc15c854ae75d096680aace43ecd0df7d48c2abc70",
+    "line": 9,
+    "record_key": "Havero"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 0.0,
+    "description": "Neutral good, INT 16, WIS 16, CHA 19, EGO 13, Senses 60 ft, darkvision, Language speech (common, dwarven, terran, undercommon), worn openly it grants its carrier a +1 Luck bonus on all ability checks, saving throws, and skill checks, 1d10+10 temporary hit points 3/day",
+    "key": "The Enthroned King",
+    "name": "The Enthroned King",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Artifact.Minor.Intelligent"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "SPROP",
+        "value": "Neutral good, INT 16, WIS 16, CHA 19, EGO 13, Senses 60 ft, darkvision, Language speech (common, dwarven, terran, undercommon), worn openly it grants its carrier a +1 Luck bonus on all ability checks, saving throws, and skill checks, 1d10+10 temporary hit points 3/day"
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 16,
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap118/ap118_equip.lst",
+    "record_key": "The Enthroned King",
+    "sha256": "407918c1d7723c4c519c43511134ddac7100d69aeb91895a98b118520230208a"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

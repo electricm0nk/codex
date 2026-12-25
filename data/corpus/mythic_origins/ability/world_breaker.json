@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ World Breaker",
+    "name": "World Breaker",
+    "description": "As a free action after you confirm a critical hit with a melee weapon, you can expend one use of mythic power to shatter the ground beneath your foe. This creates difficult terrain in an area centered on your target with a radius equal to %1 feet. You movement is not impeded by the difficult terrain created by this effect. By expending two uses of mythic power when you use this ability, you can create an additional shock wave that extends beneath your target's feet in a cylinder with a depth equal to %2 feet. If this shock wave breaks the surface of the floor (such as if you used this ability on the second floor of a building), the area beneath the target collapses entirely and anyone in the area lands prone on the level below (possibly incurring falling damage in the process).|MythicLevel*10|MythicLevel*5",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ World Breaker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "As a free action after you confirm a critical hit with a melee weapon, you can expend one use of mythic power to shatter the ground beneath your foe. This creates difficult terrain in an area centered on your target with a radius equal to %1 feet. You movement is not impeded by the difficult terrain created by this effect. By expending two uses of mythic power when you use this ability, you can create an additional shock wave that extends beneath your target's feet in a cylinder with a depth equal to %2 feet. If this shock wave breaks the surface of the floor (such as if you used this ability on the second floor of a building), the area beneath the target collapses entirely and anyone in the area lands prone on the level below (possibly incurring falling damage in the process).|MythicLevel*10|MythicLevel*5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 29,
+    "record_key": "Mythic Path Ability ~ World Breaker"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

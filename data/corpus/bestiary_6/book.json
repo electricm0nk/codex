@@ -126,6 +126,39 @@
         "file": "b6_abilities_class.lst"
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 5,
+        "code": "B6",
+        "label": "Bestiary 6"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 5,
+        "code": "B6"
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 16,
+        "monster_name": "Bestiary 6"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 16,
+        "code": "B6",
+        "label": "Bestiary 6"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 16,
+        "const": "BOOK_B6",
+        "shape": 1
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 24,

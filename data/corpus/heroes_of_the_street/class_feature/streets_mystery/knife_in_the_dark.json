@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Streets Mystery ~ Knife in the Dark",
+    "name": "Knife in the Dark",
+    "class": "Oracle",
+    "description": "As a standard action, you can make a sneak attack as if you were a rogue of your oracle level. You can use this ability %1/day.|1+(OracleLVL/5)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Streets Mystery ~ Knife in the Dark"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.StreetsRevelation.Extraordinary.PerDayOracleRevelation"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can make a sneak attack as if you were a rogue of your oracle level. You can use this ability %1/day.|1+(OracleLVL/5)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sneak Attack"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SneakAttackDice|(OracleLVL+1)/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 133,
+    "record_key": "Streets Mystery ~ Knife in the Dark"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

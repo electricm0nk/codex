@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:44:44Z",
+  "data": {
+    "key": "Order of the Land ~ Skills",
+    "name": "Skills",
+    "description": "An order of the land cavalier adds Knowledge (local) and Survival to his list of class skills. In addition, whenever an order of the land cavalier makes a Survival check to avoid getting lost, he receives a bonus on the check equal to 1/2 his cavalier level (minimum +1).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Land ~ Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierOrderAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An order of the land cavalier adds Knowledge (local) and Survival to his list of class skills. In addition, whenever an order of the land cavalier makes a Survival check to avoid getting lost, he receives a bonus on the check equal to 1/2 his cavalier level (minimum +1)."
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Local)|Survival"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities.lst",
+    "sha256": "2b1f6abb7bd7deafff5503145acaa1c8ae1968f639a530a19376d1eb3e3c97f3",
+    "line": 52,
+    "record_key": "Order of the Land ~ Skills"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

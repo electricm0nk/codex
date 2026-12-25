@@ -1,0 +1,48 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/CURSE_OF_THE_CRIMSON_THRONE_AP11_GAP_ROWS",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 1,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "book": "AP11",
+      "key": "Celestial Plate Armor",
+      "name": "Celestial Plate Armor",
+      "category": "ArmsArmor",
+      "cost_gp": 28650.0,
+      "weight_lbs": 25.0,
+      "description": "Allows the wearer to fly on command once per day. Aura faint transmutation (Good).  Celestial plate armor is a sturdier version of the standard celestial armor. This bright silver suit of +3 full plate is remarkably light, and is treated as medium armor. It has a maximum Dexterity bonus of +6, an armor check penalty of -3, and an arcane spell failure chance of 20%. It allows the wearer to use fly on command (as the spell) once per day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP11",
+      "key": "Serithtial",
+      "name": "Serithtial",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP11",
+      "key": "Ring (Immolation)",
+      "name": "Ring (Immolation)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": 0.0,
+      "description": "As a free action, the wearer can activate the ring to create a fire shield (warm) on himself. Aura moderate evocation (fire)",
+      "name_pi_citation": null
+    }
+  ]
+}

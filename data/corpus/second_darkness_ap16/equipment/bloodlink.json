@@ -1,0 +1,60 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 4800.0,
+    "description": "Wearer is granted the ability to speak and understand Undercommon",
+    "key": "Bloodlink",
+    "name": "Bloodlink",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Amulet"
+      },
+      {
+        "key": "COST",
+        "value": "4800"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=1|CASTERLEVEL=TL|Dancing Lights,10+CHA|Darkness,12+CHA|Faerie Fire,11+CHA|PRESTAT:1,INT=10"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wearer is granted the ability to speak and understand Undercommon"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Crossbow (Hand)|Rapier|Sword (Short)"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 5,
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_equip_magic_items.lst",
+    "record_key": "Bloodlink",
+    "sha256": "d3ce4986771720e700364cd3f76092d73d44a0f107231b23aeb88436c301db1f"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Order of the Blossom ~ Sneak Attack",
+    "name": "Sneak Attack",
+    "class": "Order of the Blossom",
+    "description": "An order of the blossom cavalier can make a sneak attack, as the rogue ability of the same name. If the cavalier gets a sneak attack bonus from another source, the bonus damage stacks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Blossom ~ Sneak Attack"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "An order of the blossom cavalier can make a sneak attack, as the rogue ability of the same name. If the cavalier gets a sneak attack bonus from another source, the bonus damage stacks."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sneak Attack"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SneakAttackDice|1+(CavalierLVL-2)/6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 136,
+    "record_key": "Order of the Blossom ~ Sneak Attack"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

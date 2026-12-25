@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Sword Binder ~ Arcane Bond",
     "name": "Arcane Bond",
-    "class": "Sword Binder",
+    "class": "Wizard",
     "description": "A sword binder must choose a sword as his bonded item. He gains proficiency with it. This alters arcane bond.",
     "raw_tokens": [
       {

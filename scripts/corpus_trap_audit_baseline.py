@@ -55,8 +55,18 @@ REGISTERED_DEFECT_BASELINE: dict[str, int] = {
     # + 7 (2117 -> 2124): blood_of_the_beast's society-overlay `Ancestor` race traits
     # (`_pfs/support/pfs_botb_abilities_race_pu.lst` 15, 17-22), the same shape as the 48 overlay
     # records held books already ship (`/_pfs/` in the finding's detail: 55 of 2124 after the move).
-    "mod-record": 2124,
-    "key-differs-from-name": 650,
+    # + 166 (2124 -> 2290), STC-50 lane books (2 in batch 1, 164 in batches 2-4; 28 books, most blood_of_the_moon 69,
+    # blood_of_the_night 21, blood_of_shadows 19, ironfang_invasion_ap116 13): every new row is a `.MOD` whose base
+    # lives in another file (148, e.g. core_essentials/races/skinwalker) or in no PF file (18, blood_of_shadows
+    # `_pfs` overlays on `Dwarf ~ Dimdweller`-style keys); the registered 2124 hold both shapes (1479 and 645).
+    # Command: the re-derive line above at the head, minus the findings of origin/develop~1 (5cbbe43855), by
+    # (file, line, record): 166 new, 0 gone.
+    "mod-record": 2290,
+    # + 439 (650 -> 1089), STC-50 lane books (128 in batch 1, 311 in batches 2-4; 46 books, most
+    # chronicle_of_the_righteous 76, divine_anthology 32): every one a `NAMEISPI:YES` row filed as
+    # `Codex-Named Unit (...)` (`rename.reason` `name_pi_blocked`), the shape of all 650 registered ones; the cited
+    # line's KEY checked for all 439. Same command as mod-record.
+    "key-differs-from-name": 1089,
     # + 2 (249 -> 251): advanced_class_guide's two race alternate favored class bonus rows under one KEY each
     # (`acg_abilities_race.lst` 55 and 59, 183 and 201), the same row in docs/governance/corpus-trap-baseline.tsv.
     "shared-name-distinct-records": 251,

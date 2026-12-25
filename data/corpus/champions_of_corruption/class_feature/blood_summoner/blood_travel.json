@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Blood Summoner ~ Blood Travel",
     "name": "Blood Travel",
-    "class": "Blood Summoner",
+    "class": "Summoner",
     "description": "A blood summoner can use his maker's call ability to allow his eidolon to travel through the blood of other creatures instead of bringing it to his side. The eidolon can either emerge from the blood of a living creature within range that has fewer than its maximum hit points remaining, or burst from the corpse of a Small or larger creature within range that has been dead for no longer than 1 minute.",
     "raw_tokens": [
       {

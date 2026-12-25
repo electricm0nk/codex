@@ -89,6 +89,26 @@
         "at": 5
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 18,
+        "monster_name": "Pathfinder Unchained"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 18,
+        "code": "PU",
+        "label": "Pathfinder Unchained"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 18,
+        "const": "BOOK_PU",
+        "shape": 1
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 5,

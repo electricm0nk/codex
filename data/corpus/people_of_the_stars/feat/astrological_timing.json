@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Astrological Timing",
+    "category": "Astronomical",
+    "name": "Astrological Timing",
+    "description": "You can perform more accurate auguries according to planetary movements in relation to the Cosmic Caravan. You can use a cosmogram or star chart as an optional focus component for augury. When you do, the augury can account for consequences up to 1 hour into the future, and your chance of a successful reading increases by 4%. If you also consult a calculating standard orrery or calculating grand orrery, the augury can see up to 1 day into the future and your chance of success increases by 8%.",
+    "prerequisites": [
+      "PRETEXT:Prerequisite: Ability to cast augury as a spell or spelllike ability."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_feat.lst",
+    "sha256": "54337bebbdd6ba6f0db20c7db17535f9b00c07b8c1e95f04760f62546f519754",
+    "line": 11,
+    "record_key": "Astrological Timing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

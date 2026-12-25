@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Stag Horns",
+    "category": "Combat,Style",
+    "name": "Stag Horns",
+    "description": "You've learned to gain the upper hand against your enemies by charging at them with feigned abandon, yet gaining a strong grip on them after attacking. While using Charging Stag Style, if you make a successful unarmed attack at the end of a charge, you can attempt a free grapple check against the target of your charge without provoking an attack of opportunity.",
+    "prerequisites": [
+      "PREABILITY:4,CATEGORY=FEAT,Charging Stag Style,Dodge,Improved Unarmed Strike,Mobility",
+      "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]",
+      "PRETEXT:Dex 13, Charging Stag Style, Dodge, Improved Unarmed Strike, Mobility."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_feats.lst",
+    "sha256": "79bbe813d42825c80cefb2f7ad5df444a0a5d89a01b08ad8982d7547e7aa95bd",
+    "line": 26,
+    "record_key": "Stag Horns"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

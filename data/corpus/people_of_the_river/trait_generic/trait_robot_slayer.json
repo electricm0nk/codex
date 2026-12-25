@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:16Z",
+  "data": {
+    "key": "Trait ~ Robot Slayer",
+    "name": "Robot Slayer",
+    "description": "You gain a +1 trait bonus on attack rolls against robots and a +1 dodge bonus to AC against attacks made by robots.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Robot Slayer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Robot Slayer]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 trait bonus on attack rolls against robots and a +1 dodge bonus to AC against attacks made by robots."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+1 on attack rolls vs. robots and a +1 dodge bonus to AC vs. attacks made by robots."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities.lst",
+    "sha256": "b1cca9e3ef8affec3b624c31d662a386c31ec3f07a349a24117baaefe2f2cef1",
+    "line": 42,
+    "record_key": "Trait ~ Robot Slayer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

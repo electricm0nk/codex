@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Living Monolith ~ Ib Stone",
+    "name": "Ib Stone",
+    "class": "Living Monolith",
+    "description": "Starting at 2nd level, a living monolith with an ib stone gains new spells per day as if he had also gained a level in a spellcasting class he belonged to before adding the prestige class. He does not, however, gain other benefits a character of that class would have gained, except for additional spells per day, spells known (if he is a spontaneous spellcaster), and an increased effective level of spellcasting. If a character had more than one spellcasting class before becoming a living monolith, he must decide to which class he adds the new level for the purpose of determining spells per day. Once made, this choice cannot be changed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Living Monolith ~ Ib Stone"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Living Monolith Class Feature.ClassFeatures.SpecialQuality.LivingMonolithSoulStone.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Starting at 2nd level, a living monolith with an ib stone gains new spells per day as if he had also gained a level in a spellcasting class he belonged to before adding the prestige class. He does not, however, gain other benefits a character of that class would have gained, except for additional spells per day, spells known (if he is a spontaneous spellcaster), and an increased effective level of spellcasting. If a character had more than one spellcasting class before becoming a living monolith, he must decide to which class he adds the new level for the purpose of determining spells per day. Once made, this choice cannot be changed."
+      },
+      {
+        "key": "ADD",
+        "value": "SPELLCASTER|LivingMonolithLVL-1|ANY"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonolithIbStone|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 48,
+    "record_key": "Living Monolith ~ Ib Stone"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

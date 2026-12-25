@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Living Monolith ~ Ka Stone",
+    "name": "Ka Stone",
+    "class": "Living Monolith",
+    "description": "A living monolith with a ka stone gains Toughness as bonus feat. In addition, when a living monolith uses his ka stone to increase his size, his base attack bonus from his living monolith class levels is %1 (equivalent to +%2 on attack rolls).|LivingMonolithLVL|1+(LivingMonolithLVL>=5)+(LivingMonolithLVL>=9)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Living Monolith ~ Ka Stone"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Living Monolith Class Feature.ClassFeatures.SpecialQuality.LivingMonolithSoulStone.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A living monolith with a ka stone gains Toughness as bonus feat. In addition, when a living monolith uses his ka stone to increase his size, his base attack bonus from his living monolith class levels is %1 (equivalent to +%2 on attack rolls).|LivingMonolithLVL|1+(LivingMonolithLVL>=5)+(LivingMonolithLVL>=9)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Toughness"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 49,
+    "record_key": "Living Monolith ~ Ka Stone"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

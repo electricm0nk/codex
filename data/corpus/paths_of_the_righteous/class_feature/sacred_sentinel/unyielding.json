@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sacred Sentinel ~ Unyielding",
+    "name": "Unyielding",
+    "class": "Sacred Sentinel",
+    "description": "A sacred sentinel's devotion to protecting those under her charge is great enough to temporarily hold off death. If the sacred sentinel has her strategic protection active and is killed through any means, she does not immediately die. Instead she remains alive and active until the beginning of her next turn, at which point she dies normally. Breath of life, if applied before this time runs out, can save the sacred sentinel, but other healing effects that restore hit points cannot hold off death.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sacred Sentinel ~ Unyielding"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Sacred Sentinel Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "A sacred sentinel's devotion to protecting those under her charge is great enough to temporarily hold off death. If the sacred sentinel has her strategic protection active and is killed through any means, she does not immediately die. Instead she remains alive and active until the beginning of her next turn, at which point she dies normally. Breath of life, if applied before this time runs out, can save the sacred sentinel, but other healing effects that restore hit points cannot hold off death."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 176,
+    "record_key": "Sacred Sentinel ~ Unyielding"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

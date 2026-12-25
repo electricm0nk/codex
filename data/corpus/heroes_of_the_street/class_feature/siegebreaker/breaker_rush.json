@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Siegebreaker ~ Breaker Rush",
+    "name": "Breaker Rush",
+    "class": "Fighter",
+    "description": "A siegebreaker can attempt bull rush or overrun combat maneuvers without provoking attacks of opportunity. When he performs either combat maneuver, he deals %1 points of bludgeoning damage.|BreakerRushBonus He also adds any enhancement bonus from his armor or shield (though such enhancement bonuses do not stack, if both armor and shield are magic).|PREABILITY:1,CATEGORY=FEAT,Improved Bull Rush,Improved Overrun",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Siegebreaker ~ Breaker Rush"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Features.SiegebreakerClassFeatures.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreakerRushBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A siegebreaker can attempt bull rush or overrun combat maneuvers without provoking attacks of opportunity. When he performs either combat maneuver, he deals %1 points of bludgeoning damage.|BreakerRushBonus"
+      },
+      {
+        "key": "DESC",
+        "value": " He also adds any enhancement bonus from his armor or shield (though such enhancement bonuses do not stack, if both armor and shield are magic).|PREABILITY:1,CATEGORY=FEAT,Improved Bull Rush,Improved Overrun"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreakerRushBonus|max(1,STR)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreakerRushBonus|2|PREABILITY:1,CATEGORY=FEAT,Improved Bull Rush,Improved Overrun"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 70,
+    "record_key": "Siegebreaker ~ Breaker Rush"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

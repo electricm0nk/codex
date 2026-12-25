@@ -36,9 +36,9 @@
     "line": 9,
     "record_key": "Brainworms"
   },
-  "wiring_class": "display",
+  "wiring_class": "static",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "static:literal_magnitudes_only"
   ],
   "license": "OGL",
   "pi_field": null,

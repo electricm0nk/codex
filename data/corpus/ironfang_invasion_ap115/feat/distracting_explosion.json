@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Distracting Explosion",
+    "category": "General",
+    "name": "Distracting Explosion",
+    "description": "Your bombs explode with such force that they throw targets off their guard and provides an opening for your allies. You can reduce your bomb damage by one die to give it the ability to distract the creature it strikes. If a creature takes a direct hit from your bomb, it must succeed at a Reflex saving throw against the bomb's DC or be unable to make attacks of opportunity for 1 round. This is in addition to any other effects the bomb would normally have.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Bomb",
+      "PRERACE:1,Hobgoblin"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap115/ap115_abilities_feat.lst",
+    "sha256": "0c7724b5e7e86e27507ac712993662020eaa20490aab172d395ac2cb4557717e",
+    "line": 7,
+    "record_key": "Distracting Explosion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

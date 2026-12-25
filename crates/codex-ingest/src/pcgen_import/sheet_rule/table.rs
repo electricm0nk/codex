@@ -249,6 +249,8 @@ pub const ROWS: &[Row] = &[
     Row { token_type: "STACK", family: Family::Prereq, maps_to: MapsTo::Metadata },
     Row { token_type: "LANGBONUS", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "STARTFEATS", family: Family::Prereq, maps_to: MapsTo::Metadata },
+    // A race or monster line's favored class (`FAVCLASS:`): the character's own pick, no sheet term.
+    Row { token_type: "FAVCLASS", family: Family::Prereq, maps_to: MapsTo::Metadata },
     Row { token_type: "LEVELSPERFEAT", family: Family::Prereq, maps_to: MapsTo::Metadata },
     Row { token_type: "class LEVEL grants (CLASS .lst level lines)", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: ".MOD / .COPY closure rows", family: Family::Prereq, maps_to: MapsTo::Metadata },
@@ -461,11 +463,11 @@ mod tests {
             .map(|r| r["token_type"].as_str().unwrap().to_string())
             .collect();
         let rust_types: BTreeSet<String> = ROWS.iter().map(|r| r.token_type.to_string()).collect();
-        assert_eq!(json["rows"].as_array().unwrap().len(), 278, "the table has 278 rows (decisions.md §15's 249 plus AT-35-E4-001's 24 plus PREPROFWITHARMOR plus the added books' four PRE heads)");
-        assert_eq!(ROWS.len(), 278, "every JSON row is transcribed, duplicates included");
-        // 278 rows spell 274 distinct token types: four rows repeat a type string (two families
-        // wrote a row for the same head); the transcription keeps all 274.
-        assert_eq!(json_types.len(), 274);
+        assert_eq!(json["rows"].as_array().unwrap().len(), 279, "the table has 279 rows (decisions.md §15's 249 plus AT-35-E4-001's 24 plus PREPROFWITHARMOR plus the added books' four PRE heads plus the big join's FAVCLASS)");
+        assert_eq!(ROWS.len(), 279, "every JSON row is transcribed, duplicates included");
+        // 279 rows spell 275 distinct token types: four rows repeat a type string (two families
+        // wrote a row for the same head); the transcription keeps all 275.
+        assert_eq!(json_types.len(), 275);
         let missing: Vec<_> = json_types.difference(&rust_types).collect();
         let extra: Vec<_> = rust_types.difference(&json_types).collect();
         assert!(missing.is_empty() && extra.is_empty(), "missing={missing:?} extra={extra:?}");

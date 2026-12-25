@@ -549,7 +549,7 @@ mod container_tests {
         // + STC-50 batch 1 (J1): (262, 304, 132) -> (279, 328, 133).
         // + STC-50 batch 2 (J2): (279, 328, 133) -> (286, 343, 133).
         // + batch 4 (J4): (286, 343, 133) -> (288, 345, 135) (this test's failing run).
-        assert_eq!((tagged_files, tagged_rows, weapon_rows), (288, 345, 135), "sheet-rule Container tag population");
+        assert_eq!((tagged_files, tagged_rows, weapon_rows), (330, 416, 165), "sheet-rule Container tag population");
     }
 
     #[test]
@@ -579,7 +579,7 @@ mod container_tests {
             // + STC-50 batch 1 (J1): (236, 137, 99) -> (252, 147, 105).
             // + STC-50 batch 2 (J2): (252, 147, 105) -> (259, 149, 110).
             // + batch 4 (J4): (259, 149, 110) -> (261, 150, 111) (this test's failing run).
-            (261, 150, 111, 0, 0),
+            (305, 168, 137, 0, 0),
             "CONTAINS records by first field, behind the weight flag (the 49 `*` records were unstated)"
         );
 
@@ -617,7 +617,7 @@ mod container_tests {
         // 153 -> 154: technology_guide's one container, unlimited +1.
         // 154 -> 170: the STC-50 batch 1 containers, lb +10, unlimited +6 (J1, this test's failing run).
         // 170 -> 177: the STC-50 batch 2 containers, lb +2, unlimited +5 (J2, this test's failing run).
-        assert_eq!(tally(&a), (177, 90, 83, 4), "settled containers: total, lb, unlimited, unstated (the Backpack: 60 lb)");
+        assert_eq!(tally(&a), (199, 102, 90, 7), "settled containers: total, lb, unlimited, unstated (the Backpack: 60 lb)");
         // SD-42 E4.7: the weightless containers, settled (A) and by the source's flag (B).
         let flagged_a = settled.iter().filter(|(_, r)| r.is_container() && r.contents_weight_pct < 100).count();
         let flagged_b = maps
@@ -631,7 +631,7 @@ mod container_tests {
         // + 2 with adventurers_armory's Elephant and Pack Animal, Yak (CONTAINS:*690|Any; 48 before).
         // 50 -> 58 with the STC-50 batch 1 containers (J1).
         // 58 -> 60 with the STC-50 batch 2 containers (J2).
-        assert_eq!((flagged_a, flagged_b), (60, 60), "weightless containers: settled, source");
+        assert_eq!((flagged_a, flagged_b), (61, 61), "weightless containers: settled, source");
         assert!(
             settled.iter().all(|(_, r)| r.is_container() || r.capacity() == ContainerCapacity::Unstated),
             "capacity is settled only on containers"
@@ -671,7 +671,7 @@ mod container_tests {
         // equipment enricher wrote once (CODEX-105): (93, 82, 254, 41) -> (93, 82, 256, 41).
         // + STC-50 batch 2 (J2): (93, 82, 256, 41) -> (93, 82, 296, 41).
         // + batch 4 (J4): (93, 82, 296, 41) -> (95, 84, 300, 41) (this test's failing run).
-        assert_eq!(a, (95, 84, 300, 41), "uses ammunition, names a family, is ammunition, states BASEQTY");
+        assert_eq!(a, (119, 107, 346, 72), "uses ammunition, names a family, is ammunition, states BASEQTY");
     }
 
     #[test]

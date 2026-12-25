@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Small but Deadly",
+    "category": "General",
+    "name": "Small but Deadly",
+    "description": "You have learned to make the most of certain weapons, despite your physical weakness. [NOT IMPLEMENTED] You ignore your Strength penalty to damage when making attacks with your racial natural weapons and weapons for which you have the Weapon Focus feat.",
+    "prerequisites": [
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Weapon Focus],[PREWEAPONPROF:1,TYPE.Natural]",
+      "PRESIZELTEQ:S",
+      "PRETEXT:Weapon Focus or natural weapon, Small size or smaller."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_feats.lst",
+    "sha256": "afe76b184a08ba8386e58a7b0d7b959eeea86d7bb9e387c8a0cf2d54a6041e3d",
+    "line": 21,
+    "record_key": "Small but Deadly"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -103,7 +103,7 @@ function verifiesAnInstalledRosterIsWhatLookupsRead() {
   assertEqual(findClassOption('class:arcane_archer'), undefined, 'but it is not a creation option');
   assertEqual(knownClass('class:rogue')?.skillRanksPerLevel, 8, 'Rogue 8 skill ranks per level, off the wire');
   assertEqual(knownClass('class:arcanist')?.skillRanksPerLevel, 2, 'Arcanist 2 (the removed frontend table said 3)');
-  assertEqual(catalog.known.size, wire.classes.length + wire.withheld.length, 'every census id is known: 59 offered + 83 withheld = 142');
+  assertEqual(catalog.known.size, wire.classes.length + wire.withheld.length, 'every census id is known: offered plus withheld');
 }
 
 /** The command failing is the ONLY route to the fallback, and it is announced. */
@@ -165,7 +165,7 @@ function verifiesLevelUpChoiceGroupsForAFighter6() {
   assertEqual(advance.choices[0].classId, 'class:fighter', 'advance id');
   assertEqual(advance.choices[0].nextLevel, 7, 'Fighter 6 -> 7');
   assertEqual(addBase.choices.length, 58, 'add a base class: 59 roster classes minus the held Fighter');
-  assertEqual(addPrestige.choices.length, 79, 'add a prestige class: 79 of 79 census prestige classes (the Technomancer joined; then the book lane batches added 4)');
+  assertEqual(addPrestige.choices.length, 108, 'add a prestige class: 108 of 108 census prestige classes (the Technomancer joined; then the book lane batches added 33)');
 
   const archer = addPrestige.choices.find((choice) => choice.classId === 'class:arcane_archer');
   assert(archer !== undefined, 'Arcane Archer is offered');
@@ -194,7 +194,7 @@ function verifiesLevelUpChoiceGroupsForAFighter6() {
     );
     assert(!canAcceptLevelUp(refusedGroups.flatMap((group) => group.choices), choice.classId), `${choice.classId}: Accept is refused before the engine`);
   }
-  assertEqual(addPrestige.choices.length, 79, 'all 79 prestige options are selectable');
+  assertEqual(addPrestige.choices.length, 108, 'all 108 prestige options are selectable');
   assert(advance.choices.every((choice) => choice.selectable), 'the held Fighter can advance');
   assertEqual(
     addBase.choices.filter((choice) => !choice.selectable).map((choice) => `${choice.classId}=${choice.blocker?.id}`).join(','),

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Subtle Devices",
+    "category": "General",
+    "name": "Subtle Devices",
+    "description": "You are skilled at concealing your use of magic items with guile and deft tricks. When triggering a wand, staff or any other magic item, you can attempt a Stealth check (opposed by observers' Perception checks) to conceal the trigger from onlookers. If the magic item produces an obvious effect (such as a summoned creature or visible spell effect), you take a -4 penalty on the Stealth check, and even if your check is successful, observers still see the spell effect (though they fail to notice you are responsible for it).",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Stealthy",
+      "PRETEXT:Stealthy."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_feats.lst",
+    "sha256": "e1fbc8ce6aaa79a49a0e60a4929e9326c6d1591f68371653399d2f6275b1539b",
+    "line": 18,
+    "record_key": "Subtle Devices"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

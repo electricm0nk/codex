@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Ward Speaker ~ Propitiation",
     "name": "Propitiation",
-    "class": "Ward Speaker",
+    "class": "Samurai",
     "description": "A ward speaker can perform a special ritual to propitiate kami and gain a sliver of their power. This ritual must be performed at a shrine or a location warded by a specific type of kami. The propitiation takes 1 minute and involves clapping, ringing bells, bowing, and token offerings of coins, food, incense, or other gifts. The ward speaker's propitiation must be performed uninterrupted to receive any benefits from it. At the end of this ritual, the ward speaker immediately gains a fortune depending on the type of kami he sought to propitiate. As an immediate action, the ward speaker can dismiss the fortune to reroll one d20 roll before the results of the roll are revealed; he must use the result of the second roll, even if it's worse. If not dismissed, a fortune remains in effect until the ward speaker regains the use of his daily abilities, at which point the fortune and its benefits end. If a ward speaker dismisses a fortune to receive a benefit based on the specific kami he propitiated, he does not also gain the reroll described here. The ward speaker can perform this ritual %1 times per day. He can maintain only one fortune at a time; performing a propitiation while he already has a fortune active ends the previous fortune and its benefits.|PropitiationTimes",
     "raw_tokens": [
       {

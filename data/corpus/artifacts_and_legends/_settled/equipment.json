@@ -11,7 +11,7 @@
         "armor_class_chain_bonus": 6,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 82150.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -196,7 +196,7 @@
           "die_size": 6
         },
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 75000.0,
         "critical_multiplier": 3,
         "critical_threat_range": [
           20,
@@ -484,7 +484,7 @@
           "die_size": 10
         },
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 53000.0,
         "critical_multiplier": 2,
         "critical_threat_range": [
           19,
@@ -630,7 +630,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 242300.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -669,7 +669,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 100150.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -708,7 +708,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 72300.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -747,7 +747,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 162300.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -786,7 +786,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 75000.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -825,7 +825,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 98300.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -864,7 +864,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 50300.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -903,7 +903,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 72300.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -942,7 +942,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 98300.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -981,7 +981,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 50300.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -1020,7 +1020,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 72300.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -2252,7 +2252,7 @@
           "die_size": 8
         },
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 32300.0,
         "critical_multiplier": 2,
         "critical_threat_range": [
           19,
@@ -6539,7 +6539,7 @@
           "die_size": 8
         },
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 32300.0,
         "critical_multiplier": 2,
         "critical_threat_range": [
           20,
@@ -6667,7 +6667,7 @@
           "die_size": 8
         },
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 50300.0,
         "critical_multiplier": 2,
         "critical_threat_range": [
           18,
@@ -6919,7 +6919,7 @@
           "die_size": 6
         },
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 98300.0,
         "critical_multiplier": 2,
         "critical_threat_range": [
           20,
@@ -7030,7 +7030,7 @@
           "die_size": 10
         },
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 18300.0,
         "critical_multiplier": 2,
         "critical_threat_range": [
           19,
@@ -7079,7 +7079,7 @@
           "die_size": 4
         },
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 32300.0,
         "critical_multiplier": 2,
         "critical_threat_range": [
           18,
@@ -7129,7 +7129,7 @@
           "die_size": 8
         },
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 21000.0,
         "critical_multiplier": 2,
         "critical_threat_range": [
           18,
@@ -7178,7 +7178,7 @@
           "die_size": 8
         },
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 18300.0,
         "critical_multiplier": 2,
         "critical_threat_range": [
           19,
@@ -7227,7 +7227,7 @@
           "die_size": 6
         },
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 72300.0,
         "critical_multiplier": 2,
         "critical_threat_range": [
           18,
@@ -7277,7 +7277,7 @@
           "die_size": 6
         },
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 8300.0,
         "critical_multiplier": 2,
         "critical_threat_range": [
           19,
@@ -7325,7 +7325,7 @@
           "die_size": 6
         },
         "base_item": null,
-        "cost_gp": 0.0,
+        "cost_gp": 32300.0,
         "critical_multiplier": 2,
         "critical_threat_range": [
           19,

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Order of the Green ~ End of the Cycle",
+    "name": "End of the Cycle",
+    "class": "Order of the Green",
+    "description": "Anything killed by an order of the green cavalier tends to stay dead. Whenever the cavalier kills something, the creature killed is treated as if it were killed by a death effect for purposes of magic that can restore it to life. In addition, it's placed under the effects of a permanent sanctify corpse effect (using the cavalier's level as the spell's caster level).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Green ~ End of the Cycle"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierOrderAbility.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Anything killed by an order of the green cavalier tends to stay dead. Whenever the cavalier kills something, the creature killed is treated as if it were killed by a death effect for purposes of magic that can restore it to life. In addition, it's placed under the effects of a permanent sanctify corpse effect (using the cavalier's level as the spell's caster level)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 42,
+    "record_key": "Order of the Green ~ End of the Cycle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

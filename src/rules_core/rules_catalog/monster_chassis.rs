@@ -747,7 +747,10 @@ mod tests {
 
         assert_eq!(
             triples.len(),
-            3806,
+            4116,
+            // 3806 -> 4116 (+310): 27 joined books' first monster tables. Additions only: the
+            // (book, key, facet) triples of every `MONSTER_ABILITIES.json` against the tree
+            // before the join, 0 removed, 0 changed, 310 added.
             // 3706 -> 3711 (`decisions.md §27b`, +5): `occult_adventures`
             // registered for the first time, all 5 rows owner-less.
             // 3711 -> 3726 (`decisions.md §24`/round 7, +15): the T9
@@ -850,7 +853,7 @@ mod tests {
              per `decisions.md §17a`."
         );
         assert_eq!(
-            digest, 0x874e_04c1_47ee_bb76,
+            digest, 0x85e9_052e_1a70_f825,
             "an EXISTING record's facet moved. `Weakness`/`Defensive`/`Aura`/`Sense`/\
              `Communicate` may only be reached by rows that previously raised \
              `parse_type`'s SystemExit — if this fires, some already-shipped \
@@ -921,7 +924,9 @@ mod tests {
              count assert above stays fixed at 3806 while this digest alone moves. Re-derived \
              live from this test's own failing run at HEAD (`f76242cc69`, already merged to \
              the then-current release branch — this cycle only updates the stale ratchet pin left behind), \
-             never guessed, per `decisions.md §17a`."
+             never guessed, per `decisions.md §17a`. 0x874e04c147eebb76 -> 0x85e9052e1a70f825: \
+             the 310 triples of 27 joined books' first monster tables, additions only (count \
+             assert above); re-derived from this test's own failing run."
         );
     }
 }

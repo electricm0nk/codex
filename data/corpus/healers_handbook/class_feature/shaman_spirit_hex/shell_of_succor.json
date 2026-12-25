@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Shaman Spirit Hex ~ Shell of Succor",
+    "name": "Shell of Succor",
+    "class": "Shaman Spirit Hex",
+    "description": "The shaman surrounds one touched creature with a ward of succoring energy, granting the target a number of temporary hit points equal to her Wisdom bonus + an additional %1d6 temporary hit points. These temporary hit points last %2 minutes. If an attack deals fewer points of damage than the target's temporary hit points from this shell of succor ability, it still reduces those temporary hit points but otherwise counts as a miss for the purpose of abilities that trigger on a hit or a miss. The shaman can use this hex %3 times per day.|ShamanShellOfSuccorBonus|ShamanShellOfSuccorDuration|ShamanShellOfSuccorSuccorTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shaman Spirit Hex ~ Shell of Succor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanSpiritHex.ShamanRestorationHex.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Hex ~ Shell of Succor"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ShamanRestorationSpirit,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanShellOfSuccorBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanShellOfSuccorDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanShellOfSuccorSuccorTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman surrounds one touched creature with a ward of succoring energy, granting the target a number of temporary hit points equal to her Wisdom bonus + an additional %1d6 temporary hit points. These temporary hit points last %2 minutes. If an attack deals fewer points of damage than the target's temporary hit points from this shell of succor ability, it still reduces those temporary hit points but otherwise counts as a miss for the purpose of abilities that trigger on a hit or a miss. The shaman can use this hex %3 times per day.|ShamanShellOfSuccorBonus|ShamanShellOfSuccorDuration|ShamanShellOfSuccorSuccorTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanShellOfSuccorBonus|max(1,ShamanSpiritLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanShellOfSuccorDuration|ShamanSpiritLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanShellOfSuccorSuccorTimes|1+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 120,
+    "record_key": "Shaman Spirit Hex ~ Shell of Succor"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

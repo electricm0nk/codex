@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Rose Warden ~ Rallying Courage",
+    "name": "Rallying Courage",
+    "class": "Rose Warden",
+    "description": "A rose warden becomes immune to fear effects. Once per day as a swift action, she can inspire an ally affected by fear who is within her line of sight, allowing that ally to attempt a second saving throw against the condition.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rose Warden ~ Rallying Courage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Rose Warden Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "DESC",
+        "value": "A rose warden becomes immune to fear effects. Once per day as a swift action, she can inspire an ally affected by fear who is within her line of sight, allowing that ally to attempt a second saving throw against the condition."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 153,
+    "record_key": "Rose Warden ~ Rallying Courage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

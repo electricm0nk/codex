@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 13400.0,
+    "description": null,
+    "key": "Korrigan Club",
+    "name": "Korrigan Club",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Wood"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Enhancement Cost|5100.Special Ability ~ +1 ~ Weapon.Special Ability ~ Thundering ~ Weapon"
+      },
+      {
+        "key": "SOURCELONG",
+        "value": "Ironfang Invasion, Chapter 2 - Fangs of War"
+      },
+      {
+        "key": "SOURCESHORT",
+        "value": "AP116"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "SPROP",
+        "value": "Once per day as a standard action, a wielder can animate his own hair to wield the club without his hands for 4 rounds, as if the korrigan club had the dancing weapon special ability. A wielder's head hair or beard hair must be at least 2 feet long to activate this ability. Sundering the wielder's hair (hp 2) immediately causes the korrigan club to fall to the ground and renders the wielder unable to activate this special ability until the lost length regrows."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_equip.lst",
+    "record_key": "Korrigan Club",
+    "sha256": "f2ea2837b181e8ae76885eaf16dda13ee6879d2f2e7aabc3076c27182547bd2f"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

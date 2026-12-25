@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "FirstMothersFangCombatFeat"
+    ],
+    "key": "Improved Feinting Flurry",
+    "category": "Combat",
+    "name": "Improved Feinting Flurry",
+    "description": "Your first melee attack throws your opponent completely off guard. While using Feinting Flurry, if you successfully feint, your opponent is denied its Dexterity bonus to AC until the end of your turn.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Flurry of Blows",
+      "PREABILITY:2,CATEGORY=FEAT,Combat Expertise,Feinting Flurry",
+      "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,17],[PREVARGTEQ:FeatDexRequirement,17]",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_feats.lst",
+    "sha256": "2ca3704a63d2a5912499b6ed059129a44941c78bebb8c2c0aeaaf76491251e1a",
+    "line": 14,
+    "record_key": "Improved Feinting Flurry"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

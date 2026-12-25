@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Masterpiece (Rheumy Refrain)",
+    "school": null,
+    "level": 2,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_spells.lst",
+    "sha256": "b01e3adb004e3ea37088f55baa8e0354240e4ee2e6cff787e576459db21dd32e",
+    "line": 11,
+    "record_key": "Masterpiece (Rheumy Refrain)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

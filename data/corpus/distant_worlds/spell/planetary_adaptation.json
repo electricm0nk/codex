@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Planetary Adaptation",
+    "school": "Transmutation",
+    "level": 4,
+    "description": "This spell functions as planar adaptation (Advanced Player's Guide 236), save that it only works on worlds of the Material Plane. The cold void of space is considered a single world for the purpose of this spell, allowing you to survive in vacuum."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/distant_worlds/dw_spells.lst",
+    "sha256": "25735d1dea4469591dd26cbc3d0fe5ba4552ccddca50108b25fb4243eca74876",
+    "line": 6,
+    "record_key": "Planetary Adaptation"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

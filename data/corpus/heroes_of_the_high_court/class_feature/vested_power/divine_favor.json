@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Vested Power ~ Divine Favor",
+    "name": "Divine Favor",
+    "class": "Vested Power",
+    "description": "(1 investiture point) Activating this vested power is a standard action. An invested regent uses Charisma to determine his concentration check bonus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vested Power ~ Divine Favor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VestedPower"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Monk=2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "(1 investiture point) Activating this vested power is a standard action. An invested regent uses Charisma to determine his concentration check bonus."
+      },
+      {
+        "key": "SPELLS",
+        "value": "Vested Power|TIMES=1|TIMEUNIT=Investiture Points|CASTERLEVEL=MonkLVL|Divine Favor,VestedPowerDC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 104,
+    "record_key": "Vested Power ~ Divine Favor"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Giant Weasel ~ Attach",
+    "name": "Attach",
+    "description": "A giant weasel automatically latches onto its target when it successfully makes a bite attack. The giant weasel is considered grappling, but the target is not. The target can attack or grapple the giant weasel as normal, or break the attach with a successful grapple or Escape Artist check.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Giant Weasel ~ Attach"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A giant weasel automatically latches onto its target when it successfully makes a bite attack. The giant weasel is considered grappling, but the target is not. The target can attack or grapple the giant weasel as normal, or break the attach with a successful grapple or Escape Artist check."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_abilities.lst",
+    "sha256": "adc2a10f7a1bfd14832fb00d0504da97e631c0f4d241bda4c35367333440c2f3",
+    "line": 46,
+    "record_key": "Giant Weasel ~ Attach"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

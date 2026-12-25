@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dragon Mystery ~ Final Revelation",
+    "name": "Final Revelation",
+    "class": "Oracle",
+    "description": "Your draconic destiny unfolds. You gain immunity to paralysis, sleep, and to",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Mystery ~ Final Revelation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.FinalRevelation"
+      },
+      {
+        "key": "DESC",
+        "value": "Your draconic destiny unfolds. You gain immunity to paralysis, sleep, and to"
+      },
+      {
+        "key": "DESC",
+        "value": "acid |PREVARGTEQ:DragonMystery_Acid,1"
+      },
+      {
+        "key": "DESC",
+        "value": "electricity |PREVARGTEQ:DragonMystery_Electricity,1"
+      },
+      {
+        "key": "DESC",
+        "value": "cold |PREVARGTEQ:DragonMystery_Cold,1"
+      },
+      {
+        "key": "DESC",
+        "value": "fire |PREVARGTEQ:DragonMystery_Fire,1"
+      },
+      {
+        "key": "DESC",
+        "value": "damage. You count as a dragon for the purposes of spells and magical effects. If you have the breath weapon revelation, you can use your breath weapon an unlimited number of times per day, though no more often than once every 1d4+1 rounds."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Paralysis"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Sleep"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Acid|PREVARGTEQ:DragonMystery_Acid,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Cold|PREVARGTEQ:DragonMystery_Cold,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Fire|PREVARGTEQ:DragonMystery_Fire,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Electricity|PREVARGTEQ:DragonMystery_Electricity,1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 189,
+    "record_key": "Dragon Mystery ~ Final Revelation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Winter Witch ~ Unnatural Cold",
+    "name": "Unnatural Cold",
+    "class": "Winter Witch",
+    "description": "At 3rd level, whenever a winter witch's spell, spell-like ability, or supernatural ability deals cold damage, treat affected creatures as having half their normal cold resistance when determining the damage dealt.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Winter Witch ~ Unnatural Cold"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.WinterWitchClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level, whenever a winter witch's spell, spell-like ability, or supernatural ability deals cold damage, treat affected creatures as having half their normal cold resistance when determining the damage dealt."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/players_guide/rowpg_abilities_class.lst",
+    "sha256": "35de243179ae1e400fb7e541d1a04aaae611580cfbb587df79a0c3491afb5403",
+    "line": 61,
+    "record_key": "Winter Witch ~ Unnatural Cold"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

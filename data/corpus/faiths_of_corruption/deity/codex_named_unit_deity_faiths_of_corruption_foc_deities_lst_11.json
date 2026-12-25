@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:41:18Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_faiths_of_corruption_foc_deities_lst_11)",
+    "name": "Codex-Named Unit (deity_faiths_of_corruption_foc_deities_lst_11)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Destruction,Evil,Madness|PREALIGN:NE,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Goddess of bad luck"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Pathfinder Chronicles"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Dagger"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_corruption/foc_deities.lst",
+    "sha256": "696ee2be50ad3ada72b994713aa9f10464c9038e3e9350da7ea798fd0c8f91f4",
+    "line": 11,
+    "record_key": "Codex-Named Unit (deity_faiths_of_corruption_foc_deities_lst_11)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "faiths_of_corruption:foc_deities.lst:11"
+  }
+}

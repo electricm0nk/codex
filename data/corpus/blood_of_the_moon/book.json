@@ -5,72 +5,67 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "_pfs/pfs_botm_abilities_traits.lst",
+        "botm_abilities.lst"
+      ],
       "held": 77,
       "pcgen": 77
     },
     "class_feature": {
       "excluded": {},
+      "files": [
+        "botm_abilities_class.lst"
+      ],
       "held": 36,
       "pcgen": 36
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "botm_equip_general.lst",
+        "botm_equip_magic_items.lst"
+      ],
       "held": 21,
       "pcgen": 21
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "botm_feats.lst"
+      ],
       "held": 16,
       "pcgen": 16
     },
     "race_trait": {
       "excluded": {},
+      "files": [
+        "botm_abilities_race.lst"
+      ],
       "held": 1,
       "pcgen": 1
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_the_moon:spell:accursed_glare",
-          "blood_of_the_moon:spell:share_skin",
-          "blood_of_the_moon:spell:share_skin_greater"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "botm_spells.lst"
+      ],
+      "held": 3,
       "pcgen": 3
     },
     "trait": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_the_moon:trait:trait_boar_resilience",
-          "blood_of_the_moon:trait:trait_child_of_the_moon",
-          "blood_of_the_moon:trait:trait_crocodile_swim",
-          "blood_of_the_moon:trait:trait_durable_change",
-          "blood_of_the_moon:trait:trait_feline_instinct",
-          "blood_of_the_moon:trait:trait_fight_with_the_flock",
-          "blood_of_the_moon:trait:trait_inured_to_disease",
-          "blood_of_the_moon:trait:trait_lycanthropic_bloodlust",
-          "blood_of_the_moon:trait:trait_mastery_of_form",
-          "blood_of_the_moon:trait:trait_precision_hearing",
-          "blood_of_the_moon:trait:trait_rat_squeeze",
-          "blood_of_the_moon:trait:trait_reviving_rest",
-          "blood_of_the_moon:trait:trait_shared_curse",
-          "blood_of_the_moon:trait:trait_sharkchild",
-          "blood_of_the_moon:trait:trait_shoreline_skirmisher",
-          "blood_of_the_moon:trait:trait_strength_of_body",
-          "blood_of_the_moon:trait:trait_terrifying_lunge",
-          "blood_of_the_moon:trait:trait_tiger_s_claw",
-          "blood_of_the_moon:trait:trait_traumatic_shift"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "botm_abilities.lst"
+      ],
+      "held": 19,
       "pcgen": 19
     }
   },
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 151,
+    "records_processed": 173,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3
@@ -103,6 +98,12 @@
       {
         "at": 73,
         "date": "2013-04"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 113,
+        "module": "blood_of_the_moon"
       }
     ],
     "class_feature_primary_files": [
@@ -169,6 +170,16 @@
         "at": 54
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 68
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 68
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 72,
@@ -186,25 +197,71 @@
         "at": 72,
         "variant": "BloodOfTheMoon"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 104,
+        "code": "BotM"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 68,
+        "code": "BotM"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 68,
+        "code": "BotM"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 98,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Blood of the Moon",
+        "lst_rel": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_spells.lst",
+        "spell_id": "blood_of_the_moon",
+        "table_id": "blood_of_the_moon/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 68,
+        "spell_id": "blood_of_the_moon"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 68,
+        "spell_file": "botm_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 68
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 68
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 68,
+        "code": "BotM"
+      }
     ]
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_the_moon --pcgen-path pathfinder/paizo/player_companion/blood_of_the_moon (after the join's generators), then check",
-      "what": "spell: 3 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_the_moon/spell/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_the_moon --pcgen-path pathfinder/paizo/player_companion/blood_of_the_moon (after the join's generators), then check",
-      "what": "trait: 19 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_the_moon/trait/"
-    },
-    {
-      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id blood_of_the_moon --pcgen-path pathfinder/paizo/player_companion/blood_of_the_moon",
-      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
-      "where": "data/corpus/blood_of_the_moon/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/blood_of_the_moon\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

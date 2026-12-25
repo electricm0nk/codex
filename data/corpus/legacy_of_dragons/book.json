@@ -1,0 +1,328 @@
+{
+  "campaign": "Legacy of Dragons",
+  "generated_by": "scripts/book_lane.py",
+  "id": "legacy_of_dragons",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "lod_abilities.lst",
+        "lod_abilities_builder.lst"
+      ],
+      "held": 25,
+      "pcgen": 25
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "lod_abilities_class.lst",
+        "support/lod_abilities_class_oa.lst",
+        "support/lod_abilities_class_pu.lst"
+      ],
+      "held": 174,
+      "pcgen": 174
+    },
+    "companion": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "legacy_of_dragons:companion:1",
+          "legacy_of_dragons:companion:drake_companion",
+          "legacy_of_dragons:companion:drake_companion_aether_bite",
+          "legacy_of_dragons:companion:drake_companion_blindsense",
+          "legacy_of_dragons:companion:drake_companion_breath_weapon_acid",
+          "legacy_of_dragons:companion:drake_companion_breath_weapon_electricity",
+          "legacy_of_dragons:companion:drake_companion_breath_weapon_greater",
+          "legacy_of_dragons:companion:drake_companion_breath_weapon_improved",
+          "legacy_of_dragons:companion:drake_companion_burrow_improved",
+          "legacy_of_dragons:companion:drake_companion_energy_bite_cold",
+          "legacy_of_dragons:companion:drake_companion_energy_bite_fire",
+          "legacy_of_dragons:companion:drake_companion_flight",
+          "legacy_of_dragons:companion:drake_companion_flight_greater",
+          "legacy_of_dragons:companion:drake_companion_flight_improved",
+          "legacy_of_dragons:companion:drake_companion_intellect",
+          "legacy_of_dragons:companion:drake_companion_keen_mind",
+          "legacy_of_dragons:companion:drake_companion_mount_improved",
+          "legacy_of_dragons:companion:drake_companion_scent",
+          "legacy_of_dragons:companion:drake_companion_swim_improved"
+        ]
+      },
+      "files": [
+        "lod_abilities_companion.lst",
+        "lod_classes_companion.lst",
+        "lod_races_companion.lst"
+      ],
+      "held": 20,
+      "pcgen": 39
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "lod_feats.lst"
+      ],
+      "held": 17,
+      "pcgen": 17
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "lod_abilities_race.lst"
+      ],
+      "held": 16,
+      "pcgen": 16
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "lod_spells.lst"
+      ],
+      "held": 13,
+      "pcgen": 13
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "lod_abilities.lst",
+        "support/lod_abilities_oa.lst"
+      ],
+      "held": 13,
+      "pcgen": 13
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 278,
+    "records_redacted": 12,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Magical Marketplace",
+      "path": "pathfinder/paizo/player_companion/magical_marketplace",
+      "status": "held:magical_marketplace"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Pathfinder Unchained",
+      "path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+      "status": "held:pathfinder_unchained"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/legacy_of_dragons",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 125,
+        "date": "2016-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 81,
+        "module": "legacy_of_dragons"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 63,
+        "file": "lod_abilities_class.lst"
+      }
+    ],
+    "companion_classes_package": [
+      {
+        "at": 0
+      }
+    ],
+    "companion_classes_replaced": [
+      {
+        "at": 0
+      }
+    ],
+    "companion_data_package": [
+      {
+        "at": 4
+      }
+    ],
+    "companion_data_replaced": [
+      {
+        "at": 4
+      }
+    ],
+    "companion_screen_label": [
+      {
+        "at": 21,
+        "code": "LoD",
+        "label": "Legacy of Dragons"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 21,
+        "code": "LoD"
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 77,
+        "variant": "LegacyOfDragons"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 77
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 77
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 77
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 36
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 36
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 94,
+        "variant": "LegacyOfDragons"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 94,
+        "variant": "LegacyOfDragons"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 94,
+        "variant": "LegacyOfDragons"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 72,
+        "code": "LoD"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 36,
+        "code": "LoD"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 36,
+        "code": "LoD"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 66,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Legacy of Dragons",
+        "lst_rel": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_spells.lst",
+        "spell_id": "legacy_of_dragons",
+        "table_id": "legacy_of_dragons/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 36,
+        "spell_id": "legacy_of_dragons"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 36,
+        "spell_file": "lod_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 36
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 36
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 36,
+        "code": "LoD"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id legacy_of_dragons --pcgen-path pathfinder/paizo/player_companion/legacy_of_dragons (after the join's generators), then check",
+      "what": "companion: 19 unit(s) not made in the lane",
+      "where": "data/corpus/legacy_of_dragons/companion/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/legacy_of_dragons\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/legacy_of_dragons/*.pcc"
+    }
+  ]
+}

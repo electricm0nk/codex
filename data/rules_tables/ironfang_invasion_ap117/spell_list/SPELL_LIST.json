@@ -1,0 +1,62 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "ironfang_invasion_ap117/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "ironfang_invasion_ap117",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Barghest Feast",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "The target gains the ability to absorb power from devouring a humanoid corpse."
+    },
+    {
+      "key": "Hobbling Bomb Admixture",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 4,
+      "description": "Upon drinking an extract created with this formula, you make a significant change to your magical reserve that modifies the nature of all bombs you create and throw during this extracts duration."
+    },
+    {
+      "key": "Blood Armor (Hadregash)",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": "Your blood hardens when you are wounded, increasing your AC."
+    },
+    {
+      "key": "Lead Blades (Hadregash)",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 3,
+      "description": "Melee weapons damage as if one size bigger."
+    },
+    {
+      "key": "Summon Monster II (Hadregash)",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 2,
+      "description": "This spell functions like the normal summon monster II spell, except that you can summon goblins snakes in addition to the normal creatures listed in the spell."
+    },
+    {
+      "key": "Summon Monster V (Hadregash)",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 5,
+      "description": "This spell functions like the normal summon monster V spelI, except that you can summon barghests in addition to the normal creatures listed in the spell."
+    },
+    {
+      "key": "Summon Monster VI (Hadregash)",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 6,
+      "description": "This spell functions like the normal summon monster VI spell, except that you can summon greater barghests in addition to the normal creatures listed in the spell."
+    }
+  ]
+}

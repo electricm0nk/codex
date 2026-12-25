@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:20Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_halflings_of_pi_haog_deities_lst_9)",
+    "name": "Codex-Named Unit (deity_halflings_of_pi_haog_deities_lst_9)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Evil,Trickery|PREALIGN:CN,CE,NE"
+      },
+      {
+        "key": "DESC",
+        "value": "God of greed and opportunity"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Pathfinder Chronicles"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Dagger"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.52"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/halflings_of_golarion/haog_deities.lst",
+    "sha256": "e35cd5325efcf41ce90560840c01078317cc40993bd8b4f6f7775ca9fa5dedce",
+    "line": 9,
+    "record_key": "Codex-Named Unit (deity_halflings_of_pi_haog_deities_lst_9)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "halflings_of_golarion:haog_deities.lst:9"
+  }
+}

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T12:40:01Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Insinuator ~ Detect Balance",
     "name": "Detect Balance",
-    "class": "Insinuator",
+    "class": "Antipaladin",
     "description": "At will, an insinuator can detect strong moral leanings. This functions as detect evil or detect good, but does not actually reveal the target’s alignment, only whether the target is neutral (rather than good or evil) and the relative strength of that aura. This ability alters detect good.",
     "raw_tokens": [
       {

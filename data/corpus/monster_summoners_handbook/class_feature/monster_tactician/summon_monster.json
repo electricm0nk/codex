@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Monster Tactician ~ Summon Monster",
+    "name": "Summon Monster",
+    "class": "Inquisitor",
+    "description": "A monster tactician can cast summon monster I as a spell-like ability %1 times per day. She can cast this spell as a standard action, and the creatures remain for %2 minutes (instead of %1 rounds). At 3rd level and every 2 inquisitor levels thereafter, the power of this ability increases by 1 spell level, allowing her to summon more powerful creatures (to a maximum of summon monster IX at 17th level). A monster tactician cannot have more than one summon monster spell active in this way at a time; if she uses another, any existing summon monster immediately ends. These summon monster spells are considered to be part of the monster tactician's spell list for the purposes of spell trigger and spell completion items. In addition, she can expend uses of this ability to fulfill the construction requirements of any magic items she creates, so long as she can use this ability to cast the required spells. At 2nd level and each level thereafter, the monster tactician can add one monster from the expanded summon monster list (see pages 28-29) to her list of available summoned creatures. She can add a new option to any summon monster spell she can cast at the time she chooses the monster; once made, these choices cannot be changed.|3+WIS|InquisitorLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Monster Tactician ~ Summon Monster"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Features.MonsterTacticianClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3+WIS|CASTERLEVEL=InquisitorLVL|Summon Monster I (Monster Tactician)|!PRECLASS:1,Inquisitor=3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3+WIS|CASTERLEVEL=InquisitorLVL|Summon Monster II (Monster Tactician)|PRECLASS:1,Inquisitor=3|!PRECLASS:1,Inquisitor=5"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3+WIS|CASTERLEVEL=InquisitorLVL|Summon Monster III (Monster Tactician)|PRECLASS:1,Inquisitor=5|!PRECLASS:1,Inquisitor=7"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3+WIS|CASTERLEVEL=InquisitorLVL|Summon Monster IV (Monster Tactician)|PRECLASS:1,Inquisitor=7|!PRECLASS:1,Inquisitor=9"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3+WIS|CASTERLEVEL=InquisitorLVL|Summon Monster V (Monster Tactician)|PRECLASS:1,Inquisitor=9|!PRECLASS:1,Inquisitor=11"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3+WIS|CASTERLEVEL=InquisitorLVL|Summon Monster VI (Monster Tactician)|PRECLASS:1,Inquisitor=11|!PRECLASS:1,Inquisitor=13"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3+WIS|CASTERLEVEL=InquisitorLVL|Summon Monster VII (Monster Tactician)|PRECLASS:1,Inquisitor=13|!PRECLASS:1,Inquisitor=15"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3+WIS|CASTERLEVEL=InquisitorLVL|Summon Monster VIII (Monster Tactician)|PRECLASS:1,Inquisitor=15|!PRECLASS:1,Inquisitor=17"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3+WIS|CASTERLEVEL=InquisitorLVL|Summon Monster IX (Monster Tactician)|PRECLASS:1,Inquisitor=17"
+      },
+      {
+        "key": "DESC",
+        "value": "A monster tactician can cast summon monster I as a spell-like ability %1 times per day. She can cast this spell as a standard action, and the creatures remain for %2 minutes (instead of %1 rounds). At 3rd level and every 2 inquisitor levels thereafter, the power of this ability increases by 1 spell level, allowing her to summon more powerful creatures (to a maximum of summon monster IX at 17th level). A monster tactician cannot have more than one summon monster spell active in this way at a time; if she uses another, any existing summon monster immediately ends. These summon monster spells are considered to be part of the monster tactician's spell list for the purposes of spell trigger and spell completion items. In addition, she can expend uses of this ability to fulfill the construction requirements of any magic items she creates, so long as she can use this ability to cast the required spells. At 2nd level and each level thereafter, the monster tactician can add one monster from the expanded summon monster list (see pages 28-29) to her list of available summoned creatures. She can add a new option to any summon monster spell she can cast at the time she chooses the monster; once made, these choices cannot be changed.|3+WIS|InquisitorLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+    "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+    "line": 66,
+    "record_key": "Monster Tactician ~ Summon Monster"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

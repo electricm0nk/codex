@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:40:54Z",
+  "data": {
+    "key": "Juju Mystery ~ Beast Tongue",
+    "name": "Beast Tongue",
+    "description": "You can communicate with a single type of animal (birds, cats, snakes, fish, and so on) as if you were constantly using speak with animals. Although this ability grants you the ability to converse with such creatures, it grants you no special influence over them.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Juju Mystery ~ Beast Tongue"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.JujuRevelation.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You can communicate with a single type of animal (birds, cats, snakes, fish, and so on) as if you were constantly using speak with animals. Although this ability grants you the ability to converse with such creatures, it grants you no special influence over them."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities.lst",
+    "sha256": "1ac61601dc753354aa5cad06f38baeba3437024b98d0629c36ac17fcd4011850",
+    "line": 17,
+    "record_key": "Juju Mystery ~ Beast Tongue"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

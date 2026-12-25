@@ -1,0 +1,127 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/KOBOLDS_OF_GOLARION_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Ancient Draconic",
+      "category": "General",
+      "name": "Ancient Draconic",
+      "description": "You empower spells using the ancient language of dragons. You gain a +1 bonus on caster level checks to overcome spell resistance when casting arcane spells that have a verbal component. If you speak Draconic when casting an arcane language- dependent spell, all intelligent creatures with a language can understand your words."
+    },
+    {
+      "key": "Improved Learn Ranger Trap",
+      "category": "General",
+      "name": "Improved Learn Ranger Trap",
+      "description": "Your skill with traps is extensive. You learn one additional ranger trap and can now use both extraordinary and supernatural versions of any ranger traps you know."
+    },
+    {
+      "key": "Kobold Confidence",
+      "category": "General",
+      "name": "Kobold Confidence",
+      "description": "Your cunning, confidence, or faith in the draconic power in your blood allows you to overcome your physical frailty. You use your Charisma, Intelligence, or Wisdom in place of Constitution to determine your bonus to Fortitude saves and your maximum negative hit points before death. Once this choice has been made, it can't be changed."
+    },
+    {
+      "key": "Merciless Magic",
+      "category": "General",
+      "name": "Merciless Magic",
+      "description": "Your spellcasting is strongest against those in peril. The DC to resist your spells increases by 1 for targets that are already afflicted with any of the following conditions: blinded, dying, entangled, exhausted, frightened, helpless, nauseated, panicked, paralyzed, or stunned."
+    },
+    {
+      "key": "Merciless Precision",
+      "category": "General",
+      "name": "Merciless Precision",
+      "description": "You delight and excel in bringing down hobbled targets. Your sneak attack damage increases by 1d6 against targets that are already afilicted with any of the following conditions: blinded, dying, entangled, exhausted, frightened, helpless, nauseated, panicked, paralyzed, or stunned."
+    },
+    {
+      "key": "Mixed Scales",
+      "category": "General",
+      "name": "Mixed Scales",
+      "description": "You have two colors of scales, which mark you as special. Choose an additional color for your Draconic Aspect feat or dragon-scaled racial trait. You gain the benefits of both this color and the color you originally chose. (If you have both Draconic Aspect and dragon-scaled, this benefit applies to both.) If you gain abilities that rely on scale color, choose which color gains the benefits.[CHOICE NOT IMPLEMENTED, Dragon Aspect color determines additional benefits]"
+    },
+    {
+      "key": "Redeemed Kobold",
+      "category": "General",
+      "name": "Redeemed Kobold",
+      "description": "The purity you have found in the teachings of good dragonkind colors your scales and grants you confidence. Your scales take on a metallic sheen appropriate for that of a good-aligned metallic dragon who shares any existing energy affinity you possess, or whom you have chosen to emulate. You gain a +2 circumstance bonus on Diplomacy checks when interacting with good creatures. In addition, your Charisma is considered 2 points higher for the purposes of channeling positive energy."
+    },
+    {
+      "key": "Scaled Disciple",
+      "category": "General",
+      "name": "Scaled Disciple",
+      "description": "Your draconic heritage manifests as divine power. [NOT IMPLEMENTED] You gain a +1 bonus to your caster level when casting spells included in the dragon domain or subdomains. Your spontaneous divine spellcasting qualifies in place of arcane casting for the dragon disciple prestige class, and you may increase spellcasting in your spontaneous divine class as you progress in dragon disciple levels. Add the bonus spells gained from the blood of dragons ability to those you can cast as divine spells."
+    },
+    {
+      "key": "Small but Deadly",
+      "category": "General",
+      "name": "Small but Deadly",
+      "description": "You have learned to make the most of certain weapons, despite your physical weakness. [NOT IMPLEMENTED] You ignore your Strength penalty to damage when making attacks with your racial natural weapons and weapons for which you have the Weapon Focus feat."
+    },
+    {
+      "key": "Tribe Mentality",
+      "category": "Teamwork",
+      "name": "Tribe Mentality",
+      "description": "You and your tribemates grant each other mental strength. When you're simultaneously subject to the same enchantment (compulsion) or [emotion] effect as another ally with this feat, you both roll saves but can use either result."
+    },
+    {
+      "key": "Wall of Flesh",
+      "category": "Teamwork",
+      "name": "Wall of Flesh",
+      "description": "You swarm with your allies, becoming a wall of creatures. When adjacent to an ally with this feat, you're considered one size category larger for determining CMD and the way combat maneuvers and abilities affect you."
+    },
+    {
+      "key": "Kobold Style",
+      "category": "Combat",
+      "name": "Kobold Style",
+      "description": "You're able to manipulate foes that are caught off guard. You gain a +4 bonus on combat maneuver checks against enemies denied their Dexterity bonus to AC."
+    },
+    {
+      "key": "Kobold Groundling",
+      "category": "Combat",
+      "name": "Kobold Groundling",
+      "description": "Your small size grants you superiority over grounded foes. Prone creatures are denied their Dexterity bonus to AC against your attacks."
+    },
+    {
+      "key": "Kobold Flood",
+      "category": "Combat",
+      "name": "Kobold Flood",
+      "description": "You are an expert at keeping creatures on the ground. You can make a grapple combat maneuver check to mount a prone Medium or Large foe. If you're successful, you move into the target's square and are considered to be on top of the target. For the target to stand, it must succeed at a combat maneuver check to break your grapple."
+    },
+    {
+      "key": "Mixed Scales ~ Black",
+      "category": "SpecialQuality",
+      "name": "Black Scales",
+      "description": "Some of your scales are black as well, so you also gain resistance 5 to acid."
+    },
+    {
+      "key": "Mixed Scales ~ Blue",
+      "category": "SpecialQuality",
+      "name": "Blue Scales",
+      "description": "Some of your scales are blue as well, so you also gain resistance 5 to electricity."
+    },
+    {
+      "key": "Mixed Scales ~ Green",
+      "category": "SpecialQuality",
+      "name": "Green Scales",
+      "description": "Some of your scales are green as well, so you also gain resistance 5 to acid."
+    },
+    {
+      "key": "Mixed Scales ~ Red",
+      "category": "SpecialQuality",
+      "name": "Red Scales",
+      "description": "Some of your scales are red as well, so you also gain resistance 5 to fire."
+    },
+    {
+      "key": "Mixed Scales ~ White",
+      "category": "SpecialQuality",
+      "name": "White Scales",
+      "description": "Some of your scales are white as well, so you also gain resistance 5 to cold."
+    }
+  ]
+}

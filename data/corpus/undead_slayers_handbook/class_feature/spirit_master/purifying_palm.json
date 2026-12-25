@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Spirit Master ~ Purifying Palm",
+    "name": "Purifying Palm",
+    "class": "Monk",
+    "description": "The spirit master gains the ability to alter the balance of positive and negative energy within an opponent's body. The spirit master can make a purifying palm attack once per day, and must announce his intention before making a melee attack roll. If his attack deals damage, the target must attempt a Will save (DC %1). On a failed save, the target cannot channel energy, nor can it be healed by positive or negative energy. This effect lasts for %2 rounds. If the target is an undead creature, it must succeed at its Will save or be instantly destroyed. This ability replaces quivering palm.|10+floor(MonkLVL/2)+WIS|MonkLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spirit Master ~ Purifying Palm"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The spirit master gains the ability to alter the balance of positive and negative energy within an opponent's body. The spirit master can make a purifying palm attack once per day, and must announce his intention before making a melee attack roll. If his attack deals damage, the target must attempt a Will save (DC %1). On a failed save, the target cannot channel energy, nor can it be healed by positive or negative energy. This effect lasts for %2 rounds. If the target is an undead creature, it must succeed at its Will save or be instantly destroyed. This ability replaces quivering palm.|10+floor(MonkLVL/2)+WIS|MonkLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 44,
+    "record_key": "Spirit Master ~ Purifying Palm"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

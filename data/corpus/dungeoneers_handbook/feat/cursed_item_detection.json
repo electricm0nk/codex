@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Cursed Item Detection",
+    "category": "General",
+    "name": "Cursed Item Detection",
+    "description": "Your arcane prowess is so great that even cursed items fail to befuddle you. You gain a +2 bonus on checks made to identify the properties of magic items. In addition, you need only exceed the DC of these checks by 5 in order to determine whether or not an item is cursed.",
+    "prerequisites": [
+      "PRESKILL:1,Spellcraft=5",
+      "PRESPELL:1,Detect Magic"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_feats.lst",
+    "sha256": "add9466074d26d1f4c2b6dfbf38d0f11a34ed10e78f9c351a6e83acefa5e351e",
+    "line": 12,
+    "record_key": "Cursed Item Detection"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Mask of the Living God ~ Expurgate",
     "name": "Expurgate",
-    "class": "Mask of the Living God",
+    "class": "Ninja",
     "description": "The role of a mask of the Living God is to silence heretics and blasphemers, and he is an expert at rendering even the most glib of his foes into babbling fools. When he deals damage to a target, he can expend 1 point from his ki pool to affect that target as if he had cast fumbletongue at caster level %1.|NinjaLvl|PREVARLT:NinjaLvl,6 The target can attempt a Will saving throw (DC %1) to negate this effect.|10+(NinjaLvl/2)+CHA",
     "raw_tokens": [
       {

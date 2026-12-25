@@ -145,6 +145,11 @@
         "module": "ultimate_psionics"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 13
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 21,
@@ -201,6 +206,32 @@
     "feat_gap_static": [
       {
         "at": 6,
+        "shape": 1
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 11,
+        "monster_name": "Ultimate Psionics"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 11,
+        "code": "UPSI",
+        "comment": [
+          "  // The one code here that is not its book's own `SOURCESHORT` (`UP`): the app",
+          "  // already serves this book's equipment and feats under `UPSI`, and one book",
+          "  // must not carry two codes across two screens. See `monster_catalog.rs`'s",
+          "  // `BOOK_UPSI` and `decisions.md §64.2`."
+        ],
+        "label": "Ultimate Psionics"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 11,
+        "const": "BOOK_UPSI",
         "shape": 1
       }
     ],

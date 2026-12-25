@@ -48,9 +48,9 @@
     "line": 223,
     "record_key": "Wayfinder Ioun Stone / Nacreous gray Sphere - Cracked ~ Con"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

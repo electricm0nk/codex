@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Teamwork"
+    ],
+    "key": "Underhanded Teamwork",
+    "category": "Combat",
+    "name": "Underhanded Teamwork",
+    "description": "You and your allies know how to use coordinated maneuvers to set up an enemy with an unfair disadvantage. Whenever an ally who also has this feat performs a dirty trick combat maneuver against a foe you both threaten, you can use an immediate action to increase the inflicted condition’s duration by 1 round.",
+    "prerequisites": [
+      "PRETEXT:Prerequisites: Combat Expertise, Improved Dirty Trick.",
+      "PREABILITY:2,CATEGORY=Feat,Combat Expertise,Improved Dirty Trick"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_feats.lst",
+    "sha256": "d1967feba9f342f7660a42d14347c50b4e6edeb0e89b6f67b0b8528b27ab9de6",
+    "line": 23,
+    "record_key": "Underhanded Teamwork"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

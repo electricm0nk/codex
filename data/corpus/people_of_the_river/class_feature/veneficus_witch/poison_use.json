@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Veneficus Witch ~ Poison Use",
+    "name": "Poison Use",
+    "class": "Witch",
+    "description": "A veneficus witch cannot accidentally poison herself when applying poison to a weapon.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Veneficus Witch ~ Poison Use"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Features.VeneficusWitchClassFeatures.SpecialQuality.Extraordinary.Poison Use"
+      },
+      {
+        "key": "DESC",
+        "value": "A veneficus witch cannot accidentally poison herself when applying poison to a weapon."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 143,
+    "record_key": "Veneficus Witch ~ Poison Use"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

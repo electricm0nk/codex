@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Half-Elf ~ Alert for Betrayal",
+    "name": "Alert for Betrayal",
+    "description": "Some half-elves' skepticism of apparent allies makes them cynical and stubborn. These half-elves gain a +2 racial bonus on saves against illusion spells and effects. Perception and Sense Motive are class skills for them.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Elf ~ Alert for Betrayal"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Elf Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Alert for Betrayal],[!PREFACT:1,ABILITIES,HalfElf_ReplaceAdaptability=true]"
+      },
+      {
+        "key": "DESC",
+        "value": "Some half-elves' skepticism of apparent allies makes them cynical and stubborn. These half-elves gain a +2 racial bonus on saves against illusion spells and effects. Perception and Sense Motive are class skills for them."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces adaptability.|!PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Alert for Betrayal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Class Skill|AUTOMATIC|Perception|Sense Motive"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SaveBonus_vs_Illusions|2|TYPE=Racial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 racial bonus on saves against illusion spells and effects."
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceAdaptability|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_race.lst",
+    "sha256": "e9527e642d5d4913098b3d856a6feabd9cc1a9cdd0f750ffde1c6ecf3a2ba5ed",
+    "line": 24,
+    "record_key": "Half-Elf ~ Alert for Betrayal"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

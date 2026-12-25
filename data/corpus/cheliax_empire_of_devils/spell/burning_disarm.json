@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Burning Disarm",
+    "school": "Transmutation",
+    "level": 1,
+    "description": "Causes a metal object to instantly become red hot. A creature holding the item may attempt a Reflex save to drop it and take no damage, otherwise the hot metal deals (min(CASTERLEVEL,5))d4 points of fire damage."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_spells.lst",
+    "sha256": "f0503d77080b7032b64a4aa0cd50fe923fece2a8f733c13add5c789a3cdeeeab",
+    "line": 9,
+    "record_key": "Burning Disarm"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

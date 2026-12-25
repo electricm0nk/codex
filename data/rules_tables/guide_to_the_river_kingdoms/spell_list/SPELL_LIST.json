@@ -1,0 +1,20 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "guide_to_the_river_kingdoms/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "guide_to_the_river_kingdoms",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Silverlight",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 3,
+      "description": "Object sheds bright silvery light harmful to creatures susceptible to alchemical silver"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:51Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Darklands Sentinel Shocking Arc",
+    "delivery": "Supernatural",
+    "description": "As a standard action, a Darklands sentinel can launch an arc of electricity up to 30 feet long as a ranged touch attack.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap13:monster_ability:darklands_sentinel_shocking_arc",
+    "name": "Darklands Sentinel Shocking Arc",
+    "owners": [
+      "second_darkness_ap13:monster:darklands_sentinel"
+    ],
+    "rename": null,
+    "source_page": "p.80",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap13/ap13_abilities_race.lst",
+    "sha256": "ccb0f846b77b21e4c586a8d5f9b01df3a0fa24aa40cff7b1120021058645d9af",
+    "line": 8,
+    "record_key": "Darklands Sentinel Shocking Arc"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

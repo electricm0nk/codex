@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Primal Hunter ~ Exceptional Pull",
+    "name": "Exceptional Pull",
+    "class": "Barbarian",
+    "description": "At 1st level, a primal hunter gains Exceptional Pull (see previous page) as a bonus feat, even if she doesn't meet the requirements. At 11th and 20th levels, the strength rating of weapons she wields increases by 1 (weapons without a strength rating are not affected).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Primal Hunter ~ Exceptional Pull"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Barbarian Class Feature.SpecialQuality.BarbarianFastMovement"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, a primal hunter gains Exceptional Pull (see previous page) as a bonus feat, even if she doesn't meet the requirements. At 11th and 20th levels, the strength rating of weapons she wields increases by 1 (weapons without a strength rating are not affected)."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Exceptional Pull|PRECLASS:1,Barbarian=1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+    "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+    "line": 41,
+    "record_key": "Primal Hunter ~ Exceptional Pull"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

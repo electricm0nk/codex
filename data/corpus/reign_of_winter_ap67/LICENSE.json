@@ -1,0 +1,25 @@
+{
+  "book": "reign_of_winter_ap67",
+  "classified_at": "2026-12-24T06:53:16Z",
+  "license_declaration": {
+    "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's .pcc carries ISOGL:YES and 9 COPYRIGHT line(s)",
+    "product_identity_note": "Named deities, NPCs and unique places are Product Identity; rules text is Open Game Content. Records are screened by the generators against the blacklist term list and the row's NAMEISPI:/DESCISPI: tokens.",
+    "product_identity_source": "the book's OGL Section 15 Product Identity section (its .pcc COPYRIGHT block)"
+  },
+  "operator_sign_off": {
+    "note": "Set true only after an operator has reviewed this book's classification pass, per docs/governance/ogl-pi-blacklist.md's DRAFT header.",
+    "signed_off": false,
+    "signed_off_at": null
+  },
+  "records_processed": 45,
+  "records_redacted": 1,
+  "redaction_policy": {
+    "blacklist_source": "docs/governance/ogl-pi-blacklist.md",
+    "blacklist_version_reviewed": "2026-07-27",
+    "marker": "[redacted PI]",
+    "pi_field_recorded": true,
+    "schema_preserving": true
+  },
+  "redistribution_posture": "ogl-notice-attached",
+  "screening_method_note": "records_processed 20 = find data/corpus/reign_of_winter_ap67 -mindepth 2 -name '*.json' ! -name LICENSE.json ! -name book.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l; records_redacted 0 = those whose pi_marker or pi_field is set or whose license is not OGL. Third-party COPYRIGHT lines: 6 (book.json license). Written by scripts/book_lane.py; not an exhaustive human legal review. PASS -- (monster lane), 2026-12-24T06:53:16Z: every field of the 0 records this run wrote (0 monsters + 0 monster abilities) was screened against the bounded, documented term list in docs/governance/ogl-pi-blacklist.md, zero hits. A hit is a hard stop in this generator, not a warning. records_processed is 45: the real on-disk count for this book across every kind any lane has ingested, which for a book ingested by more than one lane is larger than this run's own output. This is NOT an exhaustive human legal review; it is a bounded substring scan and does not prove the absence of PI beyond what that scan can see."
+}

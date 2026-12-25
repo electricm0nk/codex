@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Arcane Healer ~ Inspiring Healing",
+    "name": "Inspiring Healing",
+    "class": "Bard",
+    "description": "An arcane healer gains the ability to expend rounds of his bardic performance to provide extra healing to his allies. By expending 2 rounds of bardic performance, an arcane healer can cast",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Healer ~ Inspiring Healing"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "BardClassFeatures.BardArchetype.SpecialQuality.SpellLike.BardLoreMaster"
+      },
+      {
+        "key": "DESC",
+        "value": "An arcane healer gains the ability to expend rounds of his bardic performance to provide extra healing to his allies. By expending 2 rounds of bardic performance, an arcane healer can cast"
+      },
+      {
+        "key": "DESC",
+        "value": " cure light wounds |PREVARLT:BardLVL,11"
+      },
+      {
+        "key": "DESC",
+        "value": " cure moderate wounds |PREVARGTEQ:BardLVL,11|PREVARLT:BardLVL,17"
+      },
+      {
+        "key": "DESC",
+        "value": " cure serious wounds |PREVARGTEQ:BardLVL,17"
+      },
+      {
+        "key": "DESC",
+        "value": "as a spell-like ability. No single target may be affected by an arcane healer's inspiring healing ability more than once in a 24-hour period."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 14,
+    "record_key": "Arcane Healer ~ Inspiring Healing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

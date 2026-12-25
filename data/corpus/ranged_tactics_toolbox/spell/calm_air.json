@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Calm Air",
+    "school": "Abjuration",
+    "level": 4,
+    "description": "This spell calms the air and disperses fog, dust, and other particles. The wind force in the area is reduced in strength by %1 steps (to a minimum wind force of light) and clouds are dispersed. If a magical cloud or wind's point of origin is inside the area of a calm air spell, the whole effect is suppressed; otherwise, only the part inside the area is suppressed. Suppression requires a caster level check (DC 11 + effect's caster level). You can move the effect as a standard action."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_spells.lst",
+    "sha256": "4316b7d77465e35f2a55fc617301544f0569b32f96d35452eff771240d2e4c0c",
+    "line": 14,
+    "record_key": "Calm Air"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

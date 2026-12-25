@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Displacement (Self only)",
+    "school": "Illusion",
+    "level": null,
+    "description": "You appear to be about 2 feet away from its your location granting a 50%% miss chance as if you had total concealment."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_spells.lst",
+    "sha256": "31353cf035533b080e698272eab9c09383211a003d40965b9542345df57001f1",
+    "line": 9,
+    "record_key": "Displacement (Self only)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

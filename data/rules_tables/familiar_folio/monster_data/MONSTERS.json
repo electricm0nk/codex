@@ -1,0 +1,838 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "familiar_folio/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "familiar_folio",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Cat Sith",
+      "name": "Cat Sith",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        }
+      ],
+      "race_type": "Magical Beast",
+      "race_subtype": null,
+      "challenge_rating": "2",
+      "monster_class": "Magical Beast:3",
+      "source_page": "p.28",
+      "natural_attacks": [
+        {
+          "name": "Claw",
+          "damage_dice": "1d2"
+        },
+        {
+          "name": "Bite",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -2
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "CON",
+          "amount": 2
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": 4
+        }
+      ],
+      "has_spell_like_abilities": true,
+      "sla_cl_token": "3",
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Cat Sith ~ False Curse",
+        "Cat Sith ~ No Luck",
+        "Cat Sith ~ Spell-Like Abilities"
+      ],
+      "external_ability_refs": [],
+      "source_file": "ff_races",
+      "source_line": 5
+    },
+    {
+      "key": "Caypup",
+      "name": "Caypup",
+      "size": "S",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Native",
+      "challenge_rating": "2",
+      "monster_class": "Outsider (Ref/Will):3",
+      "source_page": "p.29",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 4
+        },
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -4
+        },
+        {
+          "ability": "WIS",
+          "amount": -2
+        },
+        {
+          "ability": "CHA",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Caypup ~ Thunderous Growl",
+        "Caypup ~ Spell-Like Abilities"
+      ],
+      "external_ability_refs": [],
+      "source_file": "ff_races",
+      "source_line": 6
+    },
+    {
+      "key": "Chicken",
+      "name": "Chicken",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        },
+        {
+          "mode": "Fly",
+          "feet": 20
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "1/6",
+      "monster_class": "Animal:1",
+      "source_page": "p.24",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -8
+        },
+        {
+          "ability": "CON",
+          "amount": 2
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Chicken ~ Drift"
+      ],
+      "external_ability_refs": [],
+      "source_file": "ff_races",
+      "source_line": 7
+    },
+    {
+      "key": "Ioun Wyrd",
+      "name": "Ioun Wyrd",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Fly",
+          "feet": 30
+        }
+      ],
+      "race_type": "Construct",
+      "race_subtype": null,
+      "challenge_rating": "1/3",
+      "monster_class": "Construct:1",
+      "source_page": "p.30",
+      "natural_attacks": [
+        {
+          "name": "Slam",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -6
+        },
+        {
+          "ability": "DEX",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "WIS",
+          "amount": 4
+        },
+        {
+          "ability": "CHA",
+          "amount": -6
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Ioun Wyrd ~ Ioun Affinity",
+        "Ioun Wyrd ~ Share Iouns"
+      ],
+      "external_ability_refs": [],
+      "source_file": "ff_races",
+      "source_line": 8
+    },
+    {
+      "key": "Kakapo",
+      "name": "Kakapo",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        },
+        {
+          "mode": "Climb",
+          "feet": 10
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "1/8",
+      "monster_class": "Animal:1",
+      "source_page": "p.24",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -8
+        },
+        {
+          "ability": "DEX",
+          "amount": 2
+        },
+        {
+          "ability": "INT",
+          "amount": -10
+        },
+        {
+          "ability": "WIS",
+          "amount": -2
+        },
+        {
+          "ability": "CHA",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Kakapo ~ Parachute"
+      ],
+      "external_ability_refs": [],
+      "source_file": "ff_races",
+      "source_line": 9
+    },
+    {
+      "key": "Koala",
+      "name": "Koala",
+      "size": "S",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        },
+        {
+          "mode": "Climb",
+          "feet": 20
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "1/4",
+      "monster_class": "Animal:1",
+      "source_page": "p.26",
+      "natural_attacks": [
+        {
+          "name": "Claw",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -4
+        },
+        {
+          "ability": "CON",
+          "amount": 2
+        },
+        {
+          "ability": "INT",
+          "amount": -10
+        },
+        {
+          "ability": "WIS",
+          "amount": -2
+        },
+        {
+          "ability": "CHA",
+          "amount": -2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "ff_races",
+      "source_line": 10
+    },
+    {
+      "key": "Leopard Slug",
+      "name": "Leopard Slug",
+      "size": "D",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 10
+        },
+        {
+          "mode": "Climb",
+          "feet": 10
+        }
+      ],
+      "race_type": "Vermin",
+      "race_subtype": null,
+      "challenge_rating": "1/8",
+      "monster_class": "Vermin:1",
+      "source_page": "p.30",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -10
+        },
+        {
+          "ability": "DEX",
+          "amount": -6
+        },
+        {
+          "ability": "CON",
+          "amount": 2
+        },
+        {
+          "ability": "WIS",
+          "amount": -4
+        },
+        {
+          "ability": "CHA",
+          "amount": -2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Leopard Slug ~ Slime Strand",
+        "Leopard Slug ~ Suction"
+      ],
+      "external_ability_refs": [],
+      "source_file": "ff_races",
+      "source_line": 11
+    },
+    {
+      "key": "Mole",
+      "name": "Mole",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        },
+        {
+          "mode": "Burrow",
+          "feet": 10
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "1/6",
+      "monster_class": "Animal:1",
+      "source_page": "p.25",
+      "natural_attacks": [
+        {
+          "name": "Claw",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -6
+        },
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "CHA",
+          "amount": -4
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "ff_races",
+      "source_line": 12
+    },
+    {
+      "key": "Peacock",
+      "name": "Peacock",
+      "size": "S",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        },
+        {
+          "mode": "Fly",
+          "feet": 40
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "1/4",
+      "monster_class": "Animal:1",
+      "source_page": "p.27",
+      "natural_attacks": [
+        {
+          "name": "Talons",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -4
+        },
+        {
+          "ability": "DEX",
+          "amount": 2
+        },
+        {
+          "ability": "INT",
+          "amount": -10
+        },
+        {
+          "ability": "WIS",
+          "amount": -4
+        },
+        {
+          "ability": "CHA",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Peacock ~ Drift"
+      ],
+      "external_ability_refs": [],
+      "source_file": "ff_races",
+      "source_line": 13
+    },
+    {
+      "key": "Penguin",
+      "name": "Penguin",
+      "size": "S",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 10
+        },
+        {
+          "mode": "Swim",
+          "feet": 40
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "1/3",
+      "monster_class": "Animal:1",
+      "source_page": "p.27",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -2
+        },
+        {
+          "ability": "DEX",
+          "amount": -2
+        },
+        {
+          "ability": "CON",
+          "amount": 2
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": -4
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Penguin ~ Hold Breath",
+        "Penguin ~ Toboggan"
+      ],
+      "external_ability_refs": [],
+      "source_file": "ff_races",
+      "source_line": 14
+    },
+    {
+      "key": "Petrifern",
+      "name": "Petrifern",
+      "size": "D",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        }
+      ],
+      "race_type": "Plant",
+      "race_subtype": null,
+      "challenge_rating": "1/6",
+      "monster_class": "Plant:1",
+      "source_page": "p.31",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -8
+        },
+        {
+          "ability": "DEX",
+          "amount": -2
+        },
+        {
+          "ability": "CON",
+          "amount": 2
+        },
+        {
+          "ability": "WIS",
+          "amount": -4
+        },
+        {
+          "ability": "CHA",
+          "amount": -2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Petrifern ~ Petrify",
+        "Petrifern ~ Toxic Secretion"
+      ],
+      "external_ability_refs": [],
+      "source_file": "ff_races",
+      "source_line": 15
+    },
+    {
+      "key": "Dolphin (Popoto)",
+      "name": "Popoto Dolphin",
+      "size": "S",
+      "speeds": [
+        {
+          "mode": "Swim",
+          "feet": 60
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "1/3",
+      "monster_class": "Animal:1",
+      "source_page": "p.26",
+      "natural_attacks": [
+        {
+          "name": "Slam",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -2
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": -4
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "ff_races",
+      "source_line": 16
+    },
+    {
+      "key": "Pseudosphinx",
+      "name": "Pseudosphinx",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        },
+        {
+          "mode": "Fly",
+          "feet": 30
+        }
+      ],
+      "race_type": "Magical Beast",
+      "race_subtype": null,
+      "challenge_rating": "2",
+      "monster_class": "Magical Beast:3",
+      "source_page": "p.29",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        },
+        {
+          "name": "Claw",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -6
+        },
+        {
+          "ability": "DEX",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -2
+        },
+        {
+          "ability": "WIS",
+          "amount": 6
+        },
+        {
+          "ability": "CHA",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": true,
+      "sla_cl_token": "5",
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Pseudosphinx ~ Aided Insight",
+        "Pseudosphinx ~ Spell-Like Abilities"
+      ],
+      "external_ability_refs": [],
+      "source_file": "ff_races",
+      "source_line": 17
+    },
+    {
+      "key": "Pufferfish",
+      "name": "Pufferfish",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Swim",
+          "feet": 20
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": "Aquatic",
+      "challenge_rating": "1/4",
+      "monster_class": "Animal:1",
+      "source_page": "p.25",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -6
+        },
+        {
+          "ability": "DEX",
+          "amount": 4
+        },
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -10
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": -2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Pufferfish ~ Poison",
+        "Pufferfish ~ Spines"
+      ],
+      "external_ability_refs": [],
+      "source_file": "ff_races",
+      "source_line": 18
+    },
+    {
+      "key": "Wallaby",
+      "name": "Wallaby",
+      "size": "S",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "1/3",
+      "monster_class": "Animal:1",
+      "source_page": "p.27",
+      "natural_attacks": [
+        {
+          "name": "Kick",
+          "damage_dice": "1d3"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 2
+        },
+        {
+          "ability": "DEX",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -10
+        },
+        {
+          "ability": "WIS",
+          "amount": -2
+        },
+        {
+          "ability": "CHA",
+          "amount": -6
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "ff_races",
+      "source_line": 19
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "FirstMothersFangCombatFeat"
+    ],
+    "key": "Feinting Flurry",
+    "category": "Combat",
+    "name": "Feinting Flurry",
+    "description": "Your subtle flourishes mislead your enemy, tricking it into changing its footing. While using flurry of blows to make melee attacks, you can forgo your first attack to make a Bluff check to feint.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Flurry of Blows",
+      "PREABILITY:1,CATEGORY=FEAT,Combat Expertise",
+      "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,15],[PREVARGTEQ:FeatDexRequirement,15]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_feats.lst",
+    "sha256": "2ca3704a63d2a5912499b6ed059129a44941c78bebb8c2c0aeaaf76491251e1a",
+    "line": 12,
+    "record_key": "Feinting Flurry"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Crimson Templar ~ Fiendish Studies",
+    "name": "Fiendish Studies",
+    "class": "Crimson Templar",
+    "description": "As a move action,|PREVARLT:CrimsonTemplarLVL,2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Crimson Templar ~ Fiendish Studies"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Crimson Templar Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "DESC",
+        "value": "As a move action,|PREVARLT:CrimsonTemplarLVL,2"
+      },
+      {
+        "key": "DESC",
+        "value": "As a move or swift action,|PREVARGTEQ:CrimsonTemplarLVL,2"
+      },
+      {
+        "key": "DESC",
+        "value": "a crimson templar can study an outsider with the evil subtype he can see. The crimson templar then gains a +%1 bonus on Bluff, Disguise, Intimidate, Knowledge, Perception, Sense Motive, Stealth, and Survival checks against that outsider, and a +%1 bonus on weapon attack rolls and weapon damage rolls against it. The DCs of crimson templar class abilities against that opponent increase by %1. A crimson templar can maintain these bonuses against|(1+(CrimsonTemplarLVL>=5)+(CrimsonTemplarLVL>=10))*2"
+      },
+      {
+        "key": "DESC",
+        "value": "only one evil outsider at a time;|PREVARLT:CrimsonTemplarLVL,5"
+      },
+      {
+        "key": "DESC",
+        "value": "two evil outsiders at a time;|PREVARGTEQ:CrimsonTemplarLVL,5|PREVARLT:CrimsonTemplarLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "three evil outsiders at a time;|PREVARGTEQ:CrimsonTemplarLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "these bonuses remain in effect until either the outsider is dead or the crimson templar studies a new evil outsider. If a crimson templar deals sneak attack damage to an evil outsider, he can study that target as an immediate action, allowing him to apply his fiendish studies bonuses against that target (including to the weapon damage roll)."
+      },
+      {
+        "key": "DESC",
+        "value": "The crimson templar can end these bonuses as a free action, allowing him to study another target.|PREVARGTEQ:CrimsonTemplarLVL,5"
+      },
+      {
+        "key": "DESC",
+        "value": "The bonuses from fiendish studies stack with any bonuses gained from the slayer’s studied target ability or a ranger’s favored enemy ability."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_isg.lst",
+    "sha256": "213e354019319737871643aeb338447b07d93ec1fd6f993b15ca2597492395f2",
+    "line": 7,
+    "record_key": "Crimson Templar ~ Fiendish Studies"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

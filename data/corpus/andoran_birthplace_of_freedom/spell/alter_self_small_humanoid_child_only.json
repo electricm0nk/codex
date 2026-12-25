@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Alter Self (Small humanoid child only)",
+    "school": "Transmutation",
+    "level": null,
+    "description": "You can assume the form of any Small humanoid child. You gain a +2 size bonus to your Dexterity."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_spells.lst",
+    "sha256": "31353cf035533b080e698272eab9c09383211a003d40965b9542345df57001f1",
+    "line": 8,
+    "record_key": "Alter Self (Small humanoid child only)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

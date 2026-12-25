@@ -5,31 +5,50 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "pfsfg_abilities.lst",
+        "pfsfg_abilities_skillspecialization.lst"
+      ],
       "held": 387,
       "pcgen": 387
     },
     "class_feature": {
       "excluded": {},
+      "files": [
+        "pfsfg_abilities_class.lst"
+      ],
       "held": 49,
       "pcgen": 49
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "pfsfg_equip.lst"
+      ],
       "held": 54,
       "pcgen": 54
     },
     "equipment_modifier": {
       "excluded": {},
+      "files": [
+        "pfsfg_equipmods.lst"
+      ],
       "held": 14,
       "pcgen": 14
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "pfsfg_feats.lst"
+      ],
       "held": 1,
       "pcgen": 1
     },
     "spell": {
       "excluded": {},
+      "files": [
+        "pfsfg_spells.lst"
+      ],
       "held": 13,
       "pcgen": 13
     }
@@ -57,6 +76,12 @@
       {
         "at": 55,
         "date": "2011-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 130,
+        "module": "pathfinder_society_field_guide"
       }
     ],
     "class_feature_primary_files": [
@@ -123,6 +148,16 @@
         "at": 39
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 85
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 85
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 57,
@@ -139,6 +174,67 @@
       {
         "at": 57,
         "variant": "PathfinderSocietyFieldGuide"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 121,
+        "code": "PFSFG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 85,
+        "code": "PFSFG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 85,
+        "code": "PFSFG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 115,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Pathfinder Society Field Guide",
+        "lst_rel": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_spells.lst",
+        "spell_id": "pathfinder_society_field_guide",
+        "table_id": "pathfinder_society_field_guide/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 85,
+        "spell_id": "pathfinder_society_field_guide"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 85,
+        "spell_file": "pfsfg_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 85
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 85
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 85,
+        "code": "PFSFG"
       }
     ]
   },

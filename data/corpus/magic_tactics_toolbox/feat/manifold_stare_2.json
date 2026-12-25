@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Stare",
+      "ManifoldStare"
+    ],
+    "key": "Manifold Stare (2)",
+    "category": "Combat",
+    "name": "Manifold Stare (2)",
+    "description": "Your hypnotic gaze causes tremendous pain in its victims. You can trigger your painful stare one additional time per round.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Mesmerist ~ Painful Stare",
+      "PREVAREQ:ManifoldStareCount,1",
+      "PRECLASS:1,Mesmerist=9"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 38,
+    "record_key": "Manifold Stare (2)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Whimsy Mystery ~ Pure Whimsy",
+    "name": "Pure Whimsy",
+    "class": "Oracle",
+    "description": "Once per day, you can release a stream of errant chaos from the First World as a standard action. When you do so, identify a target within 90 feet and generate a random effect as from a rod of wonder (or, at the GM's discretion, another random or unusual effect of similar power). The DC of any required saving throw is %1, and no effect from this ability persists for more than 1 day. You can use this ability once per day at 7th level and one additional time per day for every 4 levels beyond 7th.|10+OracleLVL/2+CHA|PureWhimsyTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Whimsy Mystery ~ Pure Whimsy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WhimsyRevelation.Supernatural.RevelationTargetOneOnly.PerDayOracleRevelation"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=7"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PureWhimsyTimes|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you can release a stream of errant chaos from the First World as a standard action. When you do so, identify a target within 90 feet and generate a random effect as from a rod of wonder (or, at the GM's discretion, another random or unusual effect of similar power). The DC of any required saving throw is %1, and no effect from this ability persists for more than 1 day. You can use this ability once per day at 7th level and one additional time per day for every 4 levels beyond 7th.|10+OracleLVL/2+CHA|PureWhimsyTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PureWhimsyTimes|(OracleLVL-3)/4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_class_ui.lst",
+    "sha256": "eef7995062c8cb83a69d9c61e77a466beaf245bece77a00525ba279f0a85e3da",
+    "line": 15,
+    "record_key": "Whimsy Mystery ~ Pure Whimsy"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

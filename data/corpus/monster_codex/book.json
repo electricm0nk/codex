@@ -153,6 +153,19 @@
         "file": "mc_abilities_class.lst"
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 1,
+        "code": "MC",
+        "label": "Monster Codex"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 1,
+        "code": "MC"
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 16,
@@ -209,6 +222,26 @@
     "feat_gap_static": [
       {
         "at": 12
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 1,
+        "monster_name": "Monster Codex"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 2,
+        "code": "MC",
+        "label": "Monster Codex"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 1,
+        "const": "BOOK_MC",
+        "shape": 1
       }
     ],
     "rule_set_book_content_dump": [

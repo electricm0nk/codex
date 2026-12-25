@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T05:02:52Z",
+  "data": {
+    "ability_keys": [],
+    "challenge_rating": "1/2",
+    "corpus_key": "Zhyen ~ Fire",
+    "external_ability_refs": [
+      "Flight Maneuverability",
+      "Resistance to Acid",
+      "Resistance to Cold",
+      "Resistance to Electricity",
+      "Resistance to Fire"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "pi_gateway_to_the_east:monster:zhyen_fire",
+    "monster_class": "Outsider (Zhyen):2",
+    "name": "Zhyen ~ Fire",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d4",
+        "name": "Melee Touch"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Outsider",
+    "size": "T",
+    "source_page": "p.32",
+    "speeds": [
+      {
+        "feet": 10,
+        "mode": "Walk"
+      },
+      {
+        "feet": 30,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": -4
+      },
+      {
+        "ability": "DEX",
+        "amount": 4
+      },
+      {
+        "ability": "WIS",
+        "amount": 4
+      },
+      {
+        "ability": "INT",
+        "amount": -2
+      },
+      {
+        "ability": "CHA",
+        "amount": 2
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_races.lst",
+    "sha256": "9a749513ae125c98e621a0cc37483657b4101909e23df5c0f7af6a14577ca700",
+    "line": 22,
+    "record_key": "Zhyen ~ Fire"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

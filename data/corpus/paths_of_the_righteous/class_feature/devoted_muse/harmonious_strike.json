@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Devoted Muse ~ Harmonious Strike",
+    "name": "Harmonious Strike",
+    "class": "Devoted Muse",
+    "description": "When a devoted muse hits a creature affected by her artistic flourish ability, she can spend 1 panache point to perform an especially elegant attack. She selects one of the effects below to modify this harmonious strike. &nl; [Circling Strike] After the attack, the devoted muse can move 5 feet as a free action as long as she ends her movement within the target's reach (or former reach, if the attack incapacitated it). This movement does not provoke attacks of opportunity and does not count as a 5-foot step. If she attacked with a weapon whose critical multiplier is ×3 or higher, she can instead move 10 feet in this way. &nl; [Deadly Strike] The attack deals an additional %1d4 points of damage. This is precision damage and isn't multiplied on a critical hit. If her weapon's critical multiplier is ×3, the size of these bonus damage dice increases by one step to %1d6. If her weapon's critical hit multiplier is ×4, the die size increases to %1d8.|DevotedMuseLVL/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Devoted Muse ~ Harmonious Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Devoted Muse Class Feature.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "When a devoted muse hits a creature affected by her artistic flourish ability, she can spend 1 panache point to perform an especially elegant attack. She selects one of the effects below to modify this harmonious strike. &nl; [Circling Strike] After the attack, the devoted muse can move 5 feet as a free action as long as she ends her movement within the target's reach (or former reach, if the attack incapacitated it). This movement does not provoke attacks of opportunity and does not count as a 5-foot step. If she attacked with a weapon whose critical multiplier is ×3 or higher, she can instead move 10 feet in this way. &nl; [Deadly Strike] The attack deals an additional %1d4 points of damage. This is precision damage and isn't multiplied on a critical hit. If her weapon's critical multiplier is ×3, the size of these bonus damage dice increases by one step to %1d6. If her weapon's critical hit multiplier is ×4, the die size increases to %1d8.|DevotedMuseLVL/2"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; [Inspirational Strike] The devoted muse can inspire her comrades with her attack, granting her allies (including herself) within 30 feet a competence bonus on attack and weapon damage rolls until the end of her next turn. This bonus is equal to her weapon's critical modifier (i.e., +2 for ×2, +3 for ×3, etc.). If her attack was a critical hit, these benefits last %1 rounds.|CHA|PREVARGTEQ:DevotedMuseLVL,6"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; [Masterful Strike] The devoted muse can feint against one creature within her reach as a free action after resolving the attack. If she performs an artistic flourish with this feint against a distracted target, the target's miss chance against the devoted muse increases by an amount equal to 5 × her weapon's critical multiplier.|PREVARGTEQ:DevotedMuseLVL,10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 70,
+    "record_key": "Devoted Muse ~ Harmonious Strike"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

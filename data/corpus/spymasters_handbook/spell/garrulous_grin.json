@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Garrulous Grin",
+    "school": "Necromancy",
+    "level": 2,
+    "description": "This spell plants a seed of supernatural fear deep in a subject's mind, causing self-doubt, stuttering, and evasiveness. Affected creatures have difficulty meeting anyone's gaze and seem dishonest or guilty. The target takes a -4 penalty on Bluff and\\ Diplomacy checks to convince another of the truth of her words, and on Diplomacy or Intimidate checks to influence another creature's attitude."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/smh_spells.lst",
+    "sha256": "b94157c05fb95d1b60c1486936cff42e99a04863b174eed14b9920b95444d86a",
+    "line": 8,
+    "record_key": "Garrulous Grin"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

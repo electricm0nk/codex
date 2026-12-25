@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Elemental Monk ~ Elemental Strike",
     "name": "Elemental Strike",
-    "class": "Elemental Monk",
+    "class": "Monk",
     "description": "An elemental monk gains Elemental Fist as a bonus feat, even if she doesn't meet the prerequisites. She does not have to select an element; instead, each time she hits with an Elemental Fist attack, she can choose acid, cold, electricity, or fire for the type of the additional damage granted by that feat.",
     "raw_tokens": [
       {

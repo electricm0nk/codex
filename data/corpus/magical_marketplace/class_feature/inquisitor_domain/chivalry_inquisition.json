@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Inquisitor Domain ~ Chivalry Inquisition",
+    "name": "Chivalry Inquisition",
+    "class": "Inquisitor Domain",
+    "description": "You embrace the spirit of chivalry, guarding your honor and training a noble mount.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisitor Domain ~ Chivalry Inquisition"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InquisitorDomain.Inquisition"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainChivalryLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainChivalryDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainChivalryTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You embrace the spirit of chivalry, guarding your honor and training a noble mount."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Chivalry Domain ~ Mount"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Chivalry Domain ~ Faithful Steed|PREVARGTEQ:DomainChivalryLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainChivalryLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainChivalryDC|10+(DomainChivalryLVL/2)+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainChivalryTimes|DomainPowerTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities_class.lst",
+    "sha256": "846127760d48ac05a4f56b030eabb02cf15ddb6c81d750860ae52df90f052fa8",
+    "line": 23,
+    "record_key": "Inquisitor Domain ~ Chivalry Inquisition"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

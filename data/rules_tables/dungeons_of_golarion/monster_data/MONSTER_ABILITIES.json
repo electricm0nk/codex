@@ -1,0 +1,240 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "dungeons_of_golarion/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "dungeons_of_golarion",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Dream Eater ~ Dream Eating",
+      "name": "Dream Eating",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [
+        "DreamEater"
+      ],
+      "description": "As a full-round action that provokes attacks of opportunity, a dream eater can consume a creature's subconscious dreams if the victim fails to resist with a Will save (DC %1). A sleeping victim takes a -2 penalty on saving throws against this ability, but automatically wakens if the save is successful. On a failed save, the victim takes 1d4 points of Charisma damage, and the dream eater gains a number of psychic points equal to the Charisma drained, to a maximum amount of %2 psychic points.",
+      "description_variables": [
+        "10+HD/2+CHA",
+        "HD"
+      ],
+      "source_page": "p.42",
+      "owners": [],
+      "source_file": "dung_abilities_race",
+      "source_line": 8,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Dream Eater ~ Psychic Assault",
+      "name": "Psychic Assault",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [
+        "DreamEater"
+      ],
+      "description": "As a swift action, a dream eater can imbue any melee attack he makes with a psychic assault, infusing the mind of the creature struck with hideous nightmare visions and hallucinations. The magnitude of the effect depends on how many psychic points the dream eater spends in the assault. By expending 1 point, the dream eater can cause the victim to become dazzled for 1d6 rounds. By expending 3 points, he can make a victim become staggered for 1d6 rounds. By expending 5 points, he can make the victim nauseated for 1d6 rounds. By expending 7 points, he can make the victim confused for 1d6 rounds. And by expending 9 points, he can stun the victim for 1d6 rounds. The victim can resist the psychic assault entirely by making a Will saving throw (DC %1).",
+      "description_variables": [
+        "10+HD/2+CHA"
+      ],
+      "source_page": "p.42",
+      "owners": [],
+      "source_file": "dung_abilities_race",
+      "source_line": 9,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Dream Eater ~ Telepathy",
+      "name": "Telepathy",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "DreamEater"
+      ],
+      "description": "A dream eater gains telepathy with other dream eaters to a range of 30 feet.",
+      "description_variables": [],
+      "source_page": "p.42",
+      "owners": [],
+      "source_file": "dung_abilities_race",
+      "source_line": 10,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Gallowdead ~ Chain of the Dead",
+      "name": "Chain of the Dead",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [
+        "Gallowdead"
+      ],
+      "description": "As a standard action, a gallowdead can use its chain to attack its enemies. This acts as a ranged touch attack against any foe within 20 feet. If the attack hits, the target takes %1d6 points of damage. In addition, if the attack hits, the gallowdead can make a free combat maneuver check against its target with a +4 racial bonus. If the check succeeds, the target becomes grappled, but the gallowdead does not gain the grappled condition in this case. The gallowdead can make a free combat maneuver check each round to maintain its grip on the victim, but cannot take any of the special grapple actions against the victim if the check is a success.",
+      "description_variables": [
+        "min(10,HD/2)"
+      ],
+      "source_page": "p.21",
+      "owners": [],
+      "source_file": "dung_abilities_race",
+      "source_line": 13,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Gallowdead ~ Whispers",
+      "name": "Whispers",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Gallowdead"
+      ],
+      "description": "A gallowdead constantly whispers vile secrets and blasphemous chants. Any creature within 30 feet of a whispering gallowdead must make a Will save (DC %1) or become sickened for 1d4 rounds. Shaken creatures that fail this saving throw become nauseated by the secrets revealed. Each round, an affected creature may make a new Will save to recover from the effect-once a creature recovers from a gallowdead's whispers, it is immune to this ability for 24 hours. Each additional overlapping whisper aura from additional gallowdead increases the save DC by +2.",
+      "description_variables": [
+        "10+HD/2+CHA"
+      ],
+      "source_page": "p.22",
+      "owners": [],
+      "source_file": "dung_abilities_race",
+      "source_line": 14,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Shriezyx ~ Fear of Fire",
+      "name": "Fear of Fire",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Shriezyx"
+      ],
+      "description": "A shriezyx within 30 feet of a fire the size of a torch or larger becomes shaken as long as it remains within that range. If damaged by fire, a shriezyx must make a Will save (DC equals the amount of fire damage dealt) or become frightened for 1 round.",
+      "description_variables": [],
+      "source_page": "p.32",
+      "owners": [
+        "Shriezyx"
+      ],
+      "source_file": "dung_abilities_race",
+      "source_line": 17,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Shriezyx ~ Poison",
+      "name": "Poison",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Shriezyx"
+      ],
+      "description": "Bite-injury; save Fort DC %1; frequency 1/round for 6 rounds; effect 1d2 Str; cure 1 save.",
+      "description_variables": [
+        "10+HD/2+CON"
+      ],
+      "source_page": "p.32",
+      "owners": [
+        "Shriezyx"
+      ],
+      "source_file": "dung_abilities_race",
+      "source_line": 18,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Shriezyx ~ Slowing Toxin",
+      "name": "Slowing Toxin",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [
+        "Shriezyx"
+      ],
+      "description": "A shriezyx's web is coated with a supernatural toxin that numbs and deadens the nerves on contact. Any creature struck by a shriezyx's web must make a DC %1 Fortitude save or become slowed (as per the spell) for 1 minute. Each round, a victim may attempt a new DC %1 Fortitude save to end the effect early. This toxin fades quickly from spun webs-it can only affect targets on the round the web is spun. Existing webs, while they remain sticky and tangled, do not have this slowing effect.",
+      "description_variables": [
+        "10+HD/2+CON"
+      ],
+      "source_page": "p.32",
+      "owners": [
+        "Shriezyx"
+      ],
+      "source_file": "dung_abilities_race",
+      "source_line": 19,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Robot ~ Intelligent",
+      "name": "Intelligent",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [],
+      "description": "Robots are intelligent, and thus have skills and feats as appropriate for their Hit Dice.",
+      "description_variables": [],
+      "source_page": "p.49",
+      "owners": [],
+      "source_file": "dung_abilities_race",
+      "source_line": 27,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Robot ~ Critical Hit Vulnerability",
+      "name": "Critical Hit Vulnerability",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [],
+      "description": "Whenever a robot takes extra damage from a critical hit, it must make a DC 15 Fortitude save to avoid being stunned for 1 round. If it makes a successful saving throw, it is staggered for 1 round.",
+      "description_variables": [],
+      "source_page": "p.49",
+      "owners": [],
+      "source_file": "dung_abilities_race",
+      "source_line": 28,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Robot ~ Electricity Vulnerability",
+      "name": "Electricity Vulnerability",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [],
+      "description": "Robots take 150%% as much damage as normal from electricity attacks , unless they are immune to electricity via other special defenses.",
+      "description_variables": [],
+      "source_page": "p.49",
+      "owners": [],
+      "source_file": "dung_abilities_race",
+      "source_line": 29,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Robot ~ Difficult to Create",
+      "name": "Difficult to Create",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [],
+      "description": "Increase the time and gp cost required to create a robot by 50%% over normal for a construct, unless the creator has access to a significant amount of technological resources.",
+      "description_variables": [],
+      "source_page": "p.49",
+      "owners": [],
+      "source_file": "dung_abilities_race",
+      "source_line": 30,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

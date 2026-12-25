@@ -3,7 +3,7 @@
   "completeness": "full",
   "data": {
     "category": "ArmsArmor",
-    "cost_gp": 0.0,
+    "cost_gp": 64300.0,
     "description": "Damage and crit as by specific weapon form used. Damage dealt resists all healing.",
     "key": "Torment of the Midnight Lord",
     "name": "Torment of the Midnight Lord",

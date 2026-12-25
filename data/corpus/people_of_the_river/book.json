@@ -1,0 +1,291 @@
+{
+  "campaign": "People of the River",
+  "generated_by": "scripts/book_lane.py",
+  "id": "people_of_the_river",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "potr_abilities.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "potr_abilities_class.lst",
+        "support/potr_abilities_class_boa.lst"
+      ],
+      "held": 73,
+      "pcgen": 73
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "potr_equip_arms_armor.lst",
+        "potr_equip_magic_items.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "potr_feats.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    },
+    "language": {
+      "excluded": {},
+      "files": [
+        "potr_languages.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "potr_spells.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "potr_templates.lst"
+      ],
+      "held": 12,
+      "pcgen": 12
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "potr_abilities.lst"
+      ],
+      "held": 29,
+      "pcgen": 29
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 155,
+    "records_redacted": 47,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Inner Sea Primer",
+      "path": "pathfinder/paizo/player_companion/inner_sea_primer",
+      "status": "held:inner_sea_primer"
+    },
+    {
+      "campaign": "Blood of Angels",
+      "path": "pathfinder/paizo/player_companion/blood_of_angels",
+      "status": "lane:blood_of_angels"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/people_of_the_river",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 141,
+        "date": "2014-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 96,
+        "module": "people_of_the_river"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 77,
+        "file": "potr_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 104,
+        "code": "PotR"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 114
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 114
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 114
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 114,
+        "code": "PotR"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 114
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 110
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 91,
+        "variant": "PeopleOfTheRiver"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 91
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 91
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 91
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 51
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 51
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 108,
+        "variant": "PeopleOfTheRiver"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 108,
+        "variant": "PeopleOfTheRiver"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 108,
+        "variant": "PeopleOfTheRiver"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 87,
+        "code": "PotR"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 51,
+        "code": "PotR"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 51,
+        "code": "PotR"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 81,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "People of the River",
+        "lst_rel": "pathfinder/paizo/player_companion/people_of_the_river/potr_spells.lst",
+        "spell_id": "people_of_the_river",
+        "table_id": "people_of_the_river/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 51,
+        "spell_id": "people_of_the_river"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 51,
+        "spell_file": "potr_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 51
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 51
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 51,
+        "code": "PotR"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

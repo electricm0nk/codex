@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Death from Below",
+    "category": "Combat",
+    "name": "Death from Below",
+    "description": "You have been trained to fight flying creatures. You gain a +2 circumstance bonus against flying opponents when you have set a weapon against a charge, or when you are allowed an attack of opportunity against the flying opponent.",
+    "prerequisites": [
+      "PRETEXT:Base attack bonus +1.",
+      "PRETOTALAB:1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_feats.lst",
+    "sha256": "5653e6c12997eb422f158953e525b43b4d98d4ae67346e123bf4a81d85b1a12a",
+    "line": 14,
+    "record_key": "Death from Below"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

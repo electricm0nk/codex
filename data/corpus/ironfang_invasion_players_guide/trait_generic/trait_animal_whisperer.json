@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:53Z",
+  "data": {
+    "key": "Trait ~ Animal Whisperer",
+    "name": "Animal Whisperer",
+    "description": "You gain a +1 trait bonus on Handle Animal checks, and Handle Animal is always a class skill for you. Your trait bonus increases to +5 whenever you attempt to \"push\" a wild animal to perform a trick for you, so long as its attitude is indifferent or friendlier. You may target creatures of the animal type with charm or compulsion spells as if they were humanoids, but unless you have another ability to make yourself understood to animals, you must still succeed at a Handle Animal check to \"push\" your target in order to communicate specific requests.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Animal Whisperer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Animal Whisperer],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 trait bonus on Handle Animal checks, and Handle Animal is always a class skill for you. Your trait bonus increases to +5 whenever you attempt to \"push\" a wild animal to perform a trick for you, so long as its attitude is indifferent or friendlier. You may target creatures of the animal type with charm or compulsion spells as if they were humanoids, but unless you have another ability to make yourself understood to animals, you must still succeed at a Handle Animal check to \"push\" your target in order to communicate specific requests."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Handle Animal|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Handle Animal"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/players_guide/ii_abilities.lst",
+    "sha256": "861fc248199824011a6d1f71c44a2999e9f83b6f912b053c1909e6c26abaafa1",
+    "line": 11,
+    "record_key": "Trait ~ Animal Whisperer"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

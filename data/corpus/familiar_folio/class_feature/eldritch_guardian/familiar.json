@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Eldritch Guardian ~ Familiar",
+    "name": "Familiar",
+    "class": "Fighter",
+    "description": "An eldritch guardian gains a familiar, treating his fighter level as his effective wizard level for the purpose of this ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Eldritch Guardian ~ Familiar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Features.EldritchGuardianClassFeatures.SpecialQuality.Extraordinary.Familiar"
+      },
+      {
+        "key": "DESC",
+        "value": "An eldritch guardian gains a familiar, treating his fighter level as his effective wizard level for the purpose of this ability."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FamiliarMasterLVL|FighterLVL"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Familiar|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Standard Familiar List"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 79,
+    "record_key": "Eldritch Guardian ~ Familiar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Ricochet Toss",
+    "category": "Weapon Mastery",
+    "name": "Ricochet Toss",
+    "description": "You are able to angle your thrown weapon attacks in such a way that the weapon ricochets and immediately returns to you. When you make a ranged attack with an appropriate thrown weapon, the weapon returns to your hand immediately after the attack is resolved. This ability does not allow bullets, thrown ammunition such as darts or shuriken, or thrown splash weapons to return to you. Improvised thrown weapons don't return to you unless you have the Throw Anything feat.",
+    "prerequisites": [
+      "PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Quick Draw],[PREABILITY:1,CATEGORY=Special Ability,TYPE=WeaponTraining]",
+      "PRETEXT:Prerequisites: Quick Draw, base attack bonus +6, weapon training class feature with a ranged weapon.",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 74,
+    "record_key": "Ricochet Toss"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

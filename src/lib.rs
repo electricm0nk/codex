@@ -5,6 +5,9 @@
 //! is a converter input and a test oracle, never a run-time dependency of
 //! the live sheet engine. See `codex_ingest::pcgen_import` /
 //! `codex_ingest::oracle_validation`.
+// The generated per-book spell row chains (spell_resolver.rs, spell_catalog.rs) nest one `Chain` per book;
+// the default limit (128) stops a release build at about 100 books.
+#![recursion_limit = "512"]
 
 pub mod campaign;
 pub mod homebrew_authoring;

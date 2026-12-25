@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Butterfly Blade ~ Studied Stalker",
+    "name": "Studied Stalker",
+    "class": "Slayer",
+    "description": "The butterfly blade doesn’t add his studied target bonus on Knowledge or Survival checks. This ability alters studied target.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Butterfly Blade ~ Studied Stalker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Slayer Class Feature.ButterflyBladeClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "The butterfly blade doesn’t add his studied target bonus on Knowledge or Survival checks. This ability alters studied target."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Slayer ~ Stalker"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/support/hothc_abilities_class_ui.lst",
+    "sha256": "23772516d5688cd6be51b495fcbe7c3a4c7bc9b1157633c06104d2efe95db879",
+    "line": 9,
+    "record_key": "Butterfly Blade ~ Studied Stalker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

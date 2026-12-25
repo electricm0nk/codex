@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:54Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Liquid Leap",
+    "delivery": "Supernatural",
+    "description": "An omox can instantly travel between bodies of water similarly to the spell dimension door.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "second_darkness_ap16:monster_ability:liquid_leap",
+    "name": "Liquid Leap",
+    "owners": [
+      "second_darkness_ap16:monster:demon_omox"
+    ],
+    "rename": null,
+    "source_page": "p.84",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_abilities_race.lst",
+    "sha256": "cbedb465a8709cf79dc233dc1dbee40188caf316bdfa9052e4be350c06518497",
+    "line": 17,
+    "record_key": "Liquid Leap"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

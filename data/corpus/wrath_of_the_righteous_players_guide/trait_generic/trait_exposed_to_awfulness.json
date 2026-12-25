@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:31Z",
+  "data": {
+    "key": "Trait ~ Exposed to Awfulness",
+    "name": "Exposed to Awfulness",
+    "description": "Once per day when you fail a saving throw against an effect created by a demon that would kill or physically incapacitate you, you can immediately reroll that saving throw as a free action. You must take the second result, even if it is worse.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Exposed to Awfulness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Exposed to Awfulness],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day when you fail a saving throw against an effect created by a demon that would kill or physically incapacitate you, you can immediately reroll that saving throw as a free action. You must take the second result, even if it is worse."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Campaign Information|When you were a child, you were nearly slain by a demon that managed to make its way through the wardstones into the lands beyond. The demon was slain before it could kill you, but you lingered at death's door in a coma for weeks before waking. Ever since then, you've been unusually hale and hearty, as if your body had endured its brush with awfulness by becoming supernaturally fit. But still, the scars (whether physical or purely mental) of your brush with death remain, and nightmares of what could have happened often plague your sleep. Something, be it your own personal force of will, some strange \"infection\" from the assault, or perhaps a combination of both, has made you stronger than before. You're not sure what to make of the theories that you survived this exposure to awfulness because you yourself have some trace of demonic heritage that helped give you the advantage you needed to survive--but whatever it was, you're glad for it! Your strange resistance to demonic attacks persists to this day."
+      },
+      {
+        "key": "ASPECT",
+        "value": "Associated Mythic Path|Guardian."
+      },
+      {
+        "key": "ASPECT",
+        "value": "Multiple Characters|You and any others with this trait are related, if only distantly. You could be siblings or cousins--a condition that perhaps lends some credence to the theory that all of you share more than just a common bloodline."
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|Immediately reroll saving throw against an effect created by a demon that would kill or physically incapacitate you, 1/day, as free action."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/players_guide/wotr_abilities.lst",
+    "sha256": "bfef2ed0562d395057fb82a16497b81096d42d48e631fc23cd909bcf1bac76c0",
+    "line": 8,
+    "record_key": "Trait ~ Exposed to Awfulness"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

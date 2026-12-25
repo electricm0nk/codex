@@ -5,63 +5,70 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "amh_abilities.lst",
+        "support/amh_abilities_pu.lst",
+        "support/amh_abilities_pu_dsh.lst",
+        "support/amh_abilities_pu_mm.lst",
+        "support/amh_abilities_pu_mtt.lst",
+        "support/amh_abilities_pu_rtt.lst"
+      ],
       "held": 85,
       "pcgen": 85
     },
     "class_feature": {
       "excluded": {},
+      "files": [
+        "amh_abilities_class.lst"
+      ],
       "held": 38,
       "pcgen": 38
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "amh_equip_arms_armor.lst"
+      ],
       "held": 19,
       "pcgen": 19
     },
     "equipment_modifier": {
       "excluded": {},
+      "files": [
+        "amh_equipmods.lst"
+      ],
       "held": 30,
       "pcgen": 30
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "amh_feats.lst"
+      ],
       "held": 52,
       "pcgen": 52
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "armor_masters_handbook:spell:guardian_armor",
-          "armor_masters_handbook:spell:revenant_armor",
-          "armor_masters_handbook:spell:shield_of_shards",
-          "armor_masters_handbook:spell:spiritual_squire"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "amh_spells.lst"
+      ],
+      "held": 4,
       "pcgen": 4
     },
     "trait": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "armor_masters_handbook:trait:trait_armored_rider",
-          "armor_masters_handbook:trait:trait_armored_soul",
-          "armor_masters_handbook:trait:trait_crimson_carapace",
-          "armor_masters_handbook:trait:trait_devil_fighter",
-          "armor_masters_handbook:trait:trait_dragon_armor",
-          "armor_masters_handbook:trait:trait_jacket_training",
-          "armor_masters_handbook:trait:trait_permanent_scars",
-          "armor_masters_handbook:trait:trait_promising",
-          "armor_masters_handbook:trait:trait_to_the_last"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "amh_abilities.lst"
+      ],
+      "held": 9,
       "pcgen": 9
     }
   },
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 224,
+    "records_processed": 237,
     "records_redacted": 16,
     "third_party_copyright_lines": []
   },
@@ -99,12 +106,12 @@
     {
       "campaign": "Dragonslayer's Handbook",
       "path": "pathfinder/paizo/player_companion/dragonslayers_handbook",
-      "status": "lane:dragonslayers_handbook"
+      "status": "held:dragonslayers_handbook"
     },
     {
       "campaign": "Magical Marketplace",
       "path": "pathfinder/paizo/player_companion/magical_marketplace",
-      "status": "lane:magical_marketplace"
+      "status": "held:magical_marketplace"
     },
     {
       "campaign": "Melee Tactics Toolbox",
@@ -114,7 +121,7 @@
     {
       "campaign": "Ranged Tactics Toolbox",
       "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox",
-      "status": "lane:ranged_tactics_toolbox"
+      "status": "held:ranged_tactics_toolbox"
     }
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
@@ -127,6 +134,12 @@
       {
         "at": 65,
         "date": "2016-05"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 106,
+        "module": "armor_masters_handbook"
       }
     ],
     "class_feature_primary_files": [
@@ -193,6 +206,16 @@
         "at": 48
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 61
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 61
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 65,
@@ -210,24 +233,69 @@
         "at": 65,
         "variant": "ArmorMastersHandbook"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 97,
+        "code": "AMH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 61,
+        "code": "AMH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 61,
+        "code": "AMH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 91,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Armor Master's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_spells.lst",
+        "spell_id": "armor_masters_handbook",
+        "table_id": "armor_masters_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 61,
+        "spell_id": "armor_masters_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 61,
+        "spell_file": "amh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 61
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 61
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 61,
+        "code": "AMH"
+      }
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id armor_masters_handbook --pcgen-path pathfinder/paizo/player_companion/armor_masters_handbook (after the join's generators), then check",
-      "what": "spell: 4 unit(s) not made in the lane",
-      "where": "data/corpus/armor_masters_handbook/spell/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id armor_masters_handbook --pcgen-path pathfinder/paizo/player_companion/armor_masters_handbook (after the join's generators), then check",
-      "what": "trait: 9 unit(s) not made in the lane",
-      "where": "data/corpus/armor_masters_handbook/trait/"
-    },
-    {
-      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id armor_masters_handbook --pcgen-path pathfinder/paizo/player_companion/armor_masters_handbook",
-      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
-      "where": "data/corpus/armor_masters_handbook/"
-    }
-  ]
+  "todo": []
 }

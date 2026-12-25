@@ -1,0 +1,65 @@
+{
+  "campaign": "Rise of the Runelords Player's Guide (Anniversary Edition)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "rise_of_the_runelords_players_guide_ae",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "rotrpgae_abilities.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "language": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "rise_of_the_runelords_players_guide_ae:language:thassilonian",
+          "rise_of_the_runelords_players_guide_ae:language:varisian"
+        ]
+      },
+      "files": [
+        "rotrpgae_languages.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "rotrpgae_abilities.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 11,
+    "records_redacted": 10,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/rise_of_the_runelords/players_guide_ae",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 79,
+        "date": "2012-07"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id rise_of_the_runelords_players_guide_ae --pcgen-path pathfinder/paizo/adventure_path/rise_of_the_runelords/players_guide_ae (after the join's generators), then check",
+      "what": "language: 2 unit(s) not made in the lane",
+      "where": "data/corpus/rise_of_the_runelords_players_guide_ae/language/"
+    }
+  ]
+}

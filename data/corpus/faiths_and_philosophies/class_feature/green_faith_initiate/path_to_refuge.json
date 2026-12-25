@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Green Faith Initiate ~ Path to Refuge",
+    "name": "Path to Refuge",
+    "class": "Druid",
+    "description": "A Green Faith initiate can travel as if with transport via plants to any major Green Faith druid circle or important holy site. Each of these sites is marked with special standing stones that allow all Green Faith followers within range using transport via plants or tree stride to sense their distance and direction. A Green Faith initiate can use this ability",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Green Faith Initiate ~ Path to Refuge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DruidClassFeatures.ArchetypeDruid.SpecialQuality.SpellLike.DruidVenomImmunity"
+      },
+      {
+        "key": "DESC",
+        "value": "A Green Faith initiate can travel as if with transport via plants to any major Green Faith druid circle or important holy site. Each of these sites is marked with special standing stones that allow all Green Faith followers within range using transport via plants or tree stride to sense their distance and direction. A Green Faith initiate can use this ability"
+      },
+      {
+        "key": "DESC",
+        "value": "once a day.|PREVARLT:DruidLVL,14"
+      },
+      {
+        "key": "DESC",
+        "value": "twice a day.|PREVARGTEQ:DruidLVL,14|PREVARLT:DruidLVL,19"
+      },
+      {
+        "key": "DESC",
+        "value": "three times a day.|PREVARGTEQ:DruidLVL,19"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 28,
+    "record_key": "Green Faith Initiate ~ Path to Refuge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

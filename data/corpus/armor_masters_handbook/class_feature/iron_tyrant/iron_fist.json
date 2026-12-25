@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Iron Tyrant ~ Iron Fist",
     "name": "Iron Fist",
-    "class": "Iron Tyrant",
+    "class": "Antipaladin",
     "description": "An iron tyrant gains Improved Unarmed Strike as a bonus feat. In addition, whenever the iron tyrant makes a successful attack with a gauntlet, spiked gauntlet, or armor spikes, the weapon damage is based on his level and not the weapon type, as per the warpriest's sacred weapon ability (%1d%2).|IronTyrantIronFistBaseDice|IronTyrantIronFistBaseDiceSize",
     "raw_tokens": [
       {

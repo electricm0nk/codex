@@ -2017,7 +2017,7 @@ mod tests {
         assert_eq!(fixed.len(), 2, "a Dwarf Fighter records only the two fixed feat slots: {fixed:?}");
         let entries = codex::rules_core::class_census::census();
         // 138 with technology_guide's Technomancer; 141 with the first book lane batch's 3 prestige classes.
-        assert_eq!(entries.len(), 142, "census id count moved off 142");
+        assert_eq!(entries.len(), 171, "census id count moved off 171");
         let mut mismatches = Vec::new();
         for entry in entries.values() {
             let slug = entry.class_id.strip_prefix("class:").expect("census ids are class:<slug>");

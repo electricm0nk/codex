@@ -5,66 +5,59 @@
   "kinds": {
     "class_feature": {
       "excluded": {},
+      "files": [
+        "aqua_abilities_class.lst",
+        "support/aqua_abilities_class_oa.lst"
+      ],
       "held": 109,
       "pcgen": 109
     },
     "companion": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "aquatic_adventures:companion:companion_advancement_dolphin_oceanrider_orca",
-          "aquatic_adventures:companion:companion_advancement_seahorse",
-          "aquatic_adventures:companion:companion_dolphin_oceanrider_orca",
-          "aquatic_adventures:companion:companion_seahorse",
-          "aquatic_adventures:companion:companion_seahorse_anchor",
-          "aquatic_adventures:companion:dolphin_oceanrider_orca_hold_breath",
-          "aquatic_adventures:companion:hippocampus_water_dependency"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "aquatic_adventures:companion:companion_hippocampus_divine"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "aqua_abilities_companion.lst",
+        "aqua_races_companion.lst"
+      ],
+      "held": 8,
       "pcgen": 8
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "aqua_equip.lst"
+      ],
       "held": 29,
       "pcgen": 29
     },
     "equipment_modifier": {
       "excluded": {},
+      "files": [
+        "aqua_equipmods.lst"
+      ],
       "held": 4,
       "pcgen": 4
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "aqua_feats.lst"
+      ],
       "held": 17,
       "pcgen": 17
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "aquatic_adventures:spell:aquatic_trail",
-          "aquatic_adventures:spell:extreme_buoyancy",
-          "aquatic_adventures:spell:free_swim",
-          "aquatic_adventures:spell:invisibility_bubble",
-          "aquatic_adventures:spell:invisibility_bubble_giant",
-          "aquatic_adventures:spell:invisibility_bubble_mass",
-          "aquatic_adventures:spell:lead_anchor",
-          "aquatic_adventures:spell:life_current",
-          "aquatic_adventures:spell:neutral_buoyancy",
-          "aquatic_adventures:spell:pressure_adaptation",
-          "aquatic_adventures:spell:stabilize_pressure",
-          "aquatic_adventures:spell:steam_ray_fusillade",
-          "aquatic_adventures:spell:unlife_current",
-          "aquatic_adventures:spell:wave_form"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "aqua_spells.lst"
+      ],
+      "held": 14,
       "pcgen": 14
     },
     "template": {
       "excluded": {},
+      "files": [
+        "aqua_templates.lst"
+      ],
       "held": 2,
       "pcgen": 2
     }
@@ -72,7 +65,7 @@
   "license": {
     "copyright_lines": 9,
     "isogl": true,
-    "records_processed": 161,
+    "records_processed": 183,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3,
@@ -126,10 +119,39 @@
         "date": "2017-06"
       }
     ],
+    "catalog_module": [
+      {
+        "at": 104,
+        "module": "aquatic_adventures"
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 33,
         "file": "aqua_abilities_class.lst"
+      }
+    ],
+    "companion_data_package": [
+      {
+        "at": 5
+      }
+    ],
+    "companion_data_replaced": [
+      {
+        "at": 5
+      }
+    ],
+    "companion_screen_label": [
+      {
+        "at": 24,
+        "code": "AquA",
+        "label": "Aquatic Adventures"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 24,
+        "code": "AquA"
       }
     ],
     "equipment_catalog_book": [
@@ -190,6 +212,16 @@
         "at": 32
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 59
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 59
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 50,
@@ -207,20 +239,71 @@
         "at": 50,
         "variant": "AquaticAdventures"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 95,
+        "code": "AquA"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 59,
+        "code": "AquA"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 59,
+        "code": "AquA"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 89,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Aquatic Adventures",
+        "lst_rel": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_spells.lst",
+        "spell_id": "aquatic_adventures",
+        "table_id": "aquatic_adventures/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 59,
+        "spell_id": "aquatic_adventures"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 59,
+        "spell_file": "aqua_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 59
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 59
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 59,
+        "code": "AquA"
+      }
     ]
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id aquatic_adventures --pcgen-path pathfinder/paizo/campaign_setting/aquatic_adventures (after the join's generators), then check",
-      "what": "companion: 7 unit(s) not made in the lane",
-      "where": "data/corpus/aquatic_adventures/companion/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id aquatic_adventures --pcgen-path pathfinder/paizo/campaign_setting/aquatic_adventures (after the join's generators), then check",
-      "what": "spell: 14 unit(s) not made in the lane",
-      "where": "data/corpus/aquatic_adventures/spell/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/aquatic_adventures\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

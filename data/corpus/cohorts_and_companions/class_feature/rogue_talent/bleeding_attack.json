@@ -1,8 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
+    "member_types": [
+      "PoisonDarterTalentChoice"
+    ],
     "key": "Rogue Talent ~ Bleeding Attack",
     "name": "Bleeding Attack",
     "class": "Rogue",

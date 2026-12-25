@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 24000.0,
+    "description": "Gain the use of a 1st-level spell-like ability",
+    "key": "Ioun Stone (Silver Spindle)",
+    "name": "Ioun Stone (Silver Spindle)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Ioun"
+      },
+      {
+        "key": "COST",
+        "value": "24000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "SPROP",
+        "value": "Gain the use of a 1st-level spell-like ability"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 10,
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_equip.lst",
+    "record_key": "Ioun Stone (Silver Spindle)",
+    "sha256": "5e06efcde7612ecd0c1617d104b626fb1b09d470f7284fa323d2bad1149091d4"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Witch Major Hex ~ Nauseating Flesh",
+    "name": "Major Hex - Nauseating Flesh",
+    "class": "Witch Major Hex",
+    "description": "DC %1 |WitchHexDC_NauseatingFlesh The witch's body is suffused with poison. Any creature that bites, engulfs, or swallows the witch must make a Fortitude saving throw or be nauseated for 1d4 rounds. The witch with this discovery does not suffer the effect of the poison of his own nauseating flesh.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Major Hex ~ Nauseating Flesh"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.WitchHex.MajorHex.Extraordinary"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "WitchLVL,12"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_NauseatingFlesh|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_NauseatingFlesh"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch's body is suffused with poison. Any creature that bites, engulfs, or swallows the witch must make a Fortitude saving throw or be nauseated for 1d4 rounds. The witch with this discovery does not suffer the effect of the poison of his own nauseating flesh."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Nauseating Flesh"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_NauseatingFlesh|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_NauseatingFlesh|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Nauseating Flesh)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 150,
+    "record_key": "Witch Major Hex ~ Nauseating Flesh"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

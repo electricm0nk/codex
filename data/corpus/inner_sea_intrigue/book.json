@@ -113,10 +113,28 @@
         "module": "inner_sea_intrigue"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 5
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 15,
         "file": "isi_abilities_class.lst"
+      }
+    ],
+    "companion_screen_label": [
+      {
+        "at": 2,
+        "code": "ISI",
+        "label": "Inner Sea Intrigue"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 2,
+        "code": "ISI"
       }
     ],
     "equipment_catalog_book": [

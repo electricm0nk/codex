@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:42Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Soul Steal",
+    "delivery": "Supernatural",
+    "description": "An akaruzug can attempt to draw additional soul energy into it. DC 26 Fortitude save or gain 1d4 negative levels.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "curse_of_the_crimson_throne_ap12:monster_ability:soul_steal",
+    "name": "Soul Steal",
+    "owners": [
+      "curse_of_the_crimson_throne_ap12:monster:akaruzug"
+    ],
+    "rename": null,
+    "source_page": "p.83",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12/ap12_abilities_race.lst",
+    "sha256": "173ff042bb2561934a3488971be6ba9f247e020f393969d328d8b809544496b8",
+    "line": 8,
+    "record_key": "Soul Steal"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

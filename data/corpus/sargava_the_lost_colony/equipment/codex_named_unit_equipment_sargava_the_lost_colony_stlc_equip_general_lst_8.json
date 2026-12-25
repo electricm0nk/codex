@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_sargava_the_lost_colony_stlc_equip_general_lst_8)",
+    "category": "General",
+    "name": "Codex-Named Unit (equipment_sargava_the_lost_colony_stlc_equip_general_lst_8)",
+    "cost_gp": 40.0,
+    "weight_lbs": 0.5,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_equip_general.lst",
+    "sha256": "5510d46a855d5cbafa72d11a77a666f57511c4c2876d3271771597bdaf207daa",
+    "line": 8,
+    "record_key": "Codex-Named Unit (equipment_sargava_the_lost_colony_stlc_equip_general_lst_8)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "sargava_the_lost_colony:stlc_equip_general.lst:8"
+  }
+}

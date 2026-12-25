@@ -1,0 +1,77 @@
+[
+  {
+    "key": "Urban Hunter ~ Animal Companion",
+    "class": "Hunter",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+      "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+      "line": 83
+    }
+  },
+  {
+    "key": "Urban Hunter ~ Animal Insight",
+    "class": "Hunter",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+      "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+      "line": 83
+    }
+  },
+  {
+    "key": "Urban Hunter ~ Captor",
+    "class": "Hunter",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+      "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+      "line": 83
+    }
+  },
+  {
+    "key": "Urban Hunter ~ Class Skills",
+    "class": "Hunter",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+      "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+      "line": 83
+    }
+  },
+  {
+    "key": "Urban Hunter ~ Frightful Ferocity",
+    "class": "Hunter",
+    "level": 17,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+      "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+      "line": 83
+    }
+  }
+]

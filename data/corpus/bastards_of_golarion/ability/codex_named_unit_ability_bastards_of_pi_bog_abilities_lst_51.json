@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:12Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_bastards_of_pi_bog_abilities_lst_51)",
+    "name": "Codex-Named Unit (ability_bastards_of_pi_bog_abilities_lst_51)",
+    "description": "The flourishing town of Averaka,on the isle of Flintyreach, along the Ironbound Archipelago, is home to the largest half-orc settlement in the Inner Sea.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Background"
+      },
+      {
+        "key": "TYPE",
+        "value": "Region"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities.lst",
+    "sha256": "0070c2dff7a73a0e2325fdad89349f1efc3e69853acda32be1bd41bf525e4081",
+    "line": 51,
+    "record_key": "Codex-Named Unit (ability_bastards_of_pi_bog_abilities_lst_51)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "bastards_of_golarion:bog_abilities.lst:51"
+  }
+}

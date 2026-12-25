@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 3500.0,
+    "description": "Seal a pact in blood on this parchment. Pact breakers suffer -4 penalty to attack rolles, saves, ability checks, and skill checks.",
+    "key": "Pact Parchment",
+    "name": "Pact Parchment",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "3500"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "SPROP",
+        "value": "Seal a pact in blood on this parchment. Pact breakers suffer -4 penalty to attack rolles, saves, ability checks, and skill checks."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_equip_magic_items.lst",
+    "record_key": "Pact Parchment",
+    "sha256": "e1fefa113b52b8258ba7bfcbfbc09a798b67e6e3452f69214817f1658f198492"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

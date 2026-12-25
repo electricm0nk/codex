@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:03Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Ghul ~ Skills",
+    "delivery": "Extraordinary",
+    "description": "A ghul has a +4 racial bonus to Listen, Search, and Spot checks and a +8 racial bonus to Survival checks when following tracks. They have a +8 racial bonus to Climb checks and can always choose to take 10 while climbing, even if rushed or threatened.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "dark_markets:monster_ability:ghul_skills",
+    "name": "Skills",
+    "owners": [
+      "dark_markets:monster:ghul"
+    ],
+    "rename": null,
+    "source_page": "p.63",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_race.lst",
+    "sha256": "4d1cdb46b0d62bb0fbd1800ae2820c13ca23e23cc5393d7adb6737393da3c548",
+    "line": 28,
+    "record_key": "Ghul ~ Skills"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

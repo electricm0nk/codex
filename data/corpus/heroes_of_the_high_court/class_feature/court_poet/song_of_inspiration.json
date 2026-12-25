@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Court Poet ~ Song of Inspiration",
+    "name": "Song of Inspiration",
+    "class": "Skald",
+    "description": "A court poet can use raging song to inspire her allies to greater mental clarity. Once each round while the court poet uses this performance, allies within 60 feet who can hear her can add %1 to a single Wisdom check or Wisdom-based skill check.|SkaldLVL/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Court Poet ~ Song of Inspiration"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Feature.CourtPoetClassFeatures.SpecialQuality.SkaldRagingSong.Bardic Performance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "A court poet can use raging song to inspire her allies to greater mental clarity. Once each round while the court poet uses this performance, allies within 60 feet who can hear her can add %1 to a single Wisdom check or Wisdom-based skill check.|SkaldLVL/2"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Raging Song"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 176,
+    "record_key": "Court Poet ~ Song of Inspiration"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

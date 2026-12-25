@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Suffocation (Instant)",
+    "school": "Necromancy",
+    "level": null,
+    "description": "Touch attack kills subject. Creatures that do not need to breathe are immune to this spell. The target is considered to have taken a dose of pesh for the purpose of addiction and withdrawal effects."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_spells.lst",
+    "sha256": "849c31d33475a4f4ede2bea07d3a3c5c2ad68635eee68abf39c2abd054caa1b1",
+    "line": 13,
+    "record_key": "Suffocation (Instant)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

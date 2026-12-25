@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Deep Marshal ~ Bound by Tradition",
     "name": "Bound by Tradition",
-    "class": "Deep Marshal",
+    "class": "Magus",
     "description": "A deep marshal is limited in how she can use her arcane powers. Her arcane pool has a number of points equal to 1/3 her magus level (minimum 1) + her Intelligence modifier. Furthermore, she cannot use her arcane pool to grant an enhancement bonus or weapon special ability to a weapon she is holding unless it is a battleaxe, heavy pick, warhammer, or weapon with the word dwarven in its name. She can use her spell combat or spellstrike abilities only with such weapons. This alters arcane pool, spell combat, and spellstrike.",
     "raw_tokens": [
       {

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Serpent Herald ~ Serpent Shape",
+    "name": "Serpent Shape",
+    "class": "Skald",
+    "description": "A serpent herald gains the ability to use wild shape to take the form of a reptile or an aquatic animal once|!PRECLASS:1,Skald=11 twice|PRECLASS:1,Skald=11|!PRECLASS:1,Skald=17 three times|PRECLASS:1,Skald=17 per day, as the druid class feature. His effective druid level for this ability is equal to his serpent herald level -1. This doesn't allow him to assume other forms, such as elementals or other kinds of animals. When in animal form, the serpent herald is treated as able to speak normally for the purpose of using raging song, but not for using other abilities that require speech (such as spellcasting). A serpent herald gains the benefits of the Wild Speech (UM) feat while using this ability, treating his druid level as his serpent herald level -1.|PRECLASS:1,Skald=11 A serpent herald gains the supernatural resiliency of a linnorm, gaining the effects of freedom of movement while using this ability.|PRECLASS:1,Skald=17",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serpent Herald ~ Serpent Shape"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Features.SerpentHeraldClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "A serpent herald gains the ability to use wild shape to take the form of a reptile or an aquatic animal"
+      },
+      {
+        "key": "DESC",
+        "value": "once|!PRECLASS:1,Skald=11"
+      },
+      {
+        "key": "DESC",
+        "value": "twice|PRECLASS:1,Skald=11|!PRECLASS:1,Skald=17"
+      },
+      {
+        "key": "DESC",
+        "value": "three times|PRECLASS:1,Skald=17"
+      },
+      {
+        "key": "DESC",
+        "value": "per day, as the druid class feature. His effective druid level for this ability is equal to his serpent herald level -1. This doesn't allow him to assume other forms, such as elementals or other kinds of animals. When in animal form, the serpent herald is treated as able to speak normally for the purpose of using raging song, but not for using other abilities that require speech (such as spellcasting)."
+      },
+      {
+        "key": "DESC",
+        "value": "A serpent herald gains the benefits of the Wild Speech (UM) feat while using this ability, treating his druid level as his serpent herald level -1.|PRECLASS:1,Skald=11"
+      },
+      {
+        "key": "DESC",
+        "value": "A serpent herald gains the supernatural resiliency of a linnorm, gaining the effects of freedom of movement while using this ability.|PRECLASS:1,Skald=17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 240,
+    "record_key": "Serpent Herald ~ Serpent Shape"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

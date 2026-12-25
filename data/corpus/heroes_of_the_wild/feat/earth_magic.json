@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Earth Magic",
+    "category": "General",
+    "name": "Earth Magic",
+    "description": "You can draw raw magical energy from the ground to empower your spells. While in your favored terrain, your effective caster level increases by 1 for the purposes of improving spell effects dependent on caster level. This increase in effective caster level doesn't grant you access to more spells.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Common Favored Terrain",
+      "PRECLASS:1,SPELLCASTER=1",
+      "PRETEXT:Ability to cast 1st-level spells, favored terrain class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_feats.lst",
+    "sha256": "79bbe813d42825c80cefb2f7ad5df444a0a5d89a01b08ad8982d7547e7aa95bd",
+    "line": 16,
+    "record_key": "Earth Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

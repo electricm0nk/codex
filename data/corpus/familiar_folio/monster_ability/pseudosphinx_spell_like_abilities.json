@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:01Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Pseudosphinx ~ Spell-Like Abilities",
+    "delivery": "SpellLike",
+    "description": null,
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "familiar_folio:monster_ability:pseudosphinx_spell_like_abilities",
+    "name": "Spell-Like Abilities",
+    "owners": [
+      "familiar_folio:monster:pseudosphinx"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "PseudosphinxRacialTrait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_race.lst",
+    "sha256": "e206fde0c44e6b16bf24a9d7239a88e592d65fa3b2de3aeb8c29898cafb6dae8",
+    "line": 60,
+    "record_key": "Pseudosphinx ~ Spell-Like Abilities"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ]
+}

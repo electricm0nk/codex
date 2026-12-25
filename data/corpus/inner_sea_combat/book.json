@@ -90,10 +90,28 @@
         "module": "inner_sea_combat"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 3
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 11,
         "file": "isc_abilities_class.lst"
+      }
+    ],
+    "companion_screen_label": [
+      {
+        "at": 0,
+        "code": "ISC",
+        "label": "Inner Sea Combat"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 0,
+        "code": "ISC"
       }
     ],
     "equipment_catalog_book": [

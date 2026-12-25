@@ -1,0 +1,116 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/PEOPLE_OF_THE_RIVER_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "PotR",
+      "key": "Shield of Hags",
+      "name": "Shield of Hags",
+      "category": "ArmsArmor",
+      "cost_gp": 3.0,
+      "weight_lbs": 5.0,
+      "description": "On command 3/day, emits either terrified screams (30 ft. fear effect) or tortured voice calling for help.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotR",
+      "key": "Black Eagle's Blade",
+      "name": "Black Eagle's Blade",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 8.0,
+      "description": "1/day, after slaying a creature, can become +2 bane against same creature type as that just slain. Lasts 8 rounds or until it slays another creature.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotR",
+      "key": "Drowning Medallion",
+      "name": "Drowning Medallion",
+      "category": "MagicItems",
+      "cost_gp": 1000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotR",
+      "key": "Metalseeker Swarm",
+      "name": "Metalseeker Swarm",
+      "category": "MagicItems",
+      "cost_gp": 5500.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotR",
+      "key": "Oath Breaker's Brand",
+      "name": "Oath Breaker's Brand",
+      "category": "MagicItems",
+      "cost_gp": 2500.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotR",
+      "key": "Player's Prize",
+      "name": "Player's Prize",
+      "category": "MagicItems",
+      "cost_gp": 3000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotR",
+      "key": "Codex-Named Unit (equipment_people_of_the_river_potr_equip_magic_items_lst_16)",
+      "name": "Codex-Named Unit (equipment_people_of_the_river_potr_equip_magic_items_lst_16)",
+      "category": "MagicItems",
+      "cost_gp": 6550.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": [
+        "potr_equip_magic_items",
+        16
+      ]
+    },
+    {
+      "book": "PotR",
+      "key": "Riverclub Ring",
+      "name": "Riverclub Ring",
+      "category": "MagicItems",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotR",
+      "key": "Riverseer Plate",
+      "name": "Riverseer Plate",
+      "category": "MagicItems",
+      "cost_gp": 5000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotR",
+      "key": "Steelbone Frame",
+      "name": "Steelbone Frame",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": 35.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

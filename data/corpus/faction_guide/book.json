@@ -5,16 +5,26 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "pcfg_abilities.lst"
+      ],
       "held": 10,
       "pcgen": 10
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "pcfg_equip_arms_armor.lst",
+        "pcfg_equip_general.lst"
+      ],
       "held": 21,
       "pcgen": 21
     },
     "equipment_modifier": {
       "excluded": {},
+      "files": [
+        "pcfg_equipmods.lst"
+      ],
       "held": 10,
       "pcgen": 10
     },
@@ -24,69 +34,34 @@
           "faction_guide:feat:master_performer_kitharodian_academy"
         ]
       },
+      "files": [
+        "pcfg_feats.lst"
+      ],
       "held": 18,
       "pcgen": 19
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faction_guide:spell:arcane_reinforcement",
-          "faction_guide:spell:canopic_conversion",
-          "faction_guide:spell:chastise",
-          "faction_guide:spell:hibernate",
-          "faction_guide:spell:mark_of_blood",
-          "faction_guide:spell:sotto_voce",
-          "faction_guide:spell:summon_elemental_steed",
-          "faction_guide:spell:tomb_legion",
-          "faction_guide:spell:tripvine"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "pcfg_spells.lst"
+      ],
+      "held": 9,
       "pcgen": 9
     },
     "trait": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faction_guide:trait:trait_beast_of_the_society",
-          "faction_guide:trait:trait_bellflower_tiller",
-          "faction_guide:trait:trait_berserker_of_the_society",
-          "faction_guide:trait:trait_blade_of_the_society",
-          "faction_guide:trait:trait_coherent_rage",
-          "faction_guide:trait:trait_convincing_liar",
-          "faction_guide:trait:trait_defender_of_the_society",
-          "faction_guide:trait:trait_defy_madness",
-          "faction_guide:trait:trait_demon_slayer",
-          "faction_guide:trait:trait_exalted_of_the_society",
-          "faction_guide:trait:trait_faithful_feedback",
-          "faction_guide:trait:trait_freed_slave",
-          "faction_guide:trait:trait_greater_adept_of_the_society",
-          "faction_guide:trait:trait_havoc_of_the_society",
-          "faction_guide:trait:trait_honored_fist_of_the_society",
-          "faction_guide:trait:trait_lucid_dreamer",
-          "faction_guide:trait:trait_maestro_of_the_society",
-          "faction_guide:trait:trait_necrotic_aura",
-          "faction_guide:trait:trait_noble_savage",
-          "faction_guide:trait:trait_savant",
-          "faction_guide:trait:trait_second_tongue",
-          "faction_guide:trait:trait_slippery",
-          "faction_guide:trait:trait_st_clydwell_s_ward",
-          "faction_guide:trait:trait_stalwart_of_the_society",
-          "faction_guide:trait:trait_tar_baphon_s_whisper",
-          "faction_guide:trait:trait_tracker_of_the_society",
-          "faction_guide:trait:trait_trifler",
-          "faction_guide:trait:trait_unnatural_presence",
-          "faction_guide:trait:trait_witty_repartee"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "pcfg_abilities.lst"
+      ],
+      "held": 29,
       "pcgen": 29
     }
   },
   "license": {
     "copyright_lines": 13,
     "isogl": true,
-    "records_processed": 59,
-    "records_redacted": 15,
+    "records_processed": 97,
+    "records_redacted": 43,
     "third_party_copyright_lines": [
       4,
       5,
@@ -108,29 +83,6 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/campaign_setting/faction_guide",
-  "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id faction_guide --pcgen-path pathfinder/paizo/campaign_setting/faction_guide (after the join's generators), then check",
-      "what": "feat: 1 unit(s) not made in the lane",
-      "where": "data/corpus/faction_guide/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id faction_guide --pcgen-path pathfinder/paizo/campaign_setting/faction_guide (after the join's generators), then check",
-      "what": "spell: 9 unit(s) not made in the lane",
-      "where": "data/corpus/faction_guide/spell/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id faction_guide --pcgen-path pathfinder/paizo/campaign_setting/faction_guide (after the join's generators), then check",
-      "what": "trait: 29 unit(s) not made in the lane",
-      "where": "data/corpus/faction_guide/trait/"
-    },
-    {
-      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/faction_guide\"/*.pcc",
-      "what": "third-party COPYRIGHT line(s) [4, 5, 6, 7, 8, 9, 10, 11, 12] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
-      "where": "pathfinder/paizo/campaign_setting/faction_guide/*.pcc"
-    }
-  ],
   "registry": {
     "book_dirs": [
       {}
@@ -139,6 +91,12 @@
       {
         "at": 57,
         "date": "2010-06"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 128,
+        "module": "faction_guide"
       }
     ],
     "equipment_catalog_book": [
@@ -199,6 +157,16 @@
         "at": 41
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 83
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 83
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 58,
@@ -216,6 +184,80 @@
         "at": 58,
         "variant": "FactionGuide"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 119,
+        "code": "PCFG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 83,
+        "code": "PCFG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 83,
+        "code": "PCFG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 113,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Faction Guide",
+        "lst_rel": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_spells.lst",
+        "spell_id": "faction_guide",
+        "table_id": "faction_guide/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 83,
+        "spell_id": "faction_guide"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 83,
+        "spell_file": "pcfg_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 83
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 83
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 83,
+        "code": "PCFG"
+      }
     ]
-  }
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id faction_guide --pcgen-path pathfinder/paizo/campaign_setting/faction_guide (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/faction_guide/feat/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/faction_guide\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [4, 5, 6, 7, 8, 9, 10, 11, 12] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/faction_guide/*.pcc"
+    }
+  ]
 }

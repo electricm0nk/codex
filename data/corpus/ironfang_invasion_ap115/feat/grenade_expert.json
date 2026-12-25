@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Grenade Expert",
+    "category": "Combat",
+    "name": "Grenade Expert",
+    "description": "You are skilled at both manufacturing and using alchemical grenades. When you light an alchemical grenade (such as a fuse grenade, pellet grenade, or sting grenade) you select how many rounds later the grenade explodes (minimum 1 round, maximum 3 rounds).In addition, you gain a +4 bonus on Craft (alchemy) checks to craft grenades.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Throw Anything"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap115/ap115_abilities_feat.lst",
+    "sha256": "0c7724b5e7e86e27507ac712993662020eaa20490aab172d395ac2cb4557717e",
+    "line": 9,
+    "record_key": "Grenade Expert"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

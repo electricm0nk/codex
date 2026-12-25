@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_humans_of_pi_hog_spells_lst_8)",
+    "school": "Conjuration",
+    "level": 3,
+    "description": "The Shoanti revere more than the deities of distant planes, but also the animals and natural forces of the rugged lands they call home. Shoanti spellcasters have learned ways to call upon the might of their quahs' totem creatures in times of need. A character must have been raised by the Shoanti and be considered part of a quah to be able to cast this spell. Characters with access to this spell can only summon creatures revered by the quah they are a part of, as noted on the following lists. Except as noted above, this spell functions as summon nature's ally III. Lyrune-Quah (Moon Clan): air elemental (small), 1d3 bats, wolf, 1d3 owls. Shadde-Quah (Axe Clan): 1d3 eagles, earth elemental (small), water elemental (small). Shriikirri-Quah (Hawk Clan): air elemental (small), 1d3+1 hawks (familiars), horse. Shundar-Quah (Spire Clan): air elemental (small), earth elemental (small), 1d3 eagles. Sklar-Quah (Sun Clan): 1d3 fire beetles, fire elemental (small), horse. Skoan-Quah (Skull Clan): 1d3+1 eagles (vultures), 1d3 fire beetles, 1d3 giant centipedes. Tamiir-Quah (Wind Clan): air elemental (small), 1d3 eagles, earth elemental (small)."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/humans_of_golarion/hog_spells.lst",
+    "sha256": "4735d73c977e8a77510d1f11a3b7db3ae3dd20f74bd98ded11dc1a9924125c00",
+    "line": 8,
+    "record_key": "Codex-Named Unit (spell_humans_of_pi_hog_spells_lst_8)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "humans_of_golarion:hog_spells.lst:8"
+  }
+}

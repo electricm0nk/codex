@@ -1,0 +1,250 @@
+{
+  "campaign": "Gnomes of Golarion",
+  "generated_by": "scripts/book_lane.py",
+  "id": "gnomes_of_golarion",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "_pfs/pfs_gnog_abilities_pfs.lst",
+        "gnog_abilities.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "deity": {
+      "excluded": {},
+      "files": [
+        "gnog_deities.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "gnog_equip_arms_armor.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "gnomes_of_golarion:feat:master_of_wonders"
+        ]
+      },
+      "files": [
+        "gnog_abilities_pfs.lst",
+        "gnog_feats.lst"
+      ],
+      "held": 12,
+      "pcgen": 13
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "gnog_spells.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "gnog_abilities.lst",
+        "gnog_abilities_pfs.lst"
+      ],
+      "held": 12,
+      "pcgen": 12
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 41,
+    "records_redacted": 4,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/gnomes_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 113,
+        "date": "2010-03"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 71,
+        "module": "gnomes_of_golarion"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 79,
+        "code": "GNOG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 89
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 89
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 89
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 89,
+        "code": "GNOG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 89
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 85
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 67,
+        "variant": "Gnog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 67
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 67
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 67
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 26
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 26
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 84,
+        "variant": "Gnog"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 84,
+        "variant": "Gnog"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 84,
+        "variant": "Gnog"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 62,
+        "code": "GNOG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 26,
+        "code": "GNOG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 26,
+        "code": "GNOG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 56,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Gnomes of Golarion",
+        "lst_rel": "pathfinder/paizo/player_companion/gnomes_of_golarion/gnog_spells.lst",
+        "spell_id": "gnomes_of_golarion",
+        "table_id": "gnomes_of_golarion/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 26,
+        "spell_id": "gnomes_of_golarion"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 26,
+        "spell_file": "gnog_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 26
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 26
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 26,
+        "code": "GNOG"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id gnomes_of_golarion --pcgen-path pathfinder/paizo/player_companion/gnomes_of_golarion (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/gnomes_of_golarion/feat/"
+    }
+  ]
+}

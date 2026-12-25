@@ -64,9 +64,9 @@
     "line": 43,
     "record_key": "Wayang ~ Scion of Shadows"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard"
   ],
   "license": "OGL",
   "pi_field": null,

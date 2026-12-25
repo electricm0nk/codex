@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Witch Hex ~ Discord",
+    "name": "Discord",
+    "class": "Witch",
+    "description": "DC %1 |WitchHexDC_Discord",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Hex ~ Discord"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.WitchHex.MinorHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchMinorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,1]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_Discord|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_Discord"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch can make an animal or humanoid within 30 feet distrust another creature within line of sight. The target's attitude toward the other creature decreases"
+      },
+      {
+        "key": "DESC",
+        "value": " by one step. |PREVARLT:WitchLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": " by two steps. |PREVARGTEQ:WitchLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": "A successful Will save negates this effect. The effect lasts for %1 rounds. The duration can be extended with the cackle hex. Whether or not the save is successful, a creature cannot be the target of this hex again for 1 day.|INT"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Discord"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_Discord|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_Discord|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Discord)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities_class.lst",
+    "sha256": "846127760d48ac05a4f56b030eabb02cf15ddb6c81d750860ae52df90f052fa8",
+    "line": 58,
+    "record_key": "Witch Hex ~ Discord"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

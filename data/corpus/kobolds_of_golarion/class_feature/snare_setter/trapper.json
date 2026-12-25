@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Snare Setter ~ Trapper",
+    "name": "Trapper",
+    "class": "Rogue",
+    "description": "A snare setter gains Learn Ranger Trap as a bonus feat. In addition to the trap granted by this feat, he learns how to construct the tripwire trap for free. For the purposes of this feat, he's considered a ranger of his snare setter level, and uses his Intelligence in place of Wisdom to determine uses per day and the DC of his ranger traps. Whenever the snare setter could learn a new rogue trick, he may instead learn a new ranger trap.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Snare Setter ~ Trapper"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Rogue Class Features.SpecialQuality.Extraordinary.RogueSneakAttack"
+      },
+      {
+        "key": "DESC",
+        "value": "A snare setter gains Learn Ranger Trap as a bonus feat. In addition to the trap granted by this feat, he learns how to construct the tripwire trap for free. For the purposes of this feat, he's considered a ranger of his snare setter level, and uses his Intelligence in place of Wisdom to determine uses per day and the DC of his ranger traps. Whenever the snare setter could learn a new rogue trick, he may instead learn a new ranger trap."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ranger Trap ~ Snare Trap"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Learn Ranger Trap"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TrapTimes|max(WIS+INT)-WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TrapDC|max(WIS+INT)-WIS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities_class.lst",
+    "sha256": "217eea58a4677673d785f938bd1a98fd3471a1a77095f12abbedd01da8df601b",
+    "line": 96,
+    "record_key": "Snare Setter ~ Trapper"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

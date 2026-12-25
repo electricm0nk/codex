@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Expanded Summon Monster",
+    "category": "General",
+    "name": "Expanded Summon Monster",
+    "description": "You can summon allies beyond the reach of most conjurers. For each spell level 1-9, select two creatures from Table 2 (page 28). You then add these creatures to the summon monster table of the same level, allowing you to summon them with the appropriate summon monster spell. Once made, these choices can't be changed. [Special] You can take this feat multiple times. Each time you do, you can select two more monsters from the table below to add to the summon monster table of the same level.",
+    "prerequisites": [
+      "PRESPELL:1,Summon Monster I,Summon Monster II,Summon Monster III,Summon Monster IV,Summon Monster V,Summon Monster VI,Summon Monster VII,Summon Monster VIII,Summon Monster IX",
+      "PRETEXT:Ability to cast a summon monster spell."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_feats.lst",
+    "sha256": "77b4e48802e1a9ecb930ccc06118b6e7324c2fbcdf23f40e9d86289d452a09f4",
+    "line": 22,
+    "record_key": "Expanded Summon Monster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

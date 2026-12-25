@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Darechaser ~ Adrenaline Rush",
+    "name": "Adrenaline Rush",
+    "class": "Darechaser",
+    "description": "A darechaser can call upon her inner reserves of strength and speed as a free action to overcome otherwise insurmountable obstacles. A darechaser can harness this energy for %1 rounds per day. Temporary increases to Constitution do not allow her to use this ability for additional rounds per day. If she has the rage class feature, she can expend rounds of rage to activate and sustain her adrenaline rush (e.g. for making Constitution checks). While experiencing an adrenaline rush, a darechaser gains a +%2 bonus on Acrobatics, Climb, Constitution, Dexterity, Escape Artist, Ride, Strength, and Swim checks. A darechaser can end her adrenaline rush as a free action and is fatigued afterward for a number of rounds equal to double the number of rounds she used this ability. A darechaser can't begin an adrenaline rush while fatigued or exhausted. If she falls unconscious, she can choose to continue her adrenaline rush.|DarechaserAdrenalineCount|(DarechaserLVL+1)/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Darechaser ~ Adrenaline Rush"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Darechaser Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DarechaserAdrenalineCount|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "DESC",
+        "value": "A darechaser can call upon her inner reserves of strength and speed as a free action to overcome otherwise insurmountable obstacles. A darechaser can harness this energy for %1 rounds per day. Temporary increases to Constitution do not allow her to use this ability for additional rounds per day. If she has the rage class feature, she can expend rounds of rage to activate and sustain her adrenaline rush (e.g. for making Constitution checks). While experiencing an adrenaline rush, a darechaser gains a +%2 bonus on Acrobatics, Climb, Constitution, Dexterity, Escape Artist, Ride, Strength, and Swim checks. A darechaser can end her adrenaline rush as a free action and is fatigued afterward for a number of rounds equal to double the number of rounds she used this ability. A darechaser can't begin an adrenaline rush while fatigued or exhausted. If she falls unconscious, she can choose to continue her adrenaline rush.|DarechaserAdrenalineCount|(DarechaserLVL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarechaserAdrenalineCount|2+DarechaserLVL*2+CON"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|DarechaserAdrenalineCount"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Rounds per days"
+      },
+      {
+        "key": "ASPECT",
+        "value": "MasterAbility|Adrenaline Rush"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 47,
+    "record_key": "Darechaser ~ Adrenaline Rush"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

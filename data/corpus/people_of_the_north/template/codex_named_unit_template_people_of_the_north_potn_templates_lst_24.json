@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:47:56Z",
+  "data": {
+    "key": "Codex-Named Unit (template_people_of_the_north_potn_templates_lst_24)",
+    "name": "Codex-Named Unit (template_people_of_the_north_potn_templates_lst_24)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Hallit,Skald"
+      },
+      {
+        "key": "REGION",
+        "value": "[redacted PI]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_templates.lst",
+    "sha256": "32e8cf03bdccf4178608b37c7d955217a3dcaa08b88c5f7fdc295ee37641dc4f",
+    "line": 24,
+    "record_key": "Codex-Named Unit (template_people_of_the_north_potn_templates_lst_24)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "people_of_the_north:potn_templates.lst:24"
+  }
+}

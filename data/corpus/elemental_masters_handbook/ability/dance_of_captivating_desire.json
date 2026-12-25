@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:39:56Z",
+  "data": {
+    "key": "Masterpiece ~ Dance of Captivating Desire",
+    "name": "Dance of Captivating Desire",
+    "description": "When you begin this performance, select one creature within 30 feet to become overwhelmed by lustful feelings toward you. Each round, the target must attempt a Will save (DC %1). If the target would not normally be attracted to you, it receives a +4 bonus on its saving throws. For each failure, the DCs of your Bluff and Diplomacy checks against that creature are reduced by 2 (to a maximum reduction of 10) and the target takes a -1 penalty on Will saving throws against enchantment effects that you create (to a maximum of -5). These penalties last for 1 minute after the performance ends. [Use] 1 round of bardic performance per round. [Action] 1 standard action.|DanceOfCaptivatingDesireDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Dance of Captivating Desire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DanceOfCaptivatingDesireDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "When you begin this performance, select one creature within 30 feet to become overwhelmed by lustful feelings toward you. Each round, the target must attempt a Will save (DC %1). If the target would not normally be attracted to you, it receives a +4 bonus on its saving throws. For each failure, the DCs of your Bluff and Diplomacy checks against that creature are reduced by 2 (to a maximum reduction of 10) and the target takes a -1 penalty on Will saving throws against enchantment effects that you create (to a maximum of -5). These penalties last for 1 minute after the performance ends. [Use] 1 round of bardic performance per round. [Action] 1 standard action.|DanceOfCaptivatingDesireDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DanceOfCaptivatingDesireDC|10+(MasterpieceLVL/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities.lst",
+    "sha256": "acefe45b15967453df7d7ea8ac683c7e1767ef7470a1dd12b6ca2ba97914684f",
+    "line": 20,
+    "record_key": "Masterpiece ~ Dance of Captivating Desire"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

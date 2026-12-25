@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_18)",
+    "name": "Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_18)",
+    "class": "[redacted PI]",
+    "description": "You can make an attack of opportunity as an immediate action against an opponent who hits you with a melee attack, so long as the attacking creature is within your reach.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fighter codex_named_unit_term_pi_blacklist_pi_screening_rs_55 Swordlord ~ Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_18)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.FighterArmorTraining3"
+      },
+      {
+        "key": "DESC",
+        "value": "You can make an attack of opportunity as an immediate action against an opponent who hits you with a melee attack, so long as the attacking creature is within your reach."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+    "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+    "line": 18,
+    "record_key": "Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_18)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens,class",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "inner_sea_primer:isp_abilities_class.lst:18"
+  }
+}

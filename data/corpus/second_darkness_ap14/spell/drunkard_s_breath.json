@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Drunkard's Breath",
+    "school": "Conjuration",
+    "level": 2,
+    "description": "This spell emanates from your mouth and functions like stinking cloud"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_spells.lst",
+    "sha256": "89d61d493d849ce46710eca1345ef07ed9e051fc00daac5e9afb4d7c30db88fc",
+    "line": 6,
+    "record_key": "Drunkard's Breath"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

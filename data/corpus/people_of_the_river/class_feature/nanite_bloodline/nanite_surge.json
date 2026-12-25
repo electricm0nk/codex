@@ -1,0 +1,109 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Nanite Bloodline ~ Nanite Surge",
+    "name": "Nanite Surge",
+    "class": "Sorcerer",
+    "description": "Once|PREVAREQ:Sorcerer_NaniteNaniteSurge_Times,1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nanite Bloodline ~ Nanite Surge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Nanite Bloodline ~ Power LVL 03.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Nanite"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Nanite_BloodlineProgressionLVL,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Nanite_BloodlinePower3LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_NaniteNaniteSurge_Times|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_NaniteNaniteSurge_Bonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Once|PREVAREQ:Sorcerer_NaniteNaniteSurge_Times,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Twice|PREVAREQ:Sorcerer_NaniteNaniteSurge_Times,2"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 times|Sorcerer_NaniteNaniteSurge_Times|PREVARGTEQ:Sorcerer_NaniteNaniteSurge_Times,3"
+      },
+      {
+        "key": "DESC",
+        "value": "per day as an immediate action, you can cause your nanites to surge, granting you a +%1 bonus on any one d20 roll; this ability must be activated before the roll is made. If you already possess the nanite surge ability from another source (such as from being an android), you can use your nanite surge an additional time per day.|Sorcerer_NaniteNaniteSurge_Bonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_NaniteNaniteSurge_Times|min(floor((Sorcerer_Nanite_BloodlinePower3LVL+3)/6),2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_NaniteNaniteSurge_Times|1|PREABILITY:1,CATEGORY=Special Ability,TYPE=Nanite Surge"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_NaniteNaniteSurge_Bonus|3+Sorcerer_Nanite_BloodlinePower3LVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(+%1, %2/day)|Sorcerer_NaniteNaniteSurge_Bonus|Sorcerer_NaniteNaniteSurge_Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_NaniteNaniteSurge_Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|NaniteBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_abilities_class.lst",
+    "sha256": "987b23e1e6655ba4b7afb13a0ff982be50fb587d7965e02e7da333fef0ea433a",
+    "line": 108,
+    "record_key": "Nanite Bloodline ~ Nanite Surge"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

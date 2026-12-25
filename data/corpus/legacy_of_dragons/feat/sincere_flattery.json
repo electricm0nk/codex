@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Sincere Flattery",
+    "category": "General",
+    "name": "Sincere Flattery",
+    "description": "Wyvarans have little skill in creating original art, but they have proven to be experts in imitating and even improving on it. You gain a +4 circumstance bonus on Craft checks to recreate an object you have seen before. You can spend 1 week studying the object to increase the circumstance bonus to +8. This doesn't include the time spent crafting the item.",
+    "prerequisites": [
+      "PRERACE:1,Wyvaran",
+      "PRETEXT:Wyvaran."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst",
+    "sha256": "fa75872701a7bce55e74407b9bca5440cf8e426e07a22ae35b20a1f86f690a30",
+    "line": 19,
+    "record_key": "Sincere Flattery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

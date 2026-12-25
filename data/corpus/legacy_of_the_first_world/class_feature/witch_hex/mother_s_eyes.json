@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Witch Hex ~ Mother's Eyes",
+    "name": "Mother's Eyes",
+    "class": "Witch",
+    "description": "DC %1 |WitchHexDC_MothersEyes The witch can see through plant matter, as the greensight universal monster ability (Bestiary 4 295), for %1 minutes per day. These minutes do not need to be consecutive, but must be spent in 1-minute increments.|WitchHexAbilityLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Hex ~ Mother's Eyes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.Supernatural.WitchHex.MinorHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchMinorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,1]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_MothersEyes|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_MothersEyes"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch can see through plant matter, as the greensight universal monster ability (Bestiary 4 295), for %1 minutes per day. These minutes do not need to be consecutive, but must be spent in 1-minute increments.|WitchHexAbilityLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_MothersEyes|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_MothersEyes|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Mother's Eyes)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Mother's Eyes"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 310,
+    "record_key": "Witch Hex ~ Mother's Eyes"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

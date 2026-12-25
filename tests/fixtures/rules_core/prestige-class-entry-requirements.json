@@ -38,8 +38,8 @@
     {
       "class_id": "class:arcane_trickster",
       "display_name": "Arcane Trickster",
-      "source_book": "core_rulebook",
-      "source_file": "pathfinder/paizo/roleplaying_game/core_rulebook/cr_classes.lst",
+      "source_book": "undead_slayers_handbook",
+      "source_file": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_classes.lst",
       "pre_tokens": [
         "PREMULT:1,[PREALIGN:NG,TN,NE,CG,CN,CE],[PREVAREQ:BypassClassAlignment_Arcane_Trickster,1]",
         "PRESKILL:3,Disable Device=4,Escape Artist=4,Knowledge (Arcana)=4",
@@ -68,6 +68,19 @@
         "PREABILITY:1,CATEGORY=FEAT,Mounted Combat",
         "PRETOTALAB:4",
         "PRESKILL:2,Handle Animal=5,Ride=5"
+      ]
+    },
+    {
+      "class_id": "class:ashavic_dancer",
+      "display_name": "Ashavic Dancer",
+      "source_book": "paths_of_the_righteous",
+      "source_file": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:1,CATEGORY=FEAT,Ghost Whisperer",
+        "PRESKILL:2,Knowledge (religion)=3,Perform (dance)=6",
+        "PREALIGN:NG,CG",
+        "PREDEITY:1,Ashava",
+        "PRESPELLTYPE:1,ANY=2"
       ]
     },
     {
@@ -150,6 +163,32 @@
       ]
     },
     {
+      "class_id": "class:brewkeeper",
+      "display_name": "Brewkeeper",
+      "source_book": "paths_of_the_righteous",
+      "source_file": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_classes.lst",
+      "pre_tokens": [
+        "PREALIGN:NG,CG",
+        "PREDEITY:1,Cayden Cailean",
+        "PRESKILL:1,Craft (alchemy)=5,Profession (brewer)=5",
+        "PREABILITY:1,CATEGORY=FEAT,Brew Potion",
+        "PRESPELLTYPE:1,ANY=2"
+      ]
+    },
+    {
+      "class_id": "class:brightness_seeker",
+      "display_name": "Brightness Seeker",
+      "source_book": "elves_of_golarion",
+      "source_file": "pathfinder/paizo/player_companion/elves_of_golarion/eog_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:1,CATEGORY=FEAT,Iron Will",
+        "PREMULT:1,[PRESKILL:2,Knowledge (Nature)=4,Knowledge (Religion)=8],[PRESKILL:2,Knowledge (Nature)=8,Knowledge (Religion)=4]",
+        "PREFACT:1,TEMPLATES,IsElf=true",
+        "PRESKILL:2,Perception=4,Survival=4",
+        "PRETEXT:Feat: Iron Will; Race: Elf; Skills: Perception 4 ranks, Survival 4 ranks, Knowledge (nature) 4 ranks and Knowledge (religion) 8 ranks (or vice versa)."
+      ]
+    },
+    {
       "class_id": "class:cerebremancer",
       "display_name": "Cerebremancer",
       "source_book": "ultimate_psionics",
@@ -158,6 +197,42 @@
         "PRESKILL:2,Knowledge (Arcana)=3,Knowledge (Psionics)=3",
         "PRESPELLTYPE:1,Arcane=2",
         "PRESPELLTYPE:1,Psionic=2"
+      ]
+    },
+    {
+      "class_id": "class:chernasardo_warden",
+      "display_name": "Chernasardo Warden",
+      "source_book": "ironfang_invasion_ap116",
+      "source_file": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_classes.lst",
+      "pre_tokens": [
+        "PREALIGN:CG,CN,NG,TN",
+        "PRESKILL:2,Stealth=5,Survival=5",
+        "PRETEXT: You must defeat an evil enemy of a CR 5 levels higher than your character level. This victory must be witnessed by a Chernasardo Ranger.",
+        "PRETOTALAB:5"
+      ]
+    },
+    {
+      "class_id": "class:chevalier",
+      "display_name": "Chevalier",
+      "source_book": "second_darkness_ap14",
+      "source_file": "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_classes.lst",
+      "pre_tokens": [
+        "PREALIGN:LG,NG,CG",
+        "PRESKILL:2,Diplomacy=1,Knowledge (Local)=1",
+        "PRETEXT:A would-be chevalier must have succeeded at a challenge requiring great heroism",
+        "PRETOTALAB:6"
+      ]
+    },
+    {
+      "class_id": "class:crimson_templar",
+      "display_name": "Crimson Templar",
+      "source_book": "paths_of_the_righteous",
+      "source_file": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_classes_isg.lst",
+      "pre_tokens": [
+        "PREALIGN:LG",
+        "PREDEITY:1,Ragathiel",
+        "PRETOTALAB:6",
+        "PREABILITY:3,CATEGORY=FEAT,Exotic Weapon Proficiency (bastard sword),Power Attack,Vital Strike"
       ]
     },
     {
@@ -173,6 +248,33 @@
       ]
     },
     {
+      "class_id": "class:daivrat",
+      "display_name": "Daivrat",
+      "source_book": "qadira_gateway_to_the_east",
+      "source_file": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:1,CATEGORY=FEAT,Spell Focus (Conjuration)",
+        "!PREALIGN:NE,LE,CE",
+        "PRELANG:1,Aquan,Auran,Ignan,Terran",
+        "PRESKILL:3,Knowledge (Arcana)=7,Knowledge (Planes)=7,Spellcraft=5",
+        "PRESPELLTYPE:1,ANY=3",
+        "PRETEXT:Must have had peaceful contact with a true genie (djinni, efreeti, marid, or shaitan)."
+      ]
+    },
+    {
+      "class_id": "class:darechaser",
+      "display_name": "Darechaser",
+      "source_book": "paths_of_the_righteous",
+      "source_file": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_classes.lst",
+      "pre_tokens": [
+        "PRETOTALAB:5",
+        "PREALIGN:LG,NG,CG",
+        "PREDEITY:1,Kurgess",
+        "PREABILITY:1,CATEGORY=FEAT,Athletic",
+        "PRESKILL:3,Acrobatics=5,Climb=5,Swim=5"
+      ]
+    },
+    {
       "class_id": "class:dark_tempest",
       "display_name": "Dark Tempest",
       "source_book": "ultimate_psionics",
@@ -182,6 +284,18 @@
         "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Mind Blade Knight],[PREVARGTEQ:MndBladeEnhancement,2]",
         "PRESKILL:1,Knowledge (Psionics)=6",
         "PRESPELLTYPE:1,Psionic=1"
+      ]
+    },
+    {
+      "class_id": "class:dawnflower_anchorite",
+      "display_name": "Dawnflower Anchorite",
+      "source_book": "paths_of_the_righteous",
+      "source_file": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_classes_iswg.lst",
+      "pre_tokens": [
+        "PREALIGN:NG",
+        "PREDEITY:1,Sarenrae",
+        "PRESKILL:1,Knowledge (nature)=5,Knowledge (religion)=5",
+        "PRESPELLTYPE:1,ANY=2"
       ]
     },
     {
@@ -207,6 +321,31 @@
         "PRELANG:1,Abyssal",
         "PRESKILL:3,Knowledge (Planes)=7,Intimidate=7,Spellcraft=7",
         "PRETEXT:Must have been physically traumatized by a demon"
+      ]
+    },
+    {
+      "class_id": "class:demonic_initiate",
+      "display_name": "Demonic Initiate",
+      "source_book": "second_darkness_ap15",
+      "source_file": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:1,CATEGORY=FEAT,Iron Will",
+        "PREALIGN:CE",
+        "PRESKILL:2,Knowledge (Planes)=5,Spellcraft=1",
+        "PRETEXT:Foresworn to a demonic patron"
+      ]
+    },
+    {
+      "class_id": "class:devoted_muse",
+      "display_name": "Devoted Muse",
+      "source_book": "paths_of_the_righteous",
+      "source_file": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_classes.lst",
+      "pre_tokens": [
+        "PRETOTALAB:5",
+        "PREALIGN:LG,NG,CG",
+        "PREDEITY:1,Shelyn",
+        "PRESKILL:3,Bluff=3,Knowledge (history)=3,Perform (dance)=5",
+        "PREABILITY:3,CATEGORY=FEAT,Combat Expertise,Improved Feint,Weapon\u00a0Finesse"
       ]
     },
     {
@@ -335,6 +474,18 @@
       ]
     },
     {
+      "class_id": "class:genie_binder",
+      "display_name": "Genie Binder",
+      "source_book": "elemental_masters_handbook",
+      "source_file": "pathfinder/paizo/player_companion/elemental_masters_handbook/support/emh_classes_pu.lst",
+      "pre_tokens": [
+        "PREABILITY:2,CATEGORY=FEAT,Persuasive,Spell Focus (conjuration)",
+        "PREALIGN:LE,NE,CE,LN,TN,CN",
+        "PRESKILL:3,Diplomacy=4,Knowledge (nobility)=4,Knowledge (planes)=11",
+        "PRESPELL:1,Planar Ally,Planar Binding,Summon Monster VI"
+      ]
+    },
+    {
       "class_id": "class:golden_legionnaire",
       "display_name": "Golden Legionnaire",
       "source_book": "adventurers_guide",
@@ -398,6 +549,32 @@
       ]
     },
     {
+      "class_id": "class:heritor_knight",
+      "display_name": "Heritor Knight",
+      "source_book": "paths_of_the_righteous",
+      "source_file": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_classes.lst",
+      "pre_tokens": [
+        "PRETOTALAB:5",
+        "PREALIGN:LG,NG,LN",
+        "PREDEITY:1,Iomedae",
+        "PRESKILL:1,Knowledge (religion)=5",
+        "PREABILITY:3,CATEGORY=FEAT,Iron Will,Skill Focus (Knowledge (religion)),Weapon Focus (longsword)"
+      ]
+    },
+    {
+      "class_id": "class:hinterlander",
+      "display_name": "Hinterlander",
+      "source_book": "paths_of_the_righteous",
+      "source_file": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_classes.lst",
+      "pre_tokens": [
+        "PREALIGN:LG,NG",
+        "PREDEITY:1,Erastil",
+        "PRESKILL:2,Knowledge (nature)=5,Survival=5",
+        "PREABILITY:2,CATEGORY=FEAT,Endurance,Weapon Focus (longbow)",
+        "PRESPELLTYPE:1,ANY=1"
+      ]
+    },
+    {
       "class_id": "class:holy_vindicator",
       "display_name": "Holy Vindicator",
       "source_book": "advanced_players_guide",
@@ -421,6 +598,16 @@
       ]
     },
     {
+      "class_id": "class:inner_sea_pirate",
+      "display_name": "Inner Sea Pirate",
+      "source_book": "pirates_of_the_inner_sea",
+      "source_file": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_classes.lst",
+      "pre_tokens": [
+        "!PREALIGN:LG,LN,LE",
+        "PRESKILL:3,Appraise=5,Profession (Sailor)=5,Swim=5"
+      ]
+    },
+    {
       "class_id": "class:lantern_bearer",
       "display_name": "Lantern Bearer",
       "source_book": "adventurers_guide",
@@ -432,17 +619,43 @@
       ]
     },
     {
+      "class_id": "class:liberator",
+      "display_name": "Liberator",
+      "source_book": "second_darkness_players_guide",
+      "source_file": "35e/paizo/adventure_path/second_darkness/second_darkness_players_guide/sdpg_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:3,CATEGORY=FEAT,Improved Sunder,Power Attack,Stealthy",
+        "PREALIGN:NG,CG,TN,CN,NE,CE",
+        "PRESKILL:2,Escape Artist=6,Open Lock=6",
+        "PRETOTALAB:5"
+      ]
+    },
+    {
       "class_id": "class:lion_blade",
       "display_name": "Lion Blade",
-      "source_book": "inner_sea_intrigue",
-      "source_file": "pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_classes.lst",
+      "source_book": "taldor_echoes_of_glory",
+      "source_file": "35e/paizo/player_companion/taldor_echoes_of_glory/teog_classes.lst",
       "pre_tokens": [
-        "PREABILITY:3,CATEGORY=FEAT,Deceitful,Improved Initiative,Skill Focus (TYPE=Perform)",
-        "PREABILITY:1,CATEGORY=Special Ability,Bardic Performance ~ Inspire Competence,Deadly Courtesan ~ Bardic Performance",
-        "PRESKILL:3,Bluff=3,Disguise=5,Stealth=5",
-        "PRESKILL:1,Perform (sing)=3,Perform (act)=3",
-        "PRETEXT:Servant of Taldor or the Sovereign Court affiliation",
+        "PREABILITY:3,CATEGORY=FEAT,Deceitful,Improved Initiative,Skill Focus (Perform)",
+        "PREABILITY:1,CATEGORY=Special Ability,Bardic Music ~ Inspire Competence",
+        "PREALIGN:TN,LN,CN,NG,NE",
+        "PRESKILL:5,Bluff=6,Disguise=8,Gather Information=6,Hide=8,Move Silently=6",
+        "PRESKILL:1,Perform (Singing)=6,Perform (Acting)=6",
+        "PRETEXT:Alignment: Any neutral; Feats: Deceitful, Improved Initiative, Skill Focus (Perform); Skills: Bluff 6 ranks, Disguise 8 ranks, Gather Information 6 ranks, Hide 8 ranks, Move Silently 6 ranks, either Perform (singing) or Perform (acting) 6 ranks; Special: Inspire competence, Taldor affinity, sneak attack +2d6",
+        "PRETEXT:PREREGION:Taldor",
         "PREVARGTEQ:SneakAttackDice,2"
+      ]
+    },
+    {
+      "class_id": "class:living_monolith",
+      "display_name": "Living Monolith",
+      "source_book": "people_of_the_sands",
+      "source_file": "pathfinder/paizo/player_companion/people_of_the_sands/psand_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:2,CATEGORY=FEAT,Endurance,Iron Will",
+        "PRELANG:2,Ancient Osiriani,Sphinx",
+        "PRESKILL:3,Knowledge (engineering)=4,Knowledge (history)=4,Knowledge (religion)=2",
+        "PRETOTALAB:5"
       ]
     },
     {
@@ -596,6 +809,29 @@
       ]
     },
     {
+      "class_id": "class:opportunist",
+      "display_name": "Opportunist",
+      "source_book": "halflings_of_golarion",
+      "source_file": "pathfinder/paizo/player_companion/halflings_of_golarion/haog_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:1,CATEGORY=FEAT,Defensive Combat Training",
+        "PREFACT:1,TEMPLATES,IsHalfling=true",
+        "PRESKILL:2,Stealth=5,Perception=5"
+      ]
+    },
+    {
+      "class_id": "class:pain_taster",
+      "display_name": "Pain Taster",
+      "source_book": "second_darkness_ap15",
+      "source_file": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:3,CATEGORY=FEAT,Diehard,Endurance,Great Fortitude",
+        "PREALIGN:LN,TN,CN,LE,NE,CE",
+        "PRESKILL:1,Intimidate=5",
+        "PRETEXT:Must survive a special ritual designed to inure him to pain."
+      ]
+    },
+    {
       "class_id": "class:pathfinder_chronicler",
       "display_name": "Pathfinder Chronicler",
       "source_book": "core_rulebook",
@@ -612,6 +848,16 @@
       "pre_tokens": [
         "PRESKILL:4,Acrobatics=5,Disable Device=4,Knowledge (History)=4,Perception=5",
         "PRETEXT:Must have recovered an object of historical significance from an ancient ruin or similar location"
+      ]
+    },
+    {
+      "class_id": "class:pathfinder_field_agent",
+      "display_name": "Pathfinder Field Agent",
+      "source_book": "pathfinder_society_primer",
+      "source_file": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:1,CATEGORY=FEAT,Skill Focus",
+        "PRESKILL:3,TYPE.Knowledge=5,Linguistics=1,Perception=1"
       ]
     },
     {
@@ -735,6 +981,44 @@
       ]
     },
     {
+      "class_id": "class:rose_warden",
+      "display_name": "Rose Warden",
+      "source_book": "paths_of_the_righteous",
+      "source_file": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:1,CATEGORY=FEAT,Iron Will",
+        "PRESKILL:2,Disguise=5,Stealth=5",
+        "PREALIGN:CG",
+        "PREDEITY:1,Milani"
+      ]
+    },
+    {
+      "class_id": "class:runeguard",
+      "display_name": "Runeguard",
+      "source_book": "paths_of_the_righteous",
+      "source_file": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_classes_ism.lst",
+      "pre_tokens": [
+        "PREALIGN:LG,NG,LN",
+        "PREDEITY:1,Soralyon",
+        "PRESKILL:2,Linguistics=5,Spellcraft=5",
+        "PREABILITY:1,CATEGORY=FEAT,Scribe Scroll",
+        "PRELANG:1,Thassilonian",
+        "PRESPELLTYPE:1,ANY=3"
+      ]
+    },
+    {
+      "class_id": "class:sacred_sentinel",
+      "display_name": "Sacred Sentinel",
+      "source_book": "paths_of_the_righteous",
+      "source_file": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_classes.lst",
+      "pre_tokens": [
+        "PRETOTALAB:6",
+        "PREALIGN:LG",
+        "PREDEITY:1,Torag",
+        "PREABILITY:6,CATEGORY=FEAT,Endurance,Toughness,Armor Proficiency (Light),Armor Proficiency (Medium),Armor Proficiency (Heavy),Shield Proficiency"
+      ]
+    },
+    {
       "class_id": "class:sanguine_angel",
       "display_name": "Sanguine Angel",
       "source_book": "adventurers_guide",
@@ -746,6 +1030,19 @@
         "PREABILITY:3,CATEGORY=FEAT,Improved Shield Bash,Iron Will,Weapon Focus (longsword)",
         "PREGENDER:Female",
         "PRELANG:1,Infernal"
+      ]
+    },
+    {
+      "class_id": "class:scar_seeker",
+      "display_name": "Scar Seeker",
+      "source_book": "paths_of_the_righteous",
+      "source_file": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_classes.lst",
+      "pre_tokens": [
+        "PRETOTALAB:5",
+        "PREALIGN:LG,NG",
+        "PREDEITY:1,Vildeis",
+        "PREABILITY:1,CATEGORY=FEAT,Toughness",
+        "PRESKILL:3,Heal=3,Intimidate=3,Knowledge (religion)=3"
       ]
     },
     {
@@ -794,6 +1091,31 @@
       ]
     },
     {
+      "class_id": "class:soul_warden",
+      "display_name": "Soul Warden",
+      "source_book": "undead_slayers_handbook",
+      "source_file": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_classes.lst",
+      "pre_tokens": [
+        "PREMULT:1,[PREALIGN:LG,NG,CG,LN,TN,CN],[PREVAREQ:BypassClassAlignment_Soul_Warden,1]",
+        "PRESKILL:1,Knowledge (Religion)=5",
+        "PRESPELL:1,Command Undead,Consecrate"
+      ]
+    },
+    {
+      "class_id": "class:sphere_singer",
+      "display_name": "Sphere Singer",
+      "source_book": "paths_of_the_righteous",
+      "source_file": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_classes_oa_ui.lst",
+      "pre_tokens": [
+        "PREALIGN:NG,CG,CN",
+        "PREDEITY:1,Desna",
+        "PRESKILL:2,Knowledge (geography)=3,Perform (sing)=6",
+        "PREVAREQ:HasWeaponFinesseFeat,1",
+        "PRESPELLTYPE:1,ANY=2",
+        "PREWEAPONPROF:1,Starknife"
+      ]
+    },
+    {
       "class_id": "class:stalwart_defender",
       "display_name": "Stalwart Defender",
       "source_book": "advanced_players_guide",
@@ -804,14 +1126,27 @@
       ]
     },
     {
+      "class_id": "class:stargazer",
+      "display_name": "Stargazer",
+      "source_book": "paths_of_the_righteous",
+      "source_file": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_classes_ui.lst",
+      "pre_tokens": [
+        "PREALIGN:NG,CG,CN",
+        "PREDEITY:1,Pulura",
+        "PRESKILL:3,Knowledge (geography)=5,Knowledge (planes)=5,Survival=3",
+        "PRESPELLTYPE:1,ANY=3"
+      ]
+    },
+    {
       "class_id": "class:steel_falcon",
       "display_name": "Steel Falcon",
-      "source_book": "adventurers_guide",
-      "source_file": "pathfinder/paizo/roleplaying_game/adventurers_guide/ag_classes.lst",
+      "source_book": "andoran_spirit_of_liberty",
+      "source_file": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_classes.lst",
       "pre_tokens": [
-        "PREALIGN:LG,NG,CG,LN,TN,CN",
         "PREABILITY:1,CATEGORY=FEAT,Iron Will",
-        "PRESKILL:4,Diplomacy=5,Knowledge (history)=2,Knowledge (local)=2,Sense Motive=5"
+        "PREALIGN:LG,NG,CG",
+        "PRESKILL:4,Diplomacy=5,Knowledge (History)=2,Knowledge (Local)=2,Sense Motive=5",
+        "PRETOTALAB:2"
       ]
     },
     {
@@ -888,6 +1223,17 @@
       ]
     },
     {
+      "class_id": "class:thuvian_alchemist",
+      "display_name": "Thuvian Alchemist",
+      "source_book": "people_of_the_sands",
+      "source_file": "pathfinder/paizo/player_companion/people_of_the_sands/psand_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:1,CATEGORY=FEAT,Brew Potion",
+        "PRESKILL:4,Craft (alchemy)=5,Knowledge (nature)=5,Profession (herbalist)=5,Spellcraft=5",
+        "PRESPELLTYPE:1,Arcane=2"
+      ]
+    },
+    {
       "class_id": "class:twilight_talon",
       "display_name": "Twilight Talon",
       "source_book": "adventurers_guide",
@@ -934,6 +1280,16 @@
         "!PREDEITY:1,Norgorber",
         "PRESKILL:1,Knowledge (local)=5",
         "PRESKILL:3,Acrobatics=5,Bluff=5,Climb=5,Disable Device=5,Knowledge (history)=5,Knowledge (nobility)=5,Sense Motive=5,Sleight of Hand=5,Stealth=5,Use Magic Device=5"
+      ]
+    },
+    {
+      "class_id": "class:winter_witch",
+      "display_name": "Winter Witch",
+      "source_book": "reign_of_winter_players_guide",
+      "source_file": "pathfinder/paizo/adventure_path/reign_of_winter/players_guide/rowpg_classes.lst",
+      "pre_tokens": [
+        "PRESKILL:2,Knowledge (Arcana)=5,Spellcraft=5",
+        "PRETEXT:Skills: Knowledge (arcana) 5 ranks, Spellcraft 5 ranks. Spells: Able to cast at least three different spells with the cold descriptor, one of which must be of 3rd level or higher. Special: Must have a patron and the ice magic class feature (Inner Sea Magic 43)."
       ]
     }
   ]

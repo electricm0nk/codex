@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Arrowsong Minstrel ~ Weapon Proficiency",
     "name": "Weapon Proficiency",
-    "class": "Arrowsong Minstrel",
+    "class": "Bard",
     "description": "An Arrowsong minstrel is proficient with longbows, but not the longsword, rapier, or whip. This alters the bard's weapon proficiencies.",
     "raw_tokens": [
       {

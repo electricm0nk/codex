@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Horticulturist ~ Seed Extract",
+    "name": "Seed Extract",
+    "class": "Alchemist",
+    "description": "The horticulturist gains the ability to summon amazing animate plants using alchemically treated seeds. The horticulturist adds summon monster I-VI as 1st- through 6th-level extracts, respectively, to his class extract list. For example, he automatically adds summon monster I to his formula book at 1st level, and adds the higher-level spells to his formula book each time he gains the ability to use extracts of those levels. The horticulturist can't choose the mutagen discovery.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Horticulturist ~ Seed Extract"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Alchemist Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The horticulturist gains the ability to summon amazing animate plants using alchemically treated seeds. The horticulturist adds summon monster I-VI as 1st- through 6th-level extracts, respectively, to his class extract list. For example, he automatically adds summon monster I to his formula book at 1st level, and adds the higher-level spells to his formula book each time he gains the ability to use extracts of those levels. The horticulturist can't choose the mutagen discovery."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Alchemist Discovery|-2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Extract ~ Summon Plant Monster I|PRECLASS:1,Alchemist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Extract ~ Summon Plant Monster II|PRECLASS:1,Alchemist=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Extract ~ Summon Plant Monster III|PRECLASS:1,Alchemist=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Extract ~ Summon Plant Monster IV|PRECLASS:1,Alchemist=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Extract ~ Summon Plant Monster V|PRECLASS:1,Alchemist=13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Extract ~ Summon Plant Monster VI|PRECLASS:1,Alchemist=16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 14,
+    "record_key": "Horticulturist ~ Seed Extract"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

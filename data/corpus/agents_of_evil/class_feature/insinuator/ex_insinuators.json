@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T12:40:01Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Insinuator ~ Ex-Insinuators",
     "name": "Ex-Insinuators",
-    "class": "Insinuator",
+    "class": "Antipaladin",
     "description": "An insinuator who willfully commits selfless acts or engages in violence that doesn’t further his own ends loses all class features (including his outsider servant, but not bonus feats or weapon, armor, and shield proficiencies). He can’t progress any further in levels as an insinuator. He regains his abilities and advancement potential if he atones for his faltering ambition (see the atonement spell). If he violates the code of conduct of his invoked outsider patron, he must similarly seek atonement from outsiders of that alignment again.",
     "raw_tokens": [
       {

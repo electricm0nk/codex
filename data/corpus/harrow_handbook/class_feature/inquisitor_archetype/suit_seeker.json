@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Inquisitor Archetype ~ Suit Seeker",
+    "name": "Suit Seeker",
+    "class": "Inquisitor Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisitor Archetype ~ Suit Seeker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.InquisitorArchetype"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "NG,LN,TN,CN,NE"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Inquisitor Archetype ~ Suit Seeker],[!PREFACT:1,ABILITIES,Inquisitor_Archetype_ClassSkills=True,Inquisitor_Archetype_Domains=True,Inquisitor_Archetype_Judgment=True,Inquisitor_Archetype_SecondJudgment=True,Inquisitor_Archetype_ThirdJudgment=True,Inquisitor_Archetype_JudgmentSmiting=True,Inquisitor_Archetype_JudgmentResiliency=True,Inquisitor_Archetype_DetectAlignment=True,Inquisitor_Archetype_TrueJudgment=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Suit Seeker ~ Class Skills|PRECLASS:1,Inquisitor=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Suit Seeker ~ Domain|PRECLASS:1,Inquisitor=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Suit Seeker ~ Improvised Array|PRECLASS:1,Inquisitor=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Suit Seeker ~ Eye of the Harrow|PRECLASS:1,Inquisitor=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Suit Seeker ~ Unravel Array|PRECLASS:1,Inquisitor=20"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_Archetype_Domains|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_Archetype_Judgment|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_Archetype_SecondJudgment|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_Archetype_ThirdJudgment|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_Archetype_JudgmentSmiting|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_Archetype_JudgmentResiliency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_Archetype_DetectAlignment|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_Archetype_TrueJudgment|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_CF_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_CF_JudgmentJustice|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_CF_JudgmentResistance|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_CF_JudgmentPurity|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_CF_DetectAlignment|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_CF_TrueJudgment|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 87,
+    "record_key": "Inquisitor Archetype ~ Suit Seeker"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

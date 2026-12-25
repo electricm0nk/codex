@@ -359,7 +359,12 @@ pub(crate) fn repeats_the_line(rule: &SheetRule, earlier: &SheetRule) -> bool {
     let (book, kind, slug) = split_rule_id(&rule.id);
     let (earlier_book, earlier_kind, earlier_slug) = split_rule_id(&earlier.id);
     // A record every character holds is one PCGen object (`Default`) that each book `.MOD`s: the book does not name it.
-    let same_record = (kind, slug) == (earlier_kind, earlier_slug) && (book == earlier_book || (rule.always_held && earlier.always_held));
+    // Its `.MOD` in a class abilities file is filed as a class feature by the file's name: still that object.
+    let same_record = if rule.always_held && earlier.always_held {
+        slug == earlier_slug
+    } else {
+        (book, kind, slug) == (earlier_book, earlier_kind, earlier_slug)
+    };
     same_record
         && rule.target == earlier.target
         && rule.value == earlier.value
@@ -896,6 +901,11 @@ mod tests {
         let river = package().rule("guide_to_the_river_kingdoms:ability:default").unwrap();
         assert!(repeats_the_line(river, world));
         assert!(repeats_the_line(world, river));
+        // The same `Default.MOD` in a class abilities file (`isp_abilities_class.lst:33`) is filed as a
+        // class feature by its file's name; it is still the one object, and its line counts once.
+        let primer = package().rule("inner_sea_primer:class_feature:default").unwrap();
+        assert!(repeats_the_line(primer, world));
+        assert!(repeats_the_line(world, primer));
     }
 
     #[test]

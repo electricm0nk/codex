@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 4000.0,
+    "description": "Up to three times per day when attempting a Knowledge check, apply bonus from another single Knowledge skill wearer is trained in.",
+    "key": "Lore Needle",
+    "name": "Lore Needle",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Head"
+      },
+      {
+        "key": "COST",
+        "value": "4000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "SPROP",
+        "value": "Up to three times per day when attempting a Knowledge check, apply bonus from another single Knowledge skill wearer is trained in."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 11,
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_equip_magic_items.lst",
+    "record_key": "Lore Needle",
+    "sha256": "a5d29180a7257e22827280df02fee1ef12c217a78e11163be8cc0408b4560408"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

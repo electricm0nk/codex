@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-22T23:41:03Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Scroll Scoundrel ~ Fast Talker",
     "name": "Fast Talker",
-    "class": "Scroll Scoundrel",
+    "class": "Rogue",
     "description": "At 2nd level, a scroll scoundrel's penalty on Bluff checks that are unlikely, farfetched, or impossible to achieve is reduced by 5. When he makes a Diplomacy check to adjust a creature's starting attitude, he gains a +3 competence bonus on the skill check. This ability replaces the rogue's 2nd-level rogue talent.",
     "raw_tokens": [
       {

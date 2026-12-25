@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Deep Marshal ~ Weapon and Armor Proficiency",
     "name": "Weapon and Armor Proficiency",
-    "class": "Deep Marshal",
+    "class": "Magus",
     "description": "A deep marshal is proficient with light armor, medium armor, and shields (except tower shields). A deep marshal can cast magus spells while wearing light armor or medium armor without incurring the normal spell failure chance.|PREVARGTEQ:MagusArmorProficiencyLVL,1",
     "raw_tokens": [
       {

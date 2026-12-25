@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:05:10Z",
+  "data": {
+    "ability_keys": [],
+    "corpus_key": "Familiar (Cat Sith)",
+    "external_ability_refs": [],
+    "key": "familiar_folio:companion:familiar_cat_sith",
+    "monster_class": "Magical Beast:1",
+    "name": "Familiar (Cat Sith)",
+    "natural_armor": null,
+    "natural_attacks": [
+      {
+        "damage_dice": "1d2",
+        "name": "Claw"
+      },
+      {
+        "damage_dice": null,
+        "name": "Bite"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Magical Beast",
+    "reach_feet": 0,
+    "record_type": "creature",
+    "size": "T",
+    "source_page": "p.28",
+    "speeds": [
+      {
+        "feet": 30,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": -2
+      },
+      {
+        "ability": "DEX",
+        "amount": 6
+      },
+      {
+        "ability": "CON",
+        "amount": 2
+      },
+      {
+        "ability": "WIS",
+        "amount": 2
+      },
+      {
+        "ability": "CHA",
+        "amount": 4
+      }
+    ],
+    "type_segments": [
+      "Companion",
+      "Familiar",
+      "Magical Beast"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_races_companion.lst",
+    "sha256": "ba1879256e2088799efc8260d0eac96273f302a6e57aa13a86b716f5eb170c2e",
+    "line": 17,
+    "record_key": "Familiar (Cat Sith)"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

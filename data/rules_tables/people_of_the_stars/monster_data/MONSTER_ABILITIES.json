@@ -1,0 +1,49 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "people_of_the_stars/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "people_of_the_stars",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Dark Tapestry Subdomain ~ It Came From Beyond",
+      "name": "It Came From Beyond",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "DomainPower"
+      ],
+      "description": "Once per day when you cast a summoning spell, any one creature you summon is more powerful than normal. The creature gains the advanced creature simple template. If you summon more than one creature with a spell, only one of the summoned creatures gains the advanced creature simple template. A summoned creature that gains the advanced creature simple template in this manner looks unusually deformed or hideous. This ability only works on spells you cast as a cleric-it does not work on spellcasting ability gained from any other spellcasting classes you might have. This ability replaces the Guarded Mind ability of the Void domain.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "pots_abilities_race",
+      "source_line": 150,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Stars Subdomain ~ The Stars Are Right",
+      "name": "The Stars Are Right",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "DomainPower"
+      ],
+      "description": "If you prepare your cleric spells while the stars are visible to you, you may spontaneously cast any of your Stars subdomain domain spells by swapping out a spell of an equal spell level. Any Stars subdomain spells that you cast while the stars are visible to you heal you of damage equal to the spell's level as you cast the spell. This ability replaces the part the veil ability of the Void domain.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "pots_abilities_race",
+      "source_line": 151,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

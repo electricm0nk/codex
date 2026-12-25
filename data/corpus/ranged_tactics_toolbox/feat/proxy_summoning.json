@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Proxy Summoning",
+    "category": "General",
+    "name": "Proxy Summoning",
+    "description": "Creatures you summon can act as proxies to deliver your spells to foes. Whenever you cast a touch spell while adjacent to a creature you summoned (including an eidolon), you can have the summoned creature carry the spell's charge. Once the spell is cast, you and any creature you summon gain the share spells ability (CRB p.52).",
+    "prerequisites": [
+      "PRETEXT:Ability to cast conjuration (summoning) spells or a conjuration (summoning) spell-like ability, caster level 5th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_feats.lst",
+    "sha256": "1a928e2bb49f1720fb7a60c5615dde5f2e822d82959ab1d882026e0b6f6b9b6d",
+    "line": 24,
+    "record_key": "Proxy Summoning"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

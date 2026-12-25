@@ -1,0 +1,71 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:42:50Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_heroes_of_the_high_court_hothc_abilities_lst_10)",
+    "name": "Codex-Named Unit (ability_heroes_of_the_high_court_hothc_abilities_lst_10)",
+    "description": "Choose either Sleight of Hand or Stealth. While you are in a small city or larger settlement, you can take 10 with the chosen skill, even while rushed or threatened.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "5"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose either Sleight of Hand or Stealth. While you are in a small city or larger settlement, you can take 10 with the chosen skill, even while rushed or threatened."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|SKILL|Sleight of Hand|Stealth"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|%LIST"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities.lst",
+    "sha256": "7d20364214bddca02f5ff2892d2db0520274339365b15fd465429aa205afb43b",
+    "line": 10,
+    "record_key": "Codex-Named Unit (ability_heroes_of_the_high_court_hothc_abilities_lst_10)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "heroes_of_the_high_court:hothc_abilities.lst:10"
+  }
+}

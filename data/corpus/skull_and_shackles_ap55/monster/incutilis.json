@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:57Z",
+  "data": {
+    "ability_keys": [
+      "skull_and_shackles_ap55:monster_ability:incutilis_puppetmaster"
+    ],
+    "challenge_rating": "2",
+    "corpus_key": "Incutilis",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "skull_and_shackles_ap55:monster:incutilis",
+    "monster_class": "Aberration:4",
+    "name": "Incutilis",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d4",
+        "name": "Tentacle"
+      }
+    ],
+    "race_subtype": "Aquatic",
+    "race_type": "Aberration",
+    "size": "T",
+    "source_page": "p.84",
+    "speeds": [
+      {
+        "feet": 5,
+        "mode": "Walk"
+      },
+      {
+        "feet": 5,
+        "mode": "Climb"
+      },
+      {
+        "feet": 60,
+        "mode": "Swim"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 5
+      },
+      {
+        "ability": "DEX",
+        "amount": 5
+      },
+      {
+        "ability": "INT",
+        "amount": 2
+      },
+      {
+        "ability": "WIS",
+        "amount": 3
+      },
+      {
+        "ability": "CHA",
+        "amount": -2
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/ap55_races.lst",
+    "sha256": "b97b2094a82c21c290a7e0197807eeec95800908d233db2253212244841570ee",
+    "line": 16,
+    "record_key": "Incutilis"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

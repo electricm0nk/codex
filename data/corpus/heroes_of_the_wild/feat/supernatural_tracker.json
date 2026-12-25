@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Supernatural Tracker",
+    "category": "General",
+    "name": "Supernatural Tracker",
+    "description": "Combining magical detection with your tracking skills allows you to sense and track a creature's lingering presence. You can cast a detect spell that specifies a creature type, such as detect animals and plants or detect undead, to augment your ability to track such creatures instead of the spell's normal benefit; you can see a soft glow that highlights tracks of passage left by creatures of that type. For a duration of 1 hour per level of the spell, you gain a bonus equal to 5 + the spell's level on Survival checks to track creatures of the specified type. For this duration, you can track such creatures as if you are trained in the Survival skill, even if you are not.",
+    "prerequisites": [
+      "PRECLASS:1,SPELLCASTER=1",
+      "PRESKILL:1,Survival=1",
+      "PRETEXT:Survival 1 rank, ability to cast a detect spell."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_feats.lst",
+    "sha256": "79bbe813d42825c80cefb2f7ad5df444a0a5d89a01b08ad8982d7547e7aa95bd",
+    "line": 29,
+    "record_key": "Supernatural Tracker"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

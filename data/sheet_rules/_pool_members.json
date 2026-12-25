@@ -663,8 +663,7 @@
   "codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_6_bonus_feat": {
     "member_pool": "feat",
     "any_tags": [
-      "AldoriSwordlordFeatChoice",
-      "codex_named_unit_class_adventurers_guide_ag_classes_lst_3FeatChoice"
+      "AldoriSwordlordFeatChoice"
     ],
     "rules": []
   },
@@ -814,6 +813,13 @@
       "adventurers_guide\u003aability\u003aequipment_deep_red_sphere"
     ]
   },
+  "devoted_muse_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "DevotedMuseFeat"
+    ],
+    "rules": []
+  },
   "dire_corby_choice": {
     "member_pool": "internal",
     "any_tags": [
@@ -829,19 +835,20 @@
     ],
     "rules": []
   },
-  "divine_fighting_technique": {
-    "member_pool": "special_ability",
-    "any_tags": [
-      "Divine Fighting Technique"
-    ],
-    "rules": []
-  },
   "diviner_scroll_scholar_skill": {
     "member_pool": "special_ability",
     "any_tags": [],
     "rules": [
       "pathfinder_society_field_guide\u003aclass_feature\u003achoose_knowledge_skill_diviner_scroll_scholar"
     ]
+  },
+  "dragon_mystery_revelation": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "DragonRevelation",
+      "GeneralRevelation"
+    ],
+    "rules": []
   },
   "drakainia_spawn_stat_bonus": {
     "member_pool": "internal",
@@ -909,6 +916,13 @@
       "advanced_race_guide\u003arace_trait\u003aracial_subtype_none"
     ]
   },
+  "eager_performer_spell": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "EagerPerformer"
+    ],
+    "rules": []
+  },
   "eldritch_heritage_selection": {
     "member_pool": "eldritch_heritage_bloodline",
     "any_tags": [
@@ -928,6 +942,14 @@
     "member_pool": "internal",
     "any_tags": [
       "ElementalFistChoice"
+    ],
+    "rules": []
+  },
+  "elemental_mystery_revelation": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "ElementalRevelation",
+      "GeneralRevelation"
     ],
     "rules": []
   },
@@ -979,6 +1001,13 @@
     "rules": [
       "ultimate_psionics\u003afeat\u003aexpanded_knowledge"
     ]
+  },
+  "familiar_bond_feat_options": {
+    "member_pool": "internal",
+    "any_tags": [
+      "FamiliarBondFeatOptions"
+    ],
+    "rules": []
   },
   "fated_guide_manifestation_replacement": {
     "member_pool": "internal",
@@ -1198,6 +1227,13 @@
     ],
     "rules": []
   },
+  "hinterlander_favored_enemy": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "HinterlanderFavoredEnemy"
+    ],
+    "rules": []
+  },
   "house_of_perfection": {
     "member_pool": "special_ability",
     "any_tags": [
@@ -1283,10 +1319,24 @@
     ],
     "rules": []
   },
+  "illustrious_urbanite_feat_choice": {
+    "member_pool": "internal",
+    "any_tags": [
+      "Illustrious Urbanite Feat"
+    ],
+    "rules": []
+  },
   "imp_consular_choice": {
     "member_pool": "internal",
     "any_tags": [
       "Imp Consular Choice"
+    ],
+    "rules": []
+  },
+  "impeccable_intuition": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "ImpeccableChoices"
     ],
     "rules": []
   },
@@ -1352,11 +1402,27 @@
     ],
     "rules": []
   },
+  "invested_regent_vested_power": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "VestedPower",
+      "VestedFeat"
+    ],
+    "rules": []
+  },
   "iron_tyrant_bonus_feat": {
     "member_pool": "feat",
     "any_tags": [
       "Combat",
       "ArmorMastery"
+    ],
+    "rules": []
+  },
+  "juju_mystery_revelation": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "JujuRevelation",
+      "GeneralRevelation"
     ],
     "rules": []
   },
@@ -1702,6 +1768,20 @@
       "adventurers_guide\u003aability\u003aequipment_pink_and_green_sphere"
     ]
   },
+  "precocious_spellcaster_0th": {
+    "member_pool": "internal",
+    "any_tags": [],
+    "rules": [
+      "taldor_echoes_of_glory\u003aability\u003aprecocious_spellcaster_0th"
+    ]
+  },
+  "precocious_spellcaster_1st": {
+    "member_pool": "internal",
+    "any_tags": [],
+    "rules": [
+      "taldor_echoes_of_glory\u003aability\u003aprecocious_spellcaster_1st"
+    ]
+  },
   "psion_feat": {
     "member_pool": "feat",
     "any_tags": [
@@ -1734,6 +1814,13 @@
       "Metamagic",
       "Metapsionic",
       "PsychicMageBonus"
+    ],
+    "rules": []
+  },
+  "purity_subdomain_spell_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "TbdPuritySubdomain"
     ],
     "rules": []
   },
@@ -1935,6 +2022,13 @@
     "rules": [
       "ultimate_combat\u003aclass_feature\u003asiege_school_display"
     ]
+  },
+  "siegebreaker_bonus_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "SiegebreakerBonusFeat"
+    ],
+    "rules": []
   },
   "size": {
     "member_pool": "internal",
@@ -2673,6 +2767,14 @@
       "core_rulebook\u003aclass_feature\u003aweapon_training_3_thrown"
     ]
   },
+  "solar_mystery_revelation": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SolarRevelation",
+      "GeneralRevelation"
+    ],
+    "rules": []
+  },
   "sorcerer_energy_resistance": {
     "member_pool": "internal",
     "any_tags": [
@@ -2730,10 +2832,34 @@
       "advanced_players_guide\u003aability\u003aequipment_spindle_of_perfect_knowledge"
     ]
   },
+  "stargazer_mystery_magic": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "WitchHex",
+      "StargazerHex"
+    ],
+    "rules": []
+  },
   "stone_mystery_revelation": {
     "member_pool": "special_ability",
     "any_tags": [
       "StoneRevelation",
+      "GeneralRevelation"
+    ],
+    "rules": []
+  },
+  "streets_mystery_revelation": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "StreetsRevelation",
+      "GeneralRevelation"
+    ],
+    "rules": []
+  },
+  "succor_mystery_revelation": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SuccorRevelation",
       "GeneralRevelation"
     ],
     "rules": []
@@ -2799,6 +2925,13 @@
     ],
     "rules": []
   },
+  "unbreakable_resilience": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "UnbreakableStats"
+    ],
+    "rules": []
+  },
   "unchained_rage_power": {
     "member_pool": "special_ability",
     "any_tags": [
@@ -2820,6 +2953,21 @@
     "rules": [
       "ultimate_psionics\u003afeat\u003aunlocked_talent"
     ]
+  },
+  "urban_hunter_advanced_bonus_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "UrbanHunterBonusFeat",
+      "UrbanHunterAdvancedBonusFeat"
+    ],
+    "rules": []
+  },
+  "varisian_tattoo_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "VarisianTattoo"
+    ],
+    "rules": []
   },
   "vigilante_agent_talent": {
     "member_pool": "special_ability",
@@ -2880,6 +3028,14 @@
       "seekers_of_secrets\u003aability\u003aweapon_proficiency_selection"
     ]
   },
+  "whimsy_mystery_revelation": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "WhimsyRevelation",
+      "GeneralRevelation"
+    ],
+    "rules": []
+  },
   "wildborn_rage_power_choice": {
     "member_pool": "special_ability",
     "any_tags": [
@@ -2893,6 +3049,14 @@
     "member_pool": "special_ability",
     "any_tags": [
       "WindRevelation",
+      "GeneralRevelation"
+    ],
+    "rules": []
+  },
+  "winter_mystery_revelation": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "WinterRevelation",
       "GeneralRevelation"
     ],
     "rules": []

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Clinging Climber",
+    "category": "Combat",
+    "name": "Clinging Climber",
+    "description": "Using leverage and pure brawn, you can cling to a cliff, rope, or ladder with your legs to free both of your hands. As a move action while climbing, you can cling to your climbing surface with your legs by succeeding at a Climb check (DC = the DC to climb the surface). If successful, you can make attacks with a two-handed ranged weapon and reload ranged weapons until you resume climbing. The GM may rule that this feat doesn't work on certain climbing surfaces.",
+    "prerequisites": [
+      "PRESKILL:1,Climb=3",
+      "PRESTAT:1,STR=13",
+      "PRETEXT:Str 13, Climb 3 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_feats.lst",
+    "sha256": "1a928e2bb49f1720fb7a60c5615dde5f2e822d82959ab1d882026e0b6f6b9b6d",
+    "line": 13,
+    "record_key": "Clinging Climber"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:57Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Caulborn ~ Consume Thoughts",
+    "delivery": "Extraordinary",
+    "description": "A caulborn can consume the thoughts of a willing, helpless, or fascinated target creature with a touch attack, causing an idea or piece of knowledge to vanish forever from the target's psyche and become stored in the caulborn's own mind. The caulborn can carefully reach into the target's mind and remove one memory, as per the eliminate memory option of the modify memory spell. If the caulborn isn't careful or actively seeks to damage its prey, it can tear thoughts from the target creature and leave its mind in shambles, inflicting 1d4 points each of Wisdom and Intelligence damage. The target creature receives a DC 18 Will save to resist intrusion into its mind without losing memory or taking damage, though it must make new saves for subsequent attacks. The save DC is Charisma-based.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "city_of_strangers:monster_ability:caulborn_consume_thoughts",
+    "name": "Consume Thoughts",
+    "owners": [
+      "city_of_strangers:monster:caulborn"
+    ],
+    "rename": null,
+    "source_page": "p.62",
+    "traits": [
+      "Caulborn Racial Trait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_abilities_race.lst",
+    "sha256": "49efa083524b5c1eb8c135acba6ff3f942963ea23bed0b4a0981d61b2efcd37d",
+    "line": 9,
+    "record_key": "Caulborn ~ Consume Thoughts"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

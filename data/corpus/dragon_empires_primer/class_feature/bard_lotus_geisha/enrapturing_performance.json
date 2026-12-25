@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Bard Lotus Geisha ~ Enrapturing Performance",
+    "name": "Enrapturing Performance",
+    "class": "Bard",
+    "description": "You can execute an enrapturing performance in addition to your bardic performance ability. An enrapturing performance is exactly like a bardic performance with the following exceptions. You can use an enrapturing performance to recreate the effects of any of your known bardic performances, but you focus the performance on only a single target within range. While other creatures see and hear your enrapturing performance, only the target of this ability is affected by it. You cannot have a bardic performance and an enrapturing performance in effect at the same time. Every round spent engaged in an enrapturing performance counts against the total number of rounds per day you can use your bardic performance, and you cannot use this ability if you do not have any more rounds of bardic performance left for that day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bard Lotus Geisha ~ Enrapturing Performance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.BardWellVersed"
+      },
+      {
+        "key": "DESC",
+        "value": "You can execute an enrapturing performance in addition to your bardic performance ability. An enrapturing performance is exactly like a bardic performance with the following exceptions. You can use an enrapturing performance to recreate the effects of any of your known bardic performances, but you focus the performance on only a single target within range. While other creatures see and hear your enrapturing performance, only the target of this ability is affected by it. You cannot have a bardic performance and an enrapturing performance in effect at the same time. Every round spent engaged in an enrapturing performance counts against the total number of rounds per day you can use your bardic performance, and you cannot use this ability if you do not have any more rounds of bardic performance left for that day."
+      },
+      {
+        "key": "DESC",
+        "value": "Starting an enrapturing performance is a standard action|PREVARLT:BardLVL,7"
+      },
+      {
+        "key": "DESC",
+        "value": "Starting an enrapturing performance is a move action|PREVARGTEQ:BardLVL,7|PREVARLT:BardLVL,13"
+      },
+      {
+        "key": "DESC",
+        "value": "Starting an enrapturing performance is a swift action|PREVARGTEQ:BardLVL,13"
+      },
+      {
+        "key": "DESC",
+        "value": "You adds a +2 bonus to the DC of Will saves made to resist the effects of your fascinate, frightening tune, and suggestion enrapturing performances. When you uses your enrapturing performance ability to emulate inspire competence, inspire courage, inspire greatness, or inspire heroics, any bonuses to AC or on ability checks, attack rolls, damage rolls, saving throws, and skill checks increase by +1. For example, if you use inspire heroics as an enrapturing performance, it would grant your target a +5 morale bonus on saving throws and a +5 dodge bonus to AC, instead of the usual +4 bonuses. This ability replaces well-versed."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 24,
+    "record_key": "Bard Lotus Geisha ~ Enrapturing Performance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

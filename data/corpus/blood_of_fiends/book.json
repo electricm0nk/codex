@@ -5,89 +5,65 @@
   "kinds": {
     "class_feature": {
       "excluded": {},
+      "files": [
+        "bof_abilities_class.lst"
+      ],
       "held": 33,
       "pcgen": 33
     },
     "domain": {
       "excluded": {},
+      "files": [
+        "bof_domains.lst"
+      ],
       "held": 3,
       "pcgen": 3
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "bof_feats.lst"
+      ],
       "held": 19,
       "pcgen": 19
     },
     "race_trait": {
       "excluded": {},
+      "files": [
+        "bof_abilities_race.lst"
+      ],
       "held": 103,
       "pcgen": 103
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_fiends:spell:masterpiece_dance_of_kindled_desires",
-          "blood_of_fiends:spell:masterpiece_melody_of_frightful_death",
-          "blood_of_fiends:spell:masterpiece_rheumy_refrain"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "bof_spells.lst"
+      ],
+      "held": 3,
       "pcgen": 3
     },
     "template": {
       "excluded": {},
+      "files": [
+        "bof_templates.lst"
+      ],
       "held": 1,
       "pcgen": 1
     },
     "trait": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_fiends:trait:asuraspawn_arms_master",
-          "blood_of_fiends:trait:asuraspawn_prayer_breaker",
-          "blood_of_fiends:trait:daemonspawn_death_s_deputy",
-          "blood_of_fiends:trait:daemonspawn_soul_eater",
-          "blood_of_fiends:trait:demodandspawn_god_scorn",
-          "blood_of_fiends:trait:demodandspawn_repulsive",
-          "blood_of_fiends:trait:demonspawn_deadly_rush",
-          "blood_of_fiends:trait:demonspawn_flair_for_destruction",
-          "blood_of_fiends:trait:devilspawn_blood_stalker",
-          "blood_of_fiends:trait:devilspawn_unearth_secrets",
-          "blood_of_fiends:trait:divspawn_buried_anxiety",
-          "blood_of_fiends:trait:divspawn_shift_the_blame",
-          "blood_of_fiends:trait:kytonspawn_chain_master",
-          "blood_of_fiends:trait:kytonspawn_pain_artist",
-          "blood_of_fiends:trait:onispawn_big_boned",
-          "blood_of_fiends:trait:onispawn_superior_clutch",
-          "blood_of_fiends:trait:qlippothspawn_repel_sin",
-          "blood_of_fiends:trait:qlippothspawn_vile_kiss",
-          "blood_of_fiends:trait:rakshasaspawn_bent_body",
-          "blood_of_fiends:trait:rakshasaspawn_tough_skin",
-          "blood_of_fiends:trait:tiefling_anticipate_evil",
-          "blood_of_fiends:trait:tiefling_beast_bully",
-          "blood_of_fiends:trait:tiefling_blessing_of_darkness",
-          "blood_of_fiends:trait:tiefling_born_damned",
-          "blood_of_fiends:trait:tiefling_dark_magic_affinity",
-          "blood_of_fiends:trait:tiefling_ever_wary",
-          "blood_of_fiends:trait:tiefling_family_connections",
-          "blood_of_fiends:trait:tiefling_friendless",
-          "blood_of_fiends:trait:tiefling_inciter",
-          "blood_of_fiends:trait:tiefling_motherless",
-          "blood_of_fiends:trait:tiefling_prideful_temper",
-          "blood_of_fiends:trait:tiefling_prolong_magic",
-          "blood_of_fiends:trait:tiefling_shadow_stabber",
-          "blood_of_fiends:trait:tiefling_suicidal",
-          "blood_of_fiends:trait:tiefling_twilight_zeal",
-          "blood_of_fiends:trait:tiefling_underling"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "bof_abilities.lst"
+      ],
+      "held": 36,
       "pcgen": 36
     }
   },
   "license": {
     "copyright_lines": 6,
     "isogl": true,
-    "records_processed": 159,
+    "records_processed": 198,
     "records_redacted": 1,
     "third_party_copyright_lines": [
       3,
@@ -124,6 +100,12 @@
         "date": "2012-04"
       }
     ],
+    "catalog_module": [
+      {
+        "at": 110,
+        "module": "blood_of_fiends"
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 45,
@@ -151,6 +133,16 @@
         "at": 51
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 65
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 65
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 69,
@@ -168,25 +160,71 @@
         "at": 69,
         "variant": "BloodOfFiends"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 101,
+        "code": "BOF"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 65,
+        "code": "BOF"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 65,
+        "code": "BOF"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 95,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Blood of Fiends",
+        "lst_rel": "pathfinder/paizo/player_companion/blood_of_fiends/bof_spells.lst",
+        "spell_id": "blood_of_fiends",
+        "table_id": "blood_of_fiends/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 65,
+        "spell_id": "blood_of_fiends"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 65,
+        "spell_file": "bof_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 65
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 65
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 65,
+        "code": "BOF"
+      }
     ]
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_fiends --pcgen-path pathfinder/paizo/player_companion/blood_of_fiends (after the join's generators), then check",
-      "what": "spell: 3 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_fiends/spell/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_fiends --pcgen-path pathfinder/paizo/player_companion/blood_of_fiends (after the join's generators), then check",
-      "what": "trait: 36 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_fiends/trait/"
-    },
-    {
-      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id blood_of_fiends --pcgen-path pathfinder/paizo/player_companion/blood_of_fiends",
-      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
-      "where": "data/corpus/blood_of_fiends/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/blood_of_fiends\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3, 4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

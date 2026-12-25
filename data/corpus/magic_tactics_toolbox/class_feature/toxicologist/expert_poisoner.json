@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Toxicologist ~ Expert Poisoner",
+    "name": "Expert Poisoner",
+    "class": "Druid",
+    "description": "A toxicologist increases the DCs of any spells she casts with the poison descriptor by 1.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Toxicologist ~ Expert Poisoner"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.ToxicologistClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "A toxicologist increases the DCs of any spells she casts with the poison descriptor by 1."
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|DESCRIPTOR.Poison|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 85,
+    "record_key": "Toxicologist ~ Expert Poisoner"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Belier's Bite",
+    "category": "Combat",
+    "name": "Belier's Bite",
+    "description": "Your unarmed strikes cause your opponents to bleed.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Improved Unarmed Strike"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_feats.lst",
+    "sha256": "af1881fb06744584d01557c864452018486fee41d801f1bd5f240a39cb66ab73",
+    "line": 9,
+    "record_key": "Belier's Bite"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

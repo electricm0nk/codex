@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Shapechanger Bloodline ~ Vortex of Flesh",
+    "name": "Vortex of Flesh",
+    "class": "Sorcerer",
+    "description": "You can momentarily change into an amalgam of erratic geometric shapes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shapechanger Bloodline ~ Vortex of Flesh"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Shapechanger Bloodline ~ Power LVL 09.Sorcerer Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Shapechanger"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Shapechanger_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Shapechanger_BloodlinePower9LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can momentarily change into an amalgam of erratic geometric shapes"
+      },
+      {
+        "key": "DESC",
+        "value": "once|PREVARLT:Sorcerer_Aquatic_BloodlinePower9LVL,17"
+      },
+      {
+        "key": "DESC",
+        "value": "twice|PREVARGTEQ:Sorcerer_Aquatic_BloodlinePower9LVL,17|PREVARLT:Sorcerer_Aquatic_BloodlinePower9LVL,20"
+      },
+      {
+        "key": "DESC",
+        "value": "three times|PREVARGTEQ:Sorcerer_Aquatic_BloodlinePower9LVL,20"
+      },
+      {
+        "key": "DESC",
+        "value": "per day, lashing out at every creature in a 20-foot-radius spread around you as a standard action. This attack deals %1d6 points of bludgeoning, piercing, and slashing damage per sorcerer level. If you benefit from a spell or effect that allows you to overcome damage resistance with your natural attacks (such as magic fang), this attack ignores DR of the same type. Those caught in the area can attempt a Reflex saving throw (DC %2) for half damage.|Sorcerer_Aquatic_BloodlinePower9LVL|10+Sorcerer_Aquatic_BloodlinePower9LVL/2+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 269,
+    "record_key": "Shapechanger Bloodline ~ Vortex of Flesh"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

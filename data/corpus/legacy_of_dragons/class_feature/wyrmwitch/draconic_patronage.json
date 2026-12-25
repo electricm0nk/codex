@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Wyrmwitch ~ Draconic Patronage",
+    "name": "Draconic Patronage",
+    "class": "Witch",
+    "description": "A wyrmwitch must select a draconic patron when he gains this archetype. This patron is a vague and mysterious force, granting the wyrmwitch power for reasons that he might not entirely understand. While these forces need not be named, they typically hold influence over particular forces. At 2nd level, and every two levels thereafter, a wyrmwitch's patron adds new spells to a wyrmwitch's list of spells known. These spells are also automatically added to the list of spells stored by the wyrmwitch's hoard. The spells gained depend upon the patron chosen. Each patron is listed by its draconic category. Its actual name is up to the GM and the witch to decide.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wyrmwitch ~ Draconic Patronage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchPatronLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A wyrmwitch must select a draconic patron when he gains this archetype. This patron is a vague and mysterious force, granting the wyrmwitch power for reasons that he might not entirely understand. While these forces need not be named, they typically hold influence over particular forces. At 2nd level, and every two levels thereafter, a wyrmwitch's patron adds new spells to a wyrmwitch's list of spells known. These spells are also automatically added to the list of spells stored by the wyrmwitch's hoard. The spells gained depend upon the patron chosen. Each patron is listed by its draconic category. Its actual name is up to the GM and the witch to decide."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Wyrmwitch Patron|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLKNOWN|CLASS=Witch;LEVEL=1|-1|PREVARGTEQ:WitchPatronLVL,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLKNOWN|CLASS=Witch;LEVEL=2|-1|PREVARGTEQ:WitchPatronLVL,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLKNOWN|CLASS=Witch;LEVEL=3|-1|PREVARGTEQ:WitchPatronLVL,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLKNOWN|CLASS=Witch;LEVEL=4|-1|PREVARGTEQ:WitchPatronLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLKNOWN|CLASS=Witch;LEVEL=5|-1|PREVARGTEQ:WitchPatronLVL,10"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLKNOWN|CLASS=Witch;LEVEL=6|-1|PREVARGTEQ:WitchPatronLVL,12"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLKNOWN|CLASS=Witch;LEVEL=7|-1|PREVARGTEQ:WitchPatronLVL,14"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLKNOWN|CLASS=Witch;LEVEL=8|-1|PREVARGTEQ:WitchPatronLVL,16"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLKNOWN|CLASS=Witch;LEVEL=9|-1|PREVARGTEQ:WitchPatronLVL,18"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchPatronLVL|WitchLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 367,
+    "record_key": "Wyrmwitch ~ Draconic Patronage"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

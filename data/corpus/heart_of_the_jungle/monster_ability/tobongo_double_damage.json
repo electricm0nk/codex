@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:11Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Tobongo ~ Double Damage",
+    "delivery": "Extraordinary",
+    "description": "A tobongo or animated tree that makes a full attack against an object or structure deals double damage.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "heart_of_the_jungle:monster_ability:tobongo_double_damage",
+    "name": "Double Damage Against Objects",
+    "owners": [
+      "heart_of_the_jungle:monster:treant_tobongo"
+    ],
+    "rename": null,
+    "source_page": "p.61",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_abilities_race.lst",
+    "sha256": "a6c6a249b888d4daa37279c1beb048c9fff01c41063f75a0876191af2bdd05df",
+    "line": 23,
+    "record_key": "Tobongo ~ Double Damage"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

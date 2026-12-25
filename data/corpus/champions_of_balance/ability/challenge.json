@@ -36,8 +36,9 @@
     "line": 31,
     "record_key": "Order of the Scales ~ Challenge"
   },
-  "wiring_class": "display",
+  "wiring_class": "ambiguous",
   "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
     "display:no_magnitude_token"
   ],
   "license": "OGL",

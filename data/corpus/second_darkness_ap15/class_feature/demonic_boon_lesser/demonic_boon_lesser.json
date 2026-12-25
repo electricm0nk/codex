@@ -1,0 +1,141 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Demonic Boon (Lesser)",
+    "name": "Demonic Boon (Lesser)",
+    "class": null,
+    "description": "You can cast augury, identify, and illusory script as spell-like abilities once per day.|PREDEITY:1,Abraxas You can cast fire trap, magic weapon, and snare as spell-like abilities once per day.|PREDEITY:1,Andirifkhu You can cast hold portal, magic mouth, and touch of idiocy as spell-like abilities once per day.|PREDEITY:1,Areshkagal You can cast hold person, ray of enfeeblement, and warp wood as spell-like abilities once per day.|PREDEITY:1,Cyth-V'sug You can cast burning hands, flaming sphere, and pyrotechnics as spelllike abilities once per day.|PREDEITY:1,Flauros Lesser You can cast blindness/deafness, enlarge person, and reduce person as spell-like abilities once per day.|PREDEITY:1,Haagenti You can cast curse water, detect poison, and ghoul touch as spell-like abilities once per day.|PREDEITY:1,Jubilex You can cast animate rope, summon swarm, and web as spell-like abilities once per day.|PREDEITY:1,Mazmezz You can cast charm person, darkness, and darkvision as spell-like abilities once per day.|PREDEITY:1,Nocticula You can cast disguise self, invisibility, and true strike as spell-like abilities once per day.|PREDEITY:1,Shax You can cast alter self, hypnotism, and suggestion as spell-like abilities once per day.|PREDEITY:1,Socothbenoth You can cast cause fear, deathwatch, and spider climb as spell-like abilities once per day.|PREDEITY:1,Zura",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Demonic Boon, Lesser"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64-65"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=classlevel(\"Demonic Initiate\")|Augury,10+CHA|Identify,10+CHA|Illusory Script,10+CHA|PREDEITY:1,Abraxas"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast augury, identify, and illusory script as spell-like abilities once per day.|PREDEITY:1,Abraxas"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=classlevel(\"Demonic Initiate\")|Fire Trap,10+CHA|Magic Weapon,10+CHA|Snare,10+CHA|PREDEITY:1,Andirifkhu"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast fire trap, magic weapon, and snare as spell-like abilities once per day.|PREDEITY:1,Andirifkhu"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=classlevel(\"Demonic Initiate\")|Hold Portal,10+CHA|Magic Mouth,10+CHA|Touch of Idiocy,10+CHA|PREDEITY:1,Areshkagal"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast hold portal, magic mouth, and touch of idiocy as spell-like abilities once per day.|PREDEITY:1,Areshkagal"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=classlevel(\"Demonic Initiate\")|Hold Person,10+CHA|Ray of Enfeeblement,10+CHA|Warp Wood,10+CHA|PREDEITY:1,Cyth-V'sug"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast hold person, ray of enfeeblement, and warp wood as spell-like abilities once per day.|PREDEITY:1,Cyth-V'sug"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=classlevel(\"Demonic Initiate\")|Burning Hands,10+CHA|Flaming Sphere,10+CHA|Pyrotechnics,10+CHA|PREDEITY:1,Flauros"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast burning hands, flaming sphere, and pyrotechnics as spelllike abilities once per day.|PREDEITY:1,Flauros"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=classlevel(\"Demonic Initiate\")|Blindness/Deafness,10+CHA|Enlarge Person,10+CHA|Reduce Person,10+CHA|PREDEITY:1,Haagenti"
+      },
+      {
+        "key": "DESC",
+        "value": "Lesser You can cast blindness/deafness, enlarge person, and reduce person as spell-like abilities once per day.|PREDEITY:1,Haagenti"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=classlevel(\"Demonic Initiate\")|Curse Water,10+CHA|Detect Poison,10+CHA|Ghoul Touch,10+CHA|PREDEITY:1,Jubilex"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast curse water, detect poison, and ghoul touch as spell-like abilities once per day.|PREDEITY:1,Jubilex"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=classlevel(\"Demonic Initiate\")|Animate Rope,10+CHA|Summon Swarm,10+CHA|Web,10+CHA|PREDEITY:1,Mazmezz"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast animate rope, summon swarm, and web as spell-like abilities once per day.|PREDEITY:1,Mazmezz"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=classlevel(\"Demonic Initiate\")|Charm Person,10+CHA|Darkness,10+CHA|Darkvision,10+CHA|PREDEITY:1,Nocticula"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast charm person, darkness, and darkvision as spell-like abilities once per day.|PREDEITY:1,Nocticula"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=classlevel(\"Demonic Initiate\")|Disguise Self,10+CHA|Invisibility,10+CHA|True Strike,10+CHA|PREDEITY:1,Shax"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast disguise self, invisibility, and true strike as spell-like abilities once per day.|PREDEITY:1,Shax"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=classlevel(\"Demonic Initiate\")|Alter Self,10+CHA|Hypnotism,10+CHA|Suggestion,10+CHA|PREDEITY:1,Socothbenoth"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast alter self, hypnotism, and suggestion as spell-like abilities once per day.|PREDEITY:1,Socothbenoth"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=classlevel(\"Demonic Initiate\")|Cause Fear,10+CHA|Deathwatch,10+CHA|Spider Climb,10+CHA|PREDEITY:1,Zura"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast cause fear, deathwatch, and spider climb as spell-like abilities once per day.|PREDEITY:1,Zura"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_abilities_class.lst",
+    "sha256": "790bd21fb156c63390030046fbacc98da232988b545dff2b9c0b75d33c4b73ad",
+    "line": 25,
+    "record_key": "Demonic Boon (Lesser)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

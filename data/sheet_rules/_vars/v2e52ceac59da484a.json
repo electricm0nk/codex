@@ -1,0 +1,1 @@
+{"var":"v2e52ceac59da484a","label":"Field Agent Wayfinder Caster Level","declared_by":["pathfinder_society_primer:class_feature:pathfinder_field_agent_wayfinder_upgrade"],"contributions":[{"rule_id":"pathfinder_society_primer:class_feature:pathfinder_field_agent_wayfinder_upgrade","expr":{"Max":[{"Const":5},{"Var":"v8811be3955033e01"}]},"when":"Always"}],"provenance":{}}

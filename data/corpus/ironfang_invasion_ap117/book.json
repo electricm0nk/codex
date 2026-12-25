@@ -1,0 +1,203 @@
+{
+  "campaign": "Ironfang Invasion, Chapter 3 - Assault on Longshadow",
+  "generated_by": "scripts/book_lane.py",
+  "id": "ironfang_invasion_ap117",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "ap117_abilities_faith.lst"
+      ],
+      "held": 15,
+      "pcgen": 15
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "ap117_equip.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "ap117_spells.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    }
+  },
+  "license": {
+    "copyright_lines": 10,
+    "isogl": true,
+    "records_processed": 23,
+    "records_redacted": 4,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Ironfang Invasion Player's Guide",
+      "path": "pathfinder/paizo/adventure_path/ironfang_invasion/players_guide",
+      "status": "held:ironfang_invasion_players_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Weapon Master's Handbook",
+      "path": "pathfinder/paizo/player_companion/weapon_masters_handbook",
+      "status": "held:weapon_masters_handbook"
+    },
+    {
+      "campaign": "Inner Sea Gods",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_gods",
+      "status": "held:inner_sea_gods"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap117",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 92,
+        "date": "2017-04"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 58,
+        "module": "ironfang_invasion_ap117"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 64,
+        "code": "AP117"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 74
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 74
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 74
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 74,
+        "code": "AP117"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 74
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 70
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 13
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 13
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 49,
+        "code": "AP117"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 13,
+        "code": "AP117"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 13,
+        "code": "AP117"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 43,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Ironfang Invasion, Chapter 3 - Assault on Longshadow",
+        "lst_rel": "pathfinder/paizo/adventure_path/ironfang_invasion/ap117/ap117_spells.lst",
+        "spell_id": "ironfang_invasion_ap117",
+        "table_id": "ironfang_invasion_ap117/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 13,
+        "spell_id": "ironfang_invasion_ap117"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 13,
+        "spell_file": "ap117_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 13
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 13
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 13,
+        "code": "AP117"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/ironfang_invasion/ap117\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/ironfang_invasion/ap117/*.pcc"
+    }
+  ]
+}

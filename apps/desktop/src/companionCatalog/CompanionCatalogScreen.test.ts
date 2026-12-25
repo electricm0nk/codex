@@ -66,6 +66,15 @@ const SERVED_BOOK_CODES = [
   // codes named here.
   'CRB',
   'ANAR',
+  // STC-50 big join: the eight companion books it registered.
+  'COTCTPG',
+  'KMPG',
+  'AP55',
+  'FF',
+  'LoD',
+  'DTT',
+  'HOTJ',
+  'AquA',
 ] as const;
 
 /**

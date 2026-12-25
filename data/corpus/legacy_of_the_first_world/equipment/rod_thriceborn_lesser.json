@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 2500.0,
+    "description": "Wielder can cast up to three spells per day through rod, forcing target to roll 3 save and take middle result. Affects spells up to 3rd level. Can't be used with metamagic rods or the Persistent Spell feat.",
+    "key": "Rod (Thriceborn/Lesser)",
+    "name": "Rod (Thriceborn/Lesser)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Lesser Rod of the Thriceborn"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Rod"
+      },
+      {
+        "key": "COST",
+        "value": "2500"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Rod"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Uses per Day / 3|CHARGES[3]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wielder can cast up to three spells per day through rod, forcing target to roll 3 save and take middle result. Affects spells up to 3rd level. Can't be used with metamagic rods or the Persistent Spell feat."
+      }
+    ],
+    "weight_lbs": 5.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_equip_magic_items.lst",
+    "record_key": "Rod (Thriceborn/Lesser)",
+    "sha256": "00ab38a986478fc915cd10fe02c9c86169cf435b9e1c780600cd77016513850c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

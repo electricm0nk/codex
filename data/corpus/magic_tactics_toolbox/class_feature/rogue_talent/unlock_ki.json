@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Rogue Talent ~ Unlock Ki",
+    "name": "Unlock Ki",
+    "class": "Rogue",
+    "description": "A rogue with this advanced talent increases the number of points in the ki pool that she gains from the ki pool rogue talent to %1. In addition, she can spend 2 points from her ki pool as a swift action to gain the skill unlocks (Pathfinder Unchained 82) for one skill of her choice as appropriate for her number of ranks in that skill. This benefit lasts for 1 minute.|RogueLVL/2+max(INT,WIS,CHA)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rogue Talent ~ Unlock Ki"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RogueClassFeatures.SpecialQuality.Extraordinary.RogueAdvancedTalent"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "RogueTalentLVL,10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "DESC",
+        "value": "A rogue with this advanced talent increases the number of points in the ki pool that she gains from the ki pool rogue talent to %1. In addition, she can spend 2 points from her ki pool as a swift action to gain the skill unlocks (Pathfinder Unchained 82) for one skill of her choice as appropriate for her number of ranks in that skill. This benefit lasts for 1 minute.|RogueLVL/2+max(INT,WIS,CHA)"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rogue Talent ~ Ki Pool"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 162,
+    "record_key": "Rogue Talent ~ Unlock Ki"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

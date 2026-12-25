@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Heritor Knight ~ Mohrgbreaker",
+    "name": "Mohrgbreaker",
+    "class": "Heritor Knight",
+    "description": "As a standard action, a heritor knight can make a melee attack with a longsword against an undead creature. Resolve the attack normally, but the creature must succeed at a Will saving throw (DC %1) or lose all special attacks associated with its natural weapons or touch attacks for %2 rounds.|10+HeritorKnightLVL+CHA|10|CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Heritor Knight ~ Mohrgbreaker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Heritor Knight Class Feature.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, a heritor knight can make a melee attack with a longsword against an undead creature. Resolve the attack normally, but the creature must succeed at a Will saving throw (DC %1) or lose all special attacks associated with its natural weapons or touch attacks for %2 rounds.|10+HeritorKnightLVL+CHA|10|CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 95,
+    "record_key": "Heritor Knight ~ Mohrgbreaker"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

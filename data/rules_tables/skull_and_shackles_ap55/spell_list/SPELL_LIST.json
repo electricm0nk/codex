@@ -1,0 +1,27 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "skull_and_shackles_ap55/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "skull_and_shackles_ap55",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Advanced Scurvy",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 1,
+      "description": "The subject contracts an advanced form of scurvy. They become fatigued, take a -1 penalty on strength and dexterity-based checks, add +1 point of damage to any bleed effects they receive and heal at half rate."
+    },
+    {
+      "key": "Cloud of Seasickness",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 2,
+      "description": "Cloud of vapors makes creatures sickened."
+    }
+  ]
+}

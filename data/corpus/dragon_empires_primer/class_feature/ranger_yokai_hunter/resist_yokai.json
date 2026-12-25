@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Ranger Yokai Hunter ~ Resist Yokai",
+    "name": "Resist Yokai",
+    "class": "Ranger",
+    "description": "You can attempt to shrug off the magical energies of a yokai. You gain a +4 insight bonus on saving throws to resist the spells, spell-like abilities, and supernatural abilities of favored yokai. In addition, once per day as a standard action, You can shed an effect placed on him by a yokai as Break Enchantment, using you yokai hunter level as your caster level. This ability replaces camouflage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger Yokai Hunter ~ Resist Yokai"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.RangerCamouflage"
+      },
+      {
+        "key": "DESC",
+        "value": "You can attempt to shrug off the magical energies of a yokai. You gain a +4 insight bonus on saving throws to resist the spells, spell-like abilities, and supernatural abilities of favored yokai. In addition, once per day as a standard action, You can shed an effect placed on him by a yokai as Break Enchantment, using you yokai hunter level as your caster level. This ability replaces camouflage."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+4 insight bonus on saving throws to resist the spells, spell-like abilities, and supernatural abilities of favored yokai"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 48,
+    "record_key": "Ranger Yokai Hunter ~ Resist Yokai"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

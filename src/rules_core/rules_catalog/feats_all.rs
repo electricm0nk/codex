@@ -494,6 +494,239 @@ pub fn hand_authored_feat_tables() -> &'static [BookFeatTable] {
                 rule_set: RuleSetId::DisciplesDoctrine,
                 entries: &[],
             },
+            // Lane books of batches 5 to 13 and the re-added books: feats only from the feat gap tables.
+            BookFeatTable {
+                rule_set: RuleSetId::Asol,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::Bog,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::Ceod,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::CurseOfTheCrimsonThronePlayersGuide,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::HellsRebelsPlayersGuide,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::IronGodsPlayersGuide,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::LegacyOfFirePlayersGuide,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::RiseOfTheRunelordsRiseOfTheRunelordsAe,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::SecondDarknessAp15,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::SecondDarknessAp16,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::SecondDarknessAp17,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::SecondDarknessPlayersGuide,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::IronfangInvasionAp115,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::IronfangInvasionAp116,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::DragonEmpiresPrimer,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::DragonslayersHandbook,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::DungeoneersHandbook,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::Dog,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::ElementalMastersHandbook,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::Eog,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::FaithsAndPhilosophies,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::FaithsOfBalance,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::FaithsOfCorruption,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::FaithsOfPurity,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::FamiliarFolio,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::GiantHuntersHandbook,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::Gnog,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::Goog,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::Haog,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::HarrowHandbook,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::HealersHandbook,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::HeroesOfTheHighCourt,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::HeroesOfTheStreet,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::HeroesOfTheWild,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::KnightsOfTheInnerSea,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::Kog,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::LegacyOfDragons,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::LegacyOfTheFirstWorld,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::MagicTacticsToolbox,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::MagicalMarketplace,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::MerchantsManifest,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::MonsterSummonersHandbook,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::Oog,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::PathfinderSocietyPrimer,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::PathsOfTheRighteous,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::PeopleOfTheNorth,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::PeopleOfTheStars,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::Qgtte,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::QuestsAndCampaigns,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::RangedTacticsToolbox,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::PeopleOfTheRiver,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::PeopleOfTheSands,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::SargavaTheLostColony,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::SpymastersHandbook,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::Teog,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::UndeadSlayersHandbook,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::Vbol,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::WeaponMastersHandbook,
+                entries: &[],
+            },
         ]
     })
 }
@@ -710,7 +943,7 @@ mod tests {
     #[test]
     fn spans_every_ingested_book_with_their_real_counts() {
         let books = hand_authored_feat_tables();
-        assert_eq!(books.len(), 65); // + Advanced Class Origins, Occult Origins, Haunted Heroes Handbook, heroes_of_golarion, blood_of_the_beast, 9 lane-batch-1 books, 6 batch 2 books, 8 batch 3 books, 7 batch 4 books
+        assert_eq!(books.len(), 123); // + Advanced Class Origins, Occult Origins, Haunted Heroes Handbook, heroes_of_golarion, blood_of_the_beast, 9 lane-batch-1 books, 6 batch 2 books, 8 batch 3 books, 7 batch 4 books
         assert_eq!(books[0].rule_set, RuleSetId::Crb);
         assert_eq!(books[0].entries.len(), 185);
         assert_eq!(books[1].rule_set, RuleSetId::Apg);
@@ -892,7 +1125,7 @@ mod tests {
         }
         let total: usize = joined.iter().map(|book| book.entries.len()).sum();
         assert_eq!(
-            total, 2825,
+            total, 3477,
             "2498 = 2472 + 26 feat gap rows of blood_of_the_beast; 2472 = 2451 + 21 feat gap rows of heroes_of_golarion; 2451 = 2431 + 20 feat gap rows of haunted_heroes_handbook; 2431 = 2418 + 13 feat gap rows of occult_origins; 2418 = 2404 + 14 feat gap rows of advanced_class_origins; 2404 = 2337 + 67 feat gap rows of martial_arts_handbook; 2337 = 2324 + 13 feat gap rows of animal_archive; 2324 = 2287 + 37 feat gap rows of monster_hunters_handbook; 2287 = 2277 + 10 feat gap rows of technology_guide; 2277 = 2273 + 4 feat gap rows of adventurers_armory; 2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 1578 hand-authored + 649 corpus gap rows: the original 325 \
  (83: 1 CRB, 15 core_essentials, 48 ARG, 12 UM, 3 UI, \
  2 UC, 1 UPsi, 1 UW; 242: 61 Ha, 50 Isr, 68 Oa, 31 Iswg, \

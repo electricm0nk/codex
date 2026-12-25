@@ -1,0 +1,283 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/FAMILIAR_FOLIO_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "FF",
+      "key": "Featherleaf Barding",
+      "name": "Featherleaf Barding",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": "Designed to fit birds,maximum fly speed 60 feet (average), wearer can fly through branches, brush, and whole tree trunks",
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Aquarium Ball",
+      "name": "Aquarium Ball",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Beast Whistle(Avian)",
+      "name": "Beast Whistle(Avian)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Beast Whistle(Canine)",
+      "name": "Beast Whistle(Canine)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Beast Whistle(Feline)",
+      "name": "Beast Whistle(Feline)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Beast Whistle(Rodent)",
+      "name": "Beast Whistle(Rodent)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Beast Whistle(Reptile)",
+      "name": "Beast Whistle(Reptile)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Beast Whistle(Ungulate)",
+      "name": "Beast Whistle(Ungulate)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Hide Dye (Cold)",
+      "name": "Hide Dye (Cold)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Hide Dye (Desert)",
+      "name": "Hide Dye (Desert)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Hide Dye (Forest)",
+      "name": "Hide Dye (Forest)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Hide Dye (Jungle)",
+      "name": "Hide Dye (Jungle)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Hide Dye (Mountain)",
+      "name": "Hide Dye (Mountain)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Hide Dye (Plains)",
+      "name": "Hide Dye (Plains)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Hide Dye (Swamp)",
+      "name": "Hide Dye (Swamp)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Hide Dye (Underground)",
+      "name": "Hide Dye (Underground)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Hide Dye (Urban)",
+      "name": "Hide Dye (Urban)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Hide Dye (Water)",
+      "name": "Hide Dye (Water)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Drug (Catnip)",
+      "name": "Drug (Catnip)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": "Ingested; Addiction minor, Fortitude DC 11 Effects 1d6 minutes (felines only); +1 Initiative, +2 Reflex saves; Effect after 1d6 minutes; Fatigued for 1d3 hours; 1 Wis damage",
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Poison (Hazemind Concentrate)",
+      "name": "Poison (Hazemind Concentrate)",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": null,
+      "description": "Injury; Fort DC 16; Onset 1 rnd; Freq 1 rnd (6); Effect DCs to influence with Charisma, Diplomacy, Handle Animal, or Intimidate checks increase by 4; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Poison (Hazemind Mist)",
+      "name": "Poison (Hazemind Mist)",
+      "category": "General",
+      "cost_gp": 225.0,
+      "weight_lbs": null,
+      "description": "Inhaled; Fort DC 13; Onset 1 rnd; Freq 1 rnd (10); Effect DCs to influence with Charisma, Diplomacy, Handle Animal, or Intimidate checks increase by 4; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Glove of Familiar's Touch",
+      "name": "Glove of Familiar's Touch",
+      "category": "MagicItems",
+      "cost_gp": 23000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Mundanity Grease",
+      "name": "Mundanity Grease",
+      "category": "MagicItems",
+      "cost_gp": 500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Replenishing Aquarium Ball (Greater)",
+      "name": "Replenishing Aquarium Ball (Greater)",
+      "category": "MagicItems",
+      "cost_gp": 4000.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Replenishing Aquarium Ball (Lesser)",
+      "name": "Replenishing Aquarium Ball (Lesser)",
+      "category": "MagicItems",
+      "cost_gp": 500.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Replenishing Aquarium Ball (Standard)",
+      "name": "Replenishing Aquarium Ball (Standard)",
+      "category": "MagicItems",
+      "cost_gp": 2000.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FF",
+      "key": "Spell-Sharing Collar",
+      "name": "Spell-Sharing Collar",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Pathfinder Field Agent Training ~ Skill Specialization",
+    "name": "Skill Specialization",
+    "class": "Pathfinder Field Agent",
+    "description": "The Pathfinder field agent can select any skill to become a class skill for her. In addition, she gains a bonus on checks with the chosen skill equal to half her class level. This training can be selected more than once, applying to a different skill each time it is taken.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Field Agent Training ~ Skill Specialization"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pathfinder Field Agent Training.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The Pathfinder field agent can select any skill to become a class skill for her. In addition, she gains a bonus on checks with the chosen skill equal to half her class level. This training can be selected more than once, applying to a different skill each time it is taken."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|ANY"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|%LIST|floor(PathfinderFieldAgentLVL/2)"
+      },
+      {
+        "key": "CSKILL",
+        "value": "LIST"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities_class.lst",
+    "sha256": "d3370606e8a9daa497193f55bcee0dad143c7dd46881e086a1c9bed99c155251",
+    "line": 29,
+    "record_key": "Pathfinder Field Agent Training ~ Skill Specialization"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

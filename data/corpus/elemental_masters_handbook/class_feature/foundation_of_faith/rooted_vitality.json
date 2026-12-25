@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Foundation of Faith ~ Rooted Vitality",
+    "name": "Rooted Vitality",
+    "class": "Cleric",
+    "description": "A foundation of faith draws healing from the earth. As a swift action while standing on natural or worked stone, the foundation of faith can gain fast healing %1. This effect lasts for %2 rounds or until the foundation of faith loses contact with the natural or worked stone. Instead of gaining this fast healing herself, a foundation of faith can expend a use of this ability to instead touch up to six other creatures as a standard action to grant each creature half of the fast healing that the foundation of faith would receive (minimum fast healing 1). A recipient must be standing on natural or worked stone to receive this fast healing, and the fast healing lasts %2 or until the recipient leaves contact with natural or worked stone. If one recipient loses this fast healing early, it does not affect the duration for the other targets. This ability is usable %3 times per day.|RootedVitalityHealing|CON|ClericLVL/5",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Foundation of Faith ~ Rooted Vitality"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cleric Class Features.FoundationOfFaithClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RootedVitalityHealing|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A foundation of faith draws healing from the earth. As a swift action while standing on natural or worked stone, the foundation of faith can gain fast healing %1. This effect lasts for %2 rounds or until the foundation of faith loses contact with the natural or worked stone. Instead of gaining this fast healing herself, a foundation of faith can expend a use of this ability to instead touch up to six other creatures as a standard action to grant each creature half of the fast healing that the foundation of faith would receive (minimum fast healing 1). A recipient must be standing on natural or worked stone to receive this fast healing, and the fast healing lasts %2 or until the recipient leaves contact with natural or worked stone. If one recipient loses this fast healing early, it does not affect the duration for the other targets. This ability is usable %3 times per day.|RootedVitalityHealing|CON|ClericLVL/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RootedVitalityHealing|min(8,(ClericLVL-3)/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 106,
+    "record_key": "Foundation of Faith ~ Rooted Vitality"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

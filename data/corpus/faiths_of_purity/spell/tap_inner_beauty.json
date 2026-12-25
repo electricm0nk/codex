@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Tap Inner Beauty",
+    "school": "Divination",
+    "level": 1,
+    "description": "You gain a +2 insight bonus on all Charisma ability checks and Charisma-based skill checks."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_purity/fop_spells.lst",
+    "sha256": "29e8b4bdbfaa9c695ccc00a710cc5917e1863a1d77b9efc5d789628a3f50dfb3",
+    "line": 13,
+    "record_key": "Tap Inner Beauty"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

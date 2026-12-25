@@ -36,9 +36,9 @@
     "line": 10,
     "record_key": "Dysentery"
   },
-  "wiring_class": "display",
+  "wiring_class": "static",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "static:literal_magnitudes_only"
   ],
   "license": "OGL",
   "pi_field": null,

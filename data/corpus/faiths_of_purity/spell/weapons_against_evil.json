@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Weapons Against Evil",
+    "school": "Transmutation",
+    "level": 1,
+    "description": "Target weapons shed light and ignore the DR of some evil creatures."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_purity/fop_spells.lst",
+    "sha256": "29e8b4bdbfaa9c695ccc00a710cc5917e1863a1d77b9efc5d789628a3f50dfb3",
+    "line": 15,
+    "record_key": "Weapons Against Evil"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

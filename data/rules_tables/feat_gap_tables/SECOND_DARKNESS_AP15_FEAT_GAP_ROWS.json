@@ -1,0 +1,19 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/SECOND_DARKNESS_AP15_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Umbral Scion",
+      "category": "General",
+      "name": "Umbral Scion",
+      "description": "You develop more advanced spell-like abilities related to your drow heritage."
+    }
+  ]
+}

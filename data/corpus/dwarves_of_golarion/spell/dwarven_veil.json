@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Dwarven Veil",
+    "school": "Transmutation",
+    "level": 2,
+    "description": "The target gains a +2 circumstance bonus to checks to influence dwarves (such as Diplomacy, Intimidate, and so on)."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dwarves_of_golarion/dog_spells.lst",
+    "sha256": "2fe78118943e8e29351cb8dbfa291915b8b69305468ff2dfadae2d65db943e29",
+    "line": 20,
+    "record_key": "Dwarven Veil"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

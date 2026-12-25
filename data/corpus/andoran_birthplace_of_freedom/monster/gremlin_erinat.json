@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:52:51Z",
+  "data": {
+    "ability_keys": [
+      "pi_birthplace_of_freedom:monster_ability:erinat_discordant_aura",
+      "pi_birthplace_of_freedom:monster_ability:erinat_lashing_chains",
+      "pi_birthplace_of_freedom:monster_ability:erinat_malicious_mischief"
+    ],
+    "challenge_rating": "2",
+    "corpus_key": "Gremlin (Erinat)",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": true,
+    "key": "pi_birthplace_of_freedom:monster:gremlin_erinat",
+    "monster_class": "Fey:3",
+    "name": "Erinat",
+    "natural_attacks": [],
+    "race_subtype": null,
+    "race_type": "Fey",
+    "size": "T",
+    "source_page": "p.56",
+    "speeds": [
+      {
+        "feet": 30,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 4
+      },
+      {
+        "ability": "DEX",
+        "amount": 6
+      },
+      {
+        "ability": "CON",
+        "amount": 4
+      },
+      {
+        "ability": "INT",
+        "amount": -2
+      },
+      {
+        "ability": "WIS",
+        "amount": -2
+      },
+      {
+        "ability": "CHA",
+        "amount": 4
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_races.lst",
+    "sha256": "d698ea0ef914406c0d658d1539ab73050b1264e4099197f2e022706c132a976d",
+    "line": 10,
+    "record_key": "Gremlin (Erinat)"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

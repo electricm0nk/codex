@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:58Z",
+  "data": {
+    "key": "Vanity ~ Inherited",
+    "name": "Inherited (3 PP)",
+    "description": "A mentor or older relative who was a Pathfinder passed this wayfinder down to you, and it keeps a minor enchantment from its previous owner. When purchasing a wayfinder enhancement that would normally replace the wayfinder's ability to cast light with the ability to cast a different spell, the wayfinder retains the ability to cast light, allowing it to cast two different 0-level spells.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vanity ~ Inherited"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vanity.Vanities.WAYFINDER ENHANCEMENTS.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A mentor or older relative who was a Pathfinder passed this wayfinder down to you, and it keeps a minor enchantment from its previous owner. When purchasing a wayfinder enhancement that would normally replace the wayfinder's ability to cast light with the ability to cast a different spell, the wayfinder retains the ability to cast light, allowing it to cast two different 0-level spells."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities.lst",
+    "sha256": "9f96472c5059e7b152310d9963cfded64a51c47c1a4c683d9914433817dd96a2",
+    "line": 45,
+    "record_key": "Vanity ~ Inherited"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

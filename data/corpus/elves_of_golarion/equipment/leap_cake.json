@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 500.0,
+    "description": "For the next 10 minutes, you gain a +20 bonus on Jump checks. If you deliberately jump down from a height and succeed at a DC 15 Jump check, you take falling damage as if the fall were 20 feet shorter than normal (rather than 10 feet shorter). If you fall, you may make a Jump check instead of a Tumble check to treat the fall as 10 feet shorter.",
+    "key": "Leap Cake",
+    "name": "Leap Cake",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Mystical Meal.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "SPROP",
+        "value": "For the next 10 minutes, you gain a +20 bonus on Jump checks. If you deliberately jump down from a height and succeed at a DC 15 Jump check, you take falling damage as if the fall were 20 feet shorter than normal (rather than 10 feet shorter). If you fall, you may make a Jump check instead of a Tumble check to treat the fall as 10 feet shorter."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 20,
+    "path": "pathfinder/paizo/player_companion/elves_of_golarion/eog_equip.lst",
+    "record_key": "Leap Cake",
+    "sha256": "6c38ab16c1ec9188f3d0e71aefb58264d0fc4a7f5153a962855ee6f65a67ba08"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

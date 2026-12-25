@@ -318,6 +318,18 @@ class BookDirsAreTheRustBookTableTest(unittest.TestCase):
                 with self.assertRaises(ValueError, msg=label):
                     gate_mod.read_book_table(path)
 
+    def test_an_adventure_path_part_is_keyed_by_path_and_part_folder(self):
+        # decisions D-7: two parts that share a folder name (`players_guide`) are two books.
+        text = "pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[\n" \
+               '    "pathfinder/paizo/adventure_path/kingmaker/players_guide",\n' \
+               '    "pathfinder/paizo/adventure_path/jade_regent/players_guide",\n' \
+               '    "pathfinder/paizo/campaign_setting/inner_sea_primer",\n]);\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "system_books.rs"
+            path.write_text(text)
+            self.assertEqual([b for b, _ in gate_mod.read_book_table(path)],
+                             ["kingmaker_players_guide", "jade_regent_players_guide", "inner_sea_primer"])
+
 
 if __name__ == "__main__":
     unittest.main()

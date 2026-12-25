@@ -917,7 +917,21 @@ pub(super) fn resolve_holdable_rule_with_option(ctx: &mut RecordCtx, category: &
         return (Holdable::MissingRule { pool: super::ctx::slug(category), name: "[name withheld]".to_string() }, None);
     }
     ctx.defect("unresolved-references", format!("{}: {category}|{name}", ctx.record.id));
-    (Holdable::MissingRule { pool: super::ctx::slug(category), name: name.to_string() }, None)
+    (Holdable::MissingRule { pool: super::ctx::slug(category), name: without_glued_token(name).to_string() }, None)
+}
+
+/// A name with a next token glued on by a missing `|` in the row (`Trait ~ Urban AcolytePREALIGN:LN,NG`): the
+/// name before it. PCGen matches no rule by that name either; the sheet never prints the token.
+fn without_glued_token(name: &str) -> &str {
+    let b = name.as_bytes();
+    for i in (1..b.len()).filter(|&i| name.is_char_boundary(i) && name[i..].starts_with("PRE")) {
+        let tail = &b[i + 3..];
+        let caps = tail.iter().take_while(|c| c.is_ascii_uppercase()).count();
+        if caps > 0 && tail.get(caps) == Some(&b':') {
+            return name[..i].trim_end();
+        }
+    }
+    name
 }
 
 #[cfg(test)]
@@ -927,6 +941,14 @@ mod tests {
     use super::super::ctx::{CorpusIndex, RecordRef};
     use std::collections::{BTreeMap, BTreeSet};
     use std::path::PathBuf;
+
+    #[test]
+    fn a_name_with_a_glued_prerequisite_token_loses_the_token() {
+        assert_eq!(without_glued_token("Trait ~ Urban AcolytePREALIGN:LN,NG,TN"), "Trait ~ Urban Acolyte");
+        assert_eq!(without_glued_token("Prestidigitation"), "Prestidigitation");
+        assert_eq!(without_glued_token("PRESENCE: none"), "PRESENCE: none");
+        assert_eq!(without_glued_token("Élan PREx"), "Élan PREx");
+    }
 
     /// A minimal `PinnedTree` carrying only an `ability_category_parent` entry -- everything
     /// else `resolve_holdable_rule` never reads through `RecordCtx::resolve_rule_checked`.

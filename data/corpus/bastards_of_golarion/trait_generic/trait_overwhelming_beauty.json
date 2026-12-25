@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:13Z",
+  "data": {
+    "key": "Trait ~ Overwhelming Beauty",
+    "name": "Overwhelming Beauty",
+    "description": "The DC of your mind-affecting effects increases by 1 against creatures that have at least one of the same subtypes as you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Overwhelming Beauty"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.MagicTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.MagicTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Overwhelming Beauty]"
+      },
+      {
+        "key": "DESC",
+        "value": "The DC of your mind-affecting effects increases by 1 against creatures that have at least one of the same subtypes as you."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities.lst",
+    "sha256": "0070c2dff7a73a0e2325fdad89349f1efc3e69853acda32be1bd41bf525e4081",
+    "line": 40,
+    "record_key": "Trait ~ Overwhelming Beauty"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -3,7 +3,7 @@
   "completeness": "chassis_only",
   "data": {
     "category": "ArmsArmor",
-    "cost_gp": 0.0,
+    "cost_gp": 75.0,
     "description": null,
     "key": "Bone Mail",
     "name": "Bone Mail",

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_dragonslayers_handbook_dsh_equip_lst_13)",
+    "category": "General",
+    "name": "Codex-Named Unit (equipment_dragonslayers_handbook_dsh_equip_lst_13)",
+    "cost_gp": 50.0,
+    "weight_lbs": 0.5,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_equip.lst",
+    "sha256": "91a3849f352cd16824bdad29569123034f00819b68c555b3315ef115a94810c2",
+    "line": 13,
+    "record_key": "Codex-Named Unit (equipment_dragonslayers_handbook_dsh_equip_lst_13)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dragonslayers_handbook:dsh_equip.lst:13"
+  }
+}

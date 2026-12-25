@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T12:40:01Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Drunken Rager ~ Tolerance",
     "name": "Tolerance",
-    "class": "Drunken Rager",
+    "class": "Barbarian",
     "description": "As long as she has at least 1 drunken rage point, a drunken rager gains a +1 bonus on saves against effects that would nauseate, poison , or sicken her, as well as saves to avoid addiction or other ill effects associated with consuming alcohol.|floor(BarbarianLVL/3)",
     "raw_tokens": [
       {

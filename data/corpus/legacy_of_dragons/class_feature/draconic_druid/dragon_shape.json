@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Draconic Druid ~ Dragon Shape",
+    "name": "Dragon Shape",
+    "class": "Druid",
+    "description": "A draconic druid can't use wild shape to change into any of the usual forms available to a druid. Instead, she can use wild shape to change into a dragon-scaled version of herself with long fangs, gaining a natural armor bonus of +%1 to her AC, and her choice of a bite attack appropriate for her size or 2 claw attacks appropriate for her size but otherwise retaining her usual form.|1+(DruidLVL/4) She can spend two uses of wild shape to transform into a Medium dragon as per Form of the Dragon I.|PRECLASS:1,Druid=8 She can spend two uses to change into a Large dragon as per Form of the Dragon II.|PRECLASS:1,Druid=12 Each time that a draconic druid uses wild shape counts as a separate casting of the spell for the purpose of refreshing her uses of her breath weapon.|PRECLASS:1,Druid=8",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Draconic Druid ~ Dragon Shape"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.DraconicDruidClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DraconicDruidDragonShape|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A draconic druid can't use wild shape to change into any of the usual forms available to a druid. Instead, she can use wild shape to change into a dragon-scaled version of herself with long fangs, gaining a natural armor bonus of +%1 to her AC, and her choice of a bite attack appropriate for her size or 2 claw attacks appropriate for her size but otherwise retaining her usual form.|1+(DruidLVL/4)"
+      },
+      {
+        "key": "DESC",
+        "value": " She can spend two uses of wild shape to transform into a Medium dragon as per Form of the Dragon I.|PRECLASS:1,Druid=8"
+      },
+      {
+        "key": "DESC",
+        "value": " She can spend two uses to change into a Large dragon as per Form of the Dragon II.|PRECLASS:1,Druid=12"
+      },
+      {
+        "key": "DESC",
+        "value": " Each time that a draconic druid uses wild shape counts as a separate casting of the spell for the purpose of refreshing her uses of her breath weapon.|PRECLASS:1,Druid=8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Draconic Druid ~ Temp Bonuses|PREVAREQ:DraconicDruidDragonShape,1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|DraconicDruidDragonShape|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 240,
+    "record_key": "Draconic Druid ~ Dragon Shape"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

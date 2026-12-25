@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Masterpiece (Rat Quadrille)",
+    "category": "Masterpiece",
+    "name": "Masterpiece (Rat Quadrille)",
+    "description": "You learn the masterpiece The Rat Quadrille",
+    "prerequisites": [
+      "PRESKILL:1,Perform (Percussion Instruments)=4,Perform (Sing)=4",
+      "PRETEXT:Perform (percussion or sing) 4 ranks.",
+      "PREVARGTEQ:MasterpieceLVL,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_feats.lst",
+    "sha256": "cb76b7fb28862ad1cd360d84ef7fd538694c47b245b8cd0ea3e8d913eb5d8994",
+    "line": 31,
+    "record_key": "Masterpiece (Rat Quadrille)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

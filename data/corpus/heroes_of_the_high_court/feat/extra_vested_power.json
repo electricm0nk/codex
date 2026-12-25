@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Extra Vested Power",
+    "category": "General",
+    "name": "Extra Vested Power",
+    "description": "You have been invested with additional powers to guide your destiny. You gain an additional vested power. You must meet the level requirement for this vested power. [Special] You can take Extra Vested Power multiple times.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Invested Regent ~ Vested Power"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_feats.lst",
+    "sha256": "8ad4ab0d1554e07986a342bed5e483b93a7f14dde3a6c9d95193b88b83bfd469",
+    "line": 12,
+    "record_key": "Extra Vested Power"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

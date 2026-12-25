@@ -1,0 +1,1 @@
+{"var":"v5beed6fe86cd06c7","label":"Liberator Lockbreaker Bonus","declared_by":["second_darkness_players_guide:class_feature:lockbreaker"],"contributions":[{"rule_id":"second_darkness_players_guide:class:liberator","expr":{"Div":[{"ClassLevel":"liberator"},{"Const":2}]},"when":{"Compare":{"lhs":{"ClassLevel":"liberator"},"op":"Gte","rhs":{"Const":2}}}}],"provenance":{}}

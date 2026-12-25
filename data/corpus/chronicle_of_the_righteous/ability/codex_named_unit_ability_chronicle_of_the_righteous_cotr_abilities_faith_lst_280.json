@@ -48,9 +48,10 @@
     "line": 280,
     "record_key": "Codex-Named Unit (ability_chronicle_of_the_righteous_cotr_abilities_faith_lst_280)"
   },
-  "wiring_class": "display",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "display:no_magnitude_token"
+    "computed:pre_guard",
+    "derived:spells"
   ],
   "license": "PI-REDACTED",
   "pi_field": "name,raw_tokens",

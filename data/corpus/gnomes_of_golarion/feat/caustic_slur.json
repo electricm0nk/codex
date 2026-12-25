@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Caustic Slur",
+    "category": "General",
+    "name": "Caustic Slur",
+    "description": "You know exactly how to insult your favored enemies in order to make them lose their heads. As a standard action, you can make a Bluff check against one sort of favored enemy. Any creature of that type within 60 feet of you must make a Will saving throw or become angered. If an affected creature attacks you, it's treated as if it were using Power Attack (taking a penalty on attack rolls but gaining a bonus on damage rolls). If the creature already has the power attack feat, the attack penalty increases by 1 and the damage bonus increases by 2. These modifiers end when combat ends. This ability does not work on creatures that cannot understand you, though sometimes a simple gesture is sufficient for an intelligent opponent to catch your gist regardless of any language barrier.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.FavoredEnemy",
+      "PRERACE:1,Gnome,RACESUBTYPE=Gnome",
+      "PRESKILL:1,Bluff=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/gnomes_of_golarion/gnog_feats.lst",
+    "sha256": "f8915e5d2d1599f1328d715946079b485759ee8a0d7ddf5eeac908b44a0b8095",
+    "line": 14,
+    "record_key": "Caustic Slur"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

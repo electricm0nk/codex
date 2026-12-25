@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:01Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Ioun Wyrd ~ Ioun Affinity",
+    "delivery": "Supernatural",
+    "description": "An ioun wyrd may integrate %1 ioun stones into its body. Because an ioun wyrd sees all ioun stones as equal and gains no benefits from them, the wyrd's ioun stones can be swapped out by any creature the wyrd trusts.",
+    "description_variables": [
+      "1+HD/2"
+    ],
+    "facet": "SpecialQuality",
+    "key": "familiar_folio:monster_ability:ioun_wyrd_ioun_affinity",
+    "name": "Ioun Affinity",
+    "owners": [
+      "familiar_folio:monster:ioun_wyrd"
+    ],
+    "rename": null,
+    "source_page": "p.30",
+    "traits": [
+      "IounWyrdRacialTrait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_race.lst",
+    "sha256": "e206fde0c44e6b16bf24a9d7239a88e592d65fa3b2de3aeb8c29898cafb6dae8",
+    "line": 37,
+    "record_key": "Ioun Wyrd ~ Ioun Affinity"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

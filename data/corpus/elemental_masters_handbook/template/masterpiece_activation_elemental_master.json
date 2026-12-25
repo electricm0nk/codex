@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:56Z",
+  "data": {
+    "key": "Masterpiece Activation Elemental Master",
+    "name": "Masterpiece Activation Elemental Master",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Blazing Rondo|PREMULT:1,[PRESPELL:1,Masterpiece (Blazing Rondo)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Blazing Rondo)]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Dance of Captivating Desire|PREMULT:1,[PRESPELL:1,Masterpiece (Dance of Captivating Desire)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Dance of Captivating Desire)]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_templates.lst",
+    "sha256": "e35b52709b330cf27cc1088a207eea42c6b2d9711e559d4cfab25b9c69e12729",
+    "line": 8,
+    "record_key": "Masterpiece Activation Elemental Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

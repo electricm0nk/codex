@@ -5,6 +5,9 @@
   "kinds": {
     "ability": {
       "excluded": {},
+      "files": [
+        "sos_abilities.lst"
+      ],
       "held": 330,
       "pcgen": 330
     },
@@ -16,47 +19,60 @@
           "seekers_of_secrets:class:student_of_war"
         ]
       },
+      "files": [
+        "_pfs/pfs_sos_classes.lst",
+        "sos_classes.lst"
+      ],
       "held": 0,
       "pcgen": 3
     },
     "class_feature": {
       "excluded": {},
+      "files": [
+        "sos_abilities_class.lst"
+      ],
       "held": 36,
       "pcgen": 36
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "sos_equip_arms_armor.lst",
+        "sos_equip_general.lst",
+        "sos_equip_magic_items.lst"
+      ],
       "held": 97,
       "pcgen": 97
     },
     "equipment_modifier": {
       "excluded": {},
+      "files": [
+        "sos_equipmods.lst"
+      ],
       "held": 82,
       "pcgen": 82
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "sos_feats.lst"
+      ],
       "held": 3,
       "pcgen": 3
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "seekers_of_secrets:spell:book_ward",
-          "seekers_of_secrets:spell:questing_stone",
-          "seekers_of_secrets:spell:revelation",
-          "seekers_of_secrets:spell:scrivener_s_chant",
-          "seekers_of_secrets:spell:teleport_trap"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "sos_spells.lst"
+      ],
+      "held": 5,
       "pcgen": 5
     }
   },
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 548,
+    "records_processed": 553,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3
@@ -65,24 +81,6 @@
   "needs": [],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/campaign_setting/seekers_of_secrets",
-  "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id seekers_of_secrets --pcgen-path pathfinder/paizo/campaign_setting/seekers_of_secrets (after the join's generators), then check",
-      "what": "class: 3 unit(s) not made in the lane",
-      "where": "data/corpus/seekers_of_secrets/class/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id seekers_of_secrets --pcgen-path pathfinder/paizo/campaign_setting/seekers_of_secrets (after the join's generators), then check",
-      "what": "spell: 5 unit(s) not made in the lane",
-      "where": "data/corpus/seekers_of_secrets/spell/"
-    },
-    {
-      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/seekers_of_secrets\"/*.pcc",
-      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
-      "where": "pathfinder/paizo/campaign_setting/seekers_of_secrets/*.pcc"
-    }
-  ],
   "registry": {
     "book_dirs": [
       {}
@@ -91,6 +89,17 @@
       {
         "at": 61,
         "date": "2009-10"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 132,
+        "module": "seekers_of_secrets"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 36
       }
     ],
     "class_feature_primary_files": [
@@ -157,6 +166,16 @@
         "at": 44
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 87
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 87
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 61,
@@ -174,6 +193,80 @@
         "at": 61,
         "variant": "SeekersOfSecrets"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 123,
+        "code": "SOS"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 87,
+        "code": "SOS"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 87,
+        "code": "SOS"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 117,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Seekers of Secrets - A Guide to the Pathfinder Society",
+        "lst_rel": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_spells.lst",
+        "spell_id": "seekers_of_secrets",
+        "table_id": "seekers_of_secrets/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 87,
+        "spell_id": "seekers_of_secrets"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 87,
+        "spell_file": "sos_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 87
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 87
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 87,
+        "code": "SOS"
+      }
     ]
-  }
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id seekers_of_secrets --pcgen-path pathfinder/paizo/campaign_setting/seekers_of_secrets (after the join's generators), then check",
+      "what": "class: 3 unit(s) not made in the lane",
+      "where": "data/corpus/seekers_of_secrets/class/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/seekers_of_secrets\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/seekers_of_secrets/*.pcc"
+    }
+  ]
 }

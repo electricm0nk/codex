@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Blood Summoner ~ Blood Offering",
     "name": "Blood Offering",
-    "class": "Blood Summoner",
+    "class": "Summoner",
     "description": "The blood summoner can sacrifice a flask of fresh blood to aid and appease an evil outsider.",
     "raw_tokens": [
       {

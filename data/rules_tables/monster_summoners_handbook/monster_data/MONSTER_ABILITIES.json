@@ -1,0 +1,181 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "monster_summoners_handbook/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "monster_summoners_handbook",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Aerial Creature ~ Bonus Damage",
+      "name": "Aerial Creature ~ Bonus Damage",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "An aerial creature deals an additional  1 point  %1d6 points  of electricity damage on attacks with natural weapons and metal weapons.",
+      "description_variables": [
+        "AerialCreatureBonusDamage"
+      ],
+      "source_page": "p.18",
+      "owners": [],
+      "source_file": "msh_abilities_race",
+      "source_line": 11,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Aerial Creature ~ Movement Bonus",
+      "name": "Aerial Creature ~ Movement Bonus",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "[NOT IMPLEMENTED] An aerial creature gains a fly speed equal to its highest speed with perfect maneuverability (maximum fly speed of 10 feet per HD)",
+      "description_variables": [],
+      "source_page": "p.18",
+      "owners": [],
+      "source_file": "msh_abilities_race",
+      "source_line": 12,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Aqueous Creature ~ Bonus Damage",
+      "name": "Aqueous Creature ~ Bonus Damage",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "An aqueous creature deals an additional  1 point  %1d6 points  of cold damage on attacks with natural weapons and metal weapons.",
+      "description_variables": [
+        "AqueousCreatureBonusDamage"
+      ],
+      "source_page": "p.19",
+      "owners": [],
+      "source_file": "msh_abilities_race",
+      "source_line": 13,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Aqueous Creature ~ Movement Bonus",
+      "name": "Aqueous Creature ~ Movement Bonus",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "[NOT IMPLEMENTED] An aqueous creature gains a swim speed equal to its highest speed + 10 ft.",
+      "description_variables": [],
+      "source_page": "p.19",
+      "owners": [],
+      "source_file": "msh_abilities_race",
+      "source_line": 14,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Chthonic Creature ~ Bonus Damage",
+      "name": "Chthonic Creature ~ Bonus Damage",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A chthonic creature deals an additional  1 point  %1d6 points  of acid damage on attacks with natural weapons.",
+      "description_variables": [
+        "ChthonicCreatureBonusDamage"
+      ],
+      "source_page": "p.19",
+      "owners": [],
+      "source_file": "msh_abilities_race",
+      "source_line": 15,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Chthonic Creature ~ Movement Bonus",
+      "name": "Chthonic Creature ~ Movement Bonus",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "[NOT IMPLEMENTED] A chthonic creature gains a burrow speed equal to half its highest speed (its tunnels always collapse behind it, and never leave behind a usable passage)",
+      "description_variables": [],
+      "source_page": "p.19",
+      "owners": [],
+      "source_file": "msh_abilities_race",
+      "source_line": 16,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Dark Creature ~ Shadow Blend",
+      "name": "Dark Creature ~ Shadow Blend",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "In any illumination other than bright light, a dark creature blends into the shadows, giving it concealment (20%% miss chance). If it already has concealment, the miss chance gained from concealment increases to 50%% (though this does not count as total concealment). A dark creature can suspend or resume this ability as a free action.",
+      "description_variables": [],
+      "source_page": "p.19",
+      "owners": [],
+      "source_file": "msh_abilities_race",
+      "source_line": 17,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Fiery Creature ~ Bonus Damage",
+      "name": "Fiery Creature ~ Bonus Damage",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A fiery creature deals an additional  1 point  %1d6 points  of fire damage on attacks with natural weapons and metal weapons.",
+      "description_variables": [
+        "FieryCreatureBonusDamage"
+      ],
+      "source_page": "p.19",
+      "owners": [],
+      "source_file": "msh_abilities_race",
+      "source_line": 18,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Primordial Creature ~ Bonus Damage",
+      "name": "Primordial Creature ~ Bonus Damage",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "[NOT IMPLEMENTED] A primordial creature's damage dice for one primary natural weapon increases as if the creature were one size larger (if the creature has more than one primary attack, the increased damage is applied to the first attack type it has from this list: bite, claw, slam, gore, talon, sting).",
+      "description_variables": [],
+      "source_page": "p.19",
+      "owners": [],
+      "source_file": "msh_abilities_race",
+      "source_line": 19,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Primordial Creature ~ Spell-Like Abilities",
+      "name": "Primordial Creature ~ Spell-Like Abilities",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [],
+      "description": null,
+      "description_variables": [],
+      "source_page": "p.19",
+      "owners": [],
+      "source_file": "msh_abilities_race",
+      "source_line": 20,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

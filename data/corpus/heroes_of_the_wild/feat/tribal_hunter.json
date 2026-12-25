@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Combat",
+      "Teamwork"
+    ],
+    "key": "Tribal Hunter",
+    "category": "Combat,Teamwork",
+    "name": "Tribal Hunter",
+    "description": "You are trained to take down large prey as part of a group. When either you or an ally with this feat is adjacent to and flanking an opponent that is larger than either of you, you both are considered to be flanking the opponent as long as you remain adjacent to it.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Animal Affinity",
+      "PRETEXT:Animal Affinity."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_feats.lst",
+    "sha256": "79bbe813d42825c80cefb2f7ad5df444a0a5d89a01b08ad8982d7547e7aa95bd",
+    "line": 30,
+    "record_key": "Tribal Hunter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

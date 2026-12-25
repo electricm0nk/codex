@@ -1,0 +1,299 @@
+{
+  "campaign": "Goblins of Golarion",
+  "generated_by": "scripts/book_lane.py",
+  "id": "goblins_of_golarion",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "goog_abilities.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "deity": {
+      "excluded": {},
+      "files": [
+        "goog_deities.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "domain": {
+      "excluded": {},
+      "files": [
+        "goog_domains.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "goog_equip_general.lst",
+        "goog_equip_magic_items.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "goog_feats.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "goog_abilities_race.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "goog_abilities_race.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "goog_spells.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "goog_abilities.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "isogl": true,
+    "records_processed": 57,
+    "records_redacted": 7,
+    "third_party_copyright_lines": [
+      2
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/goblins_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 114,
+        "date": "2011-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 72,
+        "module": "goblins_of_golarion"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 80,
+        "code": "GOOG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 90
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 90
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 90
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 90,
+        "code": "GOOG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 90
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 86
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 68,
+        "variant": "Goog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 68
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 68
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 68
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 27
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 27
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 21
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 21
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 43,
+        "monster_name": "GOOG"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 43,
+        "code": "GOOG",
+        "label": "GOOG"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 43,
+        "code": "GOOG"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 85,
+        "variant": "Goog"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 85,
+        "variant": "Goog"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 85,
+        "variant": "Goog"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 63,
+        "code": "GOOG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 27,
+        "code": "GOOG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 27,
+        "code": "GOOG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 57,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Goblins of Golarion",
+        "lst_rel": "pathfinder/paizo/player_companion/goblins_of_golarion/goog_spells.lst",
+        "spell_id": "goblins_of_golarion",
+        "table_id": "goblins_of_golarion/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 27,
+        "spell_id": "goblins_of_golarion"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 27,
+        "spell_file": "goog_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 27
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 27
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 27,
+        "code": "GOOG"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/goblins_of_golarion\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [2] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/goblins_of_golarion/*.pcc"
+    }
+  ]
+}

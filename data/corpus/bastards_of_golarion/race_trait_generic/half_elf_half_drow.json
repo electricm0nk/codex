@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:14Z",
+  "data": {
+    "key": "Half-Elf ~ Half-Drow",
+    "name": "Half-Drow (Darkborn)",
+    "description": "Brutalized from birth, halfdrow are the lowest of the low in drow society, and often grow up to be pitiless, hateful beings.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Elf ~ Half-Drow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Half-Elf Heritage"
+      },
+      {
+        "key": "DESC",
+        "value": "Brutalized from birth, halfdrow are the lowest of the low in drow society, and often grow up to be pitiless, hateful beings."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Half-Elf ~ Half-Drow|Bonus Language ~ Undercommon"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_race.lst",
+    "sha256": "1c840847998d7194e9d4de5b932eb7d8aec0370af5cc6cfb26f069287aa2389f",
+    "line": 44,
+    "record_key": "Half-Elf ~ Half-Drow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

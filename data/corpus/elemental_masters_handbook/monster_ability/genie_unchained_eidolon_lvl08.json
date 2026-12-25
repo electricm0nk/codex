@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:59Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Genie ~ Unchained Eidolon LVL08",
+    "delivery": null,
+    "description": "At 8th level, genie eidolons gain either the flight evolution (using magic) with a speed equal to their base speed; the burrow evolution; or the gills evolution, plus the swim evolution twice, gaining a swim speed equal to their base speed + 20 feet.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "elemental_masters_handbook:monster_ability:genie_unchained_eidolon_lvl08",
+    "name": "Eidolon Progession Lv.8",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "GenieLVL8"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/support/emh_abilities_race_pu.lst",
+    "sha256": "f257340b4cc55d59766a9c3e17e0e3505a29875673d221c4a174e14adcd48a3b",
+    "line": 16,
+    "record_key": "Genie ~ Unchained Eidolon LVL08"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

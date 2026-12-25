@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Negotiator ~ Master of Rhetoric",
     "name": "Master of Rhetoric",
-    "class": "Negotiator",
+    "class": "Bard",
     "description": "The negotiator can take 10 on any Bluff, Diplomacy, Intimidate, Knowledge (local), or Sense Motive check if he has ranks in that skill. In addition, the negotiator can take 20 on one of those skill checks (without spending any additional time). The negotiator can do this",
     "raw_tokens": [
       {

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Lion Blade ~ Inspire Self",
+    "name": "Inspire Self",
+    "class": "Lion Blade",
+    "description": "A Lion Blade learns a quiet, throaty chanting that puts her in a light trance, increasing her focus on the task at hand. The Lion Blade gains a +2 competence bonus on skill checks with a particular skill as long as she is able to continue her chant. The bonus increases to +4 at 5th level and +6 at 9th level. The GM may rule that certain uses of this ability are infeasible- chanting to make the Lion Blade move more quietly, for example, is self-defeating. The effect lasts as long as the Lion Blade concentrates, up to a maximum of 2 minutes. Inspire self is a mind-affecting ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lion Blade ~ Inspire Self"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.Lion Blade Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A Lion Blade learns a quiet, throaty chanting that puts her in a light trance, increasing her focus on the task at hand. The Lion Blade gains a +2 competence bonus on skill checks with a particular skill as long as she is able to continue her chant. The bonus increases to +4 at 5th level and +6 at 9th level. The GM may rule that certain uses of this ability are infeasible- chanting to make the Lion Blade move more quietly, for example, is self-defeating. The effect lasts as long as the Lion Blade concentrates, up to a maximum of 2 minutes. Inspire self is a mind-affecting ability."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_abilities_class.lst",
+    "sha256": "29cb4f74d51e78a82c6a90686967ac23d62a21e888f2d3a2baa51ba2f61d2e93",
+    "line": 8,
+    "record_key": "Lion Blade ~ Inspire Self"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

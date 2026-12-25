@@ -1,0 +1,115 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/LEGACY_OF_DRAGONS_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Brood Defender",
+      "category": "General",
+      "name": "Brood Defender",
+      "description": "When someone under your protection is set upon, you react viciously against the attacker. If an opponent misses its attack on an ally after you successfully used the aid another action to improve that ally's AC this round, you can attempt an Intimidate check as an immediate action to demoralize that opponent."
+    },
+    {
+      "key": "Draconian Law",
+      "category": "General",
+      "name": "Draconian Law",
+      "description": "Your code of honor extends to all aspects of life, including the judgment of your foes. When fighting an enemy you've witnessed breaking the law, you gain a +1 circumstance bonus on your first attack roll and on all damage rolls against that target until it has been tried for its crime."
+    },
+    {
+      "key": "Draconic Manifestation",
+      "category": "General",
+      "name": "Draconic Manifestation",
+      "description": "You've unlocked more than just the ability to emulate the claws of your draconic forebear. You now invoke other traits of your bloodline. As a free action when manifesting claws (as per the sorcerer bloodline ability), you infuse yourself with other dormant powers of your draconic bloodline. If you're a bloodrager, you gain the benefits of this feat as a free action, but only while bloodraging; the ability lasts for rounds per day. These rounds need not be used consecutively."
+    },
+    {
+      "key": "Draconic Heritage",
+      "category": "General",
+      "name": "Draconic Heritage",
+      "description": "The power of dragons flows through your veins and you have awakened its potential. Choose one type of dragon. You gain the draconic heritage ability from your chosen dragon type. [Special] You can take this feat only once. If you ever gain a bloodrager or sorcerer bloodline, you must take draconic as your chosen bloodline (or a bloodline tied to some other creature of the dragon type, as approved by your GM)."
+    },
+    {
+      "key": "Linnorm Style",
+      "category": "Combat",
+      "name": "Linnorm Style",
+      "description": "Your open stance invites opponents to attack you, and like a linnorm's death curse, your retributive strikes punish those foolish enough to accept the invitation. While using this style, you take a -2 penalty to your AC against melee attacks. After a creature makes a melee attack against you, you can choose to add your Wisdom bonus to the damage from your unarmed strikes against that creature, rather than your Strength bonus. If you can normally add your Dexterity bonus to the attack's damage, you can instead replace it with your Wisdom bonus. This lasts until the beginning of the target creature's next turn."
+    },
+    {
+      "key": "Linnorm Vengeance",
+      "category": "Combat",
+      "name": "Linnorm Vengeance",
+      "description": "Your rigorous training allows you to redirect some of the energy from blows you take, turning your enemies' strength against them. Even death can't stop you from having your revenge. While you're using the Linnorm Style feat and an enemy hits you with a melee attack, you gain a +2 bonus on unarmed strike attack rolls you make against that creature until the beginning of that creature's next turn. If a creature's melee attack would normally miss you, you can allow it to hit you to gain this bonus; the attack deals the minimum amount of damage (as though the attacker had rolled a natural 1 on each damage die). Furthermore, if a melee attack deals enough damage to knock you unconscious or kill you, you can make a single retaliatory unarmed strike attack against that opponent as a free action before you drop unconscious or die. If you do so, when you are restored to consciousness or to life, you are stunned for 1 round."
+    },
+    {
+      "key": "Linnorm Wrath",
+      "category": "Combat",
+      "name": "Linnorm Wrath",
+      "description": "With practiced ease, you answer a blow with a blow. Even when you are overwhelmed, your body deflects the force of the strike back to the attacker as a stunning wave of energy. When you use the Linnorm Vengeance feat to allow an enemy to hit you, you can make a retaliatory unarmed strike attack against that opponent as an immediate action. This acts as an attack of opportunity, and counts against the number of attacks of opportunity you can make each round. Additionally, once per day when a melee attack deals enough damage to knock you unconscious or kill you, the attacker must succeed at a Fortitude saving throw (DC ) or be stunned for 1 round. This save occurs after you make the retaliatory unarmed strike granted by the Linnorm Vengeance feat."
+    },
+    {
+      "key": "Relic Familiarity",
+      "category": "General",
+      "name": "Relic Familiarity",
+      "description": "Your clan had an impressive collection of ancient artifacts, and you often see things on your journey that remind you of items in the clan hoard. You gain a +2 bonus on Appraise checks to determine an item's value and on Spellcraft checks to determine an item's magic properties. For every 5 points by which you exceed the DC, you can determine additional details about the item at the GM's discretion, such as its country of origin, the crafter's race, techniques employed in its creation, or whether it has any historical significance."
+    },
+    {
+      "key": "Sincere Flattery",
+      "category": "General",
+      "name": "Sincere Flattery",
+      "description": "Wyvarans have little skill in creating original art, but they have proven to be experts in imitating and even improving on it. You gain a +4 circumstance bonus on Craft checks to recreate an object you have seen before. You can spend 1 week studying the object to increase the circumstance bonus to +8. This doesn't include the time spent crafting the item."
+    },
+    {
+      "key": "Tail Maneuvers",
+      "category": "General",
+      "name": "Tail Maneuvers",
+      "description": "You can use your tail to help you maneuver more adroitly on the battlefield. If you don't use your tail to make an attack, you gain a +2 bonus to your CMD and on any combat maneuver checks you attempt until the beginning of your next turn."
+    },
+    {
+      "key": "Tatzlwyrm Claw Style",
+      "category": "Combat",
+      "name": "Tatzlwyrm Claw Style",
+      "description": "Your curled fingers can tear into opponents' flesh and snatch free grappled allies. You can choose for your unarmed attacks to deal slashing damage. If you strike a target that has another creature grappled or pinned, as a swift action you can immediately attempt a grapple combat maneuver check against the target's CMD. If you succeed at the check, you can force the target to release a grappled creature or switch a pinned creature to being merely grappled."
+    },
+    {
+      "key": "Tatzlwyrm Grappler",
+      "category": "General",
+      "name": "Tatzlwyrm Grappler",
+      "description": "You can twist and bend in a way that makes you extremely difficult to grab. While you're using the Tatzlwyrm Style feat, whenever an opponent attempts to initiate a grapple against you, you can attempt an Escape Artist check. If the result is higher than your CMD, you can use the result as your CMD against that combat maneuver. You must be aware of the attack and not flat-footed."
+    },
+    {
+      "key": "Tatzlwyrm Rake",
+      "category": "General",
+      "name": "Tatzlwyrm Rake",
+      "description": "You can immobilize your foe without using your arms. While using the Tatzlwyrm Style feat, you can attempt a combat maneuver check to maintain a grapple without using your arms. You must use at least two limbs in order to do this, and if you use all your legs, you can't take any movement while maintaining the grapple. If your combat maneuver check succeeds by 10 or more, you are able to make a single unarmed attack against the target of the grapple as a swift action."
+    },
+    {
+      "key": "Wyvaran Spellcasting",
+      "category": "General",
+      "name": "Wyvaran Spellcasting",
+      "description": "Your unique physiology makes you particularly adept at wielding draconic magic. [NOT IMPLEMENTED] Select one spell you can cast that you gained through your draconic bloodline, the Scalykind domain (Inner Sea World Guide), or the Dragon subdomain (Inner Sea Gods). It must be at least 1 spell level lower than the highest-level spell you can cast. You can cast this spell as a spell-like ability twice per day."
+    },
+    {
+      "key": "Wyvern Fury Style",
+      "category": "Combat",
+      "name": "Wyvern Fury Style",
+      "description": "You can combine sweeping attacks with a whip and quick stabs with a blade, imitating a wyvern's powerful bite and tail tipped with a stinger. While using this style, you can make attacks with a dagger, punching dagger, scorpion whip, spiked gauntlet, or whip when using a flurry of blows or brawler's flurry. Only one of these attacks can be made with a whip or scorpion whip. [Normal] You can make a flurry of blows attack using unarmed strikes and monk weapons, and you can make a brawler's flurry attack using unarmed strikes, weapons from the close fighter weapon group, and monk weapons."
+    },
+    {
+      "key": "Wyvern Sting",
+      "category": "General",
+      "name": "Wyvern Sting",
+      "description": "You can use your whip like a wyvern's sting, forcing foes to give it their undivided attention. While using Wyvern Fury Style, if you successfully attack a foe with a whip or scorpion whip, as a swift action you can choose one ally. Until the beginning of your next turn, that ally can leave spaces threatened by that foe without provoking an attack of opportunity from the foe."
+    },
+    {
+      "key": "Wyvern Wing",
+      "category": "General",
+      "name": "Wyvern Wing",
+      "description": "Like a wyvern on the wing, you command a fluid style that enables you to make attacks while moving. While using the Wyvern Style feat, if you use flurry of blows or brawler's flurry and take a 5-foot step, you can take an additional 5-foot step. You can take this extra 5-foot step only between two attacks in your flurry, but you can take both your 5-foot steps consecutively without making an attack between them. [Normal] When you take a 5-foot step, you are allowed to move only once."
+    }
+  ]
+}

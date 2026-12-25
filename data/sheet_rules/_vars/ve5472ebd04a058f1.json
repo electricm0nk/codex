@@ -1,0 +1,1 @@
+{"var":"ve5472ebd04a058f1","label":"Nanite Surge Times","declared_by":["mythic_adventures:feat:android_nanite_surge"],"contributions":[{"rule_id":"mythic_adventures:feat:android_nanite_surge","expr":{"Const":1},"when":"Always"},{"rule_id":"people_of_the_stars:feat:extra_surge","expr":{"Const":1},"when":"Always"}],"provenance":{}}

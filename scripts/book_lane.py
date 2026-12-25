@@ -6,7 +6,16 @@
                                                         excluded: not in the pinned data, ambiguous), tab-separated
   book_lane.py run --id <id> --pcgen-path <path> [--repo <root>]
                                                         writes <repo>/data/corpus/<id>/book.json and LICENSE.json
-  book_lane.py check --id <id> [--repo <root>]          the lane check (below); exit 0 = green
+  book_lane.py check --id <id> [--repo <root>] [--after-join]
+                                                        the lane check (below); exit 0 = green
+  book_lane.py make --id <id> --kind <k> [--kind ...] [--repo <root>]
+                                                        on a lane folder (its book.json gives the path): make the
+                                                        records of the named Python kinds (MADE_KINDS) for the units
+                                                        not held, then recount book.json, its registry kept
+  book_lane.py files --id <id> --kind <k> [--kind ...] [--repo <root>]
+                                                        the PCGen files (corpus-relative, sub-folder included) the
+                                                        kind's units come from, from book.json, one per line; a file
+                                                        the gap generator must not read is printed as a # line
 
 `run` counts the book's units with the work-inventory rules (`book_inventory_producer.enumerate_corpus`, the
 book added in memory beside the `BOOK_DIRS` rows, so no shared file is edited), reads the license split from the
@@ -18,7 +27,8 @@ in book.json. Running `run` again after the join's generators wrote records reco
 `check` reads only the book's own folder and the PCGen oracle: book.json schema; per kind held plus excluded
 equals PCGen; the held count equals the records on disk; every record has a `license`; a redacted record's
 `pi_field` carries the marker; each needed book is held (its folder is in data/corpus) or is a PCGen book folder
-(a lane), or is an excluded need with its reason (run writes a todo entry for it); every JSON file parses; the oracle is on the pin book.json names.
+(a lane), or is an excluded need with its reason (run writes a todo entry for it); every JSON file parses; the oracle is on the pin book.json names;
+the folder holds a record, unless units still wait for the join (with `--after-join`, the join is done: none may wait).
 
 Exit: 0 ok; 1 check failed or refused; 2 usage.
 """
@@ -199,7 +209,21 @@ def held_sources(book_root: str) -> dict[str, set[tuple[str, int]]]:
     return out
 
 
-def run(repo: str, book: str, rel: str) -> dict:
+def kind_files(book_dir: str, units: list[dict]) -> dict[str, list[str]]:
+    """Kind -> the files its units come from, relative to the book folder (sub-folder included: the inventory
+    names only the file)."""
+    where: dict[str, list[str]] = {}
+    for dirpath, _d, files in os.walk(book_dir):
+        for f in files:
+            where.setdefault(f, []).append(os.path.relpath(os.path.join(dirpath, f), book_dir))
+    out: dict[str, set[str]] = {}
+    for u in units:
+        out.setdefault(u["kind"], set()).update(where.get(u["file"], [u["file"]]))
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def run(repo: str, book: str, rel: str, only: set[str] | None = None) -> dict:
+    """`only`: make the records of these Python kinds alone (`make`); the recount is the whole book either way."""
     corpus, repo_dir = INV.oracle_paths()
     sha = INV.pinned_sha(REPO, repo_dir)
     if not os.path.isdir(os.path.join(corpus, rel)) or not any(f.endswith(".pcc") for f in os.listdir(os.path.join(corpus, rel))):
@@ -215,7 +239,9 @@ def run(repo: str, book: str, rel: str) -> dict:
         raise Refused("UNCLASSIFIED_FILES " + " ".join(en[book]["unknown"]))
     units = [u for u in units if u["source_book"] == book]
     root = os.path.join(repo, "data", "corpus", book)
-    lane_todo = make_records(repo, corpus, book, rel, units, root)
+    before = {p: open(p, "rb").read() for _k, p in records(root)}
+    lane_todo = make_records(repo, corpus, book, rel, units, root, only)
+    keep_unchanged_stamps(before)
     lic, third_lines = license_split(corpus, rel)
     tp_names = third_party_names(third_lines)
     held = held_sources(root)
@@ -230,6 +256,8 @@ def run(repo: str, book: str, rel: str) -> dict:
             continue
         third = u["id"] in INV.THIRD_PARTY_LEFT_OUT or any(re.search(rf"\b{re.escape(n)}\b", u["name"].lower()) for n in tp_names)
         k["excluded"].setdefault(THIRD_PARTY if third else JOIN, []).append(u["id"])
+    for kind, files in kind_files(os.path.join(corpus, rel), units).items():
+        kinds[kind]["files"] = files
     for k in kinds.values():
         for ids in k["excluded"].values():
             ids.sort()
@@ -259,15 +287,23 @@ def run(repo: str, book: str, rel: str) -> dict:
         "kinds": dict(sorted(kinds.items())), "needs": book_needs, "todo": todo,
         "generated_by": "scripts/book_lane.py",
     }
-    write_json(os.path.join(root, "book.json"), manifest)
+    path = os.path.join(root, "book.json")
+    if os.path.isfile(path):  # keys run does not make (`registry`, written by book_registry.py --join) stay
+        old = json.load(open(path, encoding="utf-8"))
+        manifest.update({k: v for k, v in old.items() if k not in manifest})
+    write_json(path, manifest)
     write_license(root, book, rel, manifest["license"])
     return manifest
 
 
+# The gap generators (gen_feat_gap_tables, gen_equipment_gap_tables) read every row of a listed file as the kind.
+GAP_FILE_WORD = {"feat": "feat", "equipment": "equip", "equipment_modifier": "equip"}
 PY_KINDS = ("template", "power", "domain", "language", "skill", "deity")  # ingest_simple_filename_kinds TARGET_KINDS
+MADE_KINDS = PY_KINDS + ("ability", "race_trait", "trait")
 
 
-def make_records(repo: str, corpus: str, book: str, rel: str, units: list[dict], root: str) -> list[dict]:
+def make_records(repo: str, corpus: str, book: str, rel: str, units: list[dict], root: str,
+                 only: set[str] | None = None) -> list[dict]:
     """The one-book record steps. The Python ingests read a work-inventory made in memory for this book only (a
     temp file outside the repo) and write `<repo>/data/corpus/<book>/`; then `book_lane_data` (the prebuilt Rust
     part, workflow-instruction.md 4.1) runs on that folder. Returns todo entries for steps that could not run."""
@@ -287,17 +323,21 @@ def make_records(repo: str, corpus: str, book: str, rel: str, units: list[dict],
                                      for u in inv_units if (u["source_file"], u["source_line"]) not in held]})
         out_root = os.path.join(repo, "data", "corpus")
         with open(os.devnull, "w") as null, contextlib.redirect_stdout(null):
-            if any(u["kind"] in PY_KINDS for u in inv_units):
+            if any(u["kind"] in PY_KINDS and (only is None or u["kind"] in only) for u in inv_units):
                 simple = importlib.import_module("ingest_simple_filename_kinds")
                 if simple.main(["--inventory", inv_path, "--pcgen-root", corpus, "--out-root", out_root,
                                 "--book", book]) != 0:
                     raise Refused("ingest_simple_filename_kinds failed")
             for mod, kind, argv in (("ingest_ability", "ability", []),
-                                    ("ingest_race_trait_generic", "race_trait", ["--ledger", ledger])):
-                if not any(u["kind"] == kind for u in inv_units):
+                                    ("ingest_race_trait_generic", "race_trait", ["--ledger", ledger]),
+                                    ("ingest_generic_kind", "trait", ["--kind", "trait", "--ledger", ledger])):
+                if not any(u["kind"] == kind for u in inv_units) or (only is not None and kind not in only):
                     continue
                 m = importlib.import_module(mod)
                 m.REPO_ROOT, m.INVENTORY_PATH = repo, inv_path  # module globals: the lane's tree, this book only
+                # The ingests find a book's folder by its name; an adventure-path part's id is not its folder name.
+                tree_index = m.__dict__.setdefault("_tree_dir_index", m.build_dir_index)
+                m.build_dir_index = lambda r, _t=tree_index: {**_t(r), book: [os.path.join(corpus, rel)]}
                 saved, sys.argv = sys.argv, [mod] + argv
                 try:
                     if m.main() != 0:
@@ -316,6 +356,22 @@ def make_records(repo: str, corpus: str, book: str, rel: str, units: list[dict],
             raise Refused(f"book_lane_data exit {r.returncode}: {r.stderr.strip()}")
         print(r.stdout.strip(), file=sys.stderr)
     return todo
+
+
+def keep_unchanged_stamps(before: dict[str, bytes]) -> None:
+    """A rerun re-stamps `ingested_at` on every record it rewrites; a record that differs in nothing else keeps
+    its old bytes, so a rerun changes only the records it really changed."""
+    def unstamped(raw: bytes) -> dict:
+        d = json.loads(raw)
+        d.pop("ingested_at", None)
+        return d
+    for p, old in before.items():
+        if not os.path.isfile(p):
+            continue
+        new = open(p, "rb").read()
+        if new != old and unstamped(new) == unstamped(old):
+            with open(p, "wb") as fh:
+                fh.write(old)
 
 
 def write_json(path: str, doc: dict) -> None:
@@ -373,7 +429,7 @@ def write_license(root: str, book: str, rel: str, lic: dict) -> None:
 
 # --- the check ----------------------------------------------------------------------------------------
 
-def check(repo: str, book: str) -> list[str]:
+def check(repo: str, book: str, after_join: bool = False) -> list[str]:
     root = os.path.join(repo, "data", "corpus", book)
     errs: list[str] = []
     for dirpath, _d, files in os.walk(root):
@@ -428,6 +484,10 @@ def check(repo: str, book: str) -> list[str]:
     held_total = sum(k["held"] for k in m["kinds"].values())
     if held_total > sum(on_disk.values()):
         errs.append(f"book.json holds {held_total} unit(s), {sum(on_disk.values())} record(s) on disk")
+    waits = sum(len(v) for k in m["kinds"].values() for r, v in k["excluded"].items() if r == JOIN)
+    if not on_disk and (after_join or not waits):  # an empty folder is a book the corpus license test refuses
+        errs.append(f"zero records on disk ({waits} unit(s) wait for the join): the corpus license test refuses a "
+                    "book with no record; the join leaves this book out (workflow-instruction.md section 5)")
     lic = m["license"]
     if lic.get("records_processed") != sum(on_disk.values()):
         errs.append(f"license.records_processed {lic.get('records_processed')} != {sum(on_disk.values())} on disk")
@@ -459,9 +519,18 @@ def main(argv=None) -> int:
     r.add_argument("--id", required=True)
     r.add_argument("--pcgen-path", required=True)
     r.add_argument("--repo", default=REPO)
+    mk = sub.add_parser("make", help="make the records of the named Python kinds on a lane folder, then recount")
+    mk.add_argument("--id", required=True)
+    mk.add_argument("--kind", action="append", required=True)
+    mk.add_argument("--repo", default=REPO)
+    fl = sub.add_parser("files", help="the PCGen files of the named kinds, for the join's gap lists")
+    fl.add_argument("--id", required=True)
+    fl.add_argument("--kind", action="append", required=True)
+    fl.add_argument("--repo", default=REPO)
     c = sub.add_parser("check")
     c.add_argument("--id", required=True)
     c.add_argument("--repo", default=REPO)
+    c.add_argument("--after-join", action="store_true", help="the join's generators have run: an empty book fails")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "needs":
@@ -474,7 +543,30 @@ def main(argv=None) -> int:
             print(f"{a.id}: " + ", ".join(f"{k} {v['pcgen']} pcgen / {v['held']} held" for k, v in m["kinds"].items())
                   + f"; {len(m['needs'])} need(s); {len(m['todo'])} todo entr(ies)")
             return 0
-        errs = check(os.path.abspath(a.repo), a.id)
+        if a.cmd in ("make", "files"):
+            with open(os.path.join(a.repo, "data", "corpus", a.id, "book.json"), encoding="utf-8") as fh:
+                m = json.load(fh)
+        if a.cmd == "make":
+            if set(a.kind) - set(MADE_KINDS):
+                raise Refused(f"make: {sorted(set(a.kind) - set(MADE_KINDS))} not made by the lane (MADE_KINDS)")
+            m = run(os.path.abspath(a.repo), a.id, m["pcgen_path"], set(a.kind))
+            print(f"{a.id}: " + ", ".join(f"{k} {m['kinds'][k]['pcgen']} pcgen / {m['kinds'][k]['held']} held"
+                                          for k in a.kind if k in m["kinds"]))
+            return 0
+        if a.cmd == "files":
+            for kind in a.kind:
+                if "files" not in m["kinds"].get(kind, {"files": []}):
+                    raise Refused(f"{a.id}: book.json names no files for {kind}: run make --id {a.id} --kind {kind}")
+                word = GAP_FILE_WORD.get(kind)
+                for f in m["kinds"].get(kind, {}).get("files", []):
+                    path = f"{m['pcgen_path']}/{f}"
+                    if word and word not in os.path.basename(f):
+                        print(f"# {kind}\t{path}\tnot a {kind} file: the gap generator reads every row of a listed "
+                              f"file as a {kind}")
+                    else:
+                        print(f"{kind}\t{path}")
+            return 0
+        errs = check(os.path.abspath(a.repo), a.id, a.after_join)
     except (Refused, INV.Refused) as e:
         print(f"REFUSED {e}", file=sys.stderr)
         return 1

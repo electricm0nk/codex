@@ -1,0 +1,75 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 3500.0,
+    "description": "This golden badge has a snake etched onto it that shimmers slightly in the sunlight. Twice per day as a standard action, the wearer can tap the badge. When she does, the badge transforms into one identical to those worn by the local law enforcement of the city or town in which the wearer is located. This effect lasts for 3 hours each time it is activated, though the wearer can dismiss the effect as a free action. Additionally, while this badge's magic is active, it provides the wearer with a +5 competence bonus on Bluff checks. Once the badge's magic has been activated, any creature can wear it in its transformed form and receive the bonus on Bluff checks, though only the original wearer can end the effect before its duration has elapsed. If members of the town or city's law enforcement do not wear badges, activating this item has no physical effect, but the wearer still receives the bonus on Bluff checks while the effect lasts. A creature that interacts with the badge while its magic is active (such as by examining it closely or touching it) can recognize that the badge is fake with a successful DC 14 Will saving throw.",
+    "key": "Badge of Veiled Authority",
+    "name": "Badge of Veiled Authority",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "3500"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Uses per Day / 2|CHARGES[2]"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint illusion"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|3rd"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|1,750 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, disguise self"
+      },
+      {
+        "key": "DESC",
+        "value": "This golden badge has a snake etched onto it that shimmers slightly in the sunlight. Twice per day as a standard action, the wearer can tap the badge. When she does, the badge transforms into one identical to those worn by the local law enforcement of the city or town in which the wearer is located. This effect lasts for 3 hours each time it is activated, though the wearer can dismiss the effect as a free action. Additionally, while this badge's magic is active, it provides the wearer with a +5 competence bonus on Bluff checks. Once the badge's magic has been activated, any creature can wear it in its transformed form and receive the bonus on Bluff checks, though only the original wearer can end the effect before its duration has elapsed. If members of the town or city's law enforcement do not wear badges, activating this item has no physical effect, but the wearer still receives the bonus on Bluff checks while the effect lasts. A creature that interacts with the badge while its magic is active (such as by examining it closely or touching it) can recognize that the badge is fake with a successful DC 14 Will saving throw."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 43,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Badge of Veiled Authority",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

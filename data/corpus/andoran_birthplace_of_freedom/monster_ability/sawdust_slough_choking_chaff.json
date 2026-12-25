@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:51Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Sawdust Slough ~ Choking Chaff",
+    "delivery": "Extraordinary",
+    "description": "A sawdust slough constantly releases particles of plant matter that form a cloud of choking dust around it. Creatures beginning their turns adjacent to a sawdust slough are coated with this dust, revealing invisible creatures (as glitterdust, though without any of that spell's other effects) and dazzling creatures as long as they remain adjacent to it and for 1d3 rounds thereafter. In addition, creatures that breathe that begin their turns adjacent to the sawdust slough are sickened for the same duration (Fortitude DC %1 negates). Creatures that hold their breath before being exposed to the choking chaff aura are immune to the sickening effect for as long as they hold their breath. A sawdust slough's choking chaff aura is burned off when it takes fire damage, and does not become active again until the end of the sawdust slough's next turn.",
+    "description_variables": [
+      "CON+13"
+    ],
+    "facet": "SpecialQuality",
+    "key": "pi_birthplace_of_freedom:monster_ability:sawdust_slough_choking_chaff",
+    "name": "Choking Chaff",
+    "owners": [
+      "pi_birthplace_of_freedom:monster:sawdust_slough"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "Aura"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_abilities_race.lst",
+    "sha256": "84147d0e4807b2c5acf94ebcce76ce60164ba04c9aafa693ef90bec450257101",
+    "line": 51,
+    "record_key": "Sawdust Slough ~ Choking Chaff"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

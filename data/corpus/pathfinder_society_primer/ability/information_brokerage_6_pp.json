@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:58Z",
+  "data": {
+    "key": "Vanity ~ Information Brokerage",
+    "name": "Information Brokerage (6 PP)",
+    "description": "You're connected to a network of spies and informants who keep you abreast of the goings-on in the world. This network has allowed you to capitalize on sharing or refusing to share specif ic information as the situation and your clients dictate. Your experience building your cache of valuable information grants you a +2 circumstance bonus on Diplomacy skill checks made to gather information. You can use Knowledge (local) to attempt Day Job rolls.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vanity ~ Information Brokerage"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vanity.Vanities.MEMBERSHIPS.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You're connected to a network of spies and informants who keep you abreast of the goings-on in the world. This network has allowed you to capitalize on sharing or refusing to share specif ic information as the situation and your clients dictate. Your experience building your cache of valuable information grants you a +2 circumstance bonus on Diplomacy skill checks made to gather information. You can use Knowledge (local) to attempt Day Job rolls."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities.lst",
+    "sha256": "9f96472c5059e7b152310d9963cfded64a51c47c1a4c683d9914433817dd96a2",
+    "line": 35,
+    "record_key": "Vanity ~ Information Brokerage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

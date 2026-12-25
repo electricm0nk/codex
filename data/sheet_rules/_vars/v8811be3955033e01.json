@@ -1,0 +1,1 @@
+{"var":"v8811be3955033e01","label":"Pathfinder Field Agent LVL","declared_by":["pathfinder_society_primer:class:pathfinder_field_agent"],"contributions":[{"rule_id":"pathfinder_society_primer:class:pathfinder_field_agent","expr":{"ClassLevel":"pathfinder_field_agent"},"when":"Always"}],"provenance":{}}

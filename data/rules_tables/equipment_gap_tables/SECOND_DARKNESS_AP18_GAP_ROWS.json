@@ -1,0 +1,26 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/SECOND_DARKNESS_AP18_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AP18",
+      "key": "Codex-Named Unit (equipment_second_darkness_ap18_ap18_equip_arms_armor_lst_7)",
+      "name": "Codex-Named Unit (equipment_second_darkness_ap18_ap18_equip_arms_armor_lst_7)",
+      "category": "ArmsArmor",
+      "cost_gp": 97700.0,
+      "weight_lbs": 4.0,
+      "description": "Intelligent, Can cast poison (DC 18) upon any creature struck",
+      "name_pi_citation": [
+        "ap18_equip_arms_armor",
+        7
+      ]
+    }
+  ]
+}

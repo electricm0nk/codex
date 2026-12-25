@@ -33,6 +33,8 @@ import sys
 from collections import namedtuple
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import codex_neutral_name as _N  # noqa: E402
 BEGIN = "// BEGIN GENERATED book_registry {name} (scripts/book_registry.py --write; rows from data/corpus/*/book.json)"
 END = "// END GENERATED book_registry {name}"
 
@@ -80,12 +82,37 @@ LISTS = (
     Spec("feat_gap_package", "src/rules_core/rules_data_package.rs",
          '        "feat_gap_tables/{ID}_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::{ID}_FEAT_GAP_ROWS);', "at",
          (), (), "file:data/rules_tables/feat_gap_tables/{ID}_FEAT_GAP_ROWS.json"),
+    # The chassis tables a transcriber wrote (`transcribe_monster_tables.py`, `transcribe_companion_tables.py`):
+    # registered so the package normaliser keeps them; `gen_book_cache` then finds the book by its book.json.
+    Spec("monster_data_package", "src/rules_core/rules_data_package.rs",
+         '        "{id}/monster_data/MONSTERS" => PhantomData::<cat::monster_chassis::MonsterStatBlock>;\n'
+         '        "{id}/monster_data/MONSTER_ABILITIES" => PhantomData::<cat::monster_chassis::MonsterAbilityRecord>;',
+         "at", (), (), "file:data/rules_tables/{id}/monster_data/MONSTERS.json"),
+    Spec("companion_data_package", "src/rules_core/rules_data_package.rs",
+         '        "{id}/companion_data/COMPANIONS" => PhantomData::<cat::companion_chassis::CompanionRecord>;\n'
+         '        "{id}/companion_data/COMPANION_ABILITIES" => PhantomData::<cat::companion_chassis::CompanionAbilityRecord>;',
+         "at", (), (), "file:data/rules_tables/{id}/companion_data/COMPANIONS.json"),
+    Spec("companion_classes_package", "src/rules_core/rules_data_package.rs",
+         '        "{id}/companion_data/COMPANION_CLASSES" => PhantomData::<cat::companion_chassis::CompanionClassRecord>;',
+         "at", (), (), "file:data/rules_tables/{id}/companion_data/COMPANION_CLASSES.json"),
+    # Their catalog replacements (control_tests' REPLACED list), one row per registered table.
+    Spec("monster_data_replaced", GAP + "control_tests.rs",
+         '    "{id}/monster_data/MONSTERS",\n    "{id}/monster_data/MONSTER_ABILITIES",', "at",
+         (), (), "file:data/rules_tables/{id}/monster_data/MONSTERS.json"),
+    Spec("companion_data_replaced", GAP + "control_tests.rs",
+         '    "{id}/companion_data/COMPANIONS",\n    "{id}/companion_data/COMPANION_ABILITIES",', "at",
+         (), (), "file:data/rules_tables/{id}/companion_data/COMPANIONS.json"),
+    Spec("companion_classes_replaced", GAP + "control_tests.rs", '    "{id}/companion_data/COMPANION_CLASSES",', "at",
+         (), (), "file:data/rules_tables/{id}/companion_data/COMPANION_CLASSES.json"),
     Spec("equipment_gap_replaced", GAP + "control_tests.rs", '    "equipment_gap_tables/{ID}_GAP_ROWS",', "at",
          (), (), "file:data/rules_tables/equipment_gap_tables/{ID}_GAP_ROWS.json"),
     Spec("feat_gap_replaced", GAP + "control_tests.rs", '    "feat_gap_tables/{ID}_FEAT_GAP_ROWS",', "at",
          (), (), "file:data/rules_tables/feat_gap_tables/{ID}_FEAT_GAP_ROWS.json"),
     Spec("class_feature_primary_files", "crates/codex-ingest/src/pcgen_import/cache_gen/class_feature.rs",
          '    ("{id}", "{pcgen_path}", "{file}"),', "at", (), (), "kind:class_feature"),
+    # The books whose class records give a chassis (the core rulebook and its first follow-up stay last, by hand).
+    Spec("class_family_books", "src/rules_core/pilot_compute/generic_class_chassis.rs", '    "{id}",', "at", (), (),
+         "kind:class"),
     Spec("book_source_dates", "src/rules_core/sheet_rule.rs", '    ("{id}", "{date}"),', "at", (), (), ""),
     Spec("spell_ingest_books", "crates/codex-ingest/src/bin/ingest_spells.rs",
          "    BookInput {\n"
@@ -97,8 +124,89 @@ LISTS = (
          "        dedup_within_book: {dedup_within_book},\n"
          "        copy_variants: {copy_variants},\n"
          "    },", "at", (), (), "kind:spell"),
+
+    # The spell kind's places: a new spell book's rows (held books keep their hand-written rows above each block).
+    Spec("spell_ingest_ids", "crates/codex-ingest/src/bin/ingest_spells.rs", '                "{spell_id}",', "at", (), (), "kind:spell"),
+    Spec("spell_lane_books", "crates/codex-ingest/src/pcgen_import/cache_gen/spell_lane_dump.rs",
+         "        BookSpec {\n"
+         '            book_id: "{id}",\n'
+         '            dir: "{pcgen_path}",\n'
+         '            spell_file: "{spell_file}",\n'
+         "            entries: codex::rules_core::rules_catalog::{id}::spell_list::SPELL_LIST\n"
+         "                .iter()\n"
+         "                .map(|e| NormalizedEntry {\n"
+         "                    key: e.key,\n"
+         "                    name_pi_line: e.name_pi_line,\n"
+         '                    school: e.school.map(|s| format!("{s:?}")),\n'
+         "                    level: e.level,\n"
+         "                    description: e.description,\n"
+         "                })\n"
+         "                .collect(),\n"
+         "        },", "at", (), (), "kind:spell"),
+    Spec("spell_resolver_rows", "src/rules_core/spell_resolver.rs",
+         "            .chain(crate::rules_core::rules_catalog::{id}::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {\n"
+         '                book: "{code}",\n'
+         "                key: entry.key,\n"
+         '                school: entry.school.map(|school| format!("{school:?}")),\n'
+         "                level: entry.level,\n"
+         "                description: entry.description,\n"
+         "                domains: &[],\n"
+         "            }))", "at", (), (), "kind:spell"),
+    Spec("spell_catalog_expected", "apps/desktop/src-tauri/src/spell_catalog.rs",
+         "            .chain(codex::rules_core::rules_catalog::{id}::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {\n"
+         "                key: entry.key.to_string(),\n"
+         '                book: "{code}".to_string(),\n'
+         '                school: entry.school.map(|school| format!("{school:?}")),\n'
+         "                level: entry.level,\n"
+         '                description: serve_description("{code}", entry.key),\n'
+         '                duration: duration_for("{code}", entry.key),\n'
+         '                range: range_for("{code}", entry.key),\n'
+         '                components: components_for("{code}", entry.key),\n'
+         "                domains: Vec::new(),\n"
+         "            }))", "at", (), (), "kind:spell"),
+    Spec("spell_catalog_known_book", "apps/desktop/src-tauri/src/spell_catalog.rs", '                    "{code}",', "at",
+         (), (), "kind:spell"),
+    Spec("spell_list_package", "src/rules_core/rules_data_package.rs",
+         '        "{id}/spell_list/SPELL_LIST" => of_table(&cat::{id}::spell_list::SPELL_LIST);', "at", (), (), "kind:spell"),
+    Spec("spell_list_replaced", GAP + "control_tests.rs", '    "{id}/spell_list/SPELL_LIST",', "at", (), (), "kind:spell"),
+    Spec("ingest_diagnostic_book", "apps/desktop/src-tauri/src/corpus_ingest_diagnostic.rs",
+         "        book_status(\n"
+         '            "{id}",\n'
+         '            "data/rules_tables/{id}",\n'
+         "            spell_list_only_counts(codex::rules_core::rules_catalog::{id}::spell_list::SPELL_LIST.len()),\n"
+         "            &races,\n"
+         "        ),", "at", (), (), "kind:spell"),
+    Spec("ingest_diagnostic_order", "apps/desktop/src-tauri/src/corpus_ingest_diagnostic.rs", '                "{id}",', "at",
+         (), (), "kind:spell"),
+    # The companion and monster screens' book maps: a chassis book with no row here panics the screen (the desktop
+    # match arms) or reaches the reader as a bare code (the screen labels). `code` is the book's SOURCESHORT;
+    # `monster_name` and `label` are written by hand (--join prints them as todo).
+    Spec("companion_wire_code", "apps/desktop/src-tauri/src/companion_catalog.rs", '        "{id}" => "{code}",', "at",
+         (), (), "file:data/rules_tables/{id}/companion_data/COMPANIONS.json"),
+    Spec("monster_display_name", "apps/desktop/src-tauri/src/monster_catalog.rs", '        "{id}" => "{monster_name}",',
+         "at", (), (), "file:data/rules_tables/{id}/monster_data/MONSTERS.json"),
+    Spec("monster_wire_code", "apps/desktop/src-tauri/src/monster_catalog.rs",
+         ('        "{id}" => "{code}",', '        "{id}" => {const},'), "at", (), (),
+         "file:data/rules_tables/{id}/monster_data/MONSTERS.json"),
+    Spec("companion_screen_label", "apps/desktop/src/companionCatalog/CompanionCatalogScreen.tsx",
+         ("  {code}: '{label}',", '  {code}: "{label}",'), "at", (), (),
+         "file:data/rules_tables/{id}/companion_data/COMPANIONS.json"),
+    Spec("monster_screen_label", "apps/desktop/src/monsterCatalog/MonsterCatalogScreen.tsx",
+         ("  {code}: '{label}',", '  {code}: "{label}",'), "at", (), (),
+         "file:data/rules_tables/{id}/monster_data/MONSTERS.json"),
 )
 LIST_BY_NAME = {s.name: s for s in LISTS}
+
+
+# Whole files a book's registry entry makes: `registry.<name>` present -> each path written from its template
+# (`{id}` is the book id). A spell book's compiled module, the shape every held spell book's copy has.
+MODULE_FILES = {
+    "spell_module": {
+        GAP + "{id}/mod.rs": "//! The `{id}` book's tables, read from the rules_tables package (`data/rules_tables/{id}/`).\n#![allow(\n    dead_code,\n    unused_imports,\n    unused_variables,\n    clippy::explicit_auto_deref,\n    clippy::needless_borrow,\n    clippy::type_complexity\n)]\n\npub mod spell_list;\n",
+        GAP + "{id}/spell_list.rs": '//! The `{id}` spell list, read from `data/rules_tables/{id}/spell_list/SPELL_LIST.json` (written by `ingest_spells`).\n#![allow(\n    dead_code,\n    unused_imports,\n    unused_variables,\n    clippy::explicit_auto_deref,\n    clippy::needless_borrow,\n    clippy::type_complexity\n)]\n\n/// The full 9-school PF1 spell-school enum, mirroring every other book\'s\n/// own copy exactly.\n#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]\n#[cfg_attr(test, derive(schemars::JsonSchema))]\n#[cfg_attr(test, schemars(rename = "{id}__spell_list__Pf1SchoolId"))]\npub enum Pf1SchoolId {\n    Abjuration,\n    Conjuration,\n    Divination,\n    Enchantment,\n    Evocation,\n    Illusion,\n    Necromancy,\n    Transmutation,\n    Universal,\n}\nimpl Pf1SchoolId {\n    pub fn from_corpus_str(raw: &str) -> Option<Self> {\n        match raw {\n            "Abjuration" => Some(Pf1SchoolId::Abjuration),\n            "Conjuration" => Some(Pf1SchoolId::Conjuration),\n            "Divination" => Some(Pf1SchoolId::Divination),\n            "Enchantment" => Some(Pf1SchoolId::Enchantment),\n            "Evocation" => Some(Pf1SchoolId::Evocation),\n            "Illusion" => Some(Pf1SchoolId::Illusion),\n            "Necromancy" => Some(Pf1SchoolId::Necromancy),\n            "Transmutation" => Some(Pf1SchoolId::Transmutation),\n            "Universal" => Some(Pf1SchoolId::Universal),\n            _ => None,\n        }\n    }\n}\n#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]\n#[cfg_attr(test, derive(schemars::JsonSchema))]\n#[cfg_attr(test, schemars(rename = "{id}__spell_list__SpellListEntry"))]\npub struct SpellListEntry {\n    pub key: &\'static str,\n    /// `decisions.md §24`: `Some(line)` ONLY when `key` above\n    /// is a Codex-generated neutral identity (the row\'s real\n    /// name is Product Identity) -- carries the real citation\n    /// line so `cache_gen::spell_lane_dump` can resolve it\n    /// without a name-based lookup. `None` for an ordinary entry.\n    pub name_pi_line: Option<u32>,\n    pub school: Option<Pf1SchoolId>,\n    pub level: Option<u8>,\n    pub description: Option<&\'static str>,\n}\npub static SPELL_LIST: crate::rules_core::rules_catalog::Table<SpellListEntry> =\n    crate::rules_core::rules_catalog::Table::new("{id}/spell_list/SPELL_LIST");\n',
+    },
+}
+MODULE_NEEDS = {"spell_module": "kind:spell"}
 
 
 class Unusable(Exception):
@@ -165,12 +273,45 @@ def blocks(repo: str, spec: Spec) -> str:
     return text[start:end].rstrip("\n")
 
 
+def module_files(ms: dict[str, dict]) -> list[tuple[str, str, str]]:
+    """(name, repo-relative path, text) of every whole file the manifests' registry entries make."""
+    out = []
+    for book, m in ms.items():
+        for name, files in MODULE_FILES.items():
+            if name in (m.get("registry") or {}):
+                out += [(name, path.replace("{id}", book), text.replace("{id}", book)) for path, text in files.items()]
+    return out
+
+
+def _read(path: str):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return fh.read()
+    except FileNotFoundError:
+        return None
+
+
+def write_modules(repo: str, ms: dict[str, dict]) -> list[str]:
+    changed = []
+    for name, rel, text in module_files(ms):
+        path = os.path.join(repo, rel)
+        if _read(path) != text:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            changed.append(name)
+    return changed
+
+
 def check(repo: str) -> list[str]:
     ms = manifests(repo)
     stale = []
     for spec in LISTS:
         if blocks(repo, spec) != render(spec, ms):
             stale.append(f"{spec.name}: {spec.file} is stale (run python3 scripts/book_registry.py --write)")
+    for name, rel, text in module_files(ms):
+        if _read(os.path.join(repo, rel)) != text:
+            stale.append(f"{name}: {rel} is stale (run python3 scripts/book_registry.py --write)")
     return stale
 
 
@@ -188,7 +329,7 @@ def write(repo: str) -> list[str]:
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(new)
             changed.append(spec.name)
-    return changed
+    return changed + write_modules(repo, ms)
 
 
 def write_manifest(path: str, m: dict) -> None:
@@ -203,7 +344,9 @@ def derived_fields(m: dict) -> dict:
     book = m["id"]
     f = {"module": book, "variant": "".join(w.capitalize() for w in book.split("_")), "spell_id": book,
          "display_name": m.get("campaign") or book, "table_id": f"{book}/spell_list/SPELL_LIST",
-         "already_ingested": "None", "dedup_within_book": "false", "copy_variants": "false"}
+         "already_ingested": "None", "dedup_within_book": "false",
+         # false: a `.COPY=` row's own line lacks its base's NAMEISPI:YES, so ingest_spells would print a PI name
+         "copy_variants": "false"}
     corpus = os.environ.get("PCGEN_CORPUS_ROOT")
     folder = os.path.join(corpus, m["pcgen_path"]) if corpus else None
     if folder and os.path.isdir(folder):
@@ -218,6 +361,16 @@ def derived_fields(m: dict) -> dict:
             hits = [n for n in lsts if pat in n]
             if len(hits) == 1:  # two candidates: a person picks (the held books' second files are by hand)
                 f[key] = hits[0] if key == "file" else f"{m['pcgen_path']}/{hits[0]}"
+                if key == "lst_rel":
+                    f["spell_file"] = hits[0]
+    if "code" in f and _N._without_terms(book) != book:
+        f["variant"] = f["code"].capitalize()  # a variant is screened for PI terms: the book code, as `Heog` is
+    # The class feature anchor from the files the book's class feature units come from (book_lane.py writes them,
+    # sub-folder included): the generator reads every abilities_class file of the book; this one anchors it.
+    cf = sorted(((p.count("/"), p) for p in ((m.get("kinds") or {}).get("class_feature") or {}).get("files", [])
+                 if "abilities_class" in os.path.basename(p)))
+    if cf:
+        f["file"] = cf[0][1]
     return f
 
 
@@ -243,6 +396,10 @@ def join(repo: str, books: list[str]) -> dict[str, list[str]]:
         reg = m.setdefault("registry", {})
         derived = derived_fields(m)
         known = {k: v for entries in reg.values() for e in entries for k, v in e.items() if k not in ("at", "comment", "shape")}
+        for name, need in MODULE_NEEDS.items():
+            if name not in reg and eligible(repo, m, Spec(name, "", "", "", (), (), need), {}):
+                reg[name] = [{}]  # its files exist before the lists below look for them (catalog_module, spell_catalog_book)
+                write_modules(repo, {book: m})
         for spec in LISTS:
             if spec.name in reg:
                 continue

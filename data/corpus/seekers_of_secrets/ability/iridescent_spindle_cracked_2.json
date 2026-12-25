@@ -48,9 +48,9 @@
     "line": 209,
     "record_key": "Wayfinder Ioun Stone / Iridescent Spindle - Cracked"
   },
-  "wiring_class": "static",
+  "wiring_class": "computed",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "computed:choice"
   ],
   "license": "OGL",
   "pi_field": null,

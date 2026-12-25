@@ -188,29 +188,87 @@ fn corpus_book_dir(rule_set: RuleSetId) -> &'static str {
         RuleSetId::ClassicTreasuresRevisited => "classic_treasures_revisited",
         RuleSetId::DarkMarkets => "dark_markets",
         RuleSetId::PathfinderSocietyFieldGuide => "pathfinder_society_field_guide",
+        RuleSetId::Asol => "andoran_spirit_of_liberty",
         RuleSetId::FactionGuide => "faction_guide",
+        RuleSetId::Bog => "bastards_of_golarion",
         RuleSetId::GuideToTheRiverKingdoms => "guide_to_the_river_kingdoms",
+        RuleSetId::Ceod => "cheliax_empire_of_devils",
         RuleSetId::RivalGuide => "rival_guide",
+        RuleSetId::CurseOfTheCrimsonThronePlayersGuide => "curse_of_the_crimson_throne_players_guide",
         RuleSetId::SeekersOfSecrets => "seekers_of_secrets",
         RuleSetId::AgentsOfEvil => "agents_of_evil",
+        RuleSetId::HellsRebelsPlayersGuide => "hells_rebels_players_guide",
         RuleSetId::AlchemyManual => "alchemy_manual",
+        RuleSetId::IronGodsPlayersGuide => "iron_gods_players_guide",
         RuleSetId::ArcaneAnthology => "arcane_anthology",
+        RuleSetId::LegacyOfFirePlayersGuide => "legacy_of_fire_players_guide",
         RuleSetId::ArmorMastersHandbook => "armor_masters_handbook",
+        RuleSetId::RiseOfTheRunelordsRiseOfTheRunelordsAe => "rise_of_the_runelords_rise_of_the_runelords_ae",
+        RuleSetId::SecondDarknessAp15 => "second_darkness_ap15",
         RuleSetId::BlackMarkets => "black_markets",
+        RuleSetId::SecondDarknessAp16 => "second_darkness_ap16",
         RuleSetId::BloodOfAngels => "blood_of_angels",
+        RuleSetId::SecondDarknessAp17 => "second_darkness_ap17",
         RuleSetId::BloodOfFiends => "blood_of_fiends",
+        RuleSetId::SecondDarknessPlayersGuide => "second_darkness_players_guide",
         RuleSetId::BloodOfShadows => "blood_of_shadows",
+        RuleSetId::IronfangInvasionAp115 => "ironfang_invasion_ap115",
         RuleSetId::BloodOfTheElements => "blood_of_the_elements",
+        RuleSetId::IronfangInvasionAp116 => "ironfang_invasion_ap116",
         RuleSetId::BloodOfTheMoon => "blood_of_the_moon",
+        RuleSetId::DragonEmpiresPrimer => "dragon_empires_primer",
         RuleSetId::BloodOfTheNight => "blood_of_the_night",
+        RuleSetId::DragonslayersHandbook => "dragonslayers_handbook",
         RuleSetId::ChampionsOfBalance => "champions_of_balance",
+        RuleSetId::DungeoneersHandbook => "dungeoneers_handbook",
         RuleSetId::ChampionsOfCorruption => "champions_of_corruption",
+        RuleSetId::Dog => "dwarves_of_golarion",
         RuleSetId::ChampionsOfPurity => "champions_of_purity",
+        RuleSetId::ElementalMastersHandbook => "elemental_masters_handbook",
         RuleSetId::CohortsAndCompanions => "cohorts_and_companions",
+        RuleSetId::Eog => "elves_of_golarion",
         RuleSetId::DemonHuntersHandbook => "demon_hunters_handbook",
+        RuleSetId::FaithsAndPhilosophies => "faiths_and_philosophies",
         RuleSetId::DirtyTacticsToolbox => "dirty_tactics_toolbox",
+        RuleSetId::FaithsOfBalance => "faiths_of_balance",
         RuleSetId::DisciplesDoctrine => "disciples_doctrine",
+        RuleSetId::FaithsOfCorruption => "faiths_of_corruption",
         RuleSetId::DivineAnthology => "divine_anthology",
+        RuleSetId::FaithsOfPurity => "faiths_of_purity",
+        RuleSetId::FamiliarFolio => "familiar_folio",
+        RuleSetId::GiantHuntersHandbook => "giant_hunters_handbook",
+        RuleSetId::Gnog => "gnomes_of_golarion",
+        RuleSetId::Goog => "goblins_of_golarion",
+        RuleSetId::Haog => "halflings_of_golarion",
+        RuleSetId::HarrowHandbook => "harrow_handbook",
+        RuleSetId::HealersHandbook => "healers_handbook",
+        RuleSetId::HeroesOfTheHighCourt => "heroes_of_the_high_court",
+        RuleSetId::HeroesOfTheStreet => "heroes_of_the_street",
+        RuleSetId::HeroesOfTheWild => "heroes_of_the_wild",
+        RuleSetId::KnightsOfTheInnerSea => "knights_of_the_inner_sea",
+        RuleSetId::Kog => "kobolds_of_golarion",
+        RuleSetId::LegacyOfDragons => "legacy_of_dragons",
+        RuleSetId::LegacyOfTheFirstWorld => "legacy_of_the_first_world",
+        RuleSetId::MagicTacticsToolbox => "magic_tactics_toolbox",
+        RuleSetId::MagicalMarketplace => "magical_marketplace",
+        RuleSetId::MerchantsManifest => "merchants_manifest",
+        RuleSetId::MonsterSummonersHandbook => "monster_summoners_handbook",
+        RuleSetId::Oog => "orcs_of_golarion",
+        RuleSetId::PathfinderSocietyPrimer => "pathfinder_society_primer",
+        RuleSetId::PathsOfTheRighteous => "paths_of_the_righteous",
+        RuleSetId::PeopleOfTheNorth => "people_of_the_north",
+        RuleSetId::PeopleOfTheStars => "people_of_the_stars",
+        RuleSetId::Qgtte => "qadira_gateway_to_the_east",
+        RuleSetId::QuestsAndCampaigns => "quests_and_campaigns",
+        RuleSetId::RangedTacticsToolbox => "ranged_tactics_toolbox",
+        RuleSetId::PeopleOfTheRiver => "people_of_the_river",
+        RuleSetId::PeopleOfTheSands => "people_of_the_sands",
+        RuleSetId::SargavaTheLostColony => "sargava_the_lost_colony",
+        RuleSetId::SpymastersHandbook => "spymasters_handbook",
+        RuleSetId::Teog => "taldor_echoes_of_glory",
+        RuleSetId::UndeadSlayersHandbook => "undead_slayers_handbook",
+        RuleSetId::Vbol => "varisia_birthplace_of_legends",
+        RuleSetId::WeaponMastersHandbook => "weapon_masters_handbook",
         // END GENERATED book_registry rule_set_book_feat_catalog
     }
 }
@@ -559,7 +617,7 @@ mod tests {
         println!("by book: {served_by_book:?}");
 
         // + 21 gap rows of heroes_of_golarion: 2451 -> 2472; + 26 of blood_of_the_beast: 2472 -> 2498.
-        assert_eq!(total_rows, 2825, "the served catalog is the whole aggregate, unchanged");
+        assert_eq!(total_rows, 3477, "the served catalog is the whole aggregate, unchanged");
         assert!(
             with_description >= FEAT_PROSE_FLOOR,
             "served feat descriptions fell to {with_description}, below the pinned floor of \
@@ -656,7 +714,7 @@ mod tests {
                 );
             }
         }
-        assert_eq!(total, 1247, "the feat gap lane is 920 rows (26 from blood_of_the_beast; 21 from heroes_of_golarion; 20 from haunted_heroes_handbook; 13 from occult_origins; 14 from advanced_class_origins; 67 from martial_arts_handbook; 13 from animal_archive; 37 from monster_hunters_handbook; 10 from technology_guide; 4 from adventurers_armory; 46 from the two Player Companion books: adventurers_armory_2 15, melee_tactics_toolbox 31; 83, 242, 199 Mythic Adventures rows -- excluded 159 VISIBLE:EXPORT display-plumbing twins from the original 358 --, Gate 0 book-onboarding precondition's 9 inner_sea_taverns rows, onboarding's (card 11) 109: inner_sea_combat 23, inner_sea_gods 86)");
+        assert_eq!(total, 1899, "the feat gap lane is 920 rows (26 from blood_of_the_beast; 21 from heroes_of_golarion; 20 from haunted_heroes_handbook; 13 from occult_origins; 14 from advanced_class_origins; 67 from martial_arts_handbook; 13 from animal_archive; 37 from monster_hunters_handbook; 10 from technology_guide; 4 from adventurers_armory; 46 from the two Player Companion books: adventurers_armory_2 15, melee_tactics_toolbox 31; 83, 242, 199 Mythic Adventures rows -- excluded 159 VISIBLE:EXPORT display-plumbing twins from the original 358 --, Gate 0 book-onboarding precondition's 9 inner_sea_taverns rows, onboarding's (card 11) 109: inner_sea_combat 23, inner_sea_gods 86)");
     }
 
     #[test]
@@ -664,7 +722,7 @@ mod tests {
         let response = build_feat_catalog();
         assert_eq!(
             response.entries.len(),
-            2825,
+            3477,
             "2498 = 2472 + 26 feat gap rows of blood_of_the_beast; 2472 = 2451 + 21 feat gap rows of heroes_of_golarion; 2451 = 2431 + 20 feat gap rows of haunted_heroes_handbook; 2431 = 2418 + 13 feat gap rows of occult_origins; 2418 = 2404 + 14 feat gap rows of advanced_class_origins; 2404 = 2337 + 67 feat gap rows of martial_arts_handbook; 2337 = 2324 + 13 feat gap rows of animal_archive; 2324 = 2287 + 37 feat gap rows of monster_hunters_handbook; 2287 = 2277 + 10 feat gap rows of technology_guide; 2277 = 2273 + 4 feat gap rows of adventurers_armory; 2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 1578 hand-authored (185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA \
              + 104 UI + 135 UW + 261 UC + 144 UM + 221 UPsi + 0 Ce + 0 Ha + 0 Isr + 0 Oa \
              + 0 Iswg + 0 MonsterCodex + 0 Mythic + 0 Isi + 0 Botd2 + 0 InnerSeaTaverns \
@@ -775,7 +833,7 @@ mod tests {
         // + 29 with the STC-50 batch 2 gap rows (J2; this test's failing run).
         // + 48 with the batch 3 gap rows (J3; this test's failing run).
         // + 35 with the batch 4 gap rows (J4; this test's failing run).
-        assert_eq!(counts("General"), 1087);
+        assert_eq!(counts("General"), 1340);
         // CRB + APG + ACG + ARG 52 + UI 46 + UW 41 + UC 182 + UM 3 + UPsi 9,
         // and so on.
         // + 2 corpus gap rows + 65 SD31-E6-F8-002 gap rows (Ha 24, Isr 18,
@@ -797,33 +855,33 @@ mod tests {
         // + 12 with the STC-50 batch 2 gap rows (J2; this test's failing run).
         // + 64 with the batch 3 gap rows (J3; this test's failing run).
         // + 24 with the batch 4 gap rows (J4; their `_FEAT_GAP_ROWS.json` categories).
-        assert_eq!(counts("Combat"), 944);
+        assert_eq!(counts("Combat"), 1154);
         // Brand-new category, present ONLY as SD-32 T9 onboarding gap rows
         // (card 11): `isc_abilities_feat.lst`'s 2 `TYPE:Monstrous Mount`
         // records (`Monstrous Mount`, `Monstrous Mount Mastery`).
         assert_eq!(counts("Monstrous Mount"), 2, "inner_sea_combat's own TYPE:Monstrous Mount feats");
         // melee_tactics_toolbox's gap rows whose TYPE names two categories (its `_FEAT_GAP_ROWS.json`).
-        assert_eq!(counts("Combat,Style"), 9); // + 3 batch 4 gap rows (J4)
-        assert_eq!(counts("Combat,Teamwork"), 4);
+        assert_eq!(counts("Combat,Style"), 12); // + 3 batch 4 gap rows (J4)
+        assert_eq!(counts("Combat,Teamwork"), 6);
         // + UW 1 + UM 2 + UPsi 3.
         // + 1 corpus gap row (`Craft Construct`, via core_essentials).
         // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): adventurers_armory_2 1.
         // + 1 with haunted_heroes_handbook's 20 gap rows (Haunt Scavenger; its `_FEAT_GAP_ROWS.json`).
         // + 1 with heroes_of_golarion's 21 gap rows (1 carries category ItemCreation).
         // + 1 with the STC-50 batch 2 gap rows (J2; Craft Ooze, am_feats.lst).
-        assert_eq!(counts("ItemCreation"), 21); // + 2 batch 4 gap rows (J4)
+        assert_eq!(counts("ItemCreation"), 22); // + 2 batch 4 gap rows (J4)
         // + UI 4 + UW 2 + UM 9.
         // + 7 SD31-E6-F8-002 gap rows (Oa 6, Ha 1).
         // +1 with `SD31-E6-F2-007`'s 358 Mythic Adventures rows joined on
         // (`Ascendant Spell`, `TYPE:Metamagic`).
         // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): melee_tactics_toolbox 1.
         // + 1 with animal_archive's gap rows (Familiar Spell).
-        assert_eq!(counts("Metamagic"), 69); // + 2 STC-50 batch 1 gap rows, + 3 batch 3 (J3, this test's failing run), + 3 batch 4 (J4)
+        assert_eq!(counts("Metamagic"), 85); // + 2 STC-50 batch 1 gap rows, + 3 batch 3 (J3, this test's failing run), + 3 batch 4 (J4)
         // + UI 2 + UW 3 + UC 7 + UM 1.
         // + 29 SD31-E6-F8-002 gap rows (Isr 26, MonsterCodex 3).
         // + 1 with SD-32 Gate 0 book-onboarding precondition's 9
         // inner_sea_taverns rows joined on (`Drinking Buddy`, `TYPE:Teamwork`).
-        assert_eq!(counts("Teamwork"), 62); // + 4 batch 3 gap rows (J3), + 5 batch 4 (J4)
+        assert_eq!(counts("Teamwork"), 80); // + 4 batch 3 gap rows (J3), + 5 batch 4 (J4)
         assert_eq!(counts("Panache"), 4);
         // PU's three `###Block:`-derived categories; no other book has them.
         assert_eq!(counts("Alignment"), 9);
@@ -833,7 +891,7 @@ mod tests {
         // `TYPE:Story`.
         // + 4 SD31-E6-F8-002 gap rows (horror_adventures, its own
         // `TYPE:Story` feats).
-        assert_eq!(counts("Story"), 37); // + 1 STC-50 batch 1 gap row, + 7 batch 2 (J2), + 2 batch 4 (J4)
+        assert_eq!(counts("Story"), 66); // + 1 STC-50 batch 1 gap row, + 7 batch 2 (J2), + 2 batch 4 (J4)
         // `SD31-E6-F8-002` -- two brand-new categories, present ONLY as gap
         // rows (`category` is the corpus `TYPE:` token's first dot-segment
         // verbatim, never remapped to an existing book's enum spelling, so
@@ -851,17 +909,17 @@ mod tests {
         // appears (0 records; see `ultimate_combat::feat_tables`'s own
         // doc comment). UC + UM both carry a bare `Critical` facet
         // (1 + 3 = 4).
-        assert_eq!(counts("Grit"), 11); // + 4 batch 4 gap rows (J4)
+        assert_eq!(counts("Grit"), 13); // + 4 batch 4 gap rows (J4)
         assert_eq!(counts("CalledShot"), 2);
-        assert_eq!(counts("Critical"), 4);
+        assert_eq!(counts("Critical"), 5);
         // + 1 with martial_arts_handbook's gap rows (Style Shifter Wildcard, category Style).
-        assert_eq!(counts("Style"), 2);
+        assert_eq!(counts("Style"), 3);
         // UM's own new categories -- Bard `Masterpiece` performance feats
         // and Wizard `Discovery`-as-feat records. No other book carries
         // either facet.
         // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): melee_tactics_toolbox 1.
-        assert_eq!(counts("Masterpiece"), 26); // + 1 STC-50 batch 1 gap row, + 7 batch 3 (J3), + 2 batch 4 (J4)
-        assert_eq!(counts("Discovery"), 16); // + 5 batch 4 gap rows (J4)
+        assert_eq!(counts("Masterpiece"), 43); // + 1 STC-50 batch 1 gap row, + 7 batch 3 (J3), + 2 batch 4 (J4)
+        assert_eq!(counts("Discovery"), 25); // + 5 batch 4 gap rows (J4)
         // UPsi's own new categories -- `Psionic` (this book's dominant
         // facet) and `Metapsionic` (its metamagic equivalent). No other
         // book carries either facet.
@@ -907,7 +965,7 @@ mod tests {
         assert_eq!(counts("SaurianShamanBonus"), 1);
         assert_eq!(counts("SharkShamanBonus"), 1);
         assert_eq!(counts("Special"), 2); // + 1 batch 3 gap row (J3)
-        assert_eq!(counts("SpecialQuality"), 4);
+        assert_eq!(counts("SpecialQuality"), 9);
         assert_eq!(counts("Supernatural"), 6);
         assert_eq!(counts("Umbral Scion Spell"), 3);
         // heroes_of_golarion's two `TYPE:Stare` feats (`jq -r '.. | .category? // empty'
@@ -915,7 +973,7 @@ mod tests {
         assert_eq!(counts("Stare"), 2);
         // blood_of_the_beast's four `TYPE:Meditation` feats (`jq -r '.rows[].category'
         // data/rules_tables/feat_gap_tables/BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS.json | sort | uniq -c`).
-        assert_eq!(counts("Meditation"), 4);
+        assert_eq!(counts("Meditation"), 9);
         // Two categories new with the batch 3 gap rows (J3): armor_masters_handbook's armor mastery feats and one
         // elven magic feat (the gap tables' categories).
         assert_eq!(counts("ArmorMastery"), 11);
@@ -989,6 +1047,20 @@ mod tests {
             "Damnation",
             "Combat,Panache",
             "Combat,Critical",
+            // The land of batches 1 to 13: twelve categories new to the catalog, 80 gap rows (`category` over
+            // data/rules_tables/feat_gap_tables).
+            "Achievement",
+            "Astronomical",
+            "Blood Hex",
+            "Campaign",
+            "Epic",
+            "Familiar",
+            "Item Mastery",
+            "Jinx",
+            "Saga",
+            "Targeting",
+            "Weapon Mastery",
+            "WizardBonus",
         ]
         .iter()
         .map(|category| counts(category))
@@ -1255,7 +1327,7 @@ mod tests {
         // +2 with the STC-50 batch 1 Metamagic gap rows (J1).
         // +3 with the batch 3 Metamagic gap rows (J3; this test's failing run).
         // +3 with the batch 4 Metamagic gap rows (J4).
-        assert_eq!(response.entries.len(), 69);
+        assert_eq!(response.entries.len(), 85);
         for entry in &response.entries {
             assert_eq!(entry.category, "Metamagic");
         }

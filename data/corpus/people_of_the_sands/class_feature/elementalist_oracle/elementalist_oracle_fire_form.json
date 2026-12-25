@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Elementalist Oracle ~ Fire Form",
+    "name": "Elementalist Oracle Fire Form",
+    "class": "Elementalist Oracle",
+    "description": "You gain immunity to fire and vulnerability to cold.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elementalist Oracle ~ Fire Form"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ElementalistOracleElementalForm"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain immunity to fire and vulnerability to cold."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Fire|Vulnerability to Cold"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 69,
+    "record_key": "Elementalist Oracle ~ Fire Form"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

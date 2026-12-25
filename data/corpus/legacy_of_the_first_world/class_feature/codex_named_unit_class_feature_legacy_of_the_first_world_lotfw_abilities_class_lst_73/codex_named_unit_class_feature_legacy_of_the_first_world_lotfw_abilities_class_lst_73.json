@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_legacy_of_the_first_world_lotfw_abilities_class_lst_73)",
+    "name": "Codex-Named Unit (class_feature_legacy_of_the_first_world_lotfw_abilities_class_lst_73)",
+    "class": null,
+    "description": "You can hurl your allies into battle by directing swift winds. Your whirling motions summon a 15-foot-high cyclone into an empty space adjacent to you. This cyclone persists until you stop using bardic performance to sustain it, and extends an additional 15 feet in height each round you sustain it until it reaches a ceiling or other obstacle. As a move action, you can direct the cyclone to harmlessly flow around one willing creature adjacent to the cyclone and move the creature to any other square adjacent to the cyclone at any height the cyclone has reached. This movement provokes attacks of opportunity. The cyclone is immobile once created. Abilities that extend the duration of a bardic performance (such as Lingering Performance) affect this masterpiece.  Use: 1 round of bardic performance per round.  Action: 1 standard action.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_legacy_of_the_first_world_lotfw_abilities_class_lst_73)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Codex-Named Unit (class_feature_legacy_of_the_first_world_lotfw_abilities_class_lst_73)"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "You can hurl your allies into battle by directing swift winds."
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 73,
+    "record_key": "Codex-Named Unit (class_feature_legacy_of_the_first_world_lotfw_abilities_class_lst_73)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "legacy_of_the_first_world:lotfw_abilities_class.lst:73"
+  }
+}

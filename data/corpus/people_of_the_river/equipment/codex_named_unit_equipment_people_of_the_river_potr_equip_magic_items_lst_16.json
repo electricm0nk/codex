@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_people_of_the_river_potr_equip_magic_items_lst_16)",
+    "category": "MagicItems",
+    "name": "Codex-Named Unit (equipment_people_of_the_river_potr_equip_magic_items_lst_16)",
+    "cost_gp": 6550.0,
+    "weight_lbs": null,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_equip_magic_items.lst",
+    "sha256": "63eac1cbfda073df99352c1f6f855f509c7a47dc6f6061ff1786d2635519be00",
+    "line": 16,
+    "record_key": "Codex-Named Unit (equipment_people_of_the_river_potr_equip_magic_items_lst_16)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "people_of_the_river:potr_equip_magic_items.lst:16"
+  }
+}

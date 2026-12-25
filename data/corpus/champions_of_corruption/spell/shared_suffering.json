@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Shared Suffering",
+    "school": "Necromancy",
+    "level": 2,
+    "description": "You infuse a dagger with necromantic energy, then plunge the dagger into your own body. You take (min((CASTERLEVEL-1)/2,4)+1)d6 points of negative energy damage. The target takes an amount of damage equal to the damage you took this way, plus an additional amount equal to your Intelligence modifier (if you're a witch or wizard), Wisdom modifier (inquisitor), or Charisma modifier (antipaladin or sorcerer). Damage from this spell cannot be divided by effects such as shield other or unwilling shield; it cuts through such protections completely."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_spells.lst",
+    "sha256": "05ba43d652f30d21c7da2497191395a556b019d77d800260c0f641bb6013fbc7",
+    "line": 12,
+    "record_key": "Shared Suffering"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

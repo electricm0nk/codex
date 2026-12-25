@@ -162,5 +162,16 @@ class ScrubNamePiTokensTest(unittest.TestCase):
         self.assertEqual(tokens, original)
 
 
+class ADeclaredDescriptionIsTheMarkerEvenWithNoDescToken(unittest.TestCase):
+    """`declared_pi_shipping_audit` wants description "[redacted PI]" on a `DESCISPI:YES` row, also when the row has
+    no `DESC:` token (weapon_masters_handbook `wmh_abilities.lst:64`)."""
+
+    def test_the_stored_description(self):
+        self.assertEqual(ia.stored_description(None, True), ia.REDACTED_PI_MARKER)
+        self.assertEqual(ia.stored_description("Words.", True), ia.REDACTED_PI_MARKER)
+        self.assertEqual(ia.stored_description("Words.", False), "Words.")
+        self.assertIsNone(ia.stored_description(None, False))
+
+
 if __name__ == "__main__":
     unittest.main()

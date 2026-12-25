@@ -1,0 +1,249 @@
+{
+  "campaign": "Second Darkness, Chapter 3 - The Armageddon Echo (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "second_darkness_ap15",
+  "kinds": {
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap15:class:demonic_initiate",
+          "second_darkness_ap15:class:pain_taster"
+        ]
+      },
+      "files": [
+        "ap15_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "ap15_abilities_class.lst"
+      ],
+      "held": 18,
+      "pcgen": 18
+    },
+    "deity": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap15:deity:abraxas",
+          "second_darkness_ap15:deity:andirifkhu",
+          "second_darkness_ap15:deity:areshkagal",
+          "second_darkness_ap15:deity:cyth_v_sug",
+          "second_darkness_ap15:deity:flauros",
+          "second_darkness_ap15:deity:haagenti",
+          "second_darkness_ap15:deity:jubilex",
+          "second_darkness_ap15:deity:mazmezz",
+          "second_darkness_ap15:deity:nocticula",
+          "second_darkness_ap15:deity:shax",
+          "second_darkness_ap15:deity:socothbenoth",
+          "second_darkness_ap15:deity:zura"
+        ]
+      },
+      "files": [
+        "ap15_deities.lst"
+      ],
+      "held": 0,
+      "pcgen": 12
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "ap15_equip_arms_armor.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "ap15_feats.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {},
+      "files": [
+        "ap15_races.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "ap15_abilities_race.lst"
+      ],
+      "held": 18,
+      "pcgen": 18
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "ap15_abilities_race.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 47,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/second_darkness/ap15",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 84,
+        "date": "2008-10"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 22
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 42,
+        "file": "ap15_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 56,
+        "code": "AP15"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 66
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 66
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 66
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 66,
+        "code": "AP15"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 66
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 62
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 49,
+        "variant": "SecondDarknessAp15"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 49
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 49
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 49
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 13
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 13
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 35,
+        "monster_name": "Second Darkness, Chapter 3 - The Armageddon Echo"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 35,
+        "code": "AP15",
+        "label": "Second Darkness, Chapter 3 - The Armageddon Echo"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 35,
+        "code": "AP15"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 66,
+        "variant": "SecondDarknessAp15"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 66,
+        "variant": "SecondDarknessAp15"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 66,
+        "variant": "SecondDarknessAp15"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap15 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap15 (after the join's generators), then check",
+      "what": "class: 2 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap15/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap15 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap15 (after the join's generators), then check",
+      "what": "deity: 12 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap15/deity/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/second_darkness/ap15\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/second_darkness/ap15/*.pcc"
+    }
+  ]
+}

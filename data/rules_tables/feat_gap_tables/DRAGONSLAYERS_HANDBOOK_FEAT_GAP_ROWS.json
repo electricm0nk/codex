@@ -1,0 +1,109 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/DRAGONSLAYERS_HANDBOOK_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Courage in Numbers",
+      "category": "Teamwork",
+      "name": "Courage in Numbers",
+      "description": "Your allies give you courage when you face an enemy as one. You gain a +2 morale bonus on saves against fear for every ally within  io  feet who possesses this feat (maximum +8)."
+    },
+    {
+      "key": "Covering Shield",
+      "category": "Combat",
+      "name": "Covering Shield",
+      "description": "You can use your shield to protect your most vulnerable parts from area effects. While using a shield of the type to which your Shield Focus feat applies, you gain a bonus on Reflex saves against area of effect attacks equal to your shield's base bonus to armor class plus any bonuses granted by feats or class abilities. This does not transfer any enhancement bonuses on a shield to Reflex saves."
+    },
+    {
+      "key": "Death from Below",
+      "category": "Combat",
+      "name": "Death from Below",
+      "description": "You have been trained to fight flying creatures. You gain a +2 circumstance bonus against flying opponents when you have set a weapon against a charge, or when you are allowed an attack of opportunity against the flying opponent."
+    },
+    {
+      "key": "Dragoncrafting",
+      "category": "General",
+      "name": "Dragoncrafting",
+      "description": "You have the ability to create rare and valuable items from the bodies of fallen true dragons. You gain the ability to create a variety of dragoncraft items from materials gathered from the bodies of true dragons (not lesser dragons, such as linnorms or wyverns). Crafting dragoncraft items takes 1 hour per 100gp of items being produced. In order to gather specimens from a dragon's corpse, you must succeed at a Heal check equal to 10 + the dragon's CR within 48 hours of the dragon's death (unless the body is preserved in some way). Refer to the table on page 18 to determine how much of a given material can be harvested from a dragon based on its size."
+    },
+    {
+      "key": "Dragonheart",
+      "category": "General",
+      "name": "Dragonheart",
+      "description": "Your familiarity with dragonkind makes you less susceptible to their abilities. You gain a +1 bonus on all saving throws against auras, breath weapons, spell-like abilities, spells, supernatural abilities, and other special attacks of creatures with the dragon type."
+    },
+    {
+      "key": "Dragonslayer",
+      "category": "Combat",
+      "name": "Dragonslayer",
+      "description": "You have been trained to fight dragons. Whenever you confirm a critical hit against an opponent that has a breath weapon, you can forgo the extra critical damage to instead prevent your foe from using its breath weapon for a number of rounds equal to twice the critical multiplier of your attack, in addition to any normal delay mentioned in the breath weapon effect's description."
+    },
+    {
+      "key": "Flaying Critical",
+      "category": "Combat",
+      "name": "Flaying Critical",
+      "description": "Your critical hits weaken your opponents' defenses. Whenever you score a critical hit, your opponent takes a -1 penalty to its natural armor bonus for the duration of the encounter. This penalty is cumulative, but cannot reduce an opponent's natural armor bonus below 0."
+    },
+    {
+      "key": "Overwhelm",
+      "category": "Combat",
+      "name": "Overwhelm",
+      "description": "You can overwhelm large foes with sheer numbers. You are considered to be flanking an opponent if at least one ally who also has this feat is threatening that opponent and the opponent is at least two size categories larger than the larger of you or your ally, regardless of your actual positioning."
+    },
+    {
+      "key": "Porcupine Defense",
+      "category": "Combat",
+      "name": "Porcupine Defense",
+      "description": "You are a threat to opponents that try to overwhelm you. Whenever an opponent of at least one size category larger than yourself attempts a combat maneuver attack against you, you gain a +2 bonus on any allowed attacks of opportunity. If your opponent may make such attacks without provoking attacks of opportunity, you instead gain a +2 bonus to CMD against such maneuvers."
+    },
+    {
+      "key": "Reach Defense",
+      "category": "Combat",
+      "name": "Reach Defense",
+      "description": "You are proficient at avoiding polearms and long­limbed creatures. You gain a +2 dodge bonus to Armor Class against attacks of opportunity from opponents that are not adjacent to you. Special:This feat counts as Dodge for the purposes of qualifying for the Mobility and Spring Attack feats."
+    },
+    {
+      "key": "Snoutgrip",
+      "category": "Combat",
+      "name": "Snoutgrip",
+      "description": "You can hold an opponent's mouth shut. As an immediate action, whenever an opponent up to one size category larger than you misses you with its bite attack, you can attempt a grapple with a -5 penalty on the check. If you succeed, you have grappled your opponent and are holding its mouth shut, preventing it from using its bite attack, breath weapon, or spells with a verbal component until it escapes your grapple. You may make this grapple attempt even if the target is out of your reach."
+    },
+    {
+      "key": "Tandem Evasion",
+      "category": "Combat",
+      "name": "Tandem Evasion",
+      "description": "You and your allies help each other evade deadly attacks. When adjacent to an ally who also has this feat, you gain evasion against a dragon's breath weapon and tail sweep special attacks. If you already have evasion, you gain improved evasion instead."
+    },
+    {
+      "key": "Wingclipper",
+      "category": "Combat",
+      "name": "Wingclipper",
+      "description": "Your attacks can prevent winged opponents from flying. Whenever you confirm a critical hit against an opponent that uses wings to fly, you can forgo the extra critical damage to instead prevent it from flying for a number of rounds equal to twice the critical multiplier of your attack. Opponents that are flying at the time of the critical effect must succeed at a DC 20 Fly check to avoid taking falling damage."
+    },
+    {
+      "key": "Masterpiece (Ancients' Flight)",
+      "category": "Masterpiece",
+      "name": "Masterpiece (Ancients' Flight)",
+      "description": "You learn the masterpiece Ancients' Flight"
+    },
+    {
+      "key": "Masterpiece (Pageant of the Peacock)",
+      "category": "Masterpiece",
+      "name": "Masterpiece (Pageant of the Peacock)",
+      "description": "You learn the masterpiece Pageant of the Peacock"
+    },
+    {
+      "key": "Dragon-Touched",
+      "category": "Story",
+      "name": "Dragon-Touched",
+      "description": null
+    }
+  ]
+}

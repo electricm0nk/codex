@@ -233,6 +233,77 @@ const EQUIPMENT_BOOK_CLASSIC_TREASURES_REVISITED: &str = "CTR";
 const EQUIPMENT_BOOK_DARK_MARKETS: &str = "DM";
 const EQUIPMENT_BOOK_DISTANT_WORLDS: &str = "DW";
 const EQUIPMENT_BOOK_PATHFINDER_SOCIETY_FIELD_GUIDE: &str = "PFSFG";
+const EQUIPMENT_BOOK_ANDORAN_SPIRIT_OF_LIBERTY: &str = "ASoL";
+const EQUIPMENT_BOOK_BASTARDS_OF_GOLARION: &str = "BOG";
+const EQUIPMENT_BOOK_CHELIAX_EMPIRE_OF_DEVILS: &str = "CEOD";
+const EQUIPMENT_BOOK_DUNGEONS_OF_GOLARION: &str = "DUNG";
+const EQUIPMENT_BOOK_CURSE_OF_THE_CRIMSON_THRONE_AP10: &str = "AP10";
+const EQUIPMENT_BOOK_CURSE_OF_THE_CRIMSON_THRONE_AP11: &str = "AP11";
+const EQUIPMENT_BOOK_CURSE_OF_THE_CRIMSON_THRONE_AP12: &str = "AP12";
+const EQUIPMENT_BOOK_CURSE_OF_THE_CRIMSON_THRONE_AP8: &str = "AP8";
+const EQUIPMENT_BOOK_CURSE_OF_THE_CRIMSON_THRONE_AP9: &str = "AP9";
+const EQUIPMENT_BOOK_CURSE_OF_THE_CRIMSON_THRONE_PLAYERS_GUIDE: &str = "COTCTPG";
+const EQUIPMENT_BOOK_LEGACY_OF_FIRE_PLAYERS_GUIDE: &str = "LOFPG";
+const EQUIPMENT_BOOK_REIGN_OF_WINTER_AP67: &str = "AP67";
+const EQUIPMENT_BOOK_REIGN_OF_WINTER_PLAYERS_GUIDE: &str = "ROWPG";
+const EQUIPMENT_BOOK_RISE_OF_THE_RUNELORDS_RISE_OF_THE_RUNELORDS_AE: &str = "RotR";
+const EQUIPMENT_BOOK_SECOND_DARKNESS_AP13: &str = "AP13";
+const EQUIPMENT_BOOK_SECOND_DARKNESS_AP14: &str = "AP14";
+const EQUIPMENT_BOOK_SECOND_DARKNESS_AP15: &str = "AP15";
+const EQUIPMENT_BOOK_SECOND_DARKNESS_AP16: &str = "AP16";
+const EQUIPMENT_BOOK_SECOND_DARKNESS_AP17: &str = "AP17";
+const EQUIPMENT_BOOK_SECOND_DARKNESS_AP18: &str = "AP18";
+const EQUIPMENT_BOOK_SECOND_DARKNESS_PLAYERS_GUIDE: &str = "SDPG";
+const EQUIPMENT_BOOK_SERPENTS_SKULL_PLAYERS_GUIDE: &str = "SSPG";
+const EQUIPMENT_BOOK_IRONFANG_INVASION_AP115: &str = "AP115";
+const EQUIPMENT_BOOK_IRONFANG_INVASION_AP116: &str = "AP116";
+const EQUIPMENT_BOOK_IRONFANG_INVASION_AP117: &str = "AP117";
+const EQUIPMENT_BOOK_IRONFANG_INVASION_AP118: &str = "AP118";
+const EQUIPMENT_BOOK_SHATTERED_STAR_AP61: &str = "AP61";
+const EQUIPMENT_BOOK_SKULL_AND_SHACKLES_AP55: &str = "AP55";
+const EQUIPMENT_BOOK_WRATH_OF_THE_RIGHTEOUS_AP73: &str = "AP73";
+const EQUIPMENT_BOOK_DRAGONSLAYERS_HANDBOOK: &str = "DSH";
+const EQUIPMENT_BOOK_DUNGEONEERS_HANDBOOK: &str = "DH";
+const EQUIPMENT_BOOK_DWARVES_OF_GOLARION: &str = "DOG";
+const EQUIPMENT_BOOK_ELEMENTAL_MASTERS_HANDBOOK: &str = "EMH";
+const EQUIPMENT_BOOK_ELVES_OF_GOLARION: &str = "EOG";
+const EQUIPMENT_BOOK_FAITHS_AND_PHILOSOPHIES: &str = "FAP";
+const EQUIPMENT_BOOK_FAITHS_OF_BALANCE: &str = "FOB";
+const EQUIPMENT_BOOK_FAMILIAR_FOLIO: &str = "FF";
+const EQUIPMENT_BOOK_GIANT_HUNTERS_HANDBOOK: &str = "GHH";
+const EQUIPMENT_BOOK_GNOMES_OF_GOLARION: &str = "GNOG";
+const EQUIPMENT_BOOK_GOBLINS_OF_GOLARION: &str = "GOOG";
+const EQUIPMENT_BOOK_HALFLINGS_OF_GOLARION: &str = "HAOG";
+const EQUIPMENT_BOOK_HARROW_HANDBOOK: &str = "HH";
+const EQUIPMENT_BOOK_HEALERS_HANDBOOK: &str = "HHB";
+const EQUIPMENT_BOOK_HEROES_OF_THE_HIGH_COURT: &str = "HOTHC";
+const EQUIPMENT_BOOK_HEROES_OF_THE_STREET: &str = "HOTS";
+const EQUIPMENT_BOOK_HEROES_OF_THE_WILD: &str = "HOTW";
+const EQUIPMENT_BOOK_INNER_SEA_PRIMER: &str = "ISP";
+const EQUIPMENT_BOOK_KNIGHTS_OF_THE_INNER_SEA: &str = "KOTIS";
+const EQUIPMENT_BOOK_KOBOLDS_OF_GOLARION: &str = "KOG";
+const EQUIPMENT_BOOK_LEGACY_OF_THE_FIRST_WORLD: &str = "LOTFW";
+const EQUIPMENT_BOOK_MAGIC_TACTICS_TOOLBOX: &str = "MagTT";
+const EQUIPMENT_BOOK_MAGICAL_MARKETPLACE: &str = "MM";
+const EQUIPMENT_BOOK_MERCHANTS_MANIFEST: &str = "MMF";
+const EQUIPMENT_BOOK_MONSTER_SUMMONERS_HANDBOOK: &str = "MSH";
+const EQUIPMENT_BOOK_MYTHIC_ORIGINS: &str = "MO";
+const EQUIPMENT_BOOK_PATHFINDER_SOCIETY_PRIMER: &str = "PFSP";
+const EQUIPMENT_BOOK_PATHS_OF_THE_RIGHTEOUS: &str = "PATHR";
+const EQUIPMENT_BOOK_PEOPLE_OF_THE_NORTH: &str = "POTN";
+const EQUIPMENT_BOOK_PEOPLE_OF_THE_STARS: &str = "PotS";
+const EQUIPMENT_BOOK_PIRATES_OF_THE_INNER_SEA: &str = "POTIS";
+const EQUIPMENT_BOOK_QADIRA_GATEWAY_TO_THE_EAST: &str = "QGTTE";
+const EQUIPMENT_BOOK_QUESTS_AND_CAMPAIGNS: &str = "QAC";
+const EQUIPMENT_BOOK_RANGED_TACTICS_TOOLBOX: &str = "RTT";
+const EQUIPMENT_BOOK_PEOPLE_OF_THE_RIVER: &str = "PotR";
+const EQUIPMENT_BOOK_PEOPLE_OF_THE_SANDS: &str = "PSand";
+const EQUIPMENT_BOOK_SARGAVA_THE_LOST_COLONY: &str = "STLC";
+const EQUIPMENT_BOOK_SPYMASTERS_HANDBOOK: &str = "SMH";
+const EQUIPMENT_BOOK_TALDOR_ECHOES_OF_GLORY: &str = "TEOG";
+const EQUIPMENT_BOOK_UNDEAD_SLAYERS_HANDBOOK: &str = "USH";
+const EQUIPMENT_BOOK_VARISIA_BIRTHPLACE_OF_LEGENDS: &str = "VBOL";
+const EQUIPMENT_BOOK_WEAPON_MASTERS_HANDBOOK: &str = "WMH";
 const EQUIPMENT_BOOK_FACTION_GUIDE: &str = "PCFG";
 const EQUIPMENT_BOOK_GUIDE_TO_THE_RIVER_KINGDOMS: &str = "GTTRK";
 const EQUIPMENT_BOOK_HEART_OF_THE_JUNGLE: &str = "HOTJ";
@@ -394,7 +465,11 @@ fn safe_description(description: Option<String>, choose: Option<&str>) -> Option
         return None;
     }
     if carries_an_unresolved_magnitude(&description, &rendered) {
-        return Some(description);
+        // A `|PRE...:` tail is the condition the row's SPROP applies under, never words of it.
+        return Some(match description.find("|PRE") {
+            Some(at) => description[..at].to_string(),
+            None => description,
+        });
     }
     Some(trim_dangling_connective(&rendered.text))
 }
@@ -964,6 +1039,482 @@ const BOOK_INPUTS: &[BookInput] = &[
             "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equip.lst",
             "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equipmods.lst",
         ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_ANDORAN_SPIRIT_OF_LIBERTY,
+        slug: "andoran_spirit_of_liberty",
+        files: &["pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_BASTARDS_OF_GOLARION,
+        slug: "bastards_of_golarion",
+        files: &["pathfinder/paizo/player_companion/bastards_of_golarion/bog_equip_general.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_CHELIAX_EMPIRE_OF_DEVILS,
+        slug: "cheliax_empire_of_devils",
+        files: &[
+            "pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_DUNGEONS_OF_GOLARION,
+        slug: "dungeons_of_golarion",
+        files: &[
+            "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_equip_arms_armor.lst",
+            "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_CURSE_OF_THE_CRIMSON_THRONE_AP10,
+        slug: "curse_of_the_crimson_throne_ap10",
+        files: &[
+            "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_equip_arms_armor.lst",
+            "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_equip_general.lst",
+            "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_CURSE_OF_THE_CRIMSON_THRONE_AP11,
+        slug: "curse_of_the_crimson_throne_ap11",
+        files: &[
+            "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11/ap11_equip_arms_armor.lst",
+            "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11/ap11_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_CURSE_OF_THE_CRIMSON_THRONE_AP12,
+        slug: "curse_of_the_crimson_throne_ap12",
+        files: &[
+            "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12/ap12_equip_arms_armor.lst",
+            "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12/ap12_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_CURSE_OF_THE_CRIMSON_THRONE_AP8,
+        slug: "curse_of_the_crimson_throne_ap8",
+        files: &[
+            "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8/ap8_equip_arms_armor.lst",
+            "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8/ap8_equip_general.lst",
+            "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8/ap8_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_CURSE_OF_THE_CRIMSON_THRONE_AP9,
+        slug: "curse_of_the_crimson_throne_ap9",
+        files: &[
+            "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap9/ap9_equip_arms_armor.lst",
+            "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap9/ap9_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_CURSE_OF_THE_CRIMSON_THRONE_PLAYERS_GUIDE,
+        slug: "curse_of_the_crimson_throne_players_guide",
+        files: &[
+            "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_equip_arms_armor.lst",
+            "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_equip_general.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_LEGACY_OF_FIRE_PLAYERS_GUIDE,
+        slug: "legacy_of_fire_players_guide",
+        files: &["pathfinder/paizo/adventure_path/legacy_of_fire/players_guide/lofpg_equip_general.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_REIGN_OF_WINTER_AP67,
+        slug: "reign_of_winter_ap67",
+        files: &[
+            "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_equip_arms_armor.lst",
+            "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_REIGN_OF_WINTER_PLAYERS_GUIDE,
+        slug: "reign_of_winter_players_guide",
+        files: &["pathfinder/paizo/adventure_path/reign_of_winter/players_guide/rowpg_equip_magic_items.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_RISE_OF_THE_RUNELORDS_RISE_OF_THE_RUNELORDS_AE,
+        slug: "rise_of_the_runelords_rise_of_the_runelords_ae",
+        files: &["pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_SECOND_DARKNESS_AP13,
+        slug: "second_darkness_ap13",
+        files: &["pathfinder/paizo/adventure_path/second_darkness/ap13/ap13_equip_arms_armor.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_SECOND_DARKNESS_AP14,
+        slug: "second_darkness_ap14",
+        files: &[
+            "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_equip_arms_armor.lst",
+            "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_equip_general.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_SECOND_DARKNESS_AP15,
+        slug: "second_darkness_ap15",
+        files: &["pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_equip_arms_armor.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_SECOND_DARKNESS_AP16,
+        slug: "second_darkness_ap16",
+        files: &[
+            "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_equip_general.lst",
+            "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_SECOND_DARKNESS_AP17,
+        slug: "second_darkness_ap17",
+        files: &[
+            "pathfinder/paizo/adventure_path/second_darkness/ap17/ap17_equip_arms_armor.lst",
+            "pathfinder/paizo/adventure_path/second_darkness/ap17/ap17_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_SECOND_DARKNESS_AP18,
+        slug: "second_darkness_ap18",
+        files: &["pathfinder/paizo/adventure_path/second_darkness/ap18/ap18_equip_arms_armor.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_SECOND_DARKNESS_PLAYERS_GUIDE,
+        slug: "second_darkness_players_guide",
+        files: &[
+            "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_equip_arms_armor.lst",
+            "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_equip_general.lst",
+            "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_SERPENTS_SKULL_PLAYERS_GUIDE,
+        slug: "serpents_skull_players_guide",
+        files: &["pathfinder/paizo/adventure_path/serpents_skull/players_guide/sspg_equip_general.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_IRONFANG_INVASION_AP115,
+        slug: "ironfang_invasion_ap115",
+        files: &["pathfinder/paizo/adventure_path/ironfang_invasion/ap115/ap115_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_IRONFANG_INVASION_AP116,
+        slug: "ironfang_invasion_ap116",
+        files: &["pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_IRONFANG_INVASION_AP117,
+        slug: "ironfang_invasion_ap117",
+        files: &["pathfinder/paizo/adventure_path/ironfang_invasion/ap117/ap117_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_IRONFANG_INVASION_AP118,
+        slug: "ironfang_invasion_ap118",
+        files: &["pathfinder/paizo/adventure_path/ironfang_invasion/ap118/ap118_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_SHATTERED_STAR_AP61,
+        slug: "shattered_star_ap61",
+        files: &["pathfinder/paizo/adventure_path/shattered_star/ap61/ap61_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_SKULL_AND_SHACKLES_AP55,
+        slug: "skull_and_shackles_ap55",
+        files: &[
+            "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/ap55_equip_arms_armor.lst",
+            "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/ap55_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_WRATH_OF_THE_RIGHTEOUS_AP73,
+        slug: "wrath_of_the_righteous_ap73",
+        files: &["pathfinder/paizo/adventure_path/wrath_of_the_righteous/ap73/ap73_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_DRAGONSLAYERS_HANDBOOK,
+        slug: "dragonslayers_handbook",
+        files: &[
+            "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_equip.lst",
+            "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_equip_arms_armor.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_DUNGEONEERS_HANDBOOK,
+        slug: "dungeoneers_handbook",
+        files: &[
+            "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_equip_general.lst",
+            "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_DWARVES_OF_GOLARION,
+        slug: "dwarves_of_golarion",
+        files: &["pathfinder/paizo/player_companion/dwarves_of_golarion/dog_equip_arms_armor.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_ELEMENTAL_MASTERS_HANDBOOK,
+        slug: "elemental_masters_handbook",
+        files: &[
+            "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_equip_general.lst",
+            "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_ELVES_OF_GOLARION,
+        slug: "elves_of_golarion",
+        files: &["pathfinder/paizo/player_companion/elves_of_golarion/eog_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_FAITHS_AND_PHILOSOPHIES,
+        slug: "faiths_and_philosophies",
+        files: &["pathfinder/paizo/player_companion/faiths_and_philosophies/fap_equip_general.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_FAITHS_OF_BALANCE,
+        slug: "faiths_of_balance",
+        files: &[
+            "pathfinder/paizo/player_companion/faiths_of_balance/fob_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/faiths_of_balance/fob_equip_general.lst",
+            "pathfinder/paizo/player_companion/faiths_of_balance/fob_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_FAMILIAR_FOLIO,
+        slug: "familiar_folio",
+        files: &[
+            "pathfinder/paizo/player_companion/familiar_folio/ff_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/familiar_folio/ff_equip_general.lst",
+            "pathfinder/paizo/player_companion/familiar_folio/ff_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_GIANT_HUNTERS_HANDBOOK,
+        slug: "giant_hunters_handbook",
+        files: &[
+            "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_equip_general.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_GNOMES_OF_GOLARION,
+        slug: "gnomes_of_golarion",
+        files: &["pathfinder/paizo/player_companion/gnomes_of_golarion/gnog_equip_arms_armor.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_GOBLINS_OF_GOLARION,
+        slug: "goblins_of_golarion",
+        files: &[
+            "pathfinder/paizo/player_companion/goblins_of_golarion/goog_equip_general.lst",
+            "pathfinder/paizo/player_companion/goblins_of_golarion/goog_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_HALFLINGS_OF_GOLARION,
+        slug: "halflings_of_golarion",
+        files: &[
+            "pathfinder/paizo/player_companion/halflings_of_golarion/haog_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/halflings_of_golarion/haog_equip_general.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_HARROW_HANDBOOK,
+        slug: "harrow_handbook",
+        files: &[
+            "pathfinder/paizo/player_companion/harrow_handbook/hh_equip.lst",
+            "pathfinder/paizo/player_companion/harrow_handbook/hh_equip_arms_armor.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_HEALERS_HANDBOOK,
+        slug: "healers_handbook",
+        files: &["pathfinder/paizo/player_companion/healers_handbook/hhb_equip_magic_items.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_HEROES_OF_THE_HIGH_COURT,
+        slug: "heroes_of_the_high_court",
+        files: &[
+            "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_equip_general.lst",
+            "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_HEROES_OF_THE_STREET,
+        slug: "heroes_of_the_street",
+        files: &[
+            "pathfinder/paizo/player_companion/heroes_of_the_street/hots_equip_general.lst",
+            "pathfinder/paizo/player_companion/heroes_of_the_street/hots_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_HEROES_OF_THE_WILD,
+        slug: "heroes_of_the_wild",
+        files: &[
+            "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_equip_general.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_INNER_SEA_PRIMER,
+        slug: "inner_sea_primer",
+        files: &["pathfinder/paizo/player_companion/inner_sea_primer/isp_equip_arms_and_armor.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_KNIGHTS_OF_THE_INNER_SEA,
+        slug: "knights_of_the_inner_sea",
+        files: &["pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_KOBOLDS_OF_GOLARION,
+        slug: "kobolds_of_golarion",
+        files: &[
+            "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_equip_general.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_LEGACY_OF_THE_FIRST_WORLD,
+        slug: "legacy_of_the_first_world",
+        files: &[
+            "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_equip_general.lst",
+            "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_MAGIC_TACTICS_TOOLBOX,
+        slug: "magic_tactics_toolbox",
+        files: &["pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_equip_magic_items.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_MAGICAL_MARKETPLACE,
+        slug: "magical_marketplace",
+        files: &[
+            "pathfinder/paizo/player_companion/magical_marketplace/mm_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/magical_marketplace/mm_equip_general.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_MERCHANTS_MANIFEST,
+        slug: "merchants_manifest",
+        files: &[
+            "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_general.lst",
+            "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+            "pathfinder/paizo/player_companion/merchants_manifest/support/mmf_equip_arms_armor_iswg.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_MONSTER_SUMMONERS_HANDBOOK,
+        slug: "monster_summoners_handbook",
+        files: &[
+            "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_MYTHIC_ORIGINS,
+        slug: "mythic_origins",
+        files: &["pathfinder/paizo/player_companion/mythic_origins/mo_equipment.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_PATHFINDER_SOCIETY_PRIMER,
+        slug: "pathfinder_society_primer",
+        files: &["pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_PATHS_OF_THE_RIGHTEOUS,
+        slug: "paths_of_the_righteous",
+        files: &["pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_equip_arms_armor.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_PEOPLE_OF_THE_NORTH,
+        slug: "people_of_the_north",
+        files: &["pathfinder/paizo/player_companion/people_of_the_north/potn_equip_general.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_PEOPLE_OF_THE_STARS,
+        slug: "people_of_the_stars",
+        files: &["pathfinder/paizo/player_companion/people_of_the_stars/pots_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_PIRATES_OF_THE_INNER_SEA,
+        slug: "pirates_of_the_inner_sea",
+        files: &[
+            "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_equip_general.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_QADIRA_GATEWAY_TO_THE_EAST,
+        slug: "qadira_gateway_to_the_east",
+        files: &["pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_equip_magic_items.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_QUESTS_AND_CAMPAIGNS,
+        slug: "quests_and_campaigns",
+        files: &["pathfinder/paizo/player_companion/quests_and_campaigns/qac_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_RANGED_TACTICS_TOOLBOX,
+        slug: "ranged_tactics_toolbox",
+        files: &[
+            "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_equip_general.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_PEOPLE_OF_THE_RIVER,
+        slug: "people_of_the_river",
+        files: &[
+            "pathfinder/paizo/player_companion/people_of_the_river/potr_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/people_of_the_river/potr_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_PEOPLE_OF_THE_SANDS,
+        slug: "people_of_the_sands",
+        files: &["pathfinder/paizo/player_companion/people_of_the_sands/psand_equip_general.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_SARGAVA_THE_LOST_COLONY,
+        slug: "sargava_the_lost_colony",
+        files: &[
+            "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_equip_general.lst",
+            "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_SPYMASTERS_HANDBOOK,
+        slug: "spymasters_handbook",
+        files: &["pathfinder/paizo/player_companion/spymasters_handbook/smh_equip_magic_items.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_TALDOR_ECHOES_OF_GLORY,
+        slug: "taldor_echoes_of_glory",
+        files: &["pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_UNDEAD_SLAYERS_HANDBOOK,
+        slug: "undead_slayers_handbook",
+        files: &[
+            "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_equip_general.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_VARISIA_BIRTHPLACE_OF_LEGENDS,
+        slug: "varisia_birthplace_of_legends",
+        files: &[
+            "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_equip.lst",
+            "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_equip_general.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_WEAPON_MASTERS_HANDBOOK,
+        slug: "weapon_masters_handbook",
+        files: &["pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_equip.lst"],
     },
     BookInput {
         code: EQUIPMENT_BOOK_FACTION_GUIDE,
@@ -1635,9 +2186,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     let package = package_dir();
-    for (id, rows) in &mut tables {
+    let weights = settled_weights()?;
+    for ((id, rows), input) in tables.iter_mut().zip(BOOK_INPUTS) {
         let settled = settled_prices(&std::fs::read_to_string(package.join(format!("{id}.json"))).unwrap_or_default());
         rows.iter_mut().for_each(|row| keep_settled_price(row, &settled));
+        rows.iter_mut().for_each(|row| keep_settled_weight(row, input.slug, &weights));
         write_table(&package, id, rows)?;
     }
     println!("wrote {} package tables under {}/equipment_gap_tables/: {total} rows", tables.len(), package.display());
@@ -1669,6 +2222,26 @@ fn settled_prices(committed: &str) -> std::collections::HashMap<String, f64> {
         .flatten()
         .filter_map(|row| Some((row["key"].as_str()?.to_string(), row["cost_gp"].as_f64().filter(|gp| *gp > 0.0)?)))
         .collect()
+}
+
+/// Each corpus equipment record's `weight_lbs` by (book, key): `settle_equipment_prices` weighs a record as
+/// PCGen does (a `.MOD` `WT`, an eqmod's `WEIGHTDIV`) and copies that weight into these tables' non-eqmod rows.
+/// A regeneration keeps it, as it keeps a settled price, so the generator alone does not undo the settle step.
+fn settled_weights() -> Result<std::collections::HashMap<(String, String), f64>, String> {
+    let records = codex_ingest::pcgen_import::equipment_price_settle::load_kind(&codex_ingest::repo_root().join("data/corpus"), "equipment")?;
+    Ok(records
+        .iter()
+        .filter(|r| !r.is_eqmod())
+        .filter_map(|r| Some(((r.book.clone(), r.key().to_string()), r.data()["weight_lbs"].as_f64()?)))
+        .collect())
+}
+
+fn keep_settled_weight(row: &mut EquipmentGapRow, book: &str, weights: &std::collections::HashMap<(String, String), f64>) {
+    if !row.category.eq_ignore_ascii_case("equipmods")
+        && let Some(weight) = weights.get(&(book.to_string(), row.key.to_string()))
+    {
+        row.weight_lbs = Some(*weight);
+    }
 }
 
 fn keep_settled_price(row: &mut EquipmentGapRow, settled: &std::collections::HashMap<String, f64>) {
@@ -1703,6 +2276,24 @@ mod settled_price_tests {
         keep_settled_price(&mut zero, &settled);
         assert_eq!(zero.cost_gp, Some(0.0), "no positive price was settled");
     }
+
+    /// `ULTIMATE_EQUIPMENT_GAP_ROWS`: PCGen states `WT:5` on the Mithral Heavy Shield's line and halves it
+    /// through the mithral eqmod (`ue_equip_arms_armor.lst:133`); the settle step wrote the record's 2.5 into
+    /// the table, and every regeneration wrote 5 again.
+    #[test]
+    fn a_regenerated_row_keeps_the_weight_the_settle_step_wrote() {
+        let weights: std::collections::HashMap<(String, String), f64> =
+            [(("ultimate_equipment".to_string(), "Mithral Heavy Shield".to_string()), 2.5)].into();
+        let mut lost = EquipmentGapRow { weight_lbs: Some(5.0), ..row("Mithral Heavy Shield", None) };
+        keep_settled_weight(&mut lost, "ultimate_equipment", &weights);
+        assert_eq!(lost.weight_lbs, Some(2.5));
+        let mut other_book = EquipmentGapRow { weight_lbs: Some(5.0), ..row("Mithral Heavy Shield", None) };
+        keep_settled_weight(&mut other_book, "core_rulebook", &weights);
+        assert_eq!(other_book.weight_lbs, Some(5.0), "a record of another book is not this row's");
+        let mut eqmod = EquipmentGapRow { category: "Equipmods", weight_lbs: Some(5.0), ..row("Mithral Heavy Shield", None) };
+        keep_settled_weight(&mut eqmod, "ultimate_equipment", &weights);
+        assert_eq!(eqmod.weight_lbs, Some(5.0), "the settle step leaves eqmod rows");
+    }
 }
 
 #[cfg(test)]
@@ -1731,6 +2322,11 @@ mod safe_description_tests {
     #[test]
     fn none_stays_none() {
         assert_eq!(safe_description(None, None), None);
+        // A bare `%` keeps the raw words; a `|PRE` condition tail after them is not shipped.
+        assert_eq!(
+            safe_description(Some("concealment (20% miss chance) within.|PREVARLTEQ:ScaleCount,1".to_string()), None).as_deref(),
+            Some("concealment (20% miss chance) within.")
+        );
     }
 
     /// Empirical check, not assumed: a bare `%CHOICE` keyword reference

@@ -1,0 +1,27 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "blood_of_the_elements/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "blood_of_the_elements",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Enshroud Thoughts",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 2,
+      "description": "You become warded against the mental prying of others, including divination spells and enchantment spells like modify memory and memory lapse. If another creature attempts to target you with a mind-affecting spell that detects or alters your thoughts or memories, the caster must succeed at a caster level check against a DC of 11 + your caster level or the spell fails. Only spells that detect or alter your thoughts or memories are blocked by this spell; effects such as locate creature, detect evil, and clairaudience/clairvoyance continue to affect you as normal."
+    },
+    {
+      "key": "Storm Step",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 3,
+      "description": "You are able to transport yourself a short distance as a bolt of electricity. Creatures and objects in the path of your passage take (min(5,CASTERLEVEL/2))d8 points of electricity damage. A successful Reflex save halves the damage."
+    }
+  ]
+}

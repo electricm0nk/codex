@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Lion Blade ~ Silent Soul",
+    "name": "Silent Soul",
+    "class": "Lion Blade",
+    "description": "At 10th level, a Lion Blade has mastered the ability to still her thoughts, her movement, and her sounds to such a point that she becomes harder to dominate, harder to see, and harder to hear. All Hide or Move Silently checks made by the Lion Blade gain a +10 circumstance bonus (this is in addition to the -5 penalty imposed by cloud the mind) and the Lion Blade gains SR 20 against mind-affecting effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lion Blade ~ Silent Soul"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.Lion Blade Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 10th level, a Lion Blade has mastered the ability to still her thoughts, her movement, and her sounds to such a point that she becomes harder to dominate, harder to see, and harder to hear. All Hide or Move Silently checks made by the Lion Blade gain a +10 circumstance bonus (this is in addition to the -5 penalty imposed by cloud the mind) and the Lion Blade gains SR 20 against mind-affecting effects."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_abilities_class.lst",
+    "sha256": "29cb4f74d51e78a82c6a90686967ac23d62a21e888f2d3a2baa51ba2f61d2e93",
+    "line": 19,
+    "record_key": "Lion Blade ~ Silent Soul"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

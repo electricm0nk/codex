@@ -121,6 +121,19 @@
         "file": "arg_abilities_class.lst"
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 13,
+        "code": "ARG",
+        "label": "Advanced Race Guide"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 13,
+        "code": "ARG"
+      }
+    ],
     "equipment_gap_chain": [
       {
         "at": 4
@@ -173,6 +186,26 @@
       {
         "at": 2,
         "shape": 2
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 19,
+        "monster_name": "Advanced Race Guide"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 19,
+        "code": "ARG",
+        "label": "Advanced Race Guide"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 19,
+        "const": "BOOK_ARG",
+        "shape": 1
       }
     ],
     "rule_set_book_content_dump": [

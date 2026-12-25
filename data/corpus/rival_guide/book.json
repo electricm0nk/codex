@@ -5,53 +5,50 @@
   "kinds": {
     "equipment": {
       "excluded": {},
+      "files": [
+        "rg_equip_general.lst",
+        "rg_equip_magic.lst"
+      ],
       "held": 26,
       "pcgen": 26
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "rg_feats.lst"
+      ],
       "held": 8,
       "pcgen": 8
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "rival_guide:monster_ability:alchemically_invisible_creature_alchemical_invisibility",
-          "rival_guide:monster_ability:haunted_one_alignment",
-          "rival_guide:monster_ability:haunted_one_haunted",
-          "rival_guide:monster_ability:haunted_one_languages",
-          "rival_guide:monster_ability:haunted_one_true_lore",
-          "rival_guide:monster_ability:haunted_one_vision",
-          "rival_guide:monster_ability:vampire_companion_dominate",
-          "rival_guide:monster_ability:vampire_companion_energy_drain"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "rg_abilities_race.lst"
+      ],
+      "held": 8,
       "pcgen": 8
     },
     "race_trait": {
       "excluded": {},
+      "files": [
+        "rg_abilities_race.lst"
+      ],
       "held": 2,
       "pcgen": 2
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "rival_guide:spell:dazzling_blade",
-          "rival_guide:spell:dazzling_blade_mass",
-          "rival_guide:spell:echean_s_excellent_enclosure",
-          "rival_guide:spell:greensight",
-          "rival_guide:spell:sheet_lightning",
-          "rival_guide:spell:staggering_fall",
-          "rival_guide:spell:summon_accuser",
-          "rival_guide:spell:summon_infernal_host"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "rg_spells.lst"
+      ],
+      "held": 8,
       "pcgen": 8
     },
     "template": {
       "excluded": {},
+      "files": [
+        "rg_templates.lst"
+      ],
       "held": 3,
       "pcgen": 3
     }
@@ -59,8 +56,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 39,
-    "records_redacted": 0,
+    "records_processed": 55,
+    "records_redacted": 1,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -77,19 +74,6 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/campaign_setting/rival_guide",
-  "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id rival_guide --pcgen-path pathfinder/paizo/campaign_setting/rival_guide (after the join's generators), then check",
-      "what": "monster_ability: 8 unit(s) not made in the lane",
-      "where": "data/corpus/rival_guide/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id rival_guide --pcgen-path pathfinder/paizo/campaign_setting/rival_guide (after the join's generators), then check",
-      "what": "spell: 8 unit(s) not made in the lane",
-      "where": "data/corpus/rival_guide/spell/"
-    }
-  ],
   "registry": {
     "book_dirs": [
       {}
@@ -98,6 +82,12 @@
       {
         "at": 60,
         "date": "2011-05"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 131,
+        "module": "rival_guide"
       }
     ],
     "equipment_catalog_book": [
@@ -158,6 +148,45 @@
         "at": 43
       }
     ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 86
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 86
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 34
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 34
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 51,
+        "monster_name": "Rival Guide"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 51,
+        "code": "RG",
+        "label": "Rival Guide"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 51,
+        "code": "RG"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 60,
@@ -175,6 +204,69 @@
         "at": 60,
         "variant": "RivalGuide"
       }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 122,
+        "code": "RG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 86,
+        "code": "RG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 86,
+        "code": "RG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 116,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Rival Guide",
+        "lst_rel": "pathfinder/paizo/campaign_setting/rival_guide/rg_spells.lst",
+        "spell_id": "rival_guide",
+        "table_id": "rival_guide/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 86,
+        "spell_id": "rival_guide"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 86,
+        "spell_file": "rg_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 86
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 86
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 86,
+        "code": "RG"
+      }
     ]
-  }
+  },
+  "schema_version": 1,
+  "todo": []
 }

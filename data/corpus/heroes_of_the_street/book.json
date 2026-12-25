@@ -1,0 +1,300 @@
+{
+  "campaign": "Heroes of the Streets",
+  "generated_by": "scripts/book_lane.py",
+  "id": "heroes_of_the_street",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "hots_abilities.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "hots_abilities_class.lst"
+      ],
+      "held": 105,
+      "pcgen": 105
+    },
+    "domain": {
+      "excluded": {},
+      "files": [
+        "hots_domains.lst"
+      ],
+      "held": 13,
+      "pcgen": 13
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "hots_equip_general.lst",
+        "hots_equip_magic_items.lst"
+      ],
+      "held": 25,
+      "pcgen": 25
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "hots_feats.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "hots_abilities_race.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "hots_spells.lst"
+      ],
+      "held": 13,
+      "pcgen": 13
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "hots_abilities.lst"
+      ],
+      "held": 15,
+      "pcgen": 15
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 197,
+    "records_redacted": 8,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Dragon Empires Gazetteer",
+      "path": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer",
+      "status": "held:dragon_empires_gazetteer"
+    },
+    {
+      "campaign": "Inner Sea Gods",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_gods",
+      "status": "held:inner_sea_gods"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/heroes_of_the_street",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 119,
+        "date": "2015-10"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 76,
+        "module": "heroes_of_the_street"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 58,
+        "file": "hots_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 85,
+        "code": "HOTS"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 95
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 95
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 95
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 95,
+        "code": "HOTS"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 95
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 91
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 73,
+        "variant": "HeroesOfTheStreet"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 73
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 73
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 73
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 31
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 31
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 90,
+        "variant": "HeroesOfTheStreet"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 90,
+        "variant": "HeroesOfTheStreet"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 90,
+        "variant": "HeroesOfTheStreet"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 67,
+        "code": "HOTS"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 31,
+        "code": "HOTS"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 31,
+        "code": "HOTS"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 61,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Heroes of the Streets",
+        "lst_rel": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_spells.lst",
+        "spell_id": "heroes_of_the_street",
+        "table_id": "heroes_of_the_street/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 31,
+        "spell_id": "heroes_of_the_street"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 31,
+        "spell_file": "hots_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 31
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 31
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 31,
+        "code": "HOTS"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/heroes_of_the_street\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/heroes_of_the_street/*.pcc"
+    }
+  ]
+}

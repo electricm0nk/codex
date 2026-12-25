@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Negotiator ~ Rogue Talents",
     "name": "Rogue Talents",
-    "class": "Negotiator",
+    "class": "Bard",
     "description": "A negotiator gains a rogue talent, as the rogue class feature of the same name. At 6th level and every 4 levels thereafter, the negotiator gains an additional rogue talent. A negotiator cannot select a rogue talent that modifies the sneak attack ability. At 10th level and every 4 levels thereafter, a negotiator can select an advanced rogue talent in place of a rogue talent.",
     "raw_tokens": [
       {

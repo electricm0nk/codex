@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Negotiator ~ Hard Bargainer",
     "name": "Hard Bargainer",
-    "class": "Negotiator",
+    "class": "Bard",
     "description": "A negotiator adds +%1 on Bluff, Diplomacy, Intimidate, Knowledge (local), and Sense Motive checks.|max(1,floor(BardLVL/2))",
     "raw_tokens": [
       {

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Stoic Caregiver ~ Fated Cures",
+    "name": "Fated Cures",
+    "class": "Cleric",
+    "description": "Creatures must roll twice and take the lower result when they make any saving throws against a stoic caregiver's spells of the healing subschool.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Stoic Caregiver ~ Fated Cures"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cleric Class Features.StoicCaregiverClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Creatures must roll twice and take the lower result when they make any saving throws against a stoic caregiver's spells of the healing subschool."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 211,
+    "record_key": "Stoic Caregiver ~ Fated Cures"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

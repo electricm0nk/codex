@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Drake Warden ~ Young Drake",
+    "name": "Young Drake",
+    "class": "Ranger",
+    "description": "A drake warden gains a drake companion instead of an animal companion, but his effective charge's level is equal to his ranger level  3. The young drake gains drake powers only when its charge reaches 3rd and 7th levels (not 11th or 15th level) and increases in size only when its charge reaches 5th level (not 9th, 13th, or 17th level).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drake Warden ~ Young Drake"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RangerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeWardenCharge|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeCompanionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeCompanionChargeLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeCompanionChargeLVL_Ranger|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A drake warden gains a drake companion instead of an animal companion, but his effective charge's level is equal to his ranger level  3. The young drake gains drake powers only when its charge reaches 3rd and 7th levels (not 11th or 15th level) and increases in size only when its charge reaches 5th level (not 9th, 13th, or 17th level)."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Companion ~ Drake Companion"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DrakeWardenCharge|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DrakeCompanionChargeLVL|DrakeCompanionChargeLVL_Ranger-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DrakeCompanionChargeLVL_Ranger|RangerLVL"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Drake Companion|RACESUBTYPE=DrakeCompanionBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 328,
+    "record_key": "Drake Warden ~ Young Drake"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

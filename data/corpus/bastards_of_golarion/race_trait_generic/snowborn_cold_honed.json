@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:14Z",
+  "data": {
+    "key": "Snowborn ~ Cold-Honed",
+    "name": "Cold-Honed",
+    "description": "Snowborn can move through natural snow and ice at their normal speed and gain a +4 racial bonus on Fortitude saves to avoid nonlethal damage from cold environments.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Snowborn ~ Cold-Honed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Elf Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Snowborn ~ Cold-Honed],[!PREFACT:1,ABILITIES,HalfElf_ReplaceElvenImmunities=true]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Half-Elf ~ Snowcaster"
+      },
+      {
+        "key": "DESC",
+        "value": "Snowborn can move through natural snow and ice at their normal speed and gain a +4 racial bonus on Fortitude saves to avoid nonlethal damage from cold environments."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the elven immunities racial trait.|!PREABILITY:1,CATEGORY=Special Ability,Snowborn ~ Cold-Honed"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "ASPECT",
+        "value": "FortSaveBonus|+4 vs. cold environments"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceElvenImmunities|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_race.lst",
+    "sha256": "1c840847998d7194e9d4de5b932eb7d8aec0370af5cc6cfb26f069287aa2389f",
+    "line": 19,
+    "record_key": "Snowborn ~ Cold-Honed"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

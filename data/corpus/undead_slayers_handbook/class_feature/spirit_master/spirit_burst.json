@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Spirit Master ~ Spirit Burst",
+    "name": "Spirit Burst",
+    "class": "Monk",
+    "description": "Whenever a spirit master destroys an undead creature with a melee attack, he may, as a free action, expend 2 points from his ki pool to release a 15-foot-radius burst of positive energy centered on the destroyed creature. Undead creatures in the affected area each take a number of points of damage equal the number of Hit Dice of the destroyed creature. Living creatures in the area are healed by the same amount.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spirit Master ~ Spirit Burst"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a spirit master destroys an undead creature with a melee attack, he may, as a free action, expend 2 points from his ki pool to release a 15-foot-radius burst of positive energy centered on the destroyed creature. Undead creatures in the affected area each take a number of points of damage equal the number of Hit Dice of the destroyed creature. Living creatures in the area are healed by the same amount."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 43,
+    "record_key": "Spirit Master ~ Spirit Burst"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

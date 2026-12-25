@@ -1,0 +1,245 @@
+{
+  "campaign": "Dwarves of Golarion",
+  "generated_by": "scripts/book_lane.py",
+  "id": "dwarves_of_golarion",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "dog_abilities.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "deity": {
+      "excluded": {},
+      "files": [
+        "dog_deities.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "dog_equip_arms_armor.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "dog_feats.lst"
+      ],
+      "held": 5,
+      "pcgen": 5
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "dog_spells.lst"
+      ],
+      "held": 15,
+      "pcgen": 15
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "dog_templates.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "dog_abilities.lst"
+      ],
+      "held": 24,
+      "pcgen": 24
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 69,
+    "records_redacted": 20,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/dwarves_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 104,
+        "date": "2009-12"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 63,
+        "module": "dwarves_of_golarion"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 72,
+        "code": "DOG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 82
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 82
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 82
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 82,
+        "code": "DOG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 82
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 78
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 58,
+        "variant": "Dog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 58
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 58
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 58
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 18
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 18
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 75,
+        "variant": "Dog"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 75,
+        "variant": "Dog"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 75,
+        "variant": "Dog"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 54,
+        "code": "DOG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 18,
+        "code": "DOG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 18,
+        "code": "DOG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 48,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Dwarves of Golarion",
+        "lst_rel": "pathfinder/paizo/player_companion/dwarves_of_golarion/dog_spells.lst",
+        "spell_id": "dwarves_of_golarion",
+        "table_id": "dwarves_of_golarion/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 18,
+        "spell_id": "dwarves_of_golarion"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 18,
+        "spell_file": "dog_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 18
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 18
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 18,
+        "code": "DOG"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

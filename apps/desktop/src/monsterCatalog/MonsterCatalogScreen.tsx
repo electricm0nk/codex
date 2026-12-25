@@ -49,6 +49,7 @@ export const SIZE_ORDER = ['D', 'T', 'S', 'M', 'L', 'H'] as const;
  * nothing in this map or in `formatBook` assumes a width.
  */
 export const BOOK_LABELS: Record<string, string> = {
+  // BEGIN GENERATED book_registry monster_screen_label (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
   B1: 'Bestiary 1',
   BB: 'Bonus Bestiary',
   MC: 'Monster Codex',
@@ -65,6 +66,55 @@ export const BOOK_LABELS: Record<string, string> = {
   // must not carry two codes across two screens. See `monster_catalog.rs`'s
   // `BOOK_UPSI` and `decisions.md §64.2`.
   UPSI: 'Ultimate Psionics',
+  // Ten held books `monster_catalog.rs` served with no label here (they reached the reader as their code).
+  HA: 'Horror Adventures',
+  UW: 'Ultimate Wilderness',
+  UI: 'Ultimate Intrigue',
+  UM: 'Ultimate Magic',
+  B6: 'Bestiary 6',
+  B5: 'Bestiary 5',
+  PU: 'Pathfinder Unchained',
+  ARG: 'Advanced Race Guide',
+  MYTHIC: 'Mythic Adventures',
+  OA: 'Occult Adventures',
+  // A title holding a product-identity term (scripts/pi_scrub.py) is not printed: the book id's
+  // words when the id holds none, else the book code (the neutral form `rule_set_variant` uses).
+  ASoL: 'ASoL',
+  DUNG: 'DUNG',
+  AP10: 'Curse of the Crimson Throne, Chapter 4 - A History of Ashes',
+  AP11: 'Curse of the Crimson Throne, Chapter 5 - Skeletons of Scarwall',
+  AP12: 'Curse of the Crimson Throne, Chapter 6 - Crown of Fangs',
+  AP7: 'Curse of the Crimson Throne, Chapter 1 - Edge of Anarchy',
+  AP9: 'Curse of the Crimson Throne, Chapter 3 - Escape from Old Korvosa',
+  LOFPG: "Legacy of Fire Player's Guide",
+  AP67: 'Reign of Winter, Part 1: The Snows of Summer',
+  ROWPG: "Reign of Winter Player's Guide",
+  RotR: 'Rise of the Runelords Adventure Path',
+  AP13: 'Second Darkness, Chapter 1 - Shadow in the Sky',
+  AP14: 'Second Darkness, Chapter 2 - Children of the Void',
+  AP15: 'Second Darkness, Chapter 3 - The Armageddon Echo',
+  AP16: 'Second Darkness, Chapter 4 - Endless Night',
+  AP17: 'Second Darkness, Chapter 5 - A Memory of Darkness',
+  AP18: 'Second Darkness, Chapter 6 - Descent into Midnight',
+  AP55: 'Skull and Shackles, Chapter 1 - The Wormwood Mutiny',
+  EMH: "Elemental Master's Handbook",
+  FAP: 'Faiths & Philosophies',
+  FF: 'Familiar Folio',
+  GOOG: 'GOOG',
+  MSH: "Monster Summoner's Handbook",
+  PotS: 'People of the Stars',
+  QGTTE: 'QGTTE',
+  BOA: 'Blood of Angels',
+  BOS: 'Blood of Shadows',
+  COB: 'Champions of Balance',
+  HOTJ: 'Heart of the Jungle',
+  RG: 'Rival Guide',
+  ABOF: 'ABOF',
+  CotR: 'Chronicle of the Righteous',
+  CoS: 'City of Strangers',
+  DM: 'Dark Markets',
+  DW: 'Distant Worlds',
+  // END GENERATED book_registry monster_screen_label
 };
 
 /** `'BB'` -> `'Bonus Bestiary'`; an unmapped code falls through as itself. */

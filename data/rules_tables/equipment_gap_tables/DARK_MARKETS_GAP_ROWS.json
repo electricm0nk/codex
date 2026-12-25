@@ -14,7 +14,7 @@
       "key": "Blink Dog Hide",
       "name": "Blink Dog Hide",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 25.0,
       "weight_lbs": 15.0,
       "description": null,
       "name_pi_citation": null
@@ -24,7 +24,7 @@
       "key": "Bone Mail",
       "name": "Bone Mail",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 75.0,
       "weight_lbs": 30.0,
       "description": null,
       "name_pi_citation": null
@@ -54,7 +54,7 @@
       "key": "Gray Render Hide",
       "name": "Gray Render Hide",
       "category": "ArmsArmor",
-      "cost_gp": 0.0,
+      "cost_gp": 50.0,
       "weight_lbs": 25.0,
       "description": null,
       "name_pi_citation": null

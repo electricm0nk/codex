@@ -1,0 +1,79 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/ORCS_OF_GOLARION_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Amplified Rage",
+      "category": "Teamwork",
+      "name": "Amplified Rage",
+      "description": "When adjacent to other raging allies, your rages become even more powerful. Whenever you are raging and adjacent to a raging ally who also has this feat, your morale bonuses to Strength and Constitution increase by +4. This feat does not stack with itself (you only gain this bonus from one qualifying ally, regardless of how many are adjacent to you)."
+    },
+    {
+      "key": "Blood Vengeance",
+      "category": "General",
+      "name": "Blood Vengeance",
+      "description": "Seeing an ally fall in combat fills you with a murderous fury. Whenever one of your worthy allies is brought to negative hit points or killed, you may enter a state similar to but less powerfull than a barbarian's rage as a free action on your turn. If you have the rage class feature and are already raging, your morale bonuses to Strength and Constitution increate by +2 for the duration of your rage. If you do not have the rage class feature, or you have no more rage rounds left, this weaker rage gives you all the benefits and penalties of a rage, except your morale bonus to Strength and Constitution is only +2, and this state lasts for 4 rounds. As with a barbarian's rage, when this weaker rage ends, you are fatigued; if another ally falls before this duration ends, the weaker rage lasts for 4 more rounds after that. This feat does not allow you to enter a rage if you are fatigued. You may only use this feat if the fallen ally had at least as many Hit Dice as you."
+    },
+    {
+      "key": "Brutal Grappler",
+      "category": "Combat",
+      "name": "Brutal Grappler",
+      "description": "When helping an ally grapple, you can damage the target. When you and an ally with this feat have grappled the same creature, you may attempt to damage the opponent on your turn (whether you were the one who first initiated the grapple or were assisting your ally in doing so). You and the ally are treated as aiding each other in the grapple (+2 bonus on your grapple combat maneuver) as long as you both decide to maintain the grapple."
+    },
+    {
+      "key": "Ferocious Tenacity",
+      "category": "Combat",
+      "name": "Ferocious Tenacity",
+      "description": "You spit in the face of death. When raging, if you are hit by an attack that would deal enough hit points of damage to kill you (negative hit points equal to your Constitution score), as an immediate action you may expend 1 or more rounds of rage to negate some of this damage and keep yourself alive. Each round of rage you spend reduces the attack's damage by your raging Constitution bonus, but cannot reduce the damage taken below 1 hit point."
+    },
+    {
+      "key": "Gore Fiend",
+      "category": "Combat",
+      "name": "Gore Fiend",
+      "description": "Horrible wounds, wheter on yourself or your enemies, makes your blood sing. When you are raging and you confirm a critical hit with a melee weapon or suffer a critical hit yourself (whether by a melee weapon, spell or ranged weapon), you regain 1 round of rage."
+    },
+    {
+      "key": "Sympathetic Rage",
+      "category": "Combat",
+      "name": "Sympathetic Rage",
+      "description": "Seeing an ally enter a rage causes you to enter a rage-like state Whenever you are adjacent to an ally who is raging, you may choose to enter a similar but less powerful rage as a free action on your turn. This weaker rage gives you all the benefits and penalties of a rage, except your morale bonus to Strength and Constitution is only +2. There is no limit to how long you can rage, as long as you remain adjacent to a raging ally (for example, you could take a 5-foot step away from one raging ally toward another raging ally and maintain your rage). As with a barbarian's rage, when this weaker rage ends, you are fatigued."
+    },
+    {
+      "key": "Thrill of the Kill",
+      "category": "General",
+      "name": "Thrill of the Kill",
+      "description": "Killing fuels your rage When you are raging and your attack brings an enemy to negative hit points or kills them, you regain 1 round of rage. You may only use this feat if the fallen enemy had at least as many Hit Dice as you."
+    },
+    {
+      "key": "Warleader's Rage",
+      "category": "General",
+      "name": "Warleader's Rage",
+      "description": "Your rages are so inspiring to your allies that they don't have to remain adjacent to you to stay raging. Feats and abilities that allow an ally to rage or enhance a rage if adjacent to you (such as Amplified Rage and Sympathetic Rage) persist as long as your ally is within 30 feet of you and can see you. The conditions to activate the rage effect remain unchanged. For example, an ally with Sympathetic Rage must be adjacent to you to enter his own rage, but once his rage begins, he can continue raging as long as he can see you and you are within 30 feet."
+    },
+    {
+      "key": "Destroyer's Blessing",
+      "category": "Combat",
+      "name": "Destroyer's Blessing",
+      "description": "Breaking things adds to your power When you are raging and you succeed at a sunder attempt, you regain 1 round of rage. If the sunder attempt causes the object to gain the broken condition, you heal 1 hit point. You must worship the Destroyer in order to choose this feat."
+    },
+    {
+      "key": "Fire God's Blessing",
+      "category": "General",
+      "name": "Fire God's Blessing",
+      "description": "The Fire God rewards you for killing enemies with flame. When in combat, if you deal fire damage to an enemy, you heal 1 hit point. You can only benefit from this healing once per round. Attacks that case a target to catch on fire heal you each round the target takes fire damage. You must worship the Fire God in order to choose this feat."
+    },
+    {
+      "key": "Adept Channel",
+      "category": "General",
+      "name": "Adept Channel",
+      "description": "Some orc adepts enjoy greater connection to their gods and can channel their faith through their unholy symbols. You gain the ability to channel energy as a cleric. You gain the channel energy class feature, as a cleric, usable 2 times per day. This ability otherwise functions like the cleric's channel energy ability, except that your effective cleric level is equal to your divine spellcasting class level -3. Unlike a cleric, however, the number of times per day you may channel energy is not affected by your Charisma modifier."
+    }
+  ]
+}

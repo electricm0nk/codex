@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Discovery ~ Elemental Mutagen (Water)",
+    "name": "Elemental Mutagen (Water)",
+    "class": "Alchemist",
+    "description": "Whenever the alchemist imbibes a mutagen, he gains resistance 5 to cold and a +2 competence bonus on Swim checks. This resistance increases by 5 and the competence bonus by 2 for each of the following discoveries the alchemist possesses: grand mutagen, greater mutagen, and true mutagen. An alchemist can gain the benefits of only one elemental mutagen at a time, selected when he imbibes the mutagen.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Elemental Mutagen (Water)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialAttack.AlchemistDiscovery.AlchemistMutagenMod"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever the alchemist imbibes a mutagen, he gains resistance 5 to cold and a +2 competence bonus on Swim checks. This resistance increases by 5 and the competence bonus by 2 for each of the following discoveries the alchemist possesses: grand mutagen, greater mutagen, and true mutagen. An alchemist can gain the benefits of only one elemental mutagen at a time, selected when he imbibes the mutagen."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities_class.lst",
+    "sha256": "846127760d48ac05a4f56b030eabb02cf15ddb6c81d750860ae52df90f052fa8",
+    "line": 16,
+    "record_key": "Discovery ~ Elemental Mutagen (Water)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

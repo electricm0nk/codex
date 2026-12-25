@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Meditation"
+    ],
+    "key": "Slow Time",
+    "category": "Combat",
+    "name": "Slow Time",
+    "description": "Meditation allows you to perceive time as if it were moving more slowly. Once per day, when you meditate as a full-round action using the Combat Meditation feat, you gain the effects of haste for rounds. These effects do not stack with the haste spell, the speed magic weapon special ability, or other effects granting the same result. This is an extraordinary ability.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Combat Meditation,Meditation Master",
+      "PRELEVEL:MIN=7",
+      "PRESTAT:1,WIS=15",
+      "PRETEXT:Wis 15, Combat Meditation, Meditation Master, character level 7th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_feats.lst",
+    "sha256": "b961fea1c827f2c38ab1b1820b746b0d8f54d1676503e9d0f11e812c1fde1a4c",
+    "line": 32,
+    "record_key": "Slow Time"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

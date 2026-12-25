@@ -32,9 +32,9 @@
     "line": 32,
     "record_key": "Adaptable Training ~ Swim"
   },
-  "wiring_class": "static",
+  "wiring_class": "derived",
   "wiring_class_signals": [
-    "static:has_magnitude_token"
+    "derived:bonus"
   ],
   "license": "OGL",
   "pi_field": null,
