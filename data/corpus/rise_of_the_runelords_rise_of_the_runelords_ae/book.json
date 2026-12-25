@@ -223,6 +223,11 @@
         "at": 10
       }
     ],
+    "monster_data_replaced": [
+      {
+        "at": 10
+      }
+    ],
     "monster_display_name": [
       {
         "at": 32,

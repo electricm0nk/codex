@@ -12,7 +12,7 @@
     "signed_off_at": null
   },
   "records_processed": 57,
-  "records_redacted": 3,
+  "records_redacted": 7,
   "redaction_policy": {
     "blacklist_source": "docs/governance/ogl-pi-blacklist.md",
     "blacklist_version_reviewed": "2026-07-27",

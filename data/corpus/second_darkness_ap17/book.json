@@ -147,6 +147,11 @@
         "at": 15
       }
     ],
+    "monster_data_replaced": [
+      {
+        "at": 15
+      }
+    ],
     "monster_display_name": [
       {
         "at": 37,

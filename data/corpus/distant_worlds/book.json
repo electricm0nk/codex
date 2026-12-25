@@ -133,6 +133,11 @@
         "at": 32
       }
     ],
+    "monster_data_replaced": [
+      {
+        "at": 32
+      }
+    ],
     "monster_display_name": [
       {
         "at": 56,

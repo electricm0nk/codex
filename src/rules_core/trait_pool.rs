@@ -463,6 +463,9 @@ mod tests {
                     .filter(|t| t.get("key").and_then(serde_json::Value::as_str) == Some("TYPE"))
                     .filter_map(|t| t.get("value").and_then(serde_json::Value::as_str))
                     .find_map(|v| v.strip_prefix("Trait.RaceTrait."))
+                    // The pool is the one segment after the prefix: a later type
+                    // (`...Skinwalker Race Trait.SpecialQuality`, `botm_abilities.lst:15`) is no pool.
+                    .and_then(|rest| rest.split('.').next())
                     .map(str::to_string);
 
                 let source = value.get("source");

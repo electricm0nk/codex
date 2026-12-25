@@ -121,6 +121,11 @@
         "at": 2
       }
     ],
+    "monster_data_replaced": [
+      {
+        "at": 2
+      }
+    ],
     "monster_display_name": [
       {
         "at": 24,

@@ -801,7 +801,7 @@ mod tests {
         // figures were moved by the land, this one was not).
         assert_eq!(resolved(&principals), 3044);
         // An item one of two slots takes (merchants_manifest Hexbiter Charm and Lynx Eye Charm, "neck or
-        // shoulder"): one slot per item is all a record holds, so it takes none until the wearer can pick (todo).
+        // shoulder"): one slot per item is all a record holds, so it takes none until the wearer can pick.
         let either_slot: Vec<&String> = unknown_words.iter().filter(|w| w.trim() == "neck or shoulder").collect();
         assert_eq!(either_slot.len(), 2, "{unknown_words:?}");
         let unknown_words: Vec<&String> = unknown_words.iter().filter(|w| w.trim() != "neck or shoulder").collect();

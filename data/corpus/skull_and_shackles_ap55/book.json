@@ -110,6 +110,11 @@
         "at": 2
       }
     ],
+    "companion_data_replaced": [
+      {
+        "at": 2
+      }
+    ],
     "companion_screen_label": [
       {
         "at": 19,
@@ -171,6 +176,11 @@
       }
     ],
     "monster_data_package": [
+      {
+        "at": 17
+      }
+    ],
+    "monster_data_replaced": [
       {
         "at": 17
       }

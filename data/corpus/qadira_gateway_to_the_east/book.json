@@ -219,6 +219,11 @@
         "at": 24
       }
     ],
+    "monster_data_replaced": [
+      {
+        "at": 24
+      }
+    ],
     "monster_display_name": [
       {
         "at": 46,

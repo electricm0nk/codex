@@ -173,7 +173,17 @@
         "at": 0
       }
     ],
+    "companion_classes_replaced": [
+      {
+        "at": 0
+      }
+    ],
     "companion_data_package": [
+      {
+        "at": 4
+      }
+    ],
+    "companion_data_replaced": [
       {
         "at": 4
       }

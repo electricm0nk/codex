@@ -88,6 +88,11 @@
         "at": 7
       }
     ],
+    "companion_data_replaced": [
+      {
+        "at": 7
+      }
+    ],
     "companion_screen_label": [
       {
         "at": 23,
@@ -139,6 +144,11 @@
       }
     ],
     "monster_data_package": [
+      {
+        "at": 33
+      }
+    ],
+    "monster_data_replaced": [
       {
         "at": 33
       }

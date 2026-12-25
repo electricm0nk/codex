@@ -154,6 +154,10 @@ class TestBookRegistry(unittest.TestCase):
         companion = BR.blocks(tmp, BR.LIST_BY_NAME["companion_data_package"])
         self.assertIn(f'"{book}/companion_data/COMPANIONS" => PhantomData::<cat::companion_chassis::CompanionRecord>;', companion)
         self.assertNotIn(book, BR.blocks(tmp, BR.LIST_BY_NAME["companion_classes_package"]), "no class table on disk")
+        # A registered table needs its catalog replacement too (control_tests' REPLACED list).
+        self.assertIn(f'"{book}/monster_data/MONSTERS",', BR.blocks(tmp, BR.LIST_BY_NAME["monster_data_replaced"]))
+        self.assertIn(f'"{book}/companion_data/COMPANION_ABILITIES",', BR.blocks(tmp, BR.LIST_BY_NAME["companion_data_replaced"]))
+        self.assertNotIn(book, BR.blocks(tmp, BR.LIST_BY_NAME["companion_classes_replaced"]), "no class table on disk")
         self.assertEqual(BR.check(tmp), [])
 
     def test_join_gives_a_chassis_book_its_screen_codes_and_lists_its_names_as_todo(self):
