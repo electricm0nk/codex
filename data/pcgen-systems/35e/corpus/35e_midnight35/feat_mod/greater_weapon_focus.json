@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Greater Weapon Focus",
+    "name": "Greater Weapon Focus",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Greater Weapon Focus",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "General.Fighter.SteelbloodedHeroicPath"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "b4ce41353951dfda2c6b7d81b5a67c63e946480c4dc242c4f2157e6969a1bbdf",
+    "line": 64,
+    "record_key": "CATEGORY=FEAT|Greater Weapon Focus.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

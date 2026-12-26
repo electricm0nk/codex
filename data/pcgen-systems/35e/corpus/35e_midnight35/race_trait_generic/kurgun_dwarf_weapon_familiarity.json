@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Kurgun Dwarf ~ Weapon Familiarity",
+    "name": "Weapon Familiarity",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kurgun Dwarf ~ Weapon Familiarity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Internal.KurgunDwarfRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Urutuk Hatchet|DAMAGEMULT:0|.5|PREEQUIPPRIMARY:1,Urutuk Hatchet"
+      },
+      {
+        "key": "CHANGEPROF",
+        "value": "Urutuk Hatchet=Martial"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "40"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 125,
+    "record_key": "Kurgun Dwarf ~ Weapon Familiarity"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

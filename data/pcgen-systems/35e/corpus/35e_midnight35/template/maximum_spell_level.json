@@ -1,0 +1,152 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Maximum Spell Level",
+    "name": "Maximum Spell Level",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MageStat|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellEnergy|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellcasterLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellLevelMxBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellLevelMx|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellCast0|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellCast1|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellCast2|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellCast3|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellCast4|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellCast5|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellCast6|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellCast7|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellCast8|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellCast9|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Heroic Path|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellLevelMxBonus|SpellcasterLvl>(TL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellLevelMx|min(floor((TL+SpellLevelMxBonus)/2),9)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCast0|(3+MageStat)*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"TYPE=Magecraft\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCast1|max(0,SpellEnergy*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"TYPE=Magecraft\")*(SpellLevelMx>=1))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCast2|max(0,floor(SpellEnergy/2)*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"TYPE=Magecraft\")*(SpellLevelMx>=2))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCast3|max(0,floor(SpellEnergy/3)*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"TYPE=Magecraft\")*(SpellLevelMx>=3))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCast4|max(0,floor(SpellEnergy/4)*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"TYPE=Magecraft\")*(SpellLevelMx>=4))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCast5|max(0,floor(SpellEnergy/5)*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"TYPE=Magecraft\")*(SpellLevelMx>=5))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCast6|max(0,floor(SpellEnergy/6)*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"TYPE=Magecraft\")*(SpellLevelMx>=6))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCast7|max(0,floor(SpellEnergy/7)*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"TYPE=Magecraft\")*(SpellLevelMx>=7))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCast8|max(0,floor(SpellEnergy/8)*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"TYPE=Magecraft\")*(SpellLevelMx>=8))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCast9|max(0,floor(SpellEnergy/9)*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"TYPE=Magecraft\")*(SpellLevelMx>=9))"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Eschew Materials"
+      },
+      {
+        "key": "REGION",
+        "value": "Eredane"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates.lst",
+    "sha256": "9756aae6261895b11b90229dd6cc9ac554c3ed315c8ed0be5eb0e5e2e8fbc76a",
+    "line": 6,
+    "record_key": "Maximum Spell Level"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

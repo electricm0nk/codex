@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Natural Traders",
+    "name": "Natural Traders",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intneral"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NaturalTraderBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Appraise=Trading,Bluff=Trading,Diplomacy=Trading,Forgery=Trading,Gather Information=Trading,TYPE.Profession=Trading,Appraise=Smuggling,Bluff=Smuggling,Diplomacy=Smuggling,Forgery=Smuggling,Gather Information=Smuggling,TYPE.Profession=Smuggling|NaturalTraderBonus|TYPE=Racial"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "45"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+%1 racial bonus on Appraise, Bluff, Diplomacy, Forgery, Gather Information, and Profession checks|NaturalTraderBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 54,
+    "record_key": "Natural Traders"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

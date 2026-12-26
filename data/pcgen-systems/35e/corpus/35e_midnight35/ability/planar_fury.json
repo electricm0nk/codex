@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Sunderborn ~ Planar Fury",
+    "name": "Planar Fury",
+    "description": "The sunderborn begins to see the world as his outsider kin do. The sunderborn can focus the rage and frustration of the countless outsiders trapped on Aryth.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sunderborn ~ Planar Fury"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Sunderborn"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.SpecialQuality.HeroicPathAbilities.SunderbornAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PlanarFuryTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PlanarFuryLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PlanarFuryDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PlanarFuryConBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PlanarFuryStrBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PlanarFuryACPenalty|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PlanarFuryMorale|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Enraged|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PlanarFuryBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The sunderborn begins to see the world as his outsider kin do."
+      },
+      {
+        "key": "DESC",
+        "value": "The sunderborn can focus the rage and frustration of the countless outsiders trapped on Aryth."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PlanarFuryTimes|(TL>=4)+(TL>=10)+(TL>=16)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PlanarFuryBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PlanarFuryDuration|CON+3+(PlanarFuryConBonus/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PlanarFuryConBonus|PlanarFuryBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PlanarFuryStrBonus|PlanarFuryBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PlanarFuryACPenalty|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PlanarFuryMorale|PlanarFuryBonus/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "72"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Times per Day|%1/day|PlanarFuryTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Duration|%2 rounds|PlanarFuryDuration"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Strength Bonus|+%1|PlanarFuryStrBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Constitution Bonus|+%1|PlanarFuryConBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Will Save Bonus|+%1|PlanarFuryMorale"
+      },
+      {
+        "key": "ASPECT",
+        "value": "AC Penalty|-%4|PlanarFuryACPenalty"
+      },
+      {
+        "key": "ASPECT",
+        "value": "HP Bonus|(PlanarFuryConBonus/2)*TL"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SAVE|Will|PlanarFuryMorale,PC|COMBAT|AC|-1*(PlanarFuryACPenalty),PC|STAT|CON|PlanarFuryConBonus,PC|STAT|STR|PlanarFuryStrBonus,PC|VAR|PlanarFuryDuration|-(PlanarFuryConBonus/2),PC|VAR|Enraged|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 576,
+    "record_key": "Sunderborn ~ Planar Fury"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

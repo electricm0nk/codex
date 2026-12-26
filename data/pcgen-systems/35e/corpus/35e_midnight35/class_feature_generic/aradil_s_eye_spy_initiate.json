@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Aradil's Eye ~ Spy Initiate",
+    "name": "Spy Initiate",
+    "description": "Once the character establishes a minimum level of competency at performing her duties within the organization, she gains the title of Spy Initiate.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aradil's Eye ~ Spy Initiate"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_AradilsEye"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpecialQuality.AradilsEyeAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Once the character establishes a minimum level of competency at performing her duties within the organization, she gains the title of Spy Initiate."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Diplomacy=Elves|4|TYPE=Circumstance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "95"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+4 circumstance bonus on Diplomacy checks when dealing with elves and their allies"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 227,
+    "record_key": "Aradil's Eye ~ Spy Initiate"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Nomadic Halfling ~ Skilled Riders",
+    "name": "Skilled Riders",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nomadic Halfling ~ Skilled Riders"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_NomadicHalfling"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.SpecialQuality.NomadicHalflingRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Ride=Wogren,Handle Animal=Wogren,Concentration=Wogren|TYPE=Racial"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "46"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+2 racial bonus to Ride and Handle Animal checks when working with wogren, as well as on Concentration checks to cast spells while mounted on a wogren."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 188,
+    "record_key": "Nomadic Halfling ~ Skilled Riders"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

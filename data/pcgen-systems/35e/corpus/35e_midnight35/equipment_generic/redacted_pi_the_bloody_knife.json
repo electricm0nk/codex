@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "[redacted PI] (The Bloody Knife)",
+    "name": "[redacted PI] (The Bloody Knife)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Bloody Knife"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Dagger"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Simple.Melee.Ranged.Piercing.Enhancement.Magic.Standard.Thrown.Dagger.Covenant"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BloodyKnifeLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BloodyKnifeLvlMx|0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "308"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=1|CASTERLEVEL=3|Expeditious Retreat,11|PREVARGTEQ:BloodyKnifeLvl,2"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=1|CASTERLEVEL=7|Invisibility,13|PREVARGTEQ:BloodyKnifeLvl,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Move Silently|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BloodyKnifeLvl|1+(TL>=4)+(TL>=7)+(TL>=10)+CovenantPrimaryWeaponAbilityCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BloodyKnifeLvlMx|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|(BloodyKnifeLvl>=3)+max(BloodyKnifeLvl-BloodyKnifeLvlMx,0)|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "2b495de8ba044a189f1646a444967ea52d5d7117923e827b2f82b66251dcc567",
+    "line": 50,
+    "record_key": "[redacted PI] (The Bloody Knife)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "key,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

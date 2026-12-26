@@ -1,0 +1,51 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_42)",
+    "name": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_42)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Magic.Restricted"
+      },
+      {
+        "key": "COST",
+        "value": "80"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "147"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "2b495de8ba044a189f1646a444967ea52d5d7117923e827b2f82b66251dcc567",
+    "line": 42,
+    "record_key": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_42)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_midnight35:midnight_equip_magic_items.lst:42"
+  }
+}

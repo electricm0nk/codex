@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Charismatic Channeler ~ Force of Personality ~ Greater Fury",
+    "name": "Force of Personality ~ Greater Fury",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Charismatic Channeler ~ Force of Personality ~ Greater Fury"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Channeler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ChannelerTraditionGift.ForceOfPersonality.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Charismatic Channeler ~ Force of Personality ~ Improved Fury"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "80"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Times per Day|%1/day|ForceOfPersonalityTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Type|Mind-Affecting"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|HP|ALTHP|roll(\"2d10\")+CON,ANYPC|COMBAT|TOHIT|2,ANYPC|SAVE|Fortitude|1|TYPE=Competence"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 61,
+    "record_key": "Charismatic Channeler ~ Force of Personality ~ Greater Fury"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

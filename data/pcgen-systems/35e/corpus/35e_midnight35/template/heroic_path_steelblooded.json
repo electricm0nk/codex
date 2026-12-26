@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Heroic Path ~ Steelblooded",
+    "name": "Heroic Path ~ Steelblooded",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Steelblooded Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.671"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Steelblooded Bonus Feats|1+(TL/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Steelblooded Skilled Warrior|(TL>=4)+(TL>=8)+(TL>=13)+(TL>=18)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|SB Fighter Level Advanced Feat Tracker|SB Greater Weapon Focus Qualify|SB Greater Weapon Specialization Qualify|SB Weapon Specialization Qualify"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Steelblooded ~ Offensive Tactics|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Steelblooded ~ Strategic Blow|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Steelblooded ~ Untouchable|PREPCLEVEL:MIN=14,MAX=19"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Steelblooded ~ Improved Untouchable|PREPCLEVEL:MIN=19"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates.lst",
+    "sha256": "9756aae6261895b11b90229dd6cc9ac554c3ed315c8ed0be5eb0e5e2e8fbc76a",
+    "line": 35,
+    "record_key": "Heroic Path ~ Steelblooded"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

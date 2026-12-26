@@ -1,0 +1,288 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Wildlander",
+    "name": "Wildlander",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildlanderLvl|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|NUMBER|-3|PRERACE:1,Elf (Wood/Midnight)|PREPCLEVEL:MAX=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildlanderLvl|CL"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Maximum Spell Level"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 155,
+        "head": "CLASS:Wildlander",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|TYPE=Craft|Handle Animal|Heal|Hide|Jump|Knowledge (geography)|Knowledge (Nature)|Listen|Move Silently|TYPE=Profession|Ride|Search|Speak Language|Spot|Survival|Swim|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "CLASS:Wildlander",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "OTHER"
+          },
+          {
+            "key": "BONUSSPELLSTAT",
+            "value": "NONE"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Wildlander|TL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Channeler"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "SpellCast0,SpellCast1,SpellCast2,SpellCast3,SpellCast4,SpellCast5,SpellCast6,SpellCast7,SpellCast8,SpellCast9"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wildlander ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Track"
+          }
+        ]
+      },
+      {
+        "line": 163,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wildlander ~ Danger Sense"
+          }
+        ]
+      },
+      {
+        "line": 165,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wildlander ~ Hunter's Strike"
+          }
+        ]
+      },
+      {
+        "line": 166,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          }
+        ]
+      },
+      {
+        "line": 167,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Danger Sense|1"
+          }
+        ]
+      },
+      {
+        "line": 168,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          }
+        ]
+      },
+      {
+        "line": 169,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Danger Sense|1"
+          }
+        ]
+      },
+      {
+        "line": 170,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          }
+        ]
+      },
+      {
+        "line": 171,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Danger Sense|1"
+          }
+        ]
+      },
+      {
+        "line": 172,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          }
+        ]
+      },
+      {
+        "line": 173,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Danger Sense|1"
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Danger Sense|1"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+    "sha256": "c0a7503fc0de64383f383704625ac45a179e85de8b8b7b37d8c2224e0364199c",
+    "line": 153,
+    "record_key": "Wildlander"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

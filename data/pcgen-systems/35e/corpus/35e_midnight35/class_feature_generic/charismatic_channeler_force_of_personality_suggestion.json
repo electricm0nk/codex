@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Charismatic Channeler ~ Force of Personality ~ Suggestion",
+    "name": "Force of Personality ~ Suggestion",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Charismatic Channeler ~ Force of Personality ~ Suggestion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Channeler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ChannelerTraditionGift.ForceOfPersonality.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Charismatic Channeler ~ Force of Personality ~ Inspire Fascination"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "80"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Enemy DC|%1|10+(CharismaticChannelerLvl)/2+CHA"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Type|Mind-Affecting"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Enchantment Type|Compulsion"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Dependency|Language"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 59,
+    "record_key": "Charismatic Channeler ~ Force of Personality ~ Suggestion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

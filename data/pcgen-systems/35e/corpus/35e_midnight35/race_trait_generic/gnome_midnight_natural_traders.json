@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Gnome Midnight ~ Natural Traders",
+    "name": "Natural Traders",
+    "description": "For gnomes, mercantilism and smuggling are not just trades, they are lifestyles.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gnome Midnight ~ Natural Traders"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_GnomeMidnight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.SpecialQuality.GnomeRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "For gnomes, mercantilism and smuggling are not just trades, they are lifestyles."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Natural Traders"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NaturalTraderBonus|4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "45"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 170,
+    "record_key": "Gnome Midnight ~ Natural Traders"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Whisper Adept ~ Whisper Sense ~ Clairvoyance",
+    "name": "Whisper Sense ~ Clairvoyance",
+    "description": "The whisper adept can now use his connection to the Whispering Wood to listen and see in on any location he knows within the forest's confines.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Whisper Adept ~ Whisper Sense ~ Clairvoyance"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_WhisperAdept"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Extraordinary.SpecialQuality.WhisperAdeptAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The whisper adept can now use his connection to the Whispering Wood to listen and see in on any location he knows within the forest's confines."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "112"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 420,
+    "record_key": "Whisper Adept ~ Whisper Sense ~ Clairvoyance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

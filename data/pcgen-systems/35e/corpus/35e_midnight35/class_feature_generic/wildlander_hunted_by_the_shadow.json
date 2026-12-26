@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Wildlander ~ Hunted by the Shadow",
+    "name": "Hunted by the Shadow",
+    "description": "The magic of the Shadow in the North leaves a taint on all that it touches, something the wildlander has learned to recognize using a sixth sense.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wildlander ~ Hunted by the Shadow"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Wildlander"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ClassFeatures.Wildlander.WildlanderTrait"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,TYPE.RapidResponse,TYPE.SenseDarkMagic"
+      },
+      {
+        "key": "DESC",
+        "value": "The magic of the Shadow in the North leaves a taint on all that it touches, something the wildlander has learned to recognize using a sixth sense."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "91"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 111,
+    "record_key": "Wildlander ~ Hunted by the Shadow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Craft Greater Spell Talisman",
+    "name": "Craft Greater Spell Talisman",
+    "description": "You can create greater spell talismans, which reduce the cost for casting spells from a single school.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE=Magecraft"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,TYPE=Channeling"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=12"
+      },
+      {
+        "key": "DESC",
+        "value": "You can create greater spell talismans, which reduce the cost for casting spells from a single school."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "121"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "b4ce41353951dfda2c6b7d81b5a67c63e946480c4dc242c4f2157e6969a1bbdf",
+    "line": 8,
+    "record_key": "Craft Greater Spell Talisman"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

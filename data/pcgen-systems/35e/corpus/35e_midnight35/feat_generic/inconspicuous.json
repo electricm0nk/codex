@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Inconspicuous",
+    "name": "Inconspicuous",
+    "description": "You have an uncanny knack for avoiding contact with minions of the Shadow.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "You have an uncanny knack for avoiding contact with minions of the Shadow."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Bluff=The Shadow,Diplomacy=The Shadow,Hide=The Shadow,Sense Motive=The Shadow|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "123"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "b4ce41353951dfda2c6b7d81b5a67c63e946480c4dc242c4f2157e6969a1bbdf",
+    "line": 20,
+    "record_key": "Inconspicuous"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

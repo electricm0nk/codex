@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Companion ~ Dragon (Sea)",
+    "name": "Companion (Dragon (Sea))",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Companion ~ Dragon (Sea)"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Swim,40"
+      },
+      {
+        "key": "FACE",
+        "value": "20"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (100')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|9|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|16|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|3|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|14|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-8|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|4|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4|TYPE=Racial.STACK"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Listen|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Improved Grab|Swallow Whole"
+      },
+      {
+        "key": "LEGS",
+        "value": "0"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing,*1,2d6|Tail Slap,Weapon.Natural.Melee.Finesseable.Bludgeoning,*1,1d8"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Animal:12"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "AnimalCompanion"
+      },
+      {
+        "key": "TYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "12,23,36"
+      },
+      {
+        "key": "CR",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "325"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_races_monsters.lst",
+    "sha256": "a0dc1beef72fbaa0712b94887794b7986f9af05fdd78ca71a15764626025f988",
+    "line": 13,
+    "record_key": "Companion ~ Dragon (Sea)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

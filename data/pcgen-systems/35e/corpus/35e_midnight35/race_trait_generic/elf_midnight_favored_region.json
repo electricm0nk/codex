@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Elf Midnight ~ Favored Region",
+    "name": "Favored Region",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elf Midnight ~ Favored Region"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_ElfMidnight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Internal.ElfRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ElfFavoredRegionBonus|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElfFavoredRegionBonus|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 133,
+    "record_key": "Elf Midnight ~ Favored Region"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted"
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Spiritual Channeler ~ Master of Two Worlds ~ Mastery of Spirits",
+    "name": "Master of Two Worlds ~ Mastery of Spirits",
+    "description": "The spiritual channeler may exorcise any possessing entity from a corporeal, living creature.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spiritual Channeler ~ Master of Two Worlds ~ Mastery of Spirits"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Channeler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ChannelerTraditionGift.MasterofTwoWorlds.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "The spiritual channeler may exorcise any possessing entity from a corporeal, living creature."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Master of Two Worlds Base|Mastery of Spirits Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelBase,TurnDamagePlusBase|SpiritualChannelerLvl|TYPE=Level.REPLACE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "77"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 43,
+    "record_key": "Spiritual Channeler ~ Master of Two Worlds ~ Mastery of Spirits"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

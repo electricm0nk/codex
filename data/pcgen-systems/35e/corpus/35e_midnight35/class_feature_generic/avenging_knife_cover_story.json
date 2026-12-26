@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Avenging Knife ~ Cover Story",
+    "name": "Cover Story",
+    "description": "While not easy to establish, the cover story is vital for avenging knives who wish to avoid discovery while staying in an area for an extended period of time.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Avenging Knife ~ Cover Story"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_AvengingKnife"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Extraordinary.SpecialQuality.AvengingKnifeAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "While not easy to establish, the cover story is vital for avenging knives who wish to avoid discovery while staying in an area for an extended period of time."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "97"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 242,
+    "record_key": "Avenging Knife ~ Cover Story"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

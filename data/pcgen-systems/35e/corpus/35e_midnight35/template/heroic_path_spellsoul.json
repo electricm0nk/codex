@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Heroic Path ~ Spellsoul",
+    "name": "Heroic Path ~ Spellsoul",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Spellsoul Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MetamagicAuraTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RawEnergy|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|SR|(TL>=3)+(TL>=7)+(TL>=12)+(TL>=16)+(TL>=19)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MetamagicAuraTimes|1+(TL>=6)+(TL>=10)+(TL>=15)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RawEnergy|1+max(INT,WIS,CHA)+((TL>=4)*2)+((TL>=9)*2)+((TL>=13)*2)+((TL>=18)*2)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Spellsoul ~ Metamagic Aura ~ Enlarge|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Spellsoul ~ Metamagic Aura ~ Extend Spell|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Spellsoul ~ Metamagic Aura ~ Reduce Spell|PREPCLEVEL:MIN=8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Spellsoul ~ Metamagic Aura ~ Attract|PREPCLEVEL:MIN=11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Spellsoul ~ Metamagic Aura ~ Empower|PREPCLEVEL:MIN=14"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Spellsoul ~ Metamagic Aura ~ Maximize|PREPCLEVEL:MIN=17"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Spellsoul ~ Metamagic Aura ~ Redirect|PREPCLEVEL:MIN=20"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates.lst",
+    "sha256": "9756aae6261895b11b90229dd6cc9ac554c3ed315c8ed0be5eb0e5e2e8fbc76a",
+    "line": 33,
+    "record_key": "Heroic Path ~ Spellsoul"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Black Blood",
+    "name": "Black Blood",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Spoken.Midnight.Unrestricted.Fluent.ClanDialect.BlackBlood"
+      },
+      {
+        "key": "PRELANG",
+        "value": "1,Black Blood (1)"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_languages.lst",
+    "sha256": "961704757257b9f15568ca8f4d0f5034c4767f9249a6f8a3ec65fa596ecc63d7",
+    "line": 55,
+    "record_key": "Black Blood"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

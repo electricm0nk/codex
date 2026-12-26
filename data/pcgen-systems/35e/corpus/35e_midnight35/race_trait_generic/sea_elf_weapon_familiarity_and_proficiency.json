@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Sea Elf ~ Weapon Familiarity and Proficiency",
+    "name": "Weapon Familiarity and Proficiency",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sea Elf ~ Weapon Familiarity and Proficiency"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_SeaElf"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Internal.SeaElfRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Guisarme|Ranseur|Trident"
+      },
+      {
+        "key": "CHANGEPROF",
+        "value": "Net=Martial"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "44"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 163,
+    "record_key": "Sea Elf ~ Weapon Familiarity and Proficiency"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

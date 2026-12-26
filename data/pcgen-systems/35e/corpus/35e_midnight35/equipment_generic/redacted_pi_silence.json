@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "[redacted PI] (Silence)",
+    "name": "[redacted PI] (Silence)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Silence"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Fighting Knife (Snow Elf)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Melee.Slashing.Metal.Enhancement.Magic.Covenant"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WeaponSilenceLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WeaponSilenceLvlMx|0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "314"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=1|CASTERLEVEL=TL|Silence|PREEQUIP:1,[redacted PI] (Fury)|PREVARGTEQ:WeaponSilenceLvl,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WeaponSilenceLvl|(TL>=3)+(TL>=6)+(TL>=9)+(TL>=12)+(TL>=15)+CovenantPrimaryWeaponAbilityCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WeaponSilenceLvlMx|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|1+(WeaponSilenceLvl>=3)+(WeaponSilenceLvl>=5)+max(WeaponSilenceLvl-WeaponSilenceLvlMx,0)|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "The first time any foe is struck by Silence in an encounter, he must make a Fortitude save or be deafened permanently.|PREEQUIP:1,[redacted PI] (Fury)|PREVARGTEQ:WeaponSilenceLvl,4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "2b495de8ba044a189f1646a444967ea52d5d7117923e827b2f82b66251dcc567",
+    "line": 65,
+    "record_key": "[redacted PI] (Silence)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "key,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

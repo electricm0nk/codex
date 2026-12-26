@@ -1,0 +1,260 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Ancestral Bladebearer",
+    "name": "Ancestral Bladebearer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ancestral Bladebearer"
+      },
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AncestralBladebearerLvl|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AncestralBladebearerLvl|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 52,
+        "head": "CLASS:Ancestral Bladebearer",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Weapon Specialization,Weapon Focus"
+          },
+          {
+            "key": "PREEQUIP",
+            "value": "1,TYPE=Weapon.Covenant"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "BAB,6"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "CLASS:Ancestral Bladebearer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Handle Animal|Intimidate|Jump|TYPE=Profession|Ride|Speak Language|Swim"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "CLASS:Ancestral Bladebearer",
+        "raw_tokens": [
+          {
+            "key": "BONUSSPELLSTAT",
+            "value": "NONE"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Ancestral Bladebearer|TL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Channeler"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "SpellCast0,SpellCast1,SpellCast2,SpellCast3,SpellCast4,SpellCast5,SpellCast6,SpellCast7,SpellCast8,SpellCast9"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "CovenantPrimaryWeaponAbilityCount|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ancestral Bladebearer ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ancestral Bladebearer ~ Unbreakable Blade|PREEQUIP:1,TYPE=Weapon.Covenant"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ancestral Bladebearer ~ Advance Ancestral Blade|PREEQUIP:1,TYPE=Weapon.Covenant"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|FEAT|Fighter Feat"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ancestral Bladebearer ~ Ancestral Watcher|PREEQUIP:1,TYPE=Weapon.Covenant"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ancestral Bladebearer ~ Immovable Blade|PREEQUIP:1,TYPE=Weapon.Covenant"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ancestral Bladebearer ~ Ancestral Advisor|PREEQUIP:1,TYPE=Weapon.Covenant"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|FEAT|Fighter Feat"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ancestral Bladebearer ~ Ancestral Guide|PREEQUIP:1,TYPE=Weapon.Covenant"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ancestral Bladebearer ~ Advance Ancestral Blade|PREEQUIP:1,TYPE=Weapon.Covenant"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ancestral Bladebearer ~ Unwavering Blade|PREEQUIP:1,TYPE=Weapon.Covenant"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|FEAT|Fighter Feat"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ancestral Bladebearer ~ Ancestral Protector|PREEQUIP:1,TYPE=Weapon.Covenant"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ancestral Bladebearer ~ Awaken Ancestral Blade|PREEQUIP:1,TYPE=Weapon.Covenant"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes_prestige.lst",
+    "sha256": "24450fcb6414b737a3fd1f69b5e32f3da07739554b7b24dce0e7427fc37a5b91",
+    "line": 50,
+    "record_key": "Ancestral Bladebearer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

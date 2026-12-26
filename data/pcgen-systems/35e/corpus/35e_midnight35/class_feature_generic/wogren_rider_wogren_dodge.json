@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Wogren Rider ~ Wogren Dodge",
+    "name": "Wogren Dodge",
+    "description": "The wogren keep their eyes peeled during battle, constantly watching where their riders are not. In this way, the rider and his mount can watch the entire battlefield, giving them a greater awareness of their environment.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wogren Rider ~ Wogren Dodge"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_WogrenRider"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Extraordinary.SpecialQuality.WogrenRiderAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The wogren keep their eyes peeled during battle, constantly watching where their riders are not. In this way, the rider and his mount can watch the entire battlefield, giving them a greater awareness of their environment."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "116"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|AC|2|TYPE=Circumstance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 447,
+    "record_key": "Wogren Rider ~ Wogren Dodge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

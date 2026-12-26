@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Orc-Slayer",
+    "name": "Orc-Slayer",
+    "description": "A combination of experience, natural talent, and a bitter thirst for vengeance makes you particularly effective against orcs and their kin.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A combination of experience, natural talent, and a bitter thirst for vengeance makes you particularly effective against orcs and their kin."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|TYPE.Charisma=Orcs|-4|TYPE=Circumstance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "124"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|1|TYPE=Dodge,PC|COMBAT|DAMAGE|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "b4ce41353951dfda2c6b7d81b5a67c63e946480c4dc242c4f2157e6969a1bbdf",
+    "line": 28,
+    "record_key": "Orc-Slayer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

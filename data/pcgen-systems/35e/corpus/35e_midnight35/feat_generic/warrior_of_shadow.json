@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Warrior of Shadow",
+    "name": "Warrior of Shadow",
+    "description": "The dark might of the Shadow courses in your veins, empowering muscle and bone. Your enemies tremble before your unholy wrath.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Legate=5"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=12"
+      },
+      {
+        "key": "DESC",
+        "value": "The dark might of the Shadow courses in your veins, empowering muscle and bone. Your enemies tremble before your unholy wrath."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "125"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "b4ce41353951dfda2c6b7d81b5a67c63e946480c4dc242c4f2157e6969a1bbdf",
+    "line": 43,
+    "record_key": "Warrior of Shadow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

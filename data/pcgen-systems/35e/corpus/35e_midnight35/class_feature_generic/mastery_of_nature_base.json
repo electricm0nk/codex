@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Mastery of Nature Base",
+    "name": "Mastery of Nature Base",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Mastery of Nature"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Turning.ClassFeatures.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RebukeTimesPlant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RebukeLevelPlant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RebukeDicePlant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RebukeDieSizePlant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RebukeDamagePlusPlant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RebukeCheckPlant|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RebukeTimesPlant|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RebukeLevelPlant|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RebukeDicePlant|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RebukeDieSizePlant|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RebukeDamagePlusPlant|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RebukeCheckPlant|TurnCheckBase"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnType|Rebuke"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnKind|Plant or Animal"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnTimes|%1|RebukeTimesPlant"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnLevel|%1|RebukeLevelPlant"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnDamage|%1d%2+%3|RebukeDicePlant|RebukeDieSizePlant|RebukeDamagePlusPlant"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnCheck|%1|RebukeCheckPlant"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 38,
+    "record_key": "Mastery of Nature Base"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

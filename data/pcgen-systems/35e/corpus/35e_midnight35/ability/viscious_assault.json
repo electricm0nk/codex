@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Beast ~ Viscious Assault ~ Medium",
+    "name": "Viscious Assault",
+    "description": "The beast is so vicious and aggressive that he can tear enemies to pieces with his bare hands.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Beast ~ Viscious Assault ~ Medium"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Beast"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.SpecialQuality.HeroicPathAbilities.BeastHeroicPathAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRESIZEEQ",
+        "value": "M"
+      },
+      {
+        "key": "DESC",
+        "value": "The beast is so vicious and aggressive that he can tear enemies to pieces with his bare hands."
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Claw|DAMAGESIZE|(TL>=6)+(TL>=11)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "53"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Piercing.Slashing,*2,1d4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 53,
+    "record_key": "Beast ~ Viscious Assault ~ Medium"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

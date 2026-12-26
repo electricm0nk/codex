@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Smuggler ~ Smuggler's Trade",
+    "name": "Smuggler's Trade",
+    "description": "The smuggler learns that the art of lying is as necessary to his work as swordplay is to his hired guards.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Smuggler ~ Smuggler's Trade"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Smuggler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Extraordinary.SpecialQuality.SmugglerAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The smuggler learns that the art of lying is as necessary to his work as swordplay is to his hired guards."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Bluff=Smuggling,Disguise=Smuggling,Forgery=Smuggling,Gather Information=Smuggling|((SmugglerLvl+1)/2)*2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "108"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+%1 bonus to all Bluff, Disguise, Forgery, and Gather Information checks when involved in smuggling operations|((SmugglerLvl+1)/2)*2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 396,
+    "record_key": "Smuggler ~ Smuggler's Trade"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Giant-Fighter",
+    "name": "Giant-Fighter",
+    "description": "You have studied with everyone you can find who knows how to dodge the blows of giant-kin and hit them where it hurts.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Dodge,Weapon Focus"
+      },
+      {
+        "key": "DESC",
+        "value": "You have studied with everyone you can find who knows how to dodge the blows of giant-kin and hit them where it hurts."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "122"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|4|TYPE=Dodge,PC|WEAPONPROF=TYPE.Ranged|CRITRANGEDOUBLE|1,PC|WEAPONPROF=TYPE.Melee|CRITRANGEDOUBLE|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "b4ce41353951dfda2c6b7d81b5a67c63e946480c4dc242c4f2157e6969a1bbdf",
+    "line": 14,
+    "record_key": "Giant-Fighter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

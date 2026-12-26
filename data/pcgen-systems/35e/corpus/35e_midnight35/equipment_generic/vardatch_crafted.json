@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Vardatch (Crafted)",
+    "name": "Vardatch (Crafted)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Crafted Vardatch"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Vardatch (Crafted)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Melee.Slashing.MasterWork.Metal.Vardatch"
+      },
+      {
+        "key": "COST",
+        "value": "312"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=13"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|WIELDCATEGORY|1|!PREWEAPONPROF:1,Vardatch (Crafted)"
+      },
+      {
+        "key": "SPROP",
+        "value": "may be used to inflict two different kinds of wounds at the wielder's whim: a sweeping attack that has a threat range of 19-20/x2, or a heavy attack that has a threat range of 20/x3."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_weap_melee.lst",
+    "sha256": "93cc25cd85ca0265cc6d17c18f4edc5a9132ea76c560fd0fe51024cc9f16a8d2",
+    "line": 20,
+    "record_key": "Vardatch (Crafted)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

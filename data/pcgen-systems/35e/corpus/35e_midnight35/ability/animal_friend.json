@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Naturefriend ~ Animal Friend",
+    "name": "Animal Friend",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Naturefriend ~ Animal Friend"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Naturefriend"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.SpecialQuality.HeroicPathAbilities.NaturefriendPathAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Handle Animal|4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "62"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Will Save DC|%1|10+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 470,
+    "record_key": "Naturefriend ~ Animal Friend"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

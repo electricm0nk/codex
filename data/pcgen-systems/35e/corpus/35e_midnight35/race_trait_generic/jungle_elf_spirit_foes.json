@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Jungle Elf ~ Spirit Foes",
+    "name": "Spirit Foes",
+    "description": "Jungle elves cling to survival only by learning to evade the many malevolent spirits that plague their homeland.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Jungle Elf ~ Spirit Foes"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_JungleElf"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.SpecialQuality.JungleElfRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "Jungle elves cling to survival only by learning to evade the many malevolent spirits that plague their homeland."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Hide=In natural settings,Move Silently=In natural settings|4|TYPE=Racial"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "43"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+4 racial bonus on Hide and Move Silently checks in natural settings"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 racial bonus on saving throws against the spells, special attacks, and spell-like and supernatural abilities of creatures with the outsider type"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 147,
+    "record_key": "Jungle Elf ~ Spirit Foes"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "[redacted PI] (The Fire Lashes)",
+    "name": "[redacted PI] (The Fire Lashes)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Fire Lashes"
+      },
+      {
+        "key": "TYPE",
+        "value": "Simple.Melee.Unarmed.Bludgeoning.Glove.Gauntlet.Bracer.Bracelet.Enhancement.Magic.Covenant"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SLOTS",
+        "value": "4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FireLashesLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FireLashesLvlMx|0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "LEATHER"
+      },
+      {
+        "key": "EQMOD",
+        "value": "FLM_M|PREVARGTEQ:FireLashsesLvl,4"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "310"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Improved Unarmed Strike|PREVARGTEQ:FireLashesLvl,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireLashesLvl|(TL>=2)+(TL>=5)+(TL>=8)+(TL>=11)+CovenantPrimaryWeaponAbilityCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireLashesLvlMx|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Unarmed Strike|DAMGAE,TOHIT|(FireLashesLvl>=3)+max(FireLashesLvl-FireLashesLvlMx,0)|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "2b495de8ba044a189f1646a444967ea52d5d7117923e827b2f82b66251dcc567",
+    "line": 55,
+    "record_key": "[redacted PI] (The Fire Lashes)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "key,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

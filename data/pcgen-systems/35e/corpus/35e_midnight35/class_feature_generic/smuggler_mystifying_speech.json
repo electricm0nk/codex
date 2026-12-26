@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Smuggler ~ Mystifying Speech",
+    "name": "Mystifying Speech",
+    "description": "The smuggler can talk his way out of almost any situation.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Smuggler ~ Mystifying Speech"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Smuggler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpellLike.SpecialQuality.SmugglerAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class Ability|TIMES=1+(SmugglerLvl>=7)|CASTERLEVEL=SmugglerLvl|Modify Memory,10+SmugglerLvl+CHA"
+      },
+      {
+        "key": "DESC",
+        "value": "The smuggler can talk his way out of almost any situation."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "109"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Number of Affected Targets|%1|SmugglerLvl"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Type|Mind-Affecting"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Dependencies|Language-Dependent"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 398,
+    "record_key": "Smuggler ~ Mystifying Speech"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
