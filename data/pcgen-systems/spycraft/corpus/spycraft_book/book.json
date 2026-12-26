@@ -132,11 +132,12 @@
     "pi_names": 230,
     "pi_review": "needed",
     "pi_review_note": "operator ruling 2026-12-26: the book is written; its 3 marked name(s) that are also rules words of the system are hidden in their own record only (name, key, description, file name), never inside tokens; pi_review stays needed",
-    "pi_rules_words": [
-      "Backpack",
-      "Belt",
-      "Clothing"
+    "pi_rules_word_hashes": [
+      "12d264de",
+      "5f00368a",
+      "5f4f045d"
     ],
+    "pi_rules_words_count": 3,
     "records_processed": 1296,
     "records_redacted": 208,
     "third_party_copyright_lines": [
@@ -306,8 +307,8 @@
       "where": "spycraft/crafty_games/spycraft/spycraft/spycraft.pcc"
     },
     {
-      "command": "grep -n -w -F -e 'Backpack' \"$PCGEN_CORPUS_ROOT/spycraft/crafty_games/spycraft/spycraft/spycraft.pcc\"",
-      "what": "PI review needed: 3 marked name(s) are also rules words of the system (a TYPE value, token key or row name of the open SRD books), redacted only in the name, key, description and file name of the marked record, never inside tokens: Backpack, Belt, Clothing",
+      "command": "grep -rn 'NAMEISPI:YES' \"$PCGEN_CORPUS_ROOT/spycraft/crafty_games/spycraft/spycraft\"",
+      "what": "PI review needed: 3 marked name(s) are also rules words of the system (a TYPE value, token key or row name of the open SRD books), redacted only in the name, key, description and file name of the marked record, never inside tokens; by the 8 hex of the SHA-256 of the name (`book_lane.name_hash`): 12d264de, 5f00368a, 5f4f045d",
       "where": "spycraft/crafty_games/spycraft/spycraft/spycraft.pcc"
     },
     {

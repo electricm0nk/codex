@@ -91,3 +91,11 @@ receipts, not for book folders.
   `scripts/tests/test_system_lane.py` (3 tests, red before: no `own_flag_gate`, no `gate` command; green after).
   Over the 3 books of part 1: 35e_shadmar 0 hits, 0 kept; 5e_universal_rules 0 hits, 0 kept; spycraft_book 0 hits,
   4 kept uses of 1 rules word (hash 12d264de) (`python3 scripts/book_lane.py gate --id <id>`).
+- P3 tool: done (run before P2, so the 11 books are written once with it). `license.pi_rules_words` becomes
+  `pi_rules_words_count` and `pi_rules_word_hashes` (`book_lane.name_hash`); the todo entry lists the hashes and
+  its command (`grep -rn 'NAMEISPI:YES' <book folder>`) names no word. Test first: `RulesWordsStayInTokens` moved to
+  the new state (red before: `pi_rules_words` found; green after). Parked books with the old field: 1
+  (`git grep -l '"pi_rules_words"' HEAD -- 'data/pcgen-systems/*book.json' | wc -l`), spycraft_book.
+- book spycraft_book (P3): done. `python3 scripts/book_lane.py run --again --id spycraft_book --pcgen-path <its
+  book.json pcgen_path>`; files whose only change was the `ingested_at` stamp put back to HEAD (1296); committed:
+  `book.json` only. Check yellow, gate 0 hits.
