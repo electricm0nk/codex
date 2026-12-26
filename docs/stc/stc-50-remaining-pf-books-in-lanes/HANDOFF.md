@@ -17,7 +17,7 @@ notes; the history is in `progress.md` and the reasons in `decisions.md` (D-1 to
 |---|---|---|---|---|
 | #461 | 1 (and the 2 pilot books) | 11 | `4d8403e04d` | `alpha-v0.50.201-4d8403e0` |
 | #462 | 2 to 4 (ruling D-16) | 24 | `4bdd36822f` | `alpha-v0.50.202-4bdd3682` |
-| #463 | 5 to 13 (ruling D-18) | 93 | `987183fa0b` | run 51864243788 (`gh run view 51864243788`) |
+| #463 | 5 to 13 (ruling D-18) | 93 | `987183fa0b` | `alpha-v0.50.203-987183fa`, run 51864243788 green (`gh run view 51864243788`) |
 
 128 books in all: the corpus has 179 book folders, 51 before the package
 (`git ls-tree -d --name-only <commit>:data/corpus | wc -l` at `987183fa0b` and at `4d8403e04d^1`). The receipts are

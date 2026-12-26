@@ -43,8 +43,8 @@ STC-50 adds 128 more PF books to the corpus, in three pull requests: #461 (batch
 
 The pull request check is the gate (`AGENTS.md` rule 10): #461 green on round 4, #462 on round 3, #463 on round 2
 (`gh pr checks 461`, `gh pr view 462 --json statusCheckRollup`, `gh pr view 463 --json statusCheckRollup`). Builds:
-`alpha-v0.50.201-4d8403e0` (run 51506729131), `alpha-v0.50.202-4bdd3682` (run 51653480943); after #463: run
-51864243788 (`gh run view 51864243788`).
+`alpha-v0.50.201-4d8403e0` (run 51506729131), `alpha-v0.50.202-4bdd3682` (run 51653480943); `alpha-v0.50.203-987183fa` after #463
+(run 51864243788, `gh run view 51864243788`).
 
 ## Known Issues
 
