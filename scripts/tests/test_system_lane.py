@@ -2035,6 +2035,60 @@ class PiReviewBooksComeIn(unittest.TestCase):
         self.assertFalse([e for e in L.check(str(tmp / "repo"), "35e_setting") if e.startswith("held")])
 
 
+class SmallDefectsM5(unittest.TestCase):
+    """More books lane M5. (a) `d20` race rule: a RACE row with `CR:` and no `MONSTERCLASS:`, `FAVCLASS:`, `PC` TYPE
+    segment or `LEVELADJUSTMENT:` is still a race when it is a Humanoid player race that gives a starting feat and a
+    choice of its sub-templates (`RACETYPE:Humanoid`, `STARTFEATS:`, `TEMPLATE:CHOOSE:`); without any of the three it
+    stays a monster. (b) the PCGen data team's conversion line of an OGL text file's Section 15 is an entry though it
+    names no year (or prints it with five digits)."""
+
+    ELF = ["Elf (Reef)", "OUTPUTNAME:Reef Elf", "STARTFEATS:1", "SIZE:M", "RACETYPE:Humanoid",
+           "TEMPLATE:CHOOSE:Coral Elf|Weed Elf", "CR:1/2"]
+
+    def r(self, fields):
+        return INV.refine_kind("race", fields, set(), set(), set(), pc_race_rule=True, race_rule="d20")
+
+    def test_a_humanoid_player_race_with_a_template_choice_is_a_race(self):
+        self.assertEqual(self.r(self.ELF), "race")
+        for drop in ("STARTFEATS:1", "RACETYPE:Humanoid", "TEMPLATE:CHOOSE:Coral Elf|Weed Elf"):
+            self.assertEqual(self.r([f for f in self.ELF if f != drop]), "monster", drop)
+        self.assertEqual(self.r([f if f != "RACETYPE:Humanoid" else "RACETYPE:Construct" for f in self.ELF]),
+                         "monster")
+        self.assertEqual(self.r(self.ELF + ["MONSTERCLASS:Humanoid:1"]), "monster")
+
+    def section_15(self, last):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_m5b_"))
+        self.addCleanup(shutil.rmtree, tmp, True)
+        (tmp / "OGL.txt").write_text("OPEN GAME LICENSE Version 1.0a\n\n15 COPYRIGHT NOTICE\n"
+                                     "Open Game License v 1.0 Copyright 2000, Wizards of the Coast, Inc.\n"
+                                     "Small Book copyright 2002, Ann Bee.\n" + last + "\n\nEnd of License\n")
+        return S.text_section_15(str(tmp / "OGL.txt"))
+
+    def test_c_a_race_mod_row_of_a_monster_is_filed_with_its_target(self):
+        """(c): a RACE `.MOD` row of another book's record is filed in the kind of its target row: `monster_mod/` when
+        the system's race rule makes the target a monster, `race_mod/` otherwise."""
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_m5c_"))
+        self.addCleanup(shutil.rmtree, tmp, True)
+        srd = {"35e/wizards_of_the_coast/rsrd/basics/_rsrd_basics.pcc": "CAMPAIGN:Core\nISOGL:YES\nRACE:r.lst\n",
+               "35e/wizards_of_the_coast/rsrd/basics/r.lst": "Gnollkin\tMONSTERCLASS:Humanoid:2\tCR:1\n"
+                                                             "Elfkin\tFAVCLASS:Wizard\tSIZE:M\n"}
+        m, root = scratch_run(tmp, "35e/pub/alt/alt.pcc", {
+            "alt_races.lst": "Gnollkin.MOD\tLANGBONUS:Common\nElfkin.MOD\tLANGBONUS:Sylvan\n"},
+            "CAMPAIGN:Alt\nISOGL:YES\nCOPYRIGHT:Open Game License v 1.0a\nRACE:alt_races.lst\n", extra=srd)
+        folders = {p.parent.name: json.loads(p.read_text())["data"]["mod_of"] for p in root.rglob("*.json")
+                   if p.parent.name.endswith("_mod")}
+        self.assertEqual(folders["monster_mod"], {"kind": "monster", "key": "Gnollkin", "category": None})
+        self.assertEqual(folders["race_mod"], {"kind": "race", "key": "Elfkin", "category": None})
+
+    def test_b_the_conversion_line_is_an_entry(self):
+        for last in ("PCGen dataset conversion for Small Book, PCGen Data team (Including, but not limited to Ann Bee)",
+                     "PCGen dataset conversion for Small Book Copyright 20078, PCGen Data Team (including Ann Bee)"):
+            got = self.section_15(last)
+            self.assertEqual(len(got), 3, got)
+            self.assertEqual(got[-1], last)
+        self.assertEqual(len(self.section_15("Some other text with no year.")), 2)
+
+
 class ModRowIsNeverAnOrdinaryRecord(unittest.TestCase):
     """H4: a `.MOD` row whose target an own row of the book declares (by key, in a file of the same `.pcc` tag,
     whatever kind the classifier gives the two rows) is merged into that record and writes no record of its own; any

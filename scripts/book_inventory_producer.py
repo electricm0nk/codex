@@ -229,7 +229,8 @@ def race_rule_of(book):
 def is_monster_race_row(fields, pc_race_rule=False, race_rule=None):
     """A RACE row that is a monster: `race_rule` `monsterclass` (modern, M2): it names a `MONSTERCLASS:`; `d20`
     (35e, 3e, sagaborn_rpg; fix lane 6 G3): it names a `MONSTERCLASS:`, or it names no `FAVCLASS:`, no `PC` TYPE
-    segment, no `LEVELADJUSTMENT:` and has a `CR:`; else it has a `CR:` and (with `pc_race_rule`) no `PC` TYPE
+    segment, no `LEVELADJUSTMENT:`, is no Humanoid with `STARTFEATS:` and a `TEMPLATE:CHOOSE:` (M5 a) and has a `CR:`;
+    else it has a `CR:` and (with `pc_race_rule`) no `PC` TYPE
     segment."""
     if race_rule == "monsterclass":
         return has_token(fields, "MONSTERCLASS:")
@@ -238,6 +239,11 @@ def is_monster_race_row(fields, pc_race_rule=False, race_rule=None):
             return True
         if has_token(fields, "FAVCLASS:") or has_token(fields, "LEVELADJUSTMENT:") \
                 or "PC" in (token_value(fields, "TYPE:") or "").split("."):
+            return False
+        # more books lane M5 (a): a Humanoid player race that gives a starting feat and a choice of its sub-templates
+        # (two 3e elf rows with a `CR:`) is a race
+        if (token_value(fields, "RACETYPE:") or "").strip().lower() == "humanoid" and has_token(fields, "STARTFEATS:") \
+                and (token_value(fields, "TEMPLATE:") or "").startswith("CHOOSE:"):
             return False
         return has_token(fields, "CR:")
     if pc_race_rule and "PC" in (token_value(fields, "TYPE:") or "").split("."):

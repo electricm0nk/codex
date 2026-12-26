@@ -46,3 +46,7 @@ guarded word is written here. The receipt of each step is in `more-books-receipt
 - books held by a second reason (M3, not run): 35e_itck (own permission sentence), 35e_forgedmagic (needs a held
   book with `ISLICENSED:YES`), 3e_hallowedmight (own permission sentence), modern_moderndispatch075 (own permission
   sentence; needs a held book).
+- M5 tools: done. (a) `book_inventory_producer.is_monster_race_row`, `d20`: a Humanoid row with `STARTFEATS:` and a
+  `TEMPLATE:CHOOSE:` is a race; (b) `system_lane.S15_CONVERSION`: the PCGen data team's conversion line is a Section
+  15 entry with no year; (c) `book_lane.race_mod_kind`: a RACE `.MOD` row of another book's record is filed with its
+  target (`monster_mod/` for a monster row). Test first: `SmallDefectsM5` (3 tests, red before, green after).

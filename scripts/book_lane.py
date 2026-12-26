@@ -431,6 +431,9 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
                 if fn in by_base and (fn, ln) not in unit_rows and not is_declared(fn, ln, base)
                 and k in MOD_RECORD_KINDS]
     mod_rows, mod_twins = mod_rows_without_twins(corpus, mod_rows)  # fix lane 6 G3 e
+    # more books lane M5 (c): a RACE .MOD row is filed with its target: `monster_mod/` for a monster row
+    mod_rows = [(race_mod_kind(corpus, rel, base, book) if k == "race" else k, base, p, ln)
+                for k, base, p, ln in mod_rows]
     for fn, ln in mod_twins:
         en[book]["not_units"]["exact twin of an earlier row"].append(f"{fn}:{ln}")
     report = {}
@@ -603,6 +606,25 @@ def mod_rows_without_twins(corpus: str, rows):
         seen.add(key)
         kept.append(row)
     return kept, twins
+
+
+def race_mod_kind(corpus: str, rel: str, name: str, book: str) -> str:
+    """More books lane M5 (c): the kind of the target of a RACE `.MOD` row of another book's record: the first RACE
+    row named `name` (first column or `KEY:`) in the book's loaded files, then `copy_base_files`, is `monster` when the
+    system's race rule makes it one (`book_inventory_producer.is_monster_race_row`); else (or not found) `race`."""
+    rule = INV.race_rule_of(book)
+    files = [(r["path"], r["tag"]) for r in S.loaded_files(corpus, rel)] + copy_base_files(corpus, rel)
+    for path, tag in files:
+        if tag != "RACE" or not os.path.isfile(os.path.join(corpus, path)):
+            continue
+        for line in S.read(corpus, path).splitlines():
+            fields = line.split("\t")
+            head = fields[0].strip()
+            if not head or head.startswith("#") or any(m in head for m in (".MOD", ".COPY", ".FORGET")):
+                continue
+            if head == name or (INV.token_value(fields, "KEY:") or "").strip() == name:
+                return "monster" if INV.is_monster_race_row(fields, True, rule) else "race"
+    return "race"
 
 
 def copy_base_files(corpus: str, rel: str) -> list[tuple[str, str]]:

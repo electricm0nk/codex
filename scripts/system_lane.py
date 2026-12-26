@@ -461,6 +461,9 @@ def section_15(corpus: str, pcc: str) -> list[str]:
 S15_HEAD = re.compile(r"^\s*15\.?\s*copyright\s+notice\b", re.IGNORECASE)
 S15_YEAR = re.compile(r"(?<!\d)(?:19|20)\d\d(?!\d)")  # an entry names its year (`Title Copyright 2002, Holder`)
 S15_END = (".", ")", ";", "!", "?", '"', "\u201d", "'")
+# More books lane M5 (b): the PCGen data team's conversion line is a Section 15 entry, though it names no year (or
+# prints it with five digits)
+S15_CONVERSION = re.compile(r"^PCGen dataset conversion for\b", re.IGNORECASE)
 
 
 def _s15_norm(text: str) -> str:
@@ -471,7 +474,8 @@ def text_section_15(path: str) -> list[str]:
     """G2 (b): the entries of the Section 15 of an OGL text file, verbatim (a wrapped entry's lines joined by one
     space), in order. The section starts after its heading (`15 COPYRIGHT NOTICE`); a line goes on the entry before it
     when no blank line is between and that line ends without a full stop or another closing mark (`S15_END`); the
-    section ends at the first entry that names no year (19xx, 20xx): another licence or text follows. Limit: entries
+    section ends at the first entry that names no year (19xx, 20xx) and is no PCGen conversion line
+    (`S15_CONVERSION`, M5 b): another licence or text follows. Limit: entries
     wrapped with no closing mark between them are carried as one element (the text is whole, the split coarser).
     Empty when the file has no Section 15 heading."""
     lines = read_file(path).splitlines()
@@ -495,7 +499,7 @@ def text_section_15(path: str) -> list[str]:
         prev = text
     out = []
     for e in entries:
-        if not S15_YEAR.search(e):
+        if not S15_YEAR.search(e) and not S15_CONVERSION.match(e):
             break
         out.append(e)
     return out
