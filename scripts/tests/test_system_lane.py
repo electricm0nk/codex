@@ -3116,9 +3116,9 @@ class StatusLeftOutReason(unittest.TestCase):
         repo = tmp / "repo"
         try:
             subprocess.run(["git", "init", "-q", str(repo)], check=True)
-            d = repo / "docs/stc/system-lanes"
-            d.mkdir(parents=True)
-            (d / "more-books-left-out.tsv").write_text(
+            f = repo / ST.LEFT_OUT_FILE
+            f.parent.mkdir(parents=True)
+            f.write_text(
                 "book\treason\tguard hash\n35e_supplement\tname guard hits: waits for a ruling\tabcd1234\n"
                 "35e_supplement\tname guard hits: waits for a ruling\tbcde2345\n")
             rows = ST.rows(str(tmp), str(repo), "35e", check_fn=lambda r, b: [])
