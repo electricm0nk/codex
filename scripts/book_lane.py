@@ -445,9 +445,12 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
     mods_elsewhere = sorted(f"{fn}:{ln} {base}" for fn, ln, base in own_mods
                             if (fn, ln) not in merged and (fn, ln) not in unit_rows and (fn, ln) not in as_mod_records
                             and (fn, ln) not in mod_twins)
-    lic, third_lines = license_split(corpus, rel)
-    notice = SR.license_notice(corpus, rel)
+    src = S.licence_source(corpus, rel)  # M2: a listed book with no licence line carries its needing book's
+    lic, third_lines = license_split(corpus, src)
+    notice = SR.license_notice(corpus, src)
     lic = {**lic, **notice, "pi_names": len(pi_names) + len(pi_narrow)}  # R3: no fixed term list
+    if src != rel:
+        lic["licence_from"] = S.book_id(corpus, src)
     perm = permission_lines(corpus, rel)
     if perm:  # H3: the permission or policy sentence, verbatim (the book is held; it is kept with the run)
         lic["permission_lines"] = perm
@@ -565,7 +568,7 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
         "kinds": dict(sorted(kinds.items())), "needs": book_needs, "todo": todo,
         "generated_by": "scripts/book_lane.py",
     }
-    sec15, sec15_sources = S.section_15_parts(corpus, rel)  # G2 (b): and the lines an OGL text file adds
+    sec15, sec15_sources = S.section_15_parts(corpus, src)  # G2 (b): and the lines an OGL text file adds
     sec15_hit = [i for i, line in enumerate(sec15, 1) if SR.redact_text(line, pi_names)[1]]
     if sec15_hit:  # F2: a COPYRIGHT title holds a NAMEISPI name: the folder carries none, so the line is redacted too
         sec15 = [SR.redact_text(line, pi_names)[0] for line in sec15]
@@ -579,7 +582,9 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
                                          "oracle_sha", "generated_by")}  # the book id is the folder name (`35e_undead`)
         manifest = {**SR.redact_manifest(manifest, pi_names), **keep}
     write_json(os.path.join(root, "book.json"), manifest)
-    write_license(root, book, rel, manifest["license"], section_15=sec15, notice=perm or None, sources=sec15_sources)
+    write_license(root, book, rel, manifest["license"], section_15=sec15, notice=perm or None, sources=sec15_sources,
+                  licence_from=None if src == rel else {"book": S.book_id(corpus, src), "pcgen_path": src,
+                                                        "ruling": S.LICENCE_FROM_NEEDING_BOOK_RULING})
     return manifest
 
 
@@ -1034,11 +1039,13 @@ def system_license_texts(doc: dict) -> dict:
     return doc
 
 
-def write_license(root: str, book: str, rel: str, lic: dict, section_15=None, notice=None, sources=None) -> None:
+def write_license(root: str, book: str, rel: str, lic: dict, section_15=None, notice=None, sources=None,
+                  licence_from=None) -> None:
     """docs/governance/ogl-pi-blacklist.md section 5 shape; `classified_at` kept from an earlier run. `section_15`
     (a system book): the book's COPYRIGHT lines, verbatim, the Section 15 the licence requires to be carried.
     `notice` (H3): the `.pcc`'s permission or policy sentences, verbatim. `sources` (G2 b): where the `section_15`
-    lines come from (`system_lane.section_15_parts`)."""
+    lines come from (`system_lane.section_15_parts`). `licence_from` (M2): `{book, pcgen_path, ruling}` of the book
+    whose licence fields a listed book with no licence line carries (`system_lane.licence_source`)."""
     path = os.path.join(root, "LICENSE.json")
     if os.path.isfile(path):  # kept as written (a reviewed file stays reviewed); only the counts follow the folder
         old = json.load(open(path, encoding="utf-8"))
@@ -1070,13 +1077,19 @@ def write_license(root: str, book: str, rel: str, lic: dict, section_15=None, no
         extra["section_15_sources"] = sources
     if notice is not None:
         extra["notice"] = notice
+    carries = f"the book's .pcc carries {ogl} and {lic['copyright_lines']} COPYRIGHT line(s)"
+    if licence_from is not None:  # M2: said in plain words
+        extra["licence_from"] = licence_from
+        carries = (f"the book's own .pcc carries no licence line; by {licence_from['ruling']}, it carries the licence "
+                   f"of the book that needs it, {licence_from['book']} ({licence_from['pcgen_path']}), whose .pcc "
+                   f"carries {ogl} and {lic['copyright_lines']} COPYRIGHT line(s)")
     doc = {**extra,
         "book": book,
         "classified_at": stamp,
         "classified_by_cycle": "book lane (scripts/book_lane.py run)",
         "license_declaration": {
             "open_game_content": f"OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md "
-                                 f"§2.2; the book's .pcc carries {ogl} and {lic['copyright_lines']} COPYRIGHT line(s)",
+                                 f"§2.2; {carries}",
             "product_identity_source": "the book's OGL Section 15 Product Identity section (its .pcc COPYRIGHT block)",
             "product_identity_note": "Named deities, NPCs and unique places are Product Identity; rules text is Open Game "
                                      "Content. Records are screened by the generators against the blacklist term list "
@@ -1116,7 +1129,7 @@ def relicense(repo: str, book: str) -> bool:
         rel = None
     corpus = INV.oracle_paths()[0] if rel else None
     if rel and os.path.isfile(os.path.join(corpus, rel)):  # G2 (b): the Section 15 an OGL text file adds
-        sec15, sources = S.section_15_parts(corpus, rel)
+        sec15, sources = S.section_15_parts(corpus, S.licence_source(corpus, rel))  # M2: a listed book's source
         strong, _narrow = SR.split_pi(corpus, rel)
         hit = [i for i, line in enumerate(sec15, 1) if SR.redact_text(line, strong)[1]]
         sec15 = [SR.redact_text(line, strong)[0] for line in sec15]

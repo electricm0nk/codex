@@ -8,3 +8,7 @@ guarded word is written here. The receipt of each step is in `more-books-receipt
 - M1 tool: done. The by-permission open licence line holds no book (`book_lane.OPEN_BY_PERMISSION`,
   `ORDINARY_LICENCE_SENTENCES`); test `OpenLicenceByPermission` of `scripts/tests/test_system_lane.py`. Books whose
   hold state changes: 1, 35e_shadmar (receipt M1).
+- M2 tool: done. `system_lane.LICENCE_FROM_NEEDING_BOOK` (one entry, the ruling and its date in a comment),
+  `licence_source`, `has_licence_line`; the run and `relicense` take the licence fields of the needing book and
+  `LICENSE.json` `licence_from` says so; test `LicenceFromTheNeedingBook`, and `OpenByOglText.test_the_real_5e_books`
+  moved to the ruled state. Both 5e books now hold no hold rule (receipt M2).

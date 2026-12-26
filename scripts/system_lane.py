@@ -337,9 +337,50 @@ def ogl_text_files(corpus: str, pcc: str) -> list[str]:
     return out
 
 
+# More books lane M2 (operator ruling 2026-12-26): the PCGen data team wrote the 5e universal rules book, which has no
+# licence line at all; it is open content under the licence of the book that needs it (the SRD 5 book). A book on
+# this list, with no licence line of its own, needed by an open book of its system, takes its licence fields from
+# that book (`licence_source`). One entry; a new one needs a new operator ruling.
+LICENCE_FROM_NEEDING_BOOK = frozenset({"5e/wizards_of_the_coast/universal_rules/_universal_rules.pcc"})
+LICENCE_FROM_NEEDING_BOOK_RULING = ("operator ruling 2026-12-26: a book on the short list of system_lane.py with no "
+                                    "licence line, written by the PCGen data team and needed by an open book, is open "
+                                    "content under the licence of the book that needs it")
+LICENCE_TAGS = ("ISOGL", "ISLICENSED", "COPYRIGHT", "LICENSE")
+
+
+def has_licence_line(corpus: str, pcc: str) -> bool:
+    """M2: the `.pcc` has an `ISOGL:`, `ISLICENSED:`, `COPYRIGHT:` or `LICENSE:` line, or an OGL text file in its
+    own folder."""
+    return any(t in LICENCE_TAGS for t, _v in pcc_tags(read(corpus, pcc))) or bool(ogl_text_files(corpus, pcc))
+
+
+def licence_source(corpus: str, pcc: str) -> str:
+    """M2: the `.pcc` whose licence fields the book carries: the book itself, or, for a book of
+    `LICENCE_FROM_NEEDING_BOOK` with no licence line, the first open book of its system (by path) that needs it."""
+    if pcc not in LICENCE_FROM_NEEDING_BOOK or has_licence_line(corpus, pcc):
+        return pcc
+    import system_records as SR
+    system = system_of(pcc)
+    for p in system_pccs(corpus, system) if system else []:
+        if p != pcc and p not in LICENCE_FROM_NEEDING_BOOK and pcc in SR.needed_pccs(corpus, p) and \
+                _own_open_basis(corpus, p) is not None:
+            return p
+    return pcc
+
+
 def open_basis(corpus: str, pcc: str):
     """Why the book is open content, or None: `ISOGL:YES`; with no `ISOGL:` line, a `COPYRIGHT:` line that names the
-    Open Game License (`OGL block in its .pcc`) or (small systems lane 5e S4) an OGL text file in its own folder."""
+    Open Game License (`OGL block in its .pcc`) or (small systems lane 5e S4) an OGL text file in its own folder;
+    (M2) for a book of `LICENCE_FROM_NEEDING_BOOK`, the licence of the open book that needs it."""
+    basis = _own_open_basis(corpus, pcc)
+    if basis is None:
+        src = licence_source(corpus, pcc)
+        if src != pcc:
+            return f"licence of the book that needs it, {book_id(corpus, src)} ({_own_open_basis(corpus, src)})"
+    return basis
+
+
+def _own_open_basis(corpus: str, pcc: str):
     text = read(corpus, pcc)
     isogl = tag_value(text, "ISOGL")
     if isogl is not None:

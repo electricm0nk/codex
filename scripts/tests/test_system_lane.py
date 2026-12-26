@@ -1941,6 +1941,76 @@ class OpenLicenceByPermission(unittest.TestCase):
         self.assertEqual(L.permission_line_places(CORPUS, found[0][0]), [])
 
 
+class LicenceFromTheNeedingBook(unittest.TestCase):
+    """More books lane M2 (operator ruling 2026-12-26): a book with no licence line, on the short list
+    `system_lane.LICENCE_FROM_NEEDING_BOOK`, needed by an open book, is open content under the licence of the book that
+    needs it, and its LICENSE.json takes that book's licence fields and says so. Off the list, or with no open book
+    that needs it, it stays not open."""
+
+    HELPER = "5e/wizards_of_the_coast/universal_rules/_universal_rules.pcc"
+    SRD = "5e/wizards_of_the_coast/srd5/_system_reference_document_5.0.pcc"
+
+    def corpus(self, helper=HELPER, srd_open=True):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_m2_"))
+        self.addCleanup(shutil.rmtree, tmp, True)
+        h = tmp / helper
+        h.parent.mkdir(parents=True)
+        h.write_text("CAMPAIGN:Helper\nKEY:5e - Helper\n#GAMEMODE:5e\nABILITY:ur_abilities.lst\n")
+        (h.parent / "ur_abilities.lst").write_text("Help\tCATEGORY:Special Ability\tDESC:x\n")
+        srd = tmp / self.SRD
+        srd.parent.mkdir(parents=True)
+        inc = os.path.relpath(h, srd.parent).replace(os.sep, "/")
+        srd.write_text("CAMPAIGN:Core\nGAMEMODE:5e\nCOPYRIGHT:Core Copyright 2016, Big House.\n"
+                       f"PCC:{inc}\nSPELL:srd5_spells.lst\n")
+        (srd.parent / "srd5_spells.lst").write_text("Light\tSCHOOL:Evocation\n")
+        if srd_open:
+            (srd.parent / "OGL.txt").write_text("OPEN GAME LICENSE Version 1.0a\n")
+        (tmp / "repo").mkdir()
+        S._OWNERS.clear()
+        L._OWN_HOLDS.clear()
+        return str(tmp), helper
+
+    def test_a_listed_book_needed_by_an_open_book_is_open_under_its_licence(self):
+        c, h = self.corpus()
+        self.assertEqual(S.licence_source(c, h), self.SRD)
+        self.assertTrue(S.is_open(c, h))
+        self.assertIn("5e_system_reference_document_5_0", S.open_basis(c, h))
+        self.assertIsNone(L.hold_reason(c, h, os.path.join(c, "repo")))
+        self.assertIsNone(L.hold_reason(c, self.SRD, os.path.join(c, "repo")))
+
+    def test_a_book_off_the_list_stays_not_open(self):
+        c, h = self.corpus(helper="5e/wizards_of_the_coast/other_rules/_other_rules.pcc")
+        self.assertEqual(S.licence_source(c, h), h)
+        self.assertFalse(S.is_open(c, h))
+        self.assertIn("not open content", L.hold_reason(c, self.SRD, os.path.join(c, "repo")) or "")
+
+    def test_a_listed_book_with_no_open_book_that_needs_it_stays_not_open(self):
+        c, h = self.corpus(srd_open=False)
+        self.assertEqual(S.licence_source(c, h), h)
+        self.assertFalse(S.is_open(c, h))
+
+    def test_the_list_has_one_entry(self):
+        self.assertEqual(sorted(S.LICENCE_FROM_NEEDING_BOOK), [self.HELPER])
+
+    @unittest.skipUnless(CORPUS and (Path(CORPUS) / "5e").is_dir() and shutil.which("book_lane_data"),
+                         "needs the pinned PCGen checkout and book_lane_data on PATH")
+    def test_the_real_helper_is_written_with_the_needing_books_licence(self):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_m2_run_"))
+        self.addCleanup(shutil.rmtree, tmp, True)
+        S._OWNERS.clear()
+        L._OWN_HOLDS.clear()
+        book = S.book_id(CORPUS, self.HELPER)
+        L.run_system(str(tmp), book, self.HELPER, CORPUS, "0" * 40)
+        lic = json.loads((Path(S.book_root(str(tmp), book)) / "LICENSE.json").read_text())
+        self.assertEqual(lic["section_15"], S.section_15_parts(CORPUS, self.SRD)[0])
+        self.assertEqual(lic["licence_from"]["book"], "5e_system_reference_document_5_0")
+        self.assertEqual(lic["licence_from"]["pcgen_path"], self.SRD)
+        self.assertIn("2026-12-26", lic["licence_from"]["ruling"])
+        self.assertIn("5e_system_reference_document_5_0", lic["license_declaration"]["open_game_content"])
+        m = json.loads((Path(S.book_root(str(tmp), book)) / "book.json").read_text())
+        self.assertEqual(m["license"]["licence_from"], "5e_system_reference_document_5_0")
+
+
 class ModRowIsNeverAnOrdinaryRecord(unittest.TestCase):
     """H4: a `.MOD` row whose target an own row of the book declares (by key, in a file of the same `.pcc` tag,
     whatever kind the classifier gives the two rows) is merged into that record and writes no record of its own; any
@@ -2801,7 +2871,11 @@ class OpenByOglText(unittest.TestCase):
         srd = next(p for p in by.values() if "/srd5/" in p)
         uni = next(p for p in by.values() if "/universal_rules/" in p)
         self.assertTrue(S.is_open(CORPUS, srd))
-        self.assertFalse(S.is_open(CORPUS, uni))
+        # More books lane M2 (operator ruling 2026-12-26): no licence line of its own, open under the SRD book's
+        self.assertIsNone(S._own_open_basis(CORPUS, uni))
+        self.assertFalse(S.has_licence_line(CORPUS, uni))
+        self.assertEqual(S.licence_source(CORPUS, uni), srd)
+        self.assertTrue(S.is_open(CORPUS, uni))
 
 
 
