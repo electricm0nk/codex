@@ -1505,6 +1505,80 @@ def pi_gate(root: str, corpus: str, pcc: str) -> list[str]:
     return hits
 
 
+def name_hash(name: str) -> str:
+    """P1: 8 hex of the SHA-256 of a name in its `_norm` form (lowercased words, one space): the way a report names a
+    flagged name without printing it."""
+    return hashlib.sha256(_norm(name).strip().encode()).hexdigest()[:8]
+
+
+def own_flag_gate(root: str, corpus: str, pcc: str) -> tuple[list[str], dict[str, int]]:
+    """More books lane part 2, P1 (operator ruling R1, 2026-12-25: a name a book ships unflagged is kept, also when
+    another book flags it): the book gate. The names the book's OWN files (`system_lane.owned_files`) mark
+    `NAMEISPI:YES` must not stand as whole words (with `s`, `es`; `'s` is a break) in a record's name, key or
+    description (`data.name`, `data.key`, `data.description`, `source.record_key`) or in any file or folder name
+    under the folder. A flagged name that is a rules word of the system (ruling M3) is a hit only in the records its
+    own rows make; where it stands in another record it is kept and counted. Returns (hits, {name hash: records}); a
+    hit names the path by the first 12 hex of the SHA-256 of its folder-relative path, the field and the name hash,
+    never the name. Not covered: tokens (`raw_tokens`), `book.json`, `LICENSE.json`, names other books flag."""
+    marks: dict[str, set] = {}
+    for r in S.owned_files(corpus, pcc):
+        for nm, where in SR.file_pi_marks(os.path.join(corpus, r["path"]), r["path"]).items():
+            marks.setdefault(nm, set()).update((a, int(b)) for a, b in where)
+    rw = SR.rules_words(corpus, S.system_of(pcc) or pcc.split("/", 1)[0])
+    narrow = {n: w for n, w in marks.items() if n.lower() in rw or _norm(n).strip() in rw}
+    strong = [n for n in marks if n not in narrow]
+    by_norm = {}
+    for n in marks:
+        by_norm.setdefault(_norm(n).strip(), n)
+    pat = _gate_pattern(strong)
+    npat = {n: _gate_pattern([n]) for n in narrow}
+
+    def ph(rel):
+        return hashlib.sha256(rel.encode()).hexdigest()[:12]
+
+    def found(p, text):
+        if p is None or not isinstance(text, str):
+            return None
+        m = p.search(_norm(text))
+        return m.group(0) if m else None
+
+    def which(word):  # the flagged name a match stands for (a plural ending dropped)
+        for cand in (word, re.sub(r"es$", "", word), re.sub(r"s$", "", word)):
+            if cand in by_norm:
+                return by_norm[cand]
+        return word
+    hits: list[str] = []
+    kept: dict[str, int] = {}
+    for dirpath, dirs, files in os.walk(root):
+        dirs.sort()
+        for f in sorted(files) + [d + "/" for d in dirs]:
+            rel = os.path.relpath(os.path.join(dirpath, f), root)
+            w = found(pat, os.path.basename(rel.rstrip("/")).replace(".json", ""))
+            if w:
+                hits.append(f"{ph(rel)} file name {name_hash(which(w))}")
+    for _kind, p in records(root):
+        rec = json.load(open(p, encoding="utf-8"))
+        rel = os.path.relpath(p, root)
+        data, src = rec.get("data") or {}, rec.get("source") or {}
+        fields = [("name", data.get("name")), ("key", data.get("key")), ("description", data.get("description")),
+                  ("record key", src.get("record_key"))]
+        for field, text in fields:
+            w = found(pat, text)
+            if w:
+                hits.append(f"{ph(rel)} {field} {name_hash(which(w))}")
+        where = (src.get("path") or "", int(src.get("line") or 0))
+        for n, np in npat.items():
+            places = [field for field, text in fields + [("file name", os.path.basename(p)[:-len(".json")])]
+                      if found(np, text)]
+            if not places:
+                continue
+            if where in narrow[n]:
+                hits.append(f"{ph(rel)} {places[0]} {name_hash(n)} (its own marked rules word)")
+            else:
+                kept[name_hash(n)] = kept.get(name_hash(n), 0) + 1
+    return hits, kept
+
+
 def check(repo: str, book: str, after_join: bool = False) -> list[str]:
     root = S.book_root(repo, book)
     errs: list[str] = []
@@ -1716,6 +1790,9 @@ def main(argv=None) -> int:
     lc = sub.add_parser("license", help="write the true texts into a system book's LICENSE.json (fix lane 5 F5)")
     lc.add_argument("--id", required=True)
     lc.add_argument("--repo", default=REPO)
+    g = sub.add_parser("gate", help="P1: the book's own flagged names in no record name, key, description, file name")
+    g.add_argument("--id", required=True)
+    g.add_argument("--repo", default=REPO)
     c = sub.add_parser("check")
     c.add_argument("--id", required=True)
     c.add_argument("--repo", default=REPO)
@@ -1731,6 +1808,19 @@ def main(argv=None) -> int:
             changed = relicense(os.path.abspath(a.repo), a.id)
             print(f"{a.id}: LICENSE.json {'written' if changed else 'already true'}")
             return 0
+        if a.cmd == "gate":
+            root = S.book_root(os.path.abspath(a.repo), a.id)
+            with open(os.path.join(root, "book.json"), encoding="utf-8") as fh:
+                pcc = json.load(fh)["pcgen_path"]
+            corpus, _ = INV.oracle_paths()
+            hits, kept = own_flag_gate(root, corpus, pcc)
+            for h in hits:
+                print(f"HIT {h}")
+            for h, n in sorted(kept.items()):
+                print(f"kept rules word {h}: {n} record(s)")
+            print(f"{a.id}: gate {len(hits)} hit(s), {sum(kept.values())} kept rules word use(s) "
+                  f"({len(kept)} word(s))")
+            return 1 if hits else 0
         if a.cmd == "done":
             ok, why = done(os.path.abspath(a.repo), a.id)
             print(f"{a.id}: {'done' if ok else 'not done'} ({why})")

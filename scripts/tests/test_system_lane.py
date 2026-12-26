@@ -2957,6 +2957,88 @@ class OpenByOglText(unittest.TestCase):
         self.assertTrue(S.is_open(CORPUS, uni))
 
 
+class OwnFlagGateP1(unittest.TestCase):
+    """More books lane part 2, P1 (operator ruling R1, 2026-12-25): the book gate. The names the book's OWN files flag
+    `NAMEISPI:YES` do not stand as whole words (also with `s`, `es`, `'s`) in any record name, key, description or
+    file name of the book; a flagged name that is a rules word (ruling M3) is a hit only in the records its own rows
+    make, and is counted (by hash) where it stands elsewhere. A name only another book flags is no hit."""
+
+    PCC = "35e/pub/setting/setting.pcc"
+
+    def _book(self, tmp):
+        srd = {"35e/wizards_of_the_coast/rsrd/basics/_rsrd_basics.pcc": "CAMPAIGN:Core\nISOGL:YES\nRACE:r.lst\n",
+               "35e/wizards_of_the_coast/rsrd/basics/r.lst": "Zombie\tTYPE:Undead\tSIZE:M\n",
+               "35e/other/o/o.pcc": "CAMPAIGN:Other\nISOGL:YES\nSPELL:o.lst\n",
+               "35e/other/o/o.lst": "Korrin Lamp\tNAMEISPI:YES\tSCHOOL:Evocation\n"}
+        return scratch_run(tmp, self.PCC, {
+            "setting_domains.lst": "Undead\tNAMEISPI:YES\tDESC:the domain\n"
+                                   "Vessani Grace\tNAMEISPI:YES\tDESC:a grace\n",
+            "setting_races.lst": "Undead Kin\tTYPE:Undead\tSIZE:M\tDESC:kin\n"
+                                 "Korrin Lamp Bearer\tTYPE:Humanoid\tSIZE:M\tDESC:carries the Korrin Lamp\n"},
+            "CAMPAIGN:Setting\nISOGL:YES\nCOPYRIGHT:Open Game License v 1.0a\nDOMAIN:setting_domains.lst\n"
+            "RACE:setting_races.lst\n", extra=srd)
+
+    def test_clean_book_other_books_names_kept_rules_word_counted(self):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_p1a_"))
+        try:
+            m, root = self._book(tmp)
+            self.assertIn("Korrin", json.dumps([json.loads(p.read_text()) for p in root.rglob("*.json")]))
+            hits, kept = L.own_flag_gate(str(root), str(tmp / "corpus"), self.PCC)
+            self.assertEqual(hits, [])
+            h = hashlib.sha256(b"undead").hexdigest()[:8]
+            self.assertEqual(kept, {h: 1})
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_planted_own_names_hit_and_print_no_name(self):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_p1b_"))
+        try:
+            m, root = self._book(tmp)
+            corpus = str(tmp / "corpus")
+            kin = next(p for p in root.rglob("undead_kin*.json"))
+            planted = kin.with_name("vessani_graces.json")
+            shutil.copy(kin, planted)
+            hits, _k = L.own_flag_gate(str(root), corpus, self.PCC)
+            self.assertEqual(len(hits), 1, hits)
+            planted.unlink()
+            rec = json.loads(kin.read_text())
+            rec["data"]["description"] = "the Vessani Grace's kin"
+            kin.write_text(json.dumps(rec))
+            hits, _k = L.own_flag_gate(str(root), corpus, self.PCC)
+            self.assertEqual(len(hits), 1, hits)
+            self.assertNotIn("essani", " ".join(hits))
+            self.assertIn(hashlib.sha256(b"vessani grace").hexdigest()[:8], hits[0])
+            rec["data"]["description"] = "kin"
+            rec["data"]["raw_tokens"] = [{"key": "DESC", "value": "Vessani Grace"}]  # tokens: not the gate's fields
+            kin.write_text(json.dumps(rec))
+            self.assertEqual(L.own_flag_gate(str(root), corpus, self.PCC)[0], [])
+            dom = next(p for p in root.rglob("*.json") if json.loads(p.read_text()).get("source", {}).get("line") == 1
+                       and "domains" in json.loads(p.read_text())["source"].get("path", ""))
+            rec = json.loads(dom.read_text())
+            rec["data"]["name"] = "Undead"  # a rules word in the record its own row makes
+            dom.write_text(json.dumps(rec))
+            hits, _k = L.own_flag_gate(str(root), corpus, self.PCC)
+            self.assertEqual(len(hits), 1, hits)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_the_command_exits_1_on_a_hit(self):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_p1c_"))
+        try:
+            m, root = self._book(tmp)
+            env = {**os.environ, "PCGEN_CORPUS_ROOT": str(tmp / "corpus")}
+            cmd = [sys.executable, str(REPO / "scripts/book_lane.py"), "gate", "--id", m["id"], "--repo", str(tmp / "repo")]
+            r = subprocess.run(cmd, env=env, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("0 hit", r.stdout)
+            kin = next(p for p in root.rglob("undead_kin*.json"))
+            shutil.copy(kin, kin.with_name("vessani_grace.json"))
+            r = subprocess.run(cmd, env=env, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+            self.assertNotIn("essani", r.stdout + r.stderr)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main()

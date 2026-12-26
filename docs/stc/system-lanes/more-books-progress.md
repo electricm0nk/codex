@@ -76,3 +76,18 @@ guarded word is written here. The receipt of each step is in `more-books-receipt
   README open question 1), 4 still held by a second reason, 6 parked books made again for the defects.
 
 MORE BOOKS LANE: DONE
+
+## Part 2
+
+Start again rule for part 2: go on from the first step below that is not `done`; a book with a `done` line is
+skipped. Operator ruling R1 (2026-12-25) settles open question 1: a name a book ships unflagged is kept; only the
+names its own files flag are hidden. The flagged-name check of part 1 stays a gate for tool files, tests, docs and
+receipts, not for book folders.
+
+- P1 book gate: done. `python3 scripts/book_lane.py gate --id <id>` (`book_lane.own_flag_gate`, `name_hash`): the
+  names the book's own files flag `NAMEISPI:YES` in no record name, key, description, record key or file name
+  (with `s`, `es`, `'s`); a flagged rules word (ruling M3) a hit only in the records its own rows make, counted by
+  hash elsewhere; prints path and name hashes only, exit 1 on a hit. Test first: `OwnFlagGateP1` of
+  `scripts/tests/test_system_lane.py` (3 tests, red before: no `own_flag_gate`, no `gate` command; green after).
+  Over the 3 books of part 1: 35e_shadmar 0 hits, 0 kept; 5e_universal_rules 0 hits, 0 kept; spycraft_book 0 hits,
+  4 kept uses of 1 rules word (hash 12d264de) (`python3 scripts/book_lane.py gate --id <id>`).
