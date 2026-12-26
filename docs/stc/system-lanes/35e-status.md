@@ -2,25 +2,25 @@
 
 Made by `python3 scripts/system_lane_status.py 35e`; never edited by hand. Work list: `python3 scripts/system_lane_status.py 35e --todo`.
 
-Totals: pcc 142; books 132 (open 132); campaigns 6; homebrew 1; other game mode 3; folders on branch 75; done 75; held 61; check green 0; check yellow 75; check red 0; records 25932.
+Totals: pcc 142; books 132 (open 132); campaigns 6; homebrew 1; other game mode 3; folders on branch 76; done 76; held 54; check green 0; check yellow 76; check red 0; records 25957.
 
 | book id | PCGen path | type | game mode | open content | folder on origin/system | records | check | units not written | rows not ingested | pi_review | held |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 35e_50newwaystoblowthingsup | 35e/12_to_midnight/50_new_ways_to_blow_things_up/50newwaystoblowthingsup.pcc | book | 35e | yes | yes | 51 | yellow | 0 | 0 | not needed | - |
 | 35e_curses | 35e/12_to_midnight/curses/curses.pcc | book | 35e | yes | yes | 85 | yellow | 0 | 3 | not needed | - |
-| 35e_dragons | 35e/alderac_entertainment_group/dragons/dragons_35e/dragons_35e.pcc | book | 35e | yes | no | 0 | none | - | - | needed | pi_review needed (marked rules word(s): 3) |
+| 35e_dragons | 35e/alderac_entertainment_group/dragons/dragons_35e/dragons_35e.pcc | book | 35e | yes | no | 0 | none | - | - | not needed | - |
 | 35e_dungeons | 35e/alderac_entertainment_group/dungeons/dungeons_35e/dungeons_35e.pcc | book | 35e | yes | yes | 76 | yellow | 0 | 3 | not needed | - |
 | 35e_empire | 35e/alderac_entertainment_group/empire/empire.pcc | book | 35e | yes | yes | 86 | yellow | 0 | 1 | not needed | - |
-| 35e_evil | 35e/alderac_entertainment_group/evil/evil_35e/evil_35e.pcc | book | 35e | yes | no | 0 | none | - | - | needed | pi_review needed (marked rules word(s): 3) |
+| 35e_evil | 35e/alderac_entertainment_group/evil/evil_35e/evil_35e.pcc | book | 35e | yes | no | 0 | none | - | - | not needed | - |
 | 35e_feats | 35e/alderac_entertainment_group/feats/35e/aeg_feats_35e.pcc | book | 35e | yes | yes | 1003 | yellow | 0 | 0 | not needed | - |
-| 35e_gods | 35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_35e.pcc | book | 35e | yes | no | 0 | none | - | - | needed | pi_review needed (marked rules word(s): 3); needs held book 35e_evil (pi_review needed (marked rules word(s): 3)) |
-| 35e_undead | 35e/alderac_entertainment_group/undead/undead_35e/undead_35e.pcc | book | 35e | yes | no | 0 | none | - | - | needed | pi_review needed (marked rules word(s): 7); needs held book 35e_dragons (pi_review needed (marked rules word(s): 3)); needs held book 35e_evil (pi_review needed (marked rules word(s): 3)) |
+| 35e_gods | 35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_35e.pcc | book | 35e | yes | no | 0 | none | - | - | not needed | - |
+| 35e_undead | 35e/alderac_entertainment_group/undead/undead_35e/undead_35e.pcc | book | 35e | yes | no | 0 | none | - | - | not needed | - |
 | 35e_war | 35e/alderac_entertainment_group/war/war_35e/war_35e.pcc | book | 35e | yes | yes | 168 | yellow | 0 | 2 | not needed | - |
 | 35e_quests | 35e/alea_publishing_group/game_enhancement/quests/quests.pcc | book | 35e | yes | yes | 24 | yellow | 0 | 8 | not needed | - |
 | 35e_honorcorruption | 35e/alea_publishing_group/honor_and_corruption/honorcorruption.pcc | book | 35e | yes | yes | 71 | yellow | 0 | 2 | not needed | - |
-| 35e_questionloyalty | 35e/alea_publishing_group/question_of_loyalty/questionloyalty.pcc | book | 35e | yes | no | 0 | none | - | - | needed | pi_review needed (marked rules word(s): 1) |
+| 35e_questionloyalty | 35e/alea_publishing_group/question_of_loyalty/questionloyalty.pcc | book | 35e | yes | no | 0 | none | - | - | not needed | - |
 | 35e_heroes_dwarves | 35e/badaxe_games/heroes_of_high_favor/dwarves/dwarves_35e/heroes_dwarves_35e.pcc | book | 35e | yes | yes | 166 | yellow | 0 | 7 | not needed | - |
-| 35e_neiyar | 35e/bards_and_sages/neiyar/neiyar.pcc | book | 35e | yes | no | 0 | none | - | - | needed | ISLICENSED:YES in its .pcc; pi_review needed (marked rules word(s): 3); permission file in its folder (neiyar_permission.htm) |
+| 35e_neiyar | 35e/bards_and_sages/neiyar/neiyar.pcc | book | 35e | yes | no | 0 | none | - | - | not needed | ISLICENSED:YES in its .pcc; permission file in its folder (neiyar_permission.htm) |
 | 35e_sherwood | 35e/battlefield_press/sherwood/sherwood.pcc | book | 35e | yes | yes | 246 | yellow | 0 | 159 | not needed | - |
 | 35e_swarmstirges | 35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges.pcc | book | 35e | yes | yes | 40 | yellow | 0 | 21 | not needed | - |
 | 35e_mazeminotaur | 35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur.pcc | book | 35e | yes | yes | 45 | yellow | 0 | 78 | not needed | - |
@@ -43,7 +43,7 @@ Totals: pcc 142; books 132 (open 132); campaigns 6; homebrew 1; other game mode 
 | 35e_diadamon | 35e/fantasy_community_council/diadamon_pantheon/diadamon.pcc | book | 35e | yes | yes | 91 | yellow | 0 | 1 | not needed | - |
 | 35e_agelegend | 35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend.pcc | book | 35e | yes | yes | 554 | yellow | 0 | 45 | not needed | - |
 | 35e_dawnforge | 35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge.pcc | book | 35e | yes | yes | 634 | yellow | 0 | 257 | not needed | - |
-| 35e_midnight35 | 35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight35.pcc | book | 35e | yes | no | 0 | none | - | - | needed | pi_review needed (marked rules word(s): 1) |
+| 35e_midnight35 | 35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight35.pcc | book | 35e | yes | no | 0 | none | - | - | not needed | - |
 | 35e_dcc25 | 35e/goodman_games/dungeon_crawl_classics/025_the_dread_crypt_of_srihoz/dcc25.pcc | book | 35e | yes | yes | 10 | yellow | 0 | 26 | not needed | - |
 | 35e_dcc27 | 35e/goodman_games/dungeon_crawl_classics/027_revenge_of_the_rat_king/dcc27.pcc | book | 35e | yes | yes | 4 | yellow | 0 | 0 | not needed | - |
 | 35e_dcc28 | 35e/goodman_games/dungeon_crawl_classics/028_into_the_wilds/dcc28.pcc | book | 35e | yes | yes | 3 | yellow | 0 | 0 | not needed | - |
@@ -51,7 +51,7 @@ Totals: pcc 142; books 132 (open 132); campaigns 6; homebrew 1; other game mode 
 | 35e_planarmagic | 35e/lions_den_press/secrets_of_the_planes/planar_magic/planarmagic.pcc | book | 35e | yes | yes | 91 | yellow | 0 | 3 | not needed | - |
 | 35e_ironmight | 35e/malhavoc_press/book_of_iron_might/ironmight.pcc | book | 35e | yes | no | 0 | none | - | - | needed | permission or policy sentence in its .pcc (line(s) 25) |
 | 35e_completeeldritch | 35e/malhavoc_press/complete_book_of_eldritch_might/completeeldritch.pcc | book | 35e | yes | no | 0 | none | - | - | needed | ISLICENSED:YES in its .pcc; pi_review needed (LICENSE: line(s) [1] claim names; marked rules word(s): 5); permission or policy sentence in its .pcc (line(s) 29, 30) |
-| 35e_itck | 35e/malhavoc_press/if_thoughts_could_kill/itck_35e/itck_35e.pcc | book | 35e | yes | no | 0 | none | - | - | needed | pi_review needed (marked rules word(s): 1); permission or policy sentence in its .pcc (line(s) 25) |
+| 35e_itck | 35e/malhavoc_press/if_thoughts_could_kill/itck_35e/itck_35e.pcc | book | 35e | yes | no | 0 | none | - | - | needed | permission or policy sentence in its .pcc (line(s) 25) |
 | 35e_quintfighter | 35e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighter_35e.pcc | book | 35e | yes | yes | 146 | yellow | 0 | 36 | not needed | - |
 | 35e_quintranger | 35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger.pcc | book | 35e | yes | yes | 387 | yellow | 0 | 352 | not needed | - |
 | 35e_quintranger2 | 35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2.pcc | book | 35e | yes | yes | 212 | yellow | 0 | 27 | not needed | - |
@@ -75,7 +75,7 @@ Totals: pcc 142; books 132 (open 132); campaigns 6; homebrew 1; other game mode 
 | 35e_tome_of_horrors | 35e/necromancer_games/the_tome_of_horrors_revised/tome_of_horrors.pcc | book | 35e | yes | no | 0 | none | - | - | needed | permission or policy sentence in its .pcc (line(s) 22); hand list 35e-holds.tsv: its .pcc INFOTEXT (line 22) says its Section 15 entry was authorized for PCGen only (permission; kept by ruling R1, a licence reason) |
 | 35e_adventurershandbook | 35e/nitehawk_interactive/adventurers_handbook/adventurershandbook.pcc | book | 35e | yes | yes | 661 | yellow | 0 | 78 | not needed | - |
 | 35e_book_2_outcastia_players_guide | 35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/book_2_outcastia_players_guide.pcc | book | 35e | yes | yes | 1793 | yellow | 0 | 64 | not needed | - |
-| 35e_shadmar | 35e/nitehawk_interactive/shadmar/shadmar.pcc | book | 35e | yes | no | 0 | none | - | - | needed | permission or policy sentence in its .pcc (line(s) 29) |
+| 35e_shadmar | 35e/nitehawk_interactive/shadmar/shadmar.pcc | book | 35e | yes | yes | 25 | yellow | 0 | 0 | not needed | - |
 | 35e_edge_of_anarchy | 35e/paizo/adventure_path/curse_of_the_crimson_throne/chapter_1_edge_of_anarchy/edge_of_anarchy.pcc | book | 35e | yes | no | 0 | none | - | - | needed | permission or policy sentence in its .pcc (line(s) 25); needs held book 35e_curse_of_the_crimson_throne_players_guide (permission or policy sentence in its .pcc (line(s) 24)); needs held book 35e_rise_of_the_runelords_players_guide (permission or policy sentence in its .pcc (line(s) 27)); needs held book 35e_pathfinder_campaign_setting (permission or policy sentence in its .pcc (line(s) 20)) |
 | 35e_seven_days_to_the_grave | 35e/paizo/adventure_path/curse_of_the_crimson_throne/chapter_2_seven_days_to_the_grave/seven_days_to_the_grave.pcc | book | 35e | yes | no | 0 | none | - | - | needed | permission or policy sentence in its .pcc (line(s) 23); needs held book 35e_curse_of_the_crimson_throne_players_guide (permission or policy sentence in its .pcc (line(s) 24)); needs held book 35e_rise_of_the_runelords_players_guide (permission or policy sentence in its .pcc (line(s) 27)); needs held book 35e_pathfinder_campaign_setting (permission or policy sentence in its .pcc (line(s) 20)) |
 | 35e_escape_from_old_korvosa | 35e/paizo/adventure_path/curse_of_the_crimson_throne/chapter_3_escape_from_old_korvosa/escape_from_old_korvosa.pcc | book | 35e | yes | no | 0 | none | - | - | needed | permission or policy sentence in its .pcc (line(s) 26); needs held book 35e_curse_of_the_crimson_throne_players_guide (permission or policy sentence in its .pcc (line(s) 24)); needs held book 35e_rise_of_the_runelords_players_guide (permission or policy sentence in its .pcc (line(s) 27)); needs held book 35e_pathfinder_campaign_setting (permission or policy sentence in its .pcc (line(s) 20)) |
@@ -105,7 +105,7 @@ Totals: pcc 142; books 132 (open 132); campaigns 6; homebrew 1; other game mode 
 | 35e_pfm_d1_5_revenge_of_the_kobold_king | 35e/paizo/game_mastery_modules/revenge_of_the_kobold_king/pfm_d1-5_revenge_of_the_kobold_king.pcc | book | 35e | yes | no | 0 | none | - | - | needed | permission or policy sentence in its .pcc (line(s) 23, 25) |
 | 35e_[redacted PI e9103e28]_echoes_of_glory | 35e/paizo/player_companion/[redacted PI e9103e28]_echoes_of_glory/_[redacted PI e9103e28]_echoes_of_glory.pcc | book | 35e | yes | no | 0 | none | - | - | needed | permission or policy sentence in its .pcc (line(s) 29) |
 | 35e_pathfinder_character_traits | 35e/paizo/web_enhancements/pathfinder_character_traits_web_enhancement/pathfinder_character_traits.pcc | book | 35e | yes | no | 0 | none | - | - | needed | permission or policy sentence in its .pcc (line(s) 23) |
-| 35e_forgedmagic | 35e/paradigm_concepts/arcanis/forged_in_magic/forgedmagic.pcc | book | 35e | yes | no | 0 | none | - | - | needed | pi_review needed (marked rules word(s): 26); needs held book 35e_playersguidetoarcanis (ISLICENSED:YES in its .pcc; pi_review needed (LICENSE: line(s) [1] claim names; marked rules word(s): 26)) |
+| 35e_forgedmagic | 35e/paradigm_concepts/arcanis/forged_in_magic/forgedmagic.pcc | book | 35e | yes | no | 0 | none | - | - | needed | needs held book 35e_playersguidetoarcanis (ISLICENSED:YES in its .pcc; pi_review needed (LICENSE: line(s) [1] claim names; marked rules word(s): 26)) |
 | 35e_moa | 35e/paradigm_concepts/arcanis/magic_of_arcanis/moa.pcc | book | 35e | yes | no | 0 | none | - | - | needed | ISLICENSED:YES in its .pcc; pi_review needed (LICENSE: line(s) [1] claim names; marked rules word(s): 26); needs held book 35e_playersguidetoarcanis (ISLICENSED:YES in its .pcc; pi_review needed (LICENSE: line(s) [1] claim names; marked rules word(s): 26)) |
 | 35e_playersguidetoarcanis | 35e/paradigm_concepts/arcanis/players_guide_to_arcanis/playersguidetoarcanis.pcc | book | 35e | yes | no | 0 | none | - | - | needed | ISLICENSED:YES in its .pcc; pi_review needed (LICENSE: line(s) [1] claim names; marked rules word(s): 26) |
 | 35e_murchadslegacy_campaign | 35e/parents_basement_games/murchads_legacy/campaign/murchadslegacy_campaign.pcc | book | 35e | yes | yes | 14 | yellow | 0 | 0 | not needed | - |

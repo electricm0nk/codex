@@ -2,16 +2,16 @@
 
 Made by `python3 scripts/system_lane_status.py 3e`; never edited by hand. Work list: `python3 scripts/system_lane_status.py 3e --todo`.
 
-Totals: pcc 86; books 77 (open 77); campaigns 7; homebrew 0; other game mode 2; folders on branch 64; done 64; held 16; check green 1; check yellow 63; check red 0; records 18381.
+Totals: pcc 86; books 77 (open 77); campaigns 7; homebrew 0; other game mode 2; folders on branch 64; done 64; held 12; check green 1; check yellow 63; check red 0; records 18381.
 
 | book id | PCGen path | type | game mode | open content | folder on origin/system | records | check | units not written | rows not ingested | pi_review | held |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 3e_dragons | 3e/alderac_entertainment_group/dragons/dragons.pcc | book | 3e | yes | no | 0 | none | - | - | needed | pi_review needed (marked rules word(s): 3) |
+| 3e_dragons | 3e/alderac_entertainment_group/dragons/dragons.pcc | book | 3e | yes | no | 0 | none | - | - | not needed | - |
 | 3e_dungeons | 3e/alderac_entertainment_group/dungeons/dungeons.pcc | book | 3e | yes | yes | 76 | yellow | 0 | 3 | not needed | - |
-| 3e_evil | 3e/alderac_entertainment_group/evil/evil.pcc | book | 3e | yes | no | 0 | none | - | - | needed | pi_review needed (marked rules word(s): 3) |
+| 3e_evil | 3e/alderac_entertainment_group/evil/evil.pcc | book | 3e | yes | no | 0 | none | - | - | not needed | - |
 | 3e_feats | 3e/alderac_entertainment_group/feats/aeg_feats.pcc | book | 3e | yes | yes | 998 | yellow | 0 | 0 | not needed | - |
-| 3e_gods | 3e/alderac_entertainment_group/gods/aeg_gods.pcc | book | 3e | yes | no | 0 | none | - | - | needed | pi_review needed (marked rules word(s): 3); needs held book 3e_evil (pi_review needed (marked rules word(s): 3)) |
-| 3e_undead | 3e/alderac_entertainment_group/undead/undead.pcc | book | 3e | yes | no | 0 | none | - | - | needed | pi_review needed (marked rules word(s): 7); needs held book 3e_dragons (pi_review needed (marked rules word(s): 3)); needs held book 3e_evil (pi_review needed (marked rules word(s): 3)) |
+| 3e_gods | 3e/alderac_entertainment_group/gods/aeg_gods.pcc | book | 3e | yes | no | 0 | none | - | - | not needed | - |
+| 3e_undead | 3e/alderac_entertainment_group/undead/undead.pcc | book | 3e | yes | no | 0 | none | - | - | not needed | - |
 | 3e_war | 3e/alderac_entertainment_group/war/war.pcc | book | 3e | yes | yes | 169 | yellow | 0 | 2 | not needed | - |
 | 3e_backdrops | 3e/atlas_games/penumbra/backdrops/backdrops.pcc | book | 3e | yes | yes | 6 | yellow | 0 | 7 | not needed | - |
 | 3e_beyondtheveil | 3e/atlas_games/penumbra/beyond_the_veil/beyondtheveil.pcc | book | 3e | yes | yes | 19 | yellow | 0 | 0 | not needed | - |
@@ -23,7 +23,7 @@ Totals: pcc 86; books 77 (open 77); campaigns 7; homebrew 0; other game mode 2; 
 | 3e_jadesteel | 3e/avalanche_press/jade_and_steel/jadesteel.pcc | book | 3e | yes | yes | 23 | green | 0 | 0 | not needed | - |
 | 3e_vlad | 3e/avalanche_press/vlad_the_impaler/vlad.pcc | book | 3e | yes | yes | 26 | yellow | 0 | 27 | not needed | - |
 | 3e_heroes_dwarves | 3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves.pcc | book | 3e | yes | yes | 166 | yellow | 0 | 7 | not needed | - |
-| 3e_oathbound | 3e/bastion_press/oathbound/oathbound.pcc | book | 3e | yes | no | 0 | none | - | - | needed | ISLICENSED:YES in its .pcc; pi_review needed (marked rules word(s): 3); permission or policy sentence in its .pcc (line(s) 25); permission file in its folder (oathboundpermission.htm) |
+| 3e_oathbound | 3e/bastion_press/oathbound/oathbound.pcc | book | 3e | yes | no | 0 | none | - | - | needed | ISLICENSED:YES in its .pcc; permission or policy sentence in its .pcc (line(s) 25); permission file in its folder (oathboundpermission.htm) |
 | 3e_cityscape | 3e/battlefield_press/cityscape/cityscape/cityscape.pcc | book | 3e | yes | no | 0 | none | - | - | needed | ISLICENSED:YES in its .pcc; pi_review needed (LICENSE: line(s) [1] claim names) |
 | 3e_alchemyherbalist | 3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalist.pcc | book | 3e | yes | yes | 289 | yellow | 0 | 0 | not needed | - |
 | 3e_arms | 3e/dragonwing_games/bastion_press/arms_and_armor/arms.pcc | book | 3e | yes | yes | 682 | yellow | 0 | 181 | not needed | - |
@@ -49,7 +49,7 @@ Totals: pcc 86; books 77 (open 77); campaigns 7; homebrew 0; other game mode 2; 
 | 3e_midnight | 3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight.pcc | book | 3e | yes | yes | 660 | yellow | 0 | 80 | not needed | - |
 | 3e_eldritch | 3e/malhavoc_press/book_of_eldritch_might/eldritch.pcc | book | 3e | yes | no | 0 | none | - | - | needed | ISLICENSED:YES in its .pcc; pi_review needed (LICENSE: line(s) [1] claim names); permission or policy sentence in its .pcc (line(s) 23, 25) |
 | 3e_eldritch2 | 3e/malhavoc_press/book_of_eldritch_might_2/eldritch2.pcc | book | 3e | yes | no | 0 | none | - | - | needed | ISLICENSED:YES in its .pcc; pi_review needed (LICENSE: line(s) [1] claim names); permission or policy sentence in its .pcc (line(s) 24, 26); needs held book 3e_eldritch (ISLICENSED:YES in its .pcc; pi_review needed (LICENSE: line(s) [1] claim names); permission or policy sentence in its .p) |
-| 3e_hallowedmight | 3e/malhavoc_press/book_of_hallowed_might/hallowedmight.pcc | book | 3e | yes | no | 0 | none | - | - | needed | pi_review needed (marked rules word(s): 3); permission or policy sentence in its .pcc (line(s) 21) |
+| 3e_hallowedmight | 3e/malhavoc_press/book_of_hallowed_might/hallowedmight.pcc | book | 3e | yes | no | 0 | none | - | - | needed | permission or policy sentence in its .pcc (line(s) 21) |
 | 3e_demonfane | 3e/malhavoc_press/demongods_fane/demonfane.pcc | book | 3e | yes | no | 0 | none | - | - | needed | ISLICENSED:YES in its .pcc; permission or policy sentence in its .pcc (line(s) 19); permission file in its folder (demonfanepermission.htm) |
 | 3e_itck | 3e/malhavoc_press/if_thoughts_could_kill/itck.pcc | book | 3e | yes | no | 0 | none | - | - | needed | permission or policy sentence in its .pcc (line(s) 25) |
 | 3e_montecookweb | 3e/malhavoc_press/malhavoc_web/montecookweb.pcc | book | 3e | yes | no | 0 | none | - | - | not needed | permission file in its folder (Permission.txt) |
@@ -81,7 +81,7 @@ Totals: pcc 86; books 77 (open 77); campaigns 7; homebrew 0; other game mode 2; 
 | 3e_worldrules | 3e/rpg_objects/darwins_world/world_rules/worldrules.pcc | book | 3e | yes | yes | 1028 | yellow | 0 | 132 | not needed | - |
 | 3e_sovereignstonecampaignoptional | 3e/sovereign_press/sovereign_stone/altpcc/sovereignstonecampaignoptional.pcc | campaign | SovereignStoneD20 | yes | no | 0 | none | - | - | not needed | game mode SovereignStoneD20 is not 3e |
 | 3e_stone | 3e/sovereign_press/sovereign_stone/sovereign.pcc | book | 3e | yes | yes | 260 | yellow | 0 | 12 | not needed | - |
-| 3e_relicsrituals | 3e/sword_and_sorcery_studios/scarred_lands/relics_and_rituals/relicsrituals.pcc | book | 3e | yes | no | 0 | none | - | - | needed | ISLICENSED:YES in its .pcc; pi_review needed (marked rules word(s): 37); permission or policy sentence in its .pcc (line(s) 25); permission file in its folder (relicsritualspermission.HTM) |
+| 3e_relicsrituals | 3e/sword_and_sorcery_studios/scarred_lands/relics_and_rituals/relicsrituals.pcc | book | 3e | yes | no | 0 | none | - | - | needed | ISLICENSED:YES in its .pcc; permission or policy sentence in its .pcc (line(s) 25); permission file in its folder (relicsritualspermission.HTM) |
 | 3e_monster_manual_2 | 3e/wizards_of_the_coast/monster_manual_2/monster_manual_2.pcc | book | 3e | yes | yes | 11 | yellow | 0 | 15 | not needed | - |
 | 3e_srdadvanced | 3e/wizards_of_the_coast/srd/advanced/srdadvanced.pcc | book | 3e | yes | yes | 994 | yellow | 0 | 5 | not needed | - |
 | 3e_srdbasic | 3e/wizards_of_the_coast/srd/basics/srdbasic.pcc | book | 3e | yes | yes | 2516 | yellow | 0 | 833 | not needed | - |
