@@ -99,3 +99,18 @@ receipts, not for book folders.
 - book spycraft_book (P3): done. `python3 scripts/book_lane.py run --again --id spycraft_book --pcgen-path <its
   book.json pcgen_path>`; files whose only change was the `ingested_at` stamp put back to HEAD (1296); committed:
   `book.json` only. Check yellow, gate 0 hits.
+- P4 tool: done (before P2). (a) `system_lane.decode`, `is_mac_roman`: a non UTF-8 file whose only high bytes are
+  the Mac Roman dashes and quotes (0xD0-0xD5) and no byte of 0x80-0x9F is read as Mac Roman; 35e_shadmar's
+  `OGL.txt` holds bytes d2 d3 d5 only (`python3 -c 'import sys;b=open(sys.argv[1],"rb").read();print(sorted({hex(c) for c in b if c>127}))' "$PCGEN_CORPUS_ROOT/<its folder>/OGL.txt"`).
+  (b) `book_lane.designation_lines`, `book_notice`: a `.pcc` INFOTEXT:/LICENSE: line with a Designation of Product
+  Identity is carried in LICENSE.json `notice` (the field H3 uses for a book's permission lines), from the
+  designation to the end of the line, the book's own flagged names hidden; in the run and in `license`. Test first:
+  `ShadmarFixesP4` (3 tests, red before, green after). Parked books with such a `.pcc` line: 1, 35e_shadmar (scratch
+  grep of the 11 systems' `.pcc` files for the designation phrase, by book id against `data/pcgen-systems`).
+  The brief's check `git grep -l $'\xef\xbf\xbd' HEAD -- data/pcgen-systems '*LICENSE.json' | wc -l` gives 0: the
+  wrong character is not U+FFFD but a Mac Roman apostrophe read as Windows-1252 (U+00D5). The check for that:
+  `git grep -l -E 'Õ|Ò|Ó' <P3 head> -- 'data/pcgen-systems/*LICENSE.json' | wc -l` gave 2: 35e_shadmar and
+  darwins_world_2_dw2_terrors (its `OGL.txt` byte d5 only); after: 0.
+- books 35e_shadmar, darwins_world_2_dw2_terrors (P4): done. `python3 scripts/book_lane.py license --id <id>`; only
+  LICENSE.json changed (35e_shadmar: the apostrophe and the `notice`, 2 names hidden by the marker, 0 flagged names
+  left in it; the other: the apostrophe). Name guard over the diff: 0 hits.
