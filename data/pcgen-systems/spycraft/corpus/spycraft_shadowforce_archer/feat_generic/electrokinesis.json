@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Electrokinesis",
+    "name": "Electrokinesis",
+    "description": "You can read and manipulate certain electronic pulses, allowing you to mentally interface with computers and generate small electromagnetic pulses with your touch",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "MentalPsion"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Mentalist=1"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,[redacted PI]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PSIONLEVEL,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can read and manipulate certain electronic pulses, allowing you to mentally interface with computers and generate small electromagnetic pulses with your touch"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.181"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "The Mentalist must be touching the computer to apply this bonus to the computer skill"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Computers|(PSIONLEVEL/5)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+    "sha256": "e1ece9d00fd2e7cbf2c280265c5a42d5c4ed52bd1fe4460e04e8685075a1914e",
+    "line": 26,
+    "record_key": "Electrokinesis"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

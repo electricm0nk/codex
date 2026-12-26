@@ -1,0 +1,75 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_spycraft_shadowforce_archer_shadowforce_archer_gadgets_psionic_lst_92)",
+    "name": "Codex-Named Unit (equipment_spycraft_shadowforce_archer_shadowforce_archer_gadgets_psionic_lst_92)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vehicle.Truck.Container.BattleBus"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "*UNLIM"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.212"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLESPEED|400"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEDEFENSE|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEHANDLING|-7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEWOUNDPOINTS|200"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEHARDNESS|11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_gadgets_psionic.lst",
+    "sha256": "573fe0178c0ff42a05ed0574ef332f7c56443329ebffcba21d6f849c4854315a",
+    "line": 92,
+    "record_key": "Codex-Named Unit (equipment_spycraft_shadowforce_archer_shadowforce_archer_gadgets_psionic_lst_92)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "spycraft_shadowforce_archer:shadowforce_archer_gadgets_psionic.lst:92"
+  }
+}

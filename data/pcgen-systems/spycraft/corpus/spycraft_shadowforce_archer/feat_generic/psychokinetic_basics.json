@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Psychokinetic Basics",
+    "name": "Psychokinetic Basics",
+    "description": "You can manifest the power of your mind as various forms of energy. You are able to direct this energy and shape it into devastating attacks to use against your enemies",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "MentalPsion"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Mentalist=1"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PSIONLEVEL,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can manifest the power of your mind as various forms of energy. You are able to direct this energy and shape it into devastating attacks to use against your enemies"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Cryokinesis|Photokinesis|Pyrokinesis"
+      },
+      {
+        "key": "CSKILL",
+        "value": "TYPE=Psychokinetic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.182"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+    "sha256": "e1ece9d00fd2e7cbf2c280265c5a42d5c4ed52bd1fe4460e04e8685075a1914e",
+    "line": 31,
+    "record_key": "Psychokinetic Basics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

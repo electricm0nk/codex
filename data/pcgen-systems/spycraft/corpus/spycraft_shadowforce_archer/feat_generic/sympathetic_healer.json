@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Sympathetic Healer",
+    "name": "Sympathetic Healer",
+    "description": "You can heal others by absorbing their wounds into your own body",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "PhysicalPsion"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Physical Adept=1"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,[redacted PI]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PSIONLEVEL,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can heal others by absorbing their wounds into your own body"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.192"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+    "sha256": "e1ece9d00fd2e7cbf2c280265c5a42d5c4ed52bd1fe4460e04e8685075a1914e",
+    "line": 54,
+    "record_key": "Sympathetic Healer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

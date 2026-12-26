@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Special Tactics ~ Counter Terrorist",
+    "name": "Special Tactics",
+    "description": "(locate)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Tactics ~ Counter Terrorist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": " (locate)|PREVARLT:CounterTerroristLvl,5"
+      },
+      {
+        "key": "DESC",
+        "value": " (subdue)|PREVARGTEQ:CounterTerroristLvl,5|PREVARLT:CounterTerroristLvl,9"
+      },
+      {
+        "key": "DESC",
+        "value": " (improved locate)|PREVARGTEQ:CounterTerroristLvl,9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_abilities_class.lst",
+    "sha256": "97cd63b3471684c2b6c738ef8f147bbe0ad3c6cf0aabb73cef8b4a6fbeefe76f",
+    "line": 21,
+    "record_key": "Special Tactics ~ Counter Terrorist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Recuperation Junction",
+    "name": "Recuperation Junction",
+    "description": "You have learned to link your metabolic and sensory powers together, giving you a heightened sense of your own well-being and a remarkable healing factor",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "PhysicalPsion"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Metabolic Mastery,Sensory Mastery"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Physical Adept=1"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PSIONLEVEL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "You have learned to link your metabolic and sensory powers together, giving you a heightened sense of your own well-being and a remarkable healing factor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Sensory,TYPE.Metabolic|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.191"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+    "sha256": "e1ece9d00fd2e7cbf2c280265c5a42d5c4ed52bd1fe4460e04e8685075a1914e",
+    "line": 50,
+    "record_key": "Recuperation Junction"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

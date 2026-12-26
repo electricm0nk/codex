@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_spycraft_shadowforce_archer_shadowforce_archer_gear_mystic_lst_38)",
+    "name": "Codex-Named Unit (equipment_spycraft_shadowforce_archer_shadowforce_archer_gear_mystic_lst_38)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mystic.Rite"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.225"
+      },
+      {
+        "key": "SPROP",
+        "value": "Learning DC 24, Thirst DC -, Min. Skill Knowledge (Occult) 9, Bonded Followers 40, Complex Skill Check 40--5 minutes"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_gear_mystic.lst",
+    "sha256": "30f80fd835b8a2a1f96edb76301934df00d63e12b83f2d4e10063ab4bf0a2799",
+    "line": 38,
+    "record_key": "Codex-Named Unit (equipment_spycraft_shadowforce_archer_shadowforce_archer_gear_mystic_lst_38)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "spycraft_shadowforce_archer:shadowforce_archer_gear_mystic.lst:38"
+  }
+}

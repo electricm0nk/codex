@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Evolved Mind - Mentalist Level 12",
+    "name": "Evolved Mind - Mentalist Level 12",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.EvolvedMindPoints"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "EvolvedMindMentalistLevel,12"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Mentalist;LEVEL=12|12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_abilities_class.lst",
+    "sha256": "97cd63b3471684c2b6c738ef8f147bbe0ad3c6cf0aabb73cef8b4a6fbeefe76f",
+    "line": 112,
+    "record_key": "Evolved Mind - Mentalist Level 12"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

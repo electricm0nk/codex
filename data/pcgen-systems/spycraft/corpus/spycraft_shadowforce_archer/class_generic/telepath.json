@@ -1,0 +1,310 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Telepath",
+    "name": "Telepath",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.196"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|CL/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|(floor((CL*3)/5))-(floor(CL/5))|TYPE=ClassDefense.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|CL-(CL>=4)-(CL>=8)-(CL>=13)-(CL>=18)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+4)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|((classlevel(\"APPLIEDAS=NONEPIC\")+2)/2)-(classlevel(\"APPLIEDAS=NONEPIC\")==4)-(classlevel(\"APPLIEDAS=NONEPIC\")==6)-(classlevel(\"APPLIEDAS=NONEPIC\")>=8)-(classlevel(\"APPLIEDAS=NONEPIC\")>=14)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BUDGETPOINTS|CL*3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GADGETPOINTS|(CL*3)/4"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Tel"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 157,
+        "head": "CLASS:Telepath",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|TYPE=Craft|Diplomacy|Driver|Electronics|Gather Information|Handle Animal|TYPE=Hobby|Intimidate|TYPE=Knowledge|LANGUAGES|TYPE=Profession|Sense Motive|TYPE=Sport"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Telepath Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PSIONLEVEL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)|Weapon Group Proficiency (Handgun)|Weapon Group Proficiency (Melee)"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Psion Class Core Ability"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ForceOfWill|1+(CL>=11)+(CL>=19)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Force of Will ~ Telepath"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Telepath Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Telepath Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Telepath Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 163,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PsychicEscape|(CL-3)/3"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Psychic Escape ~ Telepath"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Telepath Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 165,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Telepath Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 166,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Telepath Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 167,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BlindSpot|CL/10"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blind Spot ~ Telepath"
+          }
+        ]
+      },
+      {
+        "line": 168,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Telepath Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 169,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Telepath Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 170,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Telepath Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 171,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mind Wipe ~ Telepath"
+          }
+        ]
+      },
+      {
+        "line": 172,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Telepath Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 173,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Telepath Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Telepath Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Telepath Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Telepath Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_classes.lst",
+    "sha256": "1a0ba0ecc04a05770378afa1f6b159a972d7695270d5a03fc6a33aa898240963",
+    "line": 155,
+    "record_key": "Telepath"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

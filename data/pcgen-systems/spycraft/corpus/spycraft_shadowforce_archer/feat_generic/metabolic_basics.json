@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Metabolic Basics",
+    "name": "Metabolic Basics",
+    "description": "You can make internal changes to your body and the bodies of those you touch to perform such feats as holding your breath for extended periods or healing wounds that an ally has suffered",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "PhysicalPsion"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Physical Adept=1"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PSIONLEVEL,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can make internal changes to your body and the bodies of those you touch to perform such feats as holding your breath for extended periods or healing wounds that an ally has suffered"
+      },
+      {
+        "key": "CSKILL",
+        "value": "TYPE=Metabolic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.191"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+    "sha256": "e1ece9d00fd2e7cbf2c280265c5a42d5c4ed52bd1fe4460e04e8685075a1914e",
+    "line": 45,
+    "record_key": "Metabolic Basics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

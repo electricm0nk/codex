@@ -1,0 +1,228 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Cat Burglar",
+    "name": "Cat Burglar",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.163"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CatBurglarLvl|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|CL-(CL>=4)-(CL>=8)-(CL>=13)-(CL>=18)|TYPE=ClassDefense.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|(CL/2)+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CatBurglarLvl|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BUDGETPOINTS|CL*3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GADGETPOINTS|(CL-1)-((CL-1)/4)"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Cat"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 13,
+        "head": "CLASS:Cat Burglar",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Acrobatic,Master Fence"
+          },
+          {
+            "key": "PRELEVEL",
+            "value": "MIN=5"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Climb=8,Open Lock=8"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "CLASS:Cat Burglar",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Boating|Climb|Concentration|TYPE=Craft|Driver|Electronics|Escape Artist|Hide|TYPE=Hobby|Jump|TYPE=Knowledge|Listen|Move Silently|Open Lock|Pilot|TYPE=Profession|Search|Sleight of Hand|Spot|[redacted PI]|Tumble|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|NumberPrestigeClasses|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "NumberPrestigeClasses|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Case ~ Cat Burglar"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Weapon Group Proficiency (Hurled)|Weapon Group Proficiency (Melee)"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Prestige Class Core Ability"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HonorAmongThieves|((CL-1)/6)+1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Honor Among Thieves ~ Cat Burglar"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Cat Burglar Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Go to ground ~ Cat Burglar|Improvised Tools ~ Cat Burglar"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Cat Burglar Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Do I want to know? ~ Cat Burglar"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Cat Burglar Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sucker Punch ~ Cat Burglar"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Cat Burglar Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_classes.lst",
+    "sha256": "1a0ba0ecc04a05770378afa1f6b159a972d7695270d5a03fc6a33aa898240963",
+    "line": 11,
+    "record_key": "Cat Burglar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}
