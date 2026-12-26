@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Seals of the Blessed Martyr",
+    "name": "Seals of the Blessed Martyr",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.HolySymbol"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MITHRAL_ITEM"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=ATWILL|CASTERLEVEL=3|Sanctuary,11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_equip_magic.lst",
+    "sha256": "87e7fa521e0500eb75ca76f2cfab3aa8f5f4fc6fa5c794816f8cbbcf693b7689",
+    "line": 84,
+    "record_key": "Seals of the Blessed Martyr"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

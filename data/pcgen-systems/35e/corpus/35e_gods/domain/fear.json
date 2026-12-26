@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Fear",
+    "name": "Fear",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      },
+      {
+        "key": "DESC",
+        "value": "Intimidate is a class skill. You may make Intimidate checks and cast Fear domain spells against anything with an Intelligence score, overriding any normal immunities (unintelligent creatures without an immunity to fear are still affected). This is considered a supernatural ability."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Fear=1|Cause Fear|Fear=2|Scare|Fear=3|Fear|Fear=4|Confusion|Fear=5|Nightmare|Fear=6|Repulsion|Fear=7|Symbol|Fear=8|Insanity|Fear=9|Antipathy"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_domains_35e.lst",
+        "line": 12,
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "DOMAIN|Fear=7|Symbol of Fear"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      },
+      {
+        "key": "DESC",
+        "value": "Intimidate is a class skill. You may make Intimidate checks and cast Fear domain spells against anything with an Intelligence score, overriding any normal immunities (unintelligent creatures without an immunity to fear are still affected). This is considered a supernatural ability."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Fear=1|Cause Fear|Fear=2|Scare|Fear=3|Fear|Fear=4|Confusion|Fear=5|Nightmare|Fear=6|Repulsion|Fear=7|Symbol|Fear=8|Insanity|Fear=9|Antipathy"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Fear=7|Symbol of Fear"
+      }
+    ],
+    "description": "Intimidate is a class skill. You may make Intimidate checks and cast Fear domain spells against anything with an Intelligence score, overriding any normal immunities (unintelligent creatures without an immunity to fear are still affected). This is considered a supernatural ability."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "8405028dd58a7d5ca36dbd516931ae466c5321dbd8ff34d117cffe594d132e89",
+    "line": 21,
+    "record_key": "Fear"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

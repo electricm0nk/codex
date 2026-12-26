@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Gluttony",
+    "name": "Gluttony",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.137"
+      },
+      {
+        "key": "DESC",
+        "value": "Immunity to all ingested poisons and any diseases or effects from eating rotten or spoiled food."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Gluttony=1|Goodberry|Gluttony=2|Create Food and Water|Gluttony=3|Neutralize Poison|Gluttony=4|Stinking Cloud|Gluttony=5|Contagion|Gluttony=6|Heroes' Feast|Gluttony=7|Stone to Flesh|Gluttony=8|Flesh to Stone|Gluttony=9|Magnificent Mansion"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_domains_35e.lst",
+        "line": 14,
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "DOMAIN|Gluttony=9|Mage's Magnificent Mansion"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.137"
+      },
+      {
+        "key": "DESC",
+        "value": "Immunity to all ingested poisons and any diseases or effects from eating rotten or spoiled food."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Gluttony=1|Goodberry|Gluttony=2|Create Food and Water|Gluttony=3|Neutralize Poison|Gluttony=4|Stinking Cloud|Gluttony=5|Contagion|Gluttony=6|Heroes' Feast|Gluttony=7|Stone to Flesh|Gluttony=8|Flesh to Stone|Gluttony=9|Magnificent Mansion"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Gluttony=9|Mage's Magnificent Mansion"
+      }
+    ],
+    "description": "Immunity to all ingested poisons and any diseases or effects from eating rotten or spoiled food."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "8405028dd58a7d5ca36dbd516931ae466c5321dbd8ff34d117cffe594d132e89",
+    "line": 24,
+    "record_key": "Gluttony"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

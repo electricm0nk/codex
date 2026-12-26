@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Voice of [redacted PI]",
+    "name": "Voice of [redacted PI]",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_abilities_35e.lst",
+        "line": 9,
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=VoiceofThunderTimes|CASTERLEVEL=classlevel(\"Black Nail\")|Command (Greater),15+CHA"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=VoiceofThunderTimes|CASTERLEVEL=classlevel(\"Black Nail\")|Command (Greater),15+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_abilities.lst",
+    "sha256": "e927c5ac70b5cef09e8bd00279e47c039c676b80128cba63bfbd5a53a52d795e",
+    "line": 10,
+    "record_key": "Voice of [redacted PI]"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "key,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

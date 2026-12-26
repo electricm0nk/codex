@@ -1,0 +1,324 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Dryad Ranger",
+    "name": "Dryad Ranger",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.129"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex,Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|DrRng"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_classes_prestige_35e.lst",
+        "line": 65,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Concentration|TYPE=Craft|Handle Animal|Heal|Hide|Jump|Knowledge (Nature)|Listen|Move Silently|Ride|Search|Sense Motive|Spot|Survival"
+          }
+        ],
+        "class_lines": [
+          {
+            "line": 66,
+            "head": "4",
+            "raw_tokens": [
+              {
+                "key": "BONUS",
+                "value": "VAR|UncannyDodgeFlankingLevel|CL|TYPE=EachClass.STACK"
+              },
+              {
+                "key": "ABILITY",
+                "value": "Special Ability|AUTOMATIC|Uncanny Dodge ~ Base"
+              }
+            ]
+          },
+          {
+            "line": 67,
+            "head": "7",
+            "raw_tokens": [
+              {
+                "key": "BONUS",
+                "value": "VAR|UncannyDodgeLevel|1"
+              }
+            ]
+          },
+          {
+            "line": 68,
+            "head": "8",
+            "raw_tokens": [
+              {
+                "key": "ABILITY",
+                "value": "FEAT|VIRTUAL|Improved Two-Weapon Fighting"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.129"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex,Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|DrRng"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Climb|Concentration|TYPE=Craft|Handle Animal|Heal|Hide|Jump|Knowledge (Nature)|Listen|Move Silently|Ride|Search|Sense Motive|Spot|Survival"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 460,
+        "head": "CLASS:Dryad Ranger",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Dryad"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must be bound to a Treant."
+          }
+        ]
+      },
+      {
+        "line": 462,
+        "head": "CLASS:Dryad Ranger",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Diplomacy|Climb|Concentration|TYPE=Craft|Handle Animal|Heal|Hide|Intuit Direction|Jump|Knowledge (Nature)|Listen|Move Silently|Ride|Search|Sense Motive|Spot|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 464,
+        "head": "CLASS:Dryad Ranger",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          }
+        ]
+      },
+      {
+        "line": 466,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          }
+        ]
+      },
+      {
+        "line": 467,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 469,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|TOHIT-SECONDARY|4|!PREARMORTYPE:1,TYPE.Medium,TYPE.Heavy"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|TOHIT-PRIMARY,TOHIT-SECONDARY|2|TYPE=NotRanged|!PREARMORTYPE:1,TYPE.Medium,TYPE.Heavy"
+          }
+        ]
+      },
+      {
+        "line": 470,
+        "head": "1",
+        "raw_tokens": []
+      },
+      {
+        "line": 472,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Track"
+          }
+        ]
+      },
+      {
+        "line": 473,
+        "head": "2",
+        "raw_tokens": []
+      },
+      {
+        "line": 474,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Evasion"
+          }
+        ]
+      },
+      {
+        "line": 475,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Uncanny Dodge"
+          }
+        ]
+      },
+      {
+        "line": 476,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Woodlands Stride"
+          }
+        ]
+      },
+      {
+        "line": 477,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "AEG Trackless Step"
+          }
+        ]
+      },
+      {
+        "line": 478,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodge|1"
+          }
+        ]
+      },
+      {
+        "line": 479,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Improved Two-Weapon Fighting"
+          }
+        ]
+      },
+      {
+        "line": 480,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Improved Evasion"
+          }
+        ]
+      },
+      {
+        "line": 481,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Freedom"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_classes_prestige.lst",
+    "sha256": "e02b9231594a0e07cde4e510fbda1370e9a4b3b1ab09136810022f8484e5e5d0",
+    "line": 458,
+    "record_key": "Dryad Ranger"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

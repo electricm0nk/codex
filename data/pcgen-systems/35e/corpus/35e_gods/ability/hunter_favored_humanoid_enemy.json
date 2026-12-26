@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "HHFavored Enemy",
+    "name": "Hunter Favored Humanoid Enemy",
+    "description": "Favored Humanoid Enemy (%1)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "HHFavored Enemy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Favored Humanoid Enemy (%1)|%CHOICE"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "RACE|RACETYPE=Humanoid"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_abilities.lst",
+    "sha256": "e927c5ac70b5cef09e8bd00279e47c039c676b80128cba63bfbd5a53a52d795e",
+    "line": 13,
+    "record_key": "HHFavored Enemy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

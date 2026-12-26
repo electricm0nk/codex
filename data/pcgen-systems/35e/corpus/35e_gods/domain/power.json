@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Power",
+    "name": "Power",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 damage to melee strikes."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Power=1|Cause Fear|Power=2|Shatter|Power=3|Prayer|Power=4|Divine Power|Power=5|Circle of Doom|Power=6|Harm|Power=7|Power Word (Stun)|Power=8|Earthquake|Power=9|Implosion"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_domains_35e.lst",
+        "line": 19,
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "DOMAIN|Power=5|Inflict Light Wounds (Mass)|Power=7|Power Word Stun"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 damage to melee strikes."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Power=1|Cause Fear|Power=2|Shatter|Power=3|Prayer|Power=4|Divine Power|Power=5|Circle of Doom|Power=6|Harm|Power=7|Power Word (Stun)|Power=8|Earthquake|Power=9|Implosion"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Power=5|Inflict Light Wounds (Mass)|Power=7|Power Word Stun"
+      }
+    ],
+    "description": "+1 damage to melee strikes."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "8405028dd58a7d5ca36dbd516931ae466c5321dbd8ff34d117cffe594d132e89",
+    "line": 35,
+    "record_key": "Power"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

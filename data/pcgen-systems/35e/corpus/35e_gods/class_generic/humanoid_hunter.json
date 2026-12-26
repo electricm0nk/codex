@@ -1,0 +1,266 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Humanoid Hunter",
+    "name": "Humanoid Hunter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.73"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|HdHnt"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_classes_prestige_35e.lst",
+        "line": 37,
+        "raw_tokens": [
+          {
+            "key": "PRE",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,RACETYPE=Aberration,RACETYPE=Magical Beast"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Humanoids)=4,Survival=2"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must have tracked down a humanoid that has slain a family member."
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "3"
+          }
+        ],
+        "class_lines": []
+      },
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_classes_prestige_35e.lst",
+        "line": 39,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Craft|Hide|Jump|Knowledge (Humanoids)|Listen|Move Silently|Spot|Survival"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.73"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|HdHnt"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,RACETYPE=Aberration,RACETYPE=Magical Beast"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Humanoids)=4,Survival=2"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Must have tracked down a humanoid that has slain a family member."
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "3"
+      },
+      {
+        "key": "CSKILL",
+        "value": "TYPE=Craft|Hide|Jump|Knowledge (Humanoids)|Listen|Move Silently|Spot|Survival"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 256,
+        "head": "CLASS:Humanoid Hunter",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,RACETYPE=Aberration,RACETYPE=Magical Beast"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Humanoids)=4,Wilderness Lore=2"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must have tracked down a humanoid that has slain a family member."
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "line": 258,
+        "head": "CLASS:Humanoid Hunter",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Craft|Hide|Jump|Knowledge (Humanoids)|Listen|Move Silently|Spot|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 260,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial|PRERACE:1,RACETYPE=Humanoid"
+          }
+        ]
+      },
+      {
+        "line": 261,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)|PRERACE:1,RACETYPE=Humanoid"
+          }
+        ]
+      },
+      {
+        "line": 263,
+        "head": "1:REPEATLEVEL:2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 265,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Hunter Humanoid Favored Enemy|1"
+          }
+        ]
+      },
+      {
+        "line": 267,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Smite Humanoid"
+          }
+        ]
+      },
+      {
+        "line": 268,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Hide the Beast"
+          }
+        ]
+      },
+      {
+        "line": 269,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Death Blow"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_classes_prestige.lst",
+    "sha256": "e02b9231594a0e07cde4e510fbda1370e9a4b3b1ab09136810022f8484e5e5d0",
+    "line": 254,
+    "record_key": "Humanoid Hunter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
