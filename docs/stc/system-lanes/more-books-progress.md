@@ -109,7 +109,7 @@ receipts, not for book folders.
   grep of the 11 systems' `.pcc` files for the designation phrase, by book id against `data/pcgen-systems`).
   The brief's check `git grep -l $'\xef\xbf\xbd' HEAD -- data/pcgen-systems '*LICENSE.json' | wc -l` gives 0: the
   wrong character is not U+FFFD but a Mac Roman apostrophe read as Windows-1252 (U+00D5). The check for that:
-  `git grep -l -E 'Õ|Ò|Ó' <P3 head> -- 'data/pcgen-systems/*LICENSE.json' | wc -l` gave 2: 35e_shadmar and
+  `git grep -l -E 'Õ|Ò|Ó' 0a54ac329f^ -- 'data/pcgen-systems/*LICENSE.json' | wc -l` gave 2: 35e_shadmar and
   darwins_world_2_dw2_terrors (its `OGL.txt` byte d5 only); after: 0.
 - books 35e_shadmar, darwins_world_2_dw2_terrors (P4): done. `python3 scripts/book_lane.py license --id <id>`; only
   LICENSE.json changed (35e_shadmar: the apostrophe and the `notice`, 2 names hidden by the marker, 0 flagged names
@@ -158,3 +158,21 @@ receipts, not for book folders.
   open question 1 is the fifth edition rules book's name guard hits, by hash and count; totals table made again
   from the status files (206 folders, 77 held, 1 left out, 68552 records, the command beside it); the defects
   section names the part 2 fixes.
+- P6 pull request text: done. `more-books-pull-request.md` rewritten for the whole branch (both parts): books in
+  by system with commands, tool changes, checks with commands and results, what the book gate covers and does not,
+  the books still held or left out and why, what was not checked. Not opened.
+- P7 gates: done (commands and results in `more-books-pull-request.md` "Checks and results"). Repo name guard over
+  the diff, the commit messages, the path list and each commit: 0 hits, 0 refused, no allow entry added. Package
+  name guard: one rise found (`package_path_read 0 -> 1`, a literal docs folder path in `StatusLeftOutReason`),
+  fixed in the test by a new commit; then PASS, baseline unchanged. Test inventory ok, 1457 rows, no test file
+  added. Longest path 240 (develop's own), under `data/pcgen-systems` 200 (develop's own), longest added 196.
+  Scope diff (`data/corpus apps .github Cargo.toml Cargo.lock`) empty; no Rust file changed. Lane unit tests
+  (seven files): 228 passed. Verify stages `name-terms`, `test-inventory`, `package-name-guard`,
+  `package-name-guard-selftest`, `doc-links`: exit 0. Book gate over the 14 added books: 0 hits each. Tool-file
+  flagged-name check over the 80 files of `docs/stc/system-lanes/`: 0 hits. Not run (AGENTS.md rule 10): the slow
+  tier, the full suite, the release check. One retro correction logged (the brief's replacement-character check).
+- End of part 2: no pull request opened, nothing merged. 11 books added in part 2 (14 on the branch), 1 left out
+  waiting for an operator ruling (README open question 1), 4 still held by a second reason; 4 parked books made
+  again for the part 2 fixes (spycraft_book, 5e_universal_rules, 35e_shadmar, darwins_world_2_dw2_terrors).
+
+MORE BOOKS LANE PART 2: DONE
