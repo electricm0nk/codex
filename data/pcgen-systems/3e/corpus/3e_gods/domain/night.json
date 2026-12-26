@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Night",
+    "name": "Night",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "All spells cast at night are at +1 caster level."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Night=1|Doom|Night=2|Silence|Night=3|Deeper Darkness|Night=4|Inflict Critical Wounds|Night=5|Seeming|Night=6|Veil|Night=7|Shadow Walk|Night=8|Maze|Night=9|Nightfall"
+      }
+    ],
+    "description": "All spells cast at night are at +1 caster level."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "77d232cf27b7f554100ee088905d49fee7b27cebfd3d55afc16b29c07605788f",
+    "line": 33,
+    "record_key": "Night"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

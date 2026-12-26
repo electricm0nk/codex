@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Pain",
+    "name": "Pain",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      },
+      {
+        "key": "DESC",
+        "value": "You may use the power excruciate once per day. This is a spell-like ability. You must succeed at a melee attack against a living creature (using the rules for touch spells.) When you touch the creature is stunned by excruciating pain as per the stunning attack rules. The creature may make a Fortitude save (DC 10 + cleric's level + wisdom bonus) each round to overcome the pain and act normally on the following round."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Pain=1|Doom|Pain=2|Death Knell|Pain=3|Contagion|Pain=4|Poison|Pain=5|Torment|Pain=6|Harm|Pain=7|Blasphemy|Pain=8|Symbol|Pain=9|Storm of Vengeance"
+      }
+    ],
+    "description": "You may use the power excruciate once per day. This is a spell-like ability. You must succeed at a melee attack against a living creature (using the rules for touch spells.) When you touch the creature is stunned by excruciating pain as per the stunning attack rules. The creature may make a Fortitude save (DC 10 + cleric's level + wisdom bonus) each round to overcome the pain and act normally on the following round."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "77d232cf27b7f554100ee088905d49fee7b27cebfd3d55afc16b29c07605788f",
+    "line": 34,
+    "record_key": "Pain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

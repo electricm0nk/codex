@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Fabrication",
+    "name": "Fabrication",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      },
+      {
+        "key": "DESC",
+        "value": "When building construct-type monsters such as golems, you are considered four levels higher than your actual level. You must still be able to cast any spells required by the creation process."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Fabrication=1|Continual Flame|Fabrication=2|Create Food and Water|Fabrication=3|Minor Creation|Fabrication=4|Secure Shelter|Fabrication=5|Animate Objects|Fabrication=6|Major Creation|Fabrication=7|Awaken|Fabrication=8|Prismatic Wall|Fabrication=9|Create Life"
+      }
+    ],
+    "description": "When building construct-type monsters such as golems, you are considered four levels higher than your actual level. You must still be able to cast any spells required by the creation process."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "77d232cf27b7f554100ee088905d49fee7b27cebfd3d55afc16b29c07605788f",
+    "line": 20,
+    "record_key": "Fabrication"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

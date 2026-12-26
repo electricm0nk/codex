@@ -1,0 +1,218 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "The Returned",
+    "name": "The Returned",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Rtnd"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 170,
+        "head": "CLASS:The Returned",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LN,LE,NG,TN,NE,CG,CN,CE"
+          },
+          {
+            "key": "!PRECHECK",
+            "value": "1,Will=6"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "The character must be a hero to a group of people and must undergo blasphemous rites. See text."
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 172,
+        "head": "CLASS:The Returned",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "3"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|Concentration|Diplomacy|Intimidate|Jump|Knowledge (Arcana)|Listen|Spellcraft|Swim"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Demons Heart"
+          },
+          {
+            "key": "SAB",
+            "value": "Demons Mark"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Unholy Glory"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|UGBonus|2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Leadership"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Summon Familiar"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FMLevel|CL"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Forbidden Lore"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UGBonus|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|LeadershipScore|1"
+          }
+        ]
+      },
+      {
+        "line": 180,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Surrender the Soul"
+          }
+        ]
+      },
+      {
+        "line": 181,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Sense Outsider"
+          }
+        ]
+      },
+      {
+        "line": 182,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UGBonus|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|LeadershipScore|1"
+          }
+        ]
+      },
+      {
+        "line": 183,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Demon in Form"
+          }
+        ]
+      },
+      {
+        "line": 184,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Demon in Fact"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_classes_prestige.lst",
+    "sha256": "dfd00e2f7ee736f97cda8a9bf8b3fb5cb08cabc7a765460c4c5f4b0576946572",
+    "line": 168,
+    "record_key": "The Returned"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Troll Ancestry",
+    "name": "Troll Ancestry",
+    "raw_tokens": [
+      {
+        "key": "PREDEITY",
+        "value": "1,[redacted PI]"
+      },
+      {
+        "key": "SAB",
+        "value": "You may call upon the collected lore of long dead trolls."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.137"
+      },
+      {
+        "key": "DESC",
+        "value": "May call upon the collected lore of long-dead trolls."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Troll Ancestry=1|Comprehend Languages|Troll Ancestry=3|Augury,Clairaudience/Clairvoyance|Troll Ancestry=4|Divination|Troll Ancestry=5|Commune|Troll Ancestry=6|Find the Path|Troll Ancestry=7|Vision|Troll Ancestry=8|Discern Location|Troll Ancestry=9|Miracle"
+      }
+    ],
+    "description": "May call upon the collected lore of long-dead trolls."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "77d232cf27b7f554100ee088905d49fee7b27cebfd3d55afc16b29c07605788f",
+    "line": 9,
+    "record_key": "Troll Ancestry"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

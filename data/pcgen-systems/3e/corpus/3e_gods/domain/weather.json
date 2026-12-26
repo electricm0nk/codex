@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Weather",
+    "name": "Weather",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.128"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain the ability to forecast the weather for the next day and the general trends for as far ahead as one day per cleric level. Gain a t4 divine bonus to all saving throws involving weather effects, including magical lightning."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Weather=1|Obscuring Mist|Weather=2|Wind Wall|Weather=3|Searing Light|Weather=4|Control Water|Weather=5|Control Winds|Weather=6|Control Weather|Weather=7|Sunbeam|Weather=8|Whirlwind|Weather=9|Storm of Vengeance"
+      }
+    ],
+    "description": "Gain the ability to forecast the weather for the next day and the general trends for as far ahead as one day per cleric level. Gain a t4 divine bonus to all saving throws involving weather effects, including magical lightning."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "77d232cf27b7f554100ee088905d49fee7b27cebfd3d55afc16b29c07605788f",
+    "line": 42,
+    "record_key": "Weather"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

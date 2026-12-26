@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Victory",
+    "name": "Victory",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.94"
+      },
+      {
+        "key": "DESC",
+        "value": "You can dominate the minds of others, turning them into his puppets or vassals. You casts mind-affecting divine spells at +1 caster level."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Victory=1|Command|Victory=2|Hold Person|Victory=3|Dominate Animal|Victory=4|Divine Power|Victory=5|Greater Command|Victory=6|Mass Suggestion|Victory=7|Power Word (Stun)|Victory=8|Command Plants|Victory=9|Dominate Monster"
+      }
+    ],
+    "description": "You can dominate the minds of others, turning them into his puppets or vassals. You casts mind-affecting divine spells at +1 caster level."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "77d232cf27b7f554100ee088905d49fee7b27cebfd3d55afc16b29c07605788f",
+    "line": 41,
+    "record_key": "Victory"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
