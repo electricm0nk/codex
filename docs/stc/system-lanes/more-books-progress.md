@@ -132,3 +132,17 @@ receipts, not for book folders.
 - book 3e_gods (P2): done. Records 295 (`find data/pcgen-systems/3e/corpus/3e_gods -mindepth 2 -name '*.json' | wc -l`), check yellow (`python3 scripts/book_lane.py check --id 3e_gods`); no hold reason, no `ISLICENSED:YES`; gate 0 hits, 0 kept uses of 0 rules word(s) (`python3 scripts/book_lane.py gate --id 3e_gods`); name guard diff and path list 0 hits; longest path 109.
 - book 3e_undead (P2): done. Records 172 (`find data/pcgen-systems/3e/corpus/3e_undead -mindepth 2 -name '*.json' | wc -l`), check yellow (`python3 scripts/book_lane.py check --id 3e_undead`); no hold reason, no `ISLICENSED:YES`; gate 0 hits, 74 kept uses of 1 rules word(s) (`python3 scripts/book_lane.py gate --id 3e_undead`); name guard diff and path list 0 hits; longest path 138.
 - book spycraft_shadowforce_archer (P2): done. Records 344 (`find data/pcgen-systems/spycraft/corpus/spycraft_shadowforce_archer -mindepth 2 -name '*.json' | wc -l`), check yellow (`python3 scripts/book_lane.py check --id spycraft_shadowforce_archer`); no hold reason, no `ISLICENSED:YES`; gate 0 hits, 4 kept uses of 2 rules word(s) (`python3 scripts/book_lane.py gate --id spycraft_shadowforce_archer`); name guard diff and path list 0 hits; longest path 196.
+- book 5e_system_reference_document_5_0 (P2): not converted, as the brief says; it waits for an operator ruling on
+  its name guard hits (README open question 1). No hold reason and no `ISLICENSED:YES`. A run into a scratch repo
+  (`python3 scripts/book_lane.py run --id 5e_system_reference_document_5_0 --pcgen-path <its .pcc> --repo <scratch>`,
+  not committed) and a scratch reader of the guard's own matcher (`name_term_guard.line_hits` over every string of
+  every JSON file and every path) give 2 guard hashes: 8d239f1b, 121 uses (22 file names, 22 record keys in
+  `data.key` and 22 in `source.record_key`, 22 `KEY` tokens, 21 `TYPE` tokens, 4 descriptions, 4 `DESC`
+  tokens, 1 name, 1 `BONUS`, 1 `DEFINE`, 1 `ABILITY` of a class line); b751bfb6, 2 uses (1 description and its
+  `DESC` token). 0 uses in `book.json`, `LICENSE.json` or a licence line. What the context shows: 8d239f1b is an
+  ordinary English word, the rules name of a class feature of the SRD; b751bfb6 is two ordinary neighbouring words
+  of a description that the guard joins (it tests each pair of neighbouring words too). Neither is a product or
+  company name as far as the context shows. By hash, field and count: `more-books-left-out.tsv`
+  (`awk -F'\t' 'NR>1{n[$3]+=$5} END{for (h in n) print h, n[h]}' docs/stc/system-lanes/more-books-left-out.tsv`).
+  The rows of part 1 for the 11 books (the flagged-name check, no longer a gate for book folders) are gone from
+  that file; they stay in its history (`git show 79925ee369:docs/stc/system-lanes/more-books-left-out.tsv`).
