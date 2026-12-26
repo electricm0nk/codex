@@ -19,3 +19,30 @@ guarded word is written here. The receipt of each step is in `more-books-receipt
 - book 35e_shadmar: done. Records 25 (`find data/pcgen-systems/35e/corpus/35e_shadmar -mindepth 2 -name '*.json' | wc -l`), check yellow (`python3 scripts/book_lane.py check --id 35e_shadmar`); gate: name guard 0 hits, flagged-name check 0 hits, longest path 124.
 - book 5e_universal_rules: done. Records 176 (`find data/pcgen-systems/5e/corpus/5e_universal_rules -mindepth 2 -name '*.json' | wc -l`), check yellow (`python3 scripts/book_lane.py check --id 5e_universal_rules`); gate: name guard 0 hits, flagged-name check 0 hits, longest path 96.
 - book spycraft_book: done. Records 1296 (`find data/pcgen-systems/spycraft/corpus/spycraft_book -mindepth 2 -name '*.json' | wc -l`), check yellow (`python3 scripts/book_lane.py check --id spycraft_book`); gate: name guard 0 hits, flagged-name check 0 hits, longest path 158.
+- M4 gate finding. The flagged-name check of M6 (`protected_names` and `hits` of
+  `scripts/tests/test_system_lane_no_protected_names.py`) hits 12 of the 15 books the rulings let in, so they are left
+  out (not committed; each folder was run, gated before its commit, and removed). The hits by book, check and path
+  hash: `more-books-left-out.tsv` (`awk -F'\t' 'NR>1{print $1"\t"$2}' docs/stc/system-lanes/more-books-left-out.tsv | sort | uniq -c`).
+  What the hits are: names that some other book of the 11 systems marks `NAMEISPI:YES` and that these books ship
+  unflagged; in 5 books checked by hand (35e_evil, 35e_gods, 35e_midnight35, spycraft_shadowforce_archer,
+  5e_system_reference_document_5_0), 0 of the hit words is a name the book itself (or a book it needs) flags
+  (`system_records.split_pi`, scratch `own.py`). The same check over the 192 parked folders of `origin/develop`:
+  94 folders with hits, 3824 hit lines (scratch `parked.py`: `hits` over `git ls-tree -r --name-only origin/develop -- data/pcgen-systems`
+  grouped by book folder). Operator ruling needed: may a book folder hold a name that only another book flags
+  (ruling R1 reads such a name as unflagged), or must the check be 0 over the folder?
+- book 5e_system_reference_document_5_0: left out. Name guard 101 hits and 22 file-name hits (guard hashes b751bfb6,
+  8d239f1b), flagged-name check 46 lines (`more-books-left-out.tsv`). Its helper book 5e_universal_rules is in.
+- book 35e_evil: left out. Flagged-name check 16 lines and 1 file name; name guard 0.
+- book 35e_dragons: left out. Flagged-name check 5 lines; name guard 0.
+- book 35e_gods: left out. Flagged-name check 35 lines; name guard 0.
+- book 35e_undead: left out. Flagged-name check 7 lines and 1 file name; name guard 0.
+- book 35e_questionloyalty: left out. Flagged-name check 6 lines; name guard 0.
+- book 35e_midnight35: left out. Flagged-name check 73 lines; name guard 0.
+- book 3e_evil: left out. Flagged-name check 16 lines and 1 file name; name guard 0.
+- book 3e_dragons: left out. Flagged-name check 5 lines; name guard 0.
+- book 3e_gods: left out. Flagged-name check 14 lines; name guard 0.
+- book 3e_undead: left out. Flagged-name check 7 lines and 1 file name; name guard 0.
+- book spycraft_shadowforce_archer: left out. Flagged-name check 6 lines and 1 file name; name guard 0.
+- books held by a second reason (M3, not run): 35e_itck (own permission sentence), 35e_forgedmagic (needs a held
+  book with `ISLICENSED:YES`), 3e_hallowedmight (own permission sentence), modern_moderndispatch075 (own permission
+  sentence; needs a held book).
