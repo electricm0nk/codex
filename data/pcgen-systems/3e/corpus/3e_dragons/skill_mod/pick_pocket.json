@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Pick Pocket",
+    "name": "Pick Pocket",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Pick Pocket",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Dexterity.Pick Pocket"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dragons/dragonsskills.lst",
+    "sha256": "3152b5eebfda04cd9b6b534536d29425467050976018f24e1163787a15499a3d",
+    "line": 24,
+    "record_key": "Pick Pocket.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

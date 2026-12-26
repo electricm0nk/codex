@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:54Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_3e_dragons_dragonsequipweapammospecific_lst_5)",
+    "name": "Codex-Named Unit (equipment_3e_dragons_dragonsequipweapammospecific_lst_5)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Medium.Arrow"
+      },
+      {
+        "key": "COST",
+        "value": "0.3"
+      },
+      {
+        "key": "WT",
+        "value": "0.15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dragons/dragonsequipweapammospecific.lst",
+    "sha256": "b1c3a358cd6abe0cd881d9dac9127c205401ed9b194797a96bfd2cab3c84bcca",
+    "line": 5,
+    "record_key": "Codex-Named Unit (equipment_3e_dragons_dragonsequipweapammospecific_lst_5)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_dragons:dragonsequipweapammospecific.lst:5"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:54Z",
+  "data": {
+    "key": "Animal Friend",
+    "name": "Animal Friend",
+    "description": "You quickly form an empathic relationship with unintelligent animals",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You quickly form an empathic relationship with unintelligent animals"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Animal Empathy|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dragons/dragonsfeats.lst",
+    "sha256": "64cfc96b9e096e35afc277167296ff0f9674334254cd31038da2bf65bb227a38",
+    "line": 6,
+    "record_key": "Animal Friend"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

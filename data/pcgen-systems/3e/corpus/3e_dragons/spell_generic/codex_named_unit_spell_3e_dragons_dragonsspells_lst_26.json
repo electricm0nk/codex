@@ -1,0 +1,87 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:54Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_3e_dragons_dragonsspells_lst_26)",
+    "name": "Codex-Named Unit (spell_3e_dragons_dragonsspells_lst_26)",
+    "description": "See text",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard,Cleric,Paladin,Sorcerer,Wizard=5|Druid=6"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Magic=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "20'"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round/level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.76"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dragons/dragonsspells.lst",
+    "sha256": "2e1c72b8c13389ea5e194bd4f372ba1a3d38f8d26ce70771c5fbd51f6f993d01",
+    "line": 26,
+    "record_key": "Codex-Named Unit (spell_3e_dragons_dragonsspells_lst_26)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_dragons:dragonsspells.lst:26"
+  }
+}

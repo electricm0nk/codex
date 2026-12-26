@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:54Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_3e_dragons_dragonsdeities_lst_6)",
+    "name": "Codex-Named Unit (deity_3e_dragons_dragonsdeities_lst_6)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Death,Destruction,Evil,Fire,Trickery,War|PREALIGN:NE,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Behemoth, Mad Prophet, Father of Dragons"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|None"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Draconic"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18-19"
+      }
+    ],
+    "description": "Behemoth, Mad Prophet, Father of Dragons"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dragons/dragonsdeities.lst",
+    "sha256": "ae9f9a4fcdbbdcd5fe15bd4d568ce560d4d4203e30d68b6dda14c83bedf0dbab",
+    "line": 6,
+    "record_key": "Codex-Named Unit (deity_3e_dragons_dragonsdeities_lst_6)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_dragons:dragonsdeities.lst:6"
+  }
+}
