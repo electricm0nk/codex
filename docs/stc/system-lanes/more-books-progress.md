@@ -154,3 +154,7 @@ receipts, not for book folders.
   all 5. Totals (`grep '^Totals' docs/stc/system-lanes/<S>-status.md`): 35e folders 82, held 54, left out 0, records
   28948; 3e folders 68, held 12, left out 0, records 19266; spycraft folders 2, records 1640; 5e folders 1, left out
   1 (its reason in the row), records 176; darwins_world_2 folders 2, records 1336; check red 0 on each.
+- P6 README: done. Open question 1 moved to "Decided rulings" with the R1 quote and its date (2026-12-25); the new
+  open question 1 is the fifth edition rules book's name guard hits, by hash and count; totals table made again
+  from the status files (206 folders, 77 held, 1 left out, 68552 records, the command beside it); the defects
+  section names the part 2 fixes.
