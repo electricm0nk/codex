@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:02:18Z",
+  "data": {
+    "key": "Condition ~ Blinded",
+    "name": "Blinded",
+    "description": "A blinded creature can't see and automatically fails any ability check that requires sight. * Attack rolls against the creature have advantage, and the creature's attack rolls have disadvantage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Condition ~ Blinded"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Condition"
+      },
+      {
+        "key": "DESC",
+        "value": "A blinded creature can't see and automatically fails any ability check that requires sight. * Attack rolls against the creature have advantage, and the creature's attack rolls have disadvantage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/universal_rules/ur_abilities.lst",
+    "sha256": "e2aa9bba36311fd6f9b08856dc64015dbc59792efc6a3c8718bc52054ae9cf5f",
+    "line": 44,
+    "record_key": "Condition ~ Blinded"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

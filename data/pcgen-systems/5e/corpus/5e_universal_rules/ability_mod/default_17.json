@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Default",
+    "name": "Default",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Default",
+      "category": "Internal"
+    },
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "AC_Profane|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/universal_rules/ur_abilities.lst",
+    "sha256": "e2aa9bba36311fd6f9b08856dc64015dbc59792efc6a3c8718bc52054ae9cf5f",
+    "line": 181,
+    "record_key": "CATEGORY=Internal|Default.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

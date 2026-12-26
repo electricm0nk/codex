@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:02:18Z",
+  "data": {
+    "key": "Creature Hit Die Size Rule",
+    "name": "Creature Hit Die Size Rule",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Set Hit Die ~ d4|PRESIZEEQ:T"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Set Hit Die ~ d6|PRESIZEEQ:S"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Set Hit Die ~ d8|PRESIZEEQ:M"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Set Hit Die ~ d10|PRESIZEEQ:L"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Set Hit Die ~ d12|PRESIZEEQ:H"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Set Hit Die ~ d20|PRESIZEEQ:G"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/universal_rules/ur_abilities.lst",
+    "sha256": "e2aa9bba36311fd6f9b08856dc64015dbc59792efc6a3c8718bc52054ae9cf5f",
+    "line": 9,
+    "record_key": "Creature Hit Die Size Rule"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

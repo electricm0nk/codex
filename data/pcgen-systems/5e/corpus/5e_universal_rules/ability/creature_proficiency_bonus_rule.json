@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:02:18Z",
+  "data": {
+    "key": "Creature Proficiency Bonus Rule",
+    "name": "Creature Proficiency Bonus Rule",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.Natural|Proficiency_Bonus+max(DEX,STR)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Proficiency_Bonus|2+max((CR-1)/4),0|TYPE=Base"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/universal_rules/ur_abilities.lst",
+    "sha256": "e2aa9bba36311fd6f9b08856dc64015dbc59792efc6a3c8718bc52054ae9cf5f",
+    "line": 19,
+    "record_key": "Creature Proficiency Bonus Rule"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
