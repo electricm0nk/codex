@@ -6,7 +6,7 @@
     "name": "Gnoll",
     "description": null,
     "mod_of": {
-      "kind": "race",
+      "kind": "monster",
       "key": "Gnoll",
       "category": null
     },
