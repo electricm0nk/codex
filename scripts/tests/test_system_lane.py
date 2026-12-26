@@ -1873,6 +1873,74 @@ class CopyrightPermission(unittest.TestCase):
         self.assertGreater(lines, 0)
 
 
+class OpenLicenceByPermission(unittest.TestCase):
+    """More books lane M1 (operator ruling 2026-12-26): a `.pcc` line that states the book is printed under the open
+    licences 'by permission' of the system's publisher is the ordinary open licence statement, not a private deal.
+    In such a line the ordinary licence sentences beside it (the OGL use sentence, the publisher's trademark notice,
+    the trademark disclaimer, the reservation of the closed portions) hold no book. Everything else still holds:
+    another permission sentence, `ISLICENSED:YES`, the same sentences in a line with no by-permission statement."""
+
+    BY = ("INFOTEXT:This printing of Small Book is done under version 1.0a of the Open Game License and the D20 System "
+          "Trademark License version 6.0 and the System Reference Document by permission from Wizards of the Coast. ")
+    ORDINARY = ("Open Game Content may only be used under and in accordance with the terms of the OGL as fully set "
+                "forth in the Legal Appendix. Reproduction or use without the written permission of the publisher is "
+                "expressly forbidden, except for the purpose of review or use consistent with the limited license "
+                "above. The mention of or reference to any company or product in these pages is not a challenge to "
+                "the trademark or copyright concerned. Wizards of the Coast. are Registered Trademarks of Wizards of "
+                "the Coast, and are used with Permission.")
+
+    def reason(self, line, head="CAMPAIGN:B\nGAMEMODE:35e\nISOGL:YES\n"):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_m1_"))
+        try:
+            rel = "35e/pub/b/b.pcc"
+            (tmp / "corpus/35e/pub/b").mkdir(parents=True)
+            (tmp / "corpus" / rel).write_text(head + CopyrightPermission.OGL + line + "\nSPELL:b.lst\n")
+            (tmp / "corpus/35e/pub/b/b.lst").write_text("Light\tSCHOOL:Evocation\n")
+            (tmp / "repo").mkdir()
+            S._OWNERS.clear()
+            L._OWN_HOLDS.clear()
+            return L.hold_reason(str(tmp / "corpus"), rel, str(tmp / "repo"))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_the_by_permission_line_with_its_ordinary_sentences_holds_no_book(self):
+        self.assertIsNone(self.reason(self.BY + self.ORDINARY))
+        self.assertIsNone(self.reason(self.BY.rstrip()))
+
+    def test_another_permission_sentence_in_the_same_line_still_holds(self):
+        r = self.reason(self.BY + "Proper names from Small Book are used here with his permission.")
+        self.assertIn("permission or policy sentence in its .pcc (line(s) 5)", r or "")
+
+    def test_the_ordinary_sentences_without_the_by_permission_statement_still_hold(self):
+        r = self.reason("INFOTEXT:" + self.ORDINARY)
+        self.assertIn("permission or policy sentence in its .pcc (line(s) 5)", r or "")
+
+    def test_a_use_policy_sentence_still_holds(self):
+        r = self.reason(self.BY + "This dataset uses trademarks owned by Small House, which are used under its "
+                        "Community Use Policy.")
+        self.assertIn("permission or policy sentence in its .pcc (line(s) 5)", r or "")
+
+    def test_islicensed_still_holds(self):
+        r = self.reason(self.BY + self.ORDINARY, head="CAMPAIGN:B\nGAMEMODE:35e\nISOGL:YES\nISLICENSED:YES\n")
+        self.assertIn("ISLICENSED:YES in its .pcc", r or "")
+
+    @unittest.skipUnless(CORPUS and (Path(CORPUS) / "3e").is_dir(), "needs the pinned PCGen checkout")
+    def test_one_real_line_has_the_by_permission_shape(self):
+        """The shape is narrow: over the 11 systems one `.pcc` line has it (the ruling's book), and that book's own
+        permission rule no longer holds it."""
+        found = []
+        for system in S.SYSTEMS:
+            for dirpath, _d, files in os.walk(Path(CORPUS) / system):
+                for f in files:
+                    if f.endswith(".pcc"):
+                        rel = os.path.relpath(os.path.join(dirpath, f), CORPUS).replace(os.sep, "/")
+                        for n, line in enumerate(S.read(CORPUS, rel).splitlines(), 1):
+                            if L.open_by_permission_line(line):
+                                found.append((rel, n))
+        self.assertEqual(found, [("35e/nitehawk_interactive/shadmar/shadmar.pcc", 29)])
+        self.assertEqual(L.permission_line_places(CORPUS, found[0][0]), [])
+
+
 class ModRowIsNeverAnOrdinaryRecord(unittest.TestCase):
     """H4: a `.MOD` row whose target an own row of the book declares (by key, in a file of the same `.pcc` tag,
     whatever kind the classifier gives the two rows) is merged into that record and writes no record of its own; any

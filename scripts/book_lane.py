@@ -1164,13 +1164,43 @@ def permission_line_places(corpus: str, pcc: str) -> list[tuple[int, str]]:
     names the line numbers, never the sentence, which can hold a trademark or a setting name)."""
     out = []
     for n, line in enumerate(S.read(corpus, pcc).splitlines(), 1):
+        by_permission = open_by_permission_line(line)
         for t, v in S.pcc_tags(line):
             # fix lane 5 F7: the artwork exception reads INFOTEXT: and LICENSE: sentences too (no real book changes
             # its hold state: test CopyrightPermission.test_fix5_f7_no_real_book_changes_its_hold_state)
-            if t in ("INFOTEXT", "LICENSE", "COPYRIGHT") and any(PERMISSION.search(s) and not ARTWORK_ONLY.search(s)
-                                                                 for s in re.split(r"(?<=[.!?;])\s+", v)):
+            if t in ("INFOTEXT", "LICENSE", "COPYRIGHT") and any(
+                    PERMISSION.search(s) and not ARTWORK_ONLY.search(s)
+                    and not (by_permission and any(r.search(s) for r in ORDINARY_LICENCE_SENTENCES))
+                    for s in re.split(r"(?<=[.!?;])\s+", v)):
                 out.append((n, f"{t}:{v}"))
     return out
+
+
+# More books lane M1 (operator ruling 2026-12-26): a public statement in a `.pcc` that the book is printed under the
+# open licences 'by permission' of the system's publisher is the ordinary open licence statement, not a private deal.
+# The shape (one real line over the 11 systems, test OpenLicenceByPermission): the sentence names the Open Game
+# License and says the book is done under it "by permission from Wizards of the Coast".
+OPEN_BY_PERMISSION = re.compile(r"\bopen game license\b.*?\bby permission (?:from|of) wizards of the coast\b",
+                                re.IGNORECASE)
+# The ordinary licence sentences that stand beside it in that line; they hold no book only in a line with the
+# by-permission statement (each shape taken from that line): the statement itself, the OGL use sentence, the
+# reservation of the closed portions (`except ... the limited license`), the trademark disclaimer, and the system
+# publisher's trademark notice. A sentence may end in a closing quote of the source (`\W*$`).
+ORDINARY_LICENCE_SENTENCES = (
+    OPEN_BY_PERMISSION,
+    re.compile(r"^open game content may only be used under and in accordance with the terms of the ogl\b",
+               re.IGNORECASE),
+    re.compile(r"^reproduction or use without the written permission of the publisher is expressly forbidden, except "
+               r"for the purpose of review or use consistent with the limited license above\W*$", re.IGNORECASE),
+    re.compile(r"\bis not a challenge to the trademark or copyright concerned\W*$", re.IGNORECASE),
+    re.compile(r"^are registered trademarks of wizards of the coast, and are used with permission\W*$", re.IGNORECASE),
+)
+
+
+def open_by_permission_line(line: str) -> bool:
+    """M1: the `.pcc` line holds the open-licence-by-permission statement in an `INFOTEXT:`, `LICENSE:` or
+    `COPYRIGHT:` field (`OPEN_BY_PERMISSION`)."""
+    return any(t in ("INFOTEXT", "LICENSE", "COPYRIGHT") and OPEN_BY_PERMISSION.search(v) for t, v in S.pcc_tags(line))
 
 
 # System lane modern B5: a sentence of a `COPYRIGHT:` line that speaks of artwork, a cover or a logo (`Included
