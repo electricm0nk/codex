@@ -61,3 +61,18 @@ guarded word is written here. The receipt of each step is in `more-books-receipt
   (`git show --stat <this commit> -- docs/stc/system-lanes`). The 12 books left out at the gate show as not held
   and with no folder (`held` `-`, folder `no`): the status tool holds no gate, so `more-books-left-out.tsv` and this
   file are the record of why they have no folder.
+- M6 checks: done (commands and results: `more-books-receipt.md` M6). Name guard over the diff, the commit messages,
+  the path list and each commit: 0 hits, 0 refused. Package name guard exit 0, baseline unchanged. Longest path 240
+  (develop's own), under `data/pcgen-systems` 200. `data/corpus` untouched. Flagged-name check over
+  `docs/stc/system-lanes/` and every added or renamed data file: 0 hits. Seven unit test files: 221 passed.
+  `cargo check -p codex-ingest` exit 0. Test inventory ok. Verify stages `name-terms`, `test-inventory`,
+  `package-name-guard`, `package-name-guard-selftest`, `doc-links`: PASS. Not run (AGENTS.md rule 10): the slow tier,
+  the full suite, the release check.
+- M7 docs: done. `README.md`: the three rulings under "Decided rulings" with the date and the option chosen; open
+  questions now the flagged-name check over book folders (new) and the private-deal lists (69 rows); totals
+  table made again from the status files; the defects section says what was fixed. `more-books-pull-request.md`:
+  the text of one pull request into `develop` (not opened). `more-books-receipt.md`: the receipt of M1 to M6.
+- End: no pull request opened, nothing merged. 3 books added, 12 left out at the flagged-name gate (ruling needed,
+  README open question 1), 4 still held by a second reason, 6 parked books made again for the defects.
+
+MORE BOOKS LANE: DONE
