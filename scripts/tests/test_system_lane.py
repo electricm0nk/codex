@@ -2011,6 +2011,30 @@ class LicenceFromTheNeedingBook(unittest.TestCase):
         self.assertEqual(m["license"]["licence_from"], "5e_system_reference_document_5_0")
 
 
+class PiReviewBooksComeIn(unittest.TestCase):
+    """More books lane M3 (operator ruling 2026-12-26): a marked name that is also a rules word of the system no longer
+    holds the book; it is hidden in its own record only (name, key, description, file name), and book.json keeps the
+    `pi_review` note. A `LICENSE:` line that claims names still holds (`HoldRules`)."""
+
+    SRD = {"35e/wizards_of_the_coast/rsrd/basics/_rsrd_basics.pcc": "CAMPAIGN:Core\nISOGL:YES\nRACE:r.lst\n",
+           "35e/wizards_of_the_coast/rsrd/basics/r.lst": "Zombie\tTYPE:Undead\tSIZE:M\n"}
+    PCC = ("CAMPAIGN:Setting\nISOGL:YES\nCOPYRIGHT:Open Game License v 1.0a\nDOMAIN:setting_domains.lst\n"
+           "RACE:setting_races.lst\n")
+    FILES = {"setting_domains.lst": "Undead\tNAMEISPI:YES\tDESC:the Undead domain of the setting\n",
+             "setting_races.lst": "Ghoul Kin\tTYPE:Undead\tSIZE:M\tDESC:a kin\n"}
+
+    def test_a_marked_rules_word_holds_no_book_and_book_json_keeps_the_note(self):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_m3_"))
+        self.addCleanup(shutil.rmtree, tmp, True)
+        m, root = scratch_run(tmp, "35e/pub/setting/setting.pcc", self.FILES, self.PCC, extra=self.SRD)
+        L._OWN_HOLDS.clear()
+        self.assertIsNone(L.hold_reason(str(tmp / "corpus"), "35e/pub/setting/setting.pcc", str(tmp / "repo")))
+        self.assertEqual(m["license"]["pi_review"], "needed")
+        self.assertIn("2026-12-26", m["license"]["pi_review_note"])
+        self.assertIn("own record only", m["license"]["pi_review_note"])
+        self.assertFalse([e for e in L.check(str(tmp / "repo"), "35e_setting") if e.startswith("held")])
+
+
 class ModRowIsNeverAnOrdinaryRecord(unittest.TestCase):
     """H4: a `.MOD` row whose target an own row of the book declares (by key, in a file of the same `.pcc` tag,
     whatever kind the classifier gives the two rows) is merged into that record and writes no record of its own; any
@@ -2692,10 +2716,11 @@ class MarkedRulesWordsReason(unittest.TestCase):
         pcc = next(p for p in S.system_pccs(CORPUS, "spycraft") if S.book_id(CORPUS, p) == "spycraft_book")
         _strong, narrow = SR.split_pi(CORPUS, pcc)
         self.assertTrue(narrow)
-        reason = next(r for k, r in L.hold_rules(CORPUS, pcc) if r.startswith("pi_review needed"))
-        self.assertIn(f"marked rules word(s): {len(narrow)}", reason)
+        # More books lane M3 (operator ruling 2026-12-26): the marked rules words no longer hold the book
+        reasons = [r for _k, r in L.hold_rules(CORPUS, pcc)]
+        self.assertFalse([r for r in reasons if r.startswith("pi_review needed")], reasons)
         for w in narrow:
-            self.assertNotIn(w.lower(), reason.lower())
+            self.assertNotIn(w.lower(), "; ".join(reasons).lower())
 
 
 

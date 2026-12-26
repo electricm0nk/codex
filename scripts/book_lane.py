@@ -457,6 +457,7 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
     if pi_narrow:  # G3d: a marked name that is a rules word stays inside tokens: an operator reads it
         lic["pi_rules_words"] = sorted(pi_narrow)
         lic["pi_review"] = "needed"
+        lic["pi_review_note"] = PI_REVIEW_NOTE.format(n=len(pi_narrow))
     tp_names = third_party_names(third_lines)
     held = held_sources(root)
     held_all = {s for v in held.values() for s in v}
@@ -1141,6 +1142,12 @@ def relicense(repo: str, book: str) -> bool:
     return new != old
 
 
+# More books lane M3: the note a book written by the ruling keeps in book.json (`license.pi_review_note`)
+PI_REVIEW_NOTE = ("operator ruling 2026-12-26: the book is written; its {n} marked name(s) that are also rules words of "
+                  "the system are hidden in their own record only (name, key, description, file name), never inside "
+                  "tokens; pi_review stays needed")
+
+
 # --- holds (H3) ---------------------------------------------------------------------------------------
 
 # a `.pcc` INFOTEXT:/LICENSE: line that speaks of permission, a trademark or a use policy (fix lane 3 step 0 d)
@@ -1250,8 +1257,8 @@ def hold_rules(corpus: str, pcc: str, repo: str = REPO) -> list[tuple[str, str]]
 
 def own_hold_rules(corpus: str, pcc: str, repo: str = REPO) -> list[tuple[str, str]]:
     """H3: the book's own hold rules (no need read), cached: `ISLICENSED:YES`; `ISOGL:NO` (not open content); under
-    `homebrew`; game mode not the system's (`mode_hold`); `pi_review: needed` (a `LICENSE:` line claims names, or a
-    marked name is a rules word); a permission or policy sentence in `INFOTEXT:`/`LICENSE:`/`COPYRIGHT:`; a line of
+    `homebrew`; game mode not the system's (`mode_hold`); `pi_review: needed` (a `LICENSE:` line claims names; M3,
+    ruling 2026-12-26: a marked name that is a rules word no longer holds); a permission or policy sentence in `INFOTEXT:`/`LICENSE:`/`COPYRIGHT:`; a line of
     the hand list (operator ruling R1: only licence or permission reasons). The `pi` rules are the Product Identity
     ones."""
     key = (os.path.abspath(corpus), pcc, os.path.abspath(repo))
@@ -1274,7 +1281,10 @@ def _own_hold_rules(corpus: str, pcc: str, repo: str) -> list[tuple[str, str]]:
         out.append(("mode", mode))
     notice = SR.license_notice(corpus, pcc)
     _strong, narrow = SR.split_pi(corpus, pcc)
-    if notice["pi_review"] == "needed" or narrow:
+    # More books lane M3 (operator ruling 2026-12-26): a marked name that is also a rules word no longer holds the
+    # book (it is hidden in its own record only; book.json keeps the `pi_review` note); a `LICENSE:` line that claims
+    # names still holds
+    if notice["pi_review"] == "needed":
         part = ([f"LICENSE: line(s) {notice['license_lines_claiming_names']} claim names"]
                 if notice["license_lines_claiming_names"] else [])
         # small systems lane: the count, not the words (the reason goes into the committed status file)

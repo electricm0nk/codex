@@ -12,3 +12,7 @@ guarded word is written here. The receipt of each step is in `more-books-receipt
   `licence_source`, `has_licence_line`; the run and `relicense` take the licence fields of the needing book and
   `LICENSE.json` `licence_from` says so; test `LicenceFromTheNeedingBook`, and `OpenByOglText.test_the_real_5e_books`
   moved to the ruled state. Both 5e books now hold no hold rule (receipt M2).
+- M3 tool: done. A marked name that is also a rules word no longer holds a book (`book_lane._own_hold_rules`); a
+  `LICENSE:` line that claims names still holds; book.json keeps `license.pi_review` `needed` and a new
+  `license.pi_review_note` (`book_lane.PI_REVIEW_NOTE`); test `PiReviewBooksComeIn`, and
+  `MarkedRulesWordsReason` moved to the ruled state. Of the 16: 12 in, 4 still held by a second reason (receipt M3).
