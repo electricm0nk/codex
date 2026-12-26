@@ -1,0 +1,421 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_35e_undead_undeadclasses_lst_27)",
+    "name": "Codex-Named Unit (class_35e_undead_undeadclasses_lst_27)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31-34"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/undead/undead_35e/undeadclasses_35e.lst",
+        "line": 4,
+        "raw_tokens": [
+          {
+            "key": "PRE",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Craft Wondrous Item,Spell Focus (Necromancy)"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LN,LE,TN,NE,CN,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Craft (Autopsy)=6,Heal=3,Craft (Alchemy)=8,Knowledge (Arcana)=8"
+          },
+          {
+            "key": "PRESPELL",
+            "value": "1,Gentle Repose"
+          },
+          {
+            "key": "PRESPELLSCHOOL",
+            "value": "4,Necromancy=0"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must have successfully studied, dissected, and reassembled the fresh corpse of at least one creature with a CR of 5 or higher."
+          }
+        ],
+        "class_lines": []
+      },
+      {
+        "path": "35e/alderac_entertainment_group/undead/undead_35e/undeadclasses_35e.lst",
+        "line": 6,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Heal|Intimidate|TYPE=Knowledge|TYPE=Profession|Spellcraft"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31-34"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Craft Wondrous Item,Spell Focus (Necromancy)"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LN,LE,TN,NE,CN,CE"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "4,Craft (Autopsy)=6,Heal=3,Craft (Alchemy)=8,Knowledge (Arcana)=8"
+      },
+      {
+        "key": "PRESPELL",
+        "value": "1,Gentle Repose"
+      },
+      {
+        "key": "PRESPELLSCHOOL",
+        "value": "4,Necromancy=0"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Must have successfully studied, dissected, and reassembled the fresh corpse of at least one creature with a CR of 5 or higher."
+      },
+      {
+        "key": "CSKILL",
+        "value": "Concentration|TYPE=Craft|Heal|Intimidate|TYPE=Knowledge|TYPE=Profession|Spellcraft"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 29,
+        "head": "CLASS:[redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Craft Wondrous Item,Spell Focus (Necromancy)"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LN,LE,TN,NE,CN,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Craft (Autopsy)=6,Heal=3,Alchemy=8,Knowledge (Arcana)=8"
+          },
+          {
+            "key": "PRESPELL",
+            "value": "1,Gentle Repose"
+          },
+          {
+            "key": "PRESPELLSCHOOL",
+            "value": "4,Necromancy=0"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must have successfully studied, dissected, and reassembled the fresh corpse of at least one creature with a CR of 5 or higher."
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "CLASS:[redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|Heal|Intimidate|TYPE=Knowledge|TYPE=Profession|Scry|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CodexVaree5046d456|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "CodexVaree5046d456|0"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TouchofRepose|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "TouchofRepose|0"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Touch of Repose ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TouchofRepose|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Flesh Repair ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TouchofRepose|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Lesser Graft ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TouchofRepose|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sense Graft ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TouchofRepose|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TouchofRepose|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Greater Graft ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TouchofRepose|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Control Graft ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TouchofRepose|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TouchofRepose|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improved Flesh Golem ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TouchofRepose|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Brain Graft ~ [redacted PI]"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/undead/undeadclasses.lst",
+    "sha256": "6c9bb922461b6bb1f7a74527cee7c6f2ca98c6eb030bc0a86a2a46294f02c4c3",
+    "line": 27,
+    "record_key": "Codex-Named Unit (class_35e_undead_undeadclasses_lst_27)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_undead:undeadclasses.lst:27"
+  }
+}

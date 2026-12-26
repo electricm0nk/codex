@@ -1,0 +1,91 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:31Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_35e_undead_undeadspells_lst_15)",
+    "name": "Codex-Named Unit (spell_35e_undead_undeadspells_lst_15)",
+    "description": "As [redacted PI], but far more powerful.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=7|Sorcerer,Wizard=9"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Death=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 full round"
+      },
+      {
+        "key": "RANGE",
+        "value": "400 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "All undead creatures in a 400-ft.-radius burst centered on target"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 hour/level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      },
+      {
+        "key": "DESC",
+        "value": "As [redacted PI], but far more powerful."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/undead/undeadspells.lst",
+    "sha256": "671ffd72842fead1d1ecb3792ef48aeadf10e6608a2b866bea988e09dbd82c33",
+    "line": 15,
+    "record_key": "Codex-Named Unit (spell_35e_undead_undeadspells_lst_15)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,description,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_undead:undeadspells.lst:15"
+  }
+}

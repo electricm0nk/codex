@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:31Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_35e_undead_undeaddeities_lst_13)",
+    "name": "Codex-Named Unit (deity_35e_undead_undeaddeities_lst_13)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Death,Knowledge,Law|PREALIGN:LG,LN,LE,NG,TN,NE,CG,CN,CE,NONE"
+      },
+      {
+        "key": "DESC",
+        "value": "the Judge of the Dead, Incorruptible, the Final Justice"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|None"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Lords of the Dead"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Warhammer"
+      },
+      {
+        "key": "ALIGN",
+        "value": "TN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      }
+    ],
+    "description": "the Judge of the Dead, Incorruptible, the Final Justice"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/undead/undeaddeities.lst",
+    "sha256": "1cd709a4f68e43f1bf167067dd1e3ce7ddf0252f5c2bc7d6eb8f83f2bd5f5a06",
+    "line": 13,
+    "record_key": "Codex-Named Unit (deity_35e_undead_undeaddeities_lst_13)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_undead:undeaddeities.lst:13"
+  }
+}

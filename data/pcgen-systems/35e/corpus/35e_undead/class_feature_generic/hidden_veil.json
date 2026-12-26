@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:31Z",
+  "data": {
+    "key": "Hidden Veil ~ [redacted PI]",
+    "name": "Hidden Veil",
+    "description": "Undead",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hidden Veil ~ [redacted PI]"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Undead|PREVARLT:UnbeatingHeartLvl,5"
+      },
+      {
+        "key": "DESC",
+        "value": "Undead or Animals|PREVARGTEQ:UnbeatingHeartLvl,5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/undead/undead_abilities_class.lst",
+    "sha256": "8c41e48245b439671a65ec1bf440f4225f2340fdcb53b9793e71534056bdbc35",
+    "line": 128,
+    "record_key": "Hidden Veil ~ [redacted PI]"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "key,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}
