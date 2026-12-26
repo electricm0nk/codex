@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:37:19Z",
+  "data": {
+    "key": "Climb (Swarm Huge Monster)",
+    "name": "Climb (Swarm Huge Monster)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "STR"
+      },
+      {
+        "key": "ACHECK",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Strength.Climb"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26-27"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dragons/dragons_35e/dragonsskills_35e.lst",
+    "sha256": "ad8c5dd9a7532ffcf17a2ddbf31a839bc80cbe28dd0b93f9c3024a02c92f2df5",
+    "line": 7,
+    "record_key": "Climb (Swarm Huge Monster)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
