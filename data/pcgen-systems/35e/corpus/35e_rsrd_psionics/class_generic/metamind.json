@@ -1,0 +1,190 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Metamind",
+    "name": "Metamind",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige.Psionic"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicClasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PsiCrystalLVL|CL|PREABILITY:1,CATEGORY=FEAT,Psicrystal Affinity"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MMd"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 300,
+        "head": "CLASS:Metamind",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Psicrystal Affinity"
+          },
+          {
+            "key": "PRECLASS",
+            "value": "1,SPELLCASTER.Psionic=4"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Psionics)=8,Psicraft=4"
+          }
+        ]
+      },
+      {
+        "line": 302,
+        "head": "CLASS:Metamind",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Autohypnosis|Bluff|Concentration|TYPE=Craft|Disguise|Knowledge (The Planes)|Knowledge (Psionics)|Psicraft|Sense Motive"
+          }
+        ]
+      },
+      {
+        "line": 304,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FreeManifestingProgression|(CL+1)/2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Free Manifesting"
+          }
+        ]
+      },
+      {
+        "line": 305,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CogPsiCrystal|5"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Cognizance Psicrystal"
+          }
+        ]
+      },
+      {
+        "line": 306,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CogPsiCrystal|2"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      },
+      {
+        "line": 307,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CogPsiCrystal|2"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      },
+      {
+        "line": 308,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CogPsiCrystal|2"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      },
+      {
+        "line": 309,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Font of Power"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_classes.lst",
+    "sha256": "7da6d09a20227d1d2e340e81b60351f41346d2b10a43e3ae03fccd2f8f1dd083",
+    "line": 298,
+    "record_key": "Metamind"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

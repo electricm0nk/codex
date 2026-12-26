@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L0 ~ Force Armor",
+    "name": "Innate Enchantment / Force Armor",
+    "description": "[At Will] As Armor Spell, grants +2 Armor AC.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L0 ~ Force Armor"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_00_Force Armor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "[At Will] As Armor Spell, grants +2 Armor AC."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Armor"
+      },
+      {
+        "key": "COST",
+        "value": "700"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 285,
+    "record_key": "Innate Enchantment ~ L0 ~ Force Armor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

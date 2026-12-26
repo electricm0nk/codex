@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Seersighted Creature",
+    "name": "Seersighted Creature",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=10"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Clairvoyant Creature"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Insight"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=max(TL,1)|Contact Other Plane,15+CHA"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_templates_focus.lst",
+    "sha256": "099987e605b63a314afd6fcf1b8a6f1f87e36647afd52712ebe6251a5aa4cbb9",
+    "line": 46,
+    "record_key": "Seersighted Creature"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

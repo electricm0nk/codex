@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Orcish Rage",
+    "name": "Orcish Rage",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Orcish Rage New|Orcish Rage Stacked"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_templates.lst",
+    "sha256": "e57ab1ad37c939c6ef32d9c3e0abde696ac48ebbe43dd0ce3eb40190533ebfe3",
+    "line": 23,
+    "record_key": "Orcish Rage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

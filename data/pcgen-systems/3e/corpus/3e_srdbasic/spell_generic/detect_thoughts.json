@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Detect Thoughts",
+    "name": "Detect Thoughts",
+    "description": "Allows 'listening' to surface thoughts.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard,Sorcerer,Wizard=2"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Knowledge=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "60 feet"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Quarter circle emanating from the character to the extreme of the range"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsd"
+      },
+      {
+        "key": "DESC",
+        "value": "Allows 'listening' to surface thoughts."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_spells.lst",
+    "sha256": "8deae2d3e2123f9967c1390465643b9ac6b42d688ab4922588111a3c38732f20",
+    "line": 135,
+    "record_key": "Detect Thoughts"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "The Art of War",
+    "name": "The Art of War",
+    "description": "As a follower of the god of war, you are an excellent commander and a powerful leader.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Divine=9"
+      },
+      {
+        "key": "PREDOMAIN",
+        "value": "1,War"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=13"
+      },
+      {
+        "key": "DESC",
+        "value": "As a follower of the god of war, you are an excellent commander and a powerful leader."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Profession (Military Commander)|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeadershipScore|3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_general.lst",
+    "sha256": "d804502252904f947ccbf310fcf44545576765e4dc3144da1d9149f6f972ac19",
+    "line": 38,
+    "record_key": "The Art of War"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

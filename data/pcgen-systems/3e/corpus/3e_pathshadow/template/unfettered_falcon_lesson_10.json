@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Unfettered Falcon - Lesson 10",
+    "name": "Unfettered Falcon - Lesson 10",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.158"
+      },
+      {
+        "key": "SAB",
+        "value": "Ligtning Escape"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Escape Artist=4,Open Lock=4"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Unfettered Falcon - Lesson 9"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "NO"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_templates.lst",
+    "sha256": "be93a0083ae6040b61390afced1f1cdd8543252c60cf4f2fd974a08d51734350",
+    "line": 96,
+    "record_key": "Unfettered Falcon - Lesson 10"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

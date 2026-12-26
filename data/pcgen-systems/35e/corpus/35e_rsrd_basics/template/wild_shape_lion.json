@@ -1,0 +1,190 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Wild Shape (Lion)",
+    "name": "Wild Shape (Lion)",
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "HANDS",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersAnimals"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RaceSizeIsLong|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildshapeConsititution|0"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "WildShapeProgression,2,DruidWildShapeLVL,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|40-MOVEBASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|21-STRSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|17-DEXSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|WildShapeConstitution"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RaceSizeIsLong|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildshapeConstitution|15-CONSCORE.BASE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Improved Grab|Pounce|Rake"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Finesseable.Piercing.Slashing,*2,1d4|Bite,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing,*1,1d8"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+        "line": 563,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Balance,Hide,Move Silently|4"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "HANDS",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersAnimals"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RaceSizeIsLong|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildshapeConsititution|0"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "WildShapeProgression,2,DruidWildShapeLVL,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|40-MOVEBASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|21-STRSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|17-DEXSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|WildShapeConstitution"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RaceSizeIsLong|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildshapeConstitution|15-CONSCORE.BASE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Improved Grab|Pounce|Rake"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Finesseable.Piercing.Slashing,*2,1d4|Bite,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing,*1,1d8"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Hide,Move Silently|4"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 439,
+    "record_key": "Wild Shape (Lion)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

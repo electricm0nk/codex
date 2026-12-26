@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:04:31Z",
+  "data": {
+    "key": "Bloodrank 4",
+    "name": "Bloodrank 4",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Bloodrank 3"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CodexVar3d91a53d0c|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.162"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_feats_val.lst",
+    "sha256": "2cba4ba8347995f0958a5481bcae464d1485ca3e6a72acd803fa9893a78d23f0",
+    "line": 10,
+    "record_key": "Bloodrank 4"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Resistance To Acid Output",
+    "name": "Resistance To Acid Output",
+    "description": "You may ignore %1 points of Acid damage each time you take Acid damage",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Resistance To Acid"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.Resistance"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "You may ignore %1 points of Acid damage each time you take Acid damage|AcidResistanceBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Resistance|Acid"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|%1|AcidResistanceBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 256,
+    "record_key": "Resistance To Acid Output"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

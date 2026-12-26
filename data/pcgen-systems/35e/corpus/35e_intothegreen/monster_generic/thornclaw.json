@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:07Z",
+  "data": {
+    "key": "Thornclaw",
+    "name": "Thornclaw",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20,Fly,40"
+      },
+      {
+        "key": "FACE",
+        "value": "2.5,2.5"
+      },
+      {
+        "key": "REACH",
+        "value": "0"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot,Search,Listen|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FractionalHD|1|TYPE=Race"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Craft (Alchemy)|Disable Device|Escape Artist|Hide|Knowledge (Nature)|Listen|Move Silently|Spot|Survival"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Sylvan|Common"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Flight Maneuverability|Poison"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claws,Weapon.Natural.Melee.Slashing.Piercing.Bludgeoning,*2,1d4"
+      },
+      {
+        "key": "SR",
+        "value": "16"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Fey:1"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Fey"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Fey"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "3"
+      },
+      {
+        "key": "CR",
+        "value": "1/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/dragonwing_games/bastion_press/into_the_green/35e/intothegreen_35e_races.lst",
+    "sha256": "ab4326e78253b1a1a051c59e5945c3479bfc358da985387d10c1ec1f7aee0809",
+    "line": 23,
+    "record_key": "Thornclaw"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

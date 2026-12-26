@@ -1,0 +1,126 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Size_Master",
+    "name": "Size_Master",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|FACE_0|PRESIZEEQ:F"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|REACH_0|PRESIZEEQ:F"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|FACE_1|PRESIZEEQ:D"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|REACH_0|PRESIZEEQ:D"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|FACE_2|PRESIZEEQ:T"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|REACH_0|PRESIZEEQ:T"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|FACE_5|PREMULT:1,[PRESIZEEQ:S],[PRESIZEEQ:M]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|REACH_5|PREMULT:1,[PRESIZEEQ:S],[PRESIZEEQ:M]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|FACE_10|PRESIZEEQ:L"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|REACH_10|PRESIZEEQ:L|PREVAREQ:RaceSizeIsLong,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|REACH_5|PRESIZEEQ:L|PREVAREQ:RaceSizeIsLong,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|FACE_15|PRESIZEEQ:H"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|REACH_15|PRESIZEEQ:H|PREVAREQ:RaceSizeIsLong,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|REACH_10|PRESIZEEQ:H|PREVAREQ:RaceSizeIsLong,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|FACE_20|PRESIZEEQ:G"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|REACH_20|PRESIZEEQ:G|PREVAREQ:RaceSizeIsLong,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|REACH_10|PRESIZEEQ:G|PREVAREQ:RaceSizeIsLong,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|FACE_30|PRESIZEEQ:C"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|REACH_30|PRESIZEEQ:C|PREVAREQ:RaceSizeIsLong,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|REACH_15|PRESIZEEQ:C|PREVAREQ:RaceSizeIsLong,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|FACE_30|PRESIZEEQ:P"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|REACH_30|PRESIZEEQ:P|PREVAREQ:RaceSizeIsLong,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|REACH_20|PRESIZEEQ:P|PREVAREQ:RaceSizeIsLong,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 37,
+    "record_key": "Size_Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

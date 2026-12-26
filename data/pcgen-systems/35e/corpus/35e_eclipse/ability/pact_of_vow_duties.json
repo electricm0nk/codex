@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Pact ~ Vow ~ Duties",
+    "name": "Pact of Vow / Duties",
+    "description": "means the character has an obligation to act in some specific circumstance. For example, a character might be required to follow a Healer's Oath, slay anyone who fells a tree in the Sacred Wood, aid all members of the coven who need it, teach the faith to children, or spread plagues in large cities.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pact ~ Vow ~ Duties"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_2i"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.Pact"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PactLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "means the character has an obligation to act in some specific circumstance. For example, a character might be required to follow a Healer's Oath, slay anyone who fells a tree in the Sacred Wood, aid all members of the coven who need it, teach the faith to children, or spread plagues in large cities."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Pact"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Advanced Witchcraft Ability|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PactLevel|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.112"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 615,
+    "record_key": "Pact ~ Vow ~ Duties"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

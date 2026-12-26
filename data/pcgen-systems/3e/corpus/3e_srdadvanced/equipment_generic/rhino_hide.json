@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Rhino Hide",
+    "name": "Rhino Hide",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Hide"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Medium.Suit.Specific.Nonmetal"
+      },
+      {
+        "key": "COST",
+        "value": "1015"
+      },
+      {
+        "key": "WT",
+        "value": "25"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-3"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MWORKA.PLUS2A"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemsarmor"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "20"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Allows the wearer to deal 2d6 add damage on any successful charge attack"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_equip_armorshields_specific.lst",
+    "sha256": "7e4a3a92115169954c1bd32baaf4f41f19b62aa1bac216bcd8fef153368a7c40",
+    "line": 16,
+    "record_key": "Rhino Hide"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

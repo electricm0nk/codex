@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Grant Six Perform Ranks",
+    "name": "Grant Six Perform Ranks",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILLRANK|Perform|6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_ability_equip.lst",
+    "sha256": "f972ac42bd9916dc7b06e6ecd35b050664ca0f1b60fff55fbef0004485396aa0",
+    "line": 8,
+    "record_key": "Grant Six Perform Ranks"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

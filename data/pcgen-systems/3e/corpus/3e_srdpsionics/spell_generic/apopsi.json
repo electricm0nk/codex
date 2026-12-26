@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Apopsi",
+    "name": "Apopsi",
+    "description": "Delete 1d4 powers permanently from subjects mind",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=9"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Ma, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 round"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living psionic creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Delete 1d4 powers permanently from subjects mind|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 337,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester deletes 1d4 powers permanently from the subject's mind. The manifester specifies the level of each power, and the DM randomly determines which of the subject's powers is actually deleted. Psychic chirurgery may be used to restore the lost power, but it must be performed within 1 week of losing the power.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=9"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Ma, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 round"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living psionic creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Delete 1d4 powers permanently from subjects mind|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester deletes 1d4 powers permanently from the subject's mind. The manifester specifies the level of each power, and the DM randomly determines which of the subject's powers is actually deleted. Psychic chirurgery may be used to restore the lost power, but it must be performed within 1 week of losing the power.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 17,
+    "record_key": "Apopsi"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

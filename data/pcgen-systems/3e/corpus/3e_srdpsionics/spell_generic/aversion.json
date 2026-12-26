@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Aversion",
+    "name": "Aversion",
+    "description": "Plant a powerful aversion in the mind of the subject",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Compulsion|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au, Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Plant a powerful aversion in the mind of the subject|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 353,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester plants a powerful aversion in the mind of the subject. The aversion can be toward a particular parson, an object, an action, or an event. The power's subject will take reasonable steps to avoid the object of its implanted aversion. If a physical object, he or she will not approach within 30 feet of it. If a word, he or she will not utter or think it, if an action he or she will not perform it, and if an event he or she will not attend it. If not taking a taboo action directly threatens the subject, he or she may perform the action at a -2 morale penalty on any attack rolls, ability checks, or skill checks involved.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Compulsion|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au, Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Plant a powerful aversion in the mind of the subject|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester plants a powerful aversion in the mind of the subject. The aversion can be toward a particular parson, an object, an action, or an event. The power's subject will take reasonable steps to avoid the object of its implanted aversion. If a physical object, he or she will not approach within 30 feet of it. If a word, he or she will not utter or think it, if an action he or she will not perform it, and if an event he or she will not attend it. If not taking a taboo action directly threatens the subject, he or she may perform the action at a -2 morale penalty on any attack rolls, ability checks, or skill checks involved.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 33,
+    "record_key": "Aversion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

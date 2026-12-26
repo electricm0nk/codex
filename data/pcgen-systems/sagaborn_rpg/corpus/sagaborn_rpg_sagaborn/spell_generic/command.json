@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Command",
+    "name": "Command",
+    "description": "You give the subject a single command, which it obeys to the best of its ability at its earliest opportunity. You may select from the following options:Approach On its turn, the subject moves toward you as quickly and directly as possible for 1 round. The creature may do nothing but move during its turn, and it provokes attacks of opportunity for this movement as normal. Drop On its turn, the subject drops whatever it is holding. It can't pick up any dropped item until its next turn. Fall On its turn, the subject falls to the ground and remains prone for 1 round. It may act normally while prone but takes any appropriate penalties. Flee On its turn, the subject moves away from you as quickly as possible for 1 round. It may do nothing but move during its turn, and it provokes attacks of opportunity for this movement as normal. Halt The subject stands in place for 1 round. It may not take any actions but is not considered Helpless. If the subject can't carry out your command on its next turn, the spell automatically fails.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=1"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard time"
+      },
+      {
+        "key": "RANGE",
+        "value": "25'"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "DESC",
+        "value": "You give the subject a single command, which it obeys to the best of its ability at its earliest opportunity. You may select from the following options:Approach On its turn, the subject moves toward you as quickly and directly as possible for 1 round. The creature may do nothing but move during its turn, and it provokes attacks of opportunity for this movement as normal. Drop On its turn, the subject drops whatever it is holding. It can't pick up any dropped item until its next turn. Fall On its turn, the subject falls to the ground and remains prone for 1 round. It may act normally while prone but takes any appropriate penalties. Flee On its turn, the subject moves away from you as quickly as possible for 1 round. It may do nothing but move during its turn, and it provokes attacks of opportunity for this movement as normal. Halt The subject stands in place for 1 round. It may not take any actions but is not considered Helpless. If the subject can't carry out your command on its next turn, the spell automatically fails."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 30,
+    "record_key": "Command"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

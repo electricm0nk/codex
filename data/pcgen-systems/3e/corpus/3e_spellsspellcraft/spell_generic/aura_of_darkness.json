@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:55Z",
+  "data": {
+    "key": "Aura of Darkness",
+    "name": "Aura of Darkness",
+    "description": "See text",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Evil"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "10 feet"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_spells.lst",
+    "sha256": "a4d8fd487de7ae20d422a0f7ac4b426d25185b52a98fa03e6c9fa1cb5edc2e6e",
+    "line": 10,
+    "record_key": "Aura of Darkness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

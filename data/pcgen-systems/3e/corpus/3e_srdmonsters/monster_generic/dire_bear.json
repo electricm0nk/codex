@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Dire Bear",
+    "name": "Dire Bear",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40"
+      },
+      {
+        "key": "FACE",
+        "value": "5,10"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|7|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Listen|Spot|Swim"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Improved Grab|Scent"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "HANDS",
+        "value": "3"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Piercing.Slashing,*2,2d4|Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,*1,2d8"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Animal:12"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "16,36"
+      },
+      {
+        "key": "CR",
+        "value": "7"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersd"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_races_d.lst",
+    "sha256": "84ad1a1f69b44b5fadaa4df7e35cb402210629c3ab6ff649a664785b765127af",
+    "line": 72,
+    "record_key": "Dire Bear"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

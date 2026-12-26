@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Unholy Despoiler",
+    "name": "Unholy Despoiler",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Longsword"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic.Magic.Enhancement.Weapon.Melee.Martial.Specific.Slashing.Sword"
+      },
+      {
+        "key": "COST",
+        "value": "15"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MAGIC_COST|4440000.PLUS3W.STEEL"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicMagicItems1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Negative Levels"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NegLevels|1|PREALIGN:LG,NG,CG"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|7|TYPE=Enhancement|PRECLASS:1,Blackguard=1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Evil-aligned,+2d6 unholgy damage vs. good,1 negative level bestowed to good wielder|!PRECLASS:1,Blackguard=1"
+      },
+      {
+        "key": "SPROP",
+        "value": "evil-aligned,+3d6 unholy (evil) damage and 1 negative level bestowed to a holy target. On a critical hit deals +3d6 additional unholy damage and bestows 1 additional negative levels|PRECLASS:1,Blackguard=1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Grants a +5 profane bonus on the wielder's saving throws against spells with the good descriptor or spells cast by good characters. If the blackguard wielder smites good with the unholy despoiler, he or she adds twice his or her blackguard level to damage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equip_epic.lst",
+    "sha256": "7b36c06eb75b479f04caa9c505f8b48aab54e091845c033090f03df88d8260e4",
+    "line": 55,
+    "record_key": "Unholy Despoiler"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

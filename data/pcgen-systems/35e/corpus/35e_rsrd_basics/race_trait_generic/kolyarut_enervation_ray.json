@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Kolyarut ~ Enervation Ray",
+    "name": "Enervation Ray",
+    "description": "A kolyarut can fire a black enervation ray at targets within 200 feet. The effect is identical with the enervation spell (caster level 13th).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kolyarut ~ Enervation Ray"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "KolyarutRaceTrait.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A kolyarut can fire a black enervation ray at targets within 200 feet. The effect is identical with the enervation spell (caster level 13th)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1942,
+    "record_key": "Kolyarut ~ Enervation Ray"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

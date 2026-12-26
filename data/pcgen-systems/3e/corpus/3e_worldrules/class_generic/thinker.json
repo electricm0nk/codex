@@ -1,0 +1,228 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Thinker",
+    "name": "Thinker",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "pp.23-26"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Thn"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 74,
+        "head": "CLASS:Thinker",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Bluff|TYPE=Craft|Decipher Script|Diplomacy|Forgery|Heal|TYPE=Knowledge|Open Lock|TYPE=Profession"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Focus|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Thinker Knowledge (+%)|ThinkerKnowledge"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ThinkerKnowledge|CL+INT"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ThinkerKnowledge|0"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dirty Fighter"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Exotic Weapon Proficiency|1"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Inspire Skill"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Identify"
+          },
+          {
+            "key": "SAB",
+            "value": "Secret Lore"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Secret Lore"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Confusing Tirade"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Exotic Weapon Proficiency|1"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Protected by Code"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Exotic Weapon Proficiency|1"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Focus|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/worldrulesclasses.lst",
+    "sha256": "72d82a31ea5968c46638a3e64c3c2610e7c92e233e1a41924c91b4db3568d2c6",
+    "line": 72,
+    "record_key": "Thinker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

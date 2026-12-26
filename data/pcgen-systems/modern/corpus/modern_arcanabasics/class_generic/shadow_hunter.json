@@ -1,0 +1,208 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Shadow Hunter",
+    "name": "Shadow Hunter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaAdvancedClasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)*2/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-2)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 83,
+        "head": "CLASS:Shadow Hunter",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Track"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Personal Firearms Proficiency,Archaic Weapons Proficiency"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Investigate=6,Sense Motive=6,Knowledge (Arcane Lore)=3"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "CLASS:Shadow Hunter",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Diplomacy|Gather Information|Intimidate|Investigate|Knowledge (Arcane Lore)|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Listen|Profession|Read/Write Language|Research|Search|Sense Motive|SPEAK LANGUAGE|Spot|Survival"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TargetBonus|(CL+2)/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "TargetBonus|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shadow Hunter ~ Target Bonus"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shadow Hunter ~ Swift Track"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shadow Hunter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shadow Hunter ~ No Trace"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shadow Hunter ~ Play a Hunch"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shadow Hunter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shadow Hunter ~ Detect Magical Aura"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shadow Hunter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TargetBonus|-1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shadow Hunter ~ Locate Target"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_classes_advanced.lst",
+    "sha256": "0b7fa864118708328483690eba49e89d6c493d9975648eb3675519a48c449730",
+    "line": 81,
+    "record_key": "Shadow Hunter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:18Z",
+  "data": {
+    "key": "Robot Sensor System (Class V/Sonar)",
+    "name": "Robot Sensor System (Class V/Sonar)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Sensors"
+      },
+      {
+        "key": "TYPE",
+        "value": "Robotic.PL6"
+      },
+      {
+        "key": "COST",
+        "value": "19"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureRobots"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen|4|TYPE=Equipment|PRERACE:1,TYPE=Robot"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot|2|TYPE=Equipment|PRERACE:1,TYPE=Robot"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_equip_robotics.lst",
+    "sha256": "24511e52774725053bbe98bd85e32bcefa8bf0b140a089160c84ef75864e0e75",
+    "line": 55,
+    "record_key": "Robot Sensor System (Class V/Sonar)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

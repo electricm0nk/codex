@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "Light Combat Armor",
+    "name": "Light Combat Armor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Light Combat Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Light.Suit.Tactical.PL6"
+      },
+      {
+        "key": "COST",
+        "value": "12"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-2"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Equipment.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Light)|TYPE=Equipment.REPLACE"
+      },
+      {
+        "key": "SPROP",
+        "value": "Lic(+1)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_armor.lst",
+    "sha256": "aa4e019e38456aa30236a0263b9c139deec18db0b5e7caeaedad7a26be380d1d",
+    "line": 12,
+    "record_key": "Light Combat Armor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

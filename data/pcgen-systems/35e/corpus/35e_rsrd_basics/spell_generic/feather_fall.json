@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Feather Fall",
+    "name": "Feather Fall",
+    "description": "Objects or creatures fall slowly.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard,Sorcerer,Wizard=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 free action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL) Medium or smaller freefalling objects or creatures, no two of which may be more than 20 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "Until landing or (CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless) or Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsF-G"
+      },
+      {
+        "key": "DESC",
+        "value": "Objects or creatures fall slowly.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 950,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The affected creatures or objects fall slowly. Feather fall instantly changes the rate at which the targets fall to a mere 60 feet per round [equivalent to the end of a fall from a few feet], and the subjects take no damage upon landing while the spell is in effect. However, when the spell duration expires, a normal rate of falling resumes. The spell affects one or more Medium or smaller creatures [including gear and carried objects up to each creature's maximum load] or objects, or the equivalent in larger creatures: A Large creature or object counts as two Medium creatures or objects, a Huge creature or object counts as two Large creatures or objects, and so forth. You can cast this spell with an instant utterance, quickly enough to save yourself if you unexpectedly fall. Casting the spell is a free action, like casting a quickened spell, and it counts toward the normal limit of one quickened spell per round. You may even cast this spell when it isn't your turn. This spell has no special effect on ranged weapons unless they are falling quite a distance. If the spell is cast on a falling item the object does half normal damage based on its weight, with no bonus for the height of the drop. Feather fall works only upon free-falling objects. It does not affect a sword blow or a charging or flying creature.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1417,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Assassin=1"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard,Sorcerer,Wizard=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 free action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL) Medium or smaller freefalling objects or creatures, no two of which may be more than 20 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "Until landing or (CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless) or Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsF-G"
+      },
+      {
+        "key": "DESC",
+        "value": "Objects or creatures fall slowly.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The affected creatures or objects fall slowly. Feather fall instantly changes the rate at which the targets fall to a mere 60 feet per round [equivalent to the end of a fall from a few feet], and the subjects take no damage upon landing while the spell is in effect. However, when the spell duration expires, a normal rate of falling resumes. The spell affects one or more Medium or smaller creatures [including gear and carried objects up to each creature's maximum load] or objects, or the equivalent in larger creatures: A Large creature or object counts as two Medium creatures or objects, a Huge creature or object counts as two Large creatures or objects, and so forth. You can cast this spell with an instant utterance, quickly enough to save yourself if you unexpectedly fall. Casting the spell is a free action, like casting a quickened spell, and it counts toward the normal limit of one quickened spell per round. You may even cast this spell when it isn't your turn. This spell has no special effect on ranged weapons unless they are falling quite a distance. If the spell is cast on a falling item the object does half normal damage based on its weight, with no bonus for the height of the drop. Feather fall works only upon free-falling objects. It does not affect a sword blow or a charging or flying creature.|PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Assassin=1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 204,
+    "record_key": "Feather Fall"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

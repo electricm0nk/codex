@@ -1,0 +1,347 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicCleric",
+      "EpicDruid",
+      "EpicSorcerer",
+      "EpicWizard",
+      "EpicEldritchKnight",
+      "EpicLoremaster",
+      "EpicMysticTheurge",
+      "CosmicDescryer",
+      "HighProselytizer"
+    ],
+    "key": "Epic Spellcasting",
+    "name": "Epic Spellcasting",
+    "description": "You may develop and cast epic spells. If you are an arcane spellcaster, you may cast a number of epic spells per day equal to your ranks in Knowledge (arcana) divided by 10. If you are a divine spellcaster, you may cast a number of epic spells per day equal to your ranks in Knowledge (religion) or Knowledge (nature) divided by 10.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREMULT:2,[PRESPELLTYPE:1,Arcane=9],[PRESKILL:2,Spellcraft=24,Knowledge (Arcana)=24]],[PREMULT:2,[PRESPELLTYPE:1,Divine=9],[PRESKILL:2,Spellcraft=24,Knowledge (Religion)=24]],[PREMULT:2,[PRESPELLTYPE:1,Divine=9],[PRESKILL:2,Spellcraft=24,Knowledge (Nature)=24]]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EpicSpellsPerDay|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You may develop and cast epic spells. If you are an arcane spellcaster, you may cast a number of epic spells per day equal to your ranks in Knowledge (arcana) divided by 10. If you are a divine spellcaster, you may cast a number of epic spells per day equal to your ranks in Knowledge (religion) or Knowledge (nature) divided by 10."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Epic Spellcasting Type|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EpicSpellsPerDay|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EpicSpellsPerDay|var(\"SKILLRANK=Knowledge {Arcana}\")/10|PRESKILL:1,Knowledge (Arcana)=24"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EpicSpellsPerDay|max(var(\"SKILLRANK=Knowledge {Nature}\"),var(\"SKILLRANK=Knowledge {Religion}\"))/10|PRESKILL:1,Knowledge (Religion)=24,Knowledge (Nature)=24"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 286,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicCleric"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 323,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDruid"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 498,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicSorcerer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 528,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicWizard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 695,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicEldritchKnight"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 754,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicLoremaster"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 782,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMysticTheurge"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 854,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "CosmicDescryer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 940,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "HighProselytizer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 68,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicCleric"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 105,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDruid"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 280,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicSorcerer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 310,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicWizard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 477,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicEldritchKnight"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 536,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicLoremaster"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 564,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMysticTheurge"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 636,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "CosmicDescryer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 722,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "HighProselytizer"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREMULT:2,[PRESPELLTYPE:1,Arcane=9],[PRESKILL:2,Spellcraft=24,Knowledge (Arcana)=24]],[PREMULT:2,[PRESPELLTYPE:1,Divine=9],[PRESKILL:2,Spellcraft=24,Knowledge (Religion)=24]],[PREMULT:2,[PRESPELLTYPE:1,Divine=9],[PRESKILL:2,Spellcraft=24,Knowledge (Nature)=24]]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EpicSpellsPerDay|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You may develop and cast epic spells. If you are an arcane spellcaster, you may cast a number of epic spells per day equal to your ranks in Knowledge (arcana) divided by 10. If you are a divine spellcaster, you may cast a number of epic spells per day equal to your ranks in Knowledge (religion) or Knowledge (nature) divided by 10."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Epic Spellcasting Type|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EpicSpellsPerDay|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EpicSpellsPerDay|var(\"SKILLRANK=Knowledge {Arcana}\")/10|PRESKILL:1,Knowledge (Arcana)=24"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EpicSpellsPerDay|max(var(\"SKILLRANK=Knowledge {Nature}\"),var(\"SKILLRANK=Knowledge {Religion}\"))/10|PRESKILL:1,Knowledge (Religion)=24,Knowledge (Nature)=24"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicCleric"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicDruid"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicSorcerer"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicWizard"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicEldritchKnight"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicLoremaster"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicMysticTheurge"
+      },
+      {
+        "key": "TYPE",
+        "value": "CosmicDescryer"
+      },
+      {
+        "key": "TYPE",
+        "value": "HighProselytizer"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 50,
+    "record_key": "Epic Spellcasting"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

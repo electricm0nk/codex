@@ -1,0 +1,42 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Jungle Kobold ~ Altitude Adaptation",
+    "name": "Altitude Adaptation",
+    "description": "Jungle kobolds are adapted to life at high altitudes, and thus don't suffer altitude sickness. They are always considered acclimated to high altitudes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Jungle Kobold ~ Altitude Adaptation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "KoboldRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Jungle kobolds are adapted to life at high altitudes, and thus don't suffer altitude sickness. They are always considered acclimated to high altitudes."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 124,
+    "record_key": "Jungle Kobold ~ Altitude Adaptation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

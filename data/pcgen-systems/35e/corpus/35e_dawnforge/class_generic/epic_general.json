@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Epic General",
+    "name": "Epic General",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.78"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|EpG"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 40,
+        "head": "CLASS:Epic General",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Improved Initiative,Leadership,Weapon Specialization"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Path of the Persuasive 3rd Circle,Path of the Mighty 1st Circle"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Diplomacy=8,Intimidate=12,Knowledge (War)=2"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "CLASS:Epic General",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Diplomacy|Handle Animal|Intimidate|Knowledge (Architecture and Engineering)|Knowledge (geography)|Knowledge (history)|Knowledge (War)|Listen|Ride|Spot|Swim"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Epic General Level 1 Choice|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency|Tower Shield Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Martial"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Epic General Level 2 Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Epic General Level 3 Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Epic General Level 4 Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Epic General Level 5 Choice|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_classes_legendary.lst",
+    "sha256": "9d163d4b2e3ec6de32871d94ac34315599a093aad8d79d9ae1119e1847e4384f",
+    "line": 38,
+    "record_key": "Epic General"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

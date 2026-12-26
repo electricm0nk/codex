@@ -1,0 +1,93 @@
+{
+  "campaign": "PE - Deadlands Web Enhancements",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "deadlandswebmonweapprofs.lst",
+      "deadlandswebweapprofs.lst"
+    ],
+    "not_ingested": {
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_web/deadlandswebmonweapprofs.lst": {
+        "rows": 25,
+        "tag": "WEAPONPROF"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_web/deadlandswebweapprofs.lst": {
+        "rows": 1,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_web/deadlandswebmonclasses.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_web/deadlandswebequipweapmelee.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_web/deadlandswebmonraces.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_web/deadlandswebspells.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_web/deadlandswebmonweapprofs.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_web/deadlandswebweapprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Deadlands",
+  "generated_by": "scripts/book_lane.py",
+  "id": "deadlands_deadlandsweb",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "spell": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 1,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 13,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "deadlands/pinnacle_entertainment/deadlands/deadlands_web/deadlandsweb.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "deadlandswebmonclasses.lst:7",
+        "deadlandswebmonclasses.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 15
+  },
+  "schema_version": 1,
+  "system": "deadlands",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/deadlands_web/deadlandswebmonweapprofs.lst\"",
+      "what": "26 row(s) of 2 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/deadlands_web/deadlandswebmonweapprofs.lst"
+    }
+  ]
+}

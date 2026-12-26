@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Heroic Path (Sunderborn)",
+    "name": "Heroic Path (Sunderborn)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Sunderborn Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeroicPath|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SummonMonVTimes|0"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HeroicPath,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|1|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|1|PREPCLEVEL:MIN=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|1|PREPCLEVEL:MIN=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|1|PREPCLEVEL:MIN=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SummonMonVTimes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BloodOfThePlanes|4|PREPCLEVEL:MIN=0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PlanarFuryTimes|1|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FuryBonus|2|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PlanarFuryTimes|1|PREPCLEVEL:MIN=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BloodOfThePlanes|4|PREPCLEVEL:MIN=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FuryBonus|2|PREPCLEVEL:MIN=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SummonMonVTimes|1|PREPCLEVEL:MIN=14"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PlanarFuryTimes|1|PREPCLEVEL:MIN=18"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Planar Fury|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Astral Sight|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Blood of the Planes"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Summon Monster I|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Summon Monster II|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Summon Monster III|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Summon Monster IV|PREPCLEVEL:MIN=9"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=var(\"SummonMonVTimes\")|CASTERLEVEL=var(\"TL\")|Summon Monster V|PREPCLEVEL:MIN=12"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Summon Monster VI|PREPCLEVEL:MIN=16"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Summon Monster VII|PREPCLEVEL:MIN=19"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_templates_heroic_paths.lst",
+    "sha256": "bcae331a5e6e7c1bce0e1b05fd64746a272658245047c589a3dcdba601c6110e",
+    "line": 108,
+    "record_key": "Heroic Path (Sunderborn)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

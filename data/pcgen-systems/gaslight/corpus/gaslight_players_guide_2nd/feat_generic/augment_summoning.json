@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Augment Summoning",
+    "name": "Augment Summoning",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Spell Focus (conjuration)"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Each creature you conjure with any summon spell gains a +4 enhancement bonus to Strength and Constitution for the duration of the spell that summoned it."
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 31,
+        "raw_tokens": [
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.165"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Spell Focus (conjuration)"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Each creature you conjure with any summon spell gains a +4 enhancement bonus to Strength and Constitution for the duration of the spell that summoned it."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.165"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats.lst",
+    "sha256": "9345f80152d109e6bd503baabf732ade0601fc26d53d52cb90e5ed6771a9d375",
+    "line": 38,
+    "record_key": "Augment Summoning"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

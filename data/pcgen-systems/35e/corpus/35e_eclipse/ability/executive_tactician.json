@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Executive ~ Tactician",
+    "name": "Executive / Tactician",
+    "description": "(+6 CP). You may command troops in battle, providing bonuses of +(your level/4) to attack rolls and damage, as well as the usual bonus to skills.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Executive ~ Tactician"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Executive_1c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Executive"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP). You may command troops in battle, providing bonuses of +(your level/4) to attack rolls and damage, as well as the usual bonus to skills."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 268,
+    "record_key": "Executive ~ Tactician"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

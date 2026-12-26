@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Shield of Faith",
+    "name": "Shield of Faith",
+    "description": "Aura grants +2 or higher deflection bonus.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (Harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellss"
+      },
+      {
+        "key": "DESC",
+        "value": "Aura grants +2 or higher deflection bonus."
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants armor bonus."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|AC|2+(%CHOICE/6)|TYPE=Deflection"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=20|TITLE=Choose caster level"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_spells.lst",
+    "sha256": "8deae2d3e2123f9967c1390465643b9ac6b42d688ab4922588111a3c38732f20",
+    "line": 487,
+    "record_key": "Shield of Faith"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

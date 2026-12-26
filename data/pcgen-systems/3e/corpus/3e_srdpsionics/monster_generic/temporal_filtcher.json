@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Temporal Filtcher",
+    "name": "Temporal Filtcher",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Listen|Move Silently|Spot|Tumble"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Initiative"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Id Insinuation|Intellect Fortress|Mental Barrier|Time Filch"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Piercing.Slashing,*4,1d6|Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,*1,2d6"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Aberration:8"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Aberration"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "15"
+      },
+      {
+        "key": "CR",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsioniccreatures"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=15|Chameleon,12+STR|Dimension Door,14+DEX|Distract,10+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_races__psionic.lst",
+    "sha256": "f1ad731402661c57207cd6889c9f85d9f529f8e25bc0b3724bdab21a91be5445",
+    "line": 40,
+    "record_key": "Temporal Filtcher"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:56Z",
+  "data": {
+    "key": "Longbow Shot",
+    "name": "Longbow Shot",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Far Shot,Point Blank Shot"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "9"
+      },
+      {
+        "key": "BONUS",
+        "value": "RANGEMULT|PROJECTILE|50"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/arcane_archer/arcanearcher_feats.lst",
+    "sha256": "95f3bd3919c56f8c835be6af6ae6ff02f6570a2fb1e7d04660e38c92ffb5056a",
+    "line": 16,
+    "record_key": "Longbow Shot"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

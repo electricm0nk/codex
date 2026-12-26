@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Thinblood",
+    "name": "Thinblood",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Psion"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Abyssal,Draconic,Valhedrin"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Thinblood Talent|min(5,(TL+1)/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Thinblood Transformation|min(5,TL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy,Sense Motive|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Thinblood"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_races.lst",
+    "sha256": "5a9346200c53304c2c9e63bbdc931ce9d464d6ce9aa13703fec1e2c010be4074",
+    "line": 23,
+    "record_key": "Thinblood"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

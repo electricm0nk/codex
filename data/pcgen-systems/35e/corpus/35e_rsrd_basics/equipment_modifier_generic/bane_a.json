@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "BANE_A",
+    "name": "Bane",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "BANE_A"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MagicItemsII"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Enhancement,Ammunition"
+      },
+      {
+        "key": "SPROP",
+        "value": "+2 enhancement bonus and does +2d6 bonus damage vs. %CHOICE"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Aberrations|Animals|Constructs|Dragons|Elementals|Fey|Giants|Humanoids (aquatic)|Humanoids (dwarf)|Humanoids (elf)|Humanoids (gnoll)|Humanoids (gnome)|Humanoids (goblinoid)|Humanoids (halfling)|Humanoids (human)|Humanoids (reptilian)|Humanoids (orc)|Magical beasts|Monstrous humanoids|Oozes|Outsiders (air)|Outsiders (chaotic)|Outsiders (earth)|Outsiders (evil)|Outsiders (fire)|Outsiders (good)|Outsiders (lawful)|Outsiders (water)|Plants|Undead|Vermin|TITLE=Designated Foe"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equipmods.lst",
+    "sha256": "edf47287537460ced8cee63e0d2794266fb0644109ed7f56b61d2bc398890474",
+    "line": 339,
+    "record_key": "BANE_A"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

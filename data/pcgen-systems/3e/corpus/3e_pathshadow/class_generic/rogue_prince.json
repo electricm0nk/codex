@@ -1,0 +1,144 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Rogue Prince",
+    "name": "Rogue Prince",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Legendary"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.2, Rogue Prince"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3+1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|RoPr"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 173,
+        "head": "CLASS:Rogue Prince",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Expertise,Improved Disarm"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Search=10,Bluff=15,Pick Pocket=15,Tumble=15"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "CLASS:Rogue Prince",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|TYPE=Craft|Decipher Script|Diplomacy|Disable Device|Disguise|Escape Artist|Forgery|Gather Information|Hide|Innuendo|Intimidate|Intuit Direction|Jump|Listen|Move Silently|Open Lock|Perform|Pick Pocket|TYPE=Profession|Read Lips|Search|Sense Motive|Spot|Swim|Tumble|Use Magic Device|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Rogue Prince I|1"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Rogue Prince II|1"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Rogue Prince III|1"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Rogue Prince IV|1"
+          }
+        ]
+      },
+      {
+        "line": 180,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Rogue Prince V|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_classes_legendary.lst",
+    "sha256": "6b5672288a6e93d969a381ea7301696cb18c47748558cc771e8079ec2683d02a",
+    "line": 171,
+    "record_key": "Rogue Prince"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

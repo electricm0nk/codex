@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Pyrokinetic Pulse Generation",
+    "name": "Pyrokinetic Pulse Generation",
+    "description": "You can generate a 5' wide heat blast that reaches up to %1' doing %2d6 damage (Reflex DC:%3 for half) (%4 x/day)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Mutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "pyroRng|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "pyroDmg|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "pyroDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can generate a 5' wide heat blast that reaches up to %1' doing %2d6 damage (Reflex DC:%3 for half) (%4 x/day)|pyroRng|pyroDmg|pyroDC|(3+CON)"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|pyroDmg|ceil((TL/2))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|pyroRng|(10*count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Pyrokinetic Pulse Generation\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|pyroDmg|ceil((TL/2))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|pyroDC|(14+count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Pyrokinetic Pulse Generation\"))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.84"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 419,
+    "record_key": "Pyrokinetic Pulse Generation"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "BURSTFIRE",
+    "name": "Burst fire",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "BURSTFIRE"
+      },
+      {
+        "key": "TYPE",
+        "value": "Automatic"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdequipmentweaponsandarmor"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,EQMOD=AUTOFIRE"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|-4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equipmods.lst",
+    "sha256": "c74e747cf802483891f2421641ab41b7f053063e1af688de609e2f49995e4b39",
+    "line": 57,
+    "record_key": "BURSTFIRE"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

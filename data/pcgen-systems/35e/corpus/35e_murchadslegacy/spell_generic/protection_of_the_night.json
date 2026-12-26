@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Protection of the Night",
+    "name": "Protection of the Night",
+    "description": "The druid creates an extra-dimensional space that is only accessible via a milky-white shimmering, circular portal that is commonly associated with the largest moon, Argentis.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Creation,Aeylamdyar,Launhym,Shintai"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "20 ft. radius area"
+      },
+      {
+        "key": "DURATION",
+        "value": "Until sunrise"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      },
+      {
+        "key": "DESC",
+        "value": "The druid creates an extra-dimensional space that is only accessible via a milky-white shimmering, circular portal that is commonly associated with the largest moon, Argentis."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_spells.lst",
+    "sha256": "c570cbf3e69e9840bc54df60500530058e1dc0c68ae361cf676766900dba6565",
+    "line": 27,
+    "record_key": "Protection of the Night"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "key": "Fey Racer",
+    "name": "Fey Racer",
+    "description": "You know how to extend a bit of fey power to your mount (%1/day)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cultural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Fey Rider"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Elf,Gnome (DF)"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=13"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Region (Central Sildanyr)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FeyRacer|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You know how to extend a bit of fey power to your mount (%1/day)|FeyRacer"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FeyRacer|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_feats.lst",
+    "sha256": "85f06d6cb1ae7b94edd934fac333f83b037686d24fabc68cf507a080fce6f764",
+    "line": 20,
+    "record_key": "Fey Racer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

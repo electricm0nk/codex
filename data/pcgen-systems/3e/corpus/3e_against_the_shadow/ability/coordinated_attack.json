@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Coordinated Attack",
+    "name": "Coordinated Attack",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAbility.Extraordinary"
+      },
+      {
+        "key": "SAB",
+        "value": "Coordinated Attack|PREVAREQ:CoordinatedAttackTimes,0"
+      },
+      {
+        "key": "SAB",
+        "value": "Coordinated Attack %/day (Ex)|CoordinatedAttackTimes|PREVARGT:CoordinatedAttackTimes,0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CoordinatedAttackTimes|0"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|TOHIT,DAMAGE|%CHOICE"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=5|TITLE=Choose number of allies"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_abilities.lst",
+    "sha256": "a6a493173173d278271834a11fdc90cf05298f585a73adbdcd7f4a4c7e3b36e1",
+    "line": 247,
+    "record_key": "Coordinated Attack"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

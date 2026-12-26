@@ -1,0 +1,170 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:05Z",
+  "data": {
+    "key": "Knight of the Frostfang",
+    "name": "Knight of the Frostfang",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 46,
+        "head": "CLASS:Knight of the Frostfang",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=Special Ability,Wild Empathy"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Mounted Combat,Ride-By Attack"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Elf (Winter)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Ride=9,Survival=9"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "9"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "CLASS:Knight of the Frostfang",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Handle Animal|Hide|Intimidate|Jump|Knowledge (Nature)|Listen|Move Silently|TYPE=Profession|Ride|Search|Spot|Survival|Swim|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FrostfangKnight|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Winter Wolf Mount"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SolidAsIce|CL/2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Solid as Ice"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wolf Brotherhood"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/lines_of_legend/winter_elves/winterelves_classes.lst",
+    "sha256": "07945588de18d0bca1a6e9ac97d078806f9d0de324eff8e4493b4b8e33ee640e",
+    "line": 44,
+    "record_key": "Knight of the Frostfang"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

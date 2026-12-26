@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Wealthy",
+    "name": "Wealthy",
+    "description": "You possess (or once had) more money than most other people.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.Background"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "May NOT take the Gadohig cultural feat."
+      },
+      {
+        "key": "DESC",
+        "value": "You possess (or once had) more money than most other people."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|SKILL|Bluff|Diplomacy"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|LIST,Appraise|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_feats.lst",
+    "sha256": "724e9a29f49936b38baaba2879d1feb7d0a51dd6409c069c0ee80b9016ee4db1",
+    "line": 23,
+    "record_key": "Wealthy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

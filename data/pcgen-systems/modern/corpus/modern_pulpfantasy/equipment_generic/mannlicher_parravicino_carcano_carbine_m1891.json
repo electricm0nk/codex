@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Mannlicher-Parravicino-Carcano Carbine M1891",
+    "name": "Mannlicher-Parravicino-Carcano Carbine M1891",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|MPC Carbine M1891"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Longarm.Ballistic.Personal.Semiauto.Container.Projectile.TwoHanded"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=6"
+      },
+      {
+        "key": "COST",
+        "value": "16"
+      },
+      {
+        "key": "WT",
+        "value": "8"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "70"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      },
+      {
+        "key": "SPROP",
+        "value": "6 box"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_equip_weap_ranged.lst",
+    "sha256": "eccdf24cb31fd9f36b4a339a173e3c7c5de2a1e36b693a58ce6e1d8e0177ccc1",
+    "line": 24,
+    "record_key": "Mannlicher-Parravicino-Carcano Carbine M1891"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

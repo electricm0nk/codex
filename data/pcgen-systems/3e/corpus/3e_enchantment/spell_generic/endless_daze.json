@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:57Z",
+  "data": {
+    "key": "Endless Daze",
+    "name": "Endless Daze",
+    "description": "Permanent Lingering Daze spell.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Wizard=8"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "None"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One Living Creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Partial"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "DESC",
+        "value": "Permanent Lingering Daze spell."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_spells.lst",
+    "sha256": "467920de3875e0d427b86850deddc71592f9b7f26d70ad60cc9b3c875b0808bb",
+    "line": 14,
+    "record_key": "Endless Daze"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

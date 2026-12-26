@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Magic Circle",
+    "name": "Magic Circle",
+    "description": "(immobile but affects all alignments)",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Alchemical Hedge Magician=3"
+      },
+      {
+        "key": "DESC",
+        "value": " (immobile but affects all alignments)"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard Action"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_spells.lst",
+    "sha256": "79f3bd0704c08549253d31d85b813bc0a2bc556eaf5e5c4356b08867d33b22e5",
+    "line": 41,
+    "record_key": "Magic Circle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "key": "Ghost",
+    "name": "Ghost",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Fly,40"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Undead;LEVEL=1|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS,CHA|2"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Hide|Listen|Search|Spot"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Incorporeal touch,Weapon.Natural.Melee.Finesseable.Piercing,*1,1d4"
+      },
+      {
+        "key": "SAB",
+        "value": "Aging (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Strength Damage (Su)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Undead:3"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Incorporeal"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Incorporeal|Undead"
+      },
+      {
+        "key": "CR",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_race_monster.lst",
+    "sha256": "c0e86295a0fb994cc5cf0645a6d81f777690fecd0edd18c9cf74e99e9ad23c55",
+    "line": 18,
+    "record_key": "Ghost"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Invocation ~ Mighty +1 Level",
+    "name": "Invocation / Mighty +1 Level",
+    "description": "(+6 CP) makes the bonus spell slot one level higher then your previous maximum. This stacks with itself, allowing the purchase of successively higher-level slots with each purchase of Invocation (12 CP total). Sadly, using an spell slot of level (N) still requires a minimum Caster Level of (2N-1) and a casting attribute of (10 + N).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Invocation ~ Mighty +1 Level"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Invocation_1fb"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Invocation"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) makes the bonus spell slot one level higher then your previous maximum. This stacks with itself, allowing the purchase of successively higher-level slots with each purchase of Invocation (12 CP total). Sadly, using an spell slot of level (N) still requires a minimum Caster Level of (2N-1) and a casting attribute of (10 + N)."
+      },
+      {
+        "key": "COST",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Invocation Mighty Bonus Spell Level Selection|1"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 347,
+    "record_key": "Invocation ~ Mighty +1 Level"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

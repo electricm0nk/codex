@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Fighter ~ Weapon and Armor Proficiency",
+    "name": "Weapon and Armor Proficiency",
+    "description": "A fighter is proficient with all simple and martial weapons and with all armor (heavy, medium, and light) and shields (including tower shields).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fighter ~ Weapon and Armor Proficiency"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Fighter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.FighterClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A fighter is proficient with all simple and martial weapons and with all armor (heavy, medium, and light) and shields (including tower shields)."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Fighter Qualify|TYPE=ArmorProfHeavy|TYPE=ShieldProfTower|TYPE=WeaponProfMartial"
+      },
+      {
+        "key": "SOURCELONG",
+        "value": "Revised (v.3.5) System Reference Document"
+      },
+      {
+        "key": "SOURCESHORT",
+        "value": "RSRD"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "classesI"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 221,
+    "record_key": "Fighter ~ Weapon and Armor Proficiency"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

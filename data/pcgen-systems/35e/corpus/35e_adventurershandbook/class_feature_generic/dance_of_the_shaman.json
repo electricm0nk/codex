@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Dance of the Shaman",
+    "name": "Dance of the Shaman",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DanceOfTheShamanBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1|DanceOfTheShamanBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_abilities_class.lst",
+    "sha256": "b185c3cf6682e6aa4642c89b146b9882f6c9860d1638b8ffafa0f047f7f4a3c2",
+    "line": 16,
+    "record_key": "Dance of the Shaman"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

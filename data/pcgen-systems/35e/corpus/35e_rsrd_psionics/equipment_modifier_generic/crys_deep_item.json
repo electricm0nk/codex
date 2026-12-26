@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:23Z",
+  "data": {
+    "key": "CRYS_DEEP_ITEM",
+    "name": "Crystal (Deep)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "CRYS_DEEP_ITEM"
+      },
+      {
+        "key": "TYPE",
+        "value": "MasterworkQuality.Amulet.Belt.Bracer.Eyegear.Glove.Goods.Headgear.Instrument.Mantle.Ring.Rod.Staff.Tools.BaseMaterial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Metal.Crystal.Masterwork"
+      },
+      {
+        "key": "REPLACES",
+        "value": "MWORKI,MWORKT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicItems"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Weapon,Armor,Shield,Ammunition"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.INSTRUMENT|95"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.TOOLS|50"
+      },
+      {
+        "key": "SPROP",
+        "value": "30hp/inch and 10 hardness"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_equipmods.lst",
+    "sha256": "d5e423b71b458b554bb4c49b06115323c62870b1a3916cf302122f92c359614b",
+    "line": 19,
+    "record_key": "CRYS_DEEP_ITEM"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

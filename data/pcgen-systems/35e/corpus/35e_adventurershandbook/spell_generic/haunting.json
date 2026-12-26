@@ -1,0 +1,142 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Haunting",
+    "name": "Haunting",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Shaman=9"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Death=9"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Evil"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "30 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "10 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL*100)-yard radius, centered on the caster's location"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "106"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_spells.lst",
+        "line": 250,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Shaman=9"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Shaman=9"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Death=9"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Evil"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "30 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "10 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL*100)-yard radius, centered on the caster's location"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "106"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Shaman=9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_spells.lst",
+    "sha256": "c8e31134d3ab060ea75eb15d2155ad29068c8368daeec28ac48059740812ae41",
+    "line": 29,
+    "record_key": "Haunting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

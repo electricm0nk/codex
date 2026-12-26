@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Duergar ~ Racial Move Silent Bonus",
+    "name": "Move Silently Bonus",
+    "description": "+4 racial bonus on Move Silently checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Duergar ~ Racial Move Silent Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RaceTrait.DwarfRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DwarfMoveSilentlyBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+4 racial bonus on Move Silently checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|DwarfMoveSilentlyBonus|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfMoveSilentlyBonus|4"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+%1 racial bonus on Move Silently checks.|DwarfMoveSilentlyBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 483,
+    "record_key": "Duergar ~ Racial Move Silent Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

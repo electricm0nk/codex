@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Magic Circle",
+    "name": "Magic Circle",
+    "description": "10-foot-radius area grants +2 bonus to Defense and saves, counters mind control, and hedges out summoned and conjured creatures of specified allegiance.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Holy Unholy Knight,Mystic=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "10-ft.-radius emanation from touched creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No (see text)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 103,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "10-foot-radius area grants +2 bonus to Defense and saves, counters mind control, and hedges out summoned and conjured creatures of specified allegiance.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 165,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell wards an area from attacks by creatures of a specific allegiance (chosen when the spell is cast), from mental control, and from summoned or conjured creatures. It creates a magical barrier around the subject at a distance of 10 feet. The barrier moves with the subject and has three major effects: First, everyone inside the magic circle gains a +2 deflection bonus to Defense and a +2 resistance bonus on saves. Both these bonuses apply only against attacks made by creatures with the specified allegiance. Second, the barrier blocks any attempt to possess creatures within the magic circle (as by a possession incantation). The barrier keeps out a possessing life force but does not expel one if it is in place before the spell is cast. Third, the magic circle thwarts any attempt to exert mental control over creatures within its area. If a dominated creature enters the magic circle, mental control is lost for the duration of the magic circle spell or until the creature leaves the protected area. Fourth, the spell prevents bodily contact by summoned or conjured creatures of the specified allegiance. This causes the natural weapon attacks of such creatures to fail and the creatures to recoil if such attacks require touching a creature inside the magic circle. The protection against contact by summoned or conjured creatures ends if anyone inside the magic circle makes an attack against a blocked creature or the subject tries to force the barrier against the blocked creature. Spell resistance can allow a creature to overcome this protection and reach and step inside the magic circle.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Holy Unholy Knight,Mystic=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "10-ft.-radius emanation from touched creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No (see text)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "10-foot-radius area grants +2 bonus to Defense and saves, counters mind control, and hedges out summoned and conjured creatures of specified allegiance.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell wards an area from attacks by creatures of a specific allegiance (chosen when the spell is cast), from mental control, and from summoned or conjured creatures. It creates a magical barrier around the subject at a distance of 10 feet. The barrier moves with the subject and has three major effects: First, everyone inside the magic circle gains a +2 deflection bonus to Defense and a +2 resistance bonus on saves. Both these bonuses apply only against attacks made by creatures with the specified allegiance. Second, the barrier blocks any attempt to possess creatures within the magic circle (as by a possession incantation). The barrier keeps out a possessing life force but does not expel one if it is in place before the spell is cast. Third, the magic circle thwarts any attempt to exert mental control over creatures within its area. If a dominated creature enters the magic circle, mental control is lost for the duration of the magic circle spell or until the creature leaves the protected area. Fourth, the spell prevents bodily contact by summoned or conjured creatures of the specified allegiance. This causes the natural weapon attacks of such creatures to fail and the creatures to recoil if such attacks require touching a creature inside the magic circle. The protection against contact by summoned or conjured creatures ends if anyone inside the magic circle makes an attack against a blocked creature or the subject tries to force the barrier against the blocked creature. Spell resistance can allow a creature to overcome this protection and reach and step inside the magic circle.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 26,
+    "record_key": "Magic Circle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

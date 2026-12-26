@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:26Z",
+  "data": {
+    "key": "Elderwitch ~ Spells",
+    "name": "Spells",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elderwitch ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Caster Needed|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/into_the_green/intothegreen_abilities.lst",
+    "sha256": "08038daaf1ed9b542fbe1a7d78a13957040290efbe7fde28313793d99037d274",
+    "line": 104,
+    "record_key": "Elderwitch ~ Spells"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

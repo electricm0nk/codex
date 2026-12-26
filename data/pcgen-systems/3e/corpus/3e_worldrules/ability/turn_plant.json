@@ -1,0 +1,230 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Turn Plant",
+    "name": "Turn Plant",
+    "description": "%1/day (turn level %2) (turn damage %3d%4+%5)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Turning.TurnPlant"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesPlant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelPlant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDicePlant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizePlant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusPlant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckPlant|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesPlant|TurnLevelPlant|TurnDicePlant|TurnDieSizePlant|TurnDamagePlusPlant"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesPlant|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelPlant|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDicePlant|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizePlant|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusPlant|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckPlant|TurnCheckBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsi"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 415,
+        "raw_tokens": [
+          {
+            "key": "ASPECT",
+            "value": "TurnType|Turn"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnKind|Plant"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnTimes|%1|TurnTimesPlant"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnLevel|%1|TurnLevelPlant"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnDamage|%1d%2+%3|TurnDicePlant|TurnDieSizePlant|TurnDamagePlusPlant"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnCheck|%1|TurnCheckPlant"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnNotes|You destroy Plant creatures with total hit dice up to %1.|TurnLevelPlant/2"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Turning.TurnPlant"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesPlant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelPlant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDicePlant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizePlant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusPlant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckPlant|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesPlant|TurnLevelPlant|TurnDicePlant|TurnDieSizePlant|TurnDamagePlusPlant"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesPlant|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelPlant|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDicePlant|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizePlant|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusPlant|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckPlant|TurnCheckBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsi"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnType|Turn"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnKind|Plant"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnTimes|%1|TurnTimesPlant"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnLevel|%1|TurnLevelPlant"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnDamage|%1d%2+%3|TurnDicePlant|TurnDieSizePlant|TurnDamagePlusPlant"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnCheck|%1|TurnCheckPlant"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnNotes|You destroy Plant creatures with total hit dice up to %1.|TurnLevelPlant/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 400,
+    "record_key": "Turn Plant"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

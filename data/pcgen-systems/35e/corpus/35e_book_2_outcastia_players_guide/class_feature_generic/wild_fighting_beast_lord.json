@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Wild Fighting ~ Beast Lord",
+    "name": "Wild Fighting",
+    "description": "When using this ability, he gains a +1 intuitive bonus to AC and attack rolls, and +1d6 temporary hit points. Not disabled at 0 hit points, and can continue to function as normal (without losing an addition hit point per round for full actions as is the normal case) until -5 hit points when he falls unconscious.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Fighting ~ Beast Lord"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "When using this ability, he gains a +1 intuitive bonus to AC and attack rolls, and +1d6 temporary hit points. Not disabled at 0 hit points, and can continue to function as normal (without losing an addition hit point per round for full actions as is the normal case) until -5 hit points when he falls unconscious."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|1|TYPE=Intuitive"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|TOHIT|1|TYPE=Intuitive"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|HP|CURRENTMAX|%LIST"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=6|TITLE=Temp Hit Point"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 40,
+    "record_key": "Wild Fighting ~ Beast Lord"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

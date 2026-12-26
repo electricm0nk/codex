@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Control Weather",
+    "name": "Control Weather",
+    "description": "Changes weather in local area.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "2 miles"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Two-mile-radius circle, centered on the character (see text)"
+      },
+      {
+        "key": "DURATION",
+        "value": "4d12 hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsc"
+      },
+      {
+        "key": "DESC",
+        "value": "Changes weather in local area."
+      }
+    ],
+    "mods": [
+      {
+        "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_spells.lst",
+        "line": 690,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Black Magician=6|Blessed,Shaman (DL)=7"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "2 miles"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Two-mile-radius circle, centered on the character (see text)"
+      },
+      {
+        "key": "DURATION",
+        "value": "4d12 hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsc"
+      },
+      {
+        "key": "DESC",
+        "value": "Changes weather in local area."
+      },
+      {
+        "key": "CLASSES",
+        "value": "Black Magician=6|Blessed,Shaman (DL)=7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_spells.lst",
+    "sha256": "e52ad4fd51595fd62da4bc103fce5bc15ac9654242e14ab78dc3092edcd9f5ff",
+    "line": 109,
+    "record_key": "Control Weather"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

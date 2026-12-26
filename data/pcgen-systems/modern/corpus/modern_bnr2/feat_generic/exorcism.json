@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:37Z",
+  "data": {
+    "key": "Exorcism",
+    "name": "Exorcism",
+    "description": "Exorcism allows you to assist in the removal of supernatural compulsion most commonly in the form of demonic possession or black magic. Exorcism is an ancient practice and is mentioned in as far back as Egyptian and Babylonian literature.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "SacredRitual"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Arcane Lore)=3,Knowledge (Theology and Philosophy)=3"
+      },
+      {
+        "key": "DESC",
+        "value": "Exorcism allows you to assist in the removal of supernatural compulsion most commonly in the form of demonic possession or black magic. Exorcism is an ancient practice and is mentioned in as far back as Egyptian and Babylonian literature."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_relics/bnr2_feat.lst",
+    "sha256": "0afccca32638ae9ea4cad74fd1125e1f9c6ea56e82742b68140d00ed76cc35b2",
+    "line": 56,
+    "record_key": "Exorcism"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

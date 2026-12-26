@@ -1,0 +1,795 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Wizard",
+    "name": "Wizard",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ClassesII"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Draconic"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Abjuration|PREVARGTEQ:ProhibitAbjuration,1"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Conjuration|PREVARGTEQ:ProhibitConjuration,1"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Divination|PREVARGTEQ:ProhibitDivination,1"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Enchantment|PREVARGTEQ:ProhibitEnchantment,1"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Evocation|PREVARGTEQ:ProhibitEvocation,1"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Illusion|PREVARGTEQ:ProhibitIllusion,1"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Necromancy|PREVARGTEQ:ProhibitNecromancy,1"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Transmutation|PREVARGTEQ:ProhibitTransmutation,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardLVL|CL"
+      },
+      {
+        "key": "ROLE",
+        "value": "Wizard"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Wiz"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_classes.lst",
+        "line": 884,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|ClassBABPoor*1/2|TYPE=ClassBABPoor|PREVAREQ:UseFractionalBAB,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ClassesII"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Draconic"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Abjuration|PREVARGTEQ:ProhibitAbjuration,1"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Conjuration|PREVARGTEQ:ProhibitConjuration,1"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Divination|PREVARGTEQ:ProhibitDivination,1"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Enchantment|PREVARGTEQ:ProhibitEnchantment,1"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Evocation|PREVARGTEQ:ProhibitEvocation,1"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Illusion|PREVARGTEQ:ProhibitIllusion,1"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Necromancy|PREVARGTEQ:ProhibitNecromancy,1"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "SCHOOL.Transmutation|PREVARGTEQ:ProhibitTransmutation,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardLVL|CL"
+      },
+      {
+        "key": "ROLE",
+        "value": "Wizard"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Wiz"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|ClassBABPoor*1/2|TYPE=ClassBABPoor|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 364,
+        "head": "CLASS:Wizard",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Decipher Script|TYPE=Knowledge|TYPE=Profession|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 366,
+        "head": "CLASS:Wizard",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "YES"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Wizard|CL"
+          }
+        ]
+      },
+      {
+        "line": 367,
+        "head": "SUBCLASS:Abjurer",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "2"
+          },
+          {
+            "key": "PROHIBITCOST",
+            "value": "1"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Abjuration"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 368,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Abjurer Learning Bonus"
+          }
+        ]
+      },
+      {
+        "line": 369,
+        "head": "SUBCLASS:Conjurer",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "2"
+          },
+          {
+            "key": "PROHIBITCOST",
+            "value": "1"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Conjuration"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 370,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Conjurer Learning Bonus"
+          }
+        ]
+      },
+      {
+        "line": 371,
+        "head": "SUBCLASS:Diviner",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "1"
+          },
+          {
+            "key": "PROHIBITCOST",
+            "value": "0"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Divination"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 372,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Diviner Learning Bonus"
+          }
+        ]
+      },
+      {
+        "line": 373,
+        "head": "SUBCLASS:Enchanter",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "2"
+          },
+          {
+            "key": "PROHIBITCOST",
+            "value": "1"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Enchantment"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 374,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Enchanter Learning Bonus"
+          }
+        ]
+      },
+      {
+        "line": 375,
+        "head": "SUBCLASS:Evoker",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "2"
+          },
+          {
+            "key": "PROHIBITCOST",
+            "value": "1"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Evocation"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 376,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Evoker Learning Bonus"
+          }
+        ]
+      },
+      {
+        "line": 377,
+        "head": "SUBCLASS:Illusionist",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "2"
+          },
+          {
+            "key": "PROHIBITCOST",
+            "value": "1"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Illusion"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 378,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Illusionist Learning Bonus"
+          }
+        ]
+      },
+      {
+        "line": 379,
+        "head": "SUBCLASS:Necromancer",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "2"
+          },
+          {
+            "key": "PROHIBITCOST",
+            "value": "1"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Necromancy"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 380,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Necromancer Learning Bonus"
+          }
+        ]
+      },
+      {
+        "line": 381,
+        "head": "SUBCLASS:Transmuter",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "2"
+          },
+          {
+            "key": "PROHIBITCOST",
+            "value": "1"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Transmutation"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 382,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Transmuter Learning Bonus"
+          }
+        ]
+      },
+      {
+        "line": 384,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wizard Class Feature|AUTOMATIC|Wizard ~ Weapon and Armor Proficiency|!PREABILITY:1,CATEGORY=ACF,TYPE.WizardProficiencies"
+          }
+        ]
+      },
+      {
+        "line": 385,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wizard Class Feature|AUTOMATIC|Wizard ~ Spells"
+          }
+        ]
+      },
+      {
+        "line": 386,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wizard Class Feature|AUTOMATIC|Wizard ~ Bonus Languages"
+          }
+        ]
+      },
+      {
+        "line": 387,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wizard Class Feature|AUTOMATIC|Wizard ~ Familiar|!PREABILITY:1,CATEGORY=ACF,TYPE.WizardFamiliar,TYPE.WizardSummonFamiliar"
+          }
+        ]
+      },
+      {
+        "line": 388,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wizard Class Feature|AUTOMATIC|Wizard ~ Scribe Scroll|!PREABILITY:1,CATEGORY=ACF,TYPE.WizardScribeScroll"
+          }
+        ]
+      },
+      {
+        "line": 389,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wizard Class Feature|AUTOMATIC|Wizard ~ Bonus Feats|!PREABILITY:1,CATEGORY=ACF,TYPE.WizardBonusFeat"
+          }
+        ]
+      },
+      {
+        "line": 390,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wizard Class Feature|AUTOMATIC|Wizard ~ Spellbooks"
+          }
+        ]
+      },
+      {
+        "line": 392,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          }
+        ]
+      },
+      {
+        "line": 393,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          }
+        ]
+      },
+      {
+        "line": 394,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 395,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 396,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 397,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 398,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 399,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 400,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 401,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 402,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 403,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 404,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 405,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 406,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 407,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 408,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 409,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 410,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 411,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4,4,4,4"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_classes.lst",
+    "sha256": "8080038038100f7326f4b23b2dfb30082e436a7a079f6be3e936a98b2306a6ca",
+    "line": 362,
+    "record_key": "Wizard"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Grant of Aid ~ Mighty",
+    "name": "Grant of Aid / Mighty",
+    "description": "(+3 CP) adds the character's (Con Mod) to the amount of HP damage healed and +1 to either of the other options.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Grant of Aid ~ Mighty"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Grant of Aid_1b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Grant of Aid"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) adds the character's (Con Mod) to the amount of HP damage healed and +1 to either of the other options."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GrantOfAidBonusHP|CON"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 279,
+    "record_key": "Grant of Aid ~ Mighty"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Axe of the Dwarvish Lords",
+    "name": "Axe of the Dwarvish Lords",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Waraxe (Dwarven)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Epic.Artifact.Major.Weapon.Melee.Martial.Exotic.Specific.Dwarven.Slashing.Axe"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "BANE_M|Humanoids (goblinoid).KEEN.MAGIC_COST|-1620300.MWORKW.PLUS_6_WEAP.STEEL.THROW"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicArtifacts"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Armorsmithing),Craft (Blacksmithing),Craft (Gemcutting),Craft (Stonemasonry),Craft (Weaponsmithing)|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2|!PRERACE:1,Dwarf%"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|PRERACE:1,Dwarf%"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|WIELDCATEGORY|-1|PREABILITY:1,CATEGORY=FEAT,Exotic Weapon Proficiency (Waraxe (Dwarven))|PRESTAT:1,STR=13"
+      },
+      {
+        "key": "SPROP",
+        "value": "Can summon an elder earth elemental (as summon monster IX; duration 20 rounds) 1/wk"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equip_epic.lst",
+    "sha256": "7b36c06eb75b479f04caa9c505f8b48aab54e091845c033090f03df88d8260e4",
+    "line": 226,
+    "record_key": "Axe of the Dwarvish Lords"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Empty Mind",
+    "name": "Empty Mind",
+    "description": "Hides your mind in an expanse of vacuous conception",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic.Defense Mode"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Defense Mode"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "None"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsioniccombat"
+      },
+      {
+        "key": "DESC",
+        "value": "Hides your mind in an expanse of vacuous conception|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 621,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "A manifester can raise empty mind as a reaction in response to a psionic attack mode, even if he or she has already taken the full allotment of actions for the round (unless the manifester is flat-footed or out of power points).  Cross-reference this defense with the attack mode on Table: Psionic Combat DC Modifiers to get the appropriate modifier to the Will save DC.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic.Defense Mode"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Defense Mode"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "None"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsioniccombat"
+      },
+      {
+        "key": "DESC",
+        "value": "Hides your mind in an expanse of vacuous conception|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "A manifester can raise empty mind as a reaction in response to a psionic attack mode, even if he or she has already taken the full allotment of actions for the round (unless the manifester is flat-footed or out of power points).  Cross-reference this defense with the attack mode on Table: Psionic Combat DC Modifiers to get the appropriate modifier to the Will save DC.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 320,
+    "record_key": "Empty Mind"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

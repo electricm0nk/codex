@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Precise Shot",
+    "name": "Precise Shot",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Precise Shot",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "GMan"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/timeline/roaring20s_feats_mod.lst",
+    "sha256": "e5af341103ed9d4db9132969882c63d03714b9fc40ad4ed1636484f5d46f7c5d",
+    "line": 37,
+    "record_key": "CATEGORY=FEAT|Precise Shot.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

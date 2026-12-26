@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Swift Scion Ability ~ Swift Tracker",
+    "name": "Swift Tracker",
+    "description": "If a swift scion has the Track feat, she may select this special ability. A swift scion with this ability can move at her normal speed while following tracks without taking the normal -5 penalty. She takes only a -10 penalty (instead of the normal -20) when moving at up to twice normal speed while tracking.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Swift Scion Ability ~ Swift Tracker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SwiftScionAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "If a swift scion has the Track feat, she may select this special ability. A swift scion with this ability can move at her normal speed while following tracks without taking the normal -5 penalty. She takes only a -10 penalty (instead of the normal -20) when moving at up to twice normal speed while tracking."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 385,
+    "record_key": "Swift Scion Ability ~ Swift Tracker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

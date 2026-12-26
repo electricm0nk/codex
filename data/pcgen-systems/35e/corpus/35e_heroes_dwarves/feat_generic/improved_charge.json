@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:18Z",
+  "data": {
+    "key": "Improved Charge",
+    "name": "Improved Charge",
+    "description": "Your charge strikes your enemy like a blow from the hammer of the gods.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "1"
+      },
+      {
+        "key": "DESC",
+        "value": "Your charge strikes your enemy like a blow from the hammer of the gods."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+    "sha256": "19b47ea401777e0e25d875bd9369aa063e37f0dbb7e7a2759eedfdbff4f6c94c",
+    "line": 14,
+    "record_key": "Improved Charge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

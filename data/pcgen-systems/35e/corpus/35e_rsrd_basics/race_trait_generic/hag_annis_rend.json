@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Hag Annis ~ Rend",
+    "name": "Rend",
+    "description": "An annis that hits with both claw attacks latches onto the opponent's body and tears the flesh. This attack automatically deals an extra 2d6+10 points of damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hag Annis ~ Rend"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AnnisRaceTrait.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "An annis that hits with both claw attacks latches onto the opponent's body and tears the flesh. This attack automatically deals an extra 2d6+10 points of damage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1886,
+    "record_key": "Hag Annis ~ Rend"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

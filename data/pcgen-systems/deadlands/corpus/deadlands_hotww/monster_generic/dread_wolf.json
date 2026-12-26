@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Dread Wolf",
+    "name": "Dread Wolf",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,35"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|1"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Piercing.Slashing.Bludgeoning,*1,1d8"
+      },
+      {
+        "key": "SAB",
+        "value": "Howl(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Disease(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Wolfpack(Ex)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Beast:3"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Beast"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "4,9"
+      },
+      {
+        "key": "CR",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesd.lst",
+    "sha256": "e6ef4f945769283a50592d6cca4dbdc4746f19df14de87c133efa8b6302866d5",
+    "line": 10,
+    "record_key": "Dread Wolf"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

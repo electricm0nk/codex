@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Spitting Cobra Poison",
+    "name": "Spitting Cobra Poison",
+    "description": "Poison attacks deal initial damage and possibly secondary damage a minute later to the opponent on failed Fortitude saves (DC %1).",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.AttackOption"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Poison (Ex) DC %|PoisonDC"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PoisonDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Poison attacks deal initial damage and possibly secondary damage a minute later to the opponent on failed Fortitude saves (DC %1).|PoisonDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PoisonDC|10+HD+CON|TYPE=Base"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "TypesSubtypesAbilities"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_abilities_class.lst",
+    "sha256": "9f73acfc63d11a7b05453028d98f444032111968fda59acb7bf11a0044251f90",
+    "line": 283,
+    "record_key": "Spitting Cobra Poison"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:10Z",
+  "data": {
+    "key": "Personal Weapon Focus",
+    "name": "Personal Weapon Focus",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.CombatHeroTalent.FirearmsTraining"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SAB",
+        "value": "Personal Weapon Focus (%CHOICE)"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "WEAPONPROFICIENCY|PC"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=%LIST|TOHIT|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/swords_edge_publishing/roles_and_classes/combat_hero/combathero_abilities_talents.lst",
+    "sha256": "022568fec85672e3fc70be58e39f4de59a2022c5cf7a7c9ad281569f84fba028",
+    "line": 13,
+    "record_key": "Personal Weapon Focus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:14Z",
+  "data": {
+    "key": "Nightfall",
+    "name": "Nightfall",
+    "description": "Unnatural darkness falls over entire area.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Plane of Shadow=8"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Darkness"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 minute"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL*100)-ft. radius emanation from object touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) days"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "COST",
+        "value": "1000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "DESC",
+        "value": "Unnatural darkness falls over entire area."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/lions_den_press/secrets_of_the_planes/planar_magic/planarmagic_spells.lst",
+    "sha256": "7bf785b661388885fc5075d2d923249351de4d47537151230407017f72943f8d",
+    "line": 41,
+    "record_key": "Nightfall"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

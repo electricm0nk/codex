@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Half-Elf Perception",
+    "name": "+1 racial bonus on Listen, Search, and Spot checks.",
+    "description": "+1 racial bonus on Listen, Search, and Spot checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Elf Perception"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special ABility"
+      },
+      {
+        "key": "TYPE",
+        "value": "HalfElfRacialTrait"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 racial bonus on Listen, Search, and Spot checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen,Search,Spot|1|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 209,
+    "record_key": "Half-Elf Perception"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "HUD_SFTWR_BIOSNSR",
+    "name": "HUD Software (Biosensor)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "HUD_SFTWR_BIOSNSR"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods"
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,HUD"
+      },
+      {
+        "key": "SPROP",
+        "value": "identify exactly how many hit points a target has left"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_gadgets.lst",
+    "sha256": "fe25411b0027153ff1ecec4616cf668a33f24ee1841cf9b28e405236dbb54e13",
+    "line": 125,
+    "record_key": "HUD_SFTWR_BIOSNSR"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

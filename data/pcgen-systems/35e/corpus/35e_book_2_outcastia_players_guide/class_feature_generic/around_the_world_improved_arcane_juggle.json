@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Around the World ~ Improved Arcane Juggle",
+    "name": "Around the World",
+    "description": "The arcane juggler can manipulate the arcane juggle to create a circular juggling force centered on him. This gives him a +2 magical bonus to all Perform checks when attempting special juggling maneuvers as well as providing a +4 concealment bonus to armor class as the arcane juggling force and the items surround him.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Around the World ~ Improved Arcane Juggle"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.ArcaneJugglerImprovedArcaneJuggle"
+      },
+      {
+        "key": "DESC",
+        "value": "The arcane juggler can manipulate the arcane juggle to create a circular juggling force centered on him. This gives him a +2 magical bonus to all Perform checks when attempting special juggling maneuvers as well as providing a +4 concealment bonus to armor class as the arcane juggling force and the items surround him."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 13,
+    "record_key": "Around the World ~ Improved Arcane Juggle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

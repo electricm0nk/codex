@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Create Relic ~ Eclipse",
+    "name": "Create Relic",
+    "description": "(6 CP). Another classical way to create weird and wonderful devices, Create Relic allows you to invest CP directly into items. Each 1 CP permanently invested in such an item grants it 6 CP worth of abilities to bestow on the user. While this is permanently weakens you, and creates items which are intimately tied to you, it does allow the creation of truly impressive devices without having to expend a lot of CP on special abilities. Such items are very good links to you for certain magical activities. &nl;(6 CP). Each 1 CP permanently invested in such an item grants it 6 CP worth of abilities to bestow on the user.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Create Relic ~ Eclipse"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable.ItemCreation"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Another classical way to create weird and wonderful devices, Create Relic allows you to invest CP directly into items. Each 1 CP permanently invested in such an item grants it 6 CP worth of abilities to bestow on the user. While this is permanently weakens you, and creates items which are intimately tied to you, it does allow the creation of truly impressive devices without having to expend a lot of CP on special abilities. Such items are very good links to you for certain magical activities."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;(6 CP). Each 1 CP permanently invested in such an item grants it 6 CP worth of abilities to bestow on the user."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Additional Info"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 205,
+    "record_key": "Create Relic ~ Eclipse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

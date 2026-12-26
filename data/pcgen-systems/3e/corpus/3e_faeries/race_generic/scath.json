@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Scath",
+    "name": "Scath",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "HIGHESTLEVELCLASS"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Aquan,Common,Terran"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|Scath|TL"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|CLASS.Scath|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Fae|Fey|Sylvan|Undercommon"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fey Blood|Fey Racial - Scath|Light Sensitivity"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Fey"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=max(TL,1)|Dispel Magic,13+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=max(TL,1)|Deeper Darkness,13+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_races.lst",
+    "sha256": "341d3086aa7acb71c4e9cbbfa0e42d6910d8fe9faae0945a642617c0b62472c2",
+    "line": 15,
+    "record_key": "Scath"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:23Z",
+  "data": {
+    "key": "Astral Construct (6th Level)",
+    "name": "Astral Construct (6th Level)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Astral Construct"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Astral Construct Menu B Ability|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|15|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|22"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HasLowLightVision|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Astral Construct (6th Level)"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Weapon.Natural.Melee.Bludgeoning,*2,1d8"
+      },
+      {
+        "key": "DR",
+        "value": "10/Magic"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Construct (Mindless):10"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Mindless"
+      },
+      {
+        "key": "TYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "CR",
+        "value": "7"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicMonsters"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_races.lst",
+    "sha256": "edcd3e69d317444412f218adbde1e98c3a5c39845ce8c2e6a025adce35525e79",
+    "line": 25,
+    "record_key": "Astral Construct (6th Level)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

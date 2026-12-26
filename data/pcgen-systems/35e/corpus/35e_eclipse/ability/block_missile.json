@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Block ~ Missile",
+    "name": "Block / Missile",
+    "description": "Block lets a character counter an incoming missile attack with DC %1 Reflex save once per round. In general, each Block attempt uses up an Attack of Opportunity and provides Great Immunity to the attack (Stops 60 Points of Damage). Attackers may give up part of their BAB to increase the Block save DC on a 1-to-1 basis.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Block ~ Missile"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Block_1a_Missile"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BlockMissileDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Block lets a character counter an incoming missile attack with DC %1 Reflex save once per round. In general, each Block attempt uses up an Attack of Opportunity and provides Great Immunity to the attack (Stops 60 Points of Damage). Attackers may give up part of their BAB to increase the Block save DC on a 1-to-1 basis.|BlockMissileDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlockMissileDC|20"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 36,
+    "record_key": "Block ~ Missile"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

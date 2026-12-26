@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Mask of the Dover",
+    "name": "Mask of the Dover",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Headgear"
+      },
+      {
+        "key": "COST",
+        "value": "18720"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=Deflection|PREALIGN:LG,NG,CG"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|-3|TYPE=Deflection|!PREALIGN:LG,NG,CG"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen|6|TYPE=Insight|PREALIGN:LG,NG,CG"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen|-6|TYPE=Insight|!PREALIGN:LG,NG,CG"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_wondrous.lst",
+    "sha256": "78871c8ee031c6f5b6ce39b419ed831f0438b5534aad7efe41c5ce995def2596",
+    "line": 20,
+    "record_key": "Mask of the Dover"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

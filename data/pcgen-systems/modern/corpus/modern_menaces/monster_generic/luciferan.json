@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:24Z",
+  "data": {
+    "key": "Luciferan",
+    "name": "Luciferan",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|M"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30,Fly,40"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Intimidate|2|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON,CHA|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX,INT,WIS|2"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Intimidate|Knowledge (Arcane Lore)"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Aramaic"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Body Glow|Immolation"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Slashing,*2,1d4"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:2"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "TYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Outsider"
+      },
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MenaceCreaturesJ-Z"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/menaces/menaces_races_j-z.lst",
+    "sha256": "f87267953f16258619b3dfebc2e106030b414905a6e3ee7d594b39f138d0c111",
+    "line": 12,
+    "record_key": "Luciferan"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:39Z",
+  "data": {
+    "key": "Bodyguard",
+    "name": "Bodyguard",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 43,
+        "head": "CLASS:Bodyguard",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Great Fortitude,Improved Initiative"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "CLASS:Bodyguard",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Handle Animal|Intimidate|Jump|Ride|Sense Motive|Swim"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Sworn Charge ~ Bodyguard"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Reflexive Defence ~ Bodyguard"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Screen Defence ~ Bodyguard"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Undying Defence ~ Bodyguard"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Acceptance of Pain ~ Bodyguard"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_classes.lst",
+    "sha256": "ec4b1db0a6e12042c75321917543584d524636343d451f0e1eaf181f94ca0ea4",
+    "line": 41,
+    "record_key": "Bodyguard"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

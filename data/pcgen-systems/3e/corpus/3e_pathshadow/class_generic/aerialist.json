@@ -1,0 +1,204 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Aerialist",
+    "name": "Aerialist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.1, Aerialist"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Aer"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 31,
+        "head": "CLASS:Aerialist",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Ambidexterity,Skill Focus (Tumble)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Escape Artist=8,Jump=8,Perform=8,Tumble=8"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "CLASS:Aerialist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Climb|TYPE=Craft|Diplomacy|Disguise|Escape Artist|Gather Information|Handle Animal|Hide|Intimidate|Jump|Listen|Move Silently|Perform|Pick Pocket|Read Lips|Search|Sense Motive|Spellcraft|Spot|Tumble|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Aerialist Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Exotic Weapon Proficiency|1"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Untouchable (+% dodge bonus to AC)|UntouchableDodgeBonus"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|UntouchableDodgeBonus|CL/2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SneakAttackDice|(CL+1)/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "UntouchableDodgeBonus|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sneak Attack"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Pefect Balance (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodge|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Uncanny Dodge"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Aerialist Evasion"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodge|1"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Blink of an Eye (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Defensive Roll (Ex)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_classes_prestige.lst",
+    "sha256": "686bf9693e4f2913e34312e310e7fd81b1d9bff674b18be15022510bdf50f76a",
+    "line": 29,
+    "record_key": "Aerialist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

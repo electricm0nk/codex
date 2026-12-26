@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:11Z",
+  "data": {
+    "key": "Gotthammer (Avenging Angel)",
+    "name": "Gotthammer (Avenging Angel)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|M"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30,Fly,60"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|17|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|18"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|8"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Escape Artist|Hide|Intimidate|Knowledge (Theology and Philosophy)|Listen|Move Silently|Read/Write Language|Sense Motive|SPEAK LANGUAGE|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Archaic Weaponsmaster ~ Imbue Weapon|Aura of Menace|Call/Dismiss Weapon|Greater Incarnation|Keen Vision|Tongues"
+      },
+      {
+        "key": "DR",
+        "value": "10/+1"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:14"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "TYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Outsider"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Acid Resistance 10"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Fire Resistance 10"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Ballistic Immunity"
+      },
+      {
+        "key": "CR",
+        "value": "15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_races.lst",
+    "sha256": "41a5fed10e6ad7e0e0a709cc6cf42a747368a8a244b1da638e068ce0e60d0eae",
+    "line": 15,
+    "record_key": "Gotthammer (Avenging Angel)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

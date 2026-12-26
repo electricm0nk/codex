@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:55:15Z",
+  "data": {
+    "key": "Death Move",
+    "name": "Death Move",
+    "description": "After defeating an enemy you may perform a special death move to intimidate other opponants and sway observers.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "6"
+      },
+      {
+        "key": "DESC",
+        "value": "After defeating an enemy you may perform a special death move to intimidate other opponants and sway observers."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/gladiator_sands_of_death/gladiatorfeats.lst",
+    "sha256": "afbcdb78897d92d4598268c7d969005c2582c96d783c08762d638846a7efacda",
+    "line": 13,
+    "record_key": "Death Move"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

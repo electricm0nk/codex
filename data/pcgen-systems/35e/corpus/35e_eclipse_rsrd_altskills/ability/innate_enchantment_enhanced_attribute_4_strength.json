@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L2 ~ STR +4",
+    "name": "Innate Enchantment / Enhanced Attribute (+4 Strength)",
+    "description": "&nl;[At Will] Grants +4 Enhancement Bonus to Strength",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L2 ~ STR +4"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_02_Enhance_Attribute_1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;[At Will] Grants +4 Enhancement Bonus to Strength"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4|TYPE=Enchantment"
+      },
+      {
+        "key": "COST",
+        "value": "8400"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 440,
+    "record_key": "Innate Enchantment ~ L2 ~ STR +4"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

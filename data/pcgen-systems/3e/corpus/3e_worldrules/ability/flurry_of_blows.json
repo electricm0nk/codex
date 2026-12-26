@@ -1,0 +1,352 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Flurry of Blows",
+    "name": "Flurry of Blows",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FlurryOfBlows|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FlurryOfBlows|1"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 453,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FlurryLVL|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "GreaterFlurry|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FlurryLVL|MonkLVL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|GreaterFlurry|(FlurryLVL>=11)|!PREABILITY:1,CATEGORY=ACF,TYPE.MonkGreaterFlurry"
+          }
+        ]
+      },
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 454,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FlurryAttacks|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FlurryAttacks|2+(FlurryLVL>=6)+(FlurryLVL>=10)+(FlurryLVL>=14)+(FlurryLVL>=18)"
+          }
+        ]
+      },
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 455,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FAB|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FAB|-2"
+          }
+        ]
+      },
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 456,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FAB_1|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FAB_1|FAB"
+          }
+        ]
+      },
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 457,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FAB_2|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FAB_2|FAB"
+          }
+        ]
+      },
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 458,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FAB_3|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FAB_3|FAB-3"
+          }
+        ]
+      },
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 459,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FAB_4|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FAB_4|FAB-6"
+          }
+        ]
+      },
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 460,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FAB_5|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FAB_5|FAB-9"
+          }
+        ]
+      },
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 461,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FAB_6|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FAB_6|FAB-12"
+          }
+        ]
+      },
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 462,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FAB_7|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FAB_7|FAB"
+          }
+        ]
+      },
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 463,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FAB_8|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FAB_8|FAB"
+          }
+        ]
+      },
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 464,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FAB_9|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FAB_9|FAB"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FlurryOfBlows|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FlurryOfBlows|1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FlurryLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GreaterFlurry|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FlurryLVL|MonkLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GreaterFlurry|(FlurryLVL>=11)|!PREABILITY:1,CATEGORY=ACF,TYPE.MonkGreaterFlurry"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FlurryAttacks|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FlurryAttacks|2+(FlurryLVL>=6)+(FlurryLVL>=10)+(FlurryLVL>=14)+(FlurryLVL>=18)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FAB|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FAB|-2"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FAB_1|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FAB_1|FAB"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FAB_2|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FAB_2|FAB"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FAB_3|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FAB_3|FAB-3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FAB_4|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FAB_4|FAB-6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FAB_5|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FAB_5|FAB-9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FAB_6|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FAB_6|FAB-12"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FAB_7|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FAB_7|FAB"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FAB_8|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FAB_8|FAB"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FAB_9|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FAB_9|FAB"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 451,
+    "record_key": "Flurry of Blows"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

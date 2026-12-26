@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "True Domination",
+    "name": "True Domination",
+    "description": "Dominated subjects less likely to defy your will",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Compulsion|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One humanoid of Medium-size or smaller"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) days"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "Dominated subjects less likely to defy your will|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 597,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester can control the actions of any humanoid of Medium-size or smaller. The manifester establishes a telepathic link with the subject's mind. If the manifester and the subject share a common language, the manifester can generally force the subject to perform as he or she desires, within the limits of the subject's abilities. If no common language is shared, the manifester can only communicate basic commands. The manifester knows what the subject is experiencing but does not receive direct sensory input from him or her. Subjects resist this control, and those forced to take actions against their natures receive a new saving throw with a penalty of -10.  If the subject fails the save, the action is carried out, but on a success the power is broken. Obviously self-destructive orders may be carried out if the above save is failed. Once control is established, the range at which it can be exercised is unlimited, as long as the manifester and subject are on the same plane. The manifester need not see the subject to control it. Protection from evil or a similar spell or power can prevent the manifester from exercising control or using the telepathic link while the subject is so warded, but it does not prevent the establishment of domination or negate it.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Compulsion|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One humanoid of Medium-size or smaller"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) days"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "Dominated subjects less likely to defy your will|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester can control the actions of any humanoid of Medium-size or smaller. The manifester establishes a telepathic link with the subject's mind. If the manifester and the subject share a common language, the manifester can generally force the subject to perform as he or she desires, within the limits of the subject's abilities. If no common language is shared, the manifester can only communicate basic commands. The manifester knows what the subject is experiencing but does not receive direct sensory input from him or her. Subjects resist this control, and those forced to take actions against their natures receive a new saving throw with a penalty of -10.  If the subject fails the save, the action is carried out, but on a success the power is broken. Obviously self-destructive orders may be carried out if the above save is failed. Once control is established, the range at which it can be exercised is unlimited, as long as the manifester and subject are on the same plane. The manifester need not see the subject to control it. Protection from evil or a similar spell or power can prevent the manifester from exercising control or using the telepathic link while the subject is so warded, but it does not prevent the establishment of domination or negate it.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 296,
+    "record_key": "True Domination"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

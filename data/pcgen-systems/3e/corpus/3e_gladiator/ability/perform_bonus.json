@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:55:15Z",
+  "data": {
+    "key": "Perform Bonus ~ Gladiator Champion",
+    "name": "Perform Bonus",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Perform Bonus ~ Gladiator Champion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Gladiator Champion_3"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GladiatorChampionPerformBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1|GladiatorChampionPerformBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform|GladiatorChampionPerformBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/gladiator_sands_of_death/gladiator_abilities.lst",
+    "sha256": "4525fc3f19237a30da1e7cf0ced3b819f4f0051fbb3680870689044c8d606884",
+    "line": 14,
+    "record_key": "Perform Bonus ~ Gladiator Champion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

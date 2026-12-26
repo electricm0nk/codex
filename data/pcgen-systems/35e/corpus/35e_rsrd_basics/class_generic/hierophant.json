@@ -1,0 +1,207 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Hierophant",
+    "name": "Hierophant",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HierophantLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HierophantLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Hie"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_classes.lst",
+        "line": 919,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|ClassBABPoor*1/2|TYPE=ClassBABPoor|PREVAREQ:UseFractionalBAB,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HierophantLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HierophantLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Hie"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|ClassBABPoor*1/2|TYPE=ClassBABPoor|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 748,
+        "head": "CLASS:Hierophant",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,TYPE=Metamagic"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Religion)=15"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Divine=7"
+          }
+        ]
+      },
+      {
+        "line": 750,
+        "head": "CLASS:Hierophant",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Heal|Knowledge (Arcana)|Knowledge (Religion)|TYPE=Profession|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 752,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Hierophant Class Feature|AUTOMATIC|Hierophant ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 753,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Hierophant Class Feature|AUTOMATIC|Hierophant ~ Spells and Caster Level"
+          }
+        ]
+      },
+      {
+        "line": 754,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Hierophant Class Feature|AUTOMATIC|Hierophant ~ Special Ability"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_classes.lst",
+    "sha256": "8080038038100f7326f4b23b2dfb30082e436a7a079f6be3e936a98b2306a6ca",
+    "line": 746,
+    "record_key": "Hierophant"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

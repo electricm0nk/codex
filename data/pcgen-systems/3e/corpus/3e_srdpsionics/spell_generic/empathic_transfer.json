@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Empathic Transfer",
+    "name": "Empathic Transfer",
+    "description": "You transfer the hurts of others to you",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=1"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "You transfer the hurts of others to you|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 431,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "When a character manifests this power, he or she can transfer up to 8 points of damage per manifester level from the subject creature to him or herself. Alternatively, the manifester can absorb one poison or one disease afflicting the subject creature into him or herself. When the character absorbs a poison or disease, he or she does not absorb the damage done previously dealt by the affliction, but does take up the burden of making the secondary and/or continuing Fortitude saves against the affliction. Finally, the character can choose to transfer up to 1 point of temporary ability damage per manifester level from the subject to him or herself.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=1"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "You transfer the hurts of others to you|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "When a character manifests this power, he or she can transfer up to 8 points of damage per manifester level from the subject creature to him or herself. Alternatively, the manifester can absorb one poison or one disease afflicting the subject creature into him or herself. When the character absorbs a poison or disease, he or she does not absorb the damage done previously dealt by the affliction, but does take up the burden of making the secondary and/or continuing Fortitude saves against the affliction. Finally, the character can choose to transfer up to 1 point of temporary ability damage per manifester level from the subject to him or herself.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 116,
+    "record_key": "Empathic Transfer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

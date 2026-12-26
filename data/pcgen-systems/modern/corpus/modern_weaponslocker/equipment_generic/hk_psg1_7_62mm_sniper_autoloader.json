@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "HK PSG1 (7.62mm Sniper Autoloader)",
+    "name": "HK PSG1 (7.62mm Sniper Autoloader)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|HK PSG1"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Sniper.Container.Ballistic.DeadAim.Military.Semiauto.Projectile"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=1"
+      },
+      {
+        "key": "COST",
+        "value": "19"
+      },
+      {
+        "key": "WT",
+        "value": "18"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MASTERCRAFT_WEAP_HIT_1.SCP_STD"
+      },
+      {
+        "key": "RANGE",
+        "value": "100"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|1|PREABILITY:1,CATEGORY=FEAT,Dead Aim"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine 1,6x Scope,Lic(+1)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_sniper.lst",
+    "sha256": "a10529e068d5ac15c7135974e6995c6f906f50a406e65e3529076258942271ff",
+    "line": 146,
+    "record_key": "HK PSG1 (7.62mm Sniper Autoloader)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

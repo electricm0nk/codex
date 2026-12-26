@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Creeping Reflexes",
+    "name": "Creeping Reflexes",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.FastTalent.Elusive"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Talent,TYPE=Elusive"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE=Defensive"
+      },
+      {
+        "key": "SAB",
+        "value": "Creeping Reflexes"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=9"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=14"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=18"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=19"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|1|PRECHECKBASE:1,Reflex=20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_abilities.lst",
+    "sha256": "6748a8edbc6b720ff7070c97343b6b6fc81e39a07fa9c4fc390bd1dc888c9f1f",
+    "line": 55,
+    "record_key": "Creeping Reflexes"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

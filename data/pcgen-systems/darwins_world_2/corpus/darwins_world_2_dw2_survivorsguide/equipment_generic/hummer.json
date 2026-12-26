@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:34Z",
+  "data": {
+    "key": "Hummer",
+    "name": "Hummer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.PreFall.Truck"
+      },
+      {
+        "key": "COST",
+        "value": "7000"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcrew|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vpass|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcargo|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vinit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vmaneuver|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vt_speed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vdefense|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhard|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhpee|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vsize|0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AAVEHICLE.ABVEH_CVR_T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.218"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcrew|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vpass|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcargo|1000"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vinit|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vmaneuver|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vt_speed|140"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vdefense|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhard|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhpee|38"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vsize|6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equip_vehicles.lst",
+    "sha256": "52c2e3c0c81b389de571a3607dce69c4325862ba05a266962abe62818fec0dfd",
+    "line": 14,
+    "record_key": "Hummer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:27Z",
+  "data": {
+    "key": "Fork Spell",
+    "name": "Fork Spell",
+    "description": "You can double the number of targets your spell has.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic.ArcaneSpecOp"
+      },
+      {
+        "key": "DESC",
+        "value": "You can double the number of targets your spell has."
+      },
+      {
+        "key": "ADDSPELLLEVEL",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_feats.lst",
+    "sha256": "39ea797388056d3fdf50c69e78880326711cbc67622e00e9971a1aa97bfb745e",
+    "line": 11,
+    "record_key": "Fork Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

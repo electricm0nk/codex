@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Friendly Agent",
+    "name": "Friendly Agent",
+    "description": "You have a sixth sense about the enemy and a trusting veneer to allies.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gnome.Human"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,NG,CG"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Gnome,Human"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a sixth sense about the enemy and a trusting veneer to allies."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_feats.lst",
+    "sha256": "b0a4f149691f7f3fedadfc1202a6980120906017de127d5ee35e07b8aae6ae21",
+    "line": 11,
+    "record_key": "Friendly Agent"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

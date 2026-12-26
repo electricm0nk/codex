@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Favors",
+    "name": "Favors",
+    "description": "(3 CP). Characters with favors have connections with a specified major group or with up to (Cha Mod + 3) notable individuals and can call on minor favors once in a while (usually once per game session). While vastly powerful contacts are possible, they're not recommended, at least to start with. Contacts sometimes ask for favors in return - and those are always about their big problems. While favors shouldn't dominate the game, they can still be quite important. You may take this ability multiple times. Each time it adds a new set of contacts with their own favor rating.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Favors_1a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(3 CP). Characters with favors have connections with a specified major group or with up to (Cha Mod + 3) notable individuals and can call on minor favors once in a while (usually once per game session). While vastly powerful contacts are possible, they're not recommended, at least to start with. Contacts sometimes ask for favors in return - and those are always about their big problems. While favors shouldn't dominate the game, they can still be quite important."
+      },
+      {
+        "key": "DESC",
+        "value": "You may take this ability multiple times. Each time it adds a new set of contacts with their own favor rating."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 271,
+    "record_key": "Favors"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Tainted Warrior ~ Taint Suppression",
+    "name": "Taint Suppression",
+    "description": "By definition, a tainted warrior is overwhelmed with taint, but this taint is not immediately obvious to onlookers. A tainted sorcerer's taint manifests in mental effects-delirium, anger, and cruelty-and in internal physical effects. If a tainted warrior is split open, the internal corruption is obvious: His body is full of vile liquids and distorted growths, even internal limbs. If a tainted warrior enters a tainted area, his corruption immediately manifests externally as well. Barring these two conditions, it is impossible to detect a tainted warrior based on appearance. A tainted warrior no longer applies his taint score as a penalty to his Constitution, and only applies one-half his taint score as a penalty to his Wisdom.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tainted Warrior ~ Taint Suppression"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Tainted WarriorClassFeature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "By definition, a tainted warrior is overwhelmed with taint, but this taint is not immediately obvious to onlookers. A tainted sorcerer's taint manifests in mental effects-delirium, anger, and cruelty-and in internal physical effects. If a tainted warrior is split open, the internal corruption is obvious: His body is full of vile liquids and distorted growths, even internal limbs. If a tainted warrior enters a tainted area, his corruption immediately manifests externally as well. Barring these two conditions, it is impossible to detect a tainted warrior based on appearance. A tainted warrior no longer applies his taint score as a penalty to his Constitution, and only applies one-half his taint score as a penalty to his Wisdom."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 400,
+    "record_key": "Tainted Warrior ~ Taint Suppression"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

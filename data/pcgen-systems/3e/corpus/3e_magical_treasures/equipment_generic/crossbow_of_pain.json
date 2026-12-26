@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:38Z",
+  "data": {
+    "key": "Crossbow of Pain",
+    "name": "Crossbow of Pain",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Crossbow (Light)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Simple.Ranged.Piercing.Projectile.Specific.Wooden.Container.Crossbow"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Bolt=1"
+      },
+      {
+        "key": "COST",
+        "value": "8335"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "80"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|1|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "See text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/netbook/magical_treasures/magical_treasures_equip_weaprangedspecific.lst",
+    "sha256": "26a5131c9c4092c838d03148792ac2e31e5cc5c15b10025006f1a7bbe30b1702",
+    "line": 5,
+    "record_key": "Crossbow of Pain"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

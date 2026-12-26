@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Infusion ~ Lifeshaping",
+    "name": "Path of Infusion / Lifeshaping",
+    "description": "(6 CP). Positive energy wielders may expend a Channeling attempt to duplicate the effects of Polymorph or Baleful Polymorph, but with a range of 60 feet and an instantaneous duration. In either case a Fortitude save at DC %1 (18 + Cha Mod) negates the effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Infusion ~ Lifeshaping"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_6f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutputOfInfusions"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Infusion ~ Forge of Will"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Positive energy wielders may expend a Channeling attempt to duplicate the effects of Polymorph or Baleful Polymorph, but with a range of 60 feet and an instantaneous duration. In either case a Fortitude save at DC %1 (18 + Cha Mod) negates the effect.|18+CHA"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 152,
+    "record_key": "Path of Infusion ~ Lifeshaping"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

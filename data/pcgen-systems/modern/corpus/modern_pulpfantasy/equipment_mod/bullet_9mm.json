@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Bullet (9mm)",
+    "name": "Bullet (9mm)",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Bullet (9mm)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.67"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_equip_weap_ammo.lst",
+    "sha256": "b338e9cce2d689a692bd7788938c4ea56ec048d841a7f49a25d7e3f7695b9860",
+    "line": 26,
+    "record_key": "Bullet (9mm).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

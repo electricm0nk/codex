@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:23:01Z",
+  "data": {
+    "member_types": [
+      "Degenerate_Skills",
+      "Resurrector_Skills",
+      "Visionary_Reinventor_Skills",
+      "Guardian_Skills",
+      "Hedonist_Skills",
+      "Advanced_Skills"
+    ],
+    "key": "Knowledge (Twisted Earth - class skill)",
+    "name": "Knowledge (Twisted Earth - class skill)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation_Skill.Academic_Skills"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,StrongSkills,FastSkills,ToughSkills,CharismaticSkills"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Arcane Lore)"
+      }
+    ],
+    "mods": [
+      {
+        "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+        "line": 320,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Degenerate_Skills.Resurrector_Skills.Visionary_Reinventor_Skills.Guardian_Skills.Hedonist_Skills.Advanced_Skills"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation_Skill.Academic_Skills"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,StrongSkills,FastSkills,ToughSkills,CharismaticSkills"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Arcane Lore)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Degenerate_Skills.Resurrector_Skills.Visionary_Reinventor_Skills.Guardian_Skills.Hedonist_Skills.Advanced_Skills"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 204,
+    "record_key": "Knowledge (Twisted Earth - class skill)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

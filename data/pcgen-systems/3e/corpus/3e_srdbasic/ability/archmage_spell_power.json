@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Archmage Spell Power",
+    "name": "Archmage Spell Power",
+    "description": "Your effective caster level increases by +1 (for purposes of determining level-dependent spell variables such as damage dice or range, and caster level checks only).",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Spell Power"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility.HighArcana.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Archmage=1"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Arcane=5"
+      },
+      {
+        "key": "DESC",
+        "value": "Your effective caster level increases by +1 (for purposes of determining level-dependent spell variables such as damage dice or range, and caster level checks only)."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "CLASS|PC[SpellType=Arcane]"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=%LIST;LEVEL=5|-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "This ability increases the archmage's effective caster level by +1 (for purposes of determining level-dependent spell variables such as damage dice or range, and caster level checks only). This ability costs one 5th-level spell slot."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_prestige.lst",
+    "sha256": "b24e5c067992b2d339c8400118ed382a8ad84a8e25f44f5ce986a0b66baf2a93",
+    "line": 35,
+    "record_key": "Archmage Spell Power"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

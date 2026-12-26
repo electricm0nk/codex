@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Arcane Archer ~ Hail of Arrows",
+    "name": "Hail of Arrows",
+    "description": "%1 maxium targets %2/day",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Archer ~ Hail of Arrows"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Arcane ArcherClassFeatures.SpecialAttack.SpellLike"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HailArrowsTargets|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HailArrowsTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 maxium targets %2/day|HailArrowsTargets|HailArrowsTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HailArrowsTargets|ArchaneArcherLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HailArrowsTimes|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "In lieu of her regular attacks, once per day an arcane archer of 8th level or higher can fire an arrow at each and every target within range, to a maximum of one target for every arcane archer level she has earned. Each attack uses the archer's primary attack bonus, and each enemy may only be targeted by a single arrow."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 627,
+    "record_key": "Arcane Archer ~ Hail of Arrows"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

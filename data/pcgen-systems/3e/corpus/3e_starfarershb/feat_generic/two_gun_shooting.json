@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "Two-Gun Shooting",
+    "name": "Two-Gun Shooting",
+    "description": "Penalties for firing two firearms are reduced by 2",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Penalties for firing two firearms are reduced by 2"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT-PRIMARY,TOHIT-SECONDARY|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_feats.lst",
+    "sha256": "017dbf4b18adae048acb65546a4be9cce0e3aa532c6697205069f3aa0d835fa5",
+    "line": 49,
+    "record_key": "Two-Gun Shooting"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

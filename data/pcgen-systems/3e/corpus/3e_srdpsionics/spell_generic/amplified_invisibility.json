@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Amplified Invisibility",
+    "name": "Amplified Invisibility",
+    "description": "As Invisibility except the power persists through one attack made by you",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=4"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal or touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You or creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (Harmless object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "As Invisibility except the power persists through one attack made by you|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 334,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The creature or object touched vanishes from sight, even from darkvision. If the recipient is a creature carrying gear, the gear vanishes, too. If manifest on someone else, neither the manifester nor his or her allies can see the subject, unless the manifester can normally see invisible things or employ psionics to do so. Items dropped or put down by an invisible creature become visible; items picked up disappear if tucked into the clothing or pouches worn by the creature. Light, however, never becomes invisible, although a source of light can become so. Any part of an item that the subject carries but that extends more than 10 feet from her becomes visible. The subject is not magically silenced, and certain other conditions can render the recipient detectable. The power ends the second time the subject attacks any creature. For purposes of this power, an \"attack\" includes any power targeting a foe or whose area or effect includes a foe. (Exactly who is a foe depends on the invisible character's perceptions.) Actions directed at unattended objects do not negate the power. Causing harm indirectly is not an attack. Note that powers that specifically affect allies but not foes are not attacks for this purpose, even when they include foes in their area. An invisible attacker gains a +2 bonus on his attack roll (for the two attacks, either melee or ranged, that are allowed before becoming visible), and the defender against such an attack loses any Dexterity bonus to Armor Class.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=4"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal or touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You or creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (Harmless object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "As Invisibility except the power persists through one attack made by you|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The creature or object touched vanishes from sight, even from darkvision. If the recipient is a creature carrying gear, the gear vanishes, too. If manifest on someone else, neither the manifester nor his or her allies can see the subject, unless the manifester can normally see invisible things or employ psionics to do so. Items dropped or put down by an invisible creature become visible; items picked up disappear if tucked into the clothing or pouches worn by the creature. Light, however, never becomes invisible, although a source of light can become so. Any part of an item that the subject carries but that extends more than 10 feet from her becomes visible. The subject is not magically silenced, and certain other conditions can render the recipient detectable. The power ends the second time the subject attacks any creature. For purposes of this power, an \"attack\" includes any power targeting a foe or whose area or effect includes a foe. (Exactly who is a foe depends on the invisible character's perceptions.) Actions directed at unattended objects do not negate the power. Causing harm indirectly is not an attack. Note that powers that specifically affect allies but not foes are not attacks for this purpose, even when they include foes in their area. An invisible attacker gains a +2 bonus on his attack roll (for the two attacks, either melee or ranged, that are allowed before becoming visible), and the defender against such an attack loses any Dexterity bonus to Armor Class.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 13,
+    "record_key": "Amplified Invisibility"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

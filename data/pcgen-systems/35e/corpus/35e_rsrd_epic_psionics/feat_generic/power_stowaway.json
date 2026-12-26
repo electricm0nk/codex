@@ -1,0 +1,129 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:04Z",
+  "data": {
+    "member_types": [
+      "EpicCerebremancer"
+    ],
+    "key": "Power Stowaway",
+    "name": "Power Stowaway",
+    "description": "See Spell Stowaway",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Psionic=12"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Psicraft=24"
+      },
+      {
+        "key": "DESC",
+        "value": "See Spell Stowaway"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SPELLS|SPELLBOOK=Innate|SPELLTYPE=Psionic[KNOWN=YES]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_feats_psionic_epic.lst",
+        "line": 90,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicCerebremancer"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Psionic=12"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Psicraft=24"
+      },
+      {
+        "key": "DESC",
+        "value": "See Spell Stowaway"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SPELLS|SPELLBOOK=Innate|SPELLTYPE=Psionic[KNOWN=YES]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicCerebremancer"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_feats_psionic_epic.lst",
+    "sha256": "8623bf18e0bf3613327aecab016d8c3f96000e4ed85f96dd8392611edef8d318",
+    "line": 21,
+    "record_key": "Power Stowaway"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

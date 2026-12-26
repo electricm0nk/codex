@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "Whale (Baleen)",
+    "name": "Whale (Baleen)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Whale"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "MOVE",
+        "value": "Swim,40"
+      },
+      {
+        "key": "FACE",
+        "value": "20,40"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (120')|Normal"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|9|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen,Spot|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|24"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Slap|DAMAGE|max(0,(STR/2))"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Listen|Spot"
+      },
+      {
+        "key": "LEGS",
+        "value": "0"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slap,Weapon.Natural.Melee.Bludgeoning,*1,1d8"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Animal:12"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "18,36"
+      },
+      {
+        "key": "CR",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersanimals"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_races__animals.lst",
+    "sha256": "7c43532f81475d297679ac57d89a1ac7908e1365203063a569152f24eb8f069e",
+    "line": 59,
+    "record_key": "Whale (Baleen)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Tickling Hands",
+    "name": "Tickling Hands",
+    "description": "This spell cause two hands, similar in appearance to the caster",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Home"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "30ft + 10 ft / level"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One humanoid creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL+2) combat rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude / lessened effect"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell cause two hands, similar in appearance to the caster"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_spells.lst",
+    "sha256": "c570cbf3e69e9840bc54df60500530058e1dc0c68ae361cf676766900dba6565",
+    "line": 36,
+    "record_key": "Tickling Hands"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

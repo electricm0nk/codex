@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:09Z",
+  "data": {
+    "key": "Wayfarer - Rank 4 - Mother",
+    "name": "Wayfarer - Rank 4 - Mother",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.143"
+      },
+      {
+        "key": "PREGENDER",
+        "value": "F"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Perform=8"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Arcane=2"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Wayfarer - Rank 3 - Aunt"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLKNOWN|TYPE=Arcane;LEVEL=1|1"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_templates.lst",
+    "sha256": "bbbc628c5a10197778830e132af49943cead5e3447acee4b0edf4a7c27732380",
+    "line": 125,
+    "record_key": "Wayfarer - Rank 4 - Mother"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

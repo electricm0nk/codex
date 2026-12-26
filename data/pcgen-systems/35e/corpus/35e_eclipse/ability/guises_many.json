@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Guises ~ Many",
+    "name": "Guises / Many",
+    "description": "allows the character to create up to two more identities per +3 CP invested. The character need not create them all at once.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Guises ~ Many"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Guises_1b"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Guises / Many"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Guises"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GuisesBonusNumber|0"
+      },
+      {
+        "key": "DESC",
+        "value": "allows the character to create up to two more identities per +3 CP invested. The character need not create them all at once."
+      },
+      {
+        "key": "DESC",
+        "value": "[Number of additional guises character has %1]|GuisesBonusNumber|PREABILITY:1,CATEGORY=Special Ability,Guises ~ Many"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GuisesBonusNumber|2"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 292,
+    "record_key": "Guises ~ Many"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,424 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Paladin of Freedom",
+    "name": "Paladin of Freedom",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "EXCLASS",
+        "value": "Ex Paladin"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|PoF"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 338,
+        "head": "CLASS:Paladin of Freedom",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "CG"
+          },
+          {
+            "key": "!PRECLASS",
+            "value": "1,Paladin=1,Paladin of Slaughter=1,Paladin of Tyranny=1"
+          }
+        ]
+      },
+      {
+        "line": 340,
+        "head": "CLASS:Paladin of Freedom",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|TYPE=Craft|Handle Animal|Heal|Knowledge (Nobility and Royalty)|Knowledge (religion)|TYPE=Profession|Ride|Sense Motive"
+          }
+        ]
+      },
+      {
+        "line": 342,
+        "head": "CLASS:Paladin of Freedom",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4"
+          },
+          {
+            "key": "ITEMCREATE",
+            "value": "0.5"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Paladin|CL/2|PRECLASS:1,Paladin of Freedom=4"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Paladin"
+          }
+        ]
+      },
+      {
+        "line": 344,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 346,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SPELL.Death Ward"
+          }
+        ]
+      },
+      {
+        "line": 347,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SPELL.Discern Lies"
+          }
+        ]
+      },
+      {
+        "line": 348,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SPELL.Dispel Chaos"
+          }
+        ]
+      },
+      {
+        "line": 349,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SPELL.Magic Circle against Chaos"
+          }
+        ]
+      },
+      {
+        "line": 350,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SPELL.Protection from Chaos"
+          }
+        ]
+      },
+      {
+        "line": 352,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AuraGood,DetectEvilLVL,PaladinSmiteEvilLVL|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AllowHolyAvenger|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AllowHolyAvenger|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Aura of Good|Paladin ~ Detect Evil|Paladin ~ Smite Evil"
+          }
+        ]
+      },
+      {
+        "line": 353,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|LayOnHandsLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Divine Grace|Paladin ~ Lay on Hands"
+          }
+        ]
+      },
+      {
+        "line": 354,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Divine Health|Paladin of Freedom ~ Aura of Resolve"
+          }
+        ]
+      },
+      {
+        "line": 355,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PaladinTurnLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Turn Undead"
+          }
+        ]
+      },
+      {
+        "line": 356,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SpecialMountLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Special Mount"
+          }
+        ]
+      },
+      {
+        "line": 357,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|RemoveDiseaseLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Remove Disease"
+          }
+        ]
+      },
+      {
+        "line": 358,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1"
+          }
+        ]
+      },
+      {
+        "line": 359,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,0"
+          }
+        ]
+      },
+      {
+        "line": 360,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,0"
+          }
+        ]
+      },
+      {
+        "line": 361,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1"
+          }
+        ]
+      },
+      {
+        "line": 362,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,0"
+          }
+        ]
+      },
+      {
+        "line": 363,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 364,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 365,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1,1,0"
+          }
+        ]
+      },
+      {
+        "line": 366,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 367,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 368,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 369,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 370,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 371,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,3,3"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 336,
+    "record_key": "Paladin of Freedom"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

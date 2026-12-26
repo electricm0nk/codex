@@ -1,0 +1,180 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:48Z",
+  "data": {
+    "key": "Smuggler",
+    "name": "Smuggler",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL+2)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 61,
+        "head": "CLASS:Smuggler",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Starship Operation"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Pilot=6,Knowledge (Streetwise)=6"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "CLASS:Smuggler",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Computer Use|Diplomacy|Disguise|Forgery|Gamble|Gather Information|Hide|Intimidate|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Move Silently|Navigate|Pilot|Sense Motive"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Concealed Cargo"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Blockade Runner +%|BlockadeRunner"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BlockadeRunner|floor(CL/2)*2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BlockadeRunner|0"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Smuggler"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Hunk of Junk"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Smuggler"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Black Market"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Smuggler"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_classes_advanced.lst",
+    "sha256": "2bcf9d5acdf15c555aada31b8c62e9f5ac050813deb8d513da9575fed1f19e36",
+    "line": 59,
+    "record_key": "Smuggler"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Extra Limbs",
+    "name": "Extra Limbs",
+    "description": "(6 CP). You have additional arms, legs, or other appendages. This does not grant extra actions, but extra legs do allow the character to use the Quadruped carrying capacity rules and provide a +10 foot bonus to ground movement. Extra arms let you carry more things and may allow the use of two shields at once if the Game Master is feeling generous.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Extra Limbs"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_1f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.TemplatesRacial.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You have additional arms, legs, or other appendages. This does not grant extra actions, but extra legs do allow the character to use the Quadruped carrying capacity rules and provide a +10 foot bonus to ground movement. Extra arms let you carry more things and may allow the use of two shields at once if the Game Master is feeling generous."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 865,
+    "record_key": "Extra Limbs"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

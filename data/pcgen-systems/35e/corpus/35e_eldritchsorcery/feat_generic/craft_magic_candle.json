@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Craft Magic Candle",
+    "name": "Craft Magic Candle",
+    "description": "You can create magic candles that hold spells until triggered [by burning out on their own or being snuffed out].  Magic candles function similar to potions.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Arcane=3,SPELLCASTER.Divine=3"
+      },
+      {
+        "key": "DESC",
+        "value": "You can create magic candles that hold spells until triggered [by burning out on their own or being snuffed out].  Magic candles function similar to potions."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_feats.lst",
+    "sha256": "604fd3169f4d07084b246656a629ea4f6757a1a2c2996246d362e6acf53751a4",
+    "line": 35,
+    "record_key": "Craft Magic Candle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

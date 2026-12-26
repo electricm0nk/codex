@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "Stagecoach (Express/50 Miles)",
+    "name": "Stagecoach (Express/50 Miles)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "50 Miles on Express Stagecoach"
+      },
+      {
+        "key": "TYPE",
+        "value": "Services.Fares"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.161"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_equip_services.lst",
+    "sha256": "0617243138a78a1bdbf813d19767f4f0dbcf2269586c3ccaebb3105074964c25",
+    "line": 9,
+    "record_key": "Stagecoach (Express/50 Miles)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

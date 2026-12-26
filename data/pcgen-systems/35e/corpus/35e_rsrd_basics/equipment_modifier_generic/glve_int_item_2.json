@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "GLVE_INT_ITEM_2",
+    "name": "Int. Item (Two abilities at 13)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "GLVE_INT_ITEM_2"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Glove"
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Type2"
+      },
+      {
+        "key": "REPLACES",
+        "value": "GLVE_INT_ITEM_1,GLVE_INT_ITEM_3,GLVE_INT_ITEM_4,GLVE_INT_ITEM_5,GLVE_INT_ITEM_6,GLVE_INT_ITEM_7,GLVE_INT_ITEM_8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD MagicItemsVI"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,IntItem,Glove"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Type1,Type2,Type3,Type4,Type5,Type6,Type7,Type8"
+      },
+      {
+        "key": "SPROP",
+        "value": "Empathy, 60' vision and hearing"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equipmods.lst",
+    "sha256": "edf47287537460ced8cee63e0d2794266fb0644109ed7f56b61d2bc398890474",
+    "line": 642,
+    "record_key": "GLVE_INT_ITEM_2"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

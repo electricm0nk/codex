@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Good Impression",
+    "name": "Good Impression",
+    "description": "You have the gift of gab that can convince people that you know what you're talking about (even when you don't). Before attempting a Deception check, you may first use this feat to try to improve your chances of success.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You have the gift of gab that can convince people that you know what you're talking about (even when you don't). Before attempting a Deception check, you may first use this feat to try to improve your chances of success."
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 96,
+        "raw_tokens": [
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.175"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You have the gift of gab that can convince people that you know what you're talking about (even when you don't). Before attempting a Deception check, you may first use this feat to try to improve your chances of success."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.175"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats.lst",
+    "sha256": "9345f80152d109e6bd503baabf732ade0601fc26d53d52cb90e5ed6771a9d375",
+    "line": 125,
+    "record_key": "Good Impression"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

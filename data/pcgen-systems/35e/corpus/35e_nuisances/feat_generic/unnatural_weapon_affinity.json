@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Unnatural Weapon Affinity",
+    "name": "Unnatural Weapon Affinity",
+    "description": "A character with this feat has an unnatural emotional investment in a specific weapon. He has even named it, and may carry on intense conversations with it that none of his companions seem fully capable of comprehending.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Weapon Focus"
+      },
+      {
+        "key": "DESC",
+        "value": "A character with this feat has an unnatural emotional investment in a specific weapon. He has even named it, and may carry on intense conversations with it that none of his companions seem fully capable of comprehending."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "WEAPONPROFICIENCY|ABILITY=FEAT[Weapon Focus]"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=%LIST|TOHIT,DAMAGE|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_feats.lst",
+    "sha256": "5cebda546e0f991a79004dc88671fb1c1b4834dbfd76288cce54d20e7e73cadb",
+    "line": 52,
+    "record_key": "Unnatural Weapon Affinity"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

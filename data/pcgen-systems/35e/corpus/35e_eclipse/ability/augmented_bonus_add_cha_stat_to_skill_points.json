@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Augmented Bonus ~ Cha adds to Skill Points",
+    "name": "Augmented Bonus / Add Cha Stat to Skill Points",
+    "description": "&nl;Adds Cha to Skill Points.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Augmented Bonus ~ Cha adds to Skill Points"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AugmentedBonus.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Adds Cha to Skill Points."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharacterSkillPts|CHA*(TL+3)"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_misc.lst",
+    "sha256": "150c30fea0b5abc3eb8e5d9d6e0fb71f4ebe4c7019691b81b8e265d015b554d8",
+    "line": 289,
+    "record_key": "Augmented Bonus ~ Cha adds to Skill Points"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

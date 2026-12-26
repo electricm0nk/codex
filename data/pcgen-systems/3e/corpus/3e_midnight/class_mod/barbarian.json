@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Barbarian",
+    "name": "Barbarian",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Barbarian",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TEMPLATE",
+        "value": "Maximum Spell Level"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+    "sha256": "4b401bec45a3aec705bd3f7642101d2f1cca3fe758fae9bdb74a8b5d2ae2a5e9",
+    "line": 258,
+    "record_key": "CLASS:Barbarian.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

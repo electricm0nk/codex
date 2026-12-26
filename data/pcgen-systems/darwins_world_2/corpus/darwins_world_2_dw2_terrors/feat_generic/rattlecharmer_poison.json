@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:41Z",
+  "data": {
+    "key": "Rattlecharmer Poison",
+    "name": "Rattlecharmer Poison",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special.Rattlecharmer"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Poison (Ex) (DC:%;DMG:1d6 CON,1d6 CON)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RCPoisonDC|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RCPoisonDC|11+(var(\"HD\")/2)+CON"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_feats_hidden.lst",
+    "sha256": "9f75ecb3745e036412537f092efcf9d435ddbab0a25f032f1a9fc45ada57379d",
+    "line": 21,
+    "record_key": "Rattlecharmer Poison"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

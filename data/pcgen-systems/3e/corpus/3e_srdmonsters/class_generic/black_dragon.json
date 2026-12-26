@@ -1,0 +1,518 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Black Dragon",
+    "name": "Black Dragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersdragons"
+      },
+      {
+        "key": "LEVELSPERFEAT",
+        "value": "4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonAge|1"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|BkDr"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 13,
+        "head": "CLASS:Black Dragon",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Dragon (Black%"
+          },
+          {
+            "key": "PRERACETYPE",
+            "value": "Dragon"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "CLASS:Black Dragon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Listen|Spot|Search|Bluff|Concentration|Diplomacy|Escape Artist|Scry|TYPE=Knowledge"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|14"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Breath Weapon ~ Line of Acid"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=NaturalArmor.STACK"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Darkness"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "17"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Spellcraft|classlevel(\"APPLIEDAS=NONEPIC\")|PRESTAT:1,INT=12"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|4"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Sorcerer"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Frightful Presence"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "18"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Corrupt Water"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "21",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "22",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "21"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "24",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "25",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "22"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Innate|TIMES=1|CASTERLEVEL=max(DragonAge,var(\"BL=Sorcerer\")+var(\"classlevel(\"APPLIEDAS=NONEPIC\")=Sorcerer\"))|Plant Growth,13+CHA"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "27",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "28",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "23"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "30",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "31",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "25"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Innate|TIMES=3|CASTERLEVEL=max(DragonAge,var(\"BL=Sorcerer\")+var(\"classlevel(\"APPLIEDAS=NONEPIC\")=Sorcerer\"))|Insect Plague,15+CHA"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "33",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "34",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "26"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "36",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "37",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "28"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Charm Reptiles"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "39",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "40",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "42",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "43",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "45",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "46",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "48",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "49",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_classes_dragon.lst",
+    "sha256": "1e69d19e17ff835d82a0c23dc759fa3e21043b622871658e2c526ad73d25a9d3",
+    "line": 11,
+    "record_key": "Black Dragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

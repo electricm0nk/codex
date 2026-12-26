@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Longsword (Epic Might)",
+    "name": "Longsword (Epic Might)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "+3 Longsword of Fiery Blasting"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Longsword"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Epic.Enhancement.Weapon.Melee.Martial.Specific.Slashing.Sword"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "ADAMANT_WEAP.FIRE_BLAST_MELEE.MAGIC_COST|-1623000.PLUS3W"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicMagicItemsOther"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equip_epic.lst",
+    "sha256": "7b36c06eb75b479f04caa9c505f8b48aab54e091845c033090f03df88d8260e4",
+    "line": 141,
+    "record_key": "Longsword (Epic Might)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

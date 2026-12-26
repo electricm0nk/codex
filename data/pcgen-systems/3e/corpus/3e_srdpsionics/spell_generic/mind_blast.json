@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Mind Blast",
+    "name": "Mind Blast",
+    "description": "Blast of mental force that affects all creatures in a 60 ft cone",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic.Attack Mode"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Attack Mode"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "60 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Cone"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (See text)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsioniccombat"
+      },
+      {
+        "key": "DESC",
+        "value": "Blast of mental force that affects all creatures in a 60 ft cone|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 615,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This attack blasts the minds of all creatures in a 60-foot cone. Defenders within the area make a Will save (DC 1d20 + manifester's Charisma modifier + DC modifier). Psionic creatures are allowed to raise a psionic defense mode, which modifies the defender's Will save DC. Those who fail their saving throw take 1d4 points of temporary Charisma damage. A nonpsionic creature's buffer is less helpful against mind blast than other psionic attack modes. The Will save DC increases by +4, and on a failed saving throw, a nonpsionic creature is stunned for 3d4 rounds (rather than 1d4).|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic.Attack Mode"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Attack Mode"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "60 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Cone"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (See text)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsioniccombat"
+      },
+      {
+        "key": "DESC",
+        "value": "Blast of mental force that affects all creatures in a 60 ft cone|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This attack blasts the minds of all creatures in a 60-foot cone. Defenders within the area make a Will save (DC 1d20 + manifester's Charisma modifier + DC modifier). Psionic creatures are allowed to raise a psionic defense mode, which modifies the defender's Will save DC. Those who fail their saving throw take 1d4 points of temporary Charisma damage. A nonpsionic creature's buffer is less helpful against mind blast than other psionic attack modes. The Will save DC increases by +4, and on a failed saving throw, a nonpsionic creature is stunned for 3d4 rounds (rather than 1d4).|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 314,
+    "record_key": "Mind Blast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

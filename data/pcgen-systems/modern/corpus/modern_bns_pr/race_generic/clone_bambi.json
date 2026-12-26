@@ -1,0 +1,198 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:53Z",
+  "data": {
+    "key": "Clone (Bambi)",
+    "name": "Clone (Bambi)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disguise|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "SAB",
+        "value": "The Look (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Face in the Crowd (Ex)"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Clone Stats|Female Clone"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_race.lst",
+        "line": 26,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Celebrity Occupation Skills|1|PREABILITY:1,CATEGORY=Starting Occupation,Celebrity"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Creative Occupation Skills|1|PREABILITY:1,CATEGORY=Starting Occupation,Creative"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|White Collar Occupation Skills|1|PREABILITY:1,CATEGORY=Starting Occupation,White Collar"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Reputation|1|PREABILITY:1,CATEGORY=Starting Occupation,Celebrity,Creative,White Collar"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disguise|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "SAB",
+        "value": "The Look (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Face in the Crowd (Ex)"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Clone Stats|Female Clone"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Celebrity Occupation Skills|1|PREABILITY:1,CATEGORY=Starting Occupation,Celebrity"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Creative Occupation Skills|1|PREABILITY:1,CATEGORY=Starting Occupation,Creative"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|White Collar Occupation Skills|1|PREABILITY:1,CATEGORY=Starting Occupation,White Collar"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|1|PREABILITY:1,CATEGORY=Starting Occupation,Celebrity,Creative,White Collar"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_race.lst",
+    "sha256": "72391e59da7235b7dcc0681f42ebb8da6426c77b52ee86e7285e1487a305af5f",
+    "line": 9,
+    "record_key": "Clone (Bambi)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,194 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Herbalist",
+    "name": "Herbalist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.52"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")*3)/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Herb"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 122,
+        "head": "CLASS:Herbalist",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Brew Herbal Concoctions,Green Thumb"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Profession (Herbalist)=10,Wilderness Lore=10"
+          }
+        ]
+      },
+      {
+        "line": 124,
+        "head": "CLASS:Herbalist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Heal|Intuit Direction|Jump|Knowledge (Herbalism)|Listen|TYPE=Profession|Search|Spot|Swim|Use Rope|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Extended Concoction"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "2:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Concoction Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Efficient Harvest"
+          }
+        ]
+      },
+      {
+        "line": 130,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Enhanced Concoction"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Pure Harvest"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Doubled Concoction"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Constant Harvest"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Master Herbalist|Spontaneous Concoction"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_classes_prestige.lst",
+    "sha256": "3db6d51bba9ed0efbb645c348dc8ffc661ca1caf4312f53ad73a8a14b1489fc1",
+    "line": 120,
+    "record_key": "Herbalist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

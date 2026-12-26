@@ -1,0 +1,176 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:12Z",
+  "data": {
+    "key": "Avoral",
+    "name": "Avoral",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40,Fly,90"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|8|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot|8|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FearAuraRadius|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FearAuraDC|10+(TL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|4"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Concentration|Diplomacy|Disguise|Handle Animal|Hide|Intimidate|Listen|Move Silently|Ride|Sense Motive|Spellcraft|Spot|TYPE=Knowledge"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Celestial|Draconic|Infernal"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Martial|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Avoral"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Finesseable.Piercing.Slashing,*2,2d6"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Wing,Weapon.Natural.Melee.Finesseable.Bludgeoning,*2,2d8"
+      },
+      {
+        "key": "SR",
+        "value": "25"
+      },
+      {
+        "key": "DR",
+        "value": "10/Evil or Silver"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:7"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Extraplanar|Good"
+      },
+      {
+        "key": "TYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "14,21"
+      },
+      {
+        "key": "CR",
+        "value": "9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersIntro-A"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=8|Aid,12+CHA|Blur (Self Only),12+CHA|Command,11+CHA|Detect Magic,10+CHA|Dimension Door,14+CHA|Dispel Magic,13+CHA|Gust of Wind,12+CHA|Hold Person,13+CHA|Light,10+CHA|Magic Circle against Evil (Self Only),13+CHA|Magic Missile,11+CHA|See Invisibility,12+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=8|Lightning Bolt,13+CHA"
+      },
+      {
+        "key": "KIT",
+        "value": "1|NG"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/monsters/rsrd_races.lst",
+    "sha256": "44bf16650025d90f31d7d606f40d4d855757e33b37e42ee5131ff00302fd1699",
+    "line": 37,
+    "record_key": "Avoral"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

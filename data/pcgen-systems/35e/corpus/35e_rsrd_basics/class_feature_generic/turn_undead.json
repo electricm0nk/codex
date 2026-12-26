@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Turn Undead",
+    "name": "Turn Undead",
+    "description": "%1/day (turn level %2) (turn damage %3d%4+%5)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ClericClassFeatures.PaladinClassFeatures.SpecialAttack.Turning.TurnUndead"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rebuke Undead"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,LN,NG,TN,CG,CN"
+      },
+      {
+        "key": "PREVARNEQ",
+        "value": "TurnProhibitedByDeity,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesUndead|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelUndead|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceUndead|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeUndead|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusUndead|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckUndead|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesUndead|TurnLevelUndead|TurnDiceUndead|TurnDieSizeUndead|TurnDamagePlusUndead"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesUndead|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelUndead|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceUndead|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeUndead|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusUndead|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckUndead|TurnCheckBase"
+      },
+      {
+        "key": "SOURCESHORT",
+        "value": "PH"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnType|Turn"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnKind|Undead"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnTimes|%1|TurnTimesUndead"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnLevel|%1|TurnLevelUndead"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnDamage|%1d%2+%3|TurnDiceUndead|TurnDieSizeUndead|TurnDamagePlusUndead"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnCheck|%1|TurnCheckUndead"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnNotes|You destroy Undead creatures with total hit dice up to %1.|TurnLevelUndead/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 177,
+    "record_key": "Turn Undead"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "AAEXOMED",
+    "name": "Exoskeleton (Medium)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AAEXOMED"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "12000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Armor.Medium"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQM|WEIGHTADD|60"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|MAXDEX|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|ACCHECK|-2"
+      },
+      {
+        "key": "SPROP",
+        "value": "When powered the wearer gains a +4 bonus to Strength (Lasts 5 minutes)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Exoskeleton Equip Bonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equipmod.lst",
+    "sha256": "91ae3ba47af265c9a8131d9324c6f4ec63a1f7ed48ee2b97ae9a337d66aa924b",
+    "line": 13,
+    "record_key": "AAEXOMED"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

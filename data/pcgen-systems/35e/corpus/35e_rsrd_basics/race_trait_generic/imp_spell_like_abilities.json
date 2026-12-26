@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Imp ~ Spell-Like Abilities",
+    "name": "Spell-Like Abilities",
+    "description": "At will-detect good, detect magic, invisibility (self only); 1/day-suggestion (DC 15). Caster level 6th. The save DC is Charisma-based. Once per week an imp can use commune to ask six questions. The ability otherwise works as the spell (caster level 12th).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Imp ~ Spell-Like Abilities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ImpRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "At will-detect good, detect magic, invisibility (self only); 1/day-suggestion (DC 15). Caster level 6th. The save DC is Charisma-based. Once per week an imp can use commune to ask six questions. The ability otherwise works as the spell (caster level 12th)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1505,
+    "record_key": "Imp ~ Spell-Like Abilities"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

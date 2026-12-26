@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:43Z",
+  "data": {
+    "key": "Companion ~ Elemental (Fire Small)",
+    "name": "Companion (Elemental (Fire Small))",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Companion ~ Elemental (Fire Small)"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Fire Elemental, Small"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,50"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Slam|DAMAGE|max(0,(STR/2))"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Listen|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Ignan"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Initiative|Weapon Finesse"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Elemental (Fire Small)"
+      },
+      {
+        "key": "LEGS",
+        "value": "0"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Weapon.Natural.Melee.Finesseable.Bludgeoning.Fire,*1,1d4"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Elemental:2"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Elemental"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Fire|Extraplanar"
+      },
+      {
+        "key": "TYPE",
+        "value": "Elemental"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "3"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersE-F"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_races_companion.lst",
+    "sha256": "91b35ea6207b1065ca2fd174f91a69f9de54950438c463606c39f5bba7fde3af",
+    "line": 91,
+    "record_key": "Companion ~ Elemental (Fire Small)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

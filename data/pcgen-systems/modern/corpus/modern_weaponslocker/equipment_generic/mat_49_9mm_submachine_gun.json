@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "MAT-49 (9mm Submachine Gun)",
+    "name": "MAT-49 (9mm Submachine Gun)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|MAT-49"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.SubMachineGun.Container.Ballistic.Police.Military.Automatic.Projectile.Personal.Longarm"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=32"
+      },
+      {
+        "key": "COST",
+        "value": "19"
+      },
+      {
+        "key": "WT",
+        "value": "9"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "40"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.129"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|4|!PREABILITY:1,CATEGORY=FEAT,Advanced Firearms Proficiency|TYPE=Weapon.STACK"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine 32,Res(+2)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|A"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_submachine_guns.lst",
+    "sha256": "1b060143bc101683b6e6b5fa05b56a02406d6d470bdeb1525a4fccc60e66abe7",
+    "line": 122,
+    "record_key": "MAT-49 (9mm Submachine Gun)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

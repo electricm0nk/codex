@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Tyrant",
+    "name": "Tyrant",
+    "description": "You are adept at bullying evil creatures into following you. You possess the brutal charisma that evil humanoids seek in leaders, and can recruit a horde of followers from amongst ores, goblins, giants, and other evil races. Unlike characters with the Leadership feat, you rely on brutal strength, threats, and an iron-fisted rule to maintain a hold over your followers.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=6"
+      },
+      {
+        "key": "DESC",
+        "value": "You are adept at bullying evil creatures into following you. You possess the brutal charisma that evil humanoids seek in leaders, and can recruit a horde of followers from amongst ores, goblins, giants, and other evil races. Unlike characters with the Leadership feat, you rely on brutal strength, threats, and an iron-fisted rule to maintain a hold over your followers."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.84"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_general.lst",
+    "sha256": "d804502252904f947ccbf310fcf44545576765e4dc3144da1d9149f6f972ac19",
+    "line": 658,
+    "record_key": "Tyrant"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

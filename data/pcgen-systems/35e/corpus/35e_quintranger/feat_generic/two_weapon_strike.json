@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Two-Weapon Strike",
+    "name": "Two-Weapon Strike",
+    "description": "Paired weapons make one of the most versatile combat combinations imaginable, and yours are more versatile still. You have learned to swing both weapons at precisely the same target area on your foe and in the same instant, opening up great gaping wounds that look more like they were made with a greatsword than with a pair of smaller blades.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Power Attack,Two-Weapon Fighting"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "3"
+      },
+      {
+        "key": "DESC",
+        "value": "Paired weapons make one of the most versatile combat combinations imaginable, and yours are more versatile still. You have learned to swing both weapons at precisely the same target area on your foe and in the same instant, opening up great gaping wounds that look more like they were made with a greatsword than with a pair of smaller blades."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_feats.lst",
+    "sha256": "a63aff570bbdefb743b3e6c627f86ae8f5f81c42c9220db76c662c68473c29c0",
+    "line": 25,
+    "record_key": "Two-Weapon Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

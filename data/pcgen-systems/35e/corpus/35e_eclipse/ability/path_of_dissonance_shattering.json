@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Dissonance ~ Shattering",
+    "name": "Path of Dissonance / Shattering",
+    "description": "(+6 CP, Requires Banishing and minimum skill level 20). Your art is ultimately disruptive, capable of damaging reality directly. You may expend a use of your art to generate the effects of Circle of Death, Undeath to Death, or Disjunction. You may also simply opt to inflict (art check result) damage to any and all inanimate objects within range.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Dissonance ~ Shattering"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_8k"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistofDissonance"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Dissonance ~ Banishing"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,TYPE.Perform=20"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, Requires Banishing and minimum skill level 20). Your art is ultimately disruptive, capable of damaging reality directly. You may expend a use of your art to generate the effects of Circle of Death, Undeath to Death, or Disjunction. You may also simply opt to inflict (art check result) damage to any and all inanimate objects within range."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 419,
+    "record_key": "Path of Dissonance ~ Shattering"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

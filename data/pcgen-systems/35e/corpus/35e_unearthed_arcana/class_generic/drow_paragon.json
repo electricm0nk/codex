@@ -1,0 +1,152 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Drow Paragon",
+    "name": "Drow Paragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige.Paragon"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrowParagonLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DrowParagonLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Par"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 939,
+        "head": "CLASS:Drow Paragon",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Elf (Drow)"
+          }
+        ]
+      },
+      {
+        "line": 941,
+        "head": "CLASS:Drow Paragon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Hide|Intimidate|Jump|TYPE=Knowledge|Listen|Move Silently|TYPE=Profession|Spellcraft|Spot|Survival|Swim"
+          }
+        ]
+      },
+      {
+        "line": 943,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improved Spell-Like Abilities ~ Drow Paragon|Spells ~ Drow Paragon|Weapon and Armor Proficiency ~ Drow Paragon"
+          }
+        ]
+      },
+      {
+        "line": 944,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improved Darkvision ~ Drow Paragon|Light Sensitivity ~ Drow Paragon"
+          }
+        ]
+      },
+      {
+        "line": 945,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ability Boost ~ Drow Paragon"
+          }
+        ]
+      },
+      {
+        "line": 947,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1|PREGENDER:M"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1|PREGENDER:F"
+          }
+        ]
+      },
+      {
+        "line": 948,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1|PREGENDER:M"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1|PREGENDER:F"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 937,
+    "record_key": "Drow Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

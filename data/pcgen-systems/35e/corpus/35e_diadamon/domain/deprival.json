@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Deprival",
+    "name": "Deprival",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.100"
+      },
+      {
+        "key": "DESC",
+        "value": "You may use a crippling jab once per day. Your crippling jab is a spell-like ability that is mind-affecting. The crippling jab requires a successful melee touch attack against a living creature. When you touch, your opponent must make a Fortitude saving throw or be entangled for one round per level of the cleric. He can still move, but is subject to all other penalties of an entanglement."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Deprival=1|Sleep|Deprival=2|Hold Person|Deprival=3|Blindness/Deafness|Deprival=4|Fasting|Deprival=5|Dimensional Anchor|Deprival=6|Feeblemind|Deprival=7|Eyebite|Deprival=8|Antimagic Field|Deprival=9|Imprisonment"
+      }
+    ],
+    "description": "You may use a crippling jab once per day. Your crippling jab is a spell-like ability that is mind-affecting. The crippling jab requires a successful melee touch attack against a living creature. When you touch, your opponent must make a Fortitude saving throw or be entangled for one round per level of the cleric. He can still move, but is subject to all other penalties of an entanglement."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_domain.lst",
+    "sha256": "c56dd00d84d847fbbac5f994bf1fe8c6d2d0551c7fb05d24a5eb0f7c7420012c",
+    "line": 6,
+    "record_key": "Deprival"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

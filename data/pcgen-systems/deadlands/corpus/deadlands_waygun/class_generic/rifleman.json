@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:52Z",
+  "data": {
+    "key": "Rifleman",
+    "name": "Rifleman",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Simple|TYPE=Pistol|TYPE=Rifle|TYPE=Shotgun"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|max((classlevel(\"APPLIEDAS=NONEPIC\")-1)/2,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Rfm"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 112,
+        "head": "CLASS:Rifleman",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Firearms Proficiency (Pistol),Firearms Proficiency (Rifle),Firearms Proficiency (Shotgun)"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "CLASS:Rifleman",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|TYPE=Craft|Gunplay|Hide|Intimidate|TYPE=Knowledge|Listen|Move Silently|TYPE=Profession|Ride|Ridicule|Spot|Wilderness Lore|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Rifleman Feat|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Increased Range"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Sneak Attack (% feet)|RifleSneak"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|RifleSneak|100+(floor(CL/3)*100)"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RifleSneak|0"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Coup de Grace"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunclasses.lst",
+    "sha256": "2394ac2a981301b8668ffb8dac7770ee739a22f39221028a02c03fc0832b34d2",
+    "line": 110,
+    "record_key": "Rifleman"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

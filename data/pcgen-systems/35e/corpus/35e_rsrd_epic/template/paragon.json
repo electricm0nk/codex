@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Paragon",
+    "name": "Paragon",
+    "raw_tokens": [
+      {
+        "key": "CR",
+        "value": "15"
+      },
+      {
+        "key": "DR",
+        "value": "10/Epic"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "15"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|12|TYPE=Insight"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|12|TYPE=Luck"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|25|TYPE=Luck"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|DAMAGE.Melee,DAMAGE.Thrown|25|TYPE=Luck"
+      },
+      {
+        "key": "BONUS",
+        "value": "FEAT|POOL|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|12*(TL)"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|SR|TL+25"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEMULT|TYPE.Walk,TYPE.Fly,TYPE.Burrow,TYPE.Climb,TYPE.Swim|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|10|TYPE=Insight"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|ALL|10|TYPE=Competence"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,DEX,CON,INT,WIS,CHA|15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SonicResistanceBonus|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SonicResistanceBonus|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FastHealing|20"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fast Healing|Natural Weapons Treated as Epic|Resistance To Cold|Resistance To Fire"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_templates_epic.lst",
+    "sha256": "1eb48feeba42c8c500972d474f775f4f2e85cbdfc0adf2b46e67b39ce0d4f59d",
+    "line": 7,
+    "record_key": "Paragon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

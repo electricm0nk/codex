@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Spirit Weapon ~ Ranged",
+    "name": "Spirit Weapon / Ranged",
+    "description": "(9 CP). With Spirit Weapon, the character may manifest a personal-use weapon which does subdual or lethal damage. The character picks either subdual or physical, not both, and the user also chooses slashing, piercing, crushing, a magical energy type, or a non-magical energy for the damage type. Most characters who take this also purchase Imbuement (page 53). The weapon may be any the user is proficient with including unarmed strikes. Unarmed strikes bought with the Spirit Weapon power are considered armed attacks. Spirit Weapon damage may be upgraded as per Martial Arts. Damage dealt %1d%2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spirit Weapon ~ Ranged"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Spirit Weapon_1b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable.SpiritWeapon"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UseSpiritWeaponRanged|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpiritWeaponRangedToHit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpiritWeaponRangedDie|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpiritWeaponRangedDieSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpiritWeaponRangedBonusDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpiritWeaponRangedCritMult|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpiritWeaponRangedCritRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpiritWeaponRangedRange|0"
+      },
+      {
+        "key": "DESC",
+        "value": "(9 CP). With Spirit Weapon, the character may manifest a personal-use weapon which does subdual or lethal damage. The character picks either subdual or physical, not both, and the user also chooses slashing, piercing, crushing, a magical energy type, or a non-magical energy for the damage type. Most characters who take this also purchase Imbuement (page 53). The weapon may be any the user is proficient with including unarmed strikes. Unarmed strikes bought with the Spirit Weapon power are considered armed attacks. Spirit Weapon damage may be upgraded as per Martial Arts."
+      },
+      {
+        "key": "DESC",
+        "value": "Damage dealt %1d%2|SpiritWeapon|SpiritWeaponSize"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Choose Damage Type"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Spirit Weapon Tracker Output"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Spirit Weapon Choice|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UseSpiritWeaponRanged|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpiritWeaponRangedToHit|BAB+DEX"
+      },
+      {
+        "key": "COST",
+        "value": "9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 248,
+    "record_key": "Spirit Weapon ~ Ranged"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

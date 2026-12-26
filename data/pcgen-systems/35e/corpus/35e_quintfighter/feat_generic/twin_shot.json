@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:22Z",
+  "data": {
+    "key": "Twin Shot",
+    "name": "Twin Shot",
+    "description": "You are able to use small ranged weapons in each hand, effectively making you a 'double-barrel' threat.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Ambidexterity"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to use small ranged weapons in each hand, effectively making you a 'double-barrel' threat."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "WEAPONPROFICIENCY|EQUIPMENT[TYPE=Ranged]|SPELLCASTER[Ray]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterfeats.lst",
+        "line": 38,
+        "raw_tokens": [
+          {
+            "key": "PRE",
+            "value": ".CLEAR"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to use small ranged weapons in each hand, effectively making you a 'double-barrel' threat."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "WEAPONPROFICIENCY|EQUIPMENT[TYPE=Ranged]|SPELLCASTER[Ray]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterfeats.lst",
+    "sha256": "bdb72b2f11bedd3ae0dedeb1d91e15400ca3198fafe6b3835ba36577a6e9e73e",
+    "line": 34,
+    "record_key": "Twin Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

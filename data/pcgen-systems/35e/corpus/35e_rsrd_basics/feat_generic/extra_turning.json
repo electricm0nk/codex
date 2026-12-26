@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Extra Turning",
+    "name": "Extra Turning",
+    "description": "You can use your ability to turn or rebuke creatures four more times per day than normal.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "AllowExtraTurning,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use your ability to turn or rebuke creatures four more times per day than normal."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesBase|4|TYPE=ExtraTurning.STACK"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Feats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+    "sha256": "d2d6dfeabd90c4c957dbb3b8dd26407afd7f6dfa572014d008bf1029b390fdcd",
+    "line": 46,
+    "record_key": "Extra Turning"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

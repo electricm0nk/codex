@@ -1,0 +1,227 @@
+{
+  "campaign": "Battlefield Press - Sherwood - The Legend of Robin Hood",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "sherwood_abilitycat.lst",
+      "sherwood_companionmod.lst",
+      "sherwood_kits.lst"
+    ],
+    "not_ingested": {
+      "35e/battlefield_press/sherwood/sherwood_abilitycat.lst": {
+        "rows": 18,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/battlefield_press/sherwood/sherwood_companionmod.lst": {
+        "rows": 6,
+        "tag": "COMPANIONMOD"
+      },
+      "35e/battlefield_press/sherwood/sherwood_kits.lst": {
+        "rows": 135,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/battlefield_press/sherwood/sherwood_abilitycat.lst",
+      "35e/battlefield_press/sherwood/sherwood_ability_class.lst",
+      "35e/battlefield_press/sherwood/sherwood_class.lst",
+      "35e/battlefield_press/sherwood/sherwood_companionmod.lst",
+      "35e/battlefield_press/sherwood/sherwood_equip.lst",
+      "35e/battlefield_press/sherwood/sherwood_feats.lst",
+      "35e/battlefield_press/sherwood/sherwood_feats_mods.lst",
+      "35e/battlefield_press/sherwood/sherwood_kits.lst",
+      "35e/battlefield_press/sherwood/sherwood_languages.lst",
+      "35e/battlefield_press/sherwood/sherwood_skills.lst",
+      "35e/battlefield_press/sherwood/sherwood_templates.lst",
+      "35e/battlefield_press/sherwood/sherwood_race_monster.lst",
+      "35e/battlefield_press/sherwood/sherwood_class_mythic.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_sherwood",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 54,
+      "pcgen": 54
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 19,
+      "pcgen": 19
+    },
+    "feat": {
+      "excluded": {},
+      "held": 37,
+      "pcgen": 37
+    },
+    "language": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "monster": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "skill": {
+      "excluded": {},
+      "held": 27,
+      "pcgen": 27
+    },
+    "template": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    }
+  },
+  "license": {
+    "copyright_lines": 34,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 246,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      34
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/battlefield_press/sherwood/sherwood.pcc",
+  "rows": {
+    "mod_rows_as_records": 76,
+    "mod_rows_merged": 32,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "sherwood_class.lst:12",
+        "sherwood_class.lst:13",
+        "sherwood_class.lst:15",
+        "sherwood_class.lst:16",
+        "sherwood_class.lst:25",
+        "sherwood_class.lst:27",
+        "sherwood_class.lst:28",
+        "sherwood_class.lst:30",
+        "sherwood_class.lst:31",
+        "sherwood_class.lst:41",
+        "sherwood_class.lst:42",
+        "sherwood_class.lst:44",
+        "sherwood_class.lst:45",
+        "sherwood_class.lst:58",
+        "sherwood_class.lst:59",
+        "sherwood_class.lst:61",
+        "sherwood_class.lst:62",
+        "sherwood_class.lst:72",
+        "sherwood_class.lst:73",
+        "sherwood_class.lst:75",
+        "sherwood_class.lst:76",
+        "sherwood_class.lst:86",
+        "sherwood_class.lst:87",
+        "sherwood_class.lst:89",
+        "sherwood_class.lst:90",
+        "sherwood_class_mythic.lst:11",
+        "sherwood_class_mythic.lst:13",
+        "sherwood_class_mythic.lst:14"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "sherwood_class.lst:10",
+        "sherwood_class.lst:24",
+        "sherwood_class.lst:39",
+        "sherwood_class.lst:56",
+        "sherwood_class.lst:70",
+        "sherwood_class.lst:84"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 82,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|Conjurer|Noble|ManAtArms|Engineer|Knave|Yeoman|Priest"
+      },
+      {
+        "line": 83,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:SKILL|AutoGain|MountedManeuver"
+      }
+    ],
+    "source_rows": 312
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/battlefield_press/sherwood/sherwood.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/battlefield_press/sherwood/sherwood.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/battlefield_press/sherwood/sherwood_abilitycat.lst\"",
+      "what": "18 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/battlefield_press/sherwood/sherwood_abilitycat.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/battlefield_press/sherwood/sherwood_companionmod.lst\"",
+      "what": "6 row(s) of 1 COMPANIONMOD file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/battlefield_press/sherwood/sherwood_companionmod.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/battlefield_press/sherwood/sherwood_kits.lst\"",
+      "what": "135 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/battlefield_press/sherwood/sherwood_kits.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_sherwood -path '*_mod/*.json' | wc -l",
+      "what": "76 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "sherwood_equip.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(HIDETYPE):' \"$PCGEN_CORPUS_ROOT/35e/battlefield_press/sherwood/sherwood.pcc\"",
+      "what": "2 .pcc rule line(s) (HIDETYPE) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "35e/battlefield_press/sherwood/sherwood.pcc"
+    }
+  ]
+}

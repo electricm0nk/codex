@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Obscure Object",
+    "name": "Obscure Object",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Obscure Object",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Witch=2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_spells.lst",
+    "sha256": "c8e31134d3ab060ea75eb15d2155ad29068c8368daeec28ac48059740812ae41",
+    "line": 328,
+    "record_key": "Obscure Object.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

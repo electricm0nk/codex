@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Fire ~ Leaping Fire",
+    "name": "Path of Fire / Leaping Fire",
+    "description": "A master of Leaping Fire may enhance his or her metabolism. This means the user may add a Move-Equivalent Action in any given round by spending 2 Power or gain a +4 bonus to Initiative for the same price. For 3 Power they may Haste themselves for 3d4 rounds. On a lesser level, it can induce rapid healing, allowing the user to heal 1d4 + ~ Con Mod hit points per round for 5 rounds for 1 Power. Eliminating fatigue costs 1 Power and eliminating exhaustion costs 3.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Fire ~ Leaping Fire"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_6c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "A master of Leaping Fire may enhance his or her metabolism. This means the user may add a Move-Equivalent Action in any given round by spending 2 Power or gain a +4 bonus to Initiative for the same price. For 3 Power they may Haste themselves for 3d4 rounds. On a lesser level, it can induce rapid healing, allowing the user to heal 1d4 + ~ Con Mod hit points per round for 5 rounds for 1 Power. Eliminating fatigue costs 1 Power and eliminating exhaustion costs 3."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 707,
+    "record_key": "The Path of Fire ~ Leaping Fire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

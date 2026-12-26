@@ -1,0 +1,196 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Smuggler",
+    "name": "Smuggler",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")*3)/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Smg"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 155,
+        "head": "CLASS:Smuggler",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Inconspicuous"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "5,Bluff=8,Gather Information=8,Disguise=5,Forgery=5,Hide=5"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "CLASS:Smuggler",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|TYPE=Craft|Decipher Script|Diplomacy|Disable Device|Disguise|Escape Artist|Forgery|Gather Information|Hide|Innuendo|Intimidate|Intuit Direction|Jump|Listen|Move Silently|Open Lock|Perform|Pick Pocket|TYPE=Profession|Read Lips|Search|Sense Motive|Spot|Swim|Tumble|Use Magic Device|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SmugglingBonus|floor((CL+1)/2)*2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Smuggler's Trade"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DominantWillBonus|min(4,floor((CL+2)/4)*2)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dominant Will"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MystifyingSpeechTimes|floor((CL+1)/4)"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MystifyingSpeechTargets|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MystifyingSpeechDC|14+CHA"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mystifying Speech"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|InformationNetworkLvl|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Information Network"
+          }
+        ]
+      },
+      {
+        "line": 163,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DisguiseContrabandLvl|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Disguise Contraband"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Slippery Mind"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_classes_prestige.lst",
+    "sha256": "3db6d51bba9ed0efbb645c348dc8ffc661ca1caf4312f53ad73a8a14b1489fc1",
+    "line": 153,
+    "record_key": "Smuggler"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "DHG ~ Protection from Energy ~ Greater Mass",
+    "name": "Protection from Energy (Greater/Mass)",
+    "description": "Provides a group of targets with near immunity to a chosen energy type.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "DHG ~ Protection from Energy ~ Greater Mass"
+      },
+      {
+        "key": "CLASSES",
+        "value": "ALL=9"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature per level, no two of which can be more then 30 ft apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes or until discharged"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates (Harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - The Practical Enchanter Spell Access"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      },
+      {
+        "key": "DESC",
+        "value": "Provides a group of targets with near immunity to a chosen energy type."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 369,
+    "record_key": "DHG ~ Protection from Energy ~ Greater Mass"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

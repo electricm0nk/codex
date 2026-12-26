@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "key": "Two-Weapon Style Specialization",
+    "name": "Two-Weapon Style Specialization",
+    "description": "Increased bonuses.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Fighter=4"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Two-Weapon Style"
+      },
+      {
+        "key": "DESC",
+        "value": "Increased bonuses."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+    "sha256": "61ecd6154a761c2b12eccce70dca5d48beef1151e1cb7c47ef7bc4b090ef0e25",
+    "line": 32,
+    "record_key": "Two-Weapon Style Specialization"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

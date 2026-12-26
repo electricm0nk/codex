@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Tail Sweep",
+    "name": "Tail Sweep",
+    "description": "Tail Sweep (Ex) (%1 ft radius, %2d%3+%4, Ref Save (DC %5) for half)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Tail Sweep (Ex) (%1 ft radius, %2d%3+%4, Ref Save (DC %5) for half)|TailSweepRadius|TailSweepDice|TailSweepDamageDie|TailSweepBonusDamage|TailSweepDC"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TailSweepRadius|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TailSweepDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TailSweepDamageDie|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TailSweepBonusDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TailSweepDC|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_racial.lst",
+    "sha256": "cd99b18abe507195381d06f4f1e5998cabc5ccf38aea48477d47b3c7ee34dc00",
+    "line": 399,
+    "record_key": "Tail Sweep"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

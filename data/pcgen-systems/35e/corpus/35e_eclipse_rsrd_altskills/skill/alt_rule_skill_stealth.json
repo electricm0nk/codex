@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Stealth",
+    "name": "Stealth",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Stealth"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity.DEX.Base.Eclipse.Stealth"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Hide and Move Silently as well as setting up camouflage, smuggling things past searches, hiding things. At rank 8+ you can hide things about your person so well that even the universe loses track of them, giving the user the equivalent of a built-in, nondispellable, Handy Haversack. At rank 16+ you may become invisible (as per Improved Invisibility) for a total of (Dex Mod) minutes (in total, counting per round, activation is a free action) per day. At rank 24+ you may become incorporeal for a total of (Dex Mod) rounds per day, as per Improved Invisibility, above."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 28,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Stealth|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Stealth),Full Skill Buy (Alt Rule Skill ~ Stealth)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Stealth"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity.DEX.Base.Eclipse.Stealth"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Hide and Move Silently as well as setting up camouflage, smuggling things past searches, hiding things. At rank 8+ you can hide things about your person so well that even the universe loses track of them, giving the user the equivalent of a built-in, nondispellable, Handy Haversack. At rank 16+ you may become invisible (as per Improved Invisibility) for a total of (Dex Mod) minutes (in total, counting per round, activation is a free action) per day. At rank 24+ you may become incorporeal for a total of (Dex Mod) rounds per day, as per Improved Invisibility, above."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Stealth|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Stealth),Full Skill Buy (Alt Rule Skill ~ Stealth)"
+      }
+    ],
+    "description": "Includes Hide and Move Silently as well as setting up camouflage, smuggling things past searches, hiding things. At rank 8+ you can hide things about your person so well that even the universe loses track of them, giving the user the equivalent of a built-in, nondispellable, Handy Haversack. At rank 16+ you may become invisible (as per Improved Invisibility) for a total of (Dex Mod) minutes (in total, counting per round, activation is a free action) per day. At rank 24+ you may become incorporeal for a total of (Dex Mod) rounds per day, as per Improved Invisibility, above."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 23,
+    "record_key": "Alt Rule Skill ~ Stealth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

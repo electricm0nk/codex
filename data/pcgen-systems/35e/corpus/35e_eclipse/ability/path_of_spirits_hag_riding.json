@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Spirits ~ Hag-Riding",
+    "name": "Path of Spirits / Hag-Riding",
+    "description": "Witches don't like spending Power. They still like magic, so some develop the ability to steal Power from other people. This special form of Body Fuel draws Power from a willing victim or from a bound or captured spirit. The Witch may inflict temporary up to 12 points of attribute damage on the victim per day, although no attribute can be decreased below 6 in this manner. Each stolen attribute point provides 1 Power for the Witch. According to classic, if sensationalist, literature, Witches would seize a sleeping victims spirit ~ Seize the Wandering Soul for 3 Power then ride it, figuratively or not, to the Coven and back ~ 2 Power for holding the trapped spirit for six hours and 4 for the astral trip, leaving 6 points to spend on other magic - at a net cost of only 3 points of their own power. A Witch with a lot of bound spirits to draw on may have a great deal of Power in reserve. Of course, a Witch who makes a hobby of imprisoning spirits is likely to attract a lot of opposition - and that reserve doesn't recover very quickly.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Spirits ~ Hag-Riding"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4i"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "Witches don't like spending Power. They still like magic, so some develop the ability to steal Power from other people. This special form of Body Fuel draws Power from a willing victim or from a bound or captured spirit. The Witch may inflict temporary up to 12 points of attribute damage on the victim per day, although no attribute can be decreased below 6 in this manner. Each stolen attribute point provides 1 Power for the Witch. According to classic, if sensationalist, literature, Witches would seize a sleeping victims spirit ~ Seize the Wandering Soul for 3 Power then ride it, figuratively or not, to the Coven and back ~ 2 Power for holding the trapped spirit for six hours and 4 for the astral trip, leaving 6 points to spend on other magic - at a net cost of only 3 points of their own power. A Witch with a lot of bound spirits to draw on may have a great deal of Power in reserve. Of course, a Witch who makes a hobby of imprisoning spirits is likely to attract a lot of opposition - and that reserve doesn't recover very quickly."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.116"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 662,
+    "record_key": "The Path of Spirits ~ Hag-Riding"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

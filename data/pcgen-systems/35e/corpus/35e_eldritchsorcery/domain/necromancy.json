@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Necromancy",
+    "name": "Necromancy",
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Basic Turning"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowImprovedTurning|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowExtraTurning|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Turn Undead|1|TYPE=ClassAbility"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowExtraTurning,AllowImprovedTurning|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesBase|3+CHA|TYPE=Base"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "You can turn or rebuke undead a number of times per day equal to 3 + your Charisma modifier (minimum 1).  If you can already turn undead, you turn or rebuke creatures as if you were one level higher than you are in the class that grants you the abilitiy."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Necromancy=1|Animate Skeleton|Necromancy=2|Command Undead|Necromancy=3|Animate Dead|Necromancy=4|Enervation|Necromancy=5|Unhallow|Necromancy=6|Create Undead|Necromancy=7|Control Undead|Necromancy=8|Create Greater Undead|Necromancy=9|Energy Drain"
+      }
+    ],
+    "description": "You can turn or rebuke undead a number of times per day equal to 3 + your Charisma modifier (minimum 1).  If you can already turn undead, you turn or rebuke creatures as if you were one level higher than you are in the class that grants you the abilitiy."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 26,
+    "record_key": "Necromancy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

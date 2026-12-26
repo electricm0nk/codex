@@ -1,0 +1,172 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Agency Operative",
+    "name": "Agency Operative",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|1+floor(classlevel(\"APPLIEDAS=NONEPIC\")/5)+floor((classlevel(\"APPLIEDAS=NONEPIC\")+3)/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|AOp"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 7,
+        "head": "CLASS:Agency Operative",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "3,Knowledge (Law)=4,Knowledge (Occult)=3,Spot=8"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "head": "CLASS:Agency Operative",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|TYPE=Craft|Decipher Script|Demolitions|Diplomacy|Disable Device|Disguise|Escape Artist|Forgery|Gather Information|Hide|Holdout|Innuendo|Knowledge (Law)|Knowledge (Occult)|Listen|Move Silently|Open Lock|Ridicule|Search|Sense Motive|TYPE=Language|Spot"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Pistol|TYPE=Rifle|TYPE=Shotgun|TYPE=Automatic"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Knowledge (Occult)|1"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FriendsHigh|2*floor(CL/2)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Friends in High Places"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Requisition Equipment"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Focus|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_classes.lst",
+    "sha256": "b6af4995d08f11391b8e301594c003f3f2e2b258dcae9f784a7c5f020f12f80c",
+    "line": 5,
+    "record_key": "Agency Operative"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

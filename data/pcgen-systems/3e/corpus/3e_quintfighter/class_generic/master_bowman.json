@@ -1,0 +1,176 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:28Z",
+  "data": {
+    "key": "Master Bowman",
+    "name": "Master Bowman",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MBm"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 90,
+        "head": "CLASS:Master Bowman",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "7,CATEGORY=FEAT,Far Shot,Point Blank Shot,Precise Shot,Rapid Shot,Shot on the Run,Weapon Focus (%bow),Weapon Specialization (%bow)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Concentration=4,Craft (Bowmaking)=8"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "CLASS:Master Bowman",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Concentration|Craft (Bowmaking)|Hide|Listen|Move Silently|Spot|Swim"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Martial Weapon Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Master shot ~ Master Bowman"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shoot the Opening ~ Master Bowman"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MasterAim|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MasterAim|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Master Aim ~ Master Bowman"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Seeing Eyes ~ Master Bowman"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Seeing Aim ~ Master Bowman"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterclasses.lst",
+    "sha256": "e36f1f6d5538a3bbe21d5aedefbf92eba910a7d352ef317677a7138c4656d6ee",
+    "line": 88,
+    "record_key": "Master Bowman"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Quarterstaff of Alacrity",
+    "name": "Quarterstaff of Alacrity",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Quarterstaff"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic.Magic.Enhancement.Weapon.Melee.TwoHanded.Simple.Double.Specific.Bludgeoning.Quarterstaff"
+      },
+      {
+        "key": "ALTTYPE",
+        "value": "Epic.Magic.Enhancement.Melee.Bludgeoning"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "ALTCRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "ALTCRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "ALTDAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MAGIC_COST|-2098000.PLUS5W.SPEED.WOOD"
+      },
+      {
+        "key": "ALTEQMOD",
+        "value": "PLUS5W.SPEED.WOOD"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicMagicItems1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Deflect Arrows"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Infinite Deflection"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|5|TYPE=Resistance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equip_epic.lst",
+    "sha256": "7b36c06eb75b479f04caa9c505f8b48aab54e091845c033090f03df88d8260e4",
+    "line": 52,
+    "record_key": "Quarterstaff of Alacrity"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

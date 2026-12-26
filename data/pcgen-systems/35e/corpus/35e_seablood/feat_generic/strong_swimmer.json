@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:27Z",
+  "data": {
+    "key": "Strong Swimmer",
+    "name": "Strong Swimmer",
+    "description": "Upon a successful Swim check, may swim at one-half speed as a move-equivalent action or full speed as full action.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Swim=8"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=13"
+      },
+      {
+        "key": "DESC",
+        "value": "Upon a successful Swim check, may swim at one-half speed as a move-equivalent action or full speed as full action."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodfeats.lst",
+    "sha256": "6f0f52059317df00e37bf0c229acc23cc13f50c1b59da6d759affada479f0ccd",
+    "line": 17,
+    "record_key": "Strong Swimmer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

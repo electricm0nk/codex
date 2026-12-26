@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Greater Command",
+    "name": "Greater Command",
+    "description": "As command, but affects (CASTERLEVEL) subjects.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Language-Dependent|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL) creatures, no two of which can be more than 30 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "As command, but affects (CASTERLEVEL) subjects."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 190,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "As command, but affects one subject/level.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 310,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The caster gives the subjects a single command, which they obey to the best of their ability at their earliest opportunity. The caster may select from the following options. Approach: On the subjects' turn, the subjects move toward the caster as quickly and directly as possible for the duration. The subjects may do nothing but move during their turn, and they incur attacks of opportunity for this movement as normal. Drop: On the subjects' turn, they drop whatever they are holding. Fall: The subject immediately falls to the ground and remains prone for the duration. They may act normally while prone, but take any appropriate penalties. Flee: On the subjects' turn, they move away from the caster as quickly as possible for the duration. The subjects may do nothing but move during their turn. Halt: The subjects stand in place for the duration. The subjects may not take any actions, but may defend themselves normally. If a subject can't carry out the caster's command on his or her next turn, the spell automatically fails for that subject. At the start of each commanded creature's action after the first, it gets another Will save to attempt to break free from the spell. |PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Language-Dependent|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL) creatures, no two of which can be more than 30 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "As command, but affects (CASTERLEVEL) subjects."
+      },
+      {
+        "key": "DESC",
+        "value": "As command, but affects one subject/level.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The caster gives the subjects a single command, which they obey to the best of their ability at their earliest opportunity. The caster may select from the following options. Approach: On the subjects' turn, the subjects move toward the caster as quickly and directly as possible for the duration. The subjects may do nothing but move during their turn, and they incur attacks of opportunity for this movement as normal. Drop: On the subjects' turn, they drop whatever they are holding. Fall: The subject immediately falls to the ground and remains prone for the duration. They may act normally while prone, but take any appropriate penalties. Flee: On the subjects' turn, they move away from the caster as quickly as possible for the duration. The subjects may do nothing but move during their turn. Halt: The subjects stand in place for the duration. The subjects may not take any actions, but may defend themselves normally. If a subject can't carry out the caster's command on his or her next turn, the spell automatically fails for that subject. At the start of each commanded creature's action after the first, it gets another Will save to attempt to break free from the spell. |PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 58,
+    "record_key": "Greater Command"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

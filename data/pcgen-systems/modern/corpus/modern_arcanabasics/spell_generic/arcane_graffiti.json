@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Arcane Graffiti",
+    "name": "Arcane Graffiti",
+    "description": "Inscribes personal rune or short message on object or surface.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Creation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "0 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One personal rune or short message"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 82,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Inscribes personal rune or short message on object or surface.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 144,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell allows you to inscribe your personal rune or a short message, which can be no larger than 2 feet tall and consist of no more than six words, on a nonliving creature or object. The writing can be visible or invisible. An arcane graffiti spell enables you to etch the words upon any substance (even stone or metal) without harming the material upon which the mark is placed. If invisible graffiti is made, the casting of any spell or use of any spell-like ability within 30 feet causes the words to become visible for 5 rounds. The mark cannot be dispelled, but it can be removed by the caster or with a clean spell.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Creation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "0 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One personal rune or short message"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Inscribes personal rune or short message on object or surface.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell allows you to inscribe your personal rune or a short message, which can be no larger than 2 feet tall and consist of no more than six words, on a nonliving creature or object. The writing can be visible or invisible. An arcane graffiti spell enables you to etch the words upon any substance (even stone or metal) without harming the material upon which the mark is placed. If invisible graffiti is made, the casting of any spell or use of any spell-like ability within 30 feet causes the words to become visible for 5 rounds. The mark cannot be dispelled, but it can be removed by the caster or with a clean spell.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 5,
+    "record_key": "Arcane Graffiti"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

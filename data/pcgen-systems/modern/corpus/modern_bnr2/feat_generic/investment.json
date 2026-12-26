@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:37Z",
+  "data": {
+    "key": "Investment",
+    "name": "Investment",
+    "description": "The character is a recognized leader of a religious order, and is accorded special deference by those who believe.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Conviction (Dark Power),Conviction (Higher Power)"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Arcane Lore)=5,Knowledge (Theology and Philosophy)=5"
+      },
+      {
+        "key": "DESC",
+        "value": "The character is a recognized leader of a religious order, and is accorded special deference by those who believe."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/rpg_objects/blood_and_relics/bnr2_feat_mod.lst",
+        "line": 42,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Inquisitor"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Conviction (Dark Power),Conviction (Higher Power)"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Arcane Lore)=5,Knowledge (Theology and Philosophy)=5"
+      },
+      {
+        "key": "DESC",
+        "value": "The character is a recognized leader of a religious order, and is accorded special deference by those who believe."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_relics/bnr2_feat.lst",
+    "sha256": "0afccca32638ae9ea4cad74fd1125e1f9c6ea56e82742b68140d00ed76cc35b2",
+    "line": 23,
+    "record_key": "Investment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:38Z",
+  "data": {
+    "key": "Staff (Weeping Groves)",
+    "name": "Staff (Weeping Groves)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Staff of [NAME]"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Quarterstaff"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Staff.Weapon.Simple.Melee.Bludgeoning.Standard.Double.Quarterstaff"
+      },
+      {
+        "key": "COST",
+        "value": "60255"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "ALTDAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34-35"
+      },
+      {
+        "key": "SPROP",
+        "value": "See text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/netbook/magical_treasures/magical_treasures_equip_rodstaffswands.lst",
+    "sha256": "50c19f86e1395c2f419ed31d1e187c3140039cfe433f7660dffa32d862d26a55",
+    "line": 16,
+    "record_key": "Staff (Weeping Groves)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

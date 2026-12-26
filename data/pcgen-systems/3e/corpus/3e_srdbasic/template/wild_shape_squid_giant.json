@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Wild Shape (Squid (Giant))",
+    "name": "Wild Shape (Squid (Giant))",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Wild Shape (Giant Squid)"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "FACE",
+        "value": "10,20"
+      },
+      {
+        "key": "REACH",
+        "value": "15"
+      },
+      {
+        "key": "LEGS",
+        "value": "0"
+      },
+      {
+        "key": "HANDS",
+        "value": "11"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersanimals"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "WildShapeProgression,4,DruidWildShape,12"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|6|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|0-MOVEBASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|26-STRSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|17-DEXSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|13-CONSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|JetRange|240|PRERULE:1,SYS_DWS_EXTRA"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Constrict|Improved Grab|Ink Cloud|PRERULE:1,SYS_DWS_EXTRA"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Jet"
+      },
+      {
+        "key": "MOVE",
+        "value": "Swim,80"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Tentacle,Weapon.Natural.Melee.Piercing.Slashing,*10,1d6|Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,*1,2d8"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_templates_tempmods.lst",
+    "sha256": "712416457b7343199526dd054e6618e637968218dd063c3f60117a3cf3b5b50c",
+    "line": 67,
+    "record_key": "Wild Shape (Squid (Giant))"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

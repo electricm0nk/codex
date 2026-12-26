@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Thug",
+    "name": "Thug",
+    "description": "You are really disliked and feared by many. You enjoy roughing up others to ensure your territorial dominance.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "You are really disliked and feared by many. You enjoy roughing up others to ensure your territorial dominance."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate,Sleight of Hand|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_feats.lst",
+    "sha256": "0471e107264a51dfd728a8e63ce060e5da689e728f7cf32a0fb33f6da495cf07",
+    "line": 41,
+    "record_key": "Thug"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

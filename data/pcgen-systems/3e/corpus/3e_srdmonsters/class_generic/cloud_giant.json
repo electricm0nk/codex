@@ -1,0 +1,98 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Cloud Giant",
+    "name": "Cloud Giant",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdcreatureoverview"
+      },
+      {
+        "key": "LEVELSPERFEAT",
+        "value": "4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel()/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel()/3"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 99,
+        "head": "CLASS:Cloud Giant",
+        "raw_tokens": [
+          {
+            "key": "PRERACETYPE",
+            "value": "Giant"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "CLASS:Cloud Giant",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "1"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          },
+          {
+            "key": "MONSKILL",
+            "value": "6+INT"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_classes_creature_specific.lst",
+    "sha256": "7471ffdaac4d1c72c0e0dd6c29c3c83fcf25a7b0b7679bd85523b5a1678053f9",
+    "line": 97,
+    "record_key": "Cloud Giant"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

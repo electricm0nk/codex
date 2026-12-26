@@ -1,0 +1,198 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:09Z",
+  "data": {
+    "key": "Wizard King",
+    "name": "Wizard King",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|WKi"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 164,
+        "head": "CLASS:Wizard King",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "5,CATEGORY=FEAT,TYPE.Metamagic,TYPE.ItemCreation"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Scry=10,Spellcraft=10,Knowledge (Arcana)=15"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=6"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Quests: See Text."
+          }
+        ]
+      },
+      {
+        "line": 166,
+        "head": "CLASS:Wizard King",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Scry|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 167,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 168,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 170,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 171,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 172,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wizard King Selection 1|1"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wizard King Selection 2|1"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wizard King Selection 3|1"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wizard King Selection 4|1"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wizard King Selection 5|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_classes_legendary.lst",
+    "sha256": "7929d147b64c3af2d7ce22b5a1a1ecf057c13e61f9878cdd2a6a67c298bcbbf7",
+    "line": 162,
+    "record_key": "Wizard King"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

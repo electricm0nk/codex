@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Staff (Loremasters Aide)",
+    "name": "Staff (Loremasters Aide)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Quarterstaff"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Simple.Melee.Bludgeoning.Specific.Double.Wooden.Staff.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "63340"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Quarterstaff"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "CHARGED_ITEM_50|CHARGES[50].PLUS1W.WOOD"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Loremasters Aide|TIMES=ATWILL|CASTERLEVEL=12|Detect Magic"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Loremasters Aide|TIMES=1|CASTERLEVEL=12|Analyze Dweomer"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Loremasters Aide|TIMES=1|CASTERLEVEL=12|Legend Lore|Tongues|PRECLASS:1,Loremaster=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spellcraft|10|PRECLASS:1,Loremaster=1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_rodstaffwand.lst",
+    "sha256": "ab496a52da57457c2338d9a8484c5c35d9a704aeea3c55ed00947bb73f07252e",
+    "line": 6,
+    "record_key": "Staff (Loremasters Aide)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

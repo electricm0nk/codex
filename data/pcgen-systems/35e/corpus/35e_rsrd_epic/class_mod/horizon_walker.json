@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Horizon Walker",
+    "name": "Horizon Walker",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Horizon Walker",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 53,
+        "head": "11:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Improved Terrain Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "14:REPEATLEVEL:4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Epic Horizon Walker Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_prestige_epic.lst",
+    "sha256": "1ba3142d951814f5513c58423669ddf253e6da0b454762dd8d652cb4522c6ce5",
+    "line": 52,
+    "record_key": "CLASS:Horizon Walker.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

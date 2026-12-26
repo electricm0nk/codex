@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Track",
+    "name": "Track",
+    "description": "To find tracks or follow them for one mile requires a Survival check. The character must make another Survival check every time the tracks become difficult to follow. The character moves at half his or her normal speed (or at the character's normal speed with a -5 penalty on the check, or at up to twice the character's speed with a -20 penalty on the check)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dedicated"
+      },
+      {
+        "key": "DESC",
+        "value": "To find tracks or follow them for one mile requires a Survival check. The character must make another Survival check every time the tracks become difficult to follow. The character moves at half his or her normal speed (or at the character's normal speed with a -5 penalty on the check, or at up to twice the character's speed with a -20 penalty on the check)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_feats.lst",
+    "sha256": "172faef629afe9dd3468b7f551a6f8be8ec82d42dc9f9af375fe5ccbb25f6db7",
+    "line": 127,
+    "record_key": "Track"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

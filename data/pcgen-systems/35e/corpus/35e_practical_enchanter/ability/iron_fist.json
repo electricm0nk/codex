@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Iron Fist ~ At Will",
+    "name": "Iron Fist",
+    "description": "As a Talent it's usually purchased with the Rapid Casting modifier, so that it can affect each blow. It's most commonly taken at caster level three, resulting in +3d6 to the user's unarmed attacks, the ability to strike intangible foes for 3d6 damage, and a price of 12,000 virtual gold.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Iron Fist ~ At Will"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TalentVirtualGoldChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "As a Talent it's usually purchased with the Rapid Casting modifier, so that it can affect each blow. It's most commonly taken at caster level three, resulting in +3d6 to the user's unarmed attacks, the ability to strike intangible foes for 3d6 damage, and a price of 12,000 virtual gold."
+      },
+      {
+        "key": "COST",
+        "value": "12000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.179"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities_talents.lst",
+    "sha256": "2bbedce86ca3f5f74a5c028ca088faba1e53db399343dc58d35dc8f2441dbda0",
+    "line": 73,
+    "record_key": "Iron Fist ~ At Will"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

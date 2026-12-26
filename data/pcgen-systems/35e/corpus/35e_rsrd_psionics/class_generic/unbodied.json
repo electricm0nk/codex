@@ -1,0 +1,184 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Unbodied",
+    "name": "Unbodied",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Improving_Monsters"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Monstrous Humanoid Proficiencies|PREVAREQ:NoTypeProficiencies,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 403,
+        "head": "CLASS:Unbodied",
+        "raw_tokens": [
+          {
+            "key": "PRERACETYPE",
+            "value": "Monstrous Humanoid"
+          }
+        ]
+      },
+      {
+        "line": 405,
+        "head": "CLASS:Unbodied",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "YES"
+          }
+        ]
+      },
+      {
+        "line": 406,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Psion|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psion"
+          }
+        ]
+      },
+      {
+        "line": 407,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Psion|1"
+          }
+        ]
+      },
+      {
+        "line": 408,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Psion|1"
+          }
+        ]
+      },
+      {
+        "line": 409,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Psion|1"
+          }
+        ]
+      },
+      {
+        "line": 411,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PsionML|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PsionML|0"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Psionic"
+          }
+        ]
+      },
+      {
+        "line": 412,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|4|PREVARGTEQ:PsionML,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:PsionML,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|6|PREVARGTEQ:PsionML,4"
+          }
+        ]
+      },
+      {
+        "line": 413,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(INT*PsionML)/2|TYPE=PsionBonusPP"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_classes.lst",
+    "sha256": "7da6d09a20227d1d2e340e81b60351f41346d2b10a43e3ae03fccd2f8f1dd083",
+    "line": 401,
+    "record_key": "Unbodied"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

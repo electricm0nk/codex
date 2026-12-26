@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Mind Blank (Psionics)",
+    "name": "Mind Blank",
+    "description": "Subject immune to mental/emotional effects, scrying and remote viewing",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mind Blank (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 day"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject immune to mental/emotional effects, scrying and remote viewing|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 515,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The subject is totally protected from all devices and power that detect, influence, or read emotions or thoughts. This protects against all mind-affecting powers and effects, as well as information gathering by Clairsentience powers or effects (except metafaculty). Mind blank even foils extraordinary powers and spells (such as limited wish, miracle, and wish) when they are used in such a way as to affect the subject's mind or to gain information about him or her. In the case of remote viewing or scrying that scans an area that the creature is in, the power works but the creature simply isn't detected. Remote viewing and scrying attempts that are targeted specifically at the subject do not work at all. Mind blank is not effective against psionic attack modes.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mind Blank (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 day"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject immune to mental/emotional effects, scrying and remote viewing|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The subject is totally protected from all devices and power that detect, influence, or read emotions or thoughts. This protects against all mind-affecting powers and effects, as well as information gathering by Clairsentience powers or effects (except metafaculty). Mind blank even foils extraordinary powers and spells (such as limited wish, miracle, and wish) when they are used in such a way as to affect the subject's mind or to gain information about him or her. In the case of remote viewing or scrying that scans an area that the creature is in, the power works but the creature simply isn't detected. Remote viewing and scrying attempts that are targeted specifically at the subject do not work at all. Mind blank is not effective against psionic attack modes.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 206,
+    "record_key": "Mind Blank (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

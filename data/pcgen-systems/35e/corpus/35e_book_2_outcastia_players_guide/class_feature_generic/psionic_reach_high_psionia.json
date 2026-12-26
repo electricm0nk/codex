@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Psionic Reach ~ High Psionia",
+    "name": "Psionic Reach",
+    "description": "The mastermind can use touch powers on targets up to 30 feet away. If the power requires a touch attack (melee or ranged), the mastermind must make a ranged touch attack. If selected a second time as a special ability, the range increases to 60 feet. This ability costs you a permanent 13 power points. Note: In no way does this power increase the mastermind's reach for threatened area or attacks of opportunity.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psionic Reach ~ High Psionia"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.HighPsionia.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The mastermind can use touch powers on targets up to 30 feet away. If the power requires a touch attack (melee or ranged), the mastermind must make a ranged touch attack. If selected a second time as a special ability, the range increases to 60 feet. This ability costs you a permanent 13 power points. Note: In no way does this power increase the mastermind's reach for threatened area or attacks of opportunity."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 238,
+    "record_key": "Psionic Reach ~ High Psionia"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

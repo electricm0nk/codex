@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Fey",
+    "name": "Fey",
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=CON|Bad Luck|Good Luck"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast bad luck or good luck a number of times equal to your Constitution modifier. These additional spells do not count against your daily allotment of spells."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Fey=1|Bad Luck,Good Luck|Fey=2|Disrobe|Fey=3|Luck of the Fey|Fey=4|Discern Route|Fey=5|Ironblight|Fey=6|Energy Bubbles|Fey=7|Fey Decree|Fey=8|Fey Curtain|Fey=9|Miracle"
+      }
+    ],
+    "description": "You can cast bad luck or good luck a number of times equal to your Constitution modifier. These additional spells do not count against your daily allotment of spells."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_domains.lst",
+    "sha256": "809c0a41fde30d78a7518976c38d8e6b18bb3d591249791d17fc9e8e29e1b3a9",
+    "line": 7,
+    "record_key": "Fey"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

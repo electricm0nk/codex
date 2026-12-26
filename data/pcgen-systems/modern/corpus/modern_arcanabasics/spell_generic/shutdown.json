@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Shutdown",
+    "name": "Shutdown",
+    "description": "Electric devices in area cease to function for the duration of the spell.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Holy Unholy Knight,Mage,Mystic,Techno Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "15-ft.-radius emanation centered on a point in space"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 125,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Electric devices in area cease to function for the duration of the spell.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 187,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "All electrical devices within the spell's area-lights, computers, cell phones, digital watches, and so forth-do not function for the duration of the spell. The spell does not prevent devices outside of the area of effect from operating normally, even if they are on the same electrical circuit as those affected. (Even if the spell is cast on a generator supplying power to devices outside the area of effect, those outside devices continue to remain powered.) At the end of the spell's duration, the devices operate again as if their operation had not been interrupted. (Computers do not need to be restarted, and clocks display the correct time.) Many sophisticated mechanical devices, including automobiles and aircraft, rely on electrical components, and so are usually affected by this spell. Arcane Material Components: The CONTROL, ALT, and DELETE keys from a computer keyboard.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Holy Unholy Knight,Mage,Mystic,Techno Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "15-ft.-radius emanation centered on a point in space"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Electric devices in area cease to function for the duration of the spell.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "All electrical devices within the spell's area-lights, computers, cell phones, digital watches, and so forth-do not function for the duration of the spell. The spell does not prevent devices outside of the area of effect from operating normally, even if they are on the same electrical circuit as those affected. (Even if the spell is cast on a generator supplying power to devices outside the area of effect, those outside devices continue to remain powered.) At the end of the spell's duration, the devices operate again as if their operation had not been interrupted. (Computers do not need to be restarted, and clocks display the correct time.) Many sophisticated mechanical devices, including automobiles and aircraft, rely on electrical components, and so are usually affected by this spell. Arcane Material Components: The CONTROL, ALT, and DELETE keys from a computer keyboard.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 47,
+    "record_key": "Shutdown"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

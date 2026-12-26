@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "MA_OS ~ Synergy",
+    "name": "Basic / Synergy",
+    "description": "You gain +2 on any related skill. Each time this is taken it applies to a different skill. Common synergies include Tumble, Heal, and Move Silently, but others are possible.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MA_OS ~ Synergy"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial_Arts_Display_A"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MASkillTrackerBasic"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain +2 on any related skill. Each time this is taken it applies to a different skill. Common synergies include Tumble, Heal, and Move Silently, but others are possible."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+    "sha256": "4ea04d288134325cef9575bdc608162666291474dd823cb47f819bd5865ac447",
+    "line": 198,
+    "record_key": "MA_OS ~ Synergy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

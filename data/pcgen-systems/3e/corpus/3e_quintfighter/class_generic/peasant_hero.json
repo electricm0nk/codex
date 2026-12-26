@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:28Z",
+  "data": {
+    "key": "Peasant Hero",
+    "name": "Peasant Hero",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|PeH"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 140,
+        "head": "CLASS:Peasant Hero",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,NG,TN"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 142,
+        "head": "CLASS:Peasant Hero",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Gather Information|Handle Animal|TYPE=Profession|Ride|Sense Motive|Swim|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Peasant Hero Weapon Competence Bonus|1"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Peasant Hero Weapon Competence Bonus|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Inspire Commoners"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Peasant Hero Weapon Competence Bonus|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Harmless Bluff"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Peasant Hero Weapon Competence Bonus|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improvise Weapon"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Peasant Hero 5th level Weapon Competence|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Unconventional Skill"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterclasses.lst",
+    "sha256": "e36f1f6d5538a3bbe21d5aedefbf92eba910a7d352ef317677a7138c4656d6ee",
+    "line": 138,
+    "record_key": "Peasant Hero"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

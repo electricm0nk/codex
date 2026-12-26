@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Immovability",
+    "name": "Immovability",
+    "description": "You are almost impossible to move - Str check at DC (CASTERLEVEL*3)",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=4"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "You are almost impossible to move - Str check at DC (CASTERLEVEL*3)|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Subtracts Dexterity bonus from Armor class."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|-(min(DEX,MXDXEN,MODEQUIPMAXDEX))"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 474,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester is almost impossible to move. The character's weight does not vary; instead, he or she mentally attaches him or herself to the underlying fabric of the plane. Thus, the character could conceivably anchor him or herself in midair. The character opposes any attempt to be moved by a Strength check modified by a bonus equal to three times the character's manifester level. Once immovable, the character can't move to a new location unless he or she first dismisses the power or its duration expires. While the character is immovable, he or she loses all Dexterity bonuses to AC. Neither can the character attack or make any other movement. However, the character's anchored body gains damage reduction 20/+3.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=4"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "You are almost impossible to move - Str check at DC (CASTERLEVEL*3)|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Subtracts Dexterity bonus from Armor class."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|-(min(DEX,MXDXEN,MODEQUIPMAXDEX))"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester is almost impossible to move. The character's weight does not vary; instead, he or she mentally attaches him or herself to the underlying fabric of the plane. Thus, the character could conceivably anchor him or herself in midair. The character opposes any attempt to be moved by a Strength check modified by a bonus equal to three times the character's manifester level. Once immovable, the character can't move to a new location unless he or she first dismisses the power or its duration expires. While the character is immovable, he or she loses all Dexterity bonuses to AC. Neither can the character attack or make any other movement. However, the character's anchored body gains damage reduction 20/+3.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 161,
+    "record_key": "Immovability"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Bralani ~ Spell-Like Abilities",
+    "name": "Spell-Like Abilities",
+    "description": "At will- blur, charm person (DC 13), gust of wind (DC 14), mirror image, wind wall; 2/day-lightning bolt (DC 15), cure serious wounds (DC 15). Caster level 6th. The save DCs are Charisma-based.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bralani ~ Spell-Like Abilities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "BralaniRaceTrait.SpecialAttack.SpellLike"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "At will- blur, charm person (DC 13), gust of wind (DC 14), mirror image, wind wall; 2/day-lightning bolt (DC 15), cure serious wounds (DC 15). Caster level 6th. The save DCs are Charisma-based."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1258,
+    "record_key": "Bralani ~ Spell-Like Abilities"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

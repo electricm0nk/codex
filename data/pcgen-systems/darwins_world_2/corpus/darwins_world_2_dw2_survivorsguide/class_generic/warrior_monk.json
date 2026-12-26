@@ -1,0 +1,222 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Warrior Monk",
+    "name": "Warrior Monk",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.Epic"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Reputation|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Wealth|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL+2)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ActionLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|6+(CL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WeapSpecQualify|1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MHntr"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 422,
+        "head": "CLASS:Warrior Monk",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Combat Expertise,Combat Reflexes,Weapon Focus"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Tactics)=8"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "line": 424,
+        "head": "CLASS:Warrior Monk",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "3"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Drive|Intimidate|Jump|Knowledge (Tactics)|Listen|Ride|Sense Motive|Spot|Survival"
+          }
+        ]
+      },
+      {
+        "line": 426,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Warrior Monk Superior Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 427,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Warrior Monk Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 428,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Perfect Attack"
+          }
+        ]
+      },
+      {
+        "line": 429,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Warrior Monk Superior Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 430,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Warrior Monk Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 431,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Deadly Critical"
+          }
+        ]
+      },
+      {
+        "line": 432,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Warrior Monk Superior Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 433,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Warrior Monk Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 434,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Warrior Monk Superior Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 435,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Warrior Monk Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_classes.lst",
+    "sha256": "f82ee99b1f66db75d87163f00ee36bb0fac51b3be20188693f528a7a432e7b41",
+    "line": 420,
+    "record_key": "Warrior Monk"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

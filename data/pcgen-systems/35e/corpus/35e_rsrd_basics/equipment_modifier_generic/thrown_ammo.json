@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "THROWN_AMMO",
+    "name": "Thrown Ammunition",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "THROWN_AMMO"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Masterwork|-294"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Adamantine|-2646"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Silver|-18"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Mithral|319"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.ColdIron|-1960|PRETYPE:1,Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Enhancement|(40*PLUSTOTAL*PLUSTOTAL)-(2000*PLUSTOTAL*PLUSTOTAL)|!PRETYPE:1,Epic"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Enhancement|(400*PLUSTOTAL*PLUSTOTAL)-(20000*PLUSTOTAL*PLUSTOTAL)|PRETYPE:1,Epic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equipmods.lst",
+    "sha256": "edf47287537460ced8cee63e0d2794266fb0644109ed7f56b61d2bc398890474",
+    "line": 59,
+    "record_key": "THROWN_AMMO"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

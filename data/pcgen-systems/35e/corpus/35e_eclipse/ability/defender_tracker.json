@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Defender Tracker",
+    "name": "Defender Tracker",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DefenderNaturalACBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DefenderInsightACBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DefenderDeflectionACBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DefenderSacredACBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DefenderOtherACBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DefenderDodgeACBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DefenderArmorACBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DefenderProfaneACBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|DefenderNaturalACBonus|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|DefenderDeflectionACBonus|TYPE=Deflection.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|DefenderInsightACBonus|TYPE=Insight.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|DefenderSacredACBonus|TYPE=Sacred.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|DefenderProfanceACBonus|TYPE=Profane.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|DefenderArmorACBonus|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|DefenderDodgeACBonus|TYPE=Dodge.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|DefenderOtherACBonus|TYPE=DefenderOther"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 69,
+    "record_key": "Defender Tracker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

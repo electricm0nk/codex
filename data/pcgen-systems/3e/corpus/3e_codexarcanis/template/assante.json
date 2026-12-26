@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Assante",
+    "name": "Assante",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[redacted PI]'Assante"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "FAVOREDCLASS",
+        "value": "Paladin"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "NO"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "Assante"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_templates.lst",
+    "sha256": "c56654f4ab260931bfb8e13dd78c9a0d4d2c02b32e4bce06ec98b0e80d4f1b4c",
+    "line": 16,
+    "record_key": "Assante"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

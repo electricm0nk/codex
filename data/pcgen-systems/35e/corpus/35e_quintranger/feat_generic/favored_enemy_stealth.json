@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Favored Enemy Stealth",
+    "name": "Favored Enemy Stealth",
+    "description": "When sneaking around after your favoured enemies, you take into account known qualities  such as the nature and sensitivity of their hearing and eyesight, any light sensitivity, and whether the creatures are diurnal, nocturnal or have some other body cycle. This enables you to minimise their chances of detecting you.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Favoured Enemy Stealth"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE=FavoredEnemy"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Favored Enemy class feature"
+      },
+      {
+        "key": "DESC",
+        "value": "When sneaking around after your favoured enemies, you take into account known qualities  such as the nature and sensitivity of their hearing and eyesight, any light sensitivity, and whether the creatures are diurnal, nocturnal or have some other body cycle. This enables you to minimise their chances of detecting you."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_feats.lst",
+    "sha256": "a63aff570bbdefb743b3e6c627f86ae8f5f81c42c9220db76c662c68473c29c0",
+    "line": 16,
+    "record_key": "Favored Enemy Stealth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

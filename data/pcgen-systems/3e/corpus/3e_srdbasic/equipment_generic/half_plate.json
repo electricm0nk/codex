@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "Half-Plate",
+    "name": "Half-Plate",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Half-Plate"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Heavy.Suit.Standard"
+      },
+      {
+        "key": "COST",
+        "value": "600"
+      },
+      {
+        "key": "WT",
+        "value": "50"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-7"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SRDEquipmentI"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "40"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|7|TYPE=Armor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_equip_armorshields.lst",
+    "sha256": "bf88d350be4920c518cdb28b1c5859b1c626874e8447cf7494014a5cdfa4f397",
+    "line": 20,
+    "record_key": "Half-Plate"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

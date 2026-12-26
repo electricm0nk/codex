@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "key": "Pooka (Goblin Form)",
+    "name": "Pooka (Goblin Form)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.GRAPPLE|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disguise|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,CON,INT,WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Climb|Disguise|Hide|Listen|Move Silently|Search|Spot"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Finesseable.Piercing,*1,1d6"
+      },
+      {
+        "key": "SAB",
+        "value": "Spell-like abilities"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Fey:4"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Fey"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Pooka"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Fey"
+      },
+      {
+        "key": "CR",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=1|Polymorph,14+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=1|Augury,12+CHA"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_race_monster.lst",
+    "sha256": "c0e86295a0fb994cc5cf0645a6d81f777690fecd0edd18c9cf74e99e9ad23c55",
+    "line": 14,
+    "record_key": "Pooka (Goblin Form)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

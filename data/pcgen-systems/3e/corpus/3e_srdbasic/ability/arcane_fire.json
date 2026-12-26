@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Arcane Fire",
+    "name": "Arcane Fire",
+    "description": "You change arcane spell energy into arcane fire, manifesting it as a bolt of raw magical energy.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility.HighArcana.Supernatural.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Archmage=1"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Arcane=9"
+      },
+      {
+        "key": "DESC",
+        "value": "You change arcane spell energy into arcane fire, manifesting it as a bolt of raw magical energy."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "CLASS|PC[SpellType=Arcane]"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=%LIST;LEVEL=9|-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "The archmage gains the ability to change arcane spell energy into arcane fire, manifesting it as a bolt of raw magical energy. The bolt is a ranged touch attack with long range (400 feet + 40 feet/level of archmage) that deals 1d6 points of damage per class level of the archmage plus 1d6 points of damage per level of the spell used to create the effect. This ability costs one 9th-level spell slot."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_prestige.lst",
+    "sha256": "b24e5c067992b2d339c8400118ed382a8ad84a8e25f44f5ce986a0b66baf2a93",
+    "line": 30,
+    "record_key": "Arcane Fire"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

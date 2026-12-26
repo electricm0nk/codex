@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:14Z",
+  "data": {
+    "key": "Sort",
+    "name": "Sort",
+    "description": "Arrange a number of small,nonmagical items by specified criteria.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Planes of Order,Sorcerer,Wizard=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL+20) tiny or smaller objects"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      },
+      {
+        "key": "DESC",
+        "value": "Arrange a number of small,nonmagical items by specified criteria."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/lions_den_press/secrets_of_the_planes/planar_magic/planarmagic_spells.lst",
+    "sha256": "7bf785b661388885fc5075d2d923249351de4d47537151230407017f72943f8d",
+    "line": 55,
+    "record_key": "Sort"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:52Z",
+  "data": {
+    "key": "Feat Implant (Medical Expert)",
+    "name": "Feat Implant (Medical Expert)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Cybernetics.FeatImplant.PL7"
+      },
+      {
+        "key": "COST",
+        "value": "27"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureCybernetics"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Medical Expert"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|CyborgRestrictions|Feat Implants|Negative Levels"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FeatImplantTotal|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_cybernetics/futurecybernetics_implants.lst",
+    "sha256": "ec8b549695a76c53646089260960db422fb48942af3a7911b773dc0ffd094f6a",
+    "line": 127,
+    "record_key": "Feat Implant (Medical Expert)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

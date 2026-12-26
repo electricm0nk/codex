@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "BNS_ENHC_AC",
+    "name": "|Armor Bonus (Enhancement)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "BNS_ENHC_AC"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Amulet.Belt.Bracer.Cape.Glove.Headgear.Instrument.Mantle.Ring.Robe.Shirt.Eyegear.Boot.Staff.Rod"
+      },
+      {
+        "key": "COST",
+        "value": "(1000*%CHOICE*%CHOICE)"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Enhancement.Magic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemscreatingmagicitems"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRETYPE:2,Enhancement,Weapon],[PRETYPE:1,Amulet,Belt,Bracer,Cape,Glove,Headgear,Instrument,Mantle,Ring,Robe,Shirt,Eyegear,Boot]"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|%CHOICE|TYPE=Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Enhancement bonus to armor class of %CHOICE"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|MIN=1|MAX=8|TITLE=Armor Enhancement Bonus"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|MIN=1|MAX=8|TITLE=Armor Enhancement Bonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_equipmods_magic.lst",
+    "sha256": "b1a72cafe1c52d61f1568f91d39f7f6fe1aa079f95a133241ef565795cd624d2",
+    "line": 140,
+    "record_key": "BNS_ENHC_AC"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

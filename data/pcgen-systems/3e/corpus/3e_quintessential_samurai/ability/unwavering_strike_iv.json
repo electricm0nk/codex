@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:39Z",
+  "data": {
+    "key": "Unwavering Strike IV",
+    "name": "Unwavering Strike IV",
+    "description": "Gain listed Techniques of the school for Tier IV.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SwordSchoolFeatIV.SpecialAttack"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Improved Critical"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain listed Techniques of the school for Tier IV."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_abilities.lst",
+    "sha256": "2db97b92a38a45b73b98a5b02a44d5e6dd0a5bd2adc2037a1a6f07f3ae1d8275",
+    "line": 54,
+    "record_key": "Unwavering Strike IV"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

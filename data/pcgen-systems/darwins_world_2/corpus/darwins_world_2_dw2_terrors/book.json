@@ -1,0 +1,141 @@
+{
+  "campaign": "Darwin's World 2nd Edition - Terrors of Twisted Earth",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "modern/wizards_of_the_coast/msrd/basics/modern_creatures/moderncreatures_ability_categories.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_creatures/moderncreatures_templates.lst"
+    ],
+    "not_enumerated": [
+      "dw2tte_kits_creatures_a_l.lst",
+      "dw2tte_kits_creatures_a_l_extra.lst",
+      "dw2tte_kits_creatures_m_z.lst",
+      "dw2tte_kits_creatures_m_z_extra.lst",
+      "dw2tte_weaponprofs.lst"
+    ],
+    "not_ingested": {
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_kits_creatures_a_l.lst": {
+        "rows": 279,
+        "tag": "KIT"
+      },
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_kits_creatures_a_l_extra.lst": {
+        "rows": 20,
+        "tag": "KIT"
+      },
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_kits_creatures_m_z.lst": {
+        "rows": 392,
+        "tag": "KIT"
+      },
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_kits_creatures_m_z_extra.lst": {
+        "rows": 143,
+        "tag": "KIT"
+      },
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_weaponprofs.lst": {
+        "rows": 3,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_abilities_backgrounds.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_feats_hidden.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_races_creatures_a_l.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_races_creatures_m_z.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_kits_creatures_a_l.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_kits_creatures_m_z.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_kits_creatures_a_l_extra.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_kits_creatures_m_z_extra.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_templates.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_equip_weap_melee.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_equip_weap_ranged_firearms.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_weaponprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Darwins_World_2",
+  "generated_by": "scripts/book_lane.py",
+  "id": "darwins_world_2_dw2_terrors",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "feat": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    },
+    "monster": {
+      "excluded": {},
+      "held": 54,
+      "pcgen": 54
+    },
+    "template": {
+      "excluded": {},
+      "held": 21,
+      "pcgen": 21
+    }
+  },
+  "license": {
+    "copyright_lines": 13,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 1,
+    "pi_review": "not needed",
+    "records_processed": 92,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Darwin's World 2nd Edition - Survivors Guide",
+      "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2_survivorsguide.pcc",
+      "status": "held:darwins_world_2_dw2_survivorsguide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2_terrors.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 92
+  },
+  "schema_version": 1,
+  "system": "darwins_world_2",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2_terrors.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 4, 5, 6, 7, 8, 9] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2_terrors.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_kits_creatures_a_l.lst\"",
+      "what": "834 row(s) of 4 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_kits_creatures_a_l.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_weaponprofs.lst\"",
+      "what": "3 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_weaponprofs.lst"
+    }
+  ]
+}

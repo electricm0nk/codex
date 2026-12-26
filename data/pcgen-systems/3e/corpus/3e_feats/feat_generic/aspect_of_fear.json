@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Aspect of Fear",
+    "name": "Aspect of Fear",
+    "description": "You can draw upon your draconic heritage, unsettling others with your presence. DC %1, %2/day",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodgift"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Aspect of Command,Drakeblood"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=15"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AspectofFearDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AspectofFearTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can draw upon your draconic heritage, unsettling others with your presence. DC %1, %2/day|AspectofFearDC|AspectofFearTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AspectofFearDC|TL+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AspectofFearTimes|CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_background.lst",
+    "sha256": "dd1b3746aef9c1671cf10180be93f20c1f02214059f473691f3d6a37084973c9",
+    "line": 16,
+    "record_key": "Aspect of Fear"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

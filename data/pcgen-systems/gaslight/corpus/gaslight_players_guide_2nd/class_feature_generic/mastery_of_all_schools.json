@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Mastery of All Schools",
+    "name": "Mastery of All Schools",
+    "description": "All of your spell DC's increase by +1 and you gain a +2 insight bonus on caster level checks made to overcome spell resistance.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.ApprenticeTalent.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Talent,Hand of the Apprentice,Metamagic Mastery"
+      },
+      {
+        "key": "DESC",
+        "value": "All of your spell DC's increase by +1 and you gain a +2 insight bonus on caster level checks made to overcome spell resistance."
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|ALLSPELLS|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.99"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_class.lst",
+    "sha256": "d2bf77812139332c56a3d544c6d190d15d848e94b3599b501b12daf6a6e9bfbd",
+    "line": 182,
+    "record_key": "Mastery of All Schools"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

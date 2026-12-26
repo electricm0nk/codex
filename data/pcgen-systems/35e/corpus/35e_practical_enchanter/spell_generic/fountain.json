@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Fountain",
+    "name": "Fountain",
+    "description": "Fountain creates quite a lot of water, either as a downpour in an area anywhere up to twenty feet across, as a mass to fill containers, or as a wave or spray directed anywhere within range. A creature subjected to an instantaneous wave or spray may make a strength check [at +4 per size category above Medium or -4 per category below Medium, +4 if it's exceptionally stable for some reason] against a DC of (CASTERLEVEL+10) or be driven back five feet. A creature which fails to resist being driven back must make a reflex save to avoid falling down.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to (CASTERLEVEL*50) gallons of water (about six and a half cubic feet or four hundred pounds)"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Special"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Fountain creates quite a lot of water, either as a downpour in an area anywhere up to twenty feet across, as a mass to fill containers, or as a wave or spray directed anywhere within range. A creature subjected to an instantaneous wave or spray may make a strength check [at +4 per size category above Medium or -4 per category below Medium, +4 if it's exceptionally stable for some reason] against a DC of (CASTERLEVEL+10) or be driven back five feet. A creature which fails to resist being driven back must make a reflex save to avoid falling down."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 669,
+    "record_key": "Fountain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:57Z",
+  "data": {
+    "key": "Urbanmancer",
+    "name": "Urbanmancer",
+    "description": "You are skilled in a rare school of magic known as urbanmancy, the practice of city-based magic",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Arcane=3"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are skilled in a rare school of magic known as urbanmancy, the practice of city-based magic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_feats.lst",
+    "sha256": "6fdef0107f2e4edc71b7ea3094dcdabf862910099ce347577630453ee5c7ca01",
+    "line": 17,
+    "record_key": "Urbanmancer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

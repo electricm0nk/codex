@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Psion",
+    "name": "Psion",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Psion",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "PRERACE",
+        "value": "1,[redacted PI]"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_classes.lst",
+    "sha256": "654ce091abdad2308d11eb0f883658f13a09cb0efea6459779e4ceb6c725b9b0",
+    "line": 199,
+    "record_key": "CLASS:Psion.MOD"
+  },
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

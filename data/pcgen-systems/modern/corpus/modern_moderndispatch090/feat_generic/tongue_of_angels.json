@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:00:37Z",
+  "data": {
+    "key": "Tongue of Angels",
+    "name": "Tongue of Angels",
+    "description": "You can spontaneously speak and understand any language.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Watcher.Nephilim.Celestial"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Languages of Babylon"
+      },
+      {
+        "key": "SAB",
+        "value": "The character can spontaneously speak and understand any language for 20 minutes %/day|WatcherLevel"
+      },
+      {
+        "key": "DESC",
+        "value": "You can spontaneously speak and understand any language."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/090_the_watchers/moderndispatch090_feats.lst",
+    "sha256": "9c08041d483dc1f74122a2d8ca620c1415aebeed90362abb40c17044798e780c",
+    "line": 20,
+    "record_key": "Tongue of Angels"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

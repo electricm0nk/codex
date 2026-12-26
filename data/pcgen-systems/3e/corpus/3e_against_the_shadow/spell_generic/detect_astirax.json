@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Detect Astirax",
+    "name": "Detect Astirax",
+    "description": "You can detect astirax.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Channeler,Druid (Midnight)=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Quarter circle emanating from you to the extreme of the range."
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration, up to (CASTERLEVEL*10) minutes (D)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=FEAT,Spellcasting (Divination)],[PREVARGT:UnlimitedSpells,0]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MaximumSpellLevel,1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.77"
+      },
+      {
+        "key": "DESC",
+        "value": "You can detect astirax."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_spells.lst",
+    "sha256": "bbb5e081877837a4641a9ef92e0f499e3701d4b2521c893d8d33db02a9957dfb",
+    "line": 9,
+    "record_key": "Detect Astirax"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

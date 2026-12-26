@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Serenade",
+    "name": "Serenade",
+    "description": "Serenade produces constant music of any type that the caster has heard at least once before and can reproduce either vocally or with an instrument (the instrument would be the material component).",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard=1|Sorcerer,Wizard=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Figment,Calisia"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M (possibly)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "400ft + 20ft/ level"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Produces music in (CASTERLEVEL+4) 10-ft. cubes"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will disbelief"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.52"
+      },
+      {
+        "key": "DESC",
+        "value": "Serenade produces constant music of any type that the caster has heard at least once before and can reproduce either vocally or with an instrument (the instrument would be the material component)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_spells.lst",
+    "sha256": "c570cbf3e69e9840bc54df60500530058e1dc0c68ae361cf676766900dba6565",
+    "line": 32,
+    "record_key": "Serenade"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

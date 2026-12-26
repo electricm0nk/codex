@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Monkeywrencher",
+    "name": "Monkeywrencher",
+    "description": "Your talent at using magic items not normally available to you is so advanced that you can occasionally allow others to use those items as well.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Gadgeteer,Magical Savant"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Use Magic Device=10"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=15"
+      },
+      {
+        "key": "DESC",
+        "value": "Your talent at using magic items not normally available to you is so advanced that you can occasionally allow others to use those items as well."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.140"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_feats.lst",
+    "sha256": "7e71e81d19dca4072bcd0c90ab7a0b2da071e011622e07007770ace316c02ba3",
+    "line": 15,
+    "record_key": "Monkeywrencher"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

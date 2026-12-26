@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:34Z",
+  "data": {
+    "key": "Environment Suit",
+    "name": "Environment Suit",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Armor.Heavy.Suit.Impromptu"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "WT",
+        "value": "100"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-7"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.193"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|TYPE=Armor.STACK|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Heavy)"
+      },
+      {
+        "key": "SPROP",
+        "value": "Integral Flashlight, Radiation (Hard) Protection, 12 hour air supply (recharge takes 30 min)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equip_arms_armor.lst",
+    "sha256": "867b7c9e866066c852e5224cca0184ebf0954ab7fbb5370d5d247591eda638b4",
+    "line": 22,
+    "record_key": "Environment Suit"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

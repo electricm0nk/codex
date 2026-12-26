@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Union Card",
+    "name": "Union Card",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Member of the International Guild of Laborers"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOrganizations"
+      },
+      {
+        "key": "SPROP",
+        "value": "Grants a one-time +5 Wealth bonus, medical benefits and free legal representation from the International Guild of Laborers. (see text)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_organizations.lst",
+    "sha256": "d87308f7351cc476b1d9461b4e2f58e6bca80cb36c24392071de2c4ba89d93c1",
+    "line": 31,
+    "record_key": "Union Card"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

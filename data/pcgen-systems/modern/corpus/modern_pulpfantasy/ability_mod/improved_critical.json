@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Improved Critical",
+    "name": "Improved Critical",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Improved Critical",
+      "category": "Special Ability"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Special.Hunter.Operator"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_abilities.lst",
+    "sha256": "6748a8edbc6b720ff7070c97343b6b6fc81e39a07fa9c4fc390bd1dc888c9f1f",
+    "line": 156,
+    "record_key": "CATEGORY=Special Ability|Improved Critical.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

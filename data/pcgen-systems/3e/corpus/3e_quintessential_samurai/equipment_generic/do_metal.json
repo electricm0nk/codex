@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:39Z",
+  "data": {
+    "key": "Do (Metal)",
+    "name": "Do (Metal)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Do"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Specific.Light"
+      },
+      {
+        "key": "COST",
+        "value": "75"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "0"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "5"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "15"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|SamuraiArmorBonus|TYPE=Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SamuraiArmorBonus|3|TYPE=Do"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_equip.lst",
+    "sha256": "7f96bb405f05664aed8e3897d37d7619b930aca55dd03bbd33702e47f7512073",
+    "line": 57,
+    "record_key": "Do (Metal)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

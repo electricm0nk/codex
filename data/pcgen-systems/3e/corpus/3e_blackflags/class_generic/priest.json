@@ -1,0 +1,398 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:38Z",
+  "data": {
+    "key": "Priest",
+    "name": "Priest",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Pri"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 57,
+        "head": "CLASS:Priest",
+        "raw_tokens": [
+          {
+            "key": "PREGENDER",
+            "value": "M"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "CLASS:Priest",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Bluff|Concentration|TYPE=Craft|Decipher Script|Diplomacy|Forgery|Gather Information|Handle Animal|Heal|Innuendo|Intimidate|TYPE=Knowledge|Listen|TYPE=Profession|Read Lips|Ride|Sense Motive|Speak Language|Spot|Swim|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Bless %/day (Sp)|BFBless"
+          },
+          {
+            "key": "SAB",
+            "value": "Bless Water %/day (Sp)|BFBlessWater"
+          },
+          {
+            "key": "SAB",
+            "value": "Literacy x2(Native,Latin) (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLPOINTS|NUMBER|1|PREPCLEVEL:MAX=1|PRESTAT:1,INT=4"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLPOINTS|NUMBER|1|PREPCLEVEL:MAX=1|PRESTAT:1,INT=2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFBless|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFBlessWater|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFBless|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFBlessWater|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Literacy"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Bane %/day (Sp)|BFBane"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFBane|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFBane|0"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Aura of Fear %/day (Sp)|BFAuraFear"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFAuraFear|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFAuraFear|0"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Divine Favor %/day (Sp)|BFDivineFavor"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFBless|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFDivineFavor|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFDivineFavor|0"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "FEAT|POOL|1"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFBane|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFAuraFear|1"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Bishop (Ex)"
+          },
+          {
+            "key": "SAB",
+            "value": "Doom %/day (Sp)|BFDoom"
+          },
+          {
+            "key": "SAB",
+            "value": "Remove Fear %/day (Sp)|BFRemoveFear"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFDoom|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFRemoveFear|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFDoom|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFRemoveFear|0"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFBless|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFDivineFavor|1"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Lay Hands %/day (Sp)|BFLayHands"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFBane|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFLayHands|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFLayHands|0"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "FEAT|POOL|1"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFAuraFear|1"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFDivineFavor|1"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFDoom|1"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFRemoveFear|1"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "FEAT|POOL|1"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFLayHands|1"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFDoom|1"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFRemoveFear|1"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFLayHands|1"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "FEAT|POOL|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/black_flags/blackflags_classes.lst",
+    "sha256": "df1c418a9331da1e63c266d62adbff42e1fbe15112b97ac934b7e4ee7c4367dc",
+    "line": 55,
+    "record_key": "Priest"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Song Power I",
+    "name": "Song Power I",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SongPower"
+      },
+      {
+        "key": "SAB",
+        "value": "Song Power I (Sp) (%CHOICE)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SongOfPowerCount|0"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Cause Fear|Charm Person|Detect Secret Doors|Expeditious retreat|Feather Fall|Hypnotism|Mage Armor|Protection from  Evil|Protection from Chaos|Protection from Good|Protection from Law|Sleep|Summon Monster I"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SongOfPowerCount|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/ss_abilities.lst",
+    "sha256": "c135e7fd352b24eb85a1866edc04969d769ace2007182ae74ae0a41ae7a92256",
+    "line": 20,
+    "record_key": "Song Power I"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

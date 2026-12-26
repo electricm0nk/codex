@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Rapid Shot",
+    "name": "Rapid Shot",
+    "description": "You can get one extra attack per round with a ranged weapon. The attack is at your highest base attack bonus, but each attack you make in that round takes a -2 penalty. You must use the full attack action to use this feat.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter.AttackOption"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Point Blank Shot"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You can get one extra attack per round with a ranged weapon. The attack is at your highest base attack bonus, but each attack you make in that round takes a -2 penalty. You must use the full attack action to use this feat."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Feats"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "EQ|Weapon,Ranged|WEAPON|ATTACKS|1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "EQ|Weapon,Ranged|WEAPON|TOHIT|-2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+    "sha256": "d2d6dfeabd90c4c957dbb3b8dd26407afd7f6dfa572014d008bf1029b390fdcd",
+    "line": 94,
+    "record_key": "Rapid Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "member_types": [
+      "Acolyte",
+      "Investigator"
+    ],
+    "key": "Personal Firearms Proficiency",
+    "name": "Personal Firearms Proficiency",
+    "description": "See text",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Criminal.Investigative.Law_Enforcement.Military.Rural.Adventurer.Rogue"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=PersonalFirearm"
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 155,
+        "raw_tokens": [
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.183"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 232,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Acolyte"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 259,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Investigator"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Criminal.Investigative.Law_Enforcement.Military.Rural.Adventurer.Rogue"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=PersonalFirearm"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.183"
+      },
+      {
+        "key": "TYPE",
+        "value": "Acolyte"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats.lst",
+    "sha256": "9345f80152d109e6bd503baabf732ade0601fc26d53d52cb90e5ed6771a9d375",
+    "line": 191,
+    "record_key": "Personal Firearms Proficiency"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

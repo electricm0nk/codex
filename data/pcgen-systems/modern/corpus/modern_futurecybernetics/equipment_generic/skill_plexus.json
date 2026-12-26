@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:52Z",
+  "data": {
+    "key": "Skill Plexus",
+    "name": "Skill Plexus",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Cybernetics.PL7.SkillPlexus"
+      },
+      {
+        "key": "COST",
+        "value": "25"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureCybernetics"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|CyborgRestrictions|Negative Levels|Skill Implants"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SkillPlexusTotal|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SkillImplantTotal|-3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_cybernetics/futurecybernetics_implants.lst",
+    "sha256": "ec8b549695a76c53646089260960db422fb48942af3a7911b773dc0ffd094f6a",
+    "line": 65,
+    "record_key": "Skill Plexus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Innate Enchantment ~ L0 ~ Lighten Armor",
+    "name": "Innate Enchantment / Second Skin (Lighten Armor)",
+    "description": "Whatever armor you wear, you may reduce it's Armor Check Penalty by two and increase the maximum dexterity bonus it allows by one.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L0 ~ Lighten Armor"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_00_Lighten Armor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Whatever armor you wear, you may reduce it's Armor Check Penalty by two and increase the maximum dexterity bonus it allows by one."
+      },
+      {
+        "key": "COST",
+        "value": "700"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_enchantments.lst",
+    "sha256": "7be048264784687642fa58e7dd63baae2e98abc10fa6ec784fd9f54ef046bbf6",
+    "line": 30,
+    "record_key": "Innate Enchantment ~ L0 ~ Lighten Armor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,382 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:14Z",
+  "data": {
+    "key": "Lower Planes",
+    "name": "Lower Planes",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 362,
+        "head": "CLASS:Lower Planes",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "0"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          }
+        ]
+      },
+      {
+        "line": 364,
+        "head": "CLASS:Lower Planes",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4|LEVEL=5|LEVEL=6|LEVEL=7|LEVEL=8|LEVEL=9"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Lower Planes|CL"
+          }
+        ]
+      },
+      {
+        "line": 365,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Lower Planes=0|Daze,Haze,Lie,Pain Touch"
+          }
+        ]
+      },
+      {
+        "line": 366,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Lower Planes=1|Bane,Detect Good,Doom,Protection from Good"
+          }
+        ]
+      },
+      {
+        "line": 367,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Lower Planes=2|Align Weapon,Death Knell,Desecrate,Undetectable Alignment"
+          }
+        ]
+      },
+      {
+        "line": 368,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Lower Planes=3|Animate Dead,Bestow Curse,Glibness,Magic Circle against Good"
+          }
+        ]
+      },
+      {
+        "line": 369,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Lower Planes=4|Giant Vermin,Poison,Unholy Blight"
+          }
+        ]
+      },
+      {
+        "line": 370,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Lower Planes=5|Dispel Good,Slay Living,Unhallow"
+          }
+        ]
+      },
+      {
+        "line": 371,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Lower Planes=6|Circle of Death,Create Undead,Forbiddance"
+          }
+        ]
+      },
+      {
+        "line": 372,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Lower Planes=7|Blasphemy,Control Undead,Destruction"
+          }
+        ]
+      },
+      {
+        "line": 373,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Lower Planes=8|Create Greater Undead,Unholy Aura"
+          }
+        ]
+      },
+      {
+        "line": 374,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Lower Planes=9|Implosion,Shapechange"
+          }
+        ]
+      },
+      {
+        "line": 376,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3"
+          }
+        ]
+      },
+      {
+        "line": 377,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4"
+          }
+        ]
+      },
+      {
+        "line": 378,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5"
+          }
+        ]
+      },
+      {
+        "line": 379,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,3"
+          }
+        ]
+      },
+      {
+        "line": 380,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 381,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 382,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 383,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 384,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 385,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 386,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 387,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 388,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 389,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 390,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 391,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 392,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 393,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 394,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 395,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,5"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/lions_den_press/secrets_of_the_planes/planar_magic/planarmagic_classes.lst",
+    "sha256": "6ae1eb0ea8a0567483d9d2bc91023460a8a3883cd5c3dbc3e7b18f00a7335aab",
+    "line": 360,
+    "record_key": "Lower Planes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

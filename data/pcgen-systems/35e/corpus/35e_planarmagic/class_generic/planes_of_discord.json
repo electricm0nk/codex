@@ -1,0 +1,382 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:14Z",
+  "data": {
+    "key": "Planes of Discord",
+    "name": "Planes of Discord",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 400,
+        "head": "CLASS:Planes of Discord",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "0"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          }
+        ]
+      },
+      {
+        "line": 402,
+        "head": "CLASS:Planes of Discord",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4|LEVEL=5|LEVEL=6|LEVEL=7|LEVEL=8|LEVEL=9"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Planes of Discord|CL"
+          }
+        ]
+      },
+      {
+        "line": 403,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planes of Discord=0|Cipher,Dancing Lights,Daze,Resistance"
+          }
+        ]
+      },
+      {
+        "line": 404,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planes of Discord=1|Confusion (Lesser),Detect Law,Entropic Shield,Protection from Law"
+          }
+        ]
+      },
+      {
+        "line": 405,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planes of Discord=2|Align Weapon,Daze Monster,Misdirection,Shatter"
+          }
+        ]
+      },
+      {
+        "line": 406,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planes of Discord=3|Displacement,Glibness,Magic Circle against Law,Rage"
+          }
+        ]
+      },
+      {
+        "line": 407,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planes of Discord=4|Chaos Hammer,Confusion,Freedom of Movement"
+          }
+        ]
+      },
+      {
+        "line": 408,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planes of Discord=5|Baleful Polymorph,Break Enchantment,Dispel Law"
+          }
+        ]
+      },
+      {
+        "line": 409,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planes of Discord=6|Animate Objects,Forbiddance,Song of Discord"
+          }
+        ]
+      },
+      {
+        "line": 410,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planes of Discord=7|Insanity,Spell Turning,Word of Chaos"
+          }
+        ]
+      },
+      {
+        "line": 411,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planes of Discord=8|Cloak of Chaos,Scintillating Pattern"
+          }
+        ]
+      },
+      {
+        "line": 412,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planes of Discord=9|Freedom,Storm of Vengeance"
+          }
+        ]
+      },
+      {
+        "line": 414,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3"
+          }
+        ]
+      },
+      {
+        "line": 415,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4"
+          }
+        ]
+      },
+      {
+        "line": 416,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5"
+          }
+        ]
+      },
+      {
+        "line": 417,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,3"
+          }
+        ]
+      },
+      {
+        "line": 418,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 419,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 420,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 421,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 422,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 423,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 424,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 425,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 426,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 427,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 428,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 429,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 430,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 431,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 432,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 433,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,5"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/lions_den_press/secrets_of_the_planes/planar_magic/planarmagic_classes.lst",
+    "sha256": "6ae1eb0ea8a0567483d9d2bc91023460a8a3883cd5c3dbc3e7b18f00a7335aab",
+    "line": 398,
+    "record_key": "Planes of Discord"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

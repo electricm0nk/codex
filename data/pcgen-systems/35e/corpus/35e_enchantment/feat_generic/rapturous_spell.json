@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:07Z",
+  "data": {
+    "key": "Rapturous Spell",
+    "name": "Rapturous Spell",
+    "description": "Your spells can be prepaired or cast with an enchantment that makes their effects estremely pleasurable to the target.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic"
+      },
+      {
+        "key": "PRESPELLSCHOOL",
+        "value": "1,Enchantment=0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your spells can be prepaired or cast with an enchantment that makes their effects estremely pleasurable to the target."
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.45"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_feats.lst",
+    "sha256": "425d88c6879632521c1fe9b413cba034406586ba24b5c4e024f1350f9b649fec",
+    "line": 13,
+    "record_key": "Rapturous Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

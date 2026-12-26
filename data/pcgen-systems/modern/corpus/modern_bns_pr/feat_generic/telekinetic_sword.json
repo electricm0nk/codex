@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:53Z",
+  "data": {
+    "key": "Telekinetic Sword",
+    "name": "Telekinetic Sword",
+    "description": "You can generate a melee weapon of kinetic energy using the power of your thoughts alone.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.PsionicPowerFeat"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Telekinesis,Telekinetic Hand"
+      },
+      {
+        "key": "DESC",
+        "value": "You can generate a melee weapon of kinetic energy using the power of your thoughts alone."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_feats.lst",
+    "sha256": "c466fe7e3e5b3a1ac8f4b0472e008b1ccec450f0ede0f4828e7ddf5478f68b53",
+    "line": 58,
+    "record_key": "Telekinetic Sword"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

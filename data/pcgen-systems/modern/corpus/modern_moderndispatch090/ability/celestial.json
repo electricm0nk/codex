@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:37Z",
+  "data": {
+    "key": "Celestial",
+    "name": "Celestial",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Celestial Occupation Skills|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/090_the_watchers/moderndispatch090_abilities_occupations.lst",
+    "sha256": "9b3d205961178e6f4bc5cff4c050aea866995575f6659ae0ed3d7e23d829501d",
+    "line": 6,
+    "record_key": "Celestial"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

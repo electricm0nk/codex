@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Trait ~ Cautious",
+    "name": "Cautious",
+    "description": "You are cautious in combat, even a bit cowardly, and you take more care to defend yourself than others. However, this caution renders you susceptible to fear effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Cautious"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Traits.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You are cautious in combat, even a bit cowardly, and you take more care to defend yourself than others. However, this caution renders you susceptible to fear effects."
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You gain an additional +1 dodge bonus to Armor Class whenever you fight defensively or take the total defense action. Drawback - You take a -1 penalty on saving throws made to resist fear effects. Special - You cannot select this trait if you have immunity to fear or fear effects. If you later gain immunity to fear, you lose the benefit of this trait."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 281,
+    "record_key": "Trait ~ Cautious"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

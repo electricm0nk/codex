@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Blessing",
+    "name": "Blessing",
+    "description": "(6 CP). Blessing allows you to give others abilities equal to your own. Although powerful and versatile, Blessing comes with built-in flaws: you can only bless others when your abilities exceed theirs, and you lose the difference. As an alternative, the user may opt to \"share\" a particular item slot and the benefits of whatever occupies it. ! For example, a character with Blessing and +8 BAB could give another character with +5 BAB the difference. His or her BAB would then fall to +5. The Blessing lasts for 24 hours without being renewed, and the \"Blesser\" may take back his or her abilities at any time. The Blessing ends if either dies. &nl;Allows you to give others abilities equal to your own.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Blessing allows you to give others abilities equal to your own. Although powerful and versatile, Blessing comes with built-in flaws: you can only bless others when your abilities exceed theirs, and you lose the difference. As an alternative, the user may opt to \"share\" a particular item slot and the benefits of whatever occupies it. ! For example, a character with Blessing and +8 BAB could give another character with +5 BAB the difference. His or her BAB would then fall to +5. The Blessing lasts for 24 hours without being renewed, and the \"Blesser\" may take back his or her abilities at any time. The Blessing ends if either dies."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Allows you to give others abilities equal to your own."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 125,
+    "record_key": "Blessing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

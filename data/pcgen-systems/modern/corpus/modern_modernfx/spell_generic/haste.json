@@ -1,0 +1,172 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Haste",
+    "name": "Haste",
+    "description": "Extra attack action, additional move, and +2 Defense.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Extra attack action, additional move, and +2 Defense."
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants defense bonus"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|AC|2|TYPE=Dodge"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 193,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Extra attack action, additional move, and +2 Defense.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 313,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The transmuted creature moves and acts more quickly than normal. This extra speed has several effects. When making a full attack action, the subject may make one extra attack with any weapon he or she is holding. The attack is made using the character's full base attack bonus, plus any modifiers appropriate to the situation. (This benefit does not actually grant an extra action, so a character can't use it to cast a second spell or otherwise take an extra action in the round.) The subject gains a +2 dodge bonus to Defense. Any condition that makes the subject lose his or her Dexterity bonus to Defense (if any) also makes the subject lose dodge bonuses. All of the subject's modes of movement (including normal movement, burrow, climb, fly, and swim) increase by 30 feet (to a maximum of double the subject's normal speed). Haste dispels and counters slow. |PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Extra attack action, additional move, and +2 Defense."
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants defense bonus"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|AC|2|TYPE=Dodge"
+      },
+      {
+        "key": "DESC",
+        "value": "Extra attack action, additional move, and +2 Defense.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The transmuted creature moves and acts more quickly than normal. This extra speed has several effects. When making a full attack action, the subject may make one extra attack with any weapon he or she is holding. The attack is made using the character's full base attack bonus, plus any modifiers appropriate to the situation. (This benefit does not actually grant an extra action, so a character can't use it to cast a second spell or otherwise take an extra action in the round.) The subject gains a +2 dodge bonus to Defense. Any condition that makes the subject lose his or her Dexterity bonus to Defense (if any) also makes the subject lose dodge bonuses. All of the subject's modes of movement (including normal movement, burrow, climb, fly, and swim) increase by 30 feet (to a maximum of double the subject's normal speed). Haste dispels and counters slow. |PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 61,
+    "record_key": "Haste"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

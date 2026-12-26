@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Jazhara",
+    "name": "Jazhara",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Emotion,Fantasy,Good|PREALIGN:NG,CG,CN"
+      },
+      {
+        "key": "DESC",
+        "value": "Lesser Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Double-lobed fruit or a tassel of ribbons."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Dancing Goddess, Enchanted Hand, Gentle Watcher, Shepherd of the Reborn, The Dead God, White Redeemer."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Dancers, entertainers, illusionists, poets, storytellers, fiction writers, revelers, and jesters."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Scimitar"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      }
+    ],
+    "description": "Lesser Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "19b0d2a507d7d28c4248b8432920d39c304f90d8569efee5a8bfccc0716f05f5",
+    "line": 56,
+    "record_key": "Jazhara"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

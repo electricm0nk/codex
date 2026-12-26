@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:05Z",
+  "data": {
+    "key": "DR_CONVERSION_POWERED",
+    "name": "Damage Reduction Conversion",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "DR_CONVERSION_POWERED"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=DR Conversion"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "DR_CONVERSION"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.1"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Powered"
+      },
+      {
+        "key": "DR",
+        "value": "1/-"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|-1|PREMULT:2,[PRETYPE:1,Light],[!PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Powered)]|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|-1|PREMULT:2,[PRETYPE:1,Medium],[!PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Powered)]|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|-2|PREMULT:2,[PRETYPE:1,Heavy],[!PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Powered)]|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|-1*floor(%LIST/2)|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Powered)|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|-|ceil(%CHOICE/2)-1"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|MIN=1|MAX=12|TITLE=Current Equipment Bonus to Defense"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/001_alternate_armors/moderndispatch001_equipmods.lst",
+    "sha256": "9a818dafb730801836645caae8d0f3109abce8f7e34ceade2841f47dbf831a8c",
+    "line": 7,
+    "record_key": "DR_CONVERSION_POWERED"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

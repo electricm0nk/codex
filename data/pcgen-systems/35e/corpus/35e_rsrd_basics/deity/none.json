@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "None",
+    "name": "None",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "ANY|PREALIGN:LG,LN,LE,NG,TN,NE,CG,CN,CE|PREVAREQ:DisableDeityNoneDomains,0"
+      },
+      {
+        "key": "DESC",
+        "value": "Due to closed content PCGEN cannot provide a list of deities, sorry but you need to homebrew your own list; Please see the Documentation for how to do so - http://www.pcgen-test.org/autobuilds/pcgen-docs/listfilepages/lstfileclass/lfc_lesson14_deities.html"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|None"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "ANY"
+      },
+      {
+        "key": "SOURCEWEB",
+        "value": "http://www.pcgen-test.org/autobuilds/pcgen-docs/listfilepages/lstfileclass/lfc_lesson14_deities.html"
+      },
+      {
+        "key": "GROUP",
+        "value": "UNSELECTED"
+      }
+    ],
+    "description": "Due to closed content PCGEN cannot provide a list of deities, sorry but you need to homebrew your own list; Please see the Documentation for how to do so - http://www.pcgen-test.org/autobuilds/pcgen-docs/listfilepages/lstfileclass/lfc_lesson14_deities.html"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_deities.lst",
+    "sha256": "d9a3574d796a4339b9ebebaf6b29e57a68b170af2a2344e78100e76012561ff0",
+    "line": 7,
+    "record_key": "None"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Telekinetic Sphere (Psionics)",
+    "name": "Telekinetic Sphere",
+    "description": "Mobile force globe protects one subject",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Telekinetic Sphere (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL)-ft.-diameter sphere, centered on creatures or objects"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "Mobile force globe protects one subject|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 582,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "A globe of force encloses a creature or object, provided it is small enough to fit within the diameter of the sphere. The sphere contains its subject for the power's duration. The sphere is not subject to damage of any sort except from a third eye negate (or similar magical items), disintegrate, or a targeted negate psionics power. These destroy the sphere without harm to the subject. Nothing can pass through the sphere, inside or out, though the subjects can breathe normally. Creatures or objects inside the globe are nearly weightless. Anything contained within a telekinetic sphere weighs only one-sixteenth of its normal weight. The manifester can telekinetically lift anything in the sphere that normally weighs up to 5,000 pounds. Telekinetic control extends to a maximum distance of medium range from the manifester (100 feet + 10 feet per manifester level) after the sphere has actually encapsulated its contents. The manifester moves objects or creatures in the sphere by concentrating on them. The sphere begins moving the round after manifesting the power. A round's concentration (a standard action) moves the sphere up to 30 feet. If the manifester ceases concentrating, the sphere does not move that round (if on a level surface) or descends at its falling rate (if aloft) until it reaches a level surface, the power's duration ends, or the manifester begins concentrating again. Because of the reduced weight, the sphere falls at a rate of only 60 feet per round, which is not fast enough to cause damage to its contents. If the manifester ceases concentrating (voluntarily or due to failing a Concentration check), he or she can resume concentrating on his or her next turn or any later turn during the power's duration. The manifester can move the sphere telekinetically even if he or she is in it. Note that even if more than 5,000 pounds of weight is englobed, the perceived weight is only one-sixteenth of the actual weight, so the sphere can be rolled without exceptional effort.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Telekinetic Sphere (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL)-ft.-diameter sphere, centered on creatures or objects"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "Mobile force globe protects one subject|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "A globe of force encloses a creature or object, provided it is small enough to fit within the diameter of the sphere. The sphere contains its subject for the power's duration. The sphere is not subject to damage of any sort except from a third eye negate (or similar magical items), disintegrate, or a targeted negate psionics power. These destroy the sphere without harm to the subject. Nothing can pass through the sphere, inside or out, though the subjects can breathe normally. Creatures or objects inside the globe are nearly weightless. Anything contained within a telekinetic sphere weighs only one-sixteenth of its normal weight. The manifester can telekinetically lift anything in the sphere that normally weighs up to 5,000 pounds. Telekinetic control extends to a maximum distance of medium range from the manifester (100 feet + 10 feet per manifester level) after the sphere has actually encapsulated its contents. The manifester moves objects or creatures in the sphere by concentrating on them. The sphere begins moving the round after manifesting the power. A round's concentration (a standard action) moves the sphere up to 30 feet. If the manifester ceases concentrating, the sphere does not move that round (if on a level surface) or descends at its falling rate (if aloft) until it reaches a level surface, the power's duration ends, or the manifester begins concentrating again. Because of the reduced weight, the sphere falls at a rate of only 60 feet per round, which is not fast enough to cause damage to its contents. If the manifester ceases concentrating (voluntarily or due to failing a Concentration check), he or she can resume concentrating on his or her next turn or any later turn during the power's duration. The manifester can move the sphere telekinetically even if he or she is in it. Note that even if more than 5,000 pounds of weight is englobed, the perceived weight is only one-sixteenth of the actual weight, so the sphere can be rolled without exceptional effort.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 281,
+    "record_key": "Telekinetic Sphere (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

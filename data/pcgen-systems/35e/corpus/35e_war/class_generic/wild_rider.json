@@ -1,0 +1,336 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:20:58Z",
+  "data": {
+    "key": "Wild Rider",
+    "name": "Wild Rider",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Wld"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/war/war_35e/warclasses_35e.lst",
+        "line": 51,
+        "raw_tokens": [
+          {
+            "key": "PRE",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Mounted Combat,Mounted Archery"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Ride=8,Heal=6,Survival=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "RageTimes,1"
+          }
+        ],
+        "class_lines": []
+      },
+      {
+        "path": "35e/alderac_entertainment_group/war/war_35e/warclasses_35e.lst",
+        "line": 53,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Handle Animal|Intimidate|Jump|Listen|TYPE=Profession|Ride|Survival|Swim"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Wld"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Mounted Combat,Mounted Archery"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "3,Ride=8,Heal=6,Survival=6"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "5"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "RageTimes,1"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Climb|TYPE=Craft|Handle Animal|Intimidate|Jump|Listen|TYPE=Profession|Ride|Survival|Swim"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 330,
+        "head": "CLASS:Wild Rider",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Mounted Combat,Mounted Archery"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Ride=8,Diplomacy=6,Heal=6,Wilderness Lore=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "RageTimes,1"
+          }
+        ]
+      },
+      {
+        "line": 332,
+        "head": "CLASS:Wild Rider",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Diplomacy|Climb|TYPE=Craft|Handle Animal|Intimidate|Intuit Direction|Jump|Listen|TYPE=Profession|Ride|Swim"
+          }
+        ]
+      },
+      {
+        "line": 333,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 334,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 335,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 337,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improved Mounted Archery ~ Wild Rider"
+          }
+        ]
+      },
+      {
+        "line": 338,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Inspired Horsemanship ~ Wild Rider"
+          }
+        ]
+      },
+      {
+        "line": 339,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wild Rider ~ Wild Rider"
+          }
+        ]
+      },
+      {
+        "line": 340,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Furious Fire ~ Wild Rider"
+          }
+        ]
+      },
+      {
+        "line": 341,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Spirited|(CL-1)/4"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Spirited|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Spirited Mount ~ Wild Rider"
+          }
+        ]
+      },
+      {
+        "line": 342,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Incite Rage ~ Wild Rider"
+          }
+        ]
+      },
+      {
+        "line": 343,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ExoticMount|(CL-4)/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ExoticMount|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Exotic Mount ~ Wild Rider"
+          }
+        ]
+      },
+      {
+        "line": 344,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ride Like the Wind ~ Wild Rider"
+          }
+        ]
+      },
+      {
+        "line": 345,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ferocious Charge ~ Wild Rider"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/war/warclasses.lst",
+    "sha256": "95dbf6ba5a9632648561f740f1fbff439e07bf7df59538afae87fe9fc01263a8",
+    "line": 328,
+    "record_key": "Wild Rider"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

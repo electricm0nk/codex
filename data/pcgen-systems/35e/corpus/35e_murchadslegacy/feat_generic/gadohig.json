@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Gadohig",
+    "name": "Gadohig",
+    "description": "You are from one of the orc tribes.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cultural"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.Cultural,Wealthy"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Must follow a cult god or Druidism."
+      },
+      {
+        "key": "DESC",
+        "value": "You are from one of the orc tribes."
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Orc"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|2|TYPE=Culture"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Survival|2"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Local/Gadohig)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_feats.lst",
+    "sha256": "724e9a29f49936b38baaba2879d1feb7d0a51dd6409c069c0ee80b9016ee4db1",
+    "line": 32,
+    "record_key": "Gadohig"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

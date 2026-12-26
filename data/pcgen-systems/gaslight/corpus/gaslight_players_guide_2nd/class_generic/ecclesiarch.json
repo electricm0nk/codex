@@ -1,0 +1,194 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Ecclesiarch",
+    "name": "Ecclesiarch",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC.Prestige.Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EcclesiarchLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel()/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1/3)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EcclesiarchLVL|CL"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 524,
+        "head": "CLASS:Ecclesiarch",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=Special Ability,Turn Undead"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Knowledge (Occult Sciences)=10,Knowledge (Theology and Philosophy)=10,Concentration=8"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Divine=1"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Skills: Knowledge (Occult Sciences) 10 ranks, Knowledge (theology and philosophy) 10 ranks, Concentration 8 ranks. Special: Ability to cast divine spells, ability to turn a particular creature type."
+          }
+        ]
+      },
+      {
+        "line": 526,
+        "head": "CLASS:Ecclesiarch",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "5"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|Craft (Chemical)|Craft (Mechanical)|Craft (Expression)|Decipher Script|Gather Information|Investigate|Knowledge (Art)|Knowledge (Behavioral Sciences)|Knowledge (Current Events)|Knowledge (History)|Knowledge (Occult Sciences)|Knowledge (Theology and Philosophy)|Notice|TYPE=Perform|Persuasion|Profession|Read/Write Language|Research|Sense Motive|Speak Language|Survival|Treat Injury"
+          }
+        ]
+      },
+      {
+        "line": 528,
+        "head": "1:REPEATLEVEL:2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 530,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ecclesiarch ~ Total Spellcasting"
+          }
+        ]
+      },
+      {
+        "line": 531,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ecclesiarch ~ Increased Spells/Day"
+          }
+        ]
+      },
+      {
+        "line": 532,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ecclesiarch ~ Stalwart"
+          }
+        ]
+      },
+      {
+        "line": 533,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ecclesiarch ~ Stern Gaze"
+          }
+        ]
+      },
+      {
+        "line": 534,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ecclesiarch ~ Determination"
+          }
+        ]
+      },
+      {
+        "line": 535,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ecclesiarch ~ Total Turning"
+          }
+        ]
+      },
+      {
+        "line": 536,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ecclesiarch ~ Innovative Turning"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_class.lst",
+    "sha256": "afe3e60fb3bb0c399f75675108bdd75103f3a81a8acd2430baf62798999fb777",
+    "line": 522,
+    "record_key": "Ecclesiarch"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

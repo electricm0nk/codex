@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of the Lands ~ One with the Earth",
+    "name": "Way of the Lands / One with the Earth",
+    "description": "(+6 CP, requires Spirit Channeling). You become a Realm Spirit and gain the template found on page 169. Congratulations, you just retired! More seriously, you don't actually need to take on the template until you die physically. In the meantime, you will automatically feel injuries to, and disturbances of, your realm, may spend your vitality (HP) to enhance its health and fertility, and may expend 5 DP and a relevant spell to cast a spell on the Battle Magic/Epic scale - enchanting your realm for a month, raising a small army of summoned creatures, raising a fortress, healing injuries to the land, surrounding your realm with a wall of fire or an impenetrable mist, or some similar feat. While this bypasses the usual '10,000 GP worth of gear\" requirement, casting such a spell still requires a full month.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of the Lands ~ One with the Earth"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_1d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.WayOfTheLands"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of the Lands ~ Spirit Channeling"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Spirit Channeling). You become a Realm Spirit and gain the template found on page 169. Congratulations, you just retired! More seriously, you don't actually need to take on the template until you die physically. In the meantime, you will automatically feel injuries to, and disturbances of, your realm, may spend your vitality (HP) to enhance its health and fertility, and may expend 5 DP and a relevant spell to cast a spell on the Battle Magic/Epic scale - enchanting your realm for a month, raising a small army of summoned creatures, raising a fortress, healing injuries to the land, surrounding your realm with a wall of fire or an impenetrable mist, or some similar feat. While this bypasses the usual '10,000 GP worth of gear\" requirement, casting such a spell still requires a full month."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.73"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 210,
+    "record_key": "Way of the Lands ~ One with the Earth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

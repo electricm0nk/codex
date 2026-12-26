@@ -1,0 +1,186 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Power Word (Unbind)",
+    "name": "Power Word (Unbind)",
+    "description": "Except as noted above and below, this spell is exactly like power word, dispel.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Power Word, Unbind"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Murmur=4|Elocutionist,Utter Master=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Power"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Power"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 swift action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One spellcaster, creature, or object; or 20-ft. radius burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.211"
+      },
+      {
+        "key": "DESC",
+        "value": "Except as noted above and below, this spell is exactly like power word, dispel."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 257,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Elocutionist=5"
+          }
+        ]
+      },
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 580,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Murmur=4"
+          }
+        ]
+      },
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 928,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Utter Master=5"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Power Word, Unbind"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Murmur=4|Elocutionist,Utter Master=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Power"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 swift action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One spellcaster, creature, or object; or 20-ft. radius burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.211"
+      },
+      {
+        "key": "DESC",
+        "value": "Except as noted above and below, this spell is exactly like power word, dispel."
+      },
+      {
+        "key": "CLASSES",
+        "value": "Elocutionist=5"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Murmur=4"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Utter Master=5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells.lst",
+    "sha256": "cf27afffe500a2ae298eb4658571de8e3abb6414287e79219543806c1ac3d387",
+    "line": 92,
+    "record_key": "Power Word (Unbind)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

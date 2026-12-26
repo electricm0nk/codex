@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:26Z",
+  "data": {
+    "key": "Arboreal Nemesis",
+    "name": "Arboreal Nemesis",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "10,10"
+      },
+      {
+        "key": "REACH",
+        "value": "15"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|13|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|18"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Hide|Intimidate|Knowledge (Nature)|Listen|Sense Motive|Spot|Wilderness Lore"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Treant|Common|Draconic|Goblin"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Arboreal Nemesis ~ Favored Enemy|Arboreal Nemesis ~ Rotting Grasp|Half Damage from Piercing|Trample|Vulnerability To Fire"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Piercing.Bludgeoning.Slashing,*2,2d6"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Plant (Fey):10"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Plant"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "21,30"
+      },
+      {
+        "key": "CR",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/into_the_green/intothegreen_races.lst",
+    "sha256": "afe0cf76bf2f1c261044301a84e69a0736e04a19c3e57699e78e319d0f55a2f7",
+    "line": 10,
+    "record_key": "Arboreal Nemesis"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

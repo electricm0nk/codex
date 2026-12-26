@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Stunning Trap",
+    "name": "Stunning Trap",
+    "description": "The spellcaster creates a symbol hidden among the writing of a book. When someone reads the symbol, they must make a Will save or be stunned until released by the caster.  While trapped, the subject does not age, breathe, grow hungry, sleep, or regain spells. It is preserved in a state of suspended animation, unaware of its surroundings. It can be damaged by outside forces (and perhaps even killed), since the spell provides no protection against physical injury. However, a dying subject does not lose hit points or become stable until the spell ends.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=5"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One touched book or written work"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent until discharged"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "DESC",
+        "value": "The spellcaster creates a symbol hidden among the writing of a book. When someone reads the symbol, they must make a Will save or be stunned until released by the caster.  While trapped, the subject does not age, breathe, grow hungry, sleep, or regain spells. It is preserved in a state of suspended animation, unaware of its surroundings. It can be damaged by outside forces (and perhaps even killed), since the spell provides no protection against physical injury. However, a dying subject does not lose hit points or become stable until the spell ends."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 199,
+    "record_key": "Stunning Trap"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

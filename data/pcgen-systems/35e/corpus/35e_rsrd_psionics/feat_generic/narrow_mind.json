@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Narrow Mind",
+    "name": "Narrow Mind",
+    "description": "Your ability to concentrate is as keen as an arrowhead, allowing you to gain your psionic focus even in the most turbulent situations.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=13"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Psionic"
+      },
+      {
+        "key": "DESC",
+        "value": "Your ability to concentrate is as keen as an arrowhead, allowing you to gain your psionic focus even in the most turbulent situations."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_feats.lst",
+    "sha256": "bdc6c04de56c86c24c8fa24d2c445186d161ef1815fc280026cdaa45204d0ea7",
+    "line": 54,
+    "record_key": "Narrow Mind"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

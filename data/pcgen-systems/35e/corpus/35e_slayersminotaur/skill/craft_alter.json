@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:26:13Z",
+  "data": {
+    "key": "Craft (Alter)",
+    "name": "Craft (Alter)",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.Craft"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Craft skill checks are made with a -2 circumstance penalty If improvised tools are used"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Craft (Alter)|-2|TYPE=Circumstance|!PREITEM:1,TYPE=AlterTools"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurskills.lst",
+    "sha256": "1fb59e36e272ad629bfc35de2851c73e1ce6c29581a23f9343e6076d106a19d2",
+    "line": 6,
+    "record_key": "Craft (Alter)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

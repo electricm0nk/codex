@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "Sniping",
+    "name": "Sniping",
+    "description": "Your shots hit extra hard when you take time to aim, thanks to your Wisdom.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Rifleman"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Dead Aim,Far Shot"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=13"
+      },
+      {
+        "key": "DESC",
+        "value": "Your shots hit extra hard when you take time to aim, thanks to your Wisdom."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_feats.lst",
+    "sha256": "4061faefcf1b83e6c7b0e4c1321d8b6d74153251ad1c674ddccfb681ae6f910c",
+    "line": 32,
+    "record_key": "Sniping"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:42Z",
+  "data": {
+    "key": "Improved Slingshot",
+    "name": "Improved Slingshot",
+    "description": "You are especially skilled at using gravity wells to your advantage.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dedicated.Dogfighter"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Navigate=5"
+      },
+      {
+        "key": "DESC",
+        "value": "You are especially skilled at using gravity wells to your advantage."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats.lst",
+    "sha256": "e7c1cc0ed690dd2f1185cb24dd4f053ba1ebac2d69b8e2c5c02074dc45e02e66",
+    "line": 17,
+    "record_key": "Improved Slingshot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

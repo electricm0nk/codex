@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of the Lands ~ Spirit Channeling",
+    "name": "Way of the Lands / Spirit Channeling",
+    "description": "(+6 CP, requires Spirit Call). You may spend 1 DP to tap into the power of any special magical resources which are a part of your realm. Inanimate resources, such as a healing spring or enchanted forest, can be tapped automatically. Living creatures, such as Nature Spirits, must consent to your use of their power. In any case, you may use the power you've called upon as many times as you can manage within one minute or for up to an hour for ongoing effects. Naturally enough, what can be accomplished through Spirit Channeling depends on how many power sources a realm contains and how cooperative its spirits are.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of the Lands ~ Spirit Channeling"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_1c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.WayOfTheLands"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of the Lands ~ Spirit Call"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Spirit Call). You may spend 1 DP to tap into the power of any special magical resources which are a part of your realm. Inanimate resources, such as a healing spring or enchanted forest, can be tapped automatically. Living creatures, such as Nature Spirits, must consent to your use of their power. In any case, you may use the power you've called upon as many times as you can manage within one minute or for up to an hour for ongoing effects. Naturally enough, what can be accomplished through Spirit Channeling depends on how many power sources a realm contains and how cooperative its spirits are."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.73"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 209,
+    "record_key": "Way of the Lands ~ Spirit Channeling"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

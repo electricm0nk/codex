@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:17Z",
+  "data": {
+    "key": "Greater Power Focus",
+    "name": "Greater Power Focus",
+    "description": "Choose a school of power, such as Strength or Dexterity, for which you have already selected the Power Focus feat. Your powers of that school are even more potent than normal",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Power Focus"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Psionic=6"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose a school of power, such as Strength or Dexterity, for which you have already selected the Power Focus feat. Your powers of that school are even more potent than normal"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SCHOOLS|ABILITY=FEAT[Power Focus]"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|SCHOOL.%LIST|2|TYPE=PowerFocus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_feats.lst",
+    "sha256": "a37f10ab243790750e7ee7be2bbbe20cb936ba8d30c1d3407a698eef9e63fdd8",
+    "line": 8,
+    "record_key": "Greater Power Focus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

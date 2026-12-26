@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Enhanced Charisma II",
+    "name": "Enhanced Charisma II",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LegendaryEnhancedCHA"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.LegendaryEnhancedCHA"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "LegendaryEnhanced,2"
+      },
+      {
+        "key": "SAB",
+        "value": "Enhanced Charisma II"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2|TYPE=Legendary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p61"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_abilities_class_legendary_mod.lst",
+        "line": 39,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicGeneralLPL2.IconLPL2"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LegendaryEnhancedCHA"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.LegendaryEnhancedCHA"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "LegendaryEnhanced,2"
+      },
+      {
+        "key": "SAB",
+        "value": "Enhanced Charisma II"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2|TYPE=Legendary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p61"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicGeneralLPL2.IconLPL2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_abilities_class_legendary.lst",
+    "sha256": "e5521efd1bc9776093e608b39f26a2d6f7217b14319dfbe7546c3b1c0e6ff609",
+    "line": 82,
+    "record_key": "Enhanced Charisma II"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:36Z",
+  "data": {
+    "key": "Bonus Damage ~ Shock Trooper",
+    "name": "Bonus Damage",
+    "description": "%1d6 vs. large or bigger creatures",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bonus Damage ~ Shock Trooper"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LargeAttack|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1d6 vs. large or bigger creatures|LargeAttack"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LargeAttack|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dungeons/dungeons_abilities_class.lst",
+    "sha256": "456d66b2b61d8e69268ba8800192df5742c3bb5c9f2a18f149d91e7a33fce921",
+    "line": 19,
+    "record_key": "Bonus Damage ~ Shock Trooper"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

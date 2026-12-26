@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of the Wings of Fire ~ Might of the Dragon",
+    "name": "Way of the Wings of Fire / Might of the Dragon",
+    "description": "(+6 CP, requires Flight of the Dragon). A favored trick in Superhero universes, Might enables characters to add their Int Bonus to their Strength score (not Strength Bonus). Some GM's may opt to allow character to pretend their Int mod is positive if it's negative for the purposes of this feat only and only when the user is in a berserker rage. We don't really recommend this, but who are we to resist the power of a stereotype?",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of the Wings of Fire ~ Might of the Dragon"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_2f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayofWingsofFire"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of the Wings of Fire ~ Flight of the Dragon"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Flight of the Dragon). A favored trick in Superhero universes, Might enables characters to add their Int Bonus to their Strength score (not Strength Bonus). Some GM's may opt to allow character to pretend their Int mod is positive if it's negative for the purposes of this feat only and only when the user is in a berserker rage. We don't really recommend this, but who are we to resist the power of a stereotype?"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.95"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 475,
+    "record_key": "Way of the Wings of Fire ~ Might of the Dragon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

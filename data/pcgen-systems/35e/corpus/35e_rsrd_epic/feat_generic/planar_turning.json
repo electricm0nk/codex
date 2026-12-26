@@ -1,0 +1,215 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicCleric",
+      "EpicPaladin",
+      "EpicBlackguard",
+      "DivineEmissary",
+      "HighProselytizer"
+    ],
+    "key": "Planar Turning",
+    "name": "Planar Turning",
+    "description": "You can turn or rebuke outsiders as if they were undead",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,WIS=25,CHA=25"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "AllowExtraTurning,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can turn or rebuke outsiders as if they were undead"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 297,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicCleric"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 431,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicPaladin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 618,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBlackguard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 893,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "DivineEmissary"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 956,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "HighProselytizer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 79,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicCleric"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 213,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicPaladin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 400,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBlackguard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 675,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "DivineEmissary"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 738,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "HighProselytizer"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,WIS=25,CHA=25"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "AllowExtraTurning,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can turn or rebuke outsiders as if they were undead"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicCleric"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicPaladin"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicBlackguard"
+      },
+      {
+        "key": "TYPE",
+        "value": "DivineEmissary"
+      },
+      {
+        "key": "TYPE",
+        "value": "HighProselytizer"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 123,
+    "record_key": "Planar Turning"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

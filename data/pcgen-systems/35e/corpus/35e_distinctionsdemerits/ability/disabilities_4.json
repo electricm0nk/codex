@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Demerit_Disabilities_4",
+    "name": "Disabilities / 4",
+    "description": "are physical or quasiphysical problems beyond the reach of ordinary magics. They include things like simply being a \"deep sleeper\" (and taking extra rounds to come fully awake), being easily intoxicated (A -6 penalty on relevant checks to resist), hay fever (You sneeze at inopportune moments), being subject to flashbacks, having a bad back (Doubles weight carried when calculating encumbrance), having an annoying speech impediment, daily spell failures (One of your spells will backfire once per day), being clumsy (Make an occasional Reflex roll vrs dropping, breaking or fumbling something), being colorblind (No! NO YOU IDIOT! Push the GREEN ONE!), slow healing (Halves both normal and magical healing), being deaf or blind (Normally more trouble then the points are worth, since this will not be curable by normal means), having fragile bones (Roll a reflex check vrs breaking things), having blood that bursts into flames when exposed to air (Often causing you even more damage), poor balance (Penalizes climbing, balancing, etc), obesity (Penalizes a few skills - run, etc - and makes it hard for you to squeeze into places. On the other hand it often adds a few extra HP), hemophilia (Normally taken as a vulnerability (QV) to slashing damage), incompetence (You fail skill checks on a 1, even if this would usually succeed), and a variety of other game-mechanic penalties.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Demerit_Disabilities_4"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Demerits"
+      },
+      {
+        "key": "DESC",
+        "value": "are physical or quasiphysical problems beyond the reach of ordinary magics. They include things like simply being a \"deep sleeper\" (and taking extra rounds to come fully awake), being easily intoxicated (A -6 penalty on relevant checks to resist), hay fever (You sneeze at inopportune moments), being subject to flashbacks, having a bad back (Doubles weight carried when calculating encumbrance), having an annoying speech impediment, daily spell failures (One of your spells will backfire once per day), being clumsy (Make an occasional Reflex roll vrs dropping, breaking or fumbling something), being colorblind (No! NO YOU IDIOT! Push the GREEN ONE!), slow healing (Halves both normal and magical healing), being deaf or blind (Normally more trouble then the points are worth, since this will not be curable by normal means), having fragile bones (Roll a reflex check vrs breaking things), having blood that bursts into flames when exposed to air (Often causing you even more damage), poor balance (Penalizes climbing, balancing, etc), obesity (Penalizes a few skills - run, etc - and makes it hard for you to squeeze into places. On the other hand it often adds a few extra HP), hemophilia (Normally taken as a vulnerability (QV) to slashing damage), incompetence (You fail skill checks on a 1, even if this would usually succeed), and a variety of other game-mechanic penalties."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 242,
+    "record_key": "Demerit_Disabilities_4"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

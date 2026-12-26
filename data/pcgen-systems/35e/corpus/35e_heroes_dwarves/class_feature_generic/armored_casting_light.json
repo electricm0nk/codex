@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:18Z",
+  "data": {
+    "key": "Armored Casting ~ Light",
+    "name": "Armored Casting (Light)",
+    "description": "Removes %1%%",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Armored Casting ~ Light"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Aceldamist"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArmorCastingLight|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Removes %1%%|ArmorCastingLight"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Armored Casting ~ Holder"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArmorCastingLight|5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_abilities_classes.lst",
+    "sha256": "7203703846fa6f49db96600c948c17c6c663fdc86eae5a1eff0484b07432d3fb",
+    "line": 78,
+    "record_key": "Armored Casting ~ Light"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

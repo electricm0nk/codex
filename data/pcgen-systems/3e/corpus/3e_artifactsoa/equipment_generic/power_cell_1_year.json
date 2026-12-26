@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:26Z",
+  "data": {
+    "key": "Power Cell (1 year)",
+    "name": "Power Cell (1 year)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Charges.Power"
+      },
+      {
+        "key": "COST",
+        "value": "90"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "BASEQTY",
+        "value": "999"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "pp. 34, 41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/artifacts/artifactsoaequipweapammo.lst",
+    "sha256": "9cee485c6b8f007aca957cdd6b0fcb635a3b820d3dcd085372787ff113a6cbf5",
+    "line": 60,
+    "record_key": "Power Cell (1 year)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

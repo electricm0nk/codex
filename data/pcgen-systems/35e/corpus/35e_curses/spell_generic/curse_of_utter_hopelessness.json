@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Curse of Utter Hopelessness",
+    "name": "Curse of Utter Hopelessness",
+    "description": "This curse fills the victim with feelings of self-worthlessness, hopelessness and absolute despair. Material Component: A vial of tears from a child, broken when the spell is cast.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Bard=6|Sorcerer,Wizard=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Compulsion"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Curse|Mind Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "10 min/level (D)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "DESC",
+        "value": "This curse fills the victim with feelings of self-worthlessness, hopelessness and absolute despair. Material Component: A vial of tears from a child, broken when the spell is cast."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_spells.lst",
+    "sha256": "8dd0f61c29ae741a317628a1388d2d928966bf95e122353f34a2b7cdb665d7c7",
+    "line": 13,
+    "record_key": "Curse of Utter Hopelessness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

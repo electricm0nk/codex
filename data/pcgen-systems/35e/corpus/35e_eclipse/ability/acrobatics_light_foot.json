@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Acrobatics ~ Light Foot",
+    "name": "Acrobatics / Light Foot",
+    "description": "allows combining an impractical maneuver with normal movement, such as running on walls or turning in midair while jumping. &nl;Allows impractical maneuver with normal movement.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Acrobatics ~ Light Foot"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Acrobatics_1b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Acrobatics ~ Base"
+      },
+      {
+        "key": "DESC",
+        "value": "allows combining an impractical maneuver with normal movement, such as running on walls or turning in midair while jumping."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Allows impractical maneuver with normal movement."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 83,
+    "record_key": "Acrobatics ~ Light Foot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

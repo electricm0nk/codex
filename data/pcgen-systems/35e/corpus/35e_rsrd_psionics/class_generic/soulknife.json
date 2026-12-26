@@ -1,0 +1,236 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Soulknife",
+    "name": "Soulknife",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.Psionic.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicClasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PsiCrystalLVL|CL|PREABILITY:1,CATEGORY=FEAT,Psicrystal Affinity"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 113,
+        "head": "CLASS:Soulknife",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Autohypnosis|Climb|Concentration|TYPE=Craft|Hide|Jump|Knowledge (Psionics)|Listen|Move Silently|TYPE=Profession|Spot|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=ArmorProfLight|TYPE=ShieldProf|TYPE=WeaponProfSimple"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MndBladeECL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|MindBlade Standard|PREVARLTEQ:MndBladeECL,3"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|MindBlade Wielder"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|MindBlade Throw|PREMULT:2,[PREVARGTEQ:MndBladeECL,2],[PREVARLT:MndBladeECL,17]"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|MindBlade Psychic Strike|PREVARGTEQ:MndBladeECL,3"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|MindBlade Plus|PREVARGTEQ:MndBladeECL,4"
+          }
+        ]
+      },
+      {
+        "line": 124,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|MindBlade Free Draw|PREVARGTEQ:MndBladeECL,5"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|MindBlade Shape|PREVARGTEQ:MndBladeECL,5"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|MindBlade Enhancement|PREVARGTEQ:MndBladeECL,6"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|MindBlade Bladewind|PREVARGTEQ:MndBladeECL,9"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|MindBlade Knife to the Soul|PREVARGTEQ:MndBladeECL,13"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|MindBlade Multiple Throw|PREVARGTEQ:MndBladeECL,17"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Weapon Focus(Mind Blade)|Wild Talent"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Psionic"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Speed of Thought"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Greater Weapon Focus(Mind Blade)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_classes.lst",
+    "sha256": "7da6d09a20227d1d2e340e81b60351f41346d2b10a43e3ae03fccd2f8f1dd083",
+    "line": 111,
+    "record_key": "Soulknife"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

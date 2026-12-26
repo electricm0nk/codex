@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Far Shot ~ Eclipse",
+    "name": "Far Shot",
+    "description": "(6 CP). Far Shot multiplies projectile weapon ranges by x1.5 and thrown weapon ranges by x2. This may be taken multiple times.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Far Shot ~ Eclipse"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Far Shot multiplies projectile weapon ranges by x1.5 and thrown weapon ranges by x2. This may be taken multiple times."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "RANGEMULT|PROJECTILE|50"
+      },
+      {
+        "key": "BONUS",
+        "value": "RANGEMULT|THROWN|100"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.52"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 115,
+    "record_key": "Far Shot ~ Eclipse"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

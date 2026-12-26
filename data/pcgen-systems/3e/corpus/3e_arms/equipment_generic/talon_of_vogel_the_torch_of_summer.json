@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Talon of Vogel ~ The Torch of Summer",
+    "name": "The Torch of Summer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Talon of Vogel ~ The Torch of Summer"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Greatclub"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Weapon.Martial.Melee.Bludgeoning.Wooden.Club"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Greatclub"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "DISRPT.FLM_BR_M.PLUS5W"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Torch of Summer|TIMES=ATWILL|CASTERLEVEL=20|Heat Metal"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Torch of Summer|TIMES=3|CASTERLEVEL=20|Fire Storm|Sunburst|Wall of Fire"
+      },
+      {
+        "key": "SPROP",
+        "value": "Constantly sheds Daylight. Will save (DC 20) or anyone who sees it is filled with joy and ceases all attacks. The wielder is immune to all effects of fire or heat (magical and mundane)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_melee_specific.lst",
+    "sha256": "1a6885817dc2ab9326bc09b574fd427899c01c9c00df5cbee436c69fb3c02b79",
+    "line": 147,
+    "record_key": "Talon of Vogel ~ The Torch of Summer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

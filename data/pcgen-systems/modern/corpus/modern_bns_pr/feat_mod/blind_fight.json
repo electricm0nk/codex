@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Blind-Fight",
+    "name": "Blind-Fight",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Blind-Fight",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "HumanComputer.Sensitive"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_feats_mod.lst",
+    "sha256": "4f865659399190911aaae78e1b11c18cf025f7880a423a7e200bcdaf0c5aa114",
+    "line": 14,
+    "record_key": "CATEGORY=FEAT|Blind-Fight.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

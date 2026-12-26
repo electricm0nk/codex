@@ -1,0 +1,168 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Fortune's Fool",
+    "name": "Fortune's Fool",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Legendary"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.2, Fortune's Fool"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|FoF"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 36,
+        "head": "CLASS:Fortune's Fool",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "5,CATEGORY=FEAT,Alertness,Combat Reflexes,Dodge,Improved Initiative,Quick Draw"
+          },
+          {
+            "key": "!PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "6,Tumble=8,Balance=10,Escape Artist=10,Spot=10,Diplomacy=12,Sense Motive=12,Bluff=15"
+          },
+          {
+            "key": "!PRESTAT",
+            "value": "1,WIS=14"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "CLASS:Fortune's Fool",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|TYPE=Craft|Decipher Script|Diplomacy|Disable Device|Disguise|Escape Artist|Forgery|Gather Information|Hide|Innuendo|Intimidate|Intuit Direction|Jump|Listen|Move Silently|Open Lock|Perform|Pick Pocket|Read Lips|Search|Sense Motive|Spot|Swim|Tumble|Use Magic Device|Use Rope|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fortune's Fool I|1"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fortune's Fool II|1"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fortune's Fool III|1"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fortune's Fool IV|1"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fortune's Fool V|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_classes_legendary.lst",
+    "sha256": "6b5672288a6e93d969a381ea7301696cb18c47748558cc771e8079ec2683d02a",
+    "line": 34,
+    "record_key": "Fortune's Fool"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

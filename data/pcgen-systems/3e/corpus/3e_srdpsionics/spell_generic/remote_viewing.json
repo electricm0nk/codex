@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Remote Viewing",
+    "name": "Remote Viewing",
+    "description": "You see subject from a distance",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au, Vi (see text)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 hour"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Psionic sensor"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "You see subject from a distance|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 554,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester can see and hear some creature, who may be at any distance. The manifester must succeed at a Remote View check to do so. The difficulty of the task depends on how well the manifester knows the subject and what sort of physical connection (if any) he or she has to that creature. Furthermore, if the subject is on another plane, the manifester gets a -5 penalty on the Remote View check. This power creates a barely detectable translucent image (roughly similar to the manifester's own, but not enough to allow recognition) located near the subject. Any creature with an Intelligence score of 12 or higher can notice the image with a successful Remote View check (or Intelligence check) against DC 20. Missive and darkvision can be manifested through remote viewing. Aura sight can be manifested through remote viewing, but with only a 5%% chance per manifester level of operating correctly.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au, Vi (see text)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 hour"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Psionic sensor"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "You see subject from a distance|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester can see and hear some creature, who may be at any distance. The manifester must succeed at a Remote View check to do so. The difficulty of the task depends on how well the manifester knows the subject and what sort of physical connection (if any) he or she has to that creature. Furthermore, if the subject is on another plane, the manifester gets a -5 penalty on the Remote View check. This power creates a barely detectable translucent image (roughly similar to the manifester's own, but not enough to allow recognition) located near the subject. Any creature with an Intelligence score of 12 or higher can notice the image with a successful Remote View check (or Intelligence check) against DC 20. Missive and darkvision can be manifested through remote viewing. Aura sight can be manifested through remote viewing, but with only a 5%% chance per manifester level of operating correctly.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 250,
+    "record_key": "Remote Viewing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

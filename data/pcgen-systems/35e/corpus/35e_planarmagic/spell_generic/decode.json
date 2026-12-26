@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:14Z",
+  "data": {
+    "key": "Decode",
+    "name": "Decode",
+    "description": "You gain +10 to Decipher Script checks to interpret unknown languages, and +20 to decode ciphers written in languages you know.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard,Cleric,Planes of Order,Sorcerer,Wizard=0|Paladin=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain +10 to Decipher Script checks to interpret unknown languages, and +20 to decode ciphers written in languages you know."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Decipher Script|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/lions_den_press/secrets_of_the_planes/planar_magic/planarmagic_spells.lst",
+    "sha256": "7bf785b661388885fc5075d2d923249351de4d47537151230407017f72943f8d",
+    "line": 23,
+    "record_key": "Decode"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

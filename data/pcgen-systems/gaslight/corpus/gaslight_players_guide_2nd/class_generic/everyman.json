@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Everyman",
+    "name": "Everyman",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(((classlevel()+2)*2)/3)-2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel()+4)/2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Evm"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 194,
+        "head": "CLASS:Everyman",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 196,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wealth|AUTOMATIC|Starting Wealth"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Occupation|Starting Class"
+          }
+        ]
+      },
+      {
+        "line": 198,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Simple Weapons Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 200,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Everyman Talent|CL+1/2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Everyman Class Skills|10"
+          }
+        ]
+      },
+      {
+        "line": 201,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Everyman Feat|CL/2"
+          }
+        ]
+      },
+      {
+        "line": 202,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ClassDefense,Reputation|1"
+          }
+        ]
+      },
+      {
+        "line": 203,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ClassDefense,Reputation|1"
+          }
+        ]
+      },
+      {
+        "line": 204,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ClassDefense|1"
+          }
+        ]
+      },
+      {
+        "line": 205,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Reputation|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_class.lst",
+    "sha256": "afe3e60fb3bb0c399f75675108bdd75103f3a81a8acd2430baf62798999fb777",
+    "line": 192,
+    "record_key": "Everyman"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Saurian",
+    "name": "Saurian",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Race-[redacted PI])"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.180"
+      },
+      {
+        "key": "DESC",
+        "value": "Cast Animal Friendship 1/day (reptiles and snakes only).  Knowledge (Race-[redacted PI]) is a Class Skill"
+      }
+    ],
+    "description": "Cast Animal Friendship 1/day (reptiles and snakes only).  Knowledge (Race-[redacted PI]) is a Class Skill"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_domains.lst",
+    "sha256": "9a9b87f1ce1be01653137f25cbe4afa70d737e843dc75958313efbfe0ff4a4e4",
+    "line": 19,
+    "record_key": "Saurian"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

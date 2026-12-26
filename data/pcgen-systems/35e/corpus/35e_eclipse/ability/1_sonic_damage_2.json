@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Weapon Imbuement ~ Sonic",
+    "name": "+1 Sonic Damage",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Weapon Imbuement ~ Sonic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ImbuementWeaponEnhancement.BaseImbuementWeaponEnhancement"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Imbuement ~ Weapon Focused"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WeaponSonicDamage|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WeaponSonicDamage|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 153,
+    "record_key": "Weapon Imbuement ~ Sonic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Hemihypertrophy",
+    "name": "Hemihypertrophy",
+    "description": "One side of your body is mishappen (%1 base move, %2 to skills requiring two-handed dexterity/manipulation)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Defect"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Defect"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "hemiMove|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "hemiPen|0"
+      },
+      {
+        "key": "DESC",
+        "value": "One side of your body is mishappen (%1 base move, %2 to skills requiring two-handed dexterity/manipulation)|hemiMove|hemiPen"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|hemiMove"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|hemiMove|-(5*count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Hemihypertrophy\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|hemiPen|(-1)-(count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Hemihypertrophy\"))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 36,
+    "record_key": "Hemihypertrophy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

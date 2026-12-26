@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Damnation ~ Mystic Forces",
+    "name": "Damnation ~ Mystic Forces",
+    "description": "You may cast one arcane or divine spell once as a caster of 20th level.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.DamnationReward"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "You may cast one arcane or divine spell once as a caster of 20th level."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_abilities_class.lst",
+    "sha256": "5b8ad6bb6af32f8910a63003266f1344c12dd8e3833bde08dc2144209afa1918",
+    "line": 93,
+    "record_key": "Damnation ~ Mystic Forces"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

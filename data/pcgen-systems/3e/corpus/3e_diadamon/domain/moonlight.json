@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Moonlight",
+    "name": "Moonlight",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.101"
+      },
+      {
+        "key": "DESC",
+        "value": "You cast moonlight spells at +2 caster levels when the moon is visible."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Moonlight=1|Moons Heart|Moonlight=2|Darkvision|Moonlight=3|Emotion|Moonlight=4|Mind Fog|Moonlight=5|Dream|Moonlight=6|Pass Month|Moonlight=7|Insanity|Moonlight=8|Shapechange|Moonlight=9|Astral Projection"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|CASTERLEVEL|DOMAIN.Moonlight|2"
+      }
+    ],
+    "description": "You cast moonlight spells at +2 caster levels when the moon is visible."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_domain.lst",
+    "sha256": "c56dd00d84d847fbbac5f994bf1fe8c6d2d0551c7fb05d24a5eb0f7c7420012c",
+    "line": 9,
+    "record_key": "Moonlight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

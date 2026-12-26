@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Wand (Polymorph Other)",
+    "name": "Wand (Polymorph Other)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Wand of [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wand"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Wand"
+      },
+      {
+        "key": "EQMOD",
+        "value": "SPL_CHRG|SPELLNAME[Polymorph Other]SPELLLEVEL[4]CASTERLEVEL[7]CHARGES[50].WAND"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemswands"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_equip_rodsstaffswands.lst",
+    "sha256": "6474a516e654be15f15dc28a44f33fa2e961c77880d8e73e489adbada6b9edc0",
+    "line": 93,
+    "record_key": "Wand (Polymorph Other)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

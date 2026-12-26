@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Endurance",
+    "name": "Endurance",
+    "description": "Whenever the character makes a check for performing a physical action that extends over a period of time (running, swimming, holding the character's breath, and so on), the character gets a +4 bonus to the check.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever the character makes a check for performing a physical action that extends over a period of time (running, swimming, holding the character's breath, and so on), the character gets a +4 bonus to the check."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_feats.lst",
+    "sha256": "236fed6fb90a6176d850bbb0463a0915ef6fa1ff77b9afe28a25d6647990cb49",
+    "line": 24,
+    "record_key": "Endurance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

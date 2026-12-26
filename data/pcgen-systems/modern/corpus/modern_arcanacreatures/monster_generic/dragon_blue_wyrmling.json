@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:11Z",
+  "data": {
+    "key": "Dragon (Blue Wyrmling)",
+    "name": "Dragon (Blue Wyrmling)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|S"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40,Fly,100"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (30')|Darkvision (100')|Low-Light Vision"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|6|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT,WIS,CHA|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponRange|40"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDice|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDamageDie|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDC|14"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Diplomacy|Hide|Jump|Knowledge (Arcane Lore)|Listen|Read/Write Language|Search|Sense Motive|SPEAK LANGUAGE|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Breath Weapon ~ Line of Electricity|Immunity To Electricity"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Piercing,*1,1d6|Claw,Weapon.Natural.Melee.Slashing,*2,1d4"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "0"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Dragon (True):7"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Dragon"
+      },
+      {
+        "key": "CR",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_races_dragons.lst",
+    "sha256": "1388d61ce15ccc1cf7d48ac64964c9e5d002452faf511c44a625466fec7d3901",
+    "line": 7,
+    "record_key": "Dragon (Blue Wyrmling)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

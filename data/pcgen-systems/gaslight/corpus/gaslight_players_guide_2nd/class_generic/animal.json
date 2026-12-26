@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Animal",
+    "name": "Animal",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel()/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NativeLanguage|-1"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 81,
+        "head": "CLASS:Animal",
+        "raw_tokens": [
+          {
+            "key": "PRERACETYPE",
+            "value": "Animal"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "CLASS:Animal",
+        "raw_tokens": [
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          },
+          {
+            "key": "MONSKILL",
+            "value": "10"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_class.lst",
+    "sha256": "afe3e60fb3bb0c399f75675108bdd75103f3a81a8acd2430baf62798999fb777",
+    "line": 79,
+    "record_key": "Animal"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

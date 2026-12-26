@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Item Familiar ~ Invest Spell Slots",
+    "name": "Invest Spell Slots",
+    "description": "Only spellcasters may choose to use this option. A character with an item familiar may choose to invest a single spell slot in her familiar and gain a bonus spell slot in return. The single spell slot must be of the highest spell level she can cast, and the bonus spell slot is always two levels lower than the slot invested in the item. As the caster gains (or loses) levels, the spell slot invested in the item changes so that it is always of the highest spell level she can cast, and the bonus spell slot also changes accordingly, remaining two levels lower than that. If a spellcaster does not have a spell slot two levels lower than the highest spell level she can cast (if she can cast only 0- and 1st-level spells), she cannot use this option. As with all other investiture options, if the item familiar is lost or destroyed, so are both spell slots.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Item Familiar ~ Invest Spell Slots"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Only spellcasters may choose to use this option. A character with an item familiar may choose to invest a single spell slot in her familiar and gain a bonus spell slot in return. The single spell slot must be of the highest spell level she can cast, and the bonus spell slot is always two levels lower than the slot invested in the item. As the caster gains (or loses) levels, the spell slot invested in the item changes so that it is always of the highest spell level she can cast, and the bonus spell slot also changes accordingly, remaining two levels lower than that. If a spellcaster does not have a spell slot two levels lower than the highest spell level she can cast (if she can cast only 0- and 1st-level spells), she cannot use this option. As with all other investiture options, if the item familiar is lost or destroyed, so are both spell slots."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.171"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 319,
+    "record_key": "Item Familiar ~ Invest Spell Slots"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

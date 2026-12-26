@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:22Z",
+  "data": {
+    "key": "Theurgy",
+    "name": "Theurgy",
+    "description": "A character who has gained spellcasting ability through a theurgist class cannot then gain any spellcasting abilities through another theurgist class",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "SAB",
+        "value": "Theurgy (Ex)"
+      },
+      {
+        "key": "DESC",
+        "value": "A character who has gained spellcasting ability through a theurgist class cannot then gain any spellcasting abilities through another theurgist class"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_abilities_class.lst",
+    "sha256": "26fde4dfbb8151387f5a8c00a5a6457353729adcd31872d6e3405e25b65e315b",
+    "line": 5,
+    "record_key": "Theurgy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

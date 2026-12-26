@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "The Element Master",
+    "name": "The Element Master",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TalentVirtualGoldChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Talent Virtual Gold|AUTOMATIC|Mage Armor ~ At Will Flame Shield|Personal Flight ~ At Will|Scorching Ray ~ At Will"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Resist Energy Choices|1"
+      },
+      {
+        "key": "COST",
+        "value": "29600"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.179"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities_talents.lst",
+    "sha256": "2bbedce86ca3f5f74a5c028ca088faba1e53db399343dc58d35dc8f2441dbda0",
+    "line": 58,
+    "record_key": "The Element Master"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

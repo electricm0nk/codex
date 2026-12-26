@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:31Z",
+  "data": {
+    "key": "Disrupt Concentration",
+    "name": "Disrupt Concentration",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MasterRuseSpecialAbilities"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Master of the Ruse=1"
+      },
+      {
+        "key": "SAB",
+        "value": "Disrupt Concentration"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/school_of_illusion/soi_abilities.lst",
+    "sha256": "d0abc135d9fb63a99292c668c8700698ba146a75a2cf1884559bdbec35f7ef55",
+    "line": 30,
+    "record_key": "Disrupt Concentration"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Dwarf ~ Spell Save Bonus",
+    "name": "Spells Save Bonus",
+    "description": "+%1 racial bonus on saving throws against spells and spell-like effects",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dwarf ~ Spell Save Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RaceTrait.DwarfRaceTrait.SaveBonus.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DwarfSpellSaveBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 racial bonus on saving throws against spells and spell-like effects|DwarfSpellSaveBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfSpellSaveBonus|2"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 racial bonus on saving throws against spells and spell-like effects|DwarfSpellSaveBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 471,
+    "record_key": "Dwarf ~ Spell Save Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

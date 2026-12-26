@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L9 ~ Grand Haste",
+    "name": "Grand Haste",
+    "description": "Extra full action each round, +3 to Hit, +3 Dodge bonus to Reflex Saves and AC. (Level Nine) &nl;Extra full action each round",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L9 ~ Grand Haste"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_09_Grand Haste"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Extra full action each round, +3 to Hit, +3 Dodge bonus to Reflex Saves and AC. (Level Nine)"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Extra full action each round"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=Dodge"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|3|TYPE=Dodge"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 489,
+    "record_key": "Innate Enchantment ~ L9 ~ Grand Haste"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

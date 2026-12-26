@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:37Z",
+  "data": {
+    "key": "Black Calling",
+    "name": "Black Calling",
+    "description": "This ritual allows a fiend to physically manifest through the body of a virgin woman. This is the only way the Caeder (as opposed to greater fiends such as Baal, Lucifer, and Mammon) can escape from Hell to manifest in the mortal world. The fiend is born as a helpless innocent and must be protected for a short time, after which its dark presence begins to fully manifest, warping the human body it inhabits into a representation of the fiend within.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ProfaneRitual"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Animal Sacrifice,Human Sacrifice"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Arcane Lore)=10"
+      },
+      {
+        "key": "DESC",
+        "value": "This ritual allows a fiend to physically manifest through the body of a virgin woman. This is the only way the Caeder (as opposed to greater fiends such as Baal, Lucifer, and Mammon) can escape from Hell to manifest in the mortal world. The fiend is born as a helpless innocent and must be protected for a short time, after which its dark presence begins to fully manifest, warping the human body it inhabits into a representation of the fiend within."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_relics/bnr2_feat.lst",
+    "sha256": "0afccca32638ae9ea4cad74fd1125e1f9c6ea56e82742b68140d00ed76cc35b2",
+    "line": 38,
+    "record_key": "Black Calling"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

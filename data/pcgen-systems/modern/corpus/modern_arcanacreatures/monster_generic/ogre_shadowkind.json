@@ -1,0 +1,202 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:11Z",
+  "data": {
+    "key": "Ogre (Shadowkind)",
+    "name": "Ogre (Shadowkind)",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Ogre",
+      "path": "modern/wizards_of_the_coast/msrd/basics/modern_creatures/moderncreatures_races.lst",
+      "line": 37
+    },
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_races_mods.lst",
+        "line": 11,
+        "raw_tokens": [
+          {
+            "key": "OUTPUTNAME",
+            "value": "Ogre"
+          },
+          {
+            "key": "RACETYPE",
+            "value": "Humanoid"
+          },
+          {
+            "key": "RACESUBTYPE",
+            "value": "Shadowkind"
+          },
+          {
+            "key": "TYPE",
+            "value": "Humanoid"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Humanoid"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Shadowkind"
+          },
+          {
+            "key": "LEVELADJUSTMENT",
+            "value": "3"
+          },
+          {
+            "key": "CR",
+            "value": "3"
+          },
+          {
+            "key": "SOURCEPAGE",
+            "value": "ArcanaCreatures,ArcanaShadowkind"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "HIGHESTLEVELCLASS"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|L"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40"
+      },
+      {
+        "key": "FACE",
+        "value": "10,10"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Climb|Listen|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Giant"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Simple"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Weapon.Natural.Melee.Bludgeoning,1,1d4"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Giant:4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ogre"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Shadowkind"
+      },
+      {
+        "key": "TYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Shadowkind"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "3"
+      },
+      {
+        "key": "CR",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures,ArcanaShadowkind"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_races_mods.lst",
+    "sha256": "2ef92ba09b8ca0c62096db48515d4795b460a168334736cbda5939b9df0bd5f6",
+    "line": 10,
+    "record_key": "Ogre (Shadowkind)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

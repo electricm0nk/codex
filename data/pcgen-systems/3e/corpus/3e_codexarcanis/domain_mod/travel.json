@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "data": {
+    "key": "Travel",
+    "name": "Travel",
+    "description": "Walk the Path of the Stars",
+    "mod_of": {
+      "kind": "domain",
+      "key": "Travel",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Walk the Path of the Stars"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.181"
+      },
+      {
+        "key": "DESC",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "DESC",
+        "value": "Walk the Path of the Stars"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_domains.lst",
+    "sha256": "9a9b87f1ce1be01653137f25cbe4afa70d737e843dc75958313efbfe0ff4a4e4",
+    "line": 26,
+    "record_key": "Travel.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

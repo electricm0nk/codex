@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Shape Master",
+    "name": "Shape Master",
+    "description": "Your training allows you to wild shape faster than usual",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Natural Spell"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "WildShapeElementalTimes,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Your training allows you to wild shape faster than usual"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_feats.lst",
+    "sha256": "604fd3169f4d07084b246656a629ea4f6757a1a2c2996246d362e6acf53751a4",
+    "line": 30,
+    "record_key": "Shape Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

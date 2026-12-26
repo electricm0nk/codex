@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Test of Wills",
+    "name": "Test of Wills",
+    "description": "(3 CP). Test of Wills enables a character to use one action making an opposed Will save against a nearby (60' or so) enemy. The loser becomes Shaken. Creatures immune to fear take no penalties from this ability, though if they win the opponent does receive the penalty (unless the opponent is also immune to fear). The effect usually lasts for 1 round per level of the initiator. This does not work when you're actually in battle, but does work at any time before combat actually begins, even if both sides desire a fight.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Test of Wills_1a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(3 CP). Test of Wills enables a character to use one action making an opposed Will save against a nearby (60' or so) enemy. The loser becomes Shaken. Creatures immune to fear take no penalties from this ability, though if they win the opponent does receive the penalty (unless the opponent is also immune to fear). The effect usually lasts for 1 round per level of the initiator. This does not work when you're actually in battle, but does work at any time before combat actually begins, even if both sides desire a fight."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 806,
+    "record_key": "Test of Wills"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

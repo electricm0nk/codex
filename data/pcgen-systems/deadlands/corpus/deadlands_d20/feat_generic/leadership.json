@@ -1,0 +1,126 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Leadership",
+    "name": "Leadership",
+    "description": "Having this feat enables the character to attract loyal companions and devoted followers, subordinates who assist her.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LeadershipMaxCohortLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LeadershipScore|0"
+      },
+      {
+        "key": "DESC",
+        "value": "See Text"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Leadership Score"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeadershipMaxCohortLvl|min(TL-2,(((LeadershipScore+6)*7)/10)-4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeadershipScore|(CHA+TL)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+        "line": 144,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "DESC",
+            "value": "Having this feat enables the character to attract loyal companions and devoted followers, subordinates who assist her."
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LeadershipMaxCohortLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LeadershipScore|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Leadership Score"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeadershipMaxCohortLvl|min(TL-2,(((LeadershipScore+6)*7)/10)-4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeadershipScore|(CHA+TL)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      },
+      {
+        "key": "DESC",
+        "value": "Having this feat enables the character to attract loyal companions and devoted followers, subordinates who assist her."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+    "sha256": "d76c055150ef67d196cde60cfc76ac48206b802eae5717603b86103cc0b6138d",
+    "line": 68,
+    "record_key": "Leadership"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Mechanical Tool Kit (Deluxe)",
+    "name": "Mechanical Tool Kit (Deluxe)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Mechanical Tool Kit, [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "WT",
+        "value": "45"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdequipmentgeneral"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (mechanical)|2+CircumstanceAdjustment|TYPE=Circumstance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip.lst",
+    "sha256": "0d1cb3679d3e0cd0e3e201107da43c5048ae7f3c5cb8ba00fdd14f7113a5c375",
+    "line": 94,
+    "record_key": "Mechanical Tool Kit (Deluxe)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

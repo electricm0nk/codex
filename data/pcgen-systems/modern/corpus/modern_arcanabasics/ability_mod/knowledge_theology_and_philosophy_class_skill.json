@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Knowledge (Theology and Philosophy - class skill)",
+    "name": "Knowledge (Theology and Philosophy - class skill)",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Knowledge (Theology and Philosophy - class skill)",
+      "category": "Starting Occupation"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Shadow_Scholar_Skills.Novitiate_Skills"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_occupations.lst",
+    "sha256": "299f32794deef299f47444b066b17fb20c2c0ea8b1a9f1ae9491f6d0b1189a31",
+    "line": 87,
+    "record_key": "CATEGORY=Starting Occupation|Knowledge (Theology and Philosophy - class skill).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

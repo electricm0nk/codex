@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Two Fisted Action",
+    "name": "Two Fisted Action",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "MysteryManAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Two Fisted Action Chosen weapon (%CHOICE)"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|WEAPONPROFICIENCY|EQUIPMENT[TYPE=Melee]|EQUIPMENT[TYPE=Ranged]"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT-PRIMARY|6|PREMULT:2,[PREEQUIPTWOWEAPON:2,%LIST],[!PREABILITY:1,CATEGORY=FEAT,Two-Weapon Fighting]"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT-SECONDARY|10|PREMULT:2,[PREEQUIPTWOWEAPON:2,%LIST],[!PREABILITY:1,CATEGORY=FEAT,Two-Weapon Fighting]"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT-PRIMARY|4|PREMULT:2,[PREEQUIPTWOWEAPON:2,%LIST],[PREABILITY:1,CATEGORY=FEAT,Two-Weapon Fighting]"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT-SECONDARY|4|PREMULT:2,[PREEQUIPTWOWEAPON:2,%LIST],[PREABILITY:1,CATEGORY=FEAT,Two-Weapon Fighting]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.106"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_feats_hidden.lst",
+    "sha256": "877a842c7ce8e56255ef3c6a6a23c5924130057557180919535345c85aceeae8",
+    "line": 279,
+    "record_key": "Two Fisted Action"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

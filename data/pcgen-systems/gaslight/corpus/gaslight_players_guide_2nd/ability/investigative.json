@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Investigative",
+    "name": "Investigative",
+    "description": "There are a number of jobs that fit within this occupation, including investigative reporters, photojournalists, private investigators, police detectives, criminologists, criminal profilers, espionage agents, and others who use their skills to gather evidence and analyze clues.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Age 23+"
+      },
+      {
+        "key": "DESC",
+        "value": "There are a number of jobs that fit within this occupation, including investigative reporters, photojournalists, private investigators, police detectives, criminologists, criminal profilers, espionage agents, and others who use their skills to gather evidence and analyze clues."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Investigative Occupation Skills|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Investigative Feat|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.91"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_occupations.lst",
+    "sha256": "02fe57c6d44b0274183981beecfe76488cc0cb5bb5a331683e740f1609ceba70",
+    "line": 42,
+    "record_key": "Investigative"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

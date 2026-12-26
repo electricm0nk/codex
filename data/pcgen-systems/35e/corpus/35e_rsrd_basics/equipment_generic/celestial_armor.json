@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:40Z",
+  "data": {
+    "key": "Celestial Armor",
+    "name": "Celestial Armor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Chainmail"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Enhancement.Armor.Light.Suit.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "150"
+      },
+      {
+        "key": "WT",
+        "value": "20"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-3"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MAGIC_COST|13100.MWORKA.PLUS3A.STEEL"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MagicItemsII"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "15"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=1|CASTERLEVEL=5|Fly,14"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Allows the wearer to fly on command once per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_arms_and_armor.lst",
+    "sha256": "4a7069424d09c4f3ef04801619c4c1df571926381932fee7d9c9b2fe01a43ecd",
+    "line": 196,
+    "record_key": "Celestial Armor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

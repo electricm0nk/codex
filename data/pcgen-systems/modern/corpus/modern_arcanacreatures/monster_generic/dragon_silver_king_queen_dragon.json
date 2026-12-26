@@ -1,0 +1,220 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:11Z",
+  "data": {
+    "key": "Dragon (Silver King/Queen Dragon)",
+    "name": "Dragon (Silver King/Queen Dragon)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Silver King/Queen Dragon"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|G"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40,Fly,200"
+      },
+      {
+        "key": "FACE",
+        "value": "20"
+      },
+      {
+        "key": "REACH",
+        "value": "15"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (330')|Darkvision (1100')|Low-Light Vision"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Young|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Juvenile|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Young Adult|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Adult|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Mature|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Old|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Very Old|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Ancient|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ King|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|36|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON,INT,WIS,CHA|18"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|28"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponGasRange|60"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponGasDC|36"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponGasDice|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponGasDamageDie|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponGasBonusDamage|11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FearAuraRange|330"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FearAuraDC|37"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushDice|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushDamageDie|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushBonusDamage|21"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushDC|36"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TailSweepRadius|30"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TailSweepDice|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TailSweepDamageDie|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TailSweepBonusDamage|21"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TailSweepDC|24"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Concentration|Diplomacy|Hide|Jump|Knowledge (Arcane Lore)|Knowledge (Current Events)|Knowledge (History)|Listen|Read/Write Language|Search|Sense Motive|SPEAK LANGUAGE|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Breath Weapon ~ Cone of Paralysis Gas|Crush|Fear Aura|Immunity To Cold|Tail Sweep"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Piercing,*1,4d6|Claw,Weapon.Natural.Melee.Slashing,*2,2d8|Wing,Weapon.Natural.Melee.Bludgeoning,*2,2d6|Tail Slap,Weapon.Natural.Melee.Bludgeoning,*1,2d8"
+      },
+      {
+        "key": "SR",
+        "value": "30"
+      },
+      {
+        "key": "DR",
+        "value": "20/+3"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "0"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Dragon (True):37"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Dragon"
+      },
+      {
+        "key": "CR",
+        "value": "24"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_races_dragons.lst",
+    "sha256": "1388d61ce15ccc1cf7d48ac64964c9e5d002452faf511c44a625466fec7d3901",
+    "line": 145,
+    "record_key": "Dragon (Silver King/Queen Dragon)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

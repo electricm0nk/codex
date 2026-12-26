@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Maul of the Titans",
+    "name": "Maul of the Titans",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Greatclub"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Weapon.Martial.Melee.Bludgeoning.Wooden.Club"
+      },
+      {
+        "key": "COST",
+        "value": "25000"
+      },
+      {
+        "key": "WT",
+        "value": "160"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemswondrousitems"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|3|TYPE=Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|4|PRESTAT:1,STR=18"
+      },
+      {
+        "key": "SPROP",
+        "value": "Triple damage to inanimate objects, Must have an 18 Strength to wield properly"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_equip_wondrousitems.lst",
+    "sha256": "1ca7a084e8b15e1e18d8bfd9edbfde6553390e25597573952a920cef59589291",
+    "line": 199,
+    "record_key": "Maul of the Titans"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

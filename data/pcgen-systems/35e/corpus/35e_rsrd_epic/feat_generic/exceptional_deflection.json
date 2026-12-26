@@ -1,0 +1,215 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicFighter",
+      "EpicMonk",
+      "EpicDuelist",
+      "EpicShadowdancer",
+      "GuardianParamount"
+    ],
+    "key": "Exceptional Deflection",
+    "name": "Exceptional Deflection",
+    "description": "You can deflect any ranged attacks (including spells that require ranged touch attacks) as if they were arrows.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Deflect Arrows,Improved Unarmed Strike"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,DEX=21,WIS=19"
+      },
+      {
+        "key": "DESC",
+        "value": "You can deflect any ranged attacks (including spells that require ranged touch attacks) as if they were arrows."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 364,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicFighter"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 397,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMonk"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 652,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDuelist"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 806,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicShadowdancer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 913,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "GuardianParamount"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 146,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicFighter"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 179,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMonk"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 434,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDuelist"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 588,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicShadowdancer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 695,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "GuardianParamount"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Deflect Arrows,Improved Unarmed Strike"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,DEX=21,WIS=19"
+      },
+      {
+        "key": "DESC",
+        "value": "You can deflect any ranged attacks (including spells that require ranged touch attacks) as if they were arrows."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicFighter"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicMonk"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicDuelist"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicShadowdancer"
+      },
+      {
+        "key": "TYPE",
+        "value": "GuardianParamount"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 55,
+    "record_key": "Exceptional Deflection"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

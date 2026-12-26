@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:41Z",
+  "data": {
+    "key": "Mercenary Captain",
+    "name": "Mercenary Captain",
+    "description": "The mercenary has risen to command his own small band of mercenaries. As someone who understands the workings of the mercenary mind, the mercenary can attract followers through not only his personal Charisma and reputation, but also his ability to deliver wealth",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Leadership,Color of Money"
+      },
+      {
+        "key": "DESC",
+        "value": "The mercenary has risen to command his own small band of mercenaries. As someone who understands the workings of the mercenary mind, the mercenary can attract followers through not only his personal Charisma and reputation, but also his ability to deliver wealth"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/rpg_objects/legends_of_the_ancients/carthage/loac_feat.lst",
+    "sha256": "f72cda243893d305376b03d25ceb17ebd053959d11858e9768c79f90f48a14bb",
+    "line": 6,
+    "record_key": "Mercenary Captain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

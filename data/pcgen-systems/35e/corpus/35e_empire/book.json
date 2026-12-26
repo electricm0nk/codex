@@ -1,0 +1,174 @@
+{
+  "campaign": "AEG - Empire Source Book",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "empire_ability_categories.lst"
+    ],
+    "not_ingested": {
+      "35e/alderac_entertainment_group/empire/empire_ability_categories.lst": {
+        "rows": 1,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/alderac_entertainment_group/empire/empire_abilities.lst",
+      "35e/alderac_entertainment_group/empire/empire_ability_categories.lst",
+      "35e/alderac_entertainment_group/empire/empire_classes.lst",
+      "35e/alderac_entertainment_group/empire/empire_feats.lst",
+      "35e/alderac_entertainment_group/empire/empire_skills.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_empire",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 61,
+      "pcgen": 61
+    },
+    "class": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "feat": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 86,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/alderac_entertainment_group/empire/empire.pcc",
+  "rows": {
+    "mod_rows_as_records": 11,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "empire_classes.lst:13",
+        "empire_classes.lst:14",
+        "empire_classes.lst:15",
+        "empire_classes.lst:16",
+        "empire_classes.lst:18",
+        "empire_classes.lst:19",
+        "empire_classes.lst:20",
+        "empire_classes.lst:21",
+        "empire_classes.lst:22",
+        "empire_classes.lst:23",
+        "empire_classes.lst:24",
+        "empire_classes.lst:25",
+        "empire_classes.lst:26",
+        "empire_classes.lst:27",
+        "empire_classes.lst:41",
+        "empire_classes.lst:42",
+        "empire_classes.lst:43",
+        "empire_classes.lst:44",
+        "empire_classes.lst:45",
+        "empire_classes.lst:59",
+        "empire_classes.lst:60",
+        "empire_classes.lst:61",
+        "empire_classes.lst:62",
+        "empire_classes.lst:63"
+      ],
+      "class level or SUBCLASS line under a class .MOD row (in data.mods[].class_lines of the class's record, or in data.class_lines of this book's class_mod record when the class is of another book)": [
+        "empire_classes.lst:100",
+        "empire_classes.lst:101",
+        "empire_classes.lst:102",
+        "empire_classes.lst:103",
+        "empire_classes.lst:111",
+        "empire_classes.lst:112",
+        "empire_classes.lst:113",
+        "empire_classes.lst:114",
+        "empire_classes.lst:122",
+        "empire_classes.lst:123",
+        "empire_classes.lst:124",
+        "empire_classes.lst:125",
+        "empire_classes.lst:133",
+        "empire_classes.lst:134",
+        "empire_classes.lst:135",
+        "empire_classes.lst:136",
+        "empire_classes.lst:144",
+        "empire_classes.lst:145",
+        "empire_classes.lst:146",
+        "empire_classes.lst:147",
+        "empire_classes.lst:155",
+        "empire_classes.lst:156",
+        "empire_classes.lst:157",
+        "empire_classes.lst:158",
+        "empire_classes.lst:166",
+        "empire_classes.lst:167",
+        "empire_classes.lst:168",
+        "empire_classes.lst:169",
+        "empire_classes.lst:177",
+        "empire_classes.lst:178",
+        "empire_classes.lst:179",
+        "empire_classes.lst:180",
+        "empire_classes.lst:188",
+        "empire_classes.lst:189",
+        "empire_classes.lst:190",
+        "empire_classes.lst:191",
+        "empire_classes.lst:78",
+        "empire_classes.lst:79",
+        "empire_classes.lst:80",
+        "empire_classes.lst:81",
+        "empire_classes.lst:89",
+        "empire_classes.lst:90",
+        "empire_classes.lst:91",
+        "empire_classes.lst:92"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "empire_classes.lst:11",
+        "empire_classes.lst:38",
+        "empire_classes.lst:40",
+        "empire_classes.lst:56",
+        "empire_classes.lst:58"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 159
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/alderac_entertainment_group/empire/empire.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/alderac_entertainment_group/empire/empire.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/alderac_entertainment_group/empire/empire_ability_categories.lst\"",
+      "what": "1 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/alderac_entertainment_group/empire/empire_ability_categories.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_empire -path '*_mod/*.json' | wc -l",
+      "what": "11 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "empire_classes.lst"
+    }
+  ]
+}

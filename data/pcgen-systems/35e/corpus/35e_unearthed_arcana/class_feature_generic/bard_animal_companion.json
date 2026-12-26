@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Bard ~ Animal Companion",
+    "name": "Animal Companion Bard",
+    "description": "A rare bard might display a special link to nature and the mysterious world of the fey. Such characters tend to be more aloof and less inspiring than standard bards.  Gain: Animal companion (as druid), nature sense (as druid), resist nature's lure (as druid), wild empathy (as druid). Lose: Bardic knowledge, inspire courage, inspire competence, inspire greatness, inspire heroics.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bard ~ Animal Companion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Bard"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "ACF"
+      },
+      {
+        "key": "TYPE",
+        "value": "ACF.BardBardicKnowledge.BardInspireCourage.BardInspireCompetence.BardInspireGreatness.BardInspireHeroics"
+      },
+      {
+        "key": "DESC",
+        "value": "A rare bard might display a special link to nature and the mysterious world of the fey. Such characters tend to be more aloof and less inspiring than standard bards.  Gain: Animal companion (as druid), nature sense (as druid), resist nature's lure (as druid), wild empathy (as druid). Lose: Bardic knowledge, inspire courage, inspire competence, inspire greatness, inspire heroics."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Druid Class Feature|AUTOMATIC|Druid ~ Animal Companion|Druid ~ Nature Sense|Druid ~ Resist Nature's Lure|Druid ~ Wild Empathy"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DruidLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DruidLVL|BardLVL"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 197,
+    "record_key": "Bard ~ Animal Companion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

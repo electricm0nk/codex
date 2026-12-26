@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Ignan",
+    "name": "Ignan",
+    "description": null,
+    "mod_of": {
+      "kind": "language",
+      "key": "Ignan",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Academic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_languages.lst",
+    "sha256": "23d396fef8ac09bfb6d008992cfad8787aea71d54d3bfa0b5b38ecfd56a41b0f",
+    "line": 20,
+    "record_key": "Ignan.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

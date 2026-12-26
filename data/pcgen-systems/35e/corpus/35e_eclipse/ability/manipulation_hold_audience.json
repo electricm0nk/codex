@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Manipulation ~ Hold Audience",
+    "name": "Manipulation / Hold Audience",
+    "description": "Hold Audience allows you to keep the audience busy, and wile away their time without them realizing it. Any who fail their saving throw become enchanted by your performance or art, and spend more time than they expected. Aside from its usefulness for tavern owners (whose patrons mysteriously spend more time drinking), it's a great distraction. With sufficient attribute and DC enhancements a mystic artist with this ability could hold an entire army spellbound for hours - or even days.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Manipulation ~ Hold Audience"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_2b"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Manipulation Skill 06 ~ Hold Audience"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Manipulation"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ManipulationSkillLvl,0"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,6"
+      },
+      {
+        "key": "DESC",
+        "value": "Hold Audience allows you to keep the audience busy, and wile away their time without them realizing it. Any who fail their saving throw become enchanted by your performance or art, and spend more time than they expected. Aside from its usefulness for tavern owners (whose patrons mysteriously spend more time drinking), it's a great distraction. With sufficient attribute and DC enhancements a mystic artist with this ability could hold an entire army spellbound for hours - or even days."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManipulationSkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 349,
+    "record_key": "Manipulation ~ Hold Audience"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

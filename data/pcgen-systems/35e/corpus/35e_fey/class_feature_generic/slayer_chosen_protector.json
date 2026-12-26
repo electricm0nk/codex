@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:25:23Z",
+  "data": {
+    "key": "Slayer ~ Chosen Protector",
+    "name": "Slayer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slayer ~ Chosen Protector"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CPSLAYER|0"
+      },
+      {
+        "key": "DESC",
+        "value": " (+%1)|CPSLAYER"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_abilities_class.lst",
+    "sha256": "a559a0a066630d138911d2167c7f8c8716dec9cac6ac9a0b38237e8862e785cc",
+    "line": 32,
+    "record_key": "Slayer ~ Chosen Protector"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

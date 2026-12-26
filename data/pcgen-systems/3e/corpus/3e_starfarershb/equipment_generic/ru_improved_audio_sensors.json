@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "RU_Improved Audio Sensors",
+    "name": "RU_Improved Audio Sensors",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "RoboticUpgrade"
+      },
+      {
+        "key": "COST",
+        "value": "80"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Robot%,Soulmech"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.118-122"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen|2|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_equip_mech.lst",
+    "sha256": "16252f995e4741ad07e27d2993313409b48db2f67b81044c3e5086cfad7dcf9a",
+    "line": 28,
+    "record_key": "RU_Improved Audio Sensors"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Feeorin Racial Traits",
+    "name": "Feeorin Racial Traits",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Faerie Racial Trait|1|PRELEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Faerie Racial Trait|.5|PRELEVEL:MIN=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Faerie Racial Trait|.5|PRELEVEL:MIN=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Faerie Racial Trait|.5|PRELEVEL:MIN=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Faerie Racial Trait|.5|PRELEVEL:MIN=19"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_templates.lst",
+    "sha256": "7c8c31c506933e56f7e869923557e61cb3b9b26c83d838b84ac4801d969b4486",
+    "line": 18,
+    "record_key": "Feeorin Racial Traits"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

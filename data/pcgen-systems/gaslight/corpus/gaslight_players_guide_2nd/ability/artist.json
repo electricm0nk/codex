@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Artist",
+    "name": "Artist",
+    "description": "The artist profession encompasses a myriad of creative endeavors, from writing to sculpting or singing. Artists seek to earn their living by fanning their creative sparks into profitable, or at least sustaining, ways to provide food and shelter for themselves or their family.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Age 15+"
+      },
+      {
+        "key": "DESC",
+        "value": "The artist profession encompasses a myriad of creative endeavors, from writing to sculpting or singing. Artists seek to earn their living by fanning their creative sparks into profitable, or at least sustaining, ways to provide food and shelter for themselves or their family."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Artist Occupation Skills|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_occupations.lst",
+    "sha256": "02fe57c6d44b0274183981beecfe76488cc0cb5bb5a331683e740f1609ceba70",
+    "line": 25,
+    "record_key": "Artist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

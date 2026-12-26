@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:38Z",
+  "data": {
+    "key": "Antiarch Sword",
+    "name": "Antiarch Sword",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Longsword"
+      },
+      {
+        "key": "TYPE",
+        "value": "Adamantine.Weapon.Martial.Melee.Slashing.Specific.Sword"
+      },
+      {
+        "key": "COST",
+        "value": "19315"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|2|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "See text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/netbook/magical_treasures/magical_treasures_equip_weapmeleespecific.lst",
+    "sha256": "e14327b05c7eb422b0a9b07db2c01df87d46260beac4a97f4ab439f043a4ffd6",
+    "line": 5,
+    "record_key": "Antiarch Sword"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

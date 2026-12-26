@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:26:29Z",
+  "data": {
+    "key": "Nearsighted",
+    "name": "Nearsighted",
+    "description": "A character with this Defect has difficulty seeing things beyond the tip of his nose.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Defect.SpecialQaulity.Weakness.General"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Ability to see."
+      },
+      {
+        "key": "SAB",
+        "value": "Nearsighted"
+      },
+      {
+        "key": "DESC",
+        "value": "A character with this Defect has difficulty seeing things beyond the tip of his nose."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Defect Bonus Feats"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.RANGED|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Search,Spot|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DefectCount|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_feats_defects.lst",
+    "sha256": "9f59fee8efaa4aefb58e822f820366d6f9e9eecf100cdf7b3a4d89387e5c52a8",
+    "line": 50,
+    "record_key": "Nearsighted"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

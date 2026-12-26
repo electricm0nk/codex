@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Heroic Path (Giantblooded)",
+    "name": "Heroic Path (Giantblooded)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Giantblooded Heroic Path"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      },
+      {
+        "key": "SAB",
+        "value": "Intimidating Size (Ex)|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "SAB",
+        "value": "Precise Throw (Ex)|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "SAB",
+        "value": "Fast Movement (Ex)|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "SAB",
+        "value": "Fearsome Charge (Ex) +%|FearsomeChargeBonus|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "SAB",
+        "value": "Extended Throw (Ex)|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeroicPath|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FearsomeChargeBonus|0"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HeroicPath,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|REACH|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.THROWN|(TL+2)/5|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|((TL+1)/5)*5"
+      },
+      {
+        "key": "BONUS",
+        "value": "RANGEADD|THROWN|((TL-1)/5)*10|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|((TL+3)/5)*2|TYPE=Competence|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FearsomeChargeBonus|TL/5"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates.lst",
+    "sha256": "d171c5a4fbfe2ca3b51cbfaa2f1f36e65f7e1d5b4ea1607bdbf1116444a143c5",
+    "line": 18,
+    "record_key": "Heroic Path (Giantblooded)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

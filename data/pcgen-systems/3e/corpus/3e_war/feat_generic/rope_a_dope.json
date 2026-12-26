@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:00Z",
+  "data": {
+    "key": "Rope a Dope",
+    "name": "Rope a Dope",
+    "description": "The first time you attack an enemy you may elect to miss automatically.  The next time you strike that opponent, you gain a +6 circumstance bonus to hit.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "The first time you attack an enemy you may elect to miss automatically.  The next time you strike that opponent, you gain a +6 circumstance bonus to hit."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/war/warfeats.lst",
+    "sha256": "880a4e210ff1bdd6bfa027f09a41614dcbaf9174046bf01eadf4fa13f39eadb5",
+    "line": 19,
+    "record_key": "Rope a Dope"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

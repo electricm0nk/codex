@@ -1,0 +1,250 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Trader",
+    "name": "Trader",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "pp.26-28"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Trd"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 92,
+        "head": "CLASS:Trader",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Bluff|Diplomacy|Forgery|Gather Information|Handle Animal|Heal|Innuendo|Intimidate|Intuit Direction|Ride|Search|Sense Motive|Speak Language|Spot|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Protector"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Trader Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Choice|1"
+          },
+          {
+            "key": "ADD",
+            "value": "LANGUAGE|Trade"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spit Polish"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Bluff,Diplomacy,Forgery|2|TYPE=Morale"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Ear to the Ground"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Appraise|2|TYPE=Competence"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Gather Information|4|TYPE=Competence"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Money Talks"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Going Once x%.%|GoingOnce1|GoingOnce2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|GoingOnce1|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|GoingOnce2|5"
+          },
+          {
+            "key": "DEFINE",
+            "value": "GoingOnce1|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "GoingOnce2|0"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Sucker Every Minute"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|GoingOnce1|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|GoingOnce2|-5"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Read the Signs"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Leadership"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Professional Courtesy"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|GoingOnce1|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/worldrulesclasses.lst",
+    "sha256": "72d82a31ea5968c46638a3e64c3c2610e7c92e233e1a41924c91b4db3568d2c6",
+    "line": 90,
+    "record_key": "Trader"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

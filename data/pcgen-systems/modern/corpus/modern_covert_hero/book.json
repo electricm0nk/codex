@@ -1,0 +1,106 @@
+{
+  "campaign": "SEP - Roles and Classes - Covert Hero",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "coverthero_abilitycategory.lst"
+    ],
+    "not_ingested": {
+      "modern/swords_edge_publishing/roles_and_classes/covert_hero/coverthero_abilitycategory.lst": {
+        "rows": 1,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/swords_edge_publishing/roles_and_classes/covert_hero/coverthero_abilitycategory.lst",
+      "modern/swords_edge_publishing/roles_and_classes/covert_hero/coverthero_feats_hidden.lst",
+      "modern/swords_edge_publishing/roles_and_classes/covert_hero/coverthero_class.lst",
+      "modern/swords_edge_publishing/roles_and_classes/covert_hero/coverthero_feats_mods.lst",
+      "modern/swords_edge_publishing/roles_and_classes/covert_hero/ch_skills.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_covert_hero",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 44,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/swords_edge_publishing/roles_and_classes/covert_hero/_covert_hero.pcc",
+  "rows": {
+    "mod_rows_as_records": 37,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "coverthero_class.lst:10",
+        "coverthero_class.lst:11",
+        "coverthero_class.lst:12",
+        "coverthero_class.lst:13",
+        "coverthero_class.lst:14",
+        "coverthero_class.lst:15",
+        "coverthero_class.lst:16",
+        "coverthero_class.lst:17",
+        "coverthero_class.lst:18",
+        "coverthero_class.lst:19"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "coverthero_class.lst:7",
+        "coverthero_class.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 56
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/swords_edge_publishing/roles_and_classes/covert_hero/_covert_hero.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/swords_edge_publishing/roles_and_classes/covert_hero/_covert_hero.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/swords_edge_publishing/roles_and_classes/covert_hero/coverthero_abilitycategory.lst\"",
+      "what": "1 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/swords_edge_publishing/roles_and_classes/covert_hero/coverthero_abilitycategory.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_covert_hero -path '*_mod/*.json' | wc -l",
+      "what": "37 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "coverthero_feats_hidden.lst"
+    }
+  ]
+}

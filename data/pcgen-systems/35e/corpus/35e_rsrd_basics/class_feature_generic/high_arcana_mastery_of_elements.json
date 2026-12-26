@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "High Arcana ~ Mastery of Elements",
+    "name": "Mastery of Elements",
+    "description": "You can alter an arcane spell when cast so that it utilizes a different element from the one it normally uses.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "High Arcana ~ Mastery of Elements"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ArchmageClassFeatures.HighArcana.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Archmage=1"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Arcane=8"
+      },
+      {
+        "key": "DESC",
+        "value": "You can alter an arcane spell when cast so that it utilizes a different element from the one it normally uses."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "CLASS|PC,SpellType=Arcane"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=%LIST;LEVEL=8|-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "The archmage can alter an arcane spell when cast so that it utilizes a different element from the one it normally uses. This ability can only alter a spell with the acid, cold, fire, electricity, or sonic descriptor. The spell's casting time is unaffected. The caster decides whether to alter the spell's energy type and chooses the new energy type when he begins casting. This ability costs one 8th-level spell slot."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 648,
+    "record_key": "High Arcana ~ Mastery of Elements"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

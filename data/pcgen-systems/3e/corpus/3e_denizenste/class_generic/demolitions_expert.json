@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:33Z",
+  "data": {
+    "key": "Demolitions Expert",
+    "name": "Demolitions Expert",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|DXP"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 67,
+        "head": "CLASS:Demolitions Expert",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Skill Focus (Craft (Tinker))"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Craft (Tinker)=8,Disable Device=8"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,DEX=13"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "CLASS:Demolitions Expert",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Craft (Tinker)|Disable Device|Hide|Listen|Move Silently|Search|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfExotic"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Eye for Safety"
+          },
+          {
+            "key": "SAB",
+            "value": "Keen Eye"
+          },
+          {
+            "key": "SAB",
+            "value": "Trap Making (DC %)|DETrapMakingDC"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DETrapMakingDC|floor((CL-1)/3)*3+16"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DETrapMakingDC|0"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Grenadier +%|Grenadier"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Grenadier|(CL+1)/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Grenadier|0"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Make Explosives"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/denizens/denizensteclasses.lst",
+    "sha256": "20af3820f6365181de7d75028140bfa293a3fa2c26badfbf7f45f62d357ae60b",
+    "line": 65,
+    "record_key": "Demolitions Expert"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

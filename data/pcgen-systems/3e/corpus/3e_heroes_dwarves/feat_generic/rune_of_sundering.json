@@ -1,0 +1,89 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "member_types": [
+      "RunePriest"
+    ],
+    "key": "Rune of Sundering",
+    "name": "Rune of Sundering",
+    "description": "The hammer of the All-Father is a reminder that what can be made, can be as easily unmade.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dwarf"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "inscribe on hammer"
+      },
+      {
+        "key": "DESC",
+        "value": "The hammer of the All-Father is a reminder that what can be made, can be as easily unmade."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+        "line": 61,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "RunePriest"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dwarf"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "inscribe on hammer"
+      },
+      {
+        "key": "DESC",
+        "value": "The hammer of the All-Father is a reminder that what can be made, can be as easily unmade."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "TYPE",
+        "value": "RunePriest"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+    "sha256": "61ecd6154a761c2b12eccce70dca5d48beef1151e1cb7c47ef7bc4b090ef0e25",
+    "line": 45,
+    "record_key": "Rune of Sundering"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

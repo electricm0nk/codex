@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:21Z",
+  "data": {
+    "key": "AIR_TAZER_CT_SOCOM",
+    "name": "Air Tazer CT SOCOM",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AIR_TAZER_CT_SOCOM"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Firearm"
+      },
+      {
+        "key": "SPROP",
+        "value": "incl. Air Tazer (1d6 Electricity damage + paralyze, Range Increment 5ft.)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/010_near_future_firearms/moderndispatch010_equipmods.lst",
+    "sha256": "fcaf0e67c9ec90fdd2f57cb40d352b8618a05567b88fa69b480bf279169db379",
+    "line": 6,
+    "record_key": "AIR_TAZER_CT_SOCOM"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:25:15Z",
+  "data": {
+    "key": "Wand (Undead Conduit)",
+    "name": "Wand (Undead Conduit)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Wand of [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wand.Arcane"
+      },
+      {
+        "key": "WT",
+        "value": "0.0625"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Wand"
+      },
+      {
+        "key": "EQMOD",
+        "value": "SPL_CHRG|SPELLNAME[Undead Conduit]SPELLLEVEL[3]CASTERLEVEL[5]CHARGES[50]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/necromancy/necromancy_equip_rodsstaffswands.lst",
+    "sha256": "8b854bb89ccd0e068869081a46134262990b98d8e7c01bf3729f6af131b4046c",
+    "line": 25,
+    "record_key": "Wand (Undead Conduit)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

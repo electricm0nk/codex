@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Message",
+    "name": "Message",
+    "description": "You can whisper messages and receive whispered replies with little chance of being overheard. You point your finger at each creature you want to receive the Message. When you whisper, the whispered Message is audible to all targeted creatures within range. Magical Silence, one foot of stone, one inch of common metal (or a thin sheet of lead), or three feet of wood or dirt blocks the spell. The Message does not have to travel in a straight line. It can circumvent a barrier if there is an open path between you and the subject, and the path's entire length lies within the spell's range. The creatures that receive the Message can whisper a reply that you hear. The spell transmits sound, not meaning. It doesn't transcend language barriers.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=1"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium (100')"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature per level."
+      },
+      {
+        "key": "DURATION",
+        "value": "10 minutes per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "You can whisper messages and receive whispered replies with little chance of being overheard. You point your finger at each creature you want to receive the Message. When you whisper, the whispered Message is audible to all targeted creatures within range. Magical Silence, one foot of stone, one inch of common metal (or a thin sheet of lead), or three feet of wood or dirt blocks the spell. The Message does not have to travel in a straight line. It can circumvent a barrier if there is an open path between you and the subject, and the path's entire length lies within the spell's range. The creatures that receive the Message can whisper a reply that you hear. The spell transmits sound, not meaning. It doesn't transcend language barriers."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 127,
+    "record_key": "Message"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

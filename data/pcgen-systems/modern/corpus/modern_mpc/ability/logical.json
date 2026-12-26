@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Logical",
+    "name": "Logical",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.SmartTalent.Deduction"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREMULT:2,[PRESKILL:1,Knowledge (Arcane Lore)=4],[!PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Arcane lore]],[PREMULT:2,[PRESKILL:1,Knowledge (Art)=4],[!PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Art]],[PREMULT:2,[PRESKILL:1,Knowledge (Behavioral Sciences)=4],[!PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Behavioral sciences]],[PREMULT:2,[PRESKILL:1,Knowledge (Business)=4],[!PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Business]],[PREMULT:2,[PRESKILL:1,Knowledge (Civics)=4],[!PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Civics]],[PREMULT:2,[PRESKILL:1,Knowledge (Current Events)=4],[!PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Current events]],[PREMULT:2,[PRESKILL:1,Knowledge (Earth and Life Sciences)=4],[!PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Earth and life sciences]],[PREMULT:2,[PRESKILL:1,Knowledge (History)=4],[!PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category History]],[PREMULT:2,[PRESKILL:1,Knowledge (Physical Sciences)=4],[!PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Physical sciences]],[PREMULT:2,[PRESKILL:1,Knowledge (Popular Culture)=4],[!PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Popular culture]],[PREMULT:2,[PRESKILL:1,Knowledge (Streetwise)=4],[!PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Streetwise]],[PREMULT:2,[PRESKILL:1,Knowledge (Tactics)=4],[!PREABILITY:1,CATEGORY=FEAT,Category Tactics]],[PREMULT:2,[PRESKILL:1,Knowledge (Technology)=4],[!PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Technology]],[PREMULT:2,[PRESKILL:1,Knowledge (Theology and Philosophy)=4],[!PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Theology and philosophy]]"
+      },
+      {
+        "key": "PREVARGT",
+        "value": "SmartTalentPool,SmartTalentUsed"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|ABILITYSELECTION|FEAT|TYPE=LogicalChoice|TITLE=Add a Feat"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmartTalentUsed|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_abilities.lst",
+    "sha256": "b4bbf088c912bbbad9c08c311018f7fd1af4b34a3c87313f853d7ac850aa27eb",
+    "line": 36,
+    "record_key": "Logical"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

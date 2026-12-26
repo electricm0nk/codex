@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Trait ~ Uncivilized",
+    "name": "Uncivilized",
+    "description": "You relate better to animals than you do to people.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Uncivilized"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Traits.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You relate better to animals than you do to people."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Diplomacy=Wild Empathy (Animals)|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Diplomacy=Wild Empathy (Magical Beasts)|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Handle Animal|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Diplomacy|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You gain a +1 bonus on Handle Animal checks and wild empathy checks. Drawback - You take a -1 penalty on Bluff checks, Diplomacy checks, and Gather Information checks."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 313,
+    "record_key": "Trait ~ Uncivilized"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

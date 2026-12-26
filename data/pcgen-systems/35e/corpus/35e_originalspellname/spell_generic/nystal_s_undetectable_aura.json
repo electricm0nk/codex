@@ -1,0 +1,114 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:43Z",
+  "data": {
+    "key": "Nystal's Undetectable Aura",
+    "name": "Nystal's Undetectable Aura",
+    "description": "Masks a magic item's aura from detection.",
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Magic Aura",
+      "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+      "line": 336
+    },
+    "mods": [
+      {
+        "path": "35e/necromancer_games/original_spell_name_compendium/originalspellname_spells.lst",
+        "line": 37,
+        "raw_tokens": [
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.8"
+          },
+          {
+            "key": "DESC",
+            "value": "Masks a magic item's aura from detection."
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard,Sorcerer,Wizard=1"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Magic=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Glamer"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One touched object weighing up to (CASTERLEVEL*5) lbs"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) days [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "DESC",
+        "value": "Alters object's magic aura.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "DESC",
+        "value": "Masks a magic item's aura from detection."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/original_spell_name_compendium/originalspellname_spells.lst",
+    "sha256": "88ee70adc929ef415c30d118c73da5ad6ff3fd9d71da8a66861a0e59201d0de2",
+    "line": 36,
+    "record_key": "Nystal's Undetectable Aura"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

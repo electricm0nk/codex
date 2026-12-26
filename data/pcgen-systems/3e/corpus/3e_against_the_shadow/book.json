@@ -1,0 +1,313 @@
+{
+  "campaign": "FFG - Midnight - Against the Shadow",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "ats_ability_categories.lst",
+      "ats_companion_mods.lst",
+      "ats_weaponprofs.lst"
+    ],
+    "not_ingested": {
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_ability_categories.lst": {
+        "rows": 23,
+        "tag": "ABILITYCATEGORY"
+      },
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_companion_mods.lst": {
+        "rows": 10,
+        "tag": "COMPANIONMOD"
+      },
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_weaponprofs.lst": {
+        "rows": 16,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_abilities.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_ability_categories.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_classes_legendary.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_classes_prestige.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_companion_mods.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_equip.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_equip_weap_ammo.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_equip_weap_melee.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_equip_weap_ranged.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_equipmods_mundane.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_feats.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_skills.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_spells.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_spells_hidden.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_templates_heroic_paths.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_templates_natural_weapons.lst",
+      "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_weaponprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_against_the_shadow",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 281,
+      "pcgen": 281
+    },
+    "class": {
+      "excluded": {},
+      "held": 15,
+      "pcgen": 15
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 25,
+      "pcgen": 25
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "feat": {
+      "excluded": {},
+      "held": 22,
+      "pcgen": 22
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 24,
+      "pcgen": 24
+    },
+    "template": {
+      "excluded": {},
+      "held": 29,
+      "pcgen": 29
+    }
+  },
+  "license": {
+    "copyright_lines": 7,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 1,
+    "pi_review": "not needed",
+    "records_processed": 411,
+    "records_redacted": 10,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "FFG - Midnight - Campaign Source Book",
+      "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight.pcc",
+      "status": "held:3e_midnight"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/against_the_shadow.pcc",
+  "rows": {
+    "mod_rows_as_records": 11,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "ats_classes_legendary.lst:13",
+        "ats_classes_legendary.lst:21",
+        "ats_classes_legendary.lst:22",
+        "ats_classes_legendary.lst:23",
+        "ats_classes_legendary.lst:31",
+        "ats_classes_prestige.lst:100",
+        "ats_classes_prestige.lst:101",
+        "ats_classes_prestige.lst:109",
+        "ats_classes_prestige.lst:110",
+        "ats_classes_prestige.lst:111",
+        "ats_classes_prestige.lst:112",
+        "ats_classes_prestige.lst:113",
+        "ats_classes_prestige.lst:114",
+        "ats_classes_prestige.lst:115",
+        "ats_classes_prestige.lst:116",
+        "ats_classes_prestige.lst:117",
+        "ats_classes_prestige.lst:12",
+        "ats_classes_prestige.lst:125",
+        "ats_classes_prestige.lst:126",
+        "ats_classes_prestige.lst:127",
+        "ats_classes_prestige.lst:128",
+        "ats_classes_prestige.lst:129",
+        "ats_classes_prestige.lst:13",
+        "ats_classes_prestige.lst:130",
+        "ats_classes_prestige.lst:131",
+        "ats_classes_prestige.lst:132",
+        "ats_classes_prestige.lst:133",
+        "ats_classes_prestige.lst:134",
+        "ats_classes_prestige.lst:14",
+        "ats_classes_prestige.lst:142",
+        "ats_classes_prestige.lst:143",
+        "ats_classes_prestige.lst:144",
+        "ats_classes_prestige.lst:145",
+        "ats_classes_prestige.lst:146",
+        "ats_classes_prestige.lst:147",
+        "ats_classes_prestige.lst:148",
+        "ats_classes_prestige.lst:149",
+        "ats_classes_prestige.lst:15",
+        "ats_classes_prestige.lst:150",
+        "ats_classes_prestige.lst:158",
+        "ats_classes_prestige.lst:159",
+        "ats_classes_prestige.lst:16",
+        "ats_classes_prestige.lst:160",
+        "ats_classes_prestige.lst:161",
+        "ats_classes_prestige.lst:162",
+        "ats_classes_prestige.lst:163",
+        "ats_classes_prestige.lst:164",
+        "ats_classes_prestige.lst:17",
+        "ats_classes_prestige.lst:172",
+        "ats_classes_prestige.lst:173",
+        "ats_classes_prestige.lst:174",
+        "ats_classes_prestige.lst:175",
+        "ats_classes_prestige.lst:176",
+        "ats_classes_prestige.lst:177",
+        "ats_classes_prestige.lst:178",
+        "ats_classes_prestige.lst:179",
+        "ats_classes_prestige.lst:18",
+        "ats_classes_prestige.lst:180",
+        "ats_classes_prestige.lst:181",
+        "ats_classes_prestige.lst:182",
+        "ats_classes_prestige.lst:183",
+        "ats_classes_prestige.lst:19",
+        "ats_classes_prestige.lst:191",
+        "ats_classes_prestige.lst:192",
+        "ats_classes_prestige.lst:193",
+        "ats_classes_prestige.lst:194",
+        "ats_classes_prestige.lst:195",
+        "ats_classes_prestige.lst:196",
+        "ats_classes_prestige.lst:197",
+        "ats_classes_prestige.lst:198",
+        "ats_classes_prestige.lst:199",
+        "ats_classes_prestige.lst:20",
+        "ats_classes_prestige.lst:207",
+        "ats_classes_prestige.lst:208",
+        "ats_classes_prestige.lst:209",
+        "ats_classes_prestige.lst:21",
+        "ats_classes_prestige.lst:210",
+        "ats_classes_prestige.lst:211",
+        "ats_classes_prestige.lst:212",
+        "ats_classes_prestige.lst:213",
+        "ats_classes_prestige.lst:214",
+        "ats_classes_prestige.lst:215",
+        "ats_classes_prestige.lst:22",
+        "ats_classes_prestige.lst:23",
+        "ats_classes_prestige.lst:34",
+        "ats_classes_prestige.lst:35",
+        "ats_classes_prestige.lst:36",
+        "ats_classes_prestige.lst:37",
+        "ats_classes_prestige.lst:38",
+        "ats_classes_prestige.lst:41",
+        "ats_classes_prestige.lst:42",
+        "ats_classes_prestige.lst:43",
+        "ats_classes_prestige.lst:53",
+        "ats_classes_prestige.lst:54",
+        "ats_classes_prestige.lst:55",
+        "ats_classes_prestige.lst:56",
+        "ats_classes_prestige.lst:57",
+        "ats_classes_prestige.lst:58",
+        "ats_classes_prestige.lst:61",
+        "ats_classes_prestige.lst:62",
+        "ats_classes_prestige.lst:63",
+        "ats_classes_prestige.lst:64",
+        "ats_classes_prestige.lst:65",
+        "ats_classes_prestige.lst:66",
+        "ats_classes_prestige.lst:67",
+        "ats_classes_prestige.lst:75",
+        "ats_classes_prestige.lst:76",
+        "ats_classes_prestige.lst:77",
+        "ats_classes_prestige.lst:78",
+        "ats_classes_prestige.lst:79",
+        "ats_classes_prestige.lst:80",
+        "ats_classes_prestige.lst:81",
+        "ats_classes_prestige.lst:82",
+        "ats_classes_prestige.lst:83",
+        "ats_classes_prestige.lst:84",
+        "ats_classes_prestige.lst:92",
+        "ats_classes_prestige.lst:93",
+        "ats_classes_prestige.lst:94",
+        "ats_classes_prestige.lst:95",
+        "ats_classes_prestige.lst:96",
+        "ats_classes_prestige.lst:97",
+        "ats_classes_prestige.lst:98",
+        "ats_classes_prestige.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "ats_classes_legendary.lst:10",
+        "ats_classes_legendary.lst:12",
+        "ats_classes_legendary.lst:18",
+        "ats_classes_legendary.lst:20",
+        "ats_classes_legendary.lst:28",
+        "ats_classes_legendary.lst:30",
+        "ats_classes_prestige.lst:106",
+        "ats_classes_prestige.lst:108",
+        "ats_classes_prestige.lst:11",
+        "ats_classes_prestige.lst:122",
+        "ats_classes_prestige.lst:124",
+        "ats_classes_prestige.lst:139",
+        "ats_classes_prestige.lst:141",
+        "ats_classes_prestige.lst:155",
+        "ats_classes_prestige.lst:157",
+        "ats_classes_prestige.lst:169",
+        "ats_classes_prestige.lst:171",
+        "ats_classes_prestige.lst:188",
+        "ats_classes_prestige.lst:190",
+        "ats_classes_prestige.lst:204",
+        "ats_classes_prestige.lst:206",
+        "ats_classes_prestige.lst:31",
+        "ats_classes_prestige.lst:33",
+        "ats_classes_prestige.lst:50",
+        "ats_classes_prestige.lst:52",
+        "ats_classes_prestige.lst:72",
+        "ats_classes_prestige.lst:74",
+        "ats_classes_prestige.lst:89",
+        "ats_classes_prestige.lst:9",
+        "ats_classes_prestige.lst:91"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 564
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/midnight_campaign/against_the_shadow/against_the_shadow.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/against_the_shadow.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_ability_categories.lst\"",
+      "what": "23 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_ability_categories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_companion_mods.lst\"",
+      "what": "10 row(s) of 1 COMPANIONMOD file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_companion_mods.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_weaponprofs.lst\"",
+      "what": "16 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_weaponprofs.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/3e/corpus/3e_against_the_shadow -path '*_mod/*.json' | wc -l",
+      "what": "11 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "ats_abilities.lst"
+    }
+  ]
+}

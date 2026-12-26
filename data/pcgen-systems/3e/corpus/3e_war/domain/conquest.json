@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:00Z",
+  "data": {
+    "key": "Conquest",
+    "name": "Conquest",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.112"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you gain the cleave feat."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Conquest=1|Command|Conquest=2|Enthrall|Conquest=3|Prayer|Conquest=4|Divine Power|Conquest=5|Righteous Might|Conquest=6|Greater Dispelling|Conquest=7|Repulsion|Conquest=8|Holy Aura,Unholy Aura|Conquest=9|Storm of Vengeance"
+      }
+    ],
+    "description": "Once per day, you gain the cleave feat."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/war/wardomains.lst",
+    "sha256": "e28deca48f47c8be07b8c7a4a22771b336375cbb937fa74c09d5cc3827ea9bd6",
+    "line": 5,
+    "record_key": "Conquest"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

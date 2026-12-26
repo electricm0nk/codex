@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of the Pharaoh ~ Gateway",
+    "name": "Path of the Pharaoh / Gateway",
+    "description": "(+6 CP, requires Godfire). You may open a Gate to summon your minions through or travel to a known location. You may use this ability (Con Mod)+1 times per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of the Pharaoh ~ Gateway"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_4g"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.PathOfThePharaoh"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of the Pharaoh ~ Godfire"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Godfire). You may open a Gate to summon your minions through or travel to a known location. You may use this ability (Con Mod)+1 times per day."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 237,
+    "record_key": "Path of the Pharaoh ~ Gateway"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

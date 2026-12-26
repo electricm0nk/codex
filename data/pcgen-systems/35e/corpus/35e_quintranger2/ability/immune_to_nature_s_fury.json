@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "Immune to Nature's Fury",
+    "name": "Immune to Nature's Fury",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TheSurvivor"
+      },
+      {
+        "key": "SAB",
+        "value": "Immune to Nature's Fury"
+      },
+      {
+        "key": "SAB",
+        "value": "Weather Focused"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Survival=Find or follow tracks|-4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_abilities_careers.lst",
+    "sha256": "87b498c3143eda12f02f3e5bbd9a22993719e4171d7897623b909a887272937a",
+    "line": 45,
+    "record_key": "Immune to Nature's Fury"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

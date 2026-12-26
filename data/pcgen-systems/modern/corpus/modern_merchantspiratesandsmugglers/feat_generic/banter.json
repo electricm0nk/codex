@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:48Z",
+  "data": {
+    "key": "Banter",
+    "name": "Banter",
+    "description": "See text",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Bluff=5"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=13"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|CHA|TYPE=Competence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_feats_mods.lst",
+        "line": 14,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Merchant"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Bluff=5"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=13"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|CHA|TYPE=Competence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "TYPE",
+        "value": "Merchant"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_feats.lst",
+    "sha256": "9da8bd2954bf54c8177407b5d17006859f62eeb202b510ea1018f2ac5640ccf1",
+    "line": 9,
+    "record_key": "Banter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

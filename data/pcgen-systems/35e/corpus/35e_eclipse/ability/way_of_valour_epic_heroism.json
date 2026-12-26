@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of Valour ~ Epic Heroism",
+    "name": "Way of Valour / Epic Heroism",
+    "description": "(+6 CP, requires Heroism). You may temporarily awaken your latent Path. Pick a template worth up to +4 ECL when you select this ability. You may take it on for the 24 hours by expending (2 x ECL) DP. You may also spend 2 DP when they're conceived to pass the template in question on to your children.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of Valour ~ Epic Heroism"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_3d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.WayOfValor"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of Valour ~ Heroism"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Heroism). You may temporarily awaken your latent Path. Pick a template worth up to +4 ECL when you select this ability. You may take it on for the 24 hours by expending (2 x ECL) DP. You may also spend 2 DP when they're conceived to pass the template in question on to your children."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.74"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 224,
+    "record_key": "Way of Valour ~ Epic Heroism"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

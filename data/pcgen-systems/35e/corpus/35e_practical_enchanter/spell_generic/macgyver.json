@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Macgyver",
+    "name": "Macgyver",
+    "description": "Macgyver is a blatantly silly spell that allows a tinkerer to ignore the practical details of some bit of gadgeteering. Applying it to devices that ought to work in theory allows them to work in practice  at least once. Sadly, this requires the player to provide a description of how the device is supposed to work and what the user is using for components. In general, the simpler and more reasonable the device [and the higher level the caster], the less detail will be required by the GM.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Universal"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Special"
+      },
+      {
+        "key": "DURATION",
+        "value": "Special."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "2,01 - Allow Hedge Magic Spells for non-feat users,01 - Allow Techno Hedge Magic Spells"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Macgyver is a blatantly silly spell that allows a tinkerer to ignore the practical details of some bit of gadgeteering. Applying it to devices that ought to work in theory allows them to work in practice  at least once. Sadly, this requires the player to provide a description of how the device is supposed to work and what the user is using for components. In general, the simpler and more reasonable the device [and the higher level the caster], the less detail will be required by the GM."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 696,
+    "record_key": "Macgyver"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Dream Travel",
+    "name": "Dream Travel",
+    "description": "You travel through dreams",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to one touched creature/level"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "You travel through dreams|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 423,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester and any creature touched are drawn into the region of dreams. The manifester can take more than one creature along (subject to the level limit), but all must be touching each other. The characters physically enter the land of dreams, leaving nothing behind. For every minute the character moves through dream, he or she can \"wake\" to find him or herself five miles displaced in the waking world. Thus, a character can use this power to travel rapidly by physically entering the dream world, moving the desired distance, and then stepping back into the waking world. The manifester knows where he or she will come out in the waking world. Dream travel can also be used to travel to other planes that contain creatures who dream, but this requires crossing into the dreams of outsiders. This is a potentially perilous proposition, at the DM's option. Transferring to another plane of existence requires 1d4 hours on an uninterrupted journey. Any creatures touched by the manifester when dream travel is manifested also make the transition to the borders of unconscious thought. They may opt to follow the character, wander off into the dreams of others, or stumble back into the waking world (50%% chance for either of the latter results if they are lost or abandoned). Creatures unwilling to accompany the character into the region of dreams receive a Will save, negating the effect if successful.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to one touched creature/level"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "You travel through dreams|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester and any creature touched are drawn into the region of dreams. The manifester can take more than one creature along (subject to the level limit), but all must be touching each other. The characters physically enter the land of dreams, leaving nothing behind. For every minute the character moves through dream, he or she can \"wake\" to find him or herself five miles displaced in the waking world. Thus, a character can use this power to travel rapidly by physically entering the dream world, moving the desired distance, and then stepping back into the waking world. The manifester knows where he or she will come out in the waking world. Dream travel can also be used to travel to other planes that contain creatures who dream, but this requires crossing into the dreams of outsiders. This is a potentially perilous proposition, at the DM's option. Transferring to another plane of existence requires 1d4 hours on an uninterrupted journey. Any creatures touched by the manifester when dream travel is manifested also make the transition to the borders of unconscious thought. They may opt to follow the character, wander off into the dreams of others, or stumble back into the waking world (50%% chance for either of the latter results if they are lost or abandoned). Creatures unwilling to accompany the character into the region of dreams receive a Will save, negating the effect if successful.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 108,
+    "record_key": "Dream Travel"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

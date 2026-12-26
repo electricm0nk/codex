@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:55:09Z",
+  "data": {
+    "key": "Waking Dreamer",
+    "name": "Waking Dreamer",
+    "description": "You can call upon the powers of the Reverie while you are still awake",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Reverie)=12"
+      },
+      {
+        "key": "DESC",
+        "value": "You can call upon the powers of the Reverie while you are still awake"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_feats.lst",
+    "sha256": "e594d9658068b41b0f72fac7e10a291443cceae436074ee6cbd365b8d7d83cdb",
+    "line": 13,
+    "record_key": "Waking Dreamer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

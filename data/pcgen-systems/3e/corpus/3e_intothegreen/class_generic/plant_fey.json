@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:26Z",
+  "data": {
+    "key": "Plant (Fey)",
+    "name": "Plant (Fey)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Plant Traits|PREVAREQ:NoTypeTraits,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 9,
+        "head": "CLASS:Plant (Fey)",
+        "raw_tokens": [
+          {
+            "key": "PRERACETYPE",
+            "value": "Plant"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "CLASS:Plant (Fey)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          },
+          {
+            "key": "MONSKILL",
+            "value": "3*INTSCORE"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "1|PRESIZELTEQ:M"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "2|PRESIZEEQ:L"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "4|PRESIZEEQ:H"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "16|PRESIZEEQ:G"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "32|PRESIZEEQ:C"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/into_the_green/intothegreen_classes.lst",
+    "sha256": "6c7e689035bad15d415d0388153c47cb6b7aecafd9ba21e9d4b8dc141a80468d",
+    "line": 7,
+    "record_key": "Plant (Fey)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Formian Worker ~ Cure Serious Wounds",
+    "name": "Cure Serious Wounds",
+    "description": "Eight workers together can heal a creature's wounds as though using the cure serious wounds spell (caster level 7th). This is a full-round action for all eight workers.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Formian Worker ~ Cure Serious Wounds"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Formian WorkerRaceTrait.SpecialAttack.SpellLike"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Eight workers together can heal a creature's wounds as though using the cure serious wounds spell (caster level 7th). This is a full-round action for all eight workers."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1696,
+    "record_key": "Formian Worker ~ Cure Serious Wounds"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

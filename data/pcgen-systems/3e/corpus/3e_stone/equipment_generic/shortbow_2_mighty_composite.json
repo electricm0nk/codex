@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:49Z",
+  "data": {
+    "key": "Shortbow (+2 Mighty/Composite)",
+    "name": "Shortbow (+2 Mighty/Composite)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Shortbow (Composite)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Martial.Ranged.Piercing.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Arrow=1"
+      },
+      {
+        "key": "COST",
+        "value": "225"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "70"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|min(STR,2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/sovereignequipweapranged.lst",
+    "sha256": "f5d78c6dbfd78ea6ad82be0a7b15b7516ea3b417baf1a0ebe2a0102442f98764",
+    "line": 19,
+    "record_key": "Shortbow (+2 Mighty/Composite)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

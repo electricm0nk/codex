@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Monk Unarmed Damage LVL 20",
+    "name": "Monk Unarmed Damage LVL 20",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 20 (Fine)|PREBASESIZEEQ:F"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 20 (Diminutive)|PREBASESIZEEQ:D"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 20 (Tiny)|PREBASESIZEEQ:T"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 20 (Small)|PREBASESIZEEQ:S"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 20 (Medium)|PREBASESIZEEQ:M"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 20 (Large)|PREBASESIZEEQ:L"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 20 (Huge)|PREBASESIZEEQ:H"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 20 (Gargantuan)|PREBASESIZEEQ:G"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 20 (Colossal)|PREBASESIZEEQ:C"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 292,
+    "record_key": "Monk Unarmed Damage LVL 20"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

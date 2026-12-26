@@ -1,0 +1,129 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:04Z",
+  "data": {
+    "member_types": [
+      "EpicCerebremancer"
+    ],
+    "key": "Epic Manifestation",
+    "name": "Epic Manifestation",
+    "description": "Can manifest %1 epic powers per day. See Epic Spellcasting",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Psionics)=24,Psicraft=24"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Psionic=9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EpicPowerManifest|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Can manifest %1 epic powers per day.|EpicPowerManifest"
+      },
+      {
+        "key": "DESC",
+        "value": "See Epic Spellcasting"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EpicPowerManifest|var(\"SKILLTOTAL=Knowledge {Psionics}\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_feats_psionic_epic.lst",
+        "line": 73,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicCerebremancer"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Psionics)=24,Psicraft=24"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Psionic=9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EpicPowerManifest|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Can manifest %1 epic powers per day.|EpicPowerManifest"
+      },
+      {
+        "key": "DESC",
+        "value": "See Epic Spellcasting"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EpicPowerManifest|var(\"SKILLTOTAL=Knowledge {Psionics}\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicCerebremancer"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_feats_psionic_epic.lst",
+    "sha256": "8623bf18e0bf3613327aecab016d8c3f96000e4ed85f96dd8392611edef8d318",
+    "line": 12,
+    "record_key": "Epic Manifestation"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

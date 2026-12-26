@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:29:44Z",
+  "data": {
+    "key": "Greater Deity",
+    "name": "Greater Deity",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DR",
+        "value": "30/Epic"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DivineAuraRadius|(1*var(\"DivineRank\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AutomaticActions|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AutomaticActionsDC|30"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RemoteSensingLocations|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PortfolioSenseLevel|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PortfolioSenseLevel|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SalientDivinePool|5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Spontaneous Casting|PRECLASS:1,SPELLCASTER.Divine=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Automatic Actions|Block Sensing|Communication|Create Artifact|Divine Aura ~ Miles|Godly Realm|Immunity To Banishment|Immunity To Death Effects|Immunity To Disease|Immunity To Disintegration|Immunity To Paralysis|Immunity To Poison|Immunity To Sleep|Immunity To Stunning|Portfolio Sense|Remote Sensing|Travel"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "Greater Deity"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=TL|Plane Shift|Teleport (Greater)"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_templates.lst",
+    "sha256": "e073fecc33b3b8b556aca976bec4b1ad3d1018e9490ae0fd00918ccdab2e516f",
+    "line": 51,
+    "record_key": "Greater Deity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

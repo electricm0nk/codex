@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Sense Motive",
+    "name": "Sense Motive",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Sense Motive",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "SKILL|Sense Motive (Criminal Matters)|SKILL.Sense Motive.MISC"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Sense Motive (Criminal Matters)|skillinfo(\"TOTALRANK\", \"Sense Motive\")|TYPE=SkillGranted|PREVARNEQ:var(\"SKILL.Sense Motive (Criminal Matters).MISC\"),SKILL.Sense Motive.MISC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_skills.lst",
+    "sha256": "ab8a72cab037db47c8c5ab72a7315676fa7e39b6b9d239b5976eb23a1763b6c5",
+    "line": 101,
+    "record_key": "Sense Motive.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

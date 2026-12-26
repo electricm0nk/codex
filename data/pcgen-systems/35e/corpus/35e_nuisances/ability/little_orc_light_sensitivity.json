@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Little Orc Light Sensitivity",
+    "name": "Little Orc Light Sensitivity",
+    "description": "Little Orcs are dazzled in bright sunlight or within the radius of a Daylight spell.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Light Sensitivity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ExtraordinaryWeakness"
+      },
+      {
+        "key": "DESC",
+        "value": "Little Orcs are dazzled in bright sunlight or within the radius of a Daylight spell."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.124"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_abilities.lst",
+    "sha256": "bc199ee7a18fd66efa7fe44b1239f56479737b37ec576773d43fc1c07f802b93",
+    "line": 33,
+    "record_key": "Little Orc Light Sensitivity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

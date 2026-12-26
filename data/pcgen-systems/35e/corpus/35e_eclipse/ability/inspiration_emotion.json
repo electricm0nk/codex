@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Inspiration ~ Emotion",
+    "name": "Inspiration / Emotion",
+    "description": "You can make everyone in the area feel any strong emotion you care to evoke for up to five rounds after you cease to perform or after they leave the area of your art. In combat you may target either allies or enemies, providing/inflicting a morale bonus/penalty of up to +%1/-%1 on saves against mind-affecting powers and on attacks and damage. Out of combat this is most useful for manipulating crowds or setting the mood for negotiations, oratory, and diplomacy.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inspiration ~ Emotion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_1a"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Inspiration Skill 03 ~ Emotion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Inspiration"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "InspirationSkillLvl,0"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,3"
+      },
+      {
+        "key": "DESC",
+        "value": "You can make everyone in the area feel any strong emotion you care to evoke for up to five rounds after you cease to perform or after they leave the area of your art. In combat you may target either allies or enemies, providing/inflicting a morale bonus/penalty of up to +%1/-%1 on saves against mind-affecting powers and on attacks and damage. Out of combat this is most useful for manipulating crowds or setting the mood for negotiations, oratory, and diplomacy.|1+floor((MysticArtistSkillTotal/6)+(0.500001))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InspirationSkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 336,
+    "record_key": "Inspiration ~ Emotion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

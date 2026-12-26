@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Bestow Curse",
+    "name": "Bestow Curse",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Bestow Curse",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "DESCRIPTOR",
+        "value": "Curse"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_spells.lst",
+    "sha256": "8dd0f61c29ae741a317628a1388d2d928966bf95e122353f34a2b7cdb665d7c7",
+    "line": 29,
+    "record_key": "Bestow Curse.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

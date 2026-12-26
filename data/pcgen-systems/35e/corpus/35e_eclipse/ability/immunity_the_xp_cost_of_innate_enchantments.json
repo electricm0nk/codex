@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Immunity / The XP Cost of Innate Enchantments",
+    "name": "Immunity / The XP Cost of Innate Enchantments",
+    "description": "Uncommon, Minor, Trivial, 1 CP",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Abilities.General.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Uncommon, Minor, Trivial, 1 CP"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_misc.lst",
+    "sha256": "150c30fea0b5abc3eb8e5d9d6e0fb71f4ebe4c7019691b81b8e265d015b554d8",
+    "line": 257,
+    "record_key": "Immunity / The XP Cost of Innate Enchantments"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

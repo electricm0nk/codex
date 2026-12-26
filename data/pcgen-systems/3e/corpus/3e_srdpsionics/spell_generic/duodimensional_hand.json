@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Duodimensional Hand",
+    "name": "Duodimensional Hand",
+    "description": "Your unarmed attack do slashing or piercing dameage",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(10*CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Your unarmed attack do slashing or piercing dameage|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 424,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester's hand becomes two-dimensional, making it razor-sharp. Instead of bludgeoning damage, the manifester's unarmed attacks do slashing or piercing damage (manifester's choice), but the damage potential does not increase. Additionally, the hand is now psionically keen, increasing its critical threat range to 17-20. If a combination of powers would allow the character to manifest duodimensional hand on a weapon, the threat range can increased to no more than 17-20, but the damage multiplier is that of the weapon. Note: The third spatial component of the hand still exists but is temporarily shunted into the Ethereal Plane, so against ethereal or incorporeal targets this power is ineffective.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(10*CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Your unarmed attack do slashing or piercing dameage|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester's hand becomes two-dimensional, making it razor-sharp. Instead of bludgeoning damage, the manifester's unarmed attacks do slashing or piercing damage (manifester's choice), but the damage potential does not increase. Additionally, the hand is now psionically keen, increasing its critical threat range to 17-20. If a combination of powers would allow the character to manifest duodimensional hand on a weapon, the threat range can increased to no more than 17-20, but the damage multiplier is that of the weapon. Note: The third spatial component of the hand still exists but is temporarily shunted into the Ethereal Plane, so against ethereal or incorporeal targets this power is ineffective.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 109,
+    "record_key": "Duodimensional Hand"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

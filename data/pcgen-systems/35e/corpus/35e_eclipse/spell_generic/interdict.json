@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Interdict",
+    "name": "Interdict",
+    "description": "Interdict - Blocks targets access to a particular source of power.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=11"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration|Conjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action or Ritual"
+      },
+      {
+        "key": "RANGE",
+        "value": "LOS (Touch for ritual version)"
+      },
+      {
+        "key": "DURATION",
+        "value": "Special"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.127"
+      },
+      {
+        "key": "DESC",
+        "value": "Interdict - Blocks targets access to a particular source of power."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_spells.lst",
+    "sha256": "79f3bd0704c08549253d31d85b813bc0a2bc556eaf5e5c4356b08867d33b22e5",
+    "line": 82,
+    "record_key": "Interdict"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

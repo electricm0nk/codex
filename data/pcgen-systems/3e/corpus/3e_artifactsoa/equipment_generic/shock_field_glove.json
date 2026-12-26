@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:26Z",
+  "data": {
+    "key": "Shock-Field Glove",
+    "name": "Shock-Field Glove",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Shock-Field Glove"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Martial.Ranged.Energy.Electrical.Container.Metal"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "4|Total=50|Backpack=50|Beltpack=25"
+      },
+      {
+        "key": "COST",
+        "value": "8050"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "20"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "pp.70,71"
+      },
+      {
+        "key": "SPROP",
+        "value": "Power=Backpack|Beltpack, Rate=Normal, Reload=Standard Action"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/artifacts/artifactsoaequipweapranged.lst",
+    "sha256": "9ec5824aaacaa89348eebee4c02620ffce685069f09c8f56f3e41140ddabf4f8",
+    "line": 7,
+    "record_key": "Shock-Field Glove"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Finesse ~ Wisdom replaces Dexterity for Reflex",
+    "name": "Finesse / Wisdom replaces Dexterity for Reflex",
+    "description": "(6 CP). A character with Finesse may replace one attribute modifier with another in some fairly common situation, such as for a particular saving throw.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Finesse ~ Wisdom replaces Dexterity for Reflex"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Finesse (Wisdom replaces Dexterity for Reflex)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). A character with Finesse may replace one attribute modifier with another in some fairly common situation, such as for a particular saving throw."
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|-DEX"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|WIS"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_misc.lst",
+    "sha256": "150c30fea0b5abc3eb8e5d9d6e0fb71f4ebe4c7019691b81b8e265d015b554d8",
+    "line": 197,
+    "record_key": "Finesse ~ Wisdom replaces Dexterity for Reflex"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

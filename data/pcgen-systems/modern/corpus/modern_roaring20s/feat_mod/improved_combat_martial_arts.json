@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Improved Combat Martial Arts",
+    "name": "Improved Combat Martial Arts",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Improved Combat Martial Arts",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "MysteryMan"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/timeline/roaring20s_feats_mod.lst",
+    "sha256": "e5af341103ed9d4db9132969882c63d03714b9fc40ad4ed1636484f5d46f7c5d",
+    "line": 28,
+    "record_key": "CATEGORY=FEAT|Improved Combat Martial Arts.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

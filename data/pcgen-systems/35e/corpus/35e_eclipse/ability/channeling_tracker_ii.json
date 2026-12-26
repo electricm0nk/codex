@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Channeling Tracker II",
+    "name": "Channeling Tracker II",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingMagnitudeFactor|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingMagnitudeFactorNegative|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingMagnitudeFactor|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingMagnitudeFactor|(CHA-1)*(count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"KEY=The Boundless Realms ~ Lord of Light\")-1)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingMagnitudeFactorNegative|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingMagnitudeFactorNegative|(CHA-1)*(count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"KEY=The Boundless Realms ~ Lord of Darkness\")-1)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+    "sha256": "87ad8a75111719eb809cdf291cea91f050fc6909ffd47f59d77216aecf89c266",
+    "line": 40,
+    "record_key": "Channeling Tracker II"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

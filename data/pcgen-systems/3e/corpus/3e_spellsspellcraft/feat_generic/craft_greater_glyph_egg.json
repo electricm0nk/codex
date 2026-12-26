@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:55Z",
+  "data": {
+    "key": "Craft Greater Glyph Egg",
+    "name": "Craft Greater Glyph Egg",
+    "description": "You can craft a glyph egg of any spell that you know and that targets an area.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Craft Glyph Egg"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Spellcaster=9"
+      },
+      {
+        "key": "DESC",
+        "value": "You can craft a glyph egg of any spell that you know and that targets an area."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.150"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_feats.lst",
+    "sha256": "b9401c41785fccc319700115fc9c95b3b1703169f5437b9cb8f7fda7002b7764",
+    "line": 10,
+    "record_key": "Craft Greater Glyph Egg"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

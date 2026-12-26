@@ -1,0 +1,198 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Evil Eye",
+    "name": "Evil Eye",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")*3)/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|((classlevel(\"APPLIEDAS=NONEPIC\")+2)/2)+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|EvlEy"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 26,
+        "head": "CLASS:Evil Eye",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Death Curse Contingency,Iron Will"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LE,NE,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Bluff=4,Intimidate=4,Spot=4"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=3,Divine=3"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "CLASS:Evil Eye",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|TYPE=Craft|Intimidate|TYPE=Knowledge|TYPE=Profession|Sense Motive|Spellcraft|Psicraft|Spot"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ExpandedAwarenessProgression,EvilEyeProgression,WarlockSuperstitionProgression|CL"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Evil Eye ~ Curses|Expanded Awareness|Warlock Superstition"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Expanded Awareness ~ Darkvision|Expanded Awareness ~ Enhanced Darkvision"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Evil Eye Subtype"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_classes.lst",
+    "sha256": "97d214bd23bd0ea3751511223c783134fbd2e7e56bd0688b9a4aad92d6c891d0",
+    "line": 24,
+    "record_key": "Evil Eye"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

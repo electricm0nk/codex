@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Permanency Spell / Enlarge Person",
+    "name": "Permanency Spell / Enlarge Person",
+    "description": "(500XP), Caster Level %1. This spell causes instant growth of a humanoid creature, doubling its height and multiplying its weight by 8. This increase changes the creature's size category to the next larger one. The target gains a +2 size bonus to Strength, a -2 size penalty to Dexterity [to a minimum of 1], and a -1 penalty on attack rolls and AC due to its increased size. A humanoid creature whose size increases to Large has a space of 10 feet and a natural reach of 10 feet. This spell does not change the target's speed. If insufficient room is available for the desired growth, the creature attains the maximum possible size and may make a Strength check [using its increased Strength] to burst any enclosures in the process. If it fails, it is constrained without harm by the materials enclosing it- the spell cannot be used to crush a creature by increasing its size. All equipment worn or carried by a creature is similarly enlarged by the spell. Melee and projectile weapons affected by this spell deal more damage. Other magical properties are not affected by this spell. Any enlarged item that leaves an enlarged creature's possession [including a projectile or thrown weapon] instantly returns to its normal size. This means that thrown weapons deal their normal damage, and projectiles deal damage based on the size of the weapon that fired them. Magical properties of enlarged items are not increased by this spell. Multiple magical effects that increase size do not stack,. Enlarge person counters and dispels reduce person.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.PermanencySpell"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PermanecyEnlargePersonLVL|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Permanency Spell|TIMES=ATWILL|CASTERLEVEL=PermanecyEnlargePersonLVL|Enlarge Person"
+      },
+      {
+        "key": "DESC",
+        "value": "(500XP), Caster Level %1.|%LIST"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell causes instant growth of a humanoid creature, doubling its height and multiplying its weight by 8. This increase changes the creature's size category to the next larger one. The target gains a +2 size bonus to Strength, a -2 size penalty to Dexterity [to a minimum of 1], and a -1 penalty on attack rolls and AC due to its increased size. A humanoid creature whose size increases to Large has a space of 10 feet and a natural reach of 10 feet. This spell does not change the target's speed. If insufficient room is available for the desired growth, the creature attains the maximum possible size and may make a Strength check [using its increased Strength] to burst any enclosures in the process. If it fails, it is constrained without harm by the materials enclosing it- the spell cannot be used to crush a creature by increasing its size. All equipment worn or carried by a creature is similarly enlarged by the spell. Melee and projectile weapons affected by this spell deal more damage. Other magical properties are not affected by this spell. Any enlarged item that leaves an enlarged creature's possession [including a projectile or thrown weapon] instantly returns to its normal size. This means that thrown weapons deal their normal damage, and projectiles deal damage based on the size of the weapon that fired them. Magical properties of enlarged items are not increased by this spell. Multiple magical effects that increase size do not stack,. Enlarge person counters and dispels reduce person."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|STRING|09|10|11|12|13|14|15|16|17|18|19|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|DAMAGESIZE|1|PRERACE:1,RACETYPE=Humanoid"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT,AC|-1|TYPE=Size|PRERACE:1,RACETYPE=Humanoid"
+      },
+      {
+        "key": "BONUS",
+        "value": "SIZEMOD|NUMBER|1|TYPE=Temporary|PRERACE:1,RACETYPE=Humanoid"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2|TYPE=Size|PRERACE:1,RACETYPE=Humanoid"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-1*(min(2,DEXSCORE-1))|TYPE=Size|PRERACE:1,RACETYPE=Humanoid"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PermanecyEnlargePersonLVL|%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "WIELDCATEGORY|ALL|1|PRERACE:1,RACETYPE=Humanoid"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+    "sha256": "2eb2274b5118721c17faa8d0d8a15eeb6bd20935369aa54bd57bbb149ad74c1f",
+    "line": 72,
+    "record_key": "Permanency Spell / Enlarge Person"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

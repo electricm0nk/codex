@@ -1,0 +1,178 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:45Z",
+  "data": {
+    "key": "Bloodcarver",
+    "name": "Bloodcarver",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChaosCasting|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|bcc"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Chaos"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 24,
+        "head": "CLASS:Bloodcarver",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "CG,CN,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Concentration=12"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "ChaosCasting,2"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "CLASS:Bloodcarver",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Concentration|Heal|Intimidate|Spellcraft|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "CLASS:Bloodcarver",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Bloodcarver|CL"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bloodletting ~ Bloodcarver"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ignore Pain ~ Bloodcarver"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Combat Casting"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "1/-"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Damage Reduction 1 ~ Bloodcarver"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Armour of Scars ~ Bloodcarver"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bloodcarving ~ Bloodcarver"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/chaos_magic/chaosmagic_classes.lst",
+    "sha256": "721e5f51a2fe208a7d8be6f67e167220309dc266adb12af85f623ed1a8ad207f",
+    "line": 22,
+    "record_key": "Bloodcarver"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

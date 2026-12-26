@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:02Z",
+  "data": {
+    "key": "Thug",
+    "name": "Thug",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.NPC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31-33"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|THG"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 79,
+        "head": "CLASS:Thug",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|TYPE=Craft|Disguise|Escape Artist|Forgery|Gather Information|Hide|Innuendo|Intimidate|Intuit Direction|Jump|Listen|Move Silently|Open Lock|TYPE=Profession|Search|Sense Motive|Spot|Swim|Tumble|Use Rope|Urban Lore"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies|Rogue Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Backstab +%d%|BackstabDice|BackstabDieSize"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BackstabDice|CL/5+1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BackstabDieSize|4"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BackstabDieSize|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BackstabDice|0"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Thug Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_classes.lst",
+    "sha256": "8d54d5f02d71eba875016cb51aba275d2d163409381661b31ab578ae90fd9113",
+    "line": 77,
+    "record_key": "Thug"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,162 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Dark Mystic",
+    "name": "Dark Mystic",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.94"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|DkM"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 156,
+        "head": "CLASS:Dark Mystic",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=Special Ability,TYPE.MavitusFlemenSense,TYPE.MavitusFlemenControl"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LE,NE,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Intimidate=4,Knowledge (undead)=4"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "CLASS:Dark Mystic",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Disguise|Forgery|Hide|Intimidate|Knowledge (Undead)|Move Silently|Spellcraft|Tactics"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Martial"
+          }
+        ]
+      },
+      {
+        "line": 163,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bonded Weapon ~ Dark Mystic|Dark Merging ~ Dark Mystic|Zenith Fighting Style"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Create Undead ~ Dark Mystic|Guide Other ~ Dark Mystic"
+          }
+        ]
+      },
+      {
+        "line": 165,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Death Touch ~ Dark Mystic"
+          }
+        ]
+      },
+      {
+        "line": 166,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Aura of Darkness ~ Dark Mystic"
+          }
+        ]
+      },
+      {
+        "line": 168,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ZenithFightingStyleCount|(CL+1)/2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_classes_prestige.lst",
+    "sha256": "f801d7a59fddf30598a19b4aa7d19fc478b2380b9a59c34366547d30b9fa5d8b",
+    "line": 154,
+    "record_key": "Dark Mystic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

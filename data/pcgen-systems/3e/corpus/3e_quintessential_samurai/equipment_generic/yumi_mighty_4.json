@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:39Z",
+  "data": {
+    "key": "Yumi (Mighty +4)",
+    "name": "Yumi (Mighty +4)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Yumi"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Bow.Piercing"
+      },
+      {
+        "key": "COST",
+        "value": "450"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "70"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|min(STR,4)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_equip.lst",
+    "sha256": "7f96bb405f05664aed8e3897d37d7619b930aca55dd03bbd33702e47f7512073",
+    "line": 26,
+    "record_key": "Yumi (Mighty +4)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

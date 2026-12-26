@@ -1,0 +1,376 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Psychogene",
+    "name": "Psychogene",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced.Slasher"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|CL/2+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|6"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Psionic"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 109,
+        "head": "CLASS:Psychogene",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Wild Talent,Wild Talent (Burst),Wild Talent (Daze),Wild Talent (Detect Psionics),Wild Talent (Far Hand),Wild Talent (Far Punch),Wild Talent (Finger of Fire),Wild Talent (Missive),Wild Talent (Verve)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Bluff=6,Diplomacy=6,Gather Information=6"
+          },
+          {
+            "key": "PREVARLTEQ",
+            "value": "CurrentSanity,-10"
+          }
+        ]
+      },
+      {
+        "line": 111,
+        "head": "CLASS:Psychogene",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Autohypnosis|Bluff|Concentration|Diplomacy|Gather Information|Knowledge (Behavioral Sciences)|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Theology and Philosophy)|Profession|Psicraft|READ/WRITE LANGUAGE|Sense Motive|SPEAK LANGUAGE"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "CLASS:Psychogene",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "SPELL"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Psychogene|CL"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PsychogeneML|var(\"CL=Psychogene\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PsychogeneML|var(\"BL=Psychogene\")"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PsychogeneML|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|NORMAL|PsionicClass"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|2"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|1|PREVARGTEQ:PsychogeneML,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|1|PREVARGTEQ:PsychogeneML,3"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|1|PREVARGTEQ:PsychogeneML,4"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|3|PREVARGTEQ:PsychogeneML,5"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|3|PREVARGTEQ:PsychogeneML,6"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:PsychogeneML,7"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:PsychogeneML,8"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:PsychogeneML,9"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:PsychogeneML,10"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Psychogene=0|Daze,Far Hand,Far Punch,Missive"
+          }
+        ]
+      },
+      {
+        "line": 124,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Psychogene=1|Combat Precognition,Control Object,Create Sound,Lesser Concussion,Lesser Mindlink,White Noise"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Psychogene=2|Combat Prescience,Concussion,Control Object (Mass),Sensitivity to Psychic Impressions"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Psychogene=3|False Sensory Input,Mindlink"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Psychogene=4|Forced Mindlink,Inertial Barrier,Psychofeedback,Short Sharp Shock,Telekinesis"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2"
+          },
+          {
+            "key": "SAB",
+            "value": "Psionic Skills"
+          }
+        ]
+      },
+      {
+        "line": 130,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,1"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,2"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 135,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 136,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 137,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 138,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,2,1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_classes_advanced.lst",
+    "sha256": "65389425e0ae1da3d5bf188961fbe04118c6177b8f2e0d04cddb4e507e66b462",
+    "line": 107,
+    "record_key": "Psychogene"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

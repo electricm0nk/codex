@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Caesars Shield",
+    "name": "Caesars Shield",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Caesar's Shield"
+      },
+      {
+        "key": "TYPE",
+        "value": "FX.Magic.Artifact.Shield.Heavy"
+      },
+      {
+        "key": "COST",
+        "value": "70"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-2"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Shield (Large)"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS3S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Archaic Weapons Proficiency|Personal Firearms Proficiency|Simple Weapons Proficiency"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|All Exotic Firearms Proficiency|All Exotic Melee Weapons Proficiency"
+      },
+      {
+        "key": "DR",
+        "value": "10/+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Equipment.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Medium)|TYPE=Equipment.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|ACCHECK|2|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Medium)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_fx.lst",
+    "sha256": "ee06518ae09f169cad042f602f835c791d24bb5a8df5f288b10d287bc9774797",
+    "line": 114,
+    "record_key": "Caesars Shield"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

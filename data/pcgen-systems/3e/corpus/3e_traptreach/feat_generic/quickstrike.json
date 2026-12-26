@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:02Z",
+  "data": {
+    "key": "Quickstrike",
+    "name": "Quickstrike",
+    "description": "If you damage a creature with a sneak attack you get an immediate extra melee attack against the same creature. The extra attack uses the same bonus and weapon, but does not get the bonus sneak attack damage. You can do this once per round.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "2"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SneakAttackDice,1"
+      },
+      {
+        "key": "DESC",
+        "value": "If you damage a creature with a sneak attack you get an immediate extra melee attack against the same creature. The extra attack uses the same bonus and weapon, but does not get the bonus sneak attack damage. You can do this once per round."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_feats.lst",
+    "sha256": "b88ef6292165d6536e4a09cdacfd925c4bcc2aa49eae9e5357d5ad79b06dfda3",
+    "line": 21,
+    "record_key": "Quickstrike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Improved Shield Bash",
+    "name": "Improved Shield Bash",
+    "description": "When you perform a shield bash, you may still apply the shield's shield bonus to your AC.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter.AttackOption"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREPROFWITHSHIELD:1,TYPE.Light],[PREABILITY:1,CATEGORY=FEAT,Shield Proficiency]"
+      },
+      {
+        "key": "DESC",
+        "value": "When you perform a shield bash, you may still apply the shield's shield bonus to your AC."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Feats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+    "sha256": "d2d6dfeabd90c4c957dbb3b8dd26407afd7f6dfa572014d008bf1029b390fdcd",
+    "line": 67,
+    "record_key": "Improved Shield Bash"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

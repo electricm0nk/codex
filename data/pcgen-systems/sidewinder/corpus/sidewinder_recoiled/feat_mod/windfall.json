@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "data": {
+    "key": "Windfall",
+    "name": "Windfall",
+    "description": "Provides a Wealth bonus increase and a bonus on Profession checks.",
+    "mod_of": {
+      "kind": "feat",
+      "key": "Windfall",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Charismatic.Grifter.Maverick.Showman.Politician"
+      },
+      {
+        "key": "DESC",
+        "value": "Provides a Wealth bonus increase and a bonus on Profession checks."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.123"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_feats.lst",
+    "sha256": "4061faefcf1b83e6c7b0e4c1321d8b6d74153251ad1c674ddccfb681ae6f910c",
+    "line": 134,
+    "record_key": "CATEGORY=FEAT|Windfall.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

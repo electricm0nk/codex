@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Covenant Item (Hedgreg's Promise)",
+    "name": "Covenant Item (Hedgreg's Promise)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Hedgreg's Promise"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ring.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "F"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=1|CASTERLEVEL=3|Charm Person,11"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2|TYPE=Enhancement|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4|TYPE=Enhancement|PREPCLEVEL:MIN=12"
+      },
+      {
+        "key": "SPROP",
+        "value": "+2 bonus to all Charisma checks when dealing with people of the opposite gender"
+      },
+      {
+        "key": "SPROP",
+        "value": "Anyone of the opposite gender must make a will save (DC 14) to attack the wielder|PREPCLEVEL:MIN=9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "0e96480720e1e61d2c6a6838c24c5c464cba83ff9fe76628b78ba423ce305e58",
+    "line": 57,
+    "record_key": "Covenant Item (Hedgreg's Promise)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

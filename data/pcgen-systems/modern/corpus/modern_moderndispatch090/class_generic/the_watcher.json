@@ -1,0 +1,126 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:37Z",
+  "data": {
+    "key": "The Watcher",
+    "name": "The Watcher",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Advanced.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|CL/3+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*5"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 9,
+        "head": "CLASS:The Watcher",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Occupation (Celestial)"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "CLASS:The Watcher",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|Craft (Chemical)|Craft (Pharmaceutical)|Craft (Visual Art)|Knowledge (Art)|Knowledge (Behavioral Sciences)|Knowledge (Earth and Life Sciences)|Knowledge (Theology and Philosophy)|Perform (Act)|Perform (Dance)|Perform (Sing)|Perform (Stand-Up)|Profession|READ/WRITE LANGUAGE|Sense Motive|Sleight of Hand|SPEAK LANGUAGE|Spot|Treat Injury"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|(CL/2)+1|TYPE=NaturalArmor.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WatcherLevel|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "WatcherLevel|0"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Watcher"
+          },
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=WatcherResistance"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/090_the_watchers/moderndispatch090_class.lst",
+    "sha256": "055a38dc6c2537c9c8b0b3413476620332df31ccfd8dbd7bf0de6266e39e36f8",
+    "line": 7,
+    "record_key": "The Watcher"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Spell-like Abilities ~ Korred",
+    "name": "Spell-like Abilities",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell-like Abilities ~ Korred"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Race|TIMES=3|CASTERLEVEL=12|Stone Tell"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Race|TIMES=2|CASTERLEVEL=12|Phase Door"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Race|TIMES=1|CASTERLEVEL=12|Transmute Mud to Rock"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Race|TIMES=1|CASTERLEVEL=12|Transmute Rock to Mud"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_abilities_racial.lst",
+    "sha256": "2b6c0776bfc5f0a80e1998d649c6376d96085106e8e3d12b8a447abac034b876",
+    "line": 126,
+    "record_key": "Spell-like Abilities ~ Korred"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

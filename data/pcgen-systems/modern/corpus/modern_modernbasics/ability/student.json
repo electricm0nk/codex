@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:23Z",
+  "data": {
+    "key": "Student",
+    "name": "Student",
+    "description": "A student can be in high school, college, or graduate school. He or she could be in a seminary, a military school, or a private institution. A college-age student should also pick a major field of study.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A student can be in high school, college, or graduate school. He or she could be in a seminary, a military school, or a private institution. A college-age student should also pick a major field of study."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Student Occupation Skills|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Occupations"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_occupations.lst",
+    "sha256": "cdb59e072e6b59ebc80a967f97b0e1ea22dd5e3762fd554ae76e0036d6033d5e",
+    "line": 36,
+    "record_key": "Student"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

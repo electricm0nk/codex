@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Synergy ~ Group Focus",
+    "name": "Synergy / Group Focus",
+    "description": "With group focus, a character may use his or her artist skill roll in place of a Concentration check for any other character, or increase the value of Aid Another actions by +2.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Synergy ~ Group Focus"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_3b"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Synergy Skill 06 ~ Group Focus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Synergy"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SynergySkillLvl,0"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,6"
+      },
+      {
+        "key": "DESC",
+        "value": "With group focus, a character may use his or her artist skill roll in place of a Concentration check for any other character, or increase the value of Aid Another actions by +2."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SynergySkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 361,
+    "record_key": "Synergy ~ Group Focus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

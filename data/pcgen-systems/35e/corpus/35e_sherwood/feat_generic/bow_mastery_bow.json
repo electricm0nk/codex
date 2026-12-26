@@ -1,0 +1,106 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "member_types": [
+      "Knave",
+      "ManAtArms"
+    ],
+    "key": "Bow Mastery (Bow)",
+    "name": "Bow Mastery (Bow)",
+    "description": "Your training with your favored weapon now extends to all bows or crossbows.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Weapon Focus (Longbow),Weapon Focus (Shortbow),Weapon Focus (Crossbow%)"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Weapon Specialization (Longbow),Weapon Specialization (Shortbow),Weapon Specialization (Crossbow%)"
+      },
+      {
+        "key": "DESC",
+        "value": "Your training with your favored weapon now extends to all bows or crossbows."
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Bow|TOHIT|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/battlefield_press/sherwood/sherwood_feats_mods.lst",
+        "line": 14,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Knave.ManAtArms"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Weapon Focus (Longbow),Weapon Focus (Shortbow),Weapon Focus (Crossbow%)"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Weapon Specialization (Longbow),Weapon Specialization (Shortbow),Weapon Specialization (Crossbow%)"
+      },
+      {
+        "key": "DESC",
+        "value": "Your training with your favored weapon now extends to all bows or crossbows."
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Bow|TOHIT|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "TYPE",
+        "value": "Knave.ManAtArms"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_feats.lst",
+    "sha256": "2759d0eba0f0dee2b0af890c5b771d2ba66becc1b112f1e6ae3c139fcee23880",
+    "line": 10,
+    "record_key": "Bow Mastery (Bow)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

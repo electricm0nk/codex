@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "C4/Semtex",
+    "name": "C4/Semtex",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Explosive.Concussion"
+      },
+      {
+        "key": "COST",
+        "value": "12"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "-"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "0"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "4d6"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdequipmentweaponsandarmor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Burst Radius 10', Mil(+3), 4d6 Concussion Damage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap.lst",
+    "sha256": "c3f98e5dfc1105f30cf9875ca95e83e0f3c77478c3ab7bb84ddb5de125d959a4",
+    "line": 7,
+    "record_key": "C4/Semtex"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

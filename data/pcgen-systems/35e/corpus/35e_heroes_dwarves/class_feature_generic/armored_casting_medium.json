@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:18Z",
+  "data": {
+    "key": "Armored Casting ~ Medium",
+    "name": "Armored Casting (Medium)",
+    "description": "Removes %1%%",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Armored Casting ~ Medium"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Aceldamist"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArmorCastingMedium|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Removes %1%%|ArmorCastingMedium"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Armored Casting ~ Holder"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArmorCastingMedium|5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_abilities_classes.lst",
+    "sha256": "7203703846fa6f49db96600c948c17c6c663fdc86eae5a1eff0484b07432d3fb",
+    "line": 79,
+    "record_key": "Armored Casting ~ Medium"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

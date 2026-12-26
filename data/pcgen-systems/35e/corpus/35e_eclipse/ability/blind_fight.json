@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Blind Fight",
+    "name": "Blind Fight",
+    "description": "In melee, every time a character with Blind-Fight misses because of concealment, he or she may reroll his or her miss chance percentile roll once to see if he or she actually hits. He or she does not lose his or her Dex bonus to Armor Class, and the enemy doesn't get the usual +2 bonus, for being invisible. An invisible enemy's bonuses do still apply for ranged attacks. In poor light, the user's speed slows to normal.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "In melee, every time a character with Blind-Fight misses because of concealment, he or she may reroll his or her miss chance percentile roll once to see if he or she actually hits. He or she does not lose his or her Dex bonus to Armor Class, and the enemy doesn't get the usual +2 bonus, for being invisible. An invisible enemy's bonuses do still apply for ranged attacks. In poor light, the user's speed slows to normal."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 30,
+    "record_key": "Blind Fight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:00Z",
+  "data": {
+    "key": "Miner's Hunch",
+    "name": "Miner's Hunch",
+    "description": "Detects the presence of a specific rock, metal or mineral.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Druid,Sorcerer,Wizard=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Circle with a (((CASTERLEVEL/2)*5)+25) radius centered around you"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      },
+      {
+        "key": "DESC",
+        "value": "Detects the presence of a specific rock, metal or mineral."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_spells.lst",
+    "sha256": "a1e735239e527106beb018edc740839b8011b9fa10d96ba9795ec2f5a5f13526",
+    "line": 17,
+    "record_key": "Miner's Hunch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

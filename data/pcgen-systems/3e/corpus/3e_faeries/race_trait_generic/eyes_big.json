@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Eyes (Big)",
+    "name": "Eyes (Big)",
+    "description": "Racial Trait (Big Eyes)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FaerieRacialTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Racial Trait (Big Eyes)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RacialTraitsECL|0.25"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-light (90')"
+      },
+      {
+        "key": "COST",
+        "value": "0.25"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_abilities_racial.lst",
+    "sha256": "2b6c0776bfc5f0a80e1998d649c6376d96085106e8e3d12b8a447abac034b876",
+    "line": 34,
+    "record_key": "Eyes (Big)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

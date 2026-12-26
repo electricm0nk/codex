@@ -1,0 +1,194 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Dancer of the Elements",
+    "name": "Dancer of the Elements",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.167"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|DoE"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 34,
+        "head": "CLASS:Dancer of the Elements",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=Special Ability,Evasion"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "6,CATEGORY=FEAT,Dodge,Expertise,Mobility,Spring Attack,Whirlwind Attack,Weapon Focus (Sword %)"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,[redacted PI]"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Perform=4,Jump=4,Tumble=4"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "CLASS:Dancer of the Elements",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Hide|Jump|Move Silently|Perform|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Martial"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "The First Steps"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|max(INT,0)|PREVAREQ:ENCUMBERANCE,0,COUNT[EQTYPE.ARMOR.IS.LIGHT],0"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=DancerElements"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dance of Air"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dance of Fire"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|DAMAGE.Melee|max(CHA,0)|PREVAREQ:ENCUMBERANCE,0,COUNT[EQTYPE.ARMOR.IS.LIGHT],0"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dance of Water"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|INITIATIVE|max(WIS,0)|PREVAREQ:ENCUMBERANCE,0,COUNT[EQTYPE.ARMOR.IS.LIGHT],0"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=DancerElements"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dance of Earth"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|TOHIT|max(CON,0)|PREVAREQ:ENCUMBERANCE,0,COUNT[EQTYPE.ARMOR.IS.LIGHT],0"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_classes.lst",
+    "sha256": "654ce091abdad2308d11eb0f883658f13a09cb0efea6459779e4ceb6c725b9b0",
+    "line": 32,
+    "record_key": "Dancer of the Elements"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

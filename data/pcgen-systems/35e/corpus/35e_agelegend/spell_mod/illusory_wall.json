@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Illusory Wall",
+    "name": "Illusory Wall",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Illusory Wall",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Circle Walker=4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_spells.lst",
+    "sha256": "8b6dddc28530db9f74716e695846aae28f1403427914de870722d927cca81301",
+    "line": 44,
+    "record_key": "Illusory Wall.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

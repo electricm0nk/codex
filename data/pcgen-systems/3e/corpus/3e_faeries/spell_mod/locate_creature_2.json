@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Locate Creature",
+    "name": "Locate Creature",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Locate Creature",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mortal Slayer=4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_spells.lst",
+    "sha256": "162ff63a2f1e0ae95a0c953b1ace7a466f75de78172997f5e5ef3730187981f9",
+    "line": 189,
+    "record_key": "Locate Creature.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

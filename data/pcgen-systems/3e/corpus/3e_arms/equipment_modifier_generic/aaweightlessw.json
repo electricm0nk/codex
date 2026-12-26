@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "AAWEIGHTLESSW",
+    "name": "Weightless",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AAWEIGHTLESSW"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Melee,Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE.Melee,TOHIT.Melee|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "The weapon feels weightless, allowing the wielder to swing it with more power and finess than normal."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equipmod.lst",
+    "sha256": "91ae3ba47af265c9a8131d9324c6f4ec63a1f7ed48ee2b97ae9a337d66aa924b",
+    "line": 260,
+    "record_key": "AAWEIGHTLESSW"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

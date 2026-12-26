@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Assassin",
+    "name": "Assassin",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Assassin",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 18,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DeathAttack|(-1*(floor((CL-10)/2)))"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "14:REPEATLEVEL:4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Epic Assassin Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_prestige_epic.lst",
+    "sha256": "1ba3142d951814f5513c58423669ddf253e6da0b454762dd8d652cb4522c6ce5",
+    "line": 17,
+    "record_key": "CLASS:Assassin.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

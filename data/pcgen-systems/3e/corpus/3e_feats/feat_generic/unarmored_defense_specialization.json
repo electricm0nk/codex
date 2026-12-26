@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Unarmored Defense Specialization",
+    "name": "Unarmored Defense Specialization",
+    "description": "You function with near perfection when unarmored.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Unarmored Defense Focus,Unarmored Defense Proficiency"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnarmoredDefenseSpecialization|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You function with near perfection when unarmored."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|UnarmoredDefenseSpecialization|TYPE=Armor|!PREEQUIP:1,TYPE.Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnarmoredDefenseSpecialization|TL*3/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_general.lst",
+    "sha256": "a4b83e5a1709de2f6c8815ee96c45fbf278f6042e262e57d60afd90179b2a27e",
+    "line": 667,
+    "record_key": "Unarmored Defense Specialization"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

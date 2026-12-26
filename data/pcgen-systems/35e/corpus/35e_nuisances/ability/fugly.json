@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:26:29Z",
+  "data": {
+    "key": "Fugly",
+    "name": "Fugly",
+    "description": "A character with this Defect is really f***ing ugly.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Defect.SpecialQaulity.Weakness.General"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "SAB",
+        "value": "Fugly"
+      },
+      {
+        "key": "DESC",
+        "value": "A character with this Defect is really f***ing ugly."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Defect Bonus Feats"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Charisma|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DefectCount|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.65"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_feats_defects.lst",
+    "sha256": "9f59fee8efaa4aefb58e822f820366d6f9e9eecf100cdf7b3a4d89387e5c52a8",
+    "line": 30,
+    "record_key": "Fugly"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

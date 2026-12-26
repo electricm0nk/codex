@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Logical",
+    "name": "Logical",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.SmartTalent.Deduction"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREMULT:2,[PRESKILL:1,Knowledge (Hidden Lore)=4],[!PREABILITY:1,CATEGORY=FEAT,Category[Hidden lore]]],[PREMULT:2,[PRESKILL:1,Knowledge (Art)=4],[!PREABILITY:1,CATEGORY=FEAT,Category[Art]]],[PREMULT:2,[PRESKILL:1,Knowledge (Behavioral Sciences)=4],[!PREABILITY:1,CATEGORY=FEAT,Category[Behavioral sciences]]],[PREMULT:2,[PRESKILL:1,Knowledge (Business)=4],[!PREABILITY:1,CATEGORY=FEAT,Category[Business]]],[PREMULT:2,[PRESKILL:1,Knowledge (Civics)=4],[!PREABILITY:1,CATEGORY=FEAT,Category[Civics]]],[PREMULT:2,[PRESKILL:1,Knowledge (Current Events)=4],[!PREABILITY:1,CATEGORY=FEAT,Category[Current events]]],[PREMULT:2,[PRESKILL:1,Knowledge (Earth and Life Sciences)=4],[!PREABILITY:1,CATEGORY=FEAT,Category[Earth and life sciences]]],[PREMULT:2,[PRESKILL:1,Knowledge (History)=4],[!PREABILITY:1,CATEGORY=FEAT,Category[History]]],[PREMULT:2,[PRESKILL:1,Knowledge (Physical Sciences)=4],[!PREABILITY:1,CATEGORY=FEAT,Category[Physical sciences]]],[PREMULT:2,[PRESKILL:1,Knowledge (Popular Culture)=4],[!PREABILITY:1,CATEGORY=FEAT,Category[Popular culture]]],[PREMULT:2,[PRESKILL:1,Knowledge (Streetwise)=4],[!PREABILITY:1,CATEGORY=FEAT,Category[Streetwise]]],[PREMULT:2,[PRESKILL:1,Knowledge (Military Science)=4],[!PREABILITY:1,CATEGORY=FEAT,Category[Military Science]]],[PREMULT:2,[PRESKILL:1,Knowledge (Technology)=4],[!PREABILITY:1,CATEGORY=FEAT,Category[Technology]]],[PREMULT:2,[PRESKILL:1,Knowledge (Theology and Philosophy)=4],[!PREABILITY:1,CATEGORY=FEAT,Category[Theology and philosophy]]],[PREMULT:2,[PRESKILL:1,Knowledge (Weird Science)=4],[!PREABILITY:1,CATEGORY=FEAT,Category[Weird Science]]]"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "ABILITYSELECTION|FEAT|TYPE=LogicalChoice|TITLE=Add a Feat"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|%LIST"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_abilities.lst",
+    "sha256": "6748a8edbc6b720ff7070c97343b6b6fc81e39a07fa9c4fc390bd1dc888c9f1f",
+    "line": 98,
+    "record_key": "Logical"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

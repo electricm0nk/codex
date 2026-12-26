@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Starting Wealth",
+    "name": "Starting Wealth",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Wealth"
+      },
+      {
+        "key": "TYPE",
+        "value": "StartingWealth"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WealthBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Wealth Roll|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Wealth|WealthBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.193"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_occupations.lst",
+    "sha256": "02fe57c6d44b0274183981beecfe76488cc0cb5bb5a331683e740f1609ceba70",
+    "line": 8,
+    "record_key": "Starting Wealth"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

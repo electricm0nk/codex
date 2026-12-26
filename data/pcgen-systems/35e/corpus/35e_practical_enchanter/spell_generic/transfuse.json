@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Transfuse",
+    "name": "Transfuse",
+    "description": "Transfuse allows a willing living donor to transfer some of his, her, or it's hit points to a living recipient - up to a limit of ten hit points or one-half of the donors current hit points, whichever is less. While this will not stop bleeding, it can restore lost hit points or even raise the targets hit points up to six points above his or her normal maximum - although any points above the recipients normal limits will fade away in twenty-four hours. Transfuse isn't really healing, and doesn't add to a groups net hit points - but it can be quite useful in keeping someone alive or in waking up the injured healer so he or she can do something that actually restores lost hit points.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One donor creature and one recipient creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Transfuse allows a willing living donor to transfer some of his, her, or it's hit points to a living recipient - up to a limit of ten hit points or one-half of the donors current hit points, whichever is less. While this will not stop bleeding, it can restore lost hit points or even raise the targets hit points up to six points above his or her normal maximum - although any points above the recipients normal limits will fade away in twenty-four hours."
+      },
+      {
+        "key": "DESC",
+        "value": "Transfuse isn't really healing, and doesn't add to a groups net hit points - but it can be quite useful in keeping someone alive or in waking up the injured healer so he or she can do something that actually restores lost hit points."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 635,
+    "record_key": "Transfuse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

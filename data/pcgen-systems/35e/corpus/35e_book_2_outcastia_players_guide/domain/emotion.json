@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Emotion",
+    "name": "Emotion",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Bluff|Intimidate|Sense Motive"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.178"
+      },
+      {
+        "key": "DESC",
+        "value": "A cleric who chooses the Emotion domain adds Bluff (Cha), Intimidate (Cha), and Sense Motive (Wis) to his class skills. You gain +2 to Bluff, Intimidate, and Sense Motive skill checks."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Emotion=1|Cause Fear|Emotion=2|Calm Emotions|Emotion=3|Heroism|Emotion=4|Rage|Emotion=5|Crushing Despair|Emotion=6|Geas/Quest|Emotion=7|Insanity|Emotion=8|Irresistible Dance|Emotion=9|Charm Monster (Mass)"
+      }
+    ],
+    "description": "A cleric who chooses the Emotion domain adds Bluff (Cha), Intimidate (Cha), and Sense Motive (Wis) to his class skills. You gain +2 to Bluff, Intimidate, and Sense Motive skill checks."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_domains.lst",
+    "sha256": "b19bb5c2a1c6c7276cd2f334d86b4f4fe9768bd72c3da56fa993ecb18e034afa",
+    "line": 7,
+    "record_key": "Emotion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

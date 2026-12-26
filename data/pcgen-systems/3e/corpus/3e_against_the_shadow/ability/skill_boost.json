@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "ATS Skill Boost",
+    "name": "Skill Boost",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "ATS Skill Boost"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ATS_SkillBoost"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|RANKS=1|USEUNTRAINED"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|%LIST|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_abilities.lst",
+    "sha256": "a6a493173173d278271834a11fdc90cf05298f585a73adbdcd7f4a4c7e3b36e1",
+    "line": 28,
+    "record_key": "ATS Skill Boost"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

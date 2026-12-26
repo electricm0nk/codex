@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:39Z",
+  "data": {
+    "key": "Deadly Draw",
+    "name": "Deadly Draw",
+    "description": "You have mastered the art of iaido and are able to execute a powerful slicing attack as you remove your katana from its scabbard.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Samurai"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Quick Draw"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "7"
+      },
+      {
+        "key": "DESC",
+        "value": "You have mastered the art of iaido and are able to execute a powerful slicing attack as you remove your katana from its scabbard."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_feats.lst",
+    "sha256": "462e939b7c0dfac71975b066718dd97f6f8e48908db74f33057fad47fae5fd5f",
+    "line": 11,
+    "record_key": "Deadly Draw"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

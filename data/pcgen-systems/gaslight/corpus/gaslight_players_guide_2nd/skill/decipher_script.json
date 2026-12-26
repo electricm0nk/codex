@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Decipher Script",
+    "name": "Decipher Script",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.Base.Standard.LevelMod"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "skillinfo(\"TOTALRANK\",\"Decipher Script\"),Skill_Rank_Cap_Decipher_Script"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.153"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ Decipher Script|var(\"SKILL.Decipher Script.MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ Decipher Script|skillinfo(\"TOTALRANK\", \"Decipher Script\")|TYPE=Base"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_skills.lst",
+    "sha256": "4866bb9839dfe6f3863b030ca2c952f565ed69d75149696fa0cc967620f8aaa8",
+    "line": 25,
+    "record_key": "Decipher Script"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

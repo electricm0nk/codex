@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:14Z",
+  "data": {
+    "key": "EOM_NATURAL_SPELL",
+    "name": "Natural Spell",
+    "description": "You can cast spells while in different creature's forms.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "EOM_NATURAL_SPELL"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mage"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast spells while in different creature's forms."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/elements_of_magic_revised/eomr_feats.lst",
+    "sha256": "52959a5109ae97998299524bb1acb733abf0001739f4db677b9b1805b00dc63b",
+    "line": 28,
+    "record_key": "EOM_NATURAL_SPELL"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

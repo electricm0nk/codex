@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "Alexander Arms Beowulf (.50Be assault rifle)",
+    "name": "Alexander Arms Beowulf (.50Be assault rifle)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Alexander Arms Beowulf"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Assault.Container.Ballistic.Personal.Military.Semiauto.Projectile.Longarm"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=10"
+      },
+      {
+        "key": "COST",
+        "value": "18"
+      },
+      {
+        "key": "WT",
+        "value": "9"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d12"
+      },
+      {
+        "key": "RANGE",
+        "value": "60"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine 30,Res(+2)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_rifles.lst",
+    "sha256": "f3b8aefdf0f9c06361e4071101816e0f2cf2a779662ff47535af69109bdb91bd",
+    "line": 28,
+    "record_key": "Alexander Arms Beowulf (.50Be assault rifle)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

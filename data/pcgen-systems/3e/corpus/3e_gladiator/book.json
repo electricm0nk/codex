@@ -1,0 +1,149 @@
+{
+  "campaign": "Mongoose - Gladiators - Sands of Death",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "gladiator_abilitycategories.lst",
+      "gladiatorweapprofs.lst"
+    ],
+    "not_ingested": {
+      "3e/mongoose_publishing/gladiator_sands_of_death/gladiator_abilitycategories.lst": {
+        "rows": 2,
+        "tag": "ABILITYCATEGORY"
+      },
+      "3e/mongoose_publishing/gladiator_sands_of_death/gladiatorweapprofs.lst": {
+        "rows": 9,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/mongoose_publishing/gladiator_sands_of_death/gladiator_abilities.lst",
+      "3e/mongoose_publishing/gladiator_sands_of_death/gladiator_abilitycategories.lst",
+      "3e/mongoose_publishing/gladiator_sands_of_death/gladiatorclasses.lst",
+      "3e/mongoose_publishing/gladiator_sands_of_death/gladiatorequip.lst",
+      "3e/mongoose_publishing/gladiator_sands_of_death/gladiatorequipweapmelee.lst",
+      "3e/mongoose_publishing/gladiator_sands_of_death/gladiatorequipweapranged.lst",
+      "3e/mongoose_publishing/gladiator_sands_of_death/gladiatorfeats.lst",
+      "3e/mongoose_publishing/gladiator_sands_of_death/gladiatortemplates.lst",
+      "3e/mongoose_publishing/gladiator_sands_of_death/gladiatorweapprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_gladiator",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 17,
+      "pcgen": 17
+    },
+    "class": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    },
+    "feat": {
+      "excluded": {},
+      "held": 12,
+      "pcgen": 12
+    },
+    "template": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 45,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2,
+      3,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/mongoose_publishing/gladiator_sands_of_death/gladiator.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "gladiatorclasses.lst:10",
+        "gladiatorclasses.lst:21",
+        "gladiatorclasses.lst:22",
+        "gladiatorclasses.lst:24",
+        "gladiatorclasses.lst:25",
+        "gladiatorclasses.lst:26",
+        "gladiatorclasses.lst:27",
+        "gladiatorclasses.lst:28",
+        "gladiatorclasses.lst:29",
+        "gladiatorclasses.lst:30",
+        "gladiatorclasses.lst:31",
+        "gladiatorclasses.lst:32",
+        "gladiatorclasses.lst:33",
+        "gladiatorclasses.lst:46",
+        "gladiatorclasses.lst:47",
+        "gladiatorclasses.lst:49",
+        "gladiatorclasses.lst:50",
+        "gladiatorclasses.lst:51",
+        "gladiatorclasses.lst:52",
+        "gladiatorclasses.lst:53",
+        "gladiatorclasses.lst:64",
+        "gladiatorclasses.lst:65",
+        "gladiatorclasses.lst:67",
+        "gladiatorclasses.lst:68",
+        "gladiatorclasses.lst:69",
+        "gladiatorclasses.lst:70",
+        "gladiatorclasses.lst:71"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "gladiatorclasses.lst:17",
+        "gladiatorclasses.lst:19",
+        "gladiatorclasses.lst:42",
+        "gladiatorclasses.lst:44",
+        "gladiatorclasses.lst:60",
+        "gladiatorclasses.lst:62",
+        "gladiatorclasses.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 79
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/gladiator_sands_of_death/gladiator.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 3, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/mongoose_publishing/gladiator_sands_of_death/gladiator.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/gladiator_sands_of_death/gladiator_abilitycategories.lst\"",
+      "what": "2 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/mongoose_publishing/gladiator_sands_of_death/gladiator_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/gladiator_sands_of_death/gladiatorweapprofs.lst\"",
+      "what": "9 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/mongoose_publishing/gladiator_sands_of_death/gladiatorweapprofs.lst"
+    }
+  ]
+}

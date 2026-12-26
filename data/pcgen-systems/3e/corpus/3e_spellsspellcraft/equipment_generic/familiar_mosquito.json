@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:55Z",
+  "data": {
+    "key": "Familiar (Mosquito)",
+    "name": "Familiar (Mosquito)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Familiar"
+      },
+      {
+        "key": "COST",
+        "value": "100"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.147"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Alertness"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|2"
+      },
+      {
+        "key": "SPROP",
+        "value": "+4 bonus on Fortitude saves against disease"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_equip_familiars.lst",
+    "sha256": "e83ab4b3a6726aa059b98a065aa37555a129e90ec9a88fb07fcdd68a56999e55",
+    "line": 19,
+    "record_key": "Familiar (Mosquito)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

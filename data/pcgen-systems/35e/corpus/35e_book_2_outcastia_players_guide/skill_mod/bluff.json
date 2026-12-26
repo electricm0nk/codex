@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Bluff",
+    "name": "Bluff",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Bluff",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff (Draconic Creatures)|SKILL.Bluff.MISC"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Bluff (Draconic Creatures)|skillinfo(\"TOTALRANK\", \"Bluff\")|TYPE=SkillGranted|PREVARNEQ:var(\"SKILL.Bluff (Draconic Creatures).MISC\"),SKILL.Bluff.MISC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_skills.lst",
+    "sha256": "ab8a72cab037db47c8c5ab72a7315676fa7e39b6b9d239b5976eb23a1763b6c5",
+    "line": 95,
+    "record_key": "Bluff.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

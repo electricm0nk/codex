@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Fighter",
+    "name": "Fighter",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Fighter",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Literacy|Climb|TYPE=Craft|Handle Animal|Jump|Ride|Swim"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/sovereign_classes.lst",
+    "sha256": "deaaba8a82d0b49d3f49aa8fbaf781b100c36cd7e13f70fcf68a2aff5905a762",
+    "line": 5,
+    "record_key": "CLASS:Fighter.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

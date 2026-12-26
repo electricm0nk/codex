@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:45Z",
+  "data": {
+    "key": "Nerve Pinch",
+    "name": "Nerve Pinch",
+    "description": "You can incapacitate foes with a vicelike pinch",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.HelixWarrior.Tracer"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Combat Martial Arts"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "4"
+      },
+      {
+        "key": "DESC",
+        "value": "You can incapacitate foes with a vicelike pinch"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureOccupationsSkillsFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_feats.lst",
+    "sha256": "6dbc4beca326b409a09bc982d5ad421de599eebd6bcf61d044bf8f8851bae6bc",
+    "line": 17,
+    "record_key": "Nerve Pinch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

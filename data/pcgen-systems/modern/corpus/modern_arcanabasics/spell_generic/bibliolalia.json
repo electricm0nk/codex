@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Bibliolalia",
+    "name": "Bibliolalia",
+    "description": "Puts you in an oracular trance as you pore through the books of a library, letting you uncover lore about a person, place or thing beyond the limits of mundane research",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Incantation"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F, XP"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "60 minutes (minimum)"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaIncantations"
+      },
+      {
+        "key": "DESC",
+        "value": "Puts you in an oracular trance as you pore through the books of a library, letting you uncover lore about a person, place or thing beyond the limits of mundane research"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells_incantations.lst",
+    "sha256": "906bb46579430926b416fc299a9c42fb8e2f420578951d91caa98af2c921882f",
+    "line": 6,
+    "record_key": "Bibliolalia"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

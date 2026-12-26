@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Cleric ~ Aura",
+    "name": "Aura",
+    "description": "A cleric of a chaotic, evil, good, or lawful deity has a particularly powerful aura corresponding to the deity's alignment (see the detect evil spell for details). Clerics who don't worship a specific deity but choose the Chaotic, Evil, Good, or Lawful domain have a similarly powerful aura of the corresponding alignment.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cleric ~ Aura"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Cleric"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.ClassFeatures.ClericClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AlignmentAuraBase|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A cleric of a chaotic, evil, good, or lawful deity has a particularly powerful aura corresponding to the deity's alignment (see the detect evil spell for details). Clerics who don't worship a specific deity but choose the Chaotic, Evil, Good, or Lawful domain have a similarly powerful aura of the corresponding alignment."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Aura of Chaos|PREDEITYALIGN:CG,CN,CE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Aura of Evil|PREDEITYALIGN:LE,NE,CE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Aura of Good|PREDEITYALIGN:LG,NG,CG"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Aura of Law|PREDEITYALIGN:LG,LN,LE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AlignmentAuraBase|ClericLVL"
+      },
+      {
+        "key": "SOURCELONG",
+        "value": "Revised (v.3.5) System Reference Document"
+      },
+      {
+        "key": "SOURCESHORT",
+        "value": "RSRD"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "classesI"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 168,
+    "record_key": "Cleric ~ Aura"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

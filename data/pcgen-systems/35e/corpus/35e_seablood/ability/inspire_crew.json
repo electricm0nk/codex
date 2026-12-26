@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:26:27Z",
+  "data": {
+    "key": "Inspire Crew ~ Reaver",
+    "name": "Inspire Crew",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inspire Crew ~ Reaver"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InspireCrew|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1|InspireCrew"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/travellers_tales/seas_of_blood/seablood_abilities.lst",
+    "sha256": "5511a83b22d3aca5502ffad2a9917217a1af1f7eccd4173d99a4671355407fd2",
+    "line": 30,
+    "record_key": "Inspire Crew ~ Reaver"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

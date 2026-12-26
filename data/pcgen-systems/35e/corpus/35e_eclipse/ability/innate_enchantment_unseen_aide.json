@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Unseen Aide",
+    "name": "Innate Enchantment / Unseen Aide",
+    "description": "(L1, a variant of Unseen Servant, which provides a +2 \"Aid Another\" bonus to Checks based on Strength, Dexterity, or Constitution but does nothing else, 1400 GP).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Unseen Aide"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Unseen Aide"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "(L1, a variant of Unseen Servant, which provides a +2 \"Aid Another\" bonus to Checks based on Strength, Dexterity, or Constitution but does nothing else, 1400 GP)."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Strength,TYPE.Dexterity,TYPE.Constitution|2|TYPE=AidAnother"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_enchantments.lst",
+    "sha256": "7be048264784687642fa58e7dd63baae2e98abc10fa6ec784fd9f54ef046bbf6",
+    "line": 164,
+    "record_key": "Innate Enchantment ~ L1 ~ Unseen Aide"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:18Z",
+  "data": {
+    "key": "Bioreplica (Medium)",
+    "name": "Bioreplica (Medium)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Bioreplica"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "0"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|M"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,0"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Occupation|-1|PRETEMPLATE:1,Occupation"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|STAT.CON|CHA"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TYPE",
+        "value": "Construct.Robot"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Bioreplica Traits"
+      },
+      {
+        "key": "CR",
+        "value": "1/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureRobots"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_races.lst",
+    "sha256": "0d95b5687e308c408d2c53d8743ab29671c27311fedebc86f889e5899268e55f",
+    "line": 10,
+    "record_key": "Bioreplica (Medium)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

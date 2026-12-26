@@ -1,0 +1,260 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Gun Glyph",
+    "name": "Gun Glyph",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|GGl"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 148,
+        "head": "CLASS:Gun Glyph",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Weapon Focus (Flintlock Pistol),Weapon Focus (Matchlock Pistol),Weapon Focus (Percussion Cap Pistol),Weapon Focus (Flintlock Pistol),Weapon Focus (Percussion Cap Pistol),Weapon Focus (Dwarven Tunnel Gun),Weapon Focus (Flintlock Musket),Weapon Focus (Blunderbuss),Weapon Focus (Percussion Cap Musket),Weapon Focus (Ogre Gun)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Alchemy=8,Craft (Gunsmithing)=8,Knowledge (Steamcraft)=5"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=3"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "The Gun Glyph must construct his own firearm to walk the path of the Gun Glyph"
+          },
+          {
+            "key": "PREWEAPONPROF",
+            "value": "1,TYPE=Firearms"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "CLASS:Gun Glyph",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|Intimidate|Knowledge (Arcana)|Knowledge (Steamcraft)|Munitions|TYPE=Profession|Ride|Search|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 151,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 152,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 154,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Armor Adaptation (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "MISC|SPELLFAILURE|ArmorAdaptation"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ArmorAdaptation|-2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ArmorAdaptation|0"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 155,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Arcane Bond I (Sp)|PREVARLT:CL,5"
+          }
+        ]
+      },
+      {
+        "line": 156,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Marksman +% (Ex)|GunGlyphMarksman"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|GunGlyphMarksman|CL/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "GunGlyphMarksman|0"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ArmorAdaptation|-2"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Arcane Bond II (Sp)|PREVARLT:CL,8"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ArmorAdaptation|-4"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Arcane Bond III (Sp)|PREVARLT:CL,10"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Gun Master"
+          },
+          {
+            "key": "SAB",
+            "value": "Arcane Bond IV (Sp)"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ArmorAdaptation|-2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|GunGlyphMarksman|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_classes_prestige.lst",
+    "sha256": "c8437d2aa8f570d899b2d4596588bb6527ca08527ecd4912268b1bde55b8c0c3",
+    "line": 146,
+    "record_key": "Gun Glyph"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

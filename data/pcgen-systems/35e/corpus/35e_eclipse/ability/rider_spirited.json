@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Rider ~ Spirited",
+    "name": "Rider / Spirited",
+    "description": "(+3 CP) adds +10' or +10%% (whichever is better) to one of the Mount's movement modes. This can be taken repeatedly, but can't more than double a mode.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rider ~ Spirited"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Rider_1i"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Rider / Spirited"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rider"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) adds +10' or +10%% (whichever is better) to one of the Mount's movement modes. This can be taken repeatedly, but can't more than double a mode."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Burrow|Climb|Fly|Swim|Walk"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 677,
+    "record_key": "Rider ~ Spirited"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

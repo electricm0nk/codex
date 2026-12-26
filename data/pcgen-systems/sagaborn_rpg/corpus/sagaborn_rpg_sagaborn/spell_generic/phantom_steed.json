@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Phantom Steed",
+    "name": "Phantom Steed",
+    "description": "You conjure a Large, quasi-real, horse-like creature. The Steed can be ridden only by you or by the one person for whom you specifically created the mount. A Phantom Steed has a black head and body, gray mane and tail, and smoke-colored, insubstantial hooves that make no sound. It has what seems to be a saddle, bit, and bridle. It does not fight, but animals shun it and refuse to attack it. The mount has an AC of 18 (-1 size, +4 natural armor, +5 DEX) and 7 hit points +1 hit point per caster level. If it loses all its hit points, the Phantom Steed disappears. A Phantom Steed has a speed of 20' per caster level, to a maximum of 160'. It can bear its rider's weight plus up to 10 pounds per caster level.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=5"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "0'"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "space within 10'"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 hour per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "You conjure a Large, quasi-real, horse-like creature. The Steed can be ridden only by you or by the one person for whom you specifically created the mount. A Phantom Steed has a black head and body, gray mane and tail, and smoke-colored, insubstantial hooves that make no sound. It has what seems to be a saddle, bit, and bridle. It does not fight, but animals shun it and refuse to attack it. The mount has an AC of 18 (-1 size, +4 natural armor, +5 DEX) and 7 hit points +1 hit point per caster level. If it loses all its hit points, the Phantom Steed disappears. A Phantom Steed has a speed of 20' per caster level, to a maximum of 160'. It can bear its rider's weight plus up to 10 pounds per caster level."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 141,
+    "record_key": "Phantom Steed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

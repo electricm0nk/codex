@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Improved Initiative",
+    "name": "Improved Initiative",
+    "description": "The character gains +2 to Initiative per 3 CP invested, up to a maximum +8 bonus. [Current Bonus is +%1] &nl;+2 to initiative each time taken [+%1 Bonus]",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "The character gains +2 to Initiative per 3 CP invested, up to a maximum +8 bonus. [Current Bonus is +%1]|2*count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"NAME=Improved Initiative\")"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;+2 to initiative each time taken [+%1 Bonus]|2*count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"NAME=Improved Initiative\")"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=4|NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|2"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 200,
+    "record_key": "Improved Initiative"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

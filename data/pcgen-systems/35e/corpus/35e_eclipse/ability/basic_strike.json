@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "MA_OS ~ Strike",
+    "name": "Basic / Strike",
+    "description": "You may deal lethal or nonlethal damage at will without penalty. Your base damage is at least 1d4. This may only be taken once.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MA_OS ~ Strike"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial_Arts_Display_A"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MASkillTrackerBasic"
+      },
+      {
+        "key": "DESC",
+        "value": "You may deal lethal or nonlethal damage at will without penalty. Your base damage is at least 1d4. This may only be taken once."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+    "sha256": "a6f32effca289e651eae3100b5b13ad08a37d8c340976772f5082eff6a7fae80",
+    "line": 195,
+    "record_key": "MA_OS ~ Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

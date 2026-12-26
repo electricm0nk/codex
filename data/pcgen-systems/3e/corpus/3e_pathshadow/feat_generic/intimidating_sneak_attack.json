@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Intimidating Sneak Attack",
+    "name": "Intimidating Sneak Attack",
+    "description": "Your fearsome ambushes strike terror into the hearts of your enemies.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Intimidate=5"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SneakAttackDice,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Your fearsome ambushes strike terror into the hearts of your enemies."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.139"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_feats.lst",
+    "sha256": "7e71e81d19dca4072bcd0c90ab7a0b2da071e011622e07007770ace316c02ba3",
+    "line": 7,
+    "record_key": "Intimidating Sneak Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

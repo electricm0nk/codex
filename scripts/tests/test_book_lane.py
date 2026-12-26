@@ -66,6 +66,122 @@ class LicenseRewrite(unittest.TestCase):
             self.assertIsNone(package_name_guard.NAME_RE.search(text), text)
 
 
+class SystemLicenseText(unittest.TestCase):
+    """Fix lane 5 F5: a system book's LICENSE.json says what is true (operator rulings R1-R3): names and texts the
+    source flags are hidden, names it does not flag are kept as shipped; no word of a term list or of deities,
+    persons and places being Product Identity. A kept file gets the true text again (`book_lane.py license --id`
+    rewrites only the texts); a Pathfinder book keeps its text."""
+
+    LIC = {"records_processed": 1, "records_redacted": 0, "isogl": True, "copyright_lines": 1,
+           "third_party_copyright_lines": []}
+
+    def assert_true_text(self, out):
+        text = json.dumps(out)
+        self.assertNotIn("blacklist term list", text)
+        self.assertNotIn("Named deities", text)
+        self.assertEqual(out["license_declaration"]["product_identity_note"], L.SYSTEM_PI_NOTE)
+        self.assertIn("not flag", L.SYSTEM_PI_NOTE)
+
+    def test_new_kept_and_pathfinder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            L.write_license(tmp, "35e_b", "35e/p/b.pcc", self.LIC, section_15=["Open Game License v 1.0a"])
+            self.assert_true_text(json.load(open(os.path.join(tmp, "LICENSE.json"))))
+        with tempfile.TemporaryDirectory() as tmp:  # a file written by the old text, then the book is run again
+            L.write_license(tmp, "b", "p", self.LIC)
+            old = json.load(open(os.path.join(tmp, "LICENSE.json")))
+            self.assertIn("blacklist term list", old["license_declaration"]["product_identity_note"])  # Pathfinder
+            L.write_license(tmp, "35e_b", "35e/p/b.pcc", self.LIC, section_15=["Open Game License v 1.0a"])
+            new = json.load(open(os.path.join(tmp, "LICENSE.json")))
+            self.assert_true_text(new)
+            self.assertEqual(new["classified_at"], old["classified_at"])
+
+    def test_the_license_command_changes_only_that_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "data/pcgen-systems/35e/corpus/35e_b"  # combine lane C3
+            root.mkdir(parents=True)
+            L.write_license(str(root), "35e_b", "p", self.LIC)  # the old text
+            (root / "book.json").write_text("{}")
+            self.assertEqual(L.main(["license", "--id", "35e_b", "--repo", tmp]), 0)
+            self.assert_true_text(json.load(open(root / "LICENSE.json")))
+            self.assertEqual((root / "book.json").read_text(), "{}")
+            self.assertEqual(sorted(p.name for p in root.iterdir()), ["LICENSE.json", "book.json"])
+
+
+class Fix6LicenceFields(unittest.TestCase):
+    """Fix lane 6 G2: (a) a system book's `license_declaration.product_identity_source` says where the hidden names
+    come from: the row flags `NAMEISPI:YES` and `DESCISPI:YES`, not the Section 15 / COPYRIGHT block. (b) `section_15`
+    is the `.pcc` COPYRIGHT lines and then each Section 15 entry of an OGL text file of the book's folder the `.pcc`
+    lacks (`system_lane.full_section_15`), verbatim; text after the Section 15 (another licence) is not read."""
+
+    LIC = SystemLicenseText.LIC
+    PCC = ("CAMPAIGN:B\nISOGL:YES\nCOPYRIGHT:Open Game License v 1.0a Copyright 2000, Wizards of the Coast, Inc.\n"
+           "COPYRIGHT:Book One Copyright 2002, Pub House, Inc.\nSPELL:b.lst\n")
+    OGL = ("OPEN GAME LICENSE Version 1.0a\n\n1. Definitions: ...\n\n15 COPYRIGHT NOTICE\n\n"
+           "Open Game License v1.0a Copyright 2000, Wizards of the Coast, Inc.\n\n"
+           "System Reference Document. Copyright 2000. Wizards of the Coast, Inc.; Authors Jonathan Tweet, Monte\n"
+           "Cook, Skip Williams.\n\n"
+           "Book One Copyright 2002, Pub House, Inc.\n\n"
+           "Book One Update Copyright 2003, Pub House, Inc.\n\n"
+           "The d20 System License version 3.0\nBy downloading the enclosed files you accept the terms:\n"
+           "1. Copyright & Trademark\n")
+
+    def scratch(self, tmp):
+        book = Path(tmp) / "corpus/35e/pub/b"
+        book.mkdir(parents=True)
+        (book / "b.pcc").write_text(self.PCC)
+        (book / "b.lst").write_text("Light\tSCHOOL:Evocation\n")
+        (book / "ogl.txt").write_text(self.OGL)
+        return str(Path(tmp) / "corpus")
+
+    def test_a_the_source_is_the_row_flags(self):
+        self.assertIn("NAMEISPI:YES", L.SYSTEM_PI_SOURCE)
+        self.assertIn("DESCISPI:YES", L.SYSTEM_PI_SOURCE)
+        self.assertNotIn("Product Identity section", L.SYSTEM_PI_SOURCE)
+        with tempfile.TemporaryDirectory() as tmp:
+            L.write_license(tmp, "b", "p", self.LIC)  # the old text (a Pathfinder book keeps it)
+            old = json.load(open(os.path.join(tmp, "LICENSE.json")))
+            self.assertIn("COPYRIGHT block", old["license_declaration"]["product_identity_source"])
+            L.write_license(tmp, "35e_b", "35e/p/b.pcc", self.LIC, section_15=["Open Game License v 1.0a"])
+            new = json.load(open(os.path.join(tmp, "LICENSE.json")))
+            self.assertEqual(new["license_declaration"]["product_identity_source"], L.SYSTEM_PI_SOURCE)
+
+    def test_b_the_ogl_text_adds_the_lines_the_pcc_lacks(self):
+        import system_lane as S
+        with tempfile.TemporaryDirectory() as tmp:
+            corpus = self.scratch(tmp)
+            self.assertEqual(S.full_section_15(corpus, "35e/pub/b/b.pcc"), [
+                "Open Game License v 1.0a Copyright 2000, Wizards of the Coast, Inc.",
+                "Book One Copyright 2002, Pub House, Inc.",
+                "System Reference Document. Copyright 2000. Wizards of the Coast, Inc.; Authors Jonathan Tweet, Monte "
+                "Cook, Skip Williams.",
+                "Book One Update Copyright 2003, Pub House, Inc."])
+
+    def test_b_the_license_command_writes_the_lines(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            corpus = self.scratch(tmp)
+            root = Path(tmp) / "repo/data/pcgen-systems/35e/corpus/35e_b"  # combine lane C3
+            root.mkdir(parents=True)
+            L.write_license(str(root), "35e_b", "35e/pub/b/b.pcc", self.LIC,
+                            section_15=["Open Game License v 1.0a Copyright 2000, Wizards of the Coast, Inc.",
+                                        "Book One Copyright 2002, Pub House, Inc."])
+            (root / "book.json").write_text(json.dumps({"pcgen_path": "35e/pub/b/b.pcc"}))
+            before = (root / "book.json").read_text()
+            old = os.environ.get("PCGEN_CORPUS_ROOT")
+            os.environ["PCGEN_CORPUS_ROOT"] = corpus
+            try:
+                self.assertEqual(L.main(["license", "--id", "35e_b", "--repo", str(Path(tmp) / "repo")]), 0)
+            finally:
+                if old is None:
+                    os.environ.pop("PCGEN_CORPUS_ROOT", None)
+                else:
+                    os.environ["PCGEN_CORPUS_ROOT"] = old
+            new = json.load(open(root / "LICENSE.json"))
+            self.assertEqual(len(new["section_15"]), 4)
+            self.assertEqual(new["section_15"][3], "Book One Update Copyright 2003, Pub House, Inc.")
+            self.assertEqual(new["section_15_sources"], {"pcc_copyright_lines": 2, "ogl.txt": 2})
+            self.assertEqual((root / "book.json").read_text(), before)
+
+
 class Needs(unittest.TestCase):
     """A scratch corpus: a held book's second .pcc names its campaign by `KEY:`; a needed name nowhere in the data."""
 

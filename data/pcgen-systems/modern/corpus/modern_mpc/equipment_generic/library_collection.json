@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:33Z",
+  "data": {
+    "key": "Library Collection",
+    "name": "Library Collection",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Informational.Books"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      },
+      {
+        "key": "SPROP",
+        "value": "Provides a +5 bonus on Knowledge checks, which must be divided at the time the library collection is bought. (see Modern Player's Companion, p.61 for details)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_equip.lst",
+    "sha256": "86b13abfd0607ae788601cf184a9bc5cc7ccdb9abf37aa4ad2cbf7178500423a",
+    "line": 23,
+    "record_key": "Library Collection"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

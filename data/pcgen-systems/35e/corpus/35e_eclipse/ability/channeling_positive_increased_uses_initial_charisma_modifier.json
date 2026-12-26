@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Channeling ~ Increased Uses ~ Charisma One",
+    "name": "Channeling / Positive / Increased Uses / Initial Charisma Modifier",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Channeling ~ Increased Uses ~ Charisma One"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_1c"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Positive Channeling Increased Uses / Charisma First Time"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingBaseUpgrade"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Channeling ~ Positive"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingUses|CHA"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 34,
+    "record_key": "Channeling ~ Increased Uses ~ Charisma One"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

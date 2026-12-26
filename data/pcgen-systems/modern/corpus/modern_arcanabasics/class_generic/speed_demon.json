@@ -1,0 +1,218 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Speed Demon",
+    "name": "Speed Demon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaAdvancedClasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 116,
+        "head": "CLASS:Speed Demon",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Vehicle Expert"
+          },
+          {
+            "key": "PRECHECKBASE",
+            "value": "1,Reflex=2"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Drive=6"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "CLASS:Speed Demon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Concentration|Craft (Electronic)|Craft (Mechanical)|Disable Device|Drive|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Technology)|Listen|Profession|Navigate|Pilot|Read/Write Language|Repair|SPEAK LANGUAGE|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "TEMPLATE",
+            "value": "Uncanny Dodger"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Speed Demon ~ Hit the Weak Spot"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Speed Demon Feat|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Speed Demon ~ Vehicle Empathy"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Speed Demon ~ Need for Speed"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Speed Demon ~ Nursing the Turns"
+          }
+        ]
+      },
+      {
+        "line": 124,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Speed Demon Feat|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Speed Demon ~ Commandeer"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Speed Demon ~ Leadfoot"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Speed Demon ~ Redlining the Needle"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Speed Demon Feat|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Speed Demon ~ Restore Vehicle"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Speed Demon ~ One with the Machine"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_classes_advanced.lst",
+    "sha256": "0b7fa864118708328483690eba49e89d6c493d9975648eb3675519a48c449730",
+    "line": 114,
+    "record_key": "Speed Demon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

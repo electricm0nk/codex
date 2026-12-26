@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Druid Base",
+    "name": "Druid",
+    "description": "Druid  Level %1, Casterlevel is %2 &nl;Druid Level %1, Casterlevel is %2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Druid Base"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpellCasterOutput"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DruidMagicLvls|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PointBuyDruidLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PointBuyDruidCasterLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Druid  Level %1, Casterlevel is %2|DruidMagicLvls|PointBuyDruidCasterLvl+CasterLevelAll"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Druid Level %1, Casterlevel is %2|DruidMagicLvls|PointBuyDruidCasterLvl+CasterLevelAll"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 97,
+    "record_key": "Druid Base"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

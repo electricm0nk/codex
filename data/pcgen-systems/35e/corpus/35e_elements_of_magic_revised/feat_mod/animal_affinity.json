@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Animal Affinity",
+    "name": "Animal Affinity",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Animal Affinity",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "TaskmageFeat"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/elements_of_magic_revised/eomr_feats.lst",
+    "sha256": "52959a5109ae97998299524bb1acb733abf0001739f4db677b9b1805b00dc63b",
+    "line": 61,
+    "record_key": "CATEGORY=FEAT|Animal Affinity.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

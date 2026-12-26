@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Scavenger",
+    "name": "Scavenger",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Second Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "SecondOccupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Starting Occupation,Scavenger"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Scavenger Occupation Skills|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureOccupationsSkillsFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_abilities_2ndoccupations_msrd_future.lst",
+    "sha256": "3f619c42177fa43c75dc16e104d20f3abbf164e676ca88c71cb1c6ab1fd0a514",
+    "line": 14,
+    "record_key": "Scavenger"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

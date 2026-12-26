@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Clown Car",
+    "name": "Clown Car",
+    "description": "Creates extradimensional space within enclosed vehicle that holds one passenger per caster level.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Summoning"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 minute"
+      },
+      {
+        "key": "RANGE",
+        "value": "0 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Extradimensional space within an enclosed vehicle capable of holding (CASTERLEVEL) creatures"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 85,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Creates extradimensional space within enclosed vehicle that holds one passenger per caster level.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 147,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You create a temporary extradimensional space within an enclosed passenger compartment of a vehicle. The spell cannot be cast on vehicles without enclosed passenger compartments, such as motorcycles. The extradimensional space allows the vehicle to hold a number of additional passengers equal to the caster's level. A passenger may be up to Large size and can bring up to a medium load into the extradimensional space; creatures with more than a medium load cannot enter the extradimensional space. Creatures that enter the extradimensional space cannot interact with anything outside of the vehicle, nor can creatures outside the vehicle perceive or interact with the occupants and contents of the extradimensional space (or even see the extradimensional space itself). Creatures within the extradimensional space effectively occupy the same 5-footsquare and are incapable of making attacks while so contained. Exiting the extradimensional space requires the passengers to physically exit the vehicle as well. If the vehicle is destroyed or the extradimensional space is successfully dispelled, the extradimensional space collapses. Any creatures or objects within the extradimensional space are ejected before the space implodes. Ejected creatures fall prone in squares adjacent to the vehicle. Focus: A klaxon, which must be honked when the spell is cast.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Summoning"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 minute"
+      },
+      {
+        "key": "RANGE",
+        "value": "0 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Extradimensional space within an enclosed vehicle capable of holding (CASTERLEVEL) creatures"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Creates extradimensional space within enclosed vehicle that holds one passenger per caster level.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "You create a temporary extradimensional space within an enclosed passenger compartment of a vehicle. The spell cannot be cast on vehicles without enclosed passenger compartments, such as motorcycles. The extradimensional space allows the vehicle to hold a number of additional passengers equal to the caster's level. A passenger may be up to Large size and can bring up to a medium load into the extradimensional space; creatures with more than a medium load cannot enter the extradimensional space. Creatures that enter the extradimensional space cannot interact with anything outside of the vehicle, nor can creatures outside the vehicle perceive or interact with the occupants and contents of the extradimensional space (or even see the extradimensional space itself). Creatures within the extradimensional space effectively occupy the same 5-footsquare and are incapable of making attacks while so contained. Exiting the extradimensional space requires the passengers to physically exit the vehicle as well. If the vehicle is destroyed or the extradimensional space is successfully dispelled, the extradimensional space collapses. Any creatures or objects within the extradimensional space are ejected before the space implodes. Ejected creatures fall prone in squares adjacent to the vehicle. Focus: A klaxon, which must be honked when the spell is cast.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 8,
+    "record_key": "Clown Car"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

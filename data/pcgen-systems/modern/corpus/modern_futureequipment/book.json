@@ -1,0 +1,105 @@
+{
+  "campaign": "Future - Equipment",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "futureequipment_profs_armor.lst",
+      "futureequipment_weapon_proficiency.lst"
+    ],
+    "not_ingested": {
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_profs_armor.lst": {
+        "rows": 11,
+        "tag": "ARMORPROF"
+      },
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weapon_proficiency.lst": {
+        "rows": 61,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_armor.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equip.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_starships.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_travelerscience.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_vehicles.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weap.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weap_melee.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weap_ammo.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weapons_ranged.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weapons_ranged_vehicles.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weapons_ranged_starships.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_gadgets.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_starships.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_travelerscience.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_vehicles.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weapon_proficiency.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_profs_armor.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_futureequipment",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 305,
+      "pcgen": 305
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 231,
+      "pcgen": 231
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 536,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Future - Basics",
+      "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics.pcc",
+      "status": "held:modern_futurebasics"
+    },
+    {
+      "campaign": "MSRD - Future",
+      "path": "modern/wizards_of_the_coast/msrd/future/msrd_future.pcc",
+      "status": "campaign:modern_msrd_future"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 536
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_profs_armor.lst\"",
+      "what": "11 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_profs_armor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weapon_proficiency.lst\"",
+      "what": "61 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weapon_proficiency.lst"
+    }
+  ]
+}

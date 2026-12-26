@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "Transport Booth (Mass Transceiver)",
+    "name": "Transport Booth (Mass Transceiver)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General.PL8"
+      },
+      {
+        "key": "COST",
+        "value": "36"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureTravelerScience"
+      },
+      {
+        "key": "SPROP",
+        "value": "Lic(+1)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_travelerscience.lst",
+    "sha256": "89966b7b7bdbda17e0f30e6bb3bc0285991f0284fcab888e0e30ddf70c64a100",
+    "line": 13,
+    "record_key": "Transport Booth (Mass Transceiver)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

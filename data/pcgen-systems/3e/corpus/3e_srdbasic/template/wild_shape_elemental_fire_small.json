@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Wild Shape (Elemental (Fire/Small))",
+    "name": "Wild Shape (Elemental (Fire/Small))",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Wild Shape (Small Fire Elemental)"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "LEGS",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonsterse"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "WildShapeProgression,5,DruidWildshape,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|50-MOVEBASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|10-STRSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|13-DEXSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|10-CONSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BurnDC|11"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Slam|DAMAGE|max(0,(STR/2))"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Burn"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Improved Initiative|Weapon Finesse(Slam)"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Fire"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Weapon.Natural.Melee.Bludgeoning,*1,1d4"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_templates_tempmods.lst",
+    "sha256": "712416457b7343199526dd054e6618e637968218dd063c3f60117a3cf3b5b50c",
+    "line": 97,
+    "record_key": "Wild Shape (Elemental (Fire/Small))"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

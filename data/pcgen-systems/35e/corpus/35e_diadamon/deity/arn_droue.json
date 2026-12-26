@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Arn Droue",
+    "name": "Arn Droue",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Fire,Law,Thought|PREALIGN:LG,LN,LE"
+      },
+      {
+        "key": "DESC",
+        "value": "Intermediate Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Olive branch"
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Creative One, Great Benefactor, Keeper of the Sacred Flame, Laboring God, Lord of the Flame, Master of the Forge, Sublime Smithy."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Artisans, craftsmen, smithies, engineers, trappers, fire elementalists, and mechanics."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Crossbow (Heavy)|Crossbow (Light)|Crossbow (Hand)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_deity_35e.lst",
+        "line": 6,
+        "raw_tokens": [
+          {
+            "key": "DEITYWEAP",
+            "value": "Crossbow (Repeating Heavy)|Crossbow (Repeating Light)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Fire,Law,Thought|PREALIGN:LG,LN,LE"
+      },
+      {
+        "key": "DESC",
+        "value": "Intermediate Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Olive branch"
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Creative One, Great Benefactor, Keeper of the Sacred Flame, Laboring God, Lord of the Flame, Master of the Forge, Sublime Smithy."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Artisans, craftsmen, smithies, engineers, trappers, fire elementalists, and mechanics."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Crossbow (Heavy)|Crossbow (Light)|Crossbow (Hand)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Crossbow (Repeating Heavy)|Crossbow (Repeating Light)"
+      }
+    ],
+    "description": "Intermediate Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "31ccb183d8bed36ea4186e6295e447568396e1bcf6c8241e29f0aaff2eb97522",
+    "line": 17,
+    "record_key": "Arn Droue"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

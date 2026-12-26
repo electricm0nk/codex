@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Stealth Mastery",
+    "name": "Stealth Mastery",
+    "description": "You have refined both your innate awareness of your surroundings and your skill with arts of stealth to the point that others find ite difficult to spot you, unless you wish them to do so.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Rogue=5"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Move Silently=1,Hide=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You have refined both your innate awareness of your surroundings and your skill with arts of stealth to the point that others find ite difficult to spot you, unless you wish them to do so."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.141"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_feats.lst",
+    "sha256": "7e71e81d19dca4072bcd0c90ab7a0b2da071e011622e07007770ace316c02ba3",
+    "line": 17,
+    "record_key": "Stealth Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

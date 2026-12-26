@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Berserker ~ Odinmight",
+    "name": "Berserker / Odinmight",
+    "description": "(+3 CP) requires Odinpower and usually increases the bonuses to +8, +8 and +4. The total increases to +18. &nl;Total increases to +18. Normally increases the bonuses to +8, +8 and +4 respectively.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Berserker ~ Odinmight"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Berserker_1d"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Berserker / Odinmight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Berserker,Berserker ~ Odinpower"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) requires Odinpower and usually increases the bonuses to +8, +8 and +4. The total increases to +18."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Total increases to +18. Normally increases the bonuses to +8, +8 and +4 respectively."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 122,
+    "record_key": "Berserker ~ Odinmight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Martial Arts Counter",
+    "name": "Martial Arts Counter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Counter"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UseMartialArts|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MartialArtsTaken|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MartialArtsBonusDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MartialArtsDie|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MartialArtsDieSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MartialArtsTOHIT|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Martial Arts Output"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MartialArtsDie|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MartialArtsDieSize|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MartialArtsBonusDamage|STR"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MartialArtsTOHIT|var(\"WEAPONH.TOTALHIT\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MartialArtsDieSize|2*var(\"MartialArtsTaken\")"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 211,
+    "record_key": "Martial Arts Counter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

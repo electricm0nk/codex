@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Wardstone (Charm)",
+    "name": "Wardstone (Charm)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Wardstone, [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Charm"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.199"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Charms and Talismans"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharmCount|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "These enchanted gems provide resistance to a particular source of injury - typically about 1-3 points, depending on how specific the effect is. A wardstone might provide resistance-2 to fire, arrows, or slashing weapons, 1 versus weapons, 3 versus snake venoms (reducing normal or attribute damage) and so on. Almost uniquely, wardstones are cumulative; a wealthy character who fears a specific threat can gain a fair degree of protection against it."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_equipment.lst",
+    "sha256": "cf88eba5b88f2a5df8ce4450caea5c51e74d7c372606f614c6ff10d24fff35d9",
+    "line": 175,
+    "record_key": "Wardstone (Charm)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

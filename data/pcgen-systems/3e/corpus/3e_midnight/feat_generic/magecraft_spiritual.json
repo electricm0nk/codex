@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Magecraft (Spiritual)",
+    "name": "Magecraft (Spiritual)",
+    "description": "You have the blood of mages running through your veins.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Magecraft"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Magecraft (Charismatic),Magecraft (Hermetic)"
+      },
+      {
+        "key": "SAB",
+        "value": "Spellcaster - Key Stat Wisdom (+%) - Spell Energy (%) - Can cast % level-0 spells/day|MageStat|SpellEnergy|3+MageStat"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MageStat|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellEnergy|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have the blood of mages running through your veins."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MageStat|WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellEnergy|3+MageStat"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "14348669a21c56194e03fb26c8872bf3f298ea8f32e106acb9ac35f3d18fdb25",
+    "line": 18,
+    "record_key": "Magecraft (Spiritual)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

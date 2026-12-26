@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Mechanical Tool Kit (Deluxe)",
+    "name": "Mechanical Tool Kit (Deluxe)",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Mechanical Tool Kit (Deluxe)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "COST",
+        "value": "700"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equip.lst",
+    "sha256": "a4201b1959c83634fcaae86c1c7e2eb738cf7d55025c69ca56f0e36be7477902",
+    "line": 124,
+    "record_key": "Mechanical Tool Kit (Deluxe).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

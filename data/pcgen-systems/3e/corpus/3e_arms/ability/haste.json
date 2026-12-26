@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "HASTE~KAS",
+    "name": "Haste",
+    "description": "1/combat may cast Haste upon itself",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "HASTE~KAS"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|TIMEUNIT=Combat|CASTERLEVEL=16|Haste"
+      },
+      {
+        "key": "DESC",
+        "value": "1/combat may cast Haste upon itself"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_ability_race.lst",
+    "sha256": "0264974e9be7109cb6e1c4b26296626cc8be448c98e7b47e1aeba6c0b8dd3bbd",
+    "line": 10,
+    "record_key": "HASTE~KAS"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

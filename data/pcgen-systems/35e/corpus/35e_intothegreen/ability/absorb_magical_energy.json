@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:07Z",
+  "data": {
+    "key": "Unfamiliar ~ Absorb Magical Energy",
+    "name": "Absorb Magical Energy",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Unfamiliar ~ Absorb Magical Energy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/dragonwing_games/bastion_press/into_the_green/35e/intothegreen_35e_abilities.lst",
+    "sha256": "182ec9e2525e73c2167269a6b8047faf981f8b1b6b5dc80887411e63b6c9c50a",
+    "line": 134,
+    "record_key": "Unfamiliar ~ Absorb Magical Energy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

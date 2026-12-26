@@ -1,0 +1,264 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Alchemical Hedge Magician",
+    "name": "Alchemical Hedge Magician",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "ROLE",
+        "value": "Combat.Skill"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Ahm"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 406,
+        "head": "CLASS:Alchemical Hedge Magician",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Alchemical Hedge Magician|CL"
+          }
+        ]
+      },
+      {
+        "line": 407,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,0"
+          }
+        ]
+      },
+      {
+        "line": 408,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,0"
+          }
+        ]
+      },
+      {
+        "line": 409,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2,1"
+          }
+        ]
+      },
+      {
+        "line": 410,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          }
+        ]
+      },
+      {
+        "line": 411,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1,0"
+          }
+        ]
+      },
+      {
+        "line": 412,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1,0"
+          }
+        ]
+      },
+      {
+        "line": 413,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1,1"
+          }
+        ]
+      },
+      {
+        "line": 414,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1,1,0"
+          }
+        ]
+      },
+      {
+        "line": 415,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 416,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 417,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2,1,1,0"
+          }
+        ]
+      },
+      {
+        "line": 418,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 419,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 420,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 421,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 422,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 423,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,3,3"
+          }
+        ]
+      },
+      {
+        "line": 424,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,3,3"
+          }
+        ]
+      },
+      {
+        "line": 425,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 426,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_class.lst",
+    "sha256": "1f1c679cb9451b0730f8a154d25eefdd335a0d0addc15407ebe52e8a74524f7e",
+    "line": 405,
+    "record_key": "Alchemical Hedge Magician"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

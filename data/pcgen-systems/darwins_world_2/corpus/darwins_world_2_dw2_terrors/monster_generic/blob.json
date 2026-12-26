@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:41Z",
+  "data": {
+    "key": "Blob",
+    "name": "Blob",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,10,Swim,10"
+      },
+      {
+        "key": "FACE",
+        "value": "15"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|18"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS,CHA|-10"
+      },
+      {
+        "key": "LEGS",
+        "value": "0"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Weapon.Natural.Melee.Bludgeoning,*1,2d6"
+      },
+      {
+        "key": "SAB",
+        "value": "Acid (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Camouflage (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Improved Grab (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Immune to Severe Radiation"
+      },
+      {
+        "key": "SAB",
+        "value": "Protoplasmic Growth (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Irradiated (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Resistant (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Semi-Dormancy (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Swallow Whole (Ex)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Ooze:8"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Ooze"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ooze"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Ooze"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "4,7,10"
+      },
+      {
+        "key": "CR",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.280"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_races_creatures_a_l.lst",
+    "sha256": "eaeb20c4e7e38fc21bed8b408f0c3b1d8af48d69e0bd92fea80631519ae53b11",
+    "line": 11,
+    "record_key": "Blob"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

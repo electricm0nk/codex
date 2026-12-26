@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Soul Gem",
+    "name": "Soul Gem",
+    "description": "May be controlled by the spirit of a creature bound into a gemstone",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "May be controlled by the spirit of a creature bound into a gemstone"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_ability_race.lst",
+    "sha256": "0264974e9be7109cb6e1c4b26296626cc8be448c98e7b47e1aeba6c0b8dd3bbd",
+    "line": 17,
+    "record_key": "Soul Gem"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

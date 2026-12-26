@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:18Z",
+  "data": {
+    "key": "ENH_ALL1",
+    "name": "Enhanced Alloyx1",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "ENH_ALL1"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "ENH_ALL2,ENH_ALL3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PRETYPE:1,Armor],[PRETYPE:1,Light,Medium,Heavy]"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,EQMOD=Enhanced Alloyx1,EQMOD=CUSTH1,EQMOD=CUSTH2,EQMOD=CUSTH3,EQMOD=CUSTM1,EQMOD=CUSTM2,EQMOD=CUSTM3,EQMOD=CUSTL1,EQMOD=CUSTL2,EQMOD=CUSTL3,EQMOD=Custom Fitx1,EQMOD=Custom Fitx2,EQMOD=MOBILITY_ARMR_LT,EQMOD=MOBILITY_ARMR_MED,EQMOD=MOBILITY_ARMR_HVY,EQMOD=SBALL1,EQMOD=SBALL2,EQMOD=SBALM2,EQMOD=SBALM1,EQMOD=SBALH2,EQMOD=SBALH1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Armor.STACK"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_equipmods.lst",
+    "sha256": "eaecb88d795c7ce7fb742f255919c7c90d82e274bae59b8f3fa245692291155e",
+    "line": 40,
+    "record_key": "ENH_ALL1"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

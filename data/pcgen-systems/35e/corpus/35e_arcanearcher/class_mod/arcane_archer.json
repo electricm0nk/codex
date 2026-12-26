@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Arcane Archer",
+    "name": "Arcane Archer",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Arcane Archer",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "ArcaneArcher"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/arcane_archer/arcanearcher_classes_prestige.lst",
+    "sha256": "a669d99c3178b62ac9e7af590de7702ec752a001bdd6a97d6264c76cf951cf00",
+    "line": 7,
+    "record_key": "CLASS:Arcane Archer.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

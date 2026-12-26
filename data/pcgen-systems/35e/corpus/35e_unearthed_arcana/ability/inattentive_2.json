@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Trait ~ Inattentive",
+    "name": "Inattentive",
+    "description": "You are skilled at finishing simple tasks quickly, but you have a difficult time dealing with longer, more complex tasks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Inattentive"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Traits.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You are skilled at finishing simple tasks quickly, but you have a difficult time dealing with longer, more complex tasks."
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      },
+      {
+        "key": "BENEFIT",
+        "value": " Choose a skill that allows complex skill checks. You gain a +1 bonus on simple skill checks made using the chosen skill. Drawback - You take a -4 penalty on any complex skill checks made with the chosen skill. Special -  You can take this trait more than once. Its effects do not stack. Instead, choose a new eligible skill each time you select this trait. This trait is available only if your campaign includes the complex skill checks variant described earlier in this chapter."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 292,
+    "record_key": "Trait ~ Inattentive"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

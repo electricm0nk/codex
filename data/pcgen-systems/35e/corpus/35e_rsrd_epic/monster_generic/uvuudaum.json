@@ -1,0 +1,168 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Uvuudaum",
+    "name": "Uvuudaum",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,80,Climb,40"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|29|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|28"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|28"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|34"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|22"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|28"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|36"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlindsightRange|500|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|30"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FastHealing|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RegenerationRate|5"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Balance|Climb|Concentration|Craft (Alchemy)|Diplomacy|Escape Artist|Gather Information|Hide|Intimidate|Jump|Knowledge (Arcana)|Knowledge (History)|Knowledge (Local)|Knowledge (Religion)|Knowledge (The Planes)|Listen|Move Silently|Search|Sense Motive|Spellcraft|Spot|Swim|Tumble"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Martial|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Confusion Aura|Fast Healing|Regeneration|Resistance To Electricity|Wisdom Drain"
+      },
+      {
+        "key": "LEGS",
+        "value": "6"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Head Spike,Weapon.Natural.Ranged.Piercing,*1,10d6"
+      },
+      {
+        "key": "SR",
+        "value": "39"
+      },
+      {
+        "key": "DR",
+        "value": "10/Epic and Good"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:38"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Evil|Extraplanar"
+      },
+      {
+        "key": "TYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Outsider"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Extraplanar"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Evil"
+      },
+      {
+        "key": "CR",
+        "value": "27"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": " EpicMonsters(G-W)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=27|Confusion,14+CHA|Dimension Door,14+CHA|Dispel Magic (Greater),16+CHA|Displacement,13+CHA|Haste,13+CHA|Invisibility,12+CHA|Light,10+CHA|Mage Armor,11+CHA|Magic Missile,11+CHA|Polymorph,14+CHA|Shield,11+CHA|Stoneskin,14+CHA|True Strike,11+CHA|Web,12+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=27|Chain Lightning,16+CHA|Cone of Cold,15+CHA|Disintegrate,16+CHA|Dominate Person,15+CHA|Plane Shift,17+CHA|Prismatic Spray,17+CHA|Scrying,14+CHA|Teleport (Greater),17+CHA|Wall of Force,15+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=27|Resurrection,17+CHA|Time Stop,19+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_epic.lst",
+    "sha256": "a190592b33d3a882cecb9ad3c78924a5a67f628fdd8dd13198144717b5d0dd3c",
+    "line": 120,
+    "record_key": "Uvuudaum"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

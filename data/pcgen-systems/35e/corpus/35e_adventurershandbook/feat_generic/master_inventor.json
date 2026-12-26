@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Master Inventor",
+    "name": "Master Inventor",
+    "description": "You are proficient with your hands and have a keen intellect when dealing in the development of new tools and equipment. Imbuing items with magic is possible. The magic power is stored and is used to perform a task that would be impossible to do normally.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,Inventive Nature,Inventor,Tinkerer"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,TYPE.Craft=5"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Architecture and Engineering)=9"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,DEX=17,INT=19"
+      },
+      {
+        "key": "DESC",
+        "value": "You are proficient with your hands and have a keen intellect when dealing in the development of new tools and equipment. Imbuing items with magic is possible. The magic power is stored and is used to perform a task that would be impossible to do normally."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_feats.lst",
+    "sha256": "0471e107264a51dfd728a8e63ce060e5da689e728f7cf32a0fb33f6da495cf07",
+    "line": 25,
+    "record_key": "Master Inventor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

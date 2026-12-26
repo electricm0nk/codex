@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Alfheim's Bravery",
+    "name": "Alfheim's Bravery",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Holy Terror=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Charm"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 round"
+      },
+      {
+        "key": "RANGE",
+        "value": "100 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": " All allies and foes within a 100-ft.-radius burst centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": " Special (see text)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (Harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 464,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Holy Terror=6"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Holy Terror=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Charm"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 round"
+      },
+      {
+        "key": "RANGE",
+        "value": "100 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": " All allies and foes within a 100-ft.-radius burst centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": " Special (see text)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (Harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Holy Terror=6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells.lst",
+    "sha256": "cf27afffe500a2ae298eb4658571de8e3abb6414287e79219543806c1ac3d387",
+    "line": 15,
+    "record_key": "Alfheim's Bravery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

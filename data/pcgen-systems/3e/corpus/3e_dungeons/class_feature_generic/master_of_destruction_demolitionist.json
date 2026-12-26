@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:50:46Z",
+  "data": {
+    "key": "Master of Destruction ~ Demolitionist",
+    "name": "Master of Destruction",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Master of Destruction ~ Demolitionist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dungeons/dungeons_abilities_class.lst",
+    "sha256": "588330803d02a81ec923abcb9e60e164e32fd8aaef17a49c8da089cf7abe17da",
+    "line": 16,
+    "record_key": "Master of Destruction ~ Demolitionist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

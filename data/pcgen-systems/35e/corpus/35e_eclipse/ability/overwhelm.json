@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Overwhelm",
+    "name": "Overwhelm",
+    "description": "(6 CP). A character with this may choose to use Overwhelm Attacks. These function exactly as normal attacks but can drive opponents back 5 feet. Enemies resist as per Bull Rush. Note that this renders any subsequent attacks without a ranged weapon useless that round if it succeeds. Reach allows for subsequent attacks as well.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). A character with this may choose to use Overwhelm Attacks. These function exactly as normal attacks but can drive opponents back 5 feet. Enemies resist as per Bull Rush. Note that this renders any subsequent attacks without a ranged weapon useless that round if it succeeds. Reach allows for subsequent attacks as well."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 227,
+    "record_key": "Overwhelm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

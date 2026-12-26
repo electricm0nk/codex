@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Enchantment ~ Excellence",
+    "name": "Enchantment / Excellence",
+    "description": "Your items use your full attribute bonus to determine the DC of saving against them rather than the minimum required to cast the spell. This usually increases the sale price by 10%%, it does not increase the base cost for making an item.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Enchantment ~ Excellence"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.EnchantmentFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "Your items use your full attribute bonus to determine the DC of saving against them rather than the minimum required to cast the spell. This usually increases the sale price by 10%%, it does not increase the base cost for making an item."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.131"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 171,
+    "record_key": "Enchantment ~ Excellence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

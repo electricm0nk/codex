@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:25:07Z",
+  "data": {
+    "key": "Wand (Seductive Smile)",
+    "name": "Wand (Seductive Smile)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Wand of [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wand.Arcane"
+      },
+      {
+        "key": "WT",
+        "value": "0.0625"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Wand"
+      },
+      {
+        "key": "EQMOD",
+        "value": "SPL_CHRG|SPELLNAME[Seductive Smile]SPELLLEVEL[2]CASTERLEVEL[3]CHARGES[50]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_equip_rodsstaffswands.lst",
+    "sha256": "b6e2f672df5f245d62175321059c1152d55d563b4c20ee22375b399005720fc9",
+    "line": 22,
+    "record_key": "Wand (Seductive Smile)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

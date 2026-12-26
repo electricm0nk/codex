@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Sanctum",
+    "name": "Sanctum",
+    "description": "(6 CP). A character with Sanctum may establish a personal place of power (such as a building, grove, or dungeon) and gain +24 CP while inside it. The character must define what bonuses he or she gains when the sanctum is defined. These only apply in the Sanctum (no, you can't count that as Specialized).",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Sanctum_1a"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Sanctum"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). A character with Sanctum may establish a personal place of power (such as a building, grove, or dungeon) and gain +24 CP while inside it. The character must define what bonuses he or she gains when the sanctum is defined. These only apply in the Sanctum (no, you can't count that as Specialized)."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 685,
+    "record_key": "Sanctum"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

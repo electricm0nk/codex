@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Pimp",
+    "name": "Pimp",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Pimp"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 26,
+        "head": "CLASS:Pimp",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Pimp Slap,Skill Focus (Intimidate)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Intimidate=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "CLASS:Pimp",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "3"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Bluff|Handle Animal|Intimidate|Profession (Pimp)|Sense Motive|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Manage the Stable|Pimp Resistance to Disease"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Killer 'Do|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|Whip|Sap|TYPE=Dagger"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Keep Your Pimp Hand Strong|Lookin' Sharp|Movin' On Up"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|King of the Tenderloin"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_class.lst",
+    "sha256": "c8f47a54eadbb0c1923cdbdc8282c958d4c8f9e9faa0b6f1d45737a1bd4cadc9",
+    "line": 24,
+    "record_key": "Pimp"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

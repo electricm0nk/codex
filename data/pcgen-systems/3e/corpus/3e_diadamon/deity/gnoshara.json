@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Gnoshara",
+    "name": "Gnoshara",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Good,Law,Protection|PREALIGN:LG,LN,NG"
+      },
+      {
+        "key": "DESC",
+        "value": "Demigod"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Open scroll showing a golden key."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Patron of the Nation, Queen Goddess."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|City guards, officials, legislators, judges, barristers, counselors, patriots, and residents of the capitol"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.84"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_deity_3e.lst",
+        "line": 8,
+        "raw_tokens": [
+          {
+            "key": "DEITYWEAP",
+            "value": "Longspear"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Good,Law,Protection|PREALIGN:LG,LN,NG"
+      },
+      {
+        "key": "DESC",
+        "value": "Demigod"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Open scroll showing a golden key."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Patron of the Nation, Queen Goddess."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|City guards, officials, legislators, judges, barristers, counselors, patriots, and residents of the capitol"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.84"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Longspear"
+      }
+    ],
+    "description": "Demigod"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "19b0d2a507d7d28c4248b8432920d39c304f90d8569efee5a8bfccc0716f05f5",
+    "line": 54,
+    "record_key": "Gnoshara"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Reincarnation",
+    "name": "Reincarnation",
+    "raw_tokens": [
+      {
+        "key": "TEMPLATE",
+        "value": "%LIST"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Reset Race Movement"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OriginalMoveValue|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ReincarnateRaceMove|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Difference_In_Move|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Difference_In_Move|ReincarnateRaceMove-OriginalMoveValue"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "TEMPLATE|TYPE=Reincarnation"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Remove Racial Traits"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 846,
+    "record_key": "Reincarnation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

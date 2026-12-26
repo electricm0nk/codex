@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Eclipse Favored Enemy V",
+    "name": "Favored Enemy V",
+    "description": "+%1 vs. %2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Eclipse Favored Enemy V"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.AttackOption.FavoredEnemy"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "4,CATEGORY=Special Ability,Eclipse Favored Enemy I,Eclipse Favored Enemy II,Eclipse Favored Enemy III,Eclipse Favored Enemy IV"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FavoredEnemy5|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 vs. %2|FavoredEnemy5|%CHOICE"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Aberration|Animal|Beast|Construct|Dragon|Elemental|Fey|Giant|Humanoid (Aquatic)|Humanoid (Dwarf)|Humanoid (Elf)|Humanoid (Gnoll)|Humanoid (Gnome)|Humanoid (Goblinoid)|Humanoid (Halfling)|Humanoid (Human)|Humanoid (Orc)|Humanoid (Reptilian)|Magical Beast|NUMCHOICES=1|Ooze|Outsider (Air)|Outsider (Chaotic)|Outsider (Earth)|Outsider (Evil)|Outsider (Fire)|Outsider (Good)|Outsider (Lawful)|Outsider (Water)|Plant|Shapechanger|Undead|Vermin"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredEnemy5|FavoredEnemyCount-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredEnemyCount|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 946,
+    "record_key": "Eclipse Favored Enemy V"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

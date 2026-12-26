@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Advanced Combat Martial Arts",
+    "name": "Advanced Combat Martial Arts",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Advanced Combat Martial Arts",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "MysteryMan"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/009_talking_bout_my_reputation/moderndispatch009_feats.lst",
+    "sha256": "779e229dc50d542284402b9a2b8e829b2c7415114eebf756a06218053279e293",
+    "line": 21,
+    "record_key": "CATEGORY=FEAT|Advanced Combat Martial Arts.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

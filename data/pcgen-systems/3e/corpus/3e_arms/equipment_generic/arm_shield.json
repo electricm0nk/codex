@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Arm Shield",
+    "name": "Arm Shield",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "SHIELD|Shield (Heavy)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Shield.Large.Heavy.Metal"
+      },
+      {
+        "key": "COST",
+        "value": "6170"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Shield (Large/Metal)"
+      },
+      {
+        "key": "EQMOD",
+        "value": "ADAMANT_SHLD.PLUS1S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      },
+      {
+        "key": "SPROP",
+        "value": "A weapon is held in the hand wearing the arm shield can not be removed except by the will of the bearer."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_armorshield_specific.lst",
+    "sha256": "e01e5ec622e309821e990f7f17df5757abd7a07d563d1f75dd4cd8b4aba85672",
+    "line": 65,
+    "record_key": "Arm Shield"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

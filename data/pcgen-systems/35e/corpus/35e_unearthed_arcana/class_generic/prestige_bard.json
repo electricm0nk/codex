@@ -1,0 +1,397 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Prestige Bard",
+    "name": "Prestige Bard",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|PBrd"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 821,
+        "head": "CLASS:Prestige Bard",
+        "raw_tokens": [
+          {
+            "key": "!PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "!PRECLASS",
+            "value": "1,Bard=1"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,TYPE.Knowledge=4,TYPE.Perform=8"
+          },
+          {
+            "key": "PRESPELLSCHOOL",
+            "value": "1,Divination=1"
+          },
+          {
+            "key": "PRESPELLSCHOOL",
+            "value": "1,Enchantment=1"
+          },
+          {
+            "key": "PRESPELLSCHOOL",
+            "value": "1,Illusion=1"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "line": 823,
+        "head": "CLASS:Prestige Bard",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|Concentration|TYPE=Craft|Decipher Script|Diplomacy|Disguise|Escape Artist|Gather Information|Hide|Jump|TYPE=Knowledge|Listen|Move Silently|TYPE=Perform|TYPE=Profession|Sense Motive|Sleight of Hand|Speak Language|Spellcraft|Swim|Tumble|Use Magic Device"
+          }
+        ]
+      },
+      {
+        "line": 825,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bard ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 827,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|SCHOOL.Divination|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|SCHOOL.Enchantment|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Illusion|2"
+          }
+        ]
+      },
+      {
+        "line": 828,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|SCHOOL.Necromancy|-2"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|SCHOOL:Evocation|-2"
+          }
+        ]
+      },
+      {
+        "line": 829,
+        "head": "1",
+        "raw_tokens": []
+      },
+      {
+        "line": 830,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Prestige Bard Unique Spells|1"
+          }
+        ]
+      },
+      {
+        "line": 832,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BardicKnowledgeLvl|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BardicKnowledge|BardicKnowledgeLvl"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bard ~ Bardic Knowledge"
+          }
+        ]
+      },
+      {
+        "line": 833,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BardicMusicLvl|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BardicMusicTimes|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|InspireDurationBase|5"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bard ~ Bardic Music"
+          }
+        ]
+      },
+      {
+        "line": 835,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|InspireCourageSaves,InspireCourageAttack,InspireCourageDamage|1+floor(InspireCourageLVL/5)-max(floor((InspireCourageLVL+4)/6),1)"
+          }
+        ]
+      },
+      {
+        "line": 837,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Bardic Music ~ Countersong|Bardic Music ~ Fascinate|Bardic Music ~ Inspire Courage|PRESKILL:1,TYPE.Perform=8|PREVARGTEQ:BardicMusicLvl,1"
+          }
+        ]
+      },
+      {
+        "line": 838,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Bardic Music ~ Inspire Competence|PRESKILL:1,TYPE.Perform=11|PREVARGTEQ:BardicMusicLvl,3"
+          }
+        ]
+      },
+      {
+        "line": 839,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Bardic Music ~ Inspire Greatness|PRESKILL:1,TYPE.Perform=17|PREVARGTEQ:BardicMusicLvl,7"
+          }
+        ]
+      },
+      {
+        "line": 840,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Bardic Music ~ Song of Freedom|PRESKILL:1,TYPE.Perform=20|PREVARGTEQ:BardicMusicLvl,9"
+          }
+        ]
+      },
+      {
+        "line": 841,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Bardic Music ~ Inspire Heroics|PRESKILL:1,TYPE.Perform=23|PREVARGTEQ:BardicMusicLvl,11"
+          }
+        ]
+      },
+      {
+        "line": 843,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Bardic Music ~ Suggestion|PRESKILL:1,TYPE.Perform=26|PREVARGTEQ:BardicMusicLvl,13"
+          }
+        ]
+      },
+      {
+        "line": 844,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Bardic Music ~ Mass Suggestion|PRESKILL:1,TYPE.Perform=26|PREVARGTEQ:BardicMusicLvl,13"
+          }
+        ]
+      },
+      {
+        "line": 846,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 847,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 848,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 849,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 850,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 851,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 852,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 853,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 854,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 855,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 856,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 819,
+    "record_key": "Prestige Bard"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

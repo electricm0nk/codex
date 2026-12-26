@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:51Z",
+  "data": {
+    "key": "Ring of the Balor",
+    "name": "Ring of the Balor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Artifact.Minor.Ring"
+      },
+      {
+        "key": "COST",
+        "value": "999999"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_equip_artifacts.lst",
+    "sha256": "48d180a6cf17395bb37800caba58a7db6f7e70ffe9f61a03e8048630168b6b0b",
+    "line": 4,
+    "record_key": "Ring of the Balor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "Laser torch",
+    "name": "Laser torch",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "HighTechGoods.Tools"
+      },
+      {
+        "key": "COST",
+        "value": "250"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.114"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_equip.lst",
+    "sha256": "43e9473d2bc6ad82f45af2f4df9117e05778e81947d108c7d96e875739fc15b9",
+    "line": 88,
+    "record_key": "Laser torch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

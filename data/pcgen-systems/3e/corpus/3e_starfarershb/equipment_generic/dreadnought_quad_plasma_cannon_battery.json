@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "Dreadnought Quad Plasma Cannon(Battery)",
+    "name": "Dreadnought Quad Plasma Cannon(Battery)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.ShipWeapon.Fire"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "10d10"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap. 9"
+      },
+      {
+        "key": "SPROP",
+        "value": "Damage is x4; Targeting Computer(+5 Attck bonus); Firing Arc:Turret(20)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|All facing Battery/Attack"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_equip_weap_ranged.lst",
+    "sha256": "db6b6d7b43b410970315acd450101a79f29573ff9c0398d688f956dba3ec56b4",
+    "line": 123,
+    "record_key": "Dreadnought Quad Plasma Cannon(Battery)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

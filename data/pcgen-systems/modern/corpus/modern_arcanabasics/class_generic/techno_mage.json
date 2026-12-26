@@ -1,0 +1,278 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Techno Mage",
+    "name": "Techno Mage",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaAdvancedClasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 167,
+        "head": "CLASS:Techno Mage",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "4,Computer Use=6,Craft (Electronic)=6,Knowledge (Arcane Lore)=6,Repair=6"
+          }
+        ]
+      },
+      {
+        "line": 169,
+        "head": "CLASS:Techno Mage",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Computer Use|Concentration|Craft (Chemical)|Craft (Electronic)|Craft (Mechanical)|Craft (Pharmaceutical)|Decipher Script|Demolitions|Disable Device|Investigate|Knowledge (Arcane Lore)|Knowledge (Art)|Knowledge (Current Events)|Knowledge (History)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Knowledge (Technology)|Read/Write Language|Repair|Research|SPEAK LANGUAGE|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 171,
+        "head": "CLASS:Techno Mage",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "YES"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Techno Mage|CL"
+          }
+        ]
+      },
+      {
+        "line": 173,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Techno Mage=0|Daze,Detect Magical Aura,Light,Mage Hand,Message,Prestidigitation,Read Magic,Resistance|Techno Mage=1|Burning Hands,Cause Fear,Change Self,Comprehend Languages,Feather Fall,Hold Portal,Jump,Mage Armor,Magic Missile,Magic Weapon,Power Device,Ray of Fatigue,Shield,Sleep,True Strike|Techno Mage=2|Arcane Lock,Blur,Darkvision,Enhance Ability,Glitterdust,Invisibility,Knock,Levitate,Locate Object,Magic Mouth,Protection from Arrows/Bullets,Resist Energy,See Invisibility,Spider Climb,Web|Techno Mage=3|Dispel Magic,Displacement,Fireball,Flaming Projectiles,Greater Magic Weapon,Halt Undead,Haste,Hold Person,Invisibility Sphere,Keen Edge,Lightning Bolt,Slow,Tongues,Water Breathing|Techno Mage=4|Animate Dead,Arcane Eye,Bestow Curse,Confusion,Dimension Door,Energy Trap,Fear,Ice Storm,Minor Globe of Invulnerability,Remove Curse,Shout,Stoneskin,Wall of Fire,Wall of Ice|Techno Mage=5|Cloudkill,Cone of Cold,Hold Monster,Passwall,Phantom Watchdog,Telekinesis,Wall of Force,Wall of Iron,Wall of Stone"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Techno Mage ~ Arcane Skills"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Techno Mage ~ Machine Empathy"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Techno Mage Feat|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Techno Mage ~ Program Spell"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Techno Mage ~ Create Homunculus"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Techno Mage Spontaneous Casting|1"
+          }
+        ]
+      },
+      {
+        "line": 180,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Techno Mage Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 181,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spell Focus Selection|1"
+          }
+        ]
+      },
+      {
+        "line": 182,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,3,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Techno Mage ~ Online Casting"
+          }
+        ]
+      },
+      {
+        "line": 183,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Techno Mage Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 184,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,3,3,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Techno Mage ~ Quicken Spell"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_classes_advanced.lst",
+    "sha256": "0b7fa864118708328483690eba49e89d6c493d9975648eb3675519a48c449730",
+    "line": 165,
+    "record_key": "Techno Mage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

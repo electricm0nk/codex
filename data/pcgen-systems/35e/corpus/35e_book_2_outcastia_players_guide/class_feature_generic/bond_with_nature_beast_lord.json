@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Bond With Nature ~ Beast Lord",
+    "name": "Bond With Nature",
+    "description": "Gain Bond With Nature as a bonus feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bond With Nature ~ Beast Lord"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain Bond With Nature as a bonus feat."
+      },
+      {
+        "key": "DESC",
+        "value": "You gain an additional +2 to checks made using this feat, and can accurately predict weather 100%% of the time 36 hours into the future.|PRETEMPLATE:1,Has Bond With Nature Feat"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 39,
+    "record_key": "Bond With Nature ~ Beast Lord"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

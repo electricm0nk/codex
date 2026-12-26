@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Improved Disarm",
+    "name": "Improved Disarm",
+    "description": "The character does not suffer an attack of opportunity when the character attempts to disarm an opponent, nor does the opponent have a chance to disarm.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Expertise"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=13"
+      },
+      {
+        "key": "DESC",
+        "value": "The character does not suffer an attack of opportunity when the character attempts to disarm an opponent, nor does the opponent have a chance to disarm."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_feats_srd.lst",
+    "sha256": "afbfc67a5d4634f2aaba82c5f1d8506847ec1d1f6a140ec27389a3da3e1f063a",
+    "line": 33,
+    "record_key": "Improved Disarm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

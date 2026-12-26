@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Cone of Cold",
+    "name": "Cone of Cold",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Cone of Cold",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Moon=6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/slayers_guides/amazons/slayersamazonsspells.lst",
+    "sha256": "3a7d94dc0e935a959273a7e049152fe8b543e224b3271e54a690897a5ad80c96",
+    "line": 12,
+    "record_key": "Cone of Cold.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

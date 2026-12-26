@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Fire ~ Breath of Puruza",
+    "name": "Path of Fire / Breath of Puruza",
+    "description": "Witches with this ability may support their life processes with Power rather than relying on metabolic activity. This can override paralysis or agony for 2 Power, or suspend the need to eat or drink for up a week by spending 2 Power per day. A character with appalling injuries, such as a sucking chest wound or with his or her heart ripped out, can survive for a time by spending 2 Power per 10 points of damage beyond what they could normally endure, though this lasts only 10 minutes per Power spent. As a side benefit, they can automatically resist poisons and drugs while their metabolisms are shut down ~ although they will take effect later and can pretend to be dead quite effectively by shutting down their pulse, respiration, and production of body heat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Fire ~ Breath of Puruza"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_6a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "Witches with this ability may support their life processes with Power rather than relying on metabolic activity. This can override paralysis or agony for 2 Power, or suspend the need to eat or drink for up a week by spending 2 Power per day. A character with appalling injuries, such as a sucking chest wound or with his or her heart ripped out, can survive for a time by spending 2 Power per 10 points of damage beyond what they could normally endure, though this lasts only 10 minutes per Power spent. As a side benefit, they can automatically resist poisons and drugs while their metabolisms are shut down ~ although they will take effect later and can pretend to be dead quite effectively by shutting down their pulse, respiration, and production of body heat."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 705,
+    "record_key": "The Path of Fire ~ Breath of Puruza"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

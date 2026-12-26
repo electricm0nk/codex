@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Vivilor ~ Tentacles",
+    "name": "Tentacles",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vivilor ~ Tentacles"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VivA"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Vivilor Grasping Tentacles"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|REACH|10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_monsters.lst",
+    "sha256": "8cf128ee5d6fd0ba144f69b7bb4cee8544e218ee12f109ebff4538c20805da62",
+    "line": 44,
+    "record_key": "Vivilor ~ Tentacles"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

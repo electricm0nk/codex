@@ -1,0 +1,366 @@
+{
+  "campaign": "BP - Faeries",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "faeries_abilitycategories.lst",
+      "faeries_companionmods.lst",
+      "faeries_kits.lst"
+    ],
+    "not_ingested": {
+      "3e/dragonwing_games/bastion_press/faeries/faeries_abilitycategories.lst": {
+        "rows": 8,
+        "tag": "ABILITYCATEGORY"
+      },
+      "3e/dragonwing_games/bastion_press/faeries/faeries_companionmods.lst": {
+        "rows": 4,
+        "tag": "COMPANIONMOD"
+      },
+      "3e/dragonwing_games/bastion_press/faeries/faeries_kits.lst": {
+        "rows": 97,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/dragonwing_games/bastion_press/faeries/faeries_abilities_aspects.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_abilities_class.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_abilities_racial.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_abilitycategories.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_classes.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_companionmods.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_deities.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_domains.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_equipment.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_equipmods.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_feats.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_kits.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_languages.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_races.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_skills.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_spells.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_templates.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_templates_aspects.lst",
+      "3e/dragonwing_games/bastion_press/faeries/faeries_templates_focus.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_faeries",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 84,
+      "pcgen": 84
+    },
+    "class": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 61,
+      "pcgen": 61
+    },
+    "deity": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "domain": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 77,
+      "pcgen": 77
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 21,
+      "pcgen": 21
+    },
+    "feat": {
+      "excluded": {},
+      "held": 18,
+      "pcgen": 18
+    },
+    "language": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "monster": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 30,
+      "pcgen": 30
+    },
+    "race": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 80,
+      "pcgen": 80
+    },
+    "skill": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "spell": {
+      "excluded": {},
+      "held": 69,
+      "pcgen": 69
+    },
+    "template": {
+      "excluded": {},
+      "held": 63,
+      "pcgen": 63
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 1,
+    "pi_review": "not needed",
+    "records_processed": 599,
+    "records_redacted": 1,
+    "third_party_copyright_lines": [
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/dragonwing_games/bastion_press/faeries/faeries.pcc",
+  "rows": {
+    "mod_rows_as_records": 62,
+    "mod_rows_merged": 39,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "faeries_classes.lst:100",
+        "faeries_classes.lst:101",
+        "faeries_classes.lst:102",
+        "faeries_classes.lst:103",
+        "faeries_classes.lst:116",
+        "faeries_classes.lst:117",
+        "faeries_classes.lst:119",
+        "faeries_classes.lst:120",
+        "faeries_classes.lst:121",
+        "faeries_classes.lst:122",
+        "faeries_classes.lst:123",
+        "faeries_classes.lst:124",
+        "faeries_classes.lst:125",
+        "faeries_classes.lst:126",
+        "faeries_classes.lst:127",
+        "faeries_classes.lst:128",
+        "faeries_classes.lst:138",
+        "faeries_classes.lst:139",
+        "faeries_classes.lst:140",
+        "faeries_classes.lst:141",
+        "faeries_classes.lst:142",
+        "faeries_classes.lst:143",
+        "faeries_classes.lst:144",
+        "faeries_classes.lst:145",
+        "faeries_classes.lst:146",
+        "faeries_classes.lst:147",
+        "faeries_classes.lst:15",
+        "faeries_classes.lst:158",
+        "faeries_classes.lst:159",
+        "faeries_classes.lst:16",
+        "faeries_classes.lst:160",
+        "faeries_classes.lst:162",
+        "faeries_classes.lst:163",
+        "faeries_classes.lst:164",
+        "faeries_classes.lst:165",
+        "faeries_classes.lst:166",
+        "faeries_classes.lst:167",
+        "faeries_classes.lst:168",
+        "faeries_classes.lst:169",
+        "faeries_classes.lst:17",
+        "faeries_classes.lst:170",
+        "faeries_classes.lst:171",
+        "faeries_classes.lst:18",
+        "faeries_classes.lst:181",
+        "faeries_classes.lst:182",
+        "faeries_classes.lst:183",
+        "faeries_classes.lst:184",
+        "faeries_classes.lst:185",
+        "faeries_classes.lst:186",
+        "faeries_classes.lst:187",
+        "faeries_classes.lst:188",
+        "faeries_classes.lst:189",
+        "faeries_classes.lst:19",
+        "faeries_classes.lst:190",
+        "faeries_classes.lst:20",
+        "faeries_classes.lst:203",
+        "faeries_classes.lst:204",
+        "faeries_classes.lst:206",
+        "faeries_classes.lst:208",
+        "faeries_classes.lst:209",
+        "faeries_classes.lst:21",
+        "faeries_classes.lst:210",
+        "faeries_classes.lst:211",
+        "faeries_classes.lst:212",
+        "faeries_classes.lst:213",
+        "faeries_classes.lst:214",
+        "faeries_classes.lst:215",
+        "faeries_classes.lst:216",
+        "faeries_classes.lst:217",
+        "faeries_classes.lst:22",
+        "faeries_classes.lst:228",
+        "faeries_classes.lst:229",
+        "faeries_classes.lst:23",
+        "faeries_classes.lst:230",
+        "faeries_classes.lst:231",
+        "faeries_classes.lst:232",
+        "faeries_classes.lst:233",
+        "faeries_classes.lst:234",
+        "faeries_classes.lst:235",
+        "faeries_classes.lst:236",
+        "faeries_classes.lst:237",
+        "faeries_classes.lst:238",
+        "faeries_classes.lst:239",
+        "faeries_classes.lst:24",
+        "faeries_classes.lst:240",
+        "faeries_classes.lst:241",
+        "faeries_classes.lst:242",
+        "faeries_classes.lst:243",
+        "faeries_classes.lst:244",
+        "faeries_classes.lst:245",
+        "faeries_classes.lst:246",
+        "faeries_classes.lst:247",
+        "faeries_classes.lst:248",
+        "faeries_classes.lst:249",
+        "faeries_classes.lst:25",
+        "faeries_classes.lst:250",
+        "faeries_classes.lst:251",
+        "faeries_classes.lst:252",
+        "faeries_classes.lst:253",
+        "faeries_classes.lst:254",
+        "faeries_classes.lst:255",
+        "faeries_classes.lst:256",
+        "faeries_classes.lst:257",
+        "faeries_classes.lst:258",
+        "faeries_classes.lst:259",
+        "faeries_classes.lst:260",
+        "faeries_classes.lst:261",
+        "faeries_classes.lst:262",
+        "faeries_classes.lst:263",
+        "faeries_classes.lst:264",
+        "faeries_classes.lst:265",
+        "faeries_classes.lst:37",
+        "faeries_classes.lst:38",
+        "faeries_classes.lst:39",
+        "faeries_classes.lst:40",
+        "faeries_classes.lst:41",
+        "faeries_classes.lst:42",
+        "faeries_classes.lst:43",
+        "faeries_classes.lst:44",
+        "faeries_classes.lst:45",
+        "faeries_classes.lst:46",
+        "faeries_classes.lst:56",
+        "faeries_classes.lst:57",
+        "faeries_classes.lst:58",
+        "faeries_classes.lst:59",
+        "faeries_classes.lst:60",
+        "faeries_classes.lst:61",
+        "faeries_classes.lst:62",
+        "faeries_classes.lst:63",
+        "faeries_classes.lst:64",
+        "faeries_classes.lst:65",
+        "faeries_classes.lst:75",
+        "faeries_classes.lst:76",
+        "faeries_classes.lst:77",
+        "faeries_classes.lst:78",
+        "faeries_classes.lst:79",
+        "faeries_classes.lst:80",
+        "faeries_classes.lst:81",
+        "faeries_classes.lst:82",
+        "faeries_classes.lst:83",
+        "faeries_classes.lst:84",
+        "faeries_classes.lst:94",
+        "faeries_classes.lst:95",
+        "faeries_classes.lst:96",
+        "faeries_classes.lst:97",
+        "faeries_classes.lst:98",
+        "faeries_classes.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "faeries_classes.lst:10",
+        "faeries_classes.lst:110",
+        "faeries_classes.lst:112",
+        "faeries_classes.lst:114",
+        "faeries_classes.lst:12",
+        "faeries_classes.lst:135",
+        "faeries_classes.lst:137",
+        "faeries_classes.lst:14",
+        "faeries_classes.lst:154",
+        "faeries_classes.lst:156",
+        "faeries_classes.lst:178",
+        "faeries_classes.lst:180",
+        "faeries_classes.lst:197",
+        "faeries_classes.lst:199",
+        "faeries_classes.lst:201",
+        "faeries_classes.lst:224",
+        "faeries_classes.lst:226",
+        "faeries_classes.lst:32",
+        "faeries_classes.lst:34",
+        "faeries_classes.lst:36",
+        "faeries_classes.lst:53",
+        "faeries_classes.lst:55",
+        "faeries_classes.lst:72",
+        "faeries_classes.lst:74",
+        "faeries_classes.lst:91",
+        "faeries_classes.lst:93"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 785
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/dragonwing_games/bastion_press/faeries/faeries.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/dragonwing_games/bastion_press/faeries/faeries.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/dragonwing_games/bastion_press/faeries/faeries_abilitycategories.lst\"",
+      "what": "8 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/dragonwing_games/bastion_press/faeries/faeries_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/dragonwing_games/bastion_press/faeries/faeries_companionmods.lst\"",
+      "what": "4 row(s) of 1 COMPANIONMOD file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/dragonwing_games/bastion_press/faeries/faeries_companionmods.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/dragonwing_games/bastion_press/faeries/faeries_kits.lst\"",
+      "what": "97 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/dragonwing_games/bastion_press/faeries/faeries_kits.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/3e/corpus/3e_faeries -path '*_mod/*.json' | wc -l",
+      "what": "62 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "faeries_spells.lst"
+    }
+  ]
+}

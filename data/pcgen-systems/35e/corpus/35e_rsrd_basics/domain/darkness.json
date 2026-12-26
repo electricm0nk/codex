@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Darkness",
+    "name": "Darkness",
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Blind-Fight"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "DivineDomainsandSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Free Blind-Fight feat."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Darkness=1|Obscuring Mist|Darkness=2|Blindness/Deafness|Darkness=3|Blacklight|Darkness=4|Armor of Darkness|Darkness=5|Summon Monster V|Darkness=6|Prying Eyes|Darkness=7|Nightmare|Darkness=8|Power Word Blind|Darkness=9|Power Word Kill"
+      }
+    ],
+    "description": "Free Blind-Fight feat."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_domains.lst",
+    "sha256": "bea45d888b7da2c0e09c5354984eb82c910bcbbb29df053adbeb9b63fa8c1711",
+    "line": 35,
+    "record_key": "Darkness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

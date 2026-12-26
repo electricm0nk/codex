@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Doppler Staff",
+    "name": "Doppler Staff",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "FX.Staff.Incantation"
+      },
+      {
+        "key": "COST",
+        "value": "41"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "EQMOD",
+        "value": "CHARGED_ITEM_50|CHARGES[50]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=ATWILL|CASTERLEVEL=11|Control Weather,17"
+      },
+      {
+        "key": "SPROP",
+        "value": "Enables the user to cast a Control Weather incantation without secondary casters. Grants a +4 equipment bonus to all Knowledge (arcane lore) checks to complete the incantation. Each attempted use costs one charge."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_fx.lst",
+    "sha256": "ee06518ae09f169cad042f602f835c791d24bb5a8df5f288b10d287bc9774797",
+    "line": 33,
+    "record_key": "Doppler Staff"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

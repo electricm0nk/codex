@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Witchcraft Tracker",
+    "name": "Witchcraft Tracker",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchcraftPowerPoints|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchcraftWillDC|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Witchcraft Abilities|3|PREABILITY:2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Witchcraft Abilities|4|PREABILITY:3,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Advanced Witchcraft Ability|6*count(\"ABILITIES\",\"NAME=Witchcraft / Advanced\",\"CATEGORY=Special Ability\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchcraftPowerPoints|(((STRSCORE+DEXSCORE+CONSCORE)/3)+(0.5000001))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchcraftWillDC|CHA+13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+    "sha256": "87ad8a75111719eb809cdf291cea91f050fc6909ffd47f59d77216aecf89c266",
+    "line": 97,
+    "record_key": "Witchcraft Tracker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

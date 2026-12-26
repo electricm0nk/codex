@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Demerit_Addictions ~ Dependencies_3",
+    "name": "Addictions / Dependencies / 3",
+    "description": "where you absolutely HAVE to have something or other - are a variant. If you weaken and/or might eventually die if you are not immersed in water every day, you have a dependence. In fantasy worlds full of magic and/or psychic powers, people may be dependent on very odd things indeed. More commonly, people are dependent on medications - or perhaps regular doses of the antidote to that slow poison that someone slipped them.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Demerit_Addictions ~ Dependencies_3"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Demerits"
+      },
+      {
+        "key": "DESC",
+        "value": "where you absolutely HAVE to have something or other - are a variant. If you weaken and/or might eventually die if you are not immersed in water every day, you have a dependence. In fantasy worlds full of magic and/or psychic powers, people may be dependent on very odd things indeed. More commonly, people are dependent on medications - or perhaps regular doses of the antidote to that slow poison that someone slipped them."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 211,
+    "record_key": "Demerit_Addictions ~ Dependencies_3"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

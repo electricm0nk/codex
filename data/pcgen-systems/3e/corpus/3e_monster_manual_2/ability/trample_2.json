@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:56Z",
+  "data": {
+    "key": "Trample ~ Scorpionfolk",
+    "name": "Trample",
+    "description": "As a standard action during its turn each round, a scorpionfolk can trample opponents at least one size category smaller than itself. This attack deals 1d8+6 points of bludgeoning damage. A trampled opponent can attempt either an attack of opportunity at a -4 penalty or a Reflex save (DC 20) for half damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trample ~ Scorpionfolk"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ScorpionfolkRaceAbility.RaceAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action during its turn each round, a scorpionfolk can trample opponents at least one size category smaller than itself. This attack deals 1d8+6 points of bludgeoning damage. A trampled opponent can attempt either an attack of opportunity at a -4 penalty or a Reflex save (DC 20) for half damage."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.221"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/monster_manual_2/mm2_abilities.lst",
+    "sha256": "fc1c4a38227e3796e6e726683dbbfcf54a45fa773049de465cf17cd5b1242a76",
+    "line": 18,
+    "record_key": "Trample ~ Scorpionfolk"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

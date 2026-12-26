@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:45Z",
+  "data": {
+    "key": "Fast Plus",
+    "name": "Fast Plus",
+    "description": "Advancements in science coupled with your drive to excel enable you to progress faster toward becoming a truly dexterous hero",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "You cannot select more than one talent from a single talent tree, and each time you select this feat, you must choose a different pair of talents."
+      },
+      {
+        "key": "DESC",
+        "value": "Advancements in science coupled with your drive to excel enable you to progress faster toward becoming a truly dexterous hero"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Fast Plus Talent|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureOccupationsSkillsFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_feats.lst",
+    "sha256": "6dbc4beca326b409a09bc982d5ad421de599eebd6bcf61d044bf8f8851bae6bc",
+    "line": 15,
+    "record_key": "Fast Plus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

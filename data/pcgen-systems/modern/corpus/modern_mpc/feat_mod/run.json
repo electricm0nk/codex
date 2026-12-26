@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Run",
+    "name": "Run",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Run",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Survivalist"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats.lst",
+    "sha256": "d0b6654e7f7876688f8ba6150d9f5c80fb420b8c08e8625c5d3dbb08dd536b08",
+    "line": 113,
+    "record_key": "CATEGORY=FEAT|Run.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Half-Dragon OCS",
+    "name": "Half-Dragon",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Dragon OCS"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "1"
+      },
+      {
+        "key": "!PRERACE",
+        "value": "1,RACESUBTYPE=HalfDragon"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Half-Dragon Parentage Choice|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|RacialStatStr|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|RacialStatDex|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|RacialStatCon|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|RacialStatInt|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|RacialStatWis|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|RacialStatCha|TYPE=Racial"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_templates.lst",
+    "sha256": "1ddbf7a84878c1eb9e958684bb1597639f8be5c9975a3e6cef11201b5b2d36fa",
+    "line": 7,
+    "record_key": "Half-Dragon OCS"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

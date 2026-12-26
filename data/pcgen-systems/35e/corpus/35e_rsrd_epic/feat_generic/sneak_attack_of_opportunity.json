@@ -1,0 +1,215 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicRogue",
+      "EpicArcaneTrickster",
+      "EpicAssassin",
+      "GuardianParamount",
+      "PerfectWight"
+    ],
+    "key": "Sneak Attack of Opportunity",
+    "name": "Sneak Attack of Opportunity",
+    "description": "Any attack of opportunity you make is considered a sneak attack.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.Opportunist"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SneakAttackDice,8"
+      },
+      {
+        "key": "DESC",
+        "value": "Any attack of opportunity you make is considered a sneak attack."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 479,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRogue"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 577,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicArcaneTrickster"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 591,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicAssassin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 926,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "GuardianParamount"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 998,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "PerfectWight"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 261,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRogue"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 359,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicArcaneTrickster"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 373,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicAssassin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 708,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "GuardianParamount"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 780,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "PerfectWight"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.Opportunist"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SneakAttackDice,8"
+      },
+      {
+        "key": "DESC",
+        "value": "Any attack of opportunity you make is considered a sneak attack."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicRogue"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicArcaneTrickster"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicAssassin"
+      },
+      {
+        "key": "TYPE",
+        "value": "GuardianParamount"
+      },
+      {
+        "key": "TYPE",
+        "value": "PerfectWight"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 138,
+    "record_key": "Sneak Attack of Opportunity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

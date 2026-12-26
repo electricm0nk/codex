@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Boar_Pack",
+    "name": "Boar",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Boar_Pack"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CompanionPackChoice"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Boar_Companion"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Companion Pack|8"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Companion Pack|Boar"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_abilities_animalchoices.lst",
+    "sha256": "7d933a5d71387fb06ebe7f58235f0c9a139a6ddffffa6dac14442992512dec3e",
+    "line": 106,
+    "record_key": "Boar_Pack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:37Z",
+  "data": {
+    "key": "Tail Slam",
+    "name": "Tail Slam",
+    "description": "You are trained to use your powerful tail and flukes as a weapon",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Merfolk,Half-Merrow"
+      },
+      {
+        "key": "DESC",
+        "value": "You are trained to use your powerful tail and flukes as a weapon"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_feats.lst",
+    "sha256": "d6fcd41bef82c1cb686935c57ccb7d5245b52d35bc7ad36251f03d6d6df474e6",
+    "line": 34,
+    "record_key": "Tail Slam"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

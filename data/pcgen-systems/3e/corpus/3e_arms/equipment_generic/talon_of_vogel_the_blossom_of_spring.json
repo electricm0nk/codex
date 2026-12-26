@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Talon of Vogel ~ The Blossom of Spring",
+    "name": "The Blossom of Spring",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Talon of Vogel ~ The Blossom of Spring"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Artifact"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Blossom of Spring|TIMES=ATWILL|CASTERLEVEL=20|Control Water|Cure Critical Wounds|Freedom of movement|Plant Growth|Speak with Plants|Water Breathing"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Blossom of Spring|TIMES=1|CASTERLEVEL=20|True Resurrection"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Blossom of Spring|TIMES=3|CASTERLEVEL=20|Greater Restoration|Mass Heal|Regenerate"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,WIS|-1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Any adult who holds the blossom instantly becomes a youth again. Constantly under the effect of a death ward."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_wondrous.lst",
+    "sha256": "78871c8ee031c6f5b6ce39b419ed831f0438b5534aad7efe41c5ce995def2596",
+    "line": 31,
+    "record_key": "Talon of Vogel ~ The Blossom of Spring"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

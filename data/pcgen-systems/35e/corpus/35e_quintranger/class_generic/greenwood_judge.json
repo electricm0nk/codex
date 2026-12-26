@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Greenwood Judge",
+    "name": "Greenwood Judge",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "EXCLASS",
+        "value": "Ex Greenwood Judge"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|GJ"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 217,
+        "head": "CLASS:Greenwood Judge",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "4,CATEGORY=FEAT,Track,Leadership,Negotiator,Wild Empathy"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,NG,CG"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "5,Diplomacy=12,Knowledge (Local)=8,Knowledge (Nature)=10,Sense Motive=12,Survival=12"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must have been declared outlaw by a nearby court of law"
+          }
+        ]
+      },
+      {
+        "line": 219,
+        "head": "CLASS:Greenwood Judge",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Diplomacy|Gather Information|Hide|Jump|Knowledge (local)|Knowledge (Nature)|Listen|Move Silently|Ride|Sense Motive|Spot|Survival"
+          }
+        ]
+      },
+      {
+        "line": 222,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|GreenwoodSignalTimes|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Code of Conduct ~ GWJ|Commonwealth of the Forest|Greenwood Leadership|Greenwood Signal"
+          }
+        ]
+      },
+      {
+        "line": 223,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mark of the Greenwood Foe|Paladin ~ Detect Evil"
+          }
+        ]
+      },
+      {
+        "line": 224,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|GreenwoodSignalTimes|1"
+          }
+        ]
+      },
+      {
+        "line": 225,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Discern Lies"
+          }
+        ]
+      },
+      {
+        "line": 226,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|GreenwoodSignalTimes|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Discern Location"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_classes_prestige.lst",
+    "sha256": "24162f533d5a0a688d544ab1cc5d636ab771c76f473340ec79bb1a3abd040ef4",
+    "line": 215,
+    "record_key": "Greenwood Judge"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

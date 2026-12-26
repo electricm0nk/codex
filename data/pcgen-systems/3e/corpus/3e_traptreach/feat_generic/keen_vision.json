@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:02Z",
+  "data": {
+    "key": "Keen Vision",
+    "name": "Keen Vision",
+    "description": "+2 on Search and Spot",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 on Search and Spot"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Search,Spot|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_feats.lst",
+    "sha256": "b88ef6292165d6536e4a09cdacfd925c4bcc2aa49eae9e5357d5ad79b06dfda3",
+    "line": 16,
+    "record_key": "Keen Vision"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

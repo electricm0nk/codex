@@ -1,0 +1,83 @@
+{
+  "campaign": "Mongoose - Slayers Guide - Amazons - 3.5 Conversion",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/mongoose_publishing/slayers_guides/amazons/slayersamazonsclasses.lst",
+      "35e/mongoose_publishing/slayers_guides/amazons/slayersamazonsdeities.lst",
+      "35e/mongoose_publishing/slayers_guides/amazons/slayersamazonsdomains.lst",
+      "35e/mongoose_publishing/slayers_guides/amazons/slayersamazonsspells.lst",
+      "35e/mongoose_publishing/slayers_guides/amazons/amazons_35e/slayersamazonsspells_35e.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_slayersamazons",
+  "kinds": {
+    "deity": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "domain": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "spell": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 21,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2,
+      3,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/mongoose_publishing/slayers_guides/amazons/amazons_35e/slayersamazons_35e.pcc",
+  "rows": {
+    "mod_rows_as_records": 16,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "exact twin of an earlier row": [
+        "slayersamazonsspells_35e.lst:5"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 22
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/slayers_guides/amazons/amazons_35e/slayersamazons_35e.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 3, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/mongoose_publishing/slayers_guides/amazons/amazons_35e/slayersamazons_35e.pcc"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_slayersamazons -path '*_mod/*.json' | wc -l",
+      "what": "16 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "slayersamazonsspells.lst"
+    }
+  ]
+}

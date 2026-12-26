@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:17Z",
+  "data": {
+    "key": "Inner Explosion",
+    "name": "Inner Explosion",
+    "description": "Explosion deals (min(CASTERLEVEL,15))d6 damage to target object; might cause (min(CASTERLEVEL/2,10))d6 to creatures within 10'.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One object or portion of an object up to (CASTERLEVEL) cu. ft. [see text]"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude partial (object) or Reflex half (see text)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object) (see text)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "Explosion deals (min(CASTERLEVEL,15))d6 damage to target object; might cause (min(CASTERLEVEL/2,10))d6 to creatures within 10'."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/50_new_ways_to_blow_things_up/50newwaystoblowthingsup_spells.lst",
+    "sha256": "41ec667573d75f5ee2caeeb493a1b116645319b4bce65eb6611ee15c9282a2c4",
+    "line": 30,
+    "record_key": "Inner Explosion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

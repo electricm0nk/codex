@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Legacy Weapon",
+    "name": "Legacy Weapon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMWEAPON|CRITRANGEADD|LegacyCritRangeBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|LegacyEnhancementBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|LegacyEnhancementBonus"
+      },
+      {
+        "key": "SPROP",
+        "value": "+% to CritRange|LegacyCritRangeBonus"
+      },
+      {
+        "key": "SPROP",
+        "value": "+% enhancement bonus to hit and damage|LegacyEnhancementBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_equipmods.lst",
+    "sha256": "ea97b3666a792179cd949c112f486ce3cbd50848032252b47a5b3002e505e57f",
+    "line": 19,
+    "record_key": "Legacy Weapon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

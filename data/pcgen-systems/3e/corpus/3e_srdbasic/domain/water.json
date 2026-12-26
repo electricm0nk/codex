@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Water",
+    "name": "Water",
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Basic Turning|Rebuke Water|Turn Fire"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspelli"
+      },
+      {
+        "key": "DESC",
+        "value": "Turn or destroy fire creatures as a good cleric and rebuke or command water creatures as an evil cleric. 3 + CHA modifier attempts per day."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Water=1|Obscuring Mist|Water=2|Fog Cloud|Water=3|Water Breathing|Water=4|Control Water|Water=5|Ice Storm|Water=6|Cone of Cold|Water=7|Acid Fog|Water=8|Horrid Wilting|Water=9|Elemental Swarm"
+      }
+    ],
+    "description": "Turn or destroy fire creatures as a good cleric and rebuke or command water creatures as an evil cleric. 3 + CHA modifier attempts per day."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_domains.lst",
+    "sha256": "91b4d8842bac5893b818a9afdae982ab8da93f509f2d9d1af2a15e0f4185f767",
+    "line": 27,
+    "record_key": "Water"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

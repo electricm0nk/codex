@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:36Z",
+  "data": {
+    "key": "Blind Casting",
+    "name": "Blind Casting",
+    "description": "You can re-roll your miss chance roll (for unseen targets) once if target is within 15 feet for cast spells with to hit.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Blind-Fight"
+      },
+      {
+        "key": "DESC",
+        "value": "You can re-roll your miss chance roll (for unseen targets) once if target is within 15 feet for cast spells with to hit."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/dungeons/dungeons_35e/dungeonsfeats_35e.lst",
+        "line": 5,
+        "raw_tokens": [
+          {
+            "key": "PRE",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Blind-Fight"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "You can re-roll your miss chance roll (for unseen targets) once if target is within 15 feet for cast spells with to hit."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Blind-Fight"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dungeons/dungeonsfeats.lst",
+    "sha256": "cf395399e9445909e3ab483f97b5a969fa76c0577e356d006dd07c38c8572724",
+    "line": 6,
+    "record_key": "Blind Casting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

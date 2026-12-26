@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Improved Disarm",
+    "name": "Improved Disarm",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Improved Disarm",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Knave.ManAtArms"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_feats_mods.lst",
+    "sha256": "0fbbd8c0eabc5e3ad329625c71059a351c01f560dbe53bf3c53bda49b1fc5ef0",
+    "line": 33,
+    "record_key": "CATEGORY=FEAT|Improved Disarm.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

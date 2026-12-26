@@ -1,0 +1,256 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:49Z",
+  "data": {
+    "key": "Cavalry",
+    "name": "Cavalry",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=BASE.Replace"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 7,
+        "head": "CLASS:Cavalry",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Handle Animal|Intimidate|Jump|Knowledge (Tactics)|Ride|Spot|Survival"
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Martial"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MountedCombat|(CL/4)+1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mounted Combat ~ Cavalry"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Mounted Combat"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mounted Mobility ~ Cavalry|Saddle Leap ~ Cavalry"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CavalrySpur|min(30,(10*(CL/3)))"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Cavalry Mount ~ Cavalry|Spur ~ Cavalry"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CavalryHarry|CL/5"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Harry ~ Cavalry"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Ride-By Attack"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SpurLvl|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SpurLvl|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mounted Endurance ~ Cavalry|Spur ~ Cavalry"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Spirited Charge"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mounted Agility ~ Cavalry"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|LikeTheWind|(CL-8)/3"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Like the Wind ~ Cavalry"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Tall in the saddle ~ Cavalry"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Lightning Attack ~ Cavalry"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Companion Mount ~ Cavalry"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/rpg_objects/legends_of_the_ancients/macedon/loam_class.lst",
+    "sha256": "bf92835afbd96d2af7b417b1f0587f05d9d48f174527ab095ef3d6eb3d379c18",
+    "line": 5,
+    "record_key": "Cavalry"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

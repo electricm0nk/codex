@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Polymorph Self (Psionics)",
+    "name": "Polymorph Self",
+    "description": "You assume a new form",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Polymorph Self (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=4"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma, Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "You assume a new form|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Disguise|10|TYPE=Temporary"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 536,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester changes his or her form to that of another creature. The new form can range in size from Diminutive to one size larger than the character's normal form, and can have no more hit dice than the character has, and in any case the assumed form cannot have more than 15 hit dice. A character cannot change into constructs, elementals, outsiders, or undead unless the character is already are that type. Upon changing, the character regains lost hit points as if having rested for a day (though this healing does not restore temporary ability damage and provide other benefits of resting for a day; and changing back does not heal the character further). If slain, the character reverts to his or her original form, though he or she remains dead. The character acquires the physical and natural abilities of the new form: natural size, physical ability scores (average Strength, Dexterity, and Constitution for the new form's kind), natural armor, natural weapons, and similar gross physical quantities. A body with extra limbs does not allow a character to make more attacks (or more advantageous two-weapon attacks) than normal. Natural abilities also include mundane movement capabilities, such as walking, swimming, and flight with wings. The character does not acquire the extraordinary, supernatural, or spell-like abilities of the new form. The character cannot change into variation form of a creature.  Incorporeal or gaseous forms cannot be assumed. The character retains his or her Intelligence, Wisdom, and Charisma sores, level and class, hit point (despite any change to the character's Constitution score), alignment, base attack bonus and save bonuses.  (New Strength, Dexterity, and Constitution scores may affect final attack and save bonuses.)  The character retains his or her extraordinary abilities, spells, and spell-like abilities, but not his or her supernatural abilities (if any).  The character can manifest powers, or cast spells for which the character has components, but the character needs a humanlike voice for verbal components and humanlike hands for somatic components. If the character's new form is a fey, giant, humanoid, shapechanger, or undead, the character's equipment changes to match the new form and retains its properties.  Otherwise, it melds into the new form and becomes nonfunctional.  Melded material components and focuses cannot be used to cast spells.  Any part of the body or piece of equipment that is separated from the whole reverts to its original form. The character chooses the form's physical qualities (such as hair color, height, and gender), but they must fall within the normal ranges for the form.  The character is effectively disguised as an average member of the new form's race.  If the character uses this power to create a disguise, the character gets a +10 bonus on his or her disguise check.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Polymorph Self (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=4"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma, Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "You assume a new form|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Disguise|10|TYPE=Temporary"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester changes his or her form to that of another creature. The new form can range in size from Diminutive to one size larger than the character's normal form, and can have no more hit dice than the character has, and in any case the assumed form cannot have more than 15 hit dice. A character cannot change into constructs, elementals, outsiders, or undead unless the character is already are that type. Upon changing, the character regains lost hit points as if having rested for a day (though this healing does not restore temporary ability damage and provide other benefits of resting for a day; and changing back does not heal the character further). If slain, the character reverts to his or her original form, though he or she remains dead. The character acquires the physical and natural abilities of the new form: natural size, physical ability scores (average Strength, Dexterity, and Constitution for the new form's kind), natural armor, natural weapons, and similar gross physical quantities. A body with extra limbs does not allow a character to make more attacks (or more advantageous two-weapon attacks) than normal. Natural abilities also include mundane movement capabilities, such as walking, swimming, and flight with wings. The character does not acquire the extraordinary, supernatural, or spell-like abilities of the new form. The character cannot change into variation form of a creature.  Incorporeal or gaseous forms cannot be assumed. The character retains his or her Intelligence, Wisdom, and Charisma sores, level and class, hit point (despite any change to the character's Constitution score), alignment, base attack bonus and save bonuses.  (New Strength, Dexterity, and Constitution scores may affect final attack and save bonuses.)  The character retains his or her extraordinary abilities, spells, and spell-like abilities, but not his or her supernatural abilities (if any).  The character can manifest powers, or cast spells for which the character has components, but the character needs a humanlike voice for verbal components and humanlike hands for somatic components. If the character's new form is a fey, giant, humanoid, shapechanger, or undead, the character's equipment changes to match the new form and retains its properties.  Otherwise, it melds into the new form and becomes nonfunctional.  Melded material components and focuses cannot be used to cast spells.  Any part of the body or piece of equipment that is separated from the whole reverts to its original form. The character chooses the form's physical qualities (such as hair color, height, and gender), but they must fall within the normal ranges for the form.  The character is effectively disguised as an average member of the new form's race.  If the character uses this power to create a disguise, the character gets a +10 bonus on his or her disguise check.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 229,
+    "record_key": "Polymorph Self (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Improved Two-Weapon Fighting",
+    "name": "Improved Two-Weapon Fighting",
+    "description": "In addition to the standard single extra attack the character gets with an off-hand weapon, the character gets a second attack with the off-hand weapon, albeit at a -5 penalty.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Two-Weapon Fighting,Ambidexterity"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "9"
+      },
+      {
+        "key": "DESC",
+        "value": "See Text"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|SECONDARYATTACKS|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+        "line": 141,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "DESC",
+            "value": "In addition to the standard single extra attack the character gets with an off-hand weapon, the character gets a second attack with the off-hand weapon, albeit at a -5 penalty."
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Two-Weapon Fighting,Ambidexterity"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "9"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|SECONDARYATTACKS|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      },
+      {
+        "key": "DESC",
+        "value": "In addition to the standard single extra attack the character gets with an off-hand weapon, the character gets a second attack with the off-hand weapon, albeit at a -5 penalty."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+    "sha256": "d76c055150ef67d196cde60cfc76ac48206b802eae5717603b86103cc0b6138d",
+    "line": 65,
+    "record_key": "Improved Two-Weapon Fighting"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

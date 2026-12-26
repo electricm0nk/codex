@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Advanced Combat Martial Arts",
+    "name": "Advanced Combat Martial Arts",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Advanced Combat Martial Arts",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "CombatHero"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/swords_edge_publishing/roles_and_classes/combat_hero/combathero_feats_mod.lst",
+    "sha256": "91d918dcb47dd167a5ac4e6d7625f7f8363f9a360ebebf1cfe3900fd16a24fd1",
+    "line": 7,
+    "record_key": "CATEGORY=FEAT|Advanced Combat Martial Arts.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Knowledge (Streetwise - class skill)",
+    "name": "Knowledge (Streetwise - class skill)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation_Skill.Adventurer_Skills.Bohemian_Skills.Circus_Performer_Skills.Criminal_Skills.Fortuneteller_Skills.Investigative_Skills.Law_Enforcement_Skills.Psychic_Investigator_Skills.Religious_Skills"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PRECSKILL",
+        "value": "1,Knowledge (Streetwise)"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Streetwise)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_occupations.lst",
+    "sha256": "02fe57c6d44b0274183981beecfe76488cc0cb5bb5a331683e740f1609ceba70",
+    "line": 149,
+    "record_key": "Knowledge (Streetwise - class skill)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

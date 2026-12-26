@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Heroic Path (Charismatic)",
+    "name": "Heroic Path (Charismatic)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Charismatic Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "SAB",
+        "value": "Inspiring Oration (Su) %/day|InspiringOrationTimes"
+      },
+      {
+        "key": "SAB",
+        "value": "Natural Leader +%|NaturalLeaderBonus"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeroicPath|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InspiringOrationTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NaturalLeaderBonus|0"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HeroicPath,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|min(4,(TL/5))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InspiringOrationTimes|(TL>=3)+(TL>=8)+(TL>=13)+(TL>=19)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NaturalLeaderBonus|(TL>=7)+(TL>=14)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=6)|CASTERLEVEL=(max(TL,1))|Charm Person,11+MageStat"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=9)|CASTERLEVEL=(max(TL,1))|Hypnotism,11+MageStat|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=(max(TL,1))|Suggestion,13+MageStat|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=16)|CASTERLEVEL=(max(TL,1))|Charm Monster,14+MageStat|PREPCLEVEL:MIN=11"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=17)|CASTERLEVEL=(max(TL,1))|Emotion,14+MageStat|PREPCLEVEL:MIN=12"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=(max(TL,1))|Mass Suggestion,16+MageStat|PREPCLEVEL:MIN=18"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates.lst",
+    "sha256": "d171c5a4fbfe2ca3b51cbfaa2f1f36e65f7e1d5b4ea1607bdbf1116444a143c5",
+    "line": 13,
+    "record_key": "Heroic Path (Charismatic)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

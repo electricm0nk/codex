@@ -1,0 +1,130 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:22Z",
+  "data": {
+    "key": "Hierophant Theurge",
+    "name": "Hierophant Theurge",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|HT"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 76,
+        "head": "CLASS:Hierophant Theurge",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,TYPE=Metamagic"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Knowledge (Arcana)=15,Knowledge (Religion)=15,Spellcraft=15"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=7"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Divine=7"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "CLASS:Hierophant Theurge",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Knowledge|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Hierophant Theurge Ability|(CL+1)/2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|HierophantTheurgeLevel|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "HierophantTheurgeLevel|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Spellcaster"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Theurgic Feat|CL/2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_class_prestige.lst",
+    "sha256": "cc4440c2c08243059312043ecfc1da3d5e49d0598f8bbf48fa71304046cae020",
+    "line": 74,
+    "record_key": "Hierophant Theurge"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

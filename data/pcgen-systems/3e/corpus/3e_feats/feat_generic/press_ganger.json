@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Press Ganger",
+    "name": "Press Ganger",
+    "description": "You are adept at \"recruiting\" unwilling sailors into naval service aboard your vessel.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Profession (Sailor)=4"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=13,CHA=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are adept at \"recruiting\" unwilling sailors into naval service aboard your vessel."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|2|TYPE=Competence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_general.lst",
+    "sha256": "a4b83e5a1709de2f6c8815ee96c45fbf278f6042e262e57d60afd90179b2a27e",
+    "line": 458,
+    "record_key": "Press Ganger"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

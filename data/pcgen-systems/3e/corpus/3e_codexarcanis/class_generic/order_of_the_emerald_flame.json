@@ -1,0 +1,268 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Order of the Emerald Flame",
+    "name": "Order of the Emerald Flame",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.170"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")/10)*3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|OEF"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 84,
+        "head": "CLASS:Order of the Emerald Flame",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Spell Focus (Evocation),Toughness"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "NG,TN,NE,CG,CN,CE"
+          },
+          {
+            "key": "PRECHECKBASE",
+            "value": "1,Fortitude=8"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Concentration=8,Knowledge (Arcana)=4,Spellcraft=4"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=4"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "CLASS:Order of the Emerald Flame",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Ride|Scry|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Kin of Flame (Su)"
+          },
+          {
+            "key": "SAB",
+            "value": "For Every Gift There Is A Price (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CHA|-4"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Elemental Savant (Air)"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Strength of Flame +%d6 (Su)|StrengthOfFlame"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|StrengthOfFlame|(CL-1)/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "StrengthOfFlame|0"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Elemental Savant (Electricity)"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Elemental Weakness (Cold)"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Elemental Savant (Sonic)"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Elemental Savant (Water)"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Elemental Blessing (Fire)"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_classes.lst",
+    "sha256": "654ce091abdad2308d11eb0f883658f13a09cb0efea6459779e4ceb6c725b9b0",
+    "line": 82,
+    "record_key": "Order of the Emerald Flame"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

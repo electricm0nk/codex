@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:00Z",
+  "data": {
+    "key": "Hemorrhagic Fever",
+    "name": "Hemorrhagic Fever",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      },
+      {
+        "key": "TYPE",
+        "value": "Disease"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|STAT|CON|%CHOICE"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=6|TITLE=Roll 1d6 and pick a number"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_templates_diseases.lst",
+    "sha256": "2542bb170a549e1b7a3280f292d0a862297227592e5f9e03e44eb9392451ac3b",
+    "line": 15,
+    "record_key": "Hemorrhagic Fever"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,97 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:18Z",
+  "data": {
+    "member_types": [
+      "RunePriest"
+    ],
+    "key": "Rune of Fortification",
+    "name": "Rune of Fortification",
+    "description": "This item is forged with the mastery of the gods themselves, and both bearer and item become as hard as the finest dwarven steel.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dwarf"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=11"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "inscribe on armor or shield"
+      },
+      {
+        "key": "DESC",
+        "value": "This item is forged with the mastery of the gods themselves, and both bearer and item become as hard as the finest dwarven steel."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+        "line": 57,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "RunePriest"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dwarf"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=11"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "inscribe on armor or shield"
+      },
+      {
+        "key": "DESC",
+        "value": "This item is forged with the mastery of the gods themselves, and both bearer and item become as hard as the finest dwarven steel."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "TYPE",
+        "value": "RunePriest"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+    "sha256": "19b47ea401777e0e25d875bd9369aa063e37f0dbb7e7a2759eedfdbff4f6c94c",
+    "line": 41,
+    "record_key": "Rune of Fortification"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

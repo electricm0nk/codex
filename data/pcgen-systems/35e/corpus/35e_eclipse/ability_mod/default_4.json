@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Default",
+    "name": "Default",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Default",
+      "category": "Internal"
+    },
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "PointBuyRuneCasterCasterLvl|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Character Points|CharacterPoints"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+    "sha256": "87ad8a75111719eb809cdf291cea91f050fc6909ffd47f59d77216aecf89c266",
+    "line": 8,
+    "record_key": "CATEGORY=Internal|Default.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

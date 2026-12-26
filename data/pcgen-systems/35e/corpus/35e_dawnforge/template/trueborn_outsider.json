@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Trueborn Outsider",
+    "name": "Trueborn Outsider",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Outsider"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_templates_hidden.lst",
+    "sha256": "58e95a3ff170d43ef63d6822691a2b0edf9fc5624e3a1410092d7b2d0474ade0",
+    "line": 8,
+    "record_key": "Trueborn Outsider"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

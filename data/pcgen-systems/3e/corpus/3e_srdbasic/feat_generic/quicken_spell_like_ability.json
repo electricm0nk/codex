@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Quicken Spell Like Ability",
+    "name": "Quicken Spell-Like Ability",
+    "description": "The creature can use the selected ability as a quickened spell-like ability three times per day (or less, if the ability is normally usable only once or twice per day).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Quicken Spell Like Ability"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dragon"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Dragon,Half-Dragon"
+      },
+      {
+        "key": "DESC",
+        "value": "The creature can use the selected ability as a quickened spell-like ability three times per day (or less, if the ability is normally usable only once or twice per day)."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SPELLS|SPELLBOOK=Innate"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersdragons"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_feats_monster.lst",
+    "sha256": "2a6842b08842ed0bb4577f7d9903797596a19f00ed9317b3fcb1f398c1f460e3",
+    "line": 14,
+    "record_key": "Quicken Spell Like Ability"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

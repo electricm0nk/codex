@@ -1,0 +1,255 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:45Z",
+  "data": {
+    "key": "Agent of the Crown",
+    "name": "Agent of the Crown",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21-23"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|AgC"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/mongoose_publishing/collectors_series/quintessential_rogue/quintessentialrogue_35e/quintrogueclasses_35e.lst",
+        "line": 5,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Innuendo"
+          },
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Perform"
+          },
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Pick Pocket"
+          },
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Read Lips"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Perform|Sleight of Hand"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21-23"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|AgC"
+      },
+      {
+        "key": "CSKILL",
+        "value": "TYPE=Perform|Sleight of Hand"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 11,
+        "head": "CLASS:Agent of the Crown",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Skill Focus (Diplomacy),Skill Focus (Sense Motive)"
+          },
+          {
+            "key": "PREMULT",
+            "value": "2,[PRESKILL:2,Diplomacy=8,Sense Motive=8],[PRESKILL:1,Knowledge (Local)=8,Knowledge (Nobility and Royalty)=8,Knowledge (Court Protocol)=8]"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Gain an officially recognised position within a government as an operative."
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "CLASS:Agent of the Crown",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|TYPE=Craft|Decipher Script|Diplomacy|Disable Device|Disguise|Escape Artist|Forgery|Gather Information|Hide|Innuendo|Intimidate|Jump|Knowledge (local)|Knowledge (Nobility and Royalty)|Knowledge (Court Protocol)|Listen|Move Silently|Open Lock|Perform|Pick Pocket|TYPE=Profession|Read Lips|Ride|Search|Sense Motive|Spot|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|Dagger|Rapier|Sap"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|Mace (Light)|PRESIZEGTEQ:S"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Bluff,Diplomacy,Intimidate,Sense Motive|2|TYPE=Competence"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Agent of the Crown ~ Agent of the Crown"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Smooth Talker ~ Agent of the Crown"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Friends in Low Places ~ Agent of the Crown"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Social Chameleon ~ Agent of the Crown"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Man of 1000 Faces ~ Agent of the Crown"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CharmingDemeanor|CHA"
+          },
+          {
+            "key": "DEFINE",
+            "value": "CharmingDemeanor|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Charming Demeanor ~ Agent of the Crown"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueclasses.lst",
+    "sha256": "759f6060307e3ecd554d6dcfbff52e8c9f46d8d5f8473c826afb3211fc36bbcb",
+    "line": 9,
+    "record_key": "Agent of the Crown"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

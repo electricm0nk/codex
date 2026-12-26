@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:06Z",
+  "data": {
+    "key": "Riding Harness (Dire Bat)",
+    "name": "Riding Harness (Dire Bat)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Riding Harness"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Saddle"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "30"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/goodman_games/dungeon_crawl_classics/028_into_the_wilds/dcc28_equip.lst",
+    "sha256": "249ab62c39b77ca64b55d9ef2966f7e6a99feb8d01cf96e96c74e19b3fa081bf",
+    "line": 5,
+    "record_key": "Riding Harness (Dire Bat)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

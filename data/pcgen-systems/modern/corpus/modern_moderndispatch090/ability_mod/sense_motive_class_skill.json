@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Sense Motive(class skill)",
+    "name": "Sense Motive(class skill)",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Sense Motive(class skill)",
+      "category": "Starting Occupation"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Celestial_Skills"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/090_the_watchers/moderndispatch090_abilities_occupations.lst",
+    "sha256": "9b3d205961178e6f4bc5cff4c050aea866995575f6659ae0ed3d7e23d829501d",
+    "line": 40,
+    "record_key": "CATEGORY=Starting Occupation|Sense Motive(class skill).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

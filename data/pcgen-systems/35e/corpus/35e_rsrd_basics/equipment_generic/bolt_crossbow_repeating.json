@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:40Z",
+  "data": {
+    "key": "Bolt (Crossbow/Repeating)",
+    "name": "Bolt (Crossbow/Repeating)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Bolt, [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Standard.Bolt.Individual"
+      },
+      {
+        "key": "COST",
+        "value": "0.2"
+      },
+      {
+        "key": "WT",
+        "value": "0.2"
+      },
+      {
+        "key": "BASEQTY",
+        "value": "1"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL.WOOD"
+      },
+      {
+        "key": "MODS",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Equipment"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_arms_and_armor.lst",
+    "sha256": "4a7069424d09c4f3ef04801619c4c1df571926381932fee7d9c9b2fe01a43ecd",
+    "line": 181,
+    "record_key": "Bolt (Crossbow/Repeating)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

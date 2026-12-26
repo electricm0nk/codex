@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:32Z",
+  "data": {
+    "key": "Swarm (Stirge)",
+    "name": "Swarm (Stirge)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Stirge Swarm"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,10,Fly,40"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "0"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')|Low-Light Vision"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-7"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|9"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Alertness|Improved Initiative"
+      },
+      {
+        "key": "SAB",
+        "value": "Swarm Traits (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Blood Drain (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Distraction (Ex)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Magical Beast:4"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Swarm"
+      },
+      {
+        "key": "CR",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_races.lst",
+    "sha256": "663b262dc4830a58c271c2554b7c4950bbaa2dfe97e67f7e57343ce11b948825",
+    "line": 8,
+    "record_key": "Swarm (Stirge)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:44Z",
+  "data": {
+    "key": "Surgeon's Kit",
+    "name": "Surgeon's Kit",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools.Masterwork.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "150"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/swords_edge_publishing/modern_medieval/modern_principles/modernprinciples_equip.lst",
+    "sha256": "ed1b13618b89b14394793c18afe4e9ea2d6deebe9f46226ca205e4b707a6f9b2",
+    "line": 7,
+    "record_key": "Surgeon's Kit"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

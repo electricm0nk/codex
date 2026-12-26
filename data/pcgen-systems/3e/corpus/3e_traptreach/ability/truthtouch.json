@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:02Z",
+  "data": {
+    "key": "Truthtouch",
+    "name": "Truthtouch",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DiscreetCompanionAbility"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Discreet Companion=1"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Sense Motive=4"
+      },
+      {
+        "key": "SAB",
+        "value": "Truthtouch"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/tt_abilities.lst",
+    "sha256": "fed6e7498eb2aa3e33629981af6e892a71bd486045d5af6558ac7bf73de894dd",
+    "line": 14,
+    "record_key": "Truthtouch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

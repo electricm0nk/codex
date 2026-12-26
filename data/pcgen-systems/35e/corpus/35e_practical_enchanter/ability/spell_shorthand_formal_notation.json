@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Spell Shorthand PE~ Formal Notation",
+    "name": "Spell Shorthand / Formal Notation",
+    "description": "Other spellcasters can prepare spells from your books without a spellcraft check or having to already have the spell recorded in their own books. Sadly, thanks to the special inks and procedures required, spellbooks still cannot be printed en mass.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Shorthand PE~ Formal Notation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellShorthandFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "Other spellcasters can prepare spells from your books without a spellcraft check or having to already have the spell recorded in their own books. Sadly, thanks to the special inks and procedures required, spellbooks still cannot be printed en mass."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.141"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 222,
+    "record_key": "Spell Shorthand PE~ Formal Notation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

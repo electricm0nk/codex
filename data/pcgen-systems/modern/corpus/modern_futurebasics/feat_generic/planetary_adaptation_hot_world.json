@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:45Z",
+  "data": {
+    "key": "Planetary Adaptation (Hot World)",
+    "name": "Planetary Adaptation (Hot World)",
+    "description": "Your physiology has been altered by life on a planet with a harsh climate or adverse environmental conditions, you gain a +4 bonus on Fortitude saves against extreme heat, as well as fire resistance 5.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Colonist"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREPCLEVEL:MAX=1],[PRETEMPLATE:1,Extraterrestial]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your physiology has been altered by life on a planet with a harsh climate or adverse environmental conditions, you gain a +4 bonus on Fortitude saves against extreme heat, as well as fire resistance 5."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureOccupationsSkillsFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_feats.lst",
+    "sha256": "6dbc4beca326b409a09bc982d5ad421de599eebd6bcf61d044bf8f8851bae6bc",
+    "line": 23,
+    "record_key": "Planetary Adaptation (Hot World)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

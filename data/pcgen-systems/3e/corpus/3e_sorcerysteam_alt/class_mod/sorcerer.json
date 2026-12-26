@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Sorcerer",
+    "name": "Sorcerer",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Sorcerer",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Steamcraft)"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/altpcc/sorcerysteam_classes_alt.lst",
+    "sha256": "5d1a7a22699937026e04bc37719f3114765defb54445819902dce3a4c9885bea",
+    "line": 33,
+    "record_key": "CLASS:Sorcerer.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

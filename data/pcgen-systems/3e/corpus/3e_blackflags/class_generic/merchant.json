@@ -1,0 +1,198 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:38Z",
+  "data": {
+    "key": "Merchant",
+    "name": "Merchant",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Mch"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 21,
+        "head": "CLASS:Merchant",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Bluff|Bribe|TYPE=Craft|Diplomacy|Forgery|Gather Information|Handle Animal|Intimidate|TYPE=Knowledge|Listen|TYPE=Profession|Read Lips|Ride|Search|Sense Motive|Speak Language|Spot"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Firearms Proficiency|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Knowledge:Market (Ex)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Literacy"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Contacts (Ex)"
+          },
+          {
+            "key": "SAB",
+            "value": "Haggle (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Jack of All Trades % (Ex)|BFJackTrades"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFJackTrades|CL/5"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFJackTrades|0"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Payoffs (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Resources % (Ex)|BFResources"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFResources|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFResources|0"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFResources|1"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Friends in High Places (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFResources|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/black_flags/blackflags_classes.lst",
+    "sha256": "df1c418a9331da1e63c266d62adbff42e1fbe15112b97ac934b7e4ee7c4367dc",
+    "line": 19,
+    "record_key": "Merchant"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

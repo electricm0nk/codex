@@ -1,0 +1,184 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Sirrush (Three Headed)",
+    "name": "Sirrush (Three Headed)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Three-Headed Sirrush"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,120"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|24|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|36"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|34"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|38"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|16"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|32"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|22"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlindsightRange|350|TYPE=Base|"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HasLowLightVision|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus|15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElectricityResistanceBonus|15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FastHealing|25"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireResistanceBonus|15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SonicResistanceBonus|15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HasLowLightVision|1|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RaceSizeIsLong|1"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Balance|Climb|Hide|Intimidate|Jump|Listen|Move Silently|Search|Spot|Survival"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Sylvan|Draconic"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fast Healing|Headloss Resistance|Pounce|Resistance To Acid|Resistance To Cold|Resistance To Electricity|Resistance To Fire|Resistance To Sonic|Scent|Stunning Roar"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Finesseable.Piercing.Slashing,*4,3d6|Bite,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing,*3,4d6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RaceSizeIsLong|0"
+      },
+      {
+        "key": "SR",
+        "value": "42"
+      },
+      {
+        "key": "DR",
+        "value": "10/Epic"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Magical Beast:45"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "55,65,99"
+      },
+      {
+        "key": "CR",
+        "value": "28"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": " EpicMonsters(G-W)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_epic.lst",
+    "sha256": "a190592b33d3a882cecb9ad3c78924a5a67f628fdd8dd13198144717b5d0dd3c",
+    "line": 106,
+    "record_key": "Sirrush (Three Headed)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Variant Rule - Use Sanity Points",
+    "name": "Variant Rule - Use Sanity Points",
+    "description": "Max Sanity Score %1, Current Sanity Score %2",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AltRules.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Max_Sanity_Score|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Current_Sanity_Score|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sanity_Score_Adjustment|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Max Sanity Score %1, Current Sanity Score %2|Max_Sanity_Score|Current_Sanity_Score"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Max_Sanity_Score|min(99,(WIS*5)-skillinfo(\"TOTALRANKS\",\"Knowledge (Forbidden Lore)\"))|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Current_Sanity_Score|Max_Sanity_Score-Sanity_Score_Adjustment"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Forbidden Lore)"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 4,
+    "record_key": "Variant Rule - Use Sanity Points"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

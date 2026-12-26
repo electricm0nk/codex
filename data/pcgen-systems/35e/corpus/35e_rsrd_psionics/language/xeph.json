@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Xeph",
+    "name": "Xeph",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Spoken"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_languages.lst",
+    "sha256": "d97c9515afadeefb515e2db180f480078967f239cef049960f22a3285e2a921a",
+    "line": 9,
+    "record_key": "Xeph"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

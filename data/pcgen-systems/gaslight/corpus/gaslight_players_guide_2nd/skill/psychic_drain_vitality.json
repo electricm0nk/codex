@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Psychic (Drain Vitality)",
+    "name": "Drain Vitality",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Psychic (Drain Vitality)"
+      },
+      {
+        "key": "KEY",
+        "value": "Psychic (Drain Vitality)"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "EXCLUSIVE",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.Psychometabolism.Psychic.PsychicWildTalent"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:PsychometabolismBypass,1],[PREABILITY:1,CATEGORY=FEAT,Psychometabolism,Wild Talent Psychic (Psychic (Drain Vitality))]"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "skillinfo(\"TOTALRANK\",\"Psychic (Drain Vitality)\"),Skill_Rank_Cap_Psychic (Drain Vitality)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.344"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ Psychic (Drain Vitality)|var(\"SKILL.Psychic (Drain Vitality).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ Psychic (Drain Vitality)|skillinfo(\"TOTALRANK\", \"Psychic (Drain Vitality)\")|TYPE=Base"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_skills.lst",
+    "sha256": "4866bb9839dfe6f3863b030ca2c952f565ed69d75149696fa0cc967620f8aaa8",
+    "line": 94,
+    "record_key": "Psychic (Drain Vitality)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

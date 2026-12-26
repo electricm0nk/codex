@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Celestial",
+    "name": "Celestial",
+    "raw_tokens": [
+      {
+        "key": "DR",
+        "value": "5/Magic|PRELEVEL:MIN=4"
+      },
+      {
+        "key": "DR",
+        "value": "10/Magic|PRELEVEL:MIN=12"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "2"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Celestial (Animal)|Celestial (Vermin)"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Int Bonus +1|Int Bonus +2|Int Bonus +3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersB-C"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CelestialSR|0"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,NG,CG"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,RACETYPE=Animal,RACETYPE=Aberration,RACETYPE=Dragon,RACETYPE=Fey,RACETYPE=Giant,RACETYPE=Humanoid,RACETYPE=Magical Beast,RACETYPE=Monstrous Humanoid,RACETYPE=Plant,RACETYPE=Vermin"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,Incorporeal"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PRELEVEL:MIN=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PRELEVEL:MIN=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus,ColdResistanceBonus,ElectricityResistanceBonus|5+((TL>=8)*5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteEvil|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteEvilDamage|min(TL,20)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CelestialSR|min(TL+5,25)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance To Acid|Resistance To Cold|Resistance To Electricity|Smite Evil"
+      },
+      {
+        "key": "SR",
+        "value": "CelestialSR"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Extraplanar"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 680,
+    "record_key": "Celestial"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

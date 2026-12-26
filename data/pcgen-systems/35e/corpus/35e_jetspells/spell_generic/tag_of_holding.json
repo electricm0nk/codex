@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:30Z",
+  "data": {
+    "key": "Tag of Holding",
+    "name": "Tag of Holding",
+    "description": "A thin beam of silver light paralyzes and freezes in place the target.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Jeveriel's [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard,Cleric=4|Sorcerer,Wizard=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Compulsion"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Jet|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Ray that may be focused on one humanoid creature per round"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "DESC",
+        "value": "A thin beam of silver light paralyzes and freezes in place the target."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/st_cooley_publishing/shaheens_scratchpad/arcane_arsenal/jetspells/jetspells_spells.lst",
+    "sha256": "9362bcfa27b4adb009b42bf932cd8f16a716c97992b42c3e798169e74df7f38a",
+    "line": 9,
+    "record_key": "Tag of Holding"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

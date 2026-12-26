@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Daredevil",
+    "name": "Daredevil",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Daredevil",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.96"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_classes_advanced.lst",
+    "sha256": "f8af54a93c910787b32fb901af297fe8cb912293dac3f16c960f68893846ebc1",
+    "line": 59,
+    "record_key": "CLASS:Daredevil.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

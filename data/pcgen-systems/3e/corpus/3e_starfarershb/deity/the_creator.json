@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "The Creator",
+    "name": "The Creator",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Air,Animal,Death,Destruction,Earth,Fire,Good,Healing,Knowledge,Law,Luck,Magic,Plant,Protection,Strength,Sun,Travel,Trickery,War,Water|PREALIGN:LG,LN,NG,TN"
+      },
+      {
+        "key": "DESC",
+        "value": "The Creator"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Dragonstar"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Hammer (Light)|Warhammer"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      }
+    ],
+    "description": "The Creator"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_deities.lst",
+    "sha256": "3c2e93e6fb9488eadffbd3cf31a09737616477bf338a8850751f69ad8bc2fb26",
+    "line": 21,
+    "record_key": "The Creator"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

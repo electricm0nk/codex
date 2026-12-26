@@ -1,0 +1,42 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Air Racial Trait ~ Breathless",
+    "name": "Breathless",
+    "description": "Members of air races do not breathe, so they have immunity to drowning, suffocation, and attacks that require inhalation (such as some types of poison).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Air Racial Trait ~ Breathless"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Members of air races do not breathe, so they have immunity to drowning, suffocation, and attacks that require inhalation (such as some types of poison)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 20,
+    "record_key": "Air Racial Trait ~ Breathless"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

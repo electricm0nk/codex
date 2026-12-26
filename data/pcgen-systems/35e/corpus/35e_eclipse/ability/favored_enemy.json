@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Favored Enemy ~ Eclipse",
+    "name": "Favored Enemy",
+    "description": "(6 CP, 3.0 Version). With Favored Enemy, the character selects a type of enemy, either by species or by type (although \"humanoids\" isn't allowed for no known reason). This brings a bonus of +(level/4) to damage and on Listen, Sense Motive, Spot, and Survival skill rolls versus the chosen foe. The character adds another foe type at a -1 (cumulative each time) penalty whenever the bonus rises. Favored Enemy and Favored Foe do not stack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Enemy ~ Eclipse"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Favored Foe"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FavoredEnemyCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP, 3.0 Version). With Favored Enemy, the character selects a type of enemy, either by species or by type (although \"humanoids\" isn't allowed for no known reason). This brings a bonus of +(level/4) to damage and on Listen, Sense Motive, Spot, and Survival skill rolls versus the chosen foe. The character adds another foe type at a -1 (cumulative each time) penalty whenever the bonus rises. Favored Enemy and Favored Foe do not stack."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Eclipse Favored Enemy|TL/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredEnemyCount|TL/4"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.52"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 116,
+    "record_key": "Favored Enemy ~ Eclipse"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

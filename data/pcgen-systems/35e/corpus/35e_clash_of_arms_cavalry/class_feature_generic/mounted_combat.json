@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:51Z",
+  "data": {
+    "key": "Mounted Combat",
+    "name": "Mounted Combat",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.AttackOption"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MountedCombat|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MountedCombat|1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Mounted Combat +%1|MountedCombat"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "While mounted the heavy cavalryman adds this bonus to melee attack rolls."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|TOHIT|MountedCombat|TYPE=MountedCombat"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/vigilance_press/clash_of_arms_cavalry/clash_of_arms_cavalry_ability_class.lst",
+    "sha256": "8469f1c9216a3ea05158449a861c29b7091d3412a73f1cfbd56e950371c4f4a5",
+    "line": 14,
+    "record_key": "Mounted Combat"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

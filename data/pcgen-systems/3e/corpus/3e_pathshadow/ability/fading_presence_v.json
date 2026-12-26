@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:24:50Z",
+  "data": {
+    "key": "Fading Presence V",
+    "name": "Fading Presence V",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LAFadingPresence.GreyHandLAPL5"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.LAFadingPresence"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Grey Hand=5"
+      },
+      {
+        "key": "SAB",
+        "value": "Fading Presence V (Ex)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_feats_hidden_legendary.lst",
+    "sha256": "d78151eb96d7bb186339983037d335cb1d3b73204c0c1887f0850abb17bba1e4",
+    "line": 201,
+    "record_key": "Fading Presence V"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

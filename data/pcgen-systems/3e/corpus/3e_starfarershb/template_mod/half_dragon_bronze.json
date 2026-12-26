@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Half-Dragon (Bronze)",
+    "name": "Half-Dragon (Bronze)",
+    "description": null,
+    "mod_of": {
+      "kind": "template",
+      "key": "Half-Dragon (Bronze)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "SAB",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "SAB",
+        "value": "Immune to Electricity"
+      },
+      {
+        "key": "SAB",
+        "value": "60 foot Line of Lightning 1/day (Dam 6d6/DC 18)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_templates.lst",
+    "sha256": "dd60cc7c67aab1ac840ba87a825bc8daee9c4c88c086e0b7250bab7d1bbbde0b",
+    "line": 23,
+    "record_key": "Half-Dragon (Bronze).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

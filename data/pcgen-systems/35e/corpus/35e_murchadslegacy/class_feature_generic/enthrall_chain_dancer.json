@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Enthrall ~ Chain Dancer",
+    "name": "Enthrall",
+    "description": "%1d4 creatures effected for %2 rounds",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Enthrall ~ Chain Dancer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EnthralledCreatures|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1d4 creatures effected for %2 rounds|EnthralledCreatures|EnthrallDuration|PREVARLT:EnthralledCreatures,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EnthralledCreatures|CL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_abilities_class.lst",
+    "sha256": "5b8ad6bb6af32f8910a63003266f1344c12dd8e3833bde08dc2144209afa1918",
+    "line": 8,
+    "record_key": "Enthrall ~ Chain Dancer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

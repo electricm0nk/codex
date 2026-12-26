@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "PLUS2S",
+    "name": "+2 (Enhancement to Shield)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "PLUS2S"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=+2"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield"
+      },
+      {
+        "key": "COST",
+        "value": "13"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Enhancement.Magic.Plus2"
+      },
+      {
+        "key": "REPLACES",
+        "value": "PLUS1S,PLUS3S,PLUS4S,PLUS5S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfxitems"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Shield"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Shield"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_equipmods.lst",
+    "sha256": "a46a62da580014720dcd38320cc7c13f353485fe8be0dcd581046d7342a18ac1",
+    "line": 37,
+    "record_key": "PLUS2S"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

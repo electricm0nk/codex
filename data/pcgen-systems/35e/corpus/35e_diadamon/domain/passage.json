@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Passage",
+    "name": "Passage",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.101"
+      },
+      {
+        "key": "DESC",
+        "value": "For a total of one minute per your cleric level per day, you can reduce your size to half your normal height as per the arcane spell. This will allow you to pass through openings that are normally too small."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Passage=1|Spider Climb|Passage=2|Knock|Passage=3|Helping Hand|Passage=4|Freedom of Movement|Passage=5|Passwall|Passage=6|Find the Path|Passage=7|Phase Door|Passage=8|Maze|Passage=9|Freedom"
+      }
+    ],
+    "description": "For a total of one minute per your cleric level per day, you can reduce your size to half your normal height as per the arcane spell. This will allow you to pass through openings that are normally too small."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_domain.lst",
+    "sha256": "c56dd00d84d847fbbac5f994bf1fe8c6d2d0551c7fb05d24a5eb0f7c7420012c",
+    "line": 11,
+    "record_key": "Passage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Te oberon",
+    "name": "Te oberon",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Te'oberon"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Evil,Knowledge,Trickery|PREALIGN:LE,NE,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Intermediate Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Blood-stained rope and a red snake."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Shadow Mistress, Trickster Goddess."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Burglars, cutpurses, swindlers, fences, charlatans, smugglers, highwaymen, shadow mages, and the corrupt."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Longsword"
+      },
+      {
+        "key": "ALIGN",
+        "value": "NE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ],
+    "description": "Intermediate Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "31ccb183d8bed36ea4186e6295e447568396e1bcf6c8241e29f0aaff2eb97522",
+    "line": 33,
+    "record_key": "Te oberon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

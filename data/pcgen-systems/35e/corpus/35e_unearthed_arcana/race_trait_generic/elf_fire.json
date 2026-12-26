@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Elf ~ Fire",
+    "name": "Fire",
+    "description": "Racial Traits: Fire elves have the general traits of fire races described above and all the elf racial traits given in Chapter 2 of the Player's Handbook, with additions and exceptions as noted below. &nl; +2 Dexterity, -2 Constitution, +2 Intelligence, -2 Charisma: Fire elves are quick of action and thought, but share the standard race's frailty.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elf ~ Fire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "ElfSubrace.AltSubraceChoice"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Internal,TYPE.AltSubraceChoice],[PREABILITY:1,CATEGORY=Internal,Elf ~ Fire]"
+      },
+      {
+        "key": "DESC",
+        "value": "Racial Traits: Fire elves have the general traits of fire races described above and all the elf racial traits given in Chapter 2 of the Player's Handbook, with additions and exceptions as noted below."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +2 Dexterity, -2 Constitution, +2 Intelligence, -2 Charisma: Fire elves are quick of action and thought, but share the standard race's frailty."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Fire Elf"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Racial Trait ~ Fire"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Elf Race Trait|AUTOMATIC|Elf ~ Racial Immunity|PREVAREQ:DisableRacialTraits,0|!PREABILITY:1,CATEGORY=Special Ability,TYPE.ElfRacialImmunity"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Elf Race Trait|AUTOMATIC|Elf ~ Low-Light Vision|PREVAREQ:DisableRacialTraits,0|!PREABILITY:1,CATEGORY=Special Ability,TYPE.ElfLowLightVision"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Elf Race Trait|AUTOMATIC|Elf ~ Weapon Proficiency|PREVAREQ:DisableRacialTraits,0|!PREABILITY:1,CATEGORY=Special Ability,TYPE.ElfWeaponProficiency"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Elf Race Trait|AUTOMATIC|Elf ~ Skill Bonus|PREVAREQ:DisableRacialTraits,0|!PREABILITY:1,CATEGORY=Special Ability,TYPE.ElfSkillBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX,INT|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON,CHA|-2|TYPE=Racial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 70,
+    "record_key": "Elf ~ Fire"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "Dreadnought Torpedo Bay",
+    "name": "Dreadnought Torpedo Bay",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.ShipWeapon.Explosive"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "6d10"
+      },
+      {
+        "key": "RANGE",
+        "value": "0"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap. 9"
+      },
+      {
+        "key": "SPROP",
+        "value": "Damage is x5; Firing Arc:Front(5),Left(5),Right(5),Rear(5);Speed 50"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|2 Torpedos"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_equip_weap_ranged.lst",
+    "sha256": "db6b6d7b43b410970315acd450101a79f29573ff9c0398d688f956dba3ec56b4",
+    "line": 124,
+    "record_key": "Dreadnought Torpedo Bay"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

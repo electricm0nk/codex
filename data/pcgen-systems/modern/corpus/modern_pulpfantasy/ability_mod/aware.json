@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Aware",
+    "name": "Aware",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Aware",
+      "category": "Talent"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "DedicatedPlus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_abilities.lst",
+    "sha256": "6748a8edbc6b720ff7070c97343b6b6fc81e39a07fa9c4fc390bd1dc888c9f1f",
+    "line": 120,
+    "record_key": "CATEGORY=Talent|Aware.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

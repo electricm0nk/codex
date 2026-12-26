@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Terrain Mastery ~ Aquatic",
+    "name": "Aquatic Terrain",
+    "description": "+%1 insight bonus on attack and damage rolls against aquatic creatures",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Terrain Mastery ~ Aquatic"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Aquatic Terrain Mastery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Horizon WalkerClassFeatures.Terrain.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AquaticTerrainMasteryBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 insight bonus on attack and damage rolls against aquatic creatures|AquaticTerrainMasteryBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "POSTMOVEADD|TYPE.Swim|10|PREMOVE:1,Swim=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Swim|4|TYPE=Competence|!PREMOVE:1,Swim=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AquaticTerrainMasteryBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You gain a +4 competence bonus on Swim checks, or a +10-foot bonus to your swim speed if you have one. You gain a +1 insight bonus on attack and damage rolls against aquatic creatures."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 781,
+    "record_key": "Terrain Mastery ~ Aquatic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

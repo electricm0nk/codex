@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Instant Connectivity",
+    "name": "Instant Connectivity",
+    "description": "Instantly transport one or more creatures through the Internet using instant-message software.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Teleporting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch (see text)"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched, or up to eight willing creatures joining hands"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 99,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Instantly transport one or more creatures through the Internet using instant-message software.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 161,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Instant connectivity can only be cast through a computer network (see the Casting Spells through Email sidebar). With the aid of instant messaging software, you physically transport the subject or subjects from one place to another. If several willing persons link hands in a circle, up to eight creatures can be affected by the spell at the same time. At least one of the creatures affected must be touching a computer with an Internet connection and active instant messaging (IM) software. The targets must be sent to a specific IM address that is currently active online. Instant connectivity causes the targets to appear in the room from which that IM address is being accessed, automatically gaining surprise on anyone else in that room. Focus: A computer hard drive (purchase DC 23 or higher).|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Teleporting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch (see text)"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched, or up to eight willing creatures joining hands"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Instantly transport one or more creatures through the Internet using instant-message software.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Instant connectivity can only be cast through a computer network (see the Casting Spells through Email sidebar). With the aid of instant messaging software, you physically transport the subject or subjects from one place to another. If several willing persons link hands in a circle, up to eight creatures can be affected by the spell at the same time. At least one of the creatures affected must be touching a computer with an Internet connection and active instant messaging (IM) software. The targets must be sent to a specific IM address that is currently active online. Instant connectivity causes the targets to appear in the room from which that IM address is being accessed, automatically gaining surprise on anyone else in that room. Focus: A computer hard drive (purchase DC 23 or higher).|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 22,
+    "record_key": "Instant Connectivity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

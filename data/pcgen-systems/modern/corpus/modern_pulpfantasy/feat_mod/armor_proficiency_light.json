@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Armor Proficiency (Light)",
+    "name": "Armor Proficiency (Light)",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Armor Proficiency (Light)",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Brawler.Daredevil.Detective.Mystery_Man.Soldier"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_feats_mod.lst",
+    "sha256": "d8bd14bee239e696603a6add4ea172fa62733db291a3177c6f955200e5457241",
+    "line": 17,
+    "record_key": "CATEGORY=FEAT|Armor Proficiency (Light).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

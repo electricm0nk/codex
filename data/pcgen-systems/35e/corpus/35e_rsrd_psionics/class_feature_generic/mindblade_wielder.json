@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "MindBlade Wielder",
+    "name": "MindBlade Wielder",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility.Internal"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MndBladeECL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MindBladePlus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MindBladeEnhancement|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PsychicStrike|0"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Mind Blade"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MindBladePlus|floor(MndBladeECL/4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MindBladeEnhancement|floor((MndBladeECL-2)/4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PsychicStrike|floor((MndBladeECL+1)/4)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_abilities_class.lst",
+    "sha256": "37bf3ee076acbb2d4592ed499477cffb712bc132e60cbf2f1cff0cc8777e8e60",
+    "line": 76,
+    "record_key": "MindBlade Wielder"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

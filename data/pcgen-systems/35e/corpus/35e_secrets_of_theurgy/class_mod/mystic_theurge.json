@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Mystic Theurge",
+    "name": "Mystic Theurge",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Mystic Theurge",
+      "category": null
+    },
+    "raw_tokens": [],
+    "class_lines": [
+      {
+        "line": 6,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Theurgy"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_class_mod.lst",
+    "sha256": "92c1ae535148a4a223262b4eba653d03e6d6a0d5e47ed384df2311f2df1a6c36",
+    "line": 5,
+    "record_key": "CLASS:Mystic Theurge.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

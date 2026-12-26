@@ -1,0 +1,232 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "Pilot",
+    "name": "Pilot",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Plt"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 17,
+        "head": "CLASS:Pilot",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|TYPE=Craft|Freefall|Intuit Direction|Jump|Navigate|Pilot|TYPE=Profession|Repair|Spot|Swim|Use Device|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies|All Martial Weapon Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Technical Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|HighTechMartial Weapon Proficiency|HighTechSimple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (HighTechLight)"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Speed Demon"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Pilot Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dogfighter +%|Dogfighter"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Dogfighter|(CL+5)/7"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Dogfighter|0"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Defensive Maneuvering +%|DefensiveManeuvering"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DefensiveManeuvering|CL/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DefensiveManeuvering|0"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Pilot Evasion"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Gunners Instinct +%|GunnersInstinct"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Pilot Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|GunnersInstinct|CL/5"
+          },
+          {
+            "key": "DEFINE",
+            "value": "GunnersInstinct|0"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Pilot Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Pilot Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Pilot Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_classes_base.lst",
+    "sha256": "570565d55b10a9ac593f92e3e93e939f0361b5a4550e718701874ee39c568b6d",
+    "line": 15,
+    "record_key": "Pilot"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

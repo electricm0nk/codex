@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:59Z",
+  "data": {
+    "key": "Dirty Deeds",
+    "name": "Dirty Deeds",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Dirty Deeds +%d6|DirtyDeeds"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DirtyDeeds|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/timeline/roaring20s_feats_hidden.lst",
+    "sha256": "9e847582ff0788a15b5f345a26b3adc9654498f0cca216e86d545333f1c01327",
+    "line": 13,
+    "record_key": "Dirty Deeds"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

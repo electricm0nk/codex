@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:51Z",
+  "data": {
+    "key": "Horse (Heavy/Bag of Bones)",
+    "name": "Horse (Heavy/Bag of Bones)",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Horse (Heavy)",
+      "path": "35e/wizards_of_the_coast/rsrd/monsters/rsrd_races.lst",
+      "line": 709
+    },
+    "mods": [
+      {
+        "path": "35e/vigilance_press/clash_of_arms_cavalry/clash_of_arms_cavalry_races.lst",
+        "line": 44,
+        "raw_tokens": [
+          {
+            "key": "MONSTERCLASS",
+            "value": "Animal:1"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Mount Quality (Bag of Bones)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Horse, [NAME]"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,50"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RaceSizeIsLong|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Hoof|DAMAGE|-ceil(STR/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Hoof|TOHIT|-5"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Listen|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Horse (Heavy)"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Hoof,Weapon.Natural.Melee.Finesseable.Bludgeoning,*2,1d6"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersAnimals"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Animal:1"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Mount Quality (Bag of Bones)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/vigilance_press/clash_of_arms_cavalry/clash_of_arms_cavalry_races.lst",
+    "sha256": "dcd113478e162f10eb57c834f31cc92494103dae79fce44108b112a046316df5",
+    "line": 20,
+    "record_key": "Horse (Heavy/Bag of Bones)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

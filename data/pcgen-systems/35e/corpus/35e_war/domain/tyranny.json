@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:58Z",
+  "data": {
+    "key": "Tyranny",
+    "name": "Tyranny",
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.114"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 bonus to all Intimidation checks, spell-like ability Command 1/level/day."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Tyranny=1|Cause Fear|Tyranny=2|Silence|Tyranny=3|Bestow Curse|Tyranny=4|Dismissal|Tyranny=5|Command (Greater)|Tyranny=6|Geas/Quest|Tyranny=7|Dictum|Tyranny=8|Shield of Law|Tyranny=9|Astral Projection"
+      }
+    ],
+    "description": "+2 bonus to all Intimidation checks, spell-like ability Command 1/level/day."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/war/war_35e/wardomains_35e.lst",
+    "sha256": "12587dd271dd837926f90d4fa82a6b9407e29934b55b9e5dd7e9d5f7194a6672",
+    "line": 7,
+    "record_key": "Tyranny"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:34Z",
+  "data": {
+    "key": "Mk1 Hermes",
+    "name": "Mk1 Hermes",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Powered"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Powered.Suit.Tactical.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|PwrMini=1"
+      },
+      {
+        "key": "COST",
+        "value": "50000"
+      },
+      {
+        "key": "WT",
+        "value": "8"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AIR_SUPP_ARMR.BASE_MV_70.CHEM_SEN_ARMR.COMM_SYS_ARMR.GEIGER_ARMR.HAZ_MAT_ARMR.N_VIS120_ARMR.TELE_VIS_ARMR"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.196"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|TYPE=Armor.STACK|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Powered)"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|1|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Powered)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equip_arms_armor.lst",
+    "sha256": "867b7c9e866066c852e5224cca0184ebf0954ab7fbb5370d5d247591eda638b4",
+    "line": 36,
+    "record_key": "Mk1 Hermes"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

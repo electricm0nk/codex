@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Fire Trap",
+    "name": "Fire Trap",
+    "description": "Fire Trap creates a fiery explosion when an intruder opens the item that the trap protects. A Fire Trap can ward any object that can be opened and closed. When casting Fire Trap, you select a point on the object as the spell's center. When someone other than you opens the object, a fiery explosion fills the area within a 5' radius around the spell's center. The flames deal 1d4 points of fire damage +1 point per caster level (maximum +8). The item protected by the trap is not harmed by this explosion. A Fire Trapped item cannot have a second closure or warding spell placed on it. A Knock spell does not bypass a Fire Trap. An unsuccessful Dispel Magic spell does not detonate the spell. Underwater, this ward deals half damage and creates a large cloud of steam. You can use the Fire Trapped object without discharging it, as can any individual to whom the object was specifically attuned when cast. Attuning a Fire Trapped object to an individual usually involves setting a password that you can share with friends. Note:Magic traps such as Fire Trap are hard to detect and disable. A rogue (only) can use the Awareness skill to find a Fire Trap and Thievery to thwart it. The DC in each case is 27.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=3"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Object touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent until discharged"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex half; see text"
+      },
+      {
+        "key": "DESC",
+        "value": "Fire Trap creates a fiery explosion when an intruder opens the item that the trap protects. A Fire Trap can ward any object that can be opened and closed. When casting Fire Trap, you select a point on the object as the spell's center. When someone other than you opens the object, a fiery explosion fills the area within a 5' radius around the spell's center. The flames deal 1d4 points of fire damage +1 point per caster level (maximum +8). The item protected by the trap is not harmed by this explosion. A Fire Trapped item cannot have a second closure or warding spell placed on it. A Knock spell does not bypass a Fire Trap. An unsuccessful Dispel Magic spell does not detonate the spell. Underwater, this ward deals half damage and creates a large cloud of steam. You can use the Fire Trapped object without discharging it, as can any individual to whom the object was specifically attuned when cast. Attuning a Fire Trapped object to an individual usually involves setting a password that you can share with friends. Note:Magic traps such as Fire Trap are hard to detect and disable. A rogue (only) can use the Awareness skill to find a Fire Trap and Thievery to thwart it. The DC in each case is 27."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 73,
+    "record_key": "Fire Trap"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

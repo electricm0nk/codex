@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:37Z",
+  "data": {
+    "key": "Flaming Sword",
+    "name": "Flaming Sword",
+    "description": "You can transform a mundane weapon into a flaming angelic sword for a brief period of time. This holy fire is especially dangerous when wielded against fiends.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "SacredRitual"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Consecrate Item"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Theology and Philosophy)=8"
+      },
+      {
+        "key": "DESC",
+        "value": "You can transform a mundane weapon into a flaming angelic sword for a brief period of time. This holy fire is especially dangerous when wielded against fiends."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_relics/bnr2_feat.lst",
+    "sha256": "0afccca32638ae9ea4cad74fd1125e1f9c6ea56e82742b68140d00ed76cc35b2",
+    "line": 57,
+    "record_key": "Flaming Sword"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

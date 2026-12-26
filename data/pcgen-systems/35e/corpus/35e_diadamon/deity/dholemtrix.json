@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Dholemtrix",
+    "name": "Dholemtrix",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Deprival,Evil,Law|PREALIGN:LN,LE,NE"
+      },
+      {
+        "key": "DESC",
+        "value": "Demigod"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Black sphere in a silver claw or a dark blindfold."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Dragon of Darkness, Eater of Dreams, Gloom Tyrant, Lady of Lethargy and Sloth, She Who Rules the Night."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Mages, ascetics, eccentrics, gloomyindividuals, cynics, nihilists, recluses, some thieves, the suicidal, and insomniacs."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Ranseur"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      }
+    ],
+    "description": "Demigod"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "31ccb183d8bed36ea4186e6295e447568396e1bcf6c8241e29f0aaff2eb97522",
+    "line": 53,
+    "record_key": "Dholemtrix"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

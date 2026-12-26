@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Enhanced Strike ~ Hurling Returning",
+    "name": "Enhanced Strike / Hurling Returning",
+    "description": "adds returning to the hurling ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Enhanced Strike ~ Hurling Returning"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Enhanced Strike_1d, Hurling Returning"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Enhanced Strike ~ Hurling"
+      },
+      {
+        "key": "DESC",
+        "value": "adds returning to the hurling ability."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 106,
+    "record_key": "Enhanced Strike ~ Hurling Returning"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

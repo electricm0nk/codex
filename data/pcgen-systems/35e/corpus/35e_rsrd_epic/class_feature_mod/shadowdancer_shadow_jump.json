@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "data": {
+    "key": "Shadowdancer ~ Shadow Jump",
+    "name": "Shadowdancer ~ Shadow Jump",
+    "description": "%1 ft",
+    "mod_of": {
+      "kind": "class_feature",
+      "key": "Shadowdancer ~ Shadow Jump",
+      "category": "Special Ability"
+    },
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "EpicShadowJump|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 ft|EpicShadowJump|PREVAREQ:ShadowJumpProgression,1"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 mi|EpicShadowJump/5280|PREVAREQ:ShadowJumpProgression,2"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 AU|EpicShadowJump/5280/92955778.5|PREVAREQ:ShadowJumpProgression,3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_abilities_class_epic.lst",
+    "sha256": "6bd479d06a6adc88c04ddefdacb1abbb2a71f25303ea105be935654c556a9506",
+    "line": 39,
+    "record_key": "CATEGORY=Special Ability|Shadowdancer ~ Shadow Jump.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

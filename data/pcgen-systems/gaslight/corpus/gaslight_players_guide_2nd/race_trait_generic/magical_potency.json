@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Magical Potency",
+    "name": "Magical Potency",
+    "description": "The character's blood burns with the power of magic. The character chooses one of the following skills, which becomes a class skill for him; in addition, the character's maximum number of skill ranks for that skill increases by 2.  The character may choose either Craft (mechanical), Knowledge (Occult Sciences) or Research.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pixie Talent.Supernatural Talent Tree.Talent.Human Talent.Beast Man Talent.Wildling Talent"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "3,INT=11,WIS=11,CHA=11"
+      },
+      {
+        "key": "DESC",
+        "value": "The character's blood burns with the power of magic. The character chooses one of the following skills, which becomes a class skill for him; in addition, the character's maximum number of skill ranks for that skill increases by 2.  The character may choose either Craft (mechanical), Knowledge (Occult Sciences) or Research."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|SKILL|Craft (Mechanical)|Knowledge (Occult Sciences)|Research"
+      },
+      {
+        "key": "SELECT",
+        "value": "1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Max_Rank_Research|1|PREABILITY:1,CATEGORY=Talent,Magical Potency (Research)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Max_Rank_Craft(Mechanical)|2|PREABILITY:1,CATEGORY=Talent,Magical Potency (Craft (Mechanical))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Max_Rank_Knowledge_Occult_Science|2|PREABILITY:1,CATEGORY=Talent,Magical Potency (Knowledge (Occult Sciences))"
+      },
+      {
+        "key": "CSKILL",
+        "value": "LIST"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_racial.lst",
+    "sha256": "4a08a1fd13366100916bb6f89c43000f52ed2621bed79d3f41480048950da7b6",
+    "line": 201,
+    "record_key": "Magical Potency"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

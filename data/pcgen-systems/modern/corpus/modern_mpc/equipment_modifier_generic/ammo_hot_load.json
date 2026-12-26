@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:33Z",
+  "data": {
+    "key": "AMMO_HOT_LOAD",
+    "name": "Hot Loads",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AMMO_HOT_LOAD"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition"
+      },
+      {
+        "key": "COST",
+        "value": "BASECOST"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "AMMO_COLD_LOAD"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Bullet"
+      },
+      {
+        "key": "SPROP",
+        "value": "Hot loads do +1 point of damage"
+      },
+      {
+        "key": "SPROP",
+        "value": "If combined with ammunition that causes unreliability, such as AET, hot loads count as a seperate source of unreliability (e.g. AET hot loads will jam on a natural 1 or 2 on the attack roll)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_equipmod.lst",
+    "sha256": "04659f55df0b679041fd849581e8ace5f037175092d3c7a9b842f8d59a300486",
+    "line": 7,
+    "record_key": "AMMO_HOT_LOAD"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

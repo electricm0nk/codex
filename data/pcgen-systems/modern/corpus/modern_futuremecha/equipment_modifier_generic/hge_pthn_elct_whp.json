@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "HGE_PTHN_ELCT_WHP",
+    "name": "XJ-A Python Electro-Whip (PL 7)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "HGE_PTHN_ELCT_WHP"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Superstructure"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Huge"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Large,Huge,Gargantuan,Colossal"
+      },
+      {
+        "key": "SPROP",
+        "value": " -- XJ-A Python Electro-Whip - SLOTS (1, must be hand)"
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|XJ-A Python Electro-Whip - Huge Mecha"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equipmods.lst",
+    "sha256": "988df935f2628fdf07a37d82560692ac5206e1c2b93bc15fc91c71f9fb0f7561",
+    "line": 227,
+    "record_key": "HGE_PTHN_ELCT_WHP"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

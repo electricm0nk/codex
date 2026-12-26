@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "CHARGED_ITEM_7",
+    "name": "Charges (7)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "CHARGED_ITEM_7"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "SPELL"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "CHARGES",
+        "value": "1|7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equipmods_fx.lst",
+    "sha256": "beccd59c12a7213e4e07593df90d0177bdfaeea43e72ab287826c4e3d173c635",
+    "line": 146,
+    "record_key": "CHARGED_ITEM_7"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

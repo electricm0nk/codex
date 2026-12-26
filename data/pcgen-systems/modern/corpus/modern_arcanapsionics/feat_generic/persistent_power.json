@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:17Z",
+  "data": {
+    "key": "Persistent Power",
+    "name": "Persistent Power",
+    "description": "You make one of your powers last all day",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metapsionic.Telepath.Battlemind"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Extend Power"
+      },
+      {
+        "key": "DESC",
+        "value": "You make one of your powers last all day"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_feats.lst",
+    "sha256": "a37f10ab243790750e7ee7be2bbbe20cb936ba8d30c1d3407a698eef9e63fdd8",
+    "line": 33,
+    "record_key": "Persistent Power"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "Thruster Blast",
+    "name": "Thruster Blast",
+    "description": "You can aim your thruster exhaust toward the ground to create a hemispherical cloud. If you are within 30 feet of the ground and there is loose debris or dust, you can create a cloud with a 50-foot radius centered directly below you. The generated winds snuff out small fires and give guided missiles attacking you a -4 penalty on their attack rolls. Creatures without eye protection caught within the debris cloud are blinded while inside it and for 1 round after emerging from it. The debris cloud grants anyone inside it one-half concealment (20%% miss chance). Mecha with sensor systems ignore the concealment effects",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Mecha"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Pilot=10"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Mecha flight system"
+      },
+      {
+        "key": "DESC",
+        "value": "You can aim your thruster exhaust toward the ground to create a hemispherical cloud. If you are within 30 feet of the ground and there is loose debris or dust, you can create a cloud with a 50-foot radius centered directly below you. The generated winds snuff out small fires and give guided missiles attacking you a -4 penalty on their attack rolls. Creatures without eye protection caught within the debris cloud are blinded while inside it and for 1 round after emerging from it. The debris cloud grants anyone inside it one-half concealment (20%% miss chance). Mecha with sensor systems ignore the concealment effects"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_feats.lst",
+    "sha256": "81622af6da839540cfea2c379a8100b18270fbc68eabe434c31d6bcee562c5eb",
+    "line": 25,
+    "record_key": "Thruster Blast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

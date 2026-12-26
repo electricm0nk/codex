@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Read Lips",
+    "name": "Read Lips",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "EXCLUSIVE",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.Base"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdskillsii"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_skills_srd.lst",
+    "sha256": "39759428a03483f7bcec615bbc1955b09101be16d528a1fb705d28cb6f25c4f8",
+    "line": 80,
+    "record_key": "Read Lips"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

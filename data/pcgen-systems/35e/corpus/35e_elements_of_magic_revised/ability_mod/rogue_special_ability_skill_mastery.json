@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Rogue Special Ability ~ Skill Mastery",
+    "name": "Rogue Special Ability ~ Skill Mastery",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Rogue Special Ability ~ Skill Mastery",
+      "category": "Special Ability"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "TaskmageSkillMastery"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/elements_of_magic_revised/eomr_abilities.lst",
+    "sha256": "596482a0d76e4846805f81fd323b656ae14834548b2832a3fb36a8f27f8fc832",
+    "line": 15,
+    "record_key": "CATEGORY=Special Ability|Rogue Special Ability ~ Skill Mastery.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

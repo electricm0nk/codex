@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Couatl ~ Spells",
+    "name": "Spells",
+    "description": "A couatl casts spells as a 9th-level sorcerer. It can choose its spells known from the sorcerer list, the cleric list, and from the lists for the Air, Good, and Law domains. The cleric spells and domain spells are considered arcane spells for a couatl, meaning that the creature does not need a divine focus to cast them. Typical Spells Known (6/7/7/7/4; save DC 13 + spell level) :0-cure minor wounds, daze, disrupt undead, light, obscuring mist, ray of frost, read magic, resistance; 1st-endure elements, mage armor, protection from chaos, true strike, wind wall; 2nd-cure moderate wounds, eagle's splendor, scorching ray, silence; 3rd-gaseous form, magic circle against evil, summon monster III; 4th- charm monster, freedom of movement.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Couatl ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CouatlRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AirDomainAllowed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GoodDomainAllowed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LawDomainAllowed|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A couatl casts spells as a 9th-level sorcerer. It can choose its spells known from the sorcerer list, the cleric list, and from the lists for the Air, Good, and Law domains. The cleric spells and domain spells are considered arcane spells for a couatl, meaning that the creature does not need a divine focus to cast them. Typical Spells Known (6/7/7/7/4; save DC 13 + spell level) :0-cure minor wounds, daze, disrupt undead, light, obscuring mist, ray of frost, read magic, resistance; 1st-endure elements, mage armor, protection from chaos, true strike, wind wall; 2nd-cure moderate wounds, eagle's splendor, scorching ray, silence; 3rd-gaseous form, magic circle against evil, summon monster III; 4th- charm monster, freedom of movement."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AirDomainAllowed|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GoodDomainAllowed|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LawDomainAllowed|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1306,
+    "record_key": "Couatl ~ Spells"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

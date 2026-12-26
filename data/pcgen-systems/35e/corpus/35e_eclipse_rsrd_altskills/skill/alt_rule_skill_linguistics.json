@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Linguistics",
+    "name": "Linguistics",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Linguistics"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Linguistics"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Forgery, Decipher Script, and Speak Language (bestowing one extra language - speaking, reading, and writing - per rank). It also covers using and understanding dialects, knowing the meanings of names, getting messages across language barriers, and similar tasks. Being based on Int, this covers the free extra languages you get for a high intelligence."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 19,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Linguistics|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Linguistics),Full Skill Buy (Alt Rule Skill ~ Linguistics)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Linguistics"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Linguistics"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Forgery, Decipher Script, and Speak Language (bestowing one extra language - speaking, reading, and writing - per rank). It also covers using and understanding dialects, knowing the meanings of names, getting messages across language barriers, and similar tasks. Being based on Int, this covers the free extra languages you get for a high intelligence."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Linguistics|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Linguistics),Full Skill Buy (Alt Rule Skill ~ Linguistics)"
+      }
+    ],
+    "description": "Includes Forgery, Decipher Script, and Speak Language (bestowing one extra language - speaking, reading, and writing - per rank). It also covers using and understanding dialects, knowing the meanings of names, getting messages across language barriers, and similar tasks. Being based on Int, this covers the free extra languages you get for a high intelligence."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 14,
+    "record_key": "Alt Rule Skill ~ Linguistics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

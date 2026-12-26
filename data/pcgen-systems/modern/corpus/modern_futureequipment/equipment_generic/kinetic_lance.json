@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "Kinetic Lance",
+    "name": "Kinetic Lance",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Kinetic Lance"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Starship.Concussion.PL8"
+      },
+      {
+        "key": "COST",
+        "value": "42"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "10d12"
+      },
+      {
+        "key": "RANGE",
+        "value": "3000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureStarships"
+      },
+      {
+        "key": "SPROP",
+        "value": "Res(+2)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|Single"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weapons_ranged_starships.lst",
+    "sha256": "51175f66730659bf6e8caaa0a8391dc2cc504403a4c442f9b5a4f91911322fec",
+    "line": 39,
+    "record_key": "Kinetic Lance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

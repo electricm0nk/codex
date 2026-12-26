@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Spell Storing ~ Multiple Formula ~ Level IV",
+    "name": "Spell Storing / Multiple Formula IV",
+    "description": "(+3 CP). Allows an item to be imbued with up to a dozen totally unrelated spells.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Storing ~ Multiple Formula ~ Level IV"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Spell Storing_1o"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.EclipseAbilityOutput.SpellStoring.MultipleMedia"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Spell Storing ~ Multiple Formula ~ Level III"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP). Allows an item to be imbued with up to a dozen totally unrelated spells."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.99"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 534,
+    "record_key": "Spell Storing ~ Multiple Formula ~ Level IV"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

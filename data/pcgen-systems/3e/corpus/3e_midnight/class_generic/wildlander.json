@@ -1,0 +1,551 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Wildlander",
+    "name": "Wildlander",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+        "line": 233,
+        "raw_tokens": [
+          {
+            "key": "TEMPLATE",
+            "value": "Maximum Spell Level"
+          },
+          {
+            "key": "FACT",
+            "value": "SpellType|Arcane"
+          }
+        ],
+        "class_lines": []
+      },
+      {
+        "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+        "line": 235,
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "BONUSSPELLSTAT",
+            "value": "NONE"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Wildlander|TL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Channeler"
+          }
+        ],
+        "class_lines": [
+          {
+            "line": 236,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "line": 237,
+            "head": "2",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1"
+              }
+            ]
+          },
+          {
+            "line": 238,
+            "head": "3",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1"
+              }
+            ]
+          },
+          {
+            "line": 239,
+            "head": "4",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 240,
+            "head": "5",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 241,
+            "head": "6",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 242,
+            "head": "7",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 243,
+            "head": "8",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 244,
+            "head": "9",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 245,
+            "head": "10",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 246,
+            "head": "11",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 247,
+            "head": "12",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 248,
+            "head": "13",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 249,
+            "head": "14",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 250,
+            "head": "15",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 251,
+            "head": "16",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 252,
+            "head": "17",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 253,
+            "head": "18",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 254,
+            "head": "19",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 255,
+            "head": "20",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1,1,1,1"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Maximum Spell Level"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      },
+      {
+        "key": "SPELLSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "BONUSSPELLSTAT",
+        "value": "NONE"
+      },
+      {
+        "key": "SPELLBOOK",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|Wildlander|TL"
+      },
+      {
+        "key": "SPELLLIST",
+        "value": "1|Channeler"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 111,
+        "head": "CLASS:Wildlander",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Animal Empathy|Climb|TYPE=Craft|Handle Animal|Heal|Hide|Intuit Direction|Jump|Knowledge (Nature)|Listen|Move Silently|TYPE=Profession|Ride|Search|Spot|Swim|Use Rope|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies|All Martial Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          }
+        ]
+      },
+      {
+        "line": 124,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Danger Sense (Ex) (bonus to spot enemies)"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Smite (%/day +% damage)|SmiteTimes|SmiteDamage"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SmiteTimes|(CL+2)/6"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SmiteDamage|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SmiteTimes|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SmiteDamage|0"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Danger Sense (Ex) (never surprised)"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Danger Sense (Ex) (+% to initiative)|DangerSenseInit"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DangerSenseInit|CL/3-2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DangerSenseInit|0"
+          }
+        ]
+      },
+      {
+        "line": 130,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wildlander Trait|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+    "sha256": "4b401bec45a3aec705bd3f7642101d2f1cca3fe758fae9bdb74a8b5d2ae2a5e9",
+    "line": 109,
+    "record_key": "Wildlander"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

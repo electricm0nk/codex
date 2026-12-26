@@ -1,0 +1,270 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:44Z",
+  "data": {
+    "key": "Dim Mak Practitioner",
+    "name": "Dim Mak Practitioner",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "ATTACKCYCLE",
+        "value": "UAB|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|DMk"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 24,
+        "head": "CLASS:Dim Mak Practitioner",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Improved Unarmed Strike,Improved Trip,Improved Initiative"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "CLASS:Dim Mak Practitioner",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Concentration|TYPE=Craft|Diplomacy|Escape Artist|Hide|Jump|Knowledge (Arcana)|Listen|Move Silently|Perform|TYPE=Profession|Swim|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10"
+          },
+          {
+            "key": "SAB",
+            "value": "Chakra Strike %|ChakraStrike"
+          },
+          {
+            "key": "SAB",
+            "value": "Student of Perfection"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|MonkAC|PREVARGT:MonkACChk,0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ChakraStrike|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MonkACChk|MonkAC+WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MonkAC|min(floor(CL/5),4)"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MonkACChk|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ChakraStrike|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MonkAC|0"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12"
+          },
+          {
+            "key": "SAB",
+            "value": "Extra Stunning Attacks"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12"
+          },
+          {
+            "key": "SAB",
+            "value": "Atemi Attack"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ChakraStrike|1"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12"
+          },
+          {
+            "key": "SAB",
+            "value": "Withering Strike"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ChakraStrike|1"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12,4d8"
+          },
+          {
+            "key": "SAB",
+            "value": "Blinding Strike"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12,4d8"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Crippling Strike"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12,4d8"
+          },
+          {
+            "key": "SAB",
+            "value": "Paralyze Strke"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12,4d8"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Quivering Palm"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12,4d8"
+          },
+          {
+            "key": "SAB",
+            "value": "Distant Blow"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/jade_and_steel/jadesteelclasses.lst",
+    "sha256": "6f834705f69ab843c7c29cc07a1a5a434fb7cc001bf714d90ccca9e8b849ccaf",
+    "line": 22,
+    "record_key": "Dim Mak Practitioner"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

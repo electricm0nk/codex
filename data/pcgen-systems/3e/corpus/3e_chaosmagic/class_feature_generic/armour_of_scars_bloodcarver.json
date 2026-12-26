@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:45Z",
+  "data": {
+    "key": "Armour of Scars ~ Bloodcarver",
+    "name": "Armour of Scars",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Armour of Scars ~ Bloodcarver"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/chaos_magic/chaosmagic_abilities_class.lst",
+    "sha256": "4031d5f63213379bc5bdb7457a17840e9e1269b9d9898672103dc7d7d55acf35",
+    "line": 16,
+    "record_key": "Armour of Scars ~ Bloodcarver"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

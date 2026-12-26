@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:33Z",
+  "data": {
+    "key": "Astral Construct Feats (4 1 0)",
+    "name": "Astral Construct Feats (4 1 0)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsioniccreatures"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Astral Construct Menu A|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Astral Construct Menu B|1"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_templates_psionic.lst",
+    "sha256": "bcd1a753182f7f54a81e95ae00283796e8913eb32adb944ed1a92bda11a8a173",
+    "line": 29,
+    "record_key": "Astral Construct Feats (4 1 0)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

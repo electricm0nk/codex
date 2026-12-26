@@ -1,0 +1,169 @@
+{
+  "campaign": "Secular Games - Shadows of Shinobi",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "shadows_of_shinobi_abilitycategories.lst",
+      "shadows_of_shinobi_weaponprof.lst"
+    ],
+    "not_ingested": {
+      "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_abilitycategories.lst": {
+        "rows": 4,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_weaponprof.lst": {
+        "rows": 8,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_abilitycategories.lst",
+      "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_abilities_class.lst",
+      "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_class.lst",
+      "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_equipment.lst",
+      "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_feat.lst",
+      "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_feat_mod.lst",
+      "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_spell.lst",
+      "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_weaponprof.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_shadows_of_shinobi",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 29,
+      "pcgen": 29
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 16,
+      "pcgen": 16
+    },
+    "feat": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "spell": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 58,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi.pcc",
+  "rows": {
+    "mod_rows_as_records": 3,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "shadows_of_shinobi_class.lst:14",
+        "shadows_of_shinobi_class.lst:15",
+        "shadows_of_shinobi_class.lst:17",
+        "shadows_of_shinobi_class.lst:18",
+        "shadows_of_shinobi_class.lst:19",
+        "shadows_of_shinobi_class.lst:20",
+        "shadows_of_shinobi_class.lst:21",
+        "shadows_of_shinobi_class.lst:22",
+        "shadows_of_shinobi_class.lst:33",
+        "shadows_of_shinobi_class.lst:34",
+        "shadows_of_shinobi_class.lst:36",
+        "shadows_of_shinobi_class.lst:37",
+        "shadows_of_shinobi_class.lst:38",
+        "shadows_of_shinobi_class.lst:39",
+        "shadows_of_shinobi_class.lst:40",
+        "shadows_of_shinobi_class.lst:41",
+        "shadows_of_shinobi_class.lst:42",
+        "shadows_of_shinobi_class.lst:43",
+        "shadows_of_shinobi_class.lst:44",
+        "shadows_of_shinobi_class.lst:45",
+        "shadows_of_shinobi_class.lst:46",
+        "shadows_of_shinobi_class.lst:48",
+        "shadows_of_shinobi_class.lst:49",
+        "shadows_of_shinobi_class.lst:50",
+        "shadows_of_shinobi_class.lst:51",
+        "shadows_of_shinobi_class.lst:52",
+        "shadows_of_shinobi_class.lst:53",
+        "shadows_of_shinobi_class.lst:62",
+        "shadows_of_shinobi_class.lst:64",
+        "shadows_of_shinobi_class.lst:65",
+        "shadows_of_shinobi_class.lst:66",
+        "shadows_of_shinobi_class.lst:67",
+        "shadows_of_shinobi_class.lst:68",
+        "shadows_of_shinobi_class.lst:69",
+        "shadows_of_shinobi_class.lst:70",
+        "shadows_of_shinobi_class.lst:71",
+        "shadows_of_shinobi_class.lst:80",
+        "shadows_of_shinobi_class.lst:81",
+        "shadows_of_shinobi_class.lst:83",
+        "shadows_of_shinobi_class.lst:84",
+        "shadows_of_shinobi_class.lst:85",
+        "shadows_of_shinobi_class.lst:86",
+        "shadows_of_shinobi_class.lst:94",
+        "shadows_of_shinobi_class.lst:95",
+        "shadows_of_shinobi_class.lst:96",
+        "shadows_of_shinobi_class.lst:97",
+        "shadows_of_shinobi_class.lst:98",
+        "shadows_of_shinobi_class.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "shadows_of_shinobi_class.lst:10",
+        "shadows_of_shinobi_class.lst:12",
+        "shadows_of_shinobi_class.lst:27",
+        "shadows_of_shinobi_class.lst:29",
+        "shadows_of_shinobi_class.lst:31",
+        "shadows_of_shinobi_class.lst:58",
+        "shadows_of_shinobi_class.lst:60",
+        "shadows_of_shinobi_class.lst:76",
+        "shadows_of_shinobi_class.lst:78",
+        "shadows_of_shinobi_class.lst:91",
+        "shadows_of_shinobi_class.lst:93"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 117
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_abilitycategories.lst\"",
+      "what": "4 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_weaponprof.lst\"",
+      "what": "8 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_weaponprof.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_shadows_of_shinobi -path '*_mod/*.json' | wc -l",
+      "what": "3 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "shadows_of_shinobi_feat_mod.lst"
+    }
+  ]
+}

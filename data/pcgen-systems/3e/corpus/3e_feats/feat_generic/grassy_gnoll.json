@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Grassy Gnoll",
+    "name": "Grassy Gnoll",
+    "description": "You gain a +4 paranoia bonus to your Hide checks",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Gnoll"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=13"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Knowing the truth"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +4 paranoia bonus to your Hide checks"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.143"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_appendix.lst",
+    "sha256": "342c06e67cb1c4a24d7ebca345fe003ccc3e238c9d7ea453becf9eca88198ad9",
+    "line": 12,
+    "record_key": "Grassy Gnoll"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

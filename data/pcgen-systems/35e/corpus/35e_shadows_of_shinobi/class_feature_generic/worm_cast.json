@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:13Z",
+  "data": {
+    "key": "Worm Cast",
+    "name": "Worm Cast",
+    "description": "Worm Cast ~ Empower (Su)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Worm Cast ~ Empower (Su)|PREMULT:2,[PREVARGTEQ:WormDoctor,2],[PREVARLT:WormDoctor,6]"
+      },
+      {
+        "key": "DESC",
+        "value": "Worm Cast ~ Empower/Maximize (Su)|PREVARGTEQ:WormDoctor,6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_abilities_class.lst",
+    "sha256": "d7291b16574de803123855ce9f0fa9845fa696e4c6fe030334f20e8accd0101a",
+    "line": 56,
+    "record_key": "Worm Cast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,172 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Ha Naga",
+    "name": "Ha Naga",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ha-Naga"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "C"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,60,Fly,120"
+      },
+      {
+        "key": "FACE",
+        "value": "30"
+      },
+      {
+        "key": "REACH",
+        "value": "20"
+      },
+      {
+        "key": "VISION",
+        "value": "Normal"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|24|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "PCLEVEL|Sorcerer/Cleric (Arcane)|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|16"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|28"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|22"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|24"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|26"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharmingGazeDC|10+(HD/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChaosDomainAllowed|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EvilDomainAllowed|1"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Appraise|Bluff|Concentration|Diplomacy|Escape Artist|Hide|Jump|Knowledge (Arcana)|Knowledge (History)|Knowledge (Religion)|Listen|Move Silently|Search|Sense Motive|Spellcraft|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Chameleon Ability|Charming Gaze|Constrict|Flight (Su)|Flight Maneuverability|Improved Grab|Poison"
+      },
+      {
+        "key": "LEGS",
+        "value": "0"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Coil whip,Weapon.Natural.Melee.Finesseable.Bludgeoning,*1,4d6|Sting,Weapon.Natural.Melee.Finesseable.Piercing.Poison,*1,2d8|Bite,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing,*1,4d8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChaosDomainAllowed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EvilDomainAllowed|0"
+      },
+      {
+        "key": "SR",
+        "value": "30"
+      },
+      {
+        "key": "DR",
+        "value": "5/Epic"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Aberration:20"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Aberration"
+      },
+      {
+        "key": "TYPE",
+        "value": "Aberration"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Aberration"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "40"
+      },
+      {
+        "key": "CR",
+        "value": "22"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": " EpicMonsters(G-W)"
+      },
+      {
+        "key": "ADD",
+        "value": "SPELLCASTER|Sorcerer/Cleric (Arcane)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_epic.lst",
+    "sha256": "a190592b33d3a882cecb9ad3c78924a5a67f628fdd8dd13198144717b5d0dd3c",
+    "line": 63,
+    "record_key": "Ha Naga"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

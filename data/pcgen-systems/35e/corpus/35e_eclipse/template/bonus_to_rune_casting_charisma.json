@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Bonus to Rune Casting ~ Charisma",
+    "name": "Bonus to Rune Casting ~ Charisma",
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.RuneCasting|CHA"
+      },
+      {
+        "key": "DESC",
+        "value": "Allow Charisma to Bonus Rune Casting if being granted somehow"
+      }
+    ],
+    "description": "Allow Charisma to Bonus Rune Casting if being granted somehow"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_templates.lst",
+    "sha256": "1bdaeeed8619f01f6010f9a2c67ba807d176504ac468a3413ccb09f0ded0967b",
+    "line": 122,
+    "record_key": "Bonus to Rune Casting ~ Charisma"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

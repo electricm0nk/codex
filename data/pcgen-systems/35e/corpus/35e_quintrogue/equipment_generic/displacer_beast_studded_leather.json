@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:45Z",
+  "data": {
+    "key": "Displacer Beast Studded Leather",
+    "name": "Displacer Beast Studded Leather",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Studded Leather"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Light.Suit.Metal"
+      },
+      {
+        "key": "COST",
+        "value": "12015"
+      },
+      {
+        "key": "WT",
+        "value": "20"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-1"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|1|TYPE=Circumstance"
+      },
+      {
+        "key": "SPROP",
+        "value": "10% miss chance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequiparmorshields.lst",
+    "sha256": "3d55619cfa4026a42f1c154311319c97f43844b29d4cd38e87ef66bb544f94bd",
+    "line": 7,
+    "record_key": "Displacer Beast Studded Leather"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

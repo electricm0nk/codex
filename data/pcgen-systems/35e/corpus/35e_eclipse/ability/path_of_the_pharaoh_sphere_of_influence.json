@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of the Pharaoh ~ Sphere of Influence",
+    "name": "Path of the Pharaoh / Sphere of Influence",
+    "description": "(+6 CP, requires Manipulation). You begin to embody some aspect of the universe. You gain a Divine Portfolio and automatically sense related major events. Select a relevant domain to grant to your priests. You can grant spells of up to spell level 3 while on the material plane. Increase this to level 9 if you withdraw to the outer planes, a personal astral domain, or another game-appropriate plane. Any magic cast which touches upon your Sphere of Influence costs -1 spell level for you to accomplish. Bored, retiring, or dying gods may opt to merge with one of their Spheres of Influence, becoming an eternal part of the fabric of the universe. Such gods are beyond mortal or even normal divine concerns, although they may use a point of Godfire to elevate a successor and give their remaining store to him or her on the way out.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of the Pharaoh ~ Sphere of Influence"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_4b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.PathOfThePharaoh"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of the Pharaoh ~ Manipulation"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Manipulation). You begin to embody some aspect of the universe. You gain a Divine Portfolio and automatically sense related major events. Select a relevant domain to grant to your priests. You can grant spells of up to spell level 3 while on the material plane. Increase this to level 9 if you withdraw to the outer planes, a personal astral domain, or another game-appropriate plane. Any magic cast which touches upon your Sphere of Influence costs -1 spell level for you to accomplish. Bored, retiring, or dying gods may opt to merge with one of their Spheres of Influence, becoming an eternal part of the fabric of the universe. Such gods are beyond mortal or even normal divine concerns, although they may use a point of Godfire to elevate a successor and give their remaining store to him or her on the way out."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 232,
+    "record_key": "Path of the Pharaoh ~ Sphere of Influence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

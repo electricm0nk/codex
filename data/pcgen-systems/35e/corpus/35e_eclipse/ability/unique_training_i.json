@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Unique Training I",
+    "name": "Unique Training I",
+    "description": "Grants 6 CP for Unique Training",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Unique Training I"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Character Creation.Extra.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Grants 6 CP for Unique Training"
+      },
+      {
+        "key": "COST",
+        "value": "-6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+    "sha256": "87ad8a75111719eb809cdf291cea91f050fc6909ffd47f59d77216aecf89c266",
+    "line": 136,
+    "record_key": "Unique Training I"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

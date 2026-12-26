@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Sleep Arrow",
+    "name": "Sleep Arrow",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Enhancement.Ammunition.Specific.Arrow"
+      },
+      {
+        "key": "COST",
+        "value": "132"
+      },
+      {
+        "key": "WT",
+        "value": "0.15"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL.WOOD"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemsweapons"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_equip_weap_ammo_specific.lst",
+    "sha256": "50d3206132b3ea95666dd464bdfe6d5ecc1306e4080e07e464fd999b0ed27706",
+    "line": 10,
+    "record_key": "Sleep Arrow"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

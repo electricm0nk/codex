@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Psychic (Psychic Blast)",
+    "name": "Psychic Blast",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Psychic (Psychic Blast)"
+      },
+      {
+        "key": "KEY",
+        "value": "Psychic (Psychic Blast)"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "CHA"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "EXCLUSIVE",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Charisma.Telepathy.Psychic.PsychicWildTalent"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:TelepathyBypass,1],[PREABILITY:1,CATEGORY=FEAT,Telepathy,Wild Talent Psychic (Psychic (Psychic Blast))]"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "skillinfo(\"TOTALRANK\",\"Psychic (Psychic Blast)\"),Skill_Rank_Cap_Psychic (Psychic Blast)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.347"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ Psychic (Psychic Blast)|var(\"SKILL.Psychic (Psychic Blast).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ Psychic (Psychic Blast)|skillinfo(\"TOTALRANK\", \"Psychic (Psychic Blast)\")|TYPE=Base"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_skills.lst",
+    "sha256": "4866bb9839dfe6f3863b030ca2c952f565ed69d75149696fa0cc967620f8aaa8",
+    "line": 103,
+    "record_key": "Psychic (Psychic Blast)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

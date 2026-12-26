@@ -1,0 +1,218 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:55:09Z",
+  "data": {
+    "key": "Chosen Protector",
+    "name": "Chosen Protector",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/5+1+((classlevel(\"APPLIEDAS=NONEPIC\")+3)/5)"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Chp"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 61,
+        "head": "CLASS:Chosen Protector",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Track"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Wilderness Lore=8,Knowledge (Fey)=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "CLASS:Chosen Protector",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Craft|Hide|Jump|Knowledge (Fey)|Knowledge (Nature)|Listen|Move Silently|TYPE=Profession|Spot|Swim|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Listen,Spot,Wilderness Lore|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CPSLAYER|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ScentoftheHunterLvl|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "CPSLAYER|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Scent of the Hunter ~ Chosen Protector|Slayer ~ Chosen Protector"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Augmentation ~ Chosen Protector"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Chosen Protector Natural Attacks"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CPSLAYER|1"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=1|Summon Nature's Ally I"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CPSLAYER|1"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=1|Summon Nature's Ally II"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CPSLAYER|1"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=1|Summon Nature's Ally III"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CPSLAYER|1"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=1|Summon Nature's Ally IV"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_classes.lst",
+    "sha256": "7f6b2332f07a001345de5c26a77885bac6bc5d772c526ae7b0c9fe28b37f1457",
+    "line": 59,
+    "record_key": "Chosen Protector"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

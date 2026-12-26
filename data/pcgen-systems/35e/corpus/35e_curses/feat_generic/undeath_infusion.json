@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Undeath Infusion",
+    "name": "Undeath Infusion",
+    "description": "Any target killed by an undeath infused spell comes back as a powerful undead creature under your control.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Undeath Infusion - Lesser"
+      },
+      {
+        "key": "PRESPELL",
+        "value": "1,Create Undead"
+      },
+      {
+        "key": "DESC",
+        "value": "Any target killed by an undeath infused spell comes back as a powerful undead creature under your control."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_feats.lst",
+    "sha256": "e5269ac77a6f412cf85cdf557fe1f61e46106041e19298300741434d8cc58273",
+    "line": 18,
+    "record_key": "Undeath Infusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

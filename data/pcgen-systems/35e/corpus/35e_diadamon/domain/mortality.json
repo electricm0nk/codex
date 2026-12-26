@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Mortality",
+    "name": "Mortality",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.101"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you deliver the deathblow to any creature, it can not be restored to life by a raise dead spell. Nor can the corpse be animated as an undead. For the purpose of determining if the undead are destroyed, you also turn undead at two levels higher than normal."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Mortality=1|Deathwatch|Mortality=2|Chill Touch|Mortality=3|Speak with Dead|Mortality=4|Inflict Critical Wounds|Mortality=5|Slay Living|Mortality=6|Harm|Mortality=7|Circle of Death|Mortality=8|Finger of Death|Mortality=9|Wail of the Banshee"
+      }
+    ],
+    "description": "Whenever you deliver the deathblow to any creature, it can not be restored to life by a raise dead spell. Nor can the corpse be animated as an undead. For the purpose of determining if the undead are destroyed, you also turn undead at two levels higher than normal."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_domain.lst",
+    "sha256": "c56dd00d84d847fbbac5f994bf1fe8c6d2d0551c7fb05d24a5eb0f7c7420012c",
+    "line": 10,
+    "record_key": "Mortality"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

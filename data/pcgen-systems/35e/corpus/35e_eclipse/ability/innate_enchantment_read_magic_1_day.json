@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Innate Enchantment ~ L0 ~ Read Magic_1_Day",
+    "name": "Innate Enchantment / Read Magic 1/Day",
+    "description": "Spell Level One-Half x Caster Level One x 2000 GP for Unlimited-Use Use-Activated x .2 usable once per day = 200 GP.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L0 ~ Read Magic_1_Day"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_00_Read Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=1|Read Magic"
+      },
+      {
+        "key": "DESC",
+        "value": "Spell Level One-Half x Caster Level One x 2000 GP for Unlimited-Use Use-Activated x .2 usable once per day = 200 GP."
+      },
+      {
+        "key": "COST",
+        "value": "200"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_enchantments.lst",
+    "sha256": "7be048264784687642fa58e7dd63baae2e98abc10fa6ec784fd9f54ef046bbf6",
+    "line": 28,
+    "record_key": "Innate Enchantment ~ L0 ~ Read Magic_1_Day"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

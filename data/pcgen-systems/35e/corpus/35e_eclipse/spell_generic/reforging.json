@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Reforging",
+    "name": "Reforging",
+    "description": "Reforging - Repairs broken, disenchanted, or expended non-epic items.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=17"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination|Evocation|Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, MF (tools appropriate to the item to be repaired)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Ritual"
+      },
+      {
+        "key": "RANGE",
+        "value": "None"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.142"
+      },
+      {
+        "key": "DESC",
+        "value": "Reforging - Repairs broken, disenchanted, or expended non-epic items."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_spells.lst",
+    "sha256": "79f3bd0704c08549253d31d85b813bc0a2bc556eaf5e5c4356b08867d33b22e5",
+    "line": 182,
+    "record_key": "Reforging"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

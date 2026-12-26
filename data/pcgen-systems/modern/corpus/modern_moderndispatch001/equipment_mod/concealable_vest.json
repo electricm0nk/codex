@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Concealable Vest",
+    "name": "Concealable Vest",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Concealable Vest",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "DR_CONVERSION_MODERN|4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/001_alternate_armors/moderndispatch001_equip_armor.lst",
+    "sha256": "d74815ae70d417d0bf5007378da1d4d75abcd1da45f6de1969e080d0e38a358c",
+    "line": 12,
+    "record_key": "Concealable Vest.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

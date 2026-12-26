@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Race Features ~ Elf",
+    "name": "Elf",
+    "description": "+1 DEX, cannot use iron, steel causes discomfort, low light vision 60', immune to magical sleep, require very little food or water",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Race Features ~ Elf"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Race Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 DEX, cannot use iron, steel causes discomfort, low light vision 60', immune to magical sleep, require very little food or water"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Cannot use iron|steel causes discomfort"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 130,
+    "record_key": "Race Features ~ Elf"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

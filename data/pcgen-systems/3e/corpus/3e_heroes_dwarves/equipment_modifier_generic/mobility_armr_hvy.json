@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "key": "MOBILITY_ARMR_HVY",
+    "name": "Mobility",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MOBILITY_ARMR_HVY"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Metal"
+      },
+      {
+        "key": "COST",
+        "value": "4000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Metal.Mobility"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Heavy,Metal"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,EQMOD=MOBILITY_ARMR_HVY,MOBILITY_ARMR_MED,EQMOD=MOBILITY_ARMR_LT,EQMOD=Enhanced Alloyx1,EQMOD=Enhanced Alloyx2,EQMOD=Enhanced Alloyx3"
+      },
+      {
+        "key": "ARMORTYPE",
+        "value": "Heavy|Medium"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_equipmods.lst",
+    "sha256": "eaecb88d795c7ce7fb742f255919c7c90d82e274bae59b8f3fa245692291155e",
+    "line": 61,
+    "record_key": "MOBILITY_ARMR_HVY"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

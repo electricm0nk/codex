@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Powerful Build",
+    "name": "Powerful Build",
+    "description": "One size larger for opposed checks if advantageous, also for being affected by special attacks based on size.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "One size larger for opposed checks if advantageous, also for being affected by special attacks based on size."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.GRAPPLE|4|PRESIZELT:C"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Simple|PCSIZE|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Martial|PCSIZE|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Exotic|PCSIZE|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicMonsters"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 3346,
+    "record_key": "Powerful Build"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

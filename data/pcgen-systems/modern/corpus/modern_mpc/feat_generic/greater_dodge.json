@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Greater Dodge",
+    "name": "Greater Dodge",
+    "description": "Your skill with the Dodge feat improves such that you now receive a +3 dodge bonus to Defense against subsequent attacks from your chosen opponent.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Dodge,Improved Dodge"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "Your skill with the Dodge feat improves such that you now receive a +3 dodge bonus to Defense against subsequent attacks from your chosen opponent."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.56"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats.lst",
+    "sha256": "d0b6654e7f7876688f8ba6150d9f5c80fb420b8c08e8625c5d3dbb08dd536b08",
+    "line": 21,
+    "record_key": "Greater Dodge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

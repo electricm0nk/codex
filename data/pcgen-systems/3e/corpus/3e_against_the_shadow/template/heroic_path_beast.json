@@ -1,0 +1,216 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Heroic Path (Beast)",
+    "name": "Heroic Path (Beast)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Beast Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Weak Claw 2 ~ Very Weak Bite"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Wild Sense"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Improved Wild Sense"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "SAB",
+        "value": "Bestial Aura (Su)|PREVARGT:TL,1|PREVARLT:TL,12"
+      },
+      {
+        "key": "SAB",
+        "value": "Improved Beastial Aura (Su)|PREVARGT:TL,11"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeroicPath|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowImprovedTurning|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowExtraTurning|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BullsStrengthTimes|0"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HeroicPath,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Handle Animal|-10|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|1|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|1|PREPCLEVEL:MIN=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|1|PREPCLEVEL:MIN=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|1|PREPCLEVEL:MIN=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelBase|TL-2|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesBase|2+CHA|TYPE=NoStack|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowExtraTurning|1|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowImprovedTurning|1|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusBase|TL-2|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckBase|CHA|TYPE=NoStack|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageTimes|1|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelBase|2|PREPCLEVEL:MIN=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusBase|2|PREPCLEVEL:MIN=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesBase|3|PREPCLEVEL:MIN=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BullsStrengthTimes|1|PREPCLEVEL:MIN=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageTimes|1|PREPCLEVEL:MIN=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BullsStrengthTimes|1|PREPCLEVEL:MIN=19"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Claw|DAMAGESIZE|1|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bite|DAMAGESIZE|1|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Claw|DAMAGESIZE|1|PREPCLEVEL:MIN=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bite|DAMAGESIZE|1|PREPCLEVEL:MIN=11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Unarmed Strike|PREPCLEVEL:MIN=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Rage|PRELEVEL:MIN=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Basic Turning|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Turn Animal|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Magic Fang|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Expeditious Retreat|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Endurance|PREPCLEVEL:MIN=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Cat's Grace|PREPCLEVEL:MIN=9"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=var(\"BullsStrengthTimes\")|CASTERLEVEL=var(\"TL\")|Bull's Strength|PREPCLEVEL:MIN=13"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Greater Magic Fang|PREPCLEVEL:MIN=14"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Freedom of Movement|PREPCLEVEL:MIN=18"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_templates_heroic_paths.lst",
+    "sha256": "bcae331a5e6e7c1bce0e1b05fd64746a272658245047c589a3dcdba601c6110e",
+    "line": 8,
+    "record_key": "Heroic Path (Beast)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

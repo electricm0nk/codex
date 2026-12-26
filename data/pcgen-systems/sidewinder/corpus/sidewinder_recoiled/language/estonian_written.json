@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "Estonian ~ Written",
+    "name": "Estonian",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Estonian ~ Written"
+      },
+      {
+        "key": "TYPE",
+        "value": "Written.Finno-Lappic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_languages.lst",
+    "sha256": "6e77e5e649269e8242798c7b0fc4b817f7ae50b026ca21e4c558bca2caccdf00",
+    "line": 47,
+    "record_key": "Estonian ~ Written"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

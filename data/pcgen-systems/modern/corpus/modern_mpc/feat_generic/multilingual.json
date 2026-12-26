@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Multilingual",
+    "name": "Multilingual",
+    "description": "You gain specific additional Speak Language and Read/Write Language abilities without having to spend skill points. Exactly which languages you get is up to the GM and is based on the country, culture, or neighborhood in which you were raised.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Initial"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "You need GM approval"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain specific additional Speak Language and Read/Write Language abilities without having to spend skill points. Exactly which languages you get is up to the GM and is based on the country, culture, or neighborhood in which you were raised."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "ABILITYSELECTION|FEAT|TYPE=Multilingual|TITLE=Add a Feat"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "FEAT|POOL|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats.lst",
+    "sha256": "d0b6654e7f7876688f8ba6150d9f5c80fb420b8c08e8625c5d3dbb08dd536b08",
+    "line": 35,
+    "record_key": "Multilingual"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

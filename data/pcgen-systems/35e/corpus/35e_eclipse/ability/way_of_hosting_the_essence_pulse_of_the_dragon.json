@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of Hosting the Essence ~ Pulse of the Dragon",
+    "name": "Way of Hosting the Essence / Pulse of the Dragon",
+    "description": "(+6 CP, requires Shaping). Pulse summons magical energy from the area, but is limited to 1 spell level per round. It grants no ability to store such energy on its own. For another +12 CP the character can summon two spell level's worth of energy, and for +24 more CP (42 total) he or she can summon up three per round. This is the limit of the process; beyond this point the magic begins to discharge at random.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of Hosting the Essence ~ Pulse of the Dragon"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_1o"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayofHostingtheEssence"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Shaping"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Shaping). Pulse summons magical energy from the area, but is limited to 1 spell level per round. It grants no ability to store such energy on its own. For another +12 CP the character can summon two spell level's worth of energy, and for +24 more CP (42 total) he or she can summon up three per round. This is the limit of the process; beyond this point the magic begins to discharge at random."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.94"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 462,
+    "record_key": "Way of Hosting the Essence ~ Pulse of the Dragon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

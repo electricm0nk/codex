@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Phantom Projectiles",
+    "name": "Phantom Projectiles",
+    "description": "Projectiles pass through obstacles and armor and ignore most damage reduction.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "50 projectiles, all of which must be in contact with each other at the time of casting"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless, object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless, object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 113,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Projectiles pass through obstacles and armor and ignore most damage reduction.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 175,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You turn ammunition (such as arrows, bolts, bullets, and shuriken) into incorporeal projectiles that damage only their intended targets. Phantom projectiles pass through intervening obstacles (including armor) and thus ignore cover bonuses and equipment bonuses to Defense. Barriers of magical force, such as a wall of force, stops them. Phantom bullets count as having a +3 enhancement bonus for the purpose of overcoming damage reduction, although they don't actually receive the enhancement bonus on attacks or damage. Additionally, the phantom bullets disappear 1d4 rounds after being fired, making it impossible to gather ballistic evidence. Material Component: In addition to the bullets, the caster needs a small chunk of lithium.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "50 projectiles, all of which must be in contact with each other at the time of casting"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless, object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless, object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Projectiles pass through obstacles and armor and ignore most damage reduction.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "You turn ammunition (such as arrows, bolts, bullets, and shuriken) into incorporeal projectiles that damage only their intended targets. Phantom projectiles pass through intervening obstacles (including armor) and thus ignore cover bonuses and equipment bonuses to Defense. Barriers of magical force, such as a wall of force, stops them. Phantom bullets count as having a +3 enhancement bonus for the purpose of overcoming damage reduction, although they don't actually receive the enhancement bonus on attacks or damage. Additionally, the phantom bullets disappear 1d4 rounds after being fired, making it impossible to gather ballistic evidence. Material Component: In addition to the bullets, the caster needs a small chunk of lithium.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 36,
+    "record_key": "Phantom Projectiles"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

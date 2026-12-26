@@ -1,0 +1,208 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "The Mighty Hunter",
+    "name": "The Mighty Hunter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|TMH"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 75,
+        "head": "CLASS:The Mighty Hunter",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Alertness,Self-Sufficient,Track"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Listen=10,Move Silently=10,Spot=10,Survival=10"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "9"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "CLASS:The Mighty Hunter",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Concentration|Handle Animal|Hide|Jump|Knowledge (geography)|Knowledge (Nature)|Listen|Move Silently|Ride|Search|Spot|Survival|Swim|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TheMightyHunterLVL|CL"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Favored Enemy|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Favored Enemy Bonus|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Hunter's Instincts"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ Woodland Stride"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FeatofExtraordinaryProwessTimes|CL/3"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Feat of Extraordinary Prowess|Legendary Hunter"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Tireless Hunter"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Favored Enemy|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Favored Enemy Bonus|1"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Deadly Precision"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Perfect Strike"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Favored Enemy|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Favored Enemy Bonus|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Iconic Hunter"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_classes_prestige.lst",
+    "sha256": "dbba42ff7f8ef7c4f5b04321b1a32d00c00e124ee895490e9d70b18da89c7ebe",
+    "line": 73,
+    "record_key": "The Mighty Hunter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

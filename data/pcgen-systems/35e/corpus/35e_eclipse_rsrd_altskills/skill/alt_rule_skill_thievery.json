@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Thievery",
+    "name": "Thievery",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Thievery"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity.DEX.Base.Eclipse.Thievery"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Disable Device, Open Locks, and Pick Pocket / Sleight of Hand. At rank 6+ the user may attempt to use such a skill as a free action up to (Dex Mod) times per day. At rank 12+ the user may similarly use such as skill at a range of up to 30 feet (Dex Mod) times per day. At rank 18+ the user will attract 3d6 young rogues, stolen from their normal lives. At rank 24+ the user may, once per day, attempt to steal magical properties or abilities - although the user may only have one such property or ability in his or her possession at a time. Thus, one day, he might steal a mages Disintegrate spell, using it a day later. Next up, the magic of a sword, transferring it to a sword of his or her own. The day after? A use of a dragon's breath weapon, leaving it having to wait another 1d4 rounds to use it."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 30,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Thievery|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Thievery),Full Skill Buy (Alt Rule Skill ~ Thievery)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Thievery"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity.DEX.Base.Eclipse.Thievery"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Disable Device, Open Locks, and Pick Pocket / Sleight of Hand. At rank 6+ the user may attempt to use such a skill as a free action up to (Dex Mod) times per day. At rank 12+ the user may similarly use such as skill at a range of up to 30 feet (Dex Mod) times per day. At rank 18+ the user will attract 3d6 young rogues, stolen from their normal lives. At rank 24+ the user may, once per day, attempt to steal magical properties or abilities - although the user may only have one such property or ability in his or her possession at a time. Thus, one day, he might steal a mages Disintegrate spell, using it a day later. Next up, the magic of a sword, transferring it to a sword of his or her own. The day after? A use of a dragon's breath weapon, leaving it having to wait another 1d4 rounds to use it."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Thievery|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Thievery),Full Skill Buy (Alt Rule Skill ~ Thievery)"
+      }
+    ],
+    "description": "Includes Disable Device, Open Locks, and Pick Pocket / Sleight of Hand. At rank 6+ the user may attempt to use such a skill as a free action up to (Dex Mod) times per day. At rank 12+ the user may similarly use such as skill at a range of up to 30 feet (Dex Mod) times per day. At rank 18+ the user will attract 3d6 young rogues, stolen from their normal lives. At rank 24+ the user may, once per day, attempt to steal magical properties or abilities - although the user may only have one such property or ability in his or her possession at a time. Thus, one day, he might steal a mages Disintegrate spell, using it a day later. Next up, the magic of a sword, transferring it to a sword of his or her own. The day after? A use of a dragon's breath weapon, leaving it having to wait another 1d4 rounds to use it."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 25,
+    "record_key": "Alt Rule Skill ~ Thievery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

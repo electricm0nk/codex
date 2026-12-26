@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:39Z",
+  "data": {
+    "key": "Information Broker",
+    "name": "Information Broker",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 71,
+        "head": "CLASS:Information Broker",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Informants"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Gather Information=10"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "CLASS:Information Broker",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Bluff|Diplomacy|Forgery|Innuendo|Intimidate|Listen|Read Lips|Sense Motive|Speak Language"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Extended Network ~ Information Broker"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Rumour Mill ~ Information Broker"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Nose for Gold ~ Information Broker"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Black Market ~ Information Broker"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|The Mark ~ Information Broker"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_classes.lst",
+    "sha256": "ec4b1db0a6e12042c75321917543584d524636343d451f0e1eaf181f94ca0ea4",
+    "line": 69,
+    "record_key": "Information Broker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

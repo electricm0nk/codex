@@ -1,0 +1,348 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Wind Dance (Dex)",
+    "name": "Wind Dance (Dex)",
+    "description": "Balanced and graceful, practitioners of the mystical Wind Dance gain a balanced style with strong reflexive techniques. Masters can even summon the power of the gales of the northern wastes to strike at their enemies. &nl; [Requires] Improved Unarmed Strike or equivalent point buy &nl; [Basic Techniques] Defenses 4, Strike, Power 1, and Synergy (Tumble) &nl; [Advanced Techniques] Mind Like Moon, Instant Stand, Master Technique Whirlwind Attack, and Master Technique Deflect Arrows &nl; [Occult Techniques] Inner Strength, Healing Hand, Vanishing, and Light Foot &nl; The Plague Winds school teaches Serpent Strike (Con) and Touch Strike instead of Healing Hand and Lightfoot.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Balanced and graceful, practitioners of the mystical Wind Dance gain a balanced style with strong reflexive techniques. Masters can even summon the power of the gales of the northern wastes to strike at their enemies. &nl; [Requires] Improved Unarmed Strike or equivalent point buy &nl; [Basic Techniques] Defenses 4, Strike, Power 1, and Synergy (Tumble) &nl; [Advanced Techniques] Mind Like Moon, Instant Stand, Master Technique Whirlwind Attack, and Master Technique Deflect Arrows &nl; [Occult Techniques] Inner Strength, Healing Hand, Vanishing, and Light Foot &nl; The Plague Winds school teaches Serpent Strike (Con) and Touch Strike instead of Healing Hand and Lightfoot."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+        "line": 54,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Defenses 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Defenses 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Defenses 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Defenses 4)"
+          },
+          {
+            "key": "DESC",
+            "value": "Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Strike)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Power 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Synergy (Tumble)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Synergy (Tumble))"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+        "line": 57,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ OC,MA ~ Wind Dance Plague Winds ~ OC"
+          },
+          {
+            "key": "DESC",
+            "value": "Inner Strength|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ OC (Inner Strength),MA ~ Wind Dance Plague Winds ~ OC (Inner Strength)"
+          },
+          {
+            "key": "DESC",
+            "value": "Vanishing|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ OC (Vanishing),MA ~ Wind Dance Plague Winds ~ OC (Vanishing)"
+          },
+          {
+            "key": "DESC",
+            "value": "Healing Hand|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ OC (Healing Hand)"
+          },
+          {
+            "key": "DESC",
+            "value": "Light Foot|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ OC (Light Foot)"
+          },
+          {
+            "key": "DESC",
+            "value": "Serpent Strike (Con)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance Plague Winds ~ OC (Serpent Strike (Con))"
+          },
+          {
+            "key": "DESC",
+            "value": "Touch Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance Plague Winds ~ OC (Touch Strike)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+        "line": 58,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ AC"
+          },
+          {
+            "key": "DESC",
+            "value": "Mind Like Moon|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ AC (Mind Like Moon)"
+          },
+          {
+            "key": "DESC",
+            "value": "Instant Stand|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ AC (Instant Stand)"
+          },
+          {
+            "key": "DESC",
+            "value": "Whirlwind Attack|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ AC (Whirlwind Attack)"
+          },
+          {
+            "key": "DESC",
+            "value": "Deflect Arrows|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ AC (Deflect Arrows)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 52,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Defenses 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Defenses 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Defenses 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Defenses 4)"
+          },
+          {
+            "key": "DESC",
+            "value": "Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Strike)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Power 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Synergy (Tumble)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Synergy (Tumble))"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 55,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ OC,MA ~ Wind Dance Plague Winds ~ OC"
+          },
+          {
+            "key": "DESC",
+            "value": "Inner Strength|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ OC (Inner Strength),MA ~ Wind Dance Plague Winds ~ OC (Inner Strength)"
+          },
+          {
+            "key": "DESC",
+            "value": "Vanishing|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ OC (Vanishing),MA ~ Wind Dance Plague Winds ~ OC (Vanishing)"
+          },
+          {
+            "key": "DESC",
+            "value": "Healing Hand|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ OC (Healing Hand)"
+          },
+          {
+            "key": "DESC",
+            "value": "Light Foot|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ OC (Light Foot)"
+          },
+          {
+            "key": "DESC",
+            "value": "Serpent Strike (Con)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance Plague Winds ~ OC (Serpent Strike (Con))"
+          },
+          {
+            "key": "DESC",
+            "value": "Touch Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance Plague Winds ~ OC (Touch Strike)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 56,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ AC"
+          },
+          {
+            "key": "DESC",
+            "value": "Mind Like Moon|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ AC (Mind Like Moon)"
+          },
+          {
+            "key": "DESC",
+            "value": "Instant Stand|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ AC (Instant Stand)"
+          },
+          {
+            "key": "DESC",
+            "value": "Whirlwind Attack|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ AC (Whirlwind Attack)"
+          },
+          {
+            "key": "DESC",
+            "value": "Deflect Arrows|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ AC (Deflect Arrows)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Balanced and graceful, practitioners of the mystical Wind Dance gain a balanced style with strong reflexive techniques. Masters can even summon the power of the gales of the northern wastes to strike at their enemies. &nl; [Requires] Improved Unarmed Strike or equivalent point buy &nl; [Basic Techniques] Defenses 4, Strike, Power 1, and Synergy (Tumble) &nl; [Advanced Techniques] Mind Like Moon, Instant Stand, Master Technique Whirlwind Attack, and Master Technique Deflect Arrows &nl; [Occult Techniques] Inner Strength, Healing Hand, Vanishing, and Light Foot &nl; The Plague Winds school teaches Serpent Strike (Con) and Touch Strike instead of Healing Hand and Lightfoot."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC"
+      },
+      {
+        "key": "DESC",
+        "value": "Defenses 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Defenses 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Defenses 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Defenses 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "Defenses 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Defenses 3)"
+      },
+      {
+        "key": "DESC",
+        "value": "Defenses 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Defenses 4)"
+      },
+      {
+        "key": "DESC",
+        "value": "Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Strike)"
+      },
+      {
+        "key": "DESC",
+        "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Power 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Synergy (Tumble)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ BC (Synergy (Tumble))"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ OC,MA ~ Wind Dance Plague Winds ~ OC"
+      },
+      {
+        "key": "DESC",
+        "value": "Inner Strength|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ OC (Inner Strength),MA ~ Wind Dance Plague Winds ~ OC (Inner Strength)"
+      },
+      {
+        "key": "DESC",
+        "value": "Vanishing|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ OC (Vanishing),MA ~ Wind Dance Plague Winds ~ OC (Vanishing)"
+      },
+      {
+        "key": "DESC",
+        "value": "Healing Hand|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ OC (Healing Hand)"
+      },
+      {
+        "key": "DESC",
+        "value": "Light Foot|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ OC (Light Foot)"
+      },
+      {
+        "key": "DESC",
+        "value": "Serpent Strike (Con)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance Plague Winds ~ OC (Serpent Strike (Con))"
+      },
+      {
+        "key": "DESC",
+        "value": "Touch Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance Plague Winds ~ OC (Touch Strike)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ AC"
+      },
+      {
+        "key": "DESC",
+        "value": "Mind Like Moon|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ AC (Mind Like Moon)"
+      },
+      {
+        "key": "DESC",
+        "value": "Instant Stand|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ AC (Instant Stand)"
+      },
+      {
+        "key": "DESC",
+        "value": "Whirlwind Attack|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ AC (Whirlwind Attack)"
+      },
+      {
+        "key": "DESC",
+        "value": "Deflect Arrows|PREABILITY:1,CATEGORY=Special Ability,MA ~ Wind Dance ~ AC (Deflect Arrows)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+    "sha256": "4ea04d288134325cef9575bdc608162666291474dd823cb47f819bd5865ac447",
+    "line": 52,
+    "record_key": "Wind Dance (Dex)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

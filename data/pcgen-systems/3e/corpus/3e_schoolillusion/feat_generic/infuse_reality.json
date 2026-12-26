@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:31Z",
+  "data": {
+    "key": "Infuse Reality",
+    "name": "Infuse Reality",
+    "description": "You can add shadow energy to your illusion spells to make them partially real.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic"
+      },
+      {
+        "key": "PRESPELLSCHOOL",
+        "value": "1,Illusion=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can add shadow energy to your illusion spells to make them partially real."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/school_of_illusion/schoolillusion_feats.lst",
+    "sha256": "792bdd57efadf37eab69bf1a83278b52c65ad494f1079e38a8e957e8f4992073",
+    "line": 21,
+    "record_key": "Infuse Reality"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:29:44Z",
+  "data": {
+    "key": "Fine Speed (Quad - Walk)",
+    "name": "Fine Speed (Quad - Walk)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Movement"
+      },
+      {
+        "key": "PRELEGSGTEQ",
+        "value": "4"
+      },
+      {
+        "key": "PREMOVE",
+        "value": "1,Walk=1"
+      },
+      {
+        "key": "PRESIZEEQ",
+        "value": "F"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+    "sha256": "1f84536ee8c251b18f76e22f347bd34e1e1637f080def267deecb7725621471f",
+    "line": 113,
+    "record_key": "Fine Speed (Quad - Walk)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Brain Burn",
+    "name": "Brain Burn",
+    "description": "As a move action, you may convert hit points into power points for use manifesting psionic powers. For every 5 hit points you subtract from your current hit point total, you gain 1 power point that must be used to manifest a power this turn.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESPELLCAST",
+        "value": "TYPE=Psionic"
+      },
+      {
+        "key": "DESC",
+        "value": "As a move action, you may convert hit points into power points for use manifesting psionic powers. For every 5 hit points you subtract from your current hit point total, you gain 1 power point that must be used to manifest a power this turn."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats.lst",
+    "sha256": "d0b6654e7f7876688f8ba6150d9f5c80fb420b8c08e8625c5d3dbb08dd536b08",
+    "line": 9,
+    "record_key": "Brain Burn"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

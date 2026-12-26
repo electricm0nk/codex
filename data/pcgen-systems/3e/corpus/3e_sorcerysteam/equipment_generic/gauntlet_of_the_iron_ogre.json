@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Gauntlet of the Iron Ogre",
+    "name": "Gauntlet of the Iron Ogre",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Gauntlet of the Iron Ogre"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Steamcraft.Metal.Glove"
+      },
+      {
+        "key": "COST",
+        "value": "800"
+      },
+      {
+        "key": "WT",
+        "value": "30"
+      },
+      {
+        "key": "SLOTS",
+        "value": "1"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.130"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device,Escape Artist,Jump,Pick Pocket,Swim|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4|TYPE=Circumstance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_equip_armor.lst",
+    "sha256": "ceb793b2dfe9882cfa6a74c17c3d99aeb2a362306c3a370eea936120a21c9ca3",
+    "line": 14,
+    "record_key": "Gauntlet of the Iron Ogre"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Androsphinx ~ Spells",
+    "name": "Spells",
+    "description": "An androsphinx casts divine spells as a 6th-level cleric from the cleric spell list and from the Good, Healing, and Protection domains. &nl; Typical Cleric Spells Prepared (5/5/5/4; save DC 13 + spell level): 0-cure minor wounds, detect magic, guidance, light, resistance; 1st-divine favor, protection from evil*, shield of faith, remove fear, summon monster I; 2nd-bull's strength, remove paralysis, resist energy, shield other*, summon monster II; 3rd-cure serious wounds*, daylight, invisibility purge, searing light.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Androsphinx ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AndrosphinxRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GoodDomainAllowed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HealingDomainAllowed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ProtectionDomainAllowed|0"
+      },
+      {
+        "key": "DESC",
+        "value": "An androsphinx casts divine spells as a 6th-level cleric from the cleric spell list and from the Good, Healing, and Protection domains."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Typical Cleric Spells Prepared (5/5/5/4; save DC 13 + spell level): 0-cure minor wounds, detect magic, guidance, light, resistance; 1st-divine favor, protection from evil*, shield of faith, remove fear, summon monster I; 2nd-bull's strength, remove paralysis, resist energy, shield other*, summon monster II; 3rd-cure serious wounds*, daylight, invisibility purge, searing light."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GoodDomainAllowed|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HealingDomainAllowed|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ProtectionDomainAllowed|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2415,
+    "record_key": "Androsphinx ~ Spells"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

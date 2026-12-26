@@ -1,0 +1,216 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:56Z",
+  "data": {
+    "key": "Blizzard Archer",
+    "name": "Blizzard Archer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige.ArcaneArcher"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 32,
+        "head": "CLASS:Blizzard Archer",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "1,[PRECLASS:1,Blizzard Archer=1],[!PRECLASS:1,TYPE.ArcaneArcher=1]"
+          },
+          {
+            "key": "PREMULT",
+            "value": "6,[PRETOTALAB:6],[PREABILITY:1,CATEGORY=FEAT,Endurance],[PREABILITY:1,CATEGORY=FEAT,Point Blank Shot],[PREABILITY:1,CATEGORY=FEAT,Weapon Focus (Longbow),Weapon Focus (Shortbow)],[PRESKILL:1,Survival=8],[PRESPELLTYPE:1,Arcane=1],[PREABILITY:1,CATEGORY=FEAT,TYPE.ArcherySchool]"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Elf (Winter),Half-Elf"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "CLASS:Blizzard Archer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Craft|Hide|Listen|Move Silently|Ride|Search|Spot|Survival"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ArrowEnhancementBonus|(CL+3)/4"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arcane Archer ~ Enhance Arrow"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arcane Archer ~ Imbue Arrow"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blizzard Archer ~ Frost Arrow"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blizzard Archer ~ Winter Wolf Bite"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blizzard Archer ~ Freezing Arrow"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blizzard Archer ~ Icy Burst Arrow"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HailArrowsTargets|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|HailArrowsTimes|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arcane Archer ~ Hail of Arrows"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arcane Archer ~ Arrow of Death"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/arcane_archer/arcanearcher_classes_prestige.lst",
+    "sha256": "a669d99c3178b62ac9e7af590de7702ec752a001bdd6a97d6264c76cf951cf00",
+    "line": 30,
+    "record_key": "Blizzard Archer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

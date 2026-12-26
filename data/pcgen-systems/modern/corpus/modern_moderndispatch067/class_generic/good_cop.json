@@ -1,0 +1,226 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:31Z",
+  "data": {
+    "key": "Good Cop",
+    "name": "Good Cop",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL+2)/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 23,
+        "head": "CLASS:Good Cop",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Trustworthy"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Bluff=6,Diplomacy=6,Gather Information=6"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "CLASS:Good Cop",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Diplomacy|Disguise|Drive|Gather Information|Knowledge (Behavioral Sciences)|Knowledge (Civics)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Investigate|Listen|Sense Motive|Spot"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Good Cop (Friendly Persuasion) +%|Reputation"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Banter +%|GoodCopBanter|PREVARGTEQ:GoodCopBanter,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ClassDefense|CHA+GoodCopBanter|TYPE=Competence"
+          },
+          {
+            "key": "DEFINE",
+            "value": "GoodCopBanter|0"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=GoodCop"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "% Undercover Personas|UndercoverPersonas"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|UndercoverPersonas|CL/5+1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "UndercoverPersonas|0"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Street Contacts %/day|StreetContacts"
+          },
+          {
+            "key": "SAB",
+            "value": "Good Cop (Ear to the Ground)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Gather Information|Reputation"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|StreetContacts|CL/4"
+          },
+          {
+            "key": "DEFINE",
+            "value": "StreetContacts|0"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|GoodCopBanter|CL/5"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=GoodCop"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "The Shield"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Good Cop (Master Investigator)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Investigate|Reputation"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=GoodCop"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/067_the_precinct/moderndispatch067_classes.lst",
+    "sha256": "4be2b56a9a81540b79a98b66be21906dd08b923b1c5686edf87122422398957b",
+    "line": 21,
+    "record_key": "Good Cop"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Reincarnation ~ Dwarf",
+    "name": "Dwarf",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Reincarnation ~ Dwarf"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Hill Dwarf"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReincarnateRaceMove|20"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Race Trait|AUTOMATIC|Dwarf ~ Darkvision"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Race Trait|AUTOMATIC|Dwarf ~ Weapon Familiarity"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Race Trait|AUTOMATIC|Dwarf ~ Stonecunning"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Race Trait|AUTOMATIC|Dwarf ~ Stability"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Race Trait|AUTOMATIC|Dwarf ~ Poison Save Bonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Race Trait|AUTOMATIC|Dwarf ~ Spell Save Bonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Race Trait|AUTOMATIC|Dwarf ~ Attack Bonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Race Trait|AUTOMATIC|Dwarf ~ Dodge Bonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Race Trait|AUTOMATIC|Dwarf ~ Appraise Bonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Race Trait|AUTOMATIC|Dwarf ~ Craft Bonus"
+      },
+      {
+        "key": "TYPE",
+        "value": "Reincarnation"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 849,
+    "record_key": "Reincarnation ~ Dwarf"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

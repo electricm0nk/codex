@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Rattler",
+    "name": "Rattler",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "C"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20,Burrow,20"
+      },
+      {
+        "key": "REACH",
+        "value": "20"
+      },
+      {
+        "key": "VISION",
+        "value": "Tremorsense (60')"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|15|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|25"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|15"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Listen"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Piercing.Slashing.Bludgeoning,*1,2d8"
+      },
+      {
+        "key": "SAB",
+        "value": "Tremorsense"
+      },
+      {
+        "key": "SAB",
+        "value": "Improved grab"
+      },
+      {
+        "key": "SAB",
+        "value": "Swallow whole"
+      },
+      {
+        "key": "SAB",
+        "value": "Skills"
+      },
+      {
+        "key": "SAB",
+        "value": "Coup"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Aberration:16"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Aberration"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "16,45"
+      },
+      {
+        "key": "CR",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.188"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_mon_races.lst",
+    "sha256": "ecdcc2457cd678c0edf12daa85eab5bddb5370b86e69fbef0a5d9ca47e4f0c75",
+    "line": 15,
+    "record_key": "Rattler"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

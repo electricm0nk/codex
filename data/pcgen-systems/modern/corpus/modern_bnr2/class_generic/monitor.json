@@ -1,0 +1,184 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:37Z",
+  "data": {
+    "key": "Monitor",
+    "name": "Monitor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 80,
+        "head": "CLASS:Monitor",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Archaic Weapons Proficiency,Conviction (Higher Power)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Theology and Philosophy)=3"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Allegiance to one group devoted to protecting the past (such as the Knights Templar), Higher Power."
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "CLASS:Monitor",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Diplomacy|Intimidate|Jump|Knowledge (Arcane Lore)|Knowledge (History)|Knowledge (Tactics)|Knowledge (Theology and Philosophy)|Listen|Ride|Sense Motive|Spot"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Monitor's Wrath +%|MonitorsWrath"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MonitorsWrath|(CL+2)/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MonitorsWrath|0"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Divine Health"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Monitor"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Aura of Courage"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Monitor"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Immortal"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Monitor"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_relics/bnr2_class_advanced.lst",
+    "sha256": "3217db1758549878ab4e8d3981c1821b228e43e693afc05a86439dd096e1842a",
+    "line": 78,
+    "record_key": "Monitor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

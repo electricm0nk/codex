@@ -1,0 +1,194 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Dog Man",
+    "name": "Dog Man",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC.Prestige.Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.131"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DogManLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel()/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1/3)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DogManLVL|CL"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 508,
+        "head": "CLASS:Dog Man",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "4,CATEGORY=FEAT,Alertness,Track,Quickdraw,Point Blank Shot"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Gather Information=5,Persuasion=5,Sneak=4,Notice=4"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Feats: Alertness, Track, Quickdraw, Point Blank Shot  Skills: Gather Information 5 ranks, Persuasion 5 ranks, Sneak 4 ranks, Notice 4 ranks. Base Attack: +6."
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 510,
+        "head": "CLASS:Dog Man",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Athletics|TYPE=Craft|Demolitions|Deception|Forgery|Gather Information|Persuasion|TYPE=Knowledge|Notice|Stealth|TYPE=Operate Vehicle|Profession|Repair|Search|Sense Motive"
+          }
+        ]
+      },
+      {
+        "line": 512,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dog Man ~ Relentless"
+          }
+        ]
+      },
+      {
+        "line": 513,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dog Man ~ Streetwise"
+          }
+        ]
+      },
+      {
+        "line": 514,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dog Man ~ Evasion"
+          }
+        ]
+      },
+      {
+        "line": 515,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dog Man ~ Uncanny Dodge"
+          }
+        ]
+      },
+      {
+        "line": 516,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dog Man ~ Fast Tracking"
+          }
+        ]
+      },
+      {
+        "line": 517,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dog Man ~ Precise Strike"
+          }
+        ]
+      },
+      {
+        "line": 518,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dog Man ~ Improved Subdual"
+          }
+        ]
+      },
+      {
+        "line": 519,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dog Man ~ Infamy"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_class.lst",
+    "sha256": "afe3e60fb3bb0c399f75675108bdd75103f3a81a8acd2430baf62798999fb777",
+    "line": 506,
+    "record_key": "Dog Man"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

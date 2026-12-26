@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Freezing Sphere",
+    "name": "Freezing Sphere",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Freezing Sphere",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Channeler=6"
+      },
+      {
+        "key": "SCHOOL",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Greater Evocation"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=FEAT,Greater Spellcasting (Greater Evocation)],[PREVARGT:UnlimitedSpells,0]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MaximumSpellLevel,6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_spells.lst",
+    "sha256": "d7a039d105248d535d781535ea57e8378adba4096d74aa03aca9f7cebceb3306",
+    "line": 353,
+    "record_key": "Freezing Sphere.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

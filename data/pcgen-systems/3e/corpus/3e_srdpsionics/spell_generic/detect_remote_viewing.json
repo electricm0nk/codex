@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Detect Remote Viewing",
+    "name": "Detect Remote Viewing",
+    "description": "You immediately become aware of any attempt to observe you psionically",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=4"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "120 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "A 120-ft.-radius emanation centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "24 hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "You immediately become aware of any attempt to observe you psionically|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 404,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester immediately becomes aware of any attempt to observe him or her by means of clairaudience/clairvoyance or remote viewing. The power's effect radiates from the manifester and moves as he or she moves. The power also reveals the use of other means of viewing, including magical scrying. The manifester knows the location of every psionic sensor within the power's area. If the viewing attempt originates within the area, the manifester also knows its location. If the attempt originates outside this range, the manifester and the remote viewer immediately make opposed Remote View checks. (A Remote View check is the same as an Intelligence check for a creature without the Remote View skill. If opposing magical scrying, the manifester's Remote View check is opposed by the opponent's Scry check.) If the manifester at least matches the remote viewer's result, the manifester gets a visual image of the remote viewer and a sense of the remote viewer's direction and distance from the manifester (accurate to within one-tenth the distance).|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=4"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "120 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "A 120-ft.-radius emanation centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "24 hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "You immediately become aware of any attempt to observe you psionically|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester immediately becomes aware of any attempt to observe him or her by means of clairaudience/clairvoyance or remote viewing. The power's effect radiates from the manifester and moves as he or she moves. The power also reveals the use of other means of viewing, including magical scrying. The manifester knows the location of every psionic sensor within the power's area. If the viewing attempt originates within the area, the manifester also knows its location. If the attempt originates outside this range, the manifester and the remote viewer immediately make opposed Remote View checks. (A Remote View check is the same as an Intelligence check for a creature without the Remote View skill. If opposing magical scrying, the manifester's Remote View check is opposed by the opponent's Scry check.) If the manifester at least matches the remote viewer's result, the manifester gets a visual image of the remote viewer and a sense of the remote viewer's direction and distance from the manifester (accurate to within one-tenth the distance).|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 89,
+    "record_key": "Detect Remote Viewing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

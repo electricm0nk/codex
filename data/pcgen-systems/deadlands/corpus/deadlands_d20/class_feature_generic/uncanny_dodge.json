@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Uncanny Dodge",
+    "name": "Uncanny Dodge",
+    "description": "Uncanny Dodge (can't be flanked) Uncanny Dodge (+%1 against traps)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UncannyDodge|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ImprovedUncannyDodge|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UncannyTraps|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Uncanny Dodge (can't be flanked)|ImprovedUncannyDodge"
+      },
+      {
+        "key": "DESC",
+        "value": "Uncanny Dodge (+%1 against traps)|UncannyTraps"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImprovedUncannyDodge|max(UncannyDodge-1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UncannyTraps|max(UncannyDodge-2,0)DESC:Uncanny Dodge (Dex bonus to AC)|UncannyDodge"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_abilities_classes.lst",
+    "sha256": "1d15321ad87f0f59e710731996e3b6302aa1430db3840932eed8d10378dc917f",
+    "line": 144,
+    "record_key": "Uncanny Dodge"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

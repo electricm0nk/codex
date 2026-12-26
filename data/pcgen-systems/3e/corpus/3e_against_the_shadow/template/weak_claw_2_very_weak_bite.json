@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Weak Claw 2 ~ Very Weak Bite",
+    "name": "Weak Claw 2 ~ Very Weak Bite",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Weak Claw 2 ~ Very Weak Bite (Small)|Weak Claw 2 ~ Very Weak Bite (Medium)"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_templates_natural_weapons.lst",
+    "sha256": "329701e6440ec522cd52ca2dfa03f16e4d365dddf0e4486a2cce77f85d1ebdbc",
+    "line": 6,
+    "record_key": "Weak Claw 2 ~ Very Weak Bite"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

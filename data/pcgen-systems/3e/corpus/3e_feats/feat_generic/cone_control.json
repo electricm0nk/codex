@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Cone Control",
+    "name": "Cone Control",
+    "description": "You are able to direct any spell with an area of effect (cone) at specific targets rather than covering an area.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Spellcraft=15"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to direct any spell with an area of effect (cone) at specific targets rather than covering an area."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.106"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_magic.lst",
+    "sha256": "16305631731e6617148f3f29ee5512d3290f2e96f5fec6e935beb854035645c5",
+    "line": 74,
+    "record_key": "Cone Control"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,171 @@
+{
+  "campaign": "FFG - Seafarer's Handbook - Source Book",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "seafarers_kits_races_monsters.lst",
+      "seafarers_profs_armor.lst"
+    ],
+    "not_ingested": {
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_kits_races_monsters.lst": {
+        "rows": 42,
+        "tag": "KIT"
+      },
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_profs_armor.lst": {
+        "rows": 9,
+        "tag": "ARMORPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_classes_prestige.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_feats.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_skills.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_races.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_races_monsters.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_spells.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_domains.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_templates.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_languages.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_profs_armor.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_kits_races_monsters.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip_ships.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip_armorshields.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip_armorshields_specific.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip_weap_melee_specific.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip_weap_ranged.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip_weap_ranged_specifc.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip_rings.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip_rods_staffs_wands.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip_wondrousitems.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip_artifacts.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equipmods_magic.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equipmods_ships.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_seafarers",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "domain": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 89,
+      "pcgen": 89
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 24,
+      "pcgen": 24
+    },
+    "feat": {
+      "excluded": {},
+      "held": 32,
+      "pcgen": 32
+    },
+    "language": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "monster": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "race": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 27,
+      "pcgen": 27
+    },
+    "template": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 190,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "seafarers_classes_prestige.lst:12",
+        "seafarers_classes_prestige.lst:13",
+        "seafarers_classes_prestige.lst:14",
+        "seafarers_classes_prestige.lst:15",
+        "seafarers_classes_prestige.lst:16",
+        "seafarers_classes_prestige.lst:17",
+        "seafarers_classes_prestige.lst:18",
+        "seafarers_classes_prestige.lst:19",
+        "seafarers_classes_prestige.lst:20",
+        "seafarers_classes_prestige.lst:21"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "seafarers_classes_prestige.lst:11",
+        "seafarers_classes_prestige.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 202
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_profs_armor.lst\"",
+      "what": "9 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_profs_armor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_kits_races_monsters.lst\"",
+      "what": "42 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_kits_races_monsters.lst"
+    }
+  ]
+}

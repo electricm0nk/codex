@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of the Pharaoh ~ Minions",
+    "name": "Path of the Pharaoh / Minions",
+    "description": "(+6 CP, requires Godfire). You gain 2d12 supernatural followers, outside of any Leadership feats you have. These followers are competent administrators and have challenge ratings of 2/3'rds your level. Aside from this, you gain a small horde of messenger spirits or other minor helpers, useless in combat but very useful for organizing and directing your followers. While reasonably bright, they aren't powerful at all.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of the Pharaoh ~ Minions"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_4f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.PathOfThePharaoh"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of the Pharaoh ~ Godfire"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Godfire). You gain 2d12 supernatural followers, outside of any Leadership feats you have. These followers are competent administrators and have challenge ratings of 2/3'rds your level. Aside from this, you gain a small horde of messenger spirits or other minor helpers, useless in combat but very useful for organizing and directing your followers. While reasonably bright, they aren't powerful at all."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 236,
+    "record_key": "Path of the Pharaoh ~ Minions"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

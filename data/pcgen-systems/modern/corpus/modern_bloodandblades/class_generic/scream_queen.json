@@ -1,0 +1,172 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Scream Queen",
+    "name": "Scream Queen",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC.Victim"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|CL/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|floor(TL*TL/4)|TYPE=NonStackingAP"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 69,
+        "head": "CLASS:Scream Queen",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "1,[PREPCLEVEL:MAX=1],[PRECLASS:1,Scream Queen=1]"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "CLASS:Scream Queen",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|TYPE=Craft|Escape Artist|Hide|TYPE=Knowledge|Search|Spot|Move Silently|Sleight of Hand|Survival|Treat Injury"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "You MUST continue to advance in the Scream Queen class until you have reached 5th level|PREVARLT:CL,5"
+          },
+          {
+            "key": "SAB",
+            "value": "Resourceful(Ex)"
+          },
+          {
+            "key": "SAB",
+            "value": "Sense Trouble(Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Sense Motive|4|TYPE=Insight"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Starting Sanity"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Scream(Ex)"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Elaborate Plan"
+          },
+          {
+            "key": "SAB",
+            "value": "Empathic Link(Su)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Knowledge (Tactics)|4|TYPE=Insight"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Survival Instinct(Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Escape Artist,Survival|4|TYPE=Insight"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Prophetic Vision"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_classes_victims.lst",
+    "sha256": "90dcdfd7feec8b0fcebb677f828a8c1331eb1deb533bf2ae4e1bba05899903b9",
+    "line": 67,
+    "record_key": "Scream Queen"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:49Z",
+  "data": {
+    "key": "Allergy Season",
+    "name": "Allergy Season",
+    "description": "See text",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "EleMage.EleVoidMage"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Elemental Mage (Air),Elemental Mage (Earth),Elemental Mage (Fire),Elemental Mage (Water),Void Mage=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Earth|Water"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Plant"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Humanoid Creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 Week"
+      },
+      {
+        "key": "CT",
+        "value": "44"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fort partial (13+CL)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.106"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/sovereignspells.lst",
+    "sha256": "ccf00974dbf39432ecbc93e403d5d65f83f8bb371c353ee42eb5935023cf1f07",
+    "line": 6,
+    "record_key": "Allergy Season"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

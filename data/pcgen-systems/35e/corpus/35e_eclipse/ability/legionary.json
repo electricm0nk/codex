@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Legionary",
+    "name": "Legionary",
+    "description": "(6 CP). A Legionary has great coordination when fighting in a team. The character gains +1/2/3 bonus to AC, Attacks and Reflex Saves when teamed with 1-2/3-4/5+ others with who also possess this feat. &nl;Gain +1/2/3 bonus to AC, Attacks and Reflex Saves when with 1-2/3-4/5+ others who have this feat.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). A Legionary has great coordination when fighting in a team. The character gains +1/2/3 bonus to AC, Attacks and Reflex Saves when teamed with 1-2/3-4/5+ others with who also possess this feat."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Gain +1/2/3 bonus to AC, Attacks and Reflex Saves when with 1-2/3-4/5+ others who have this feat."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 203,
+    "record_key": "Legionary"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,310 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Prestige Paladin",
+    "name": "Prestige Paladin",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "15"
+      },
+      {
+        "key": "EXCLASS",
+        "value": "Ex Prestige Paladin"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|2+CL/2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|PPal"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 863,
+        "head": "CLASS:Prestige Paladin",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=Special Ability,Turn Undead"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Mounted Combat"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG"
+          },
+          {
+            "key": "!PRECLASS",
+            "value": "2,Paladin=1,Ex Paladin=1"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Knowledge (Religion)=2,Knowledge(Nobility and Royalty)=2,Ride=4"
+          },
+          {
+            "key": "PRESPELL",
+            "value": "1,Protection from Evil"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must be able to cast Protection from Evil as a Divine Spell"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 865,
+        "head": "CLASS:Prestige Paladin",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Knowledge (Nobility and Royalty)|Knowledge (religion)|TYPE=Profession|Ride|Sense Motive"
+          }
+        ]
+      },
+      {
+        "line": 867,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 869,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Prestige Paladin Unique Spells|1"
+          }
+        ]
+      },
+      {
+        "line": 870,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnLevelBase,TurnDamagePlusBase|CL"
+          }
+        ]
+      },
+      {
+        "line": 871,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DetectEvilLVL,PaladinSmiteEvilLVL|CL"
+          }
+        ]
+      },
+      {
+        "line": 872,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AllowHolyAvenger|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AllowHolyAvenger|0"
+          }
+        ]
+      },
+      {
+        "line": 873,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Detect Evil|Paladin ~ Smite Evil"
+          }
+        ]
+      },
+      {
+        "line": 874,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|LayOnHandsLVL|CL+3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SpecialMountLVL|CL+3"
+          }
+        ]
+      },
+      {
+        "line": 875,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Divine Grace|Paladin ~ Lay on Hands|Paladin ~ Special Mount"
+          }
+        ]
+      },
+      {
+        "line": 876,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Aura of Courage|Paladin ~ Divine Health"
+          }
+        ]
+      },
+      {
+        "line": 878,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|RemoveDisease|CL/4-(RemoveDiseaseLVL/3-1)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Remove Disease"
+          }
+        ]
+      },
+      {
+        "line": 880,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 881,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 882,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 883,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 884,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 885,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 886,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 887,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 861,
+    "record_key": "Prestige Paladin"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

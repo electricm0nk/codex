@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Bonus Uses ~ Three",
+    "name": "Bonus Uses C",
+    "description": "&nl;(+5 CP). Bonus Uses increases the number of times the user may indulge in a times-per-day (or other appropriate period) ability by +3. At GMO, the character may add a relevant attribute modifier to the number of uses instead. Bonus Uses may be purchased repeatedly.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bonus Uses ~ Three"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Bonus Uses +3"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Character Creation.Extra.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;(+5 CP). Bonus Uses increases the number of times the user may indulge in a times-per-day (or other appropriate period) ability by +3. At GMO, the character may add a relevant attribute modifier to the number of uses instead. Bonus Uses may be purchased repeatedly."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "ABILITY|Special Ability|TYPE=Abilities"
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+    "sha256": "87ad8a75111719eb809cdf291cea91f050fc6909ffd47f59d77216aecf89c266",
+    "line": 129,
+    "record_key": "Bonus Uses ~ Three"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

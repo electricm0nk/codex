@@ -1,0 +1,333 @@
+{
+  "campaign": "FFG - Dragonstar - Starfarer's Handbook",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "shb_abilitycategories.lst",
+      "starfarershb_biosettings.lst",
+      "starfarershb_profs_armor.lst",
+      "starfarershb_weapprofs.lst"
+    ],
+    "not_ingested": {
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/shb_abilitycategories.lst": {
+        "rows": 6,
+        "tag": "ABILITYCATEGORY"
+      },
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_biosettings.lst": {
+        "rows": 6,
+        "tag": "BIOSET"
+      },
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_profs_armor.lst": {
+        "rows": 13,
+        "tag": "ARMORPROF"
+      },
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_weapprofs.lst": {
+        "rows": 55,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_feats_hidden.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/shb_abilitycategories.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_biosettings.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_classes_mods.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_classes_base.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_classes_prestige.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_classes_npc.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_deities.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_equip.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_equip_armorshields.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_equip_weap_melee.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_equip_weap_ranged.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_equip_weap_ammo.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_equip_mech.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_feats.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_languages.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_profs_armor.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_races.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_skills.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_spells.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_templates.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_weapprofs.lst",
+      "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_equipmods.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_starfarershb",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 42,
+      "pcgen": 42
+    },
+    "class": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "deity": {
+      "excluded": {},
+      "held": 15,
+      "pcgen": 15
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 283,
+      "pcgen": 283
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 20,
+      "pcgen": 20
+    },
+    "feat": {
+      "excluded": {},
+      "held": 39,
+      "pcgen": 39
+    },
+    "language": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "monster": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "race": {
+      "excluded": {},
+      "held": 21,
+      "pcgen": 21
+    },
+    "skill": {
+      "excluded": {},
+      "held": 35,
+      "pcgen": 35
+    },
+    "spell": {
+      "excluded": {},
+      "held": 30,
+      "pcgen": 30
+    },
+    "template": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 604,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb.pcc",
+  "rows": {
+    "mod_rows_as_records": 95,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "starfarershb_classes_base.lst:18",
+        "starfarershb_classes_base.lst:19",
+        "starfarershb_classes_base.lst:20",
+        "starfarershb_classes_base.lst:21",
+        "starfarershb_classes_base.lst:23",
+        "starfarershb_classes_base.lst:24",
+        "starfarershb_classes_base.lst:25",
+        "starfarershb_classes_base.lst:26",
+        "starfarershb_classes_base.lst:27",
+        "starfarershb_classes_base.lst:28",
+        "starfarershb_classes_base.lst:29",
+        "starfarershb_classes_base.lst:30",
+        "starfarershb_classes_base.lst:36",
+        "starfarershb_classes_base.lst:37",
+        "starfarershb_classes_base.lst:38",
+        "starfarershb_classes_base.lst:40",
+        "starfarershb_classes_base.lst:41",
+        "starfarershb_classes_base.lst:42",
+        "starfarershb_classes_base.lst:43",
+        "starfarershb_classes_base.lst:44",
+        "starfarershb_classes_base.lst:45",
+        "starfarershb_classes_base.lst:46",
+        "starfarershb_classes_base.lst:47",
+        "starfarershb_classes_base.lst:48",
+        "starfarershb_classes_base.lst:49",
+        "starfarershb_classes_base.lst:50",
+        "starfarershb_classes_npc.lst:18",
+        "starfarershb_classes_npc.lst:19",
+        "starfarershb_classes_npc.lst:20",
+        "starfarershb_classes_npc.lst:21",
+        "starfarershb_classes_npc.lst:22",
+        "starfarershb_classes_npc.lst:24",
+        "starfarershb_classes_npc.lst:25",
+        "starfarershb_classes_npc.lst:26",
+        "starfarershb_classes_npc.lst:27",
+        "starfarershb_classes_prestige.lst:24",
+        "starfarershb_classes_prestige.lst:25",
+        "starfarershb_classes_prestige.lst:26",
+        "starfarershb_classes_prestige.lst:28",
+        "starfarershb_classes_prestige.lst:29",
+        "starfarershb_classes_prestige.lst:30",
+        "starfarershb_classes_prestige.lst:31",
+        "starfarershb_classes_prestige.lst:32",
+        "starfarershb_classes_prestige.lst:33",
+        "starfarershb_classes_prestige.lst:41",
+        "starfarershb_classes_prestige.lst:42",
+        "starfarershb_classes_prestige.lst:43",
+        "starfarershb_classes_prestige.lst:44",
+        "starfarershb_classes_prestige.lst:45",
+        "starfarershb_classes_prestige.lst:46",
+        "starfarershb_classes_prestige.lst:47",
+        "starfarershb_classes_prestige.lst:48",
+        "starfarershb_classes_prestige.lst:58",
+        "starfarershb_classes_prestige.lst:59",
+        "starfarershb_classes_prestige.lst:60",
+        "starfarershb_classes_prestige.lst:61",
+        "starfarershb_classes_prestige.lst:62",
+        "starfarershb_classes_prestige.lst:63",
+        "starfarershb_classes_prestige.lst:64",
+        "starfarershb_classes_prestige.lst:65",
+        "starfarershb_classes_prestige.lst:66",
+        "starfarershb_classes_prestige.lst:67"
+      ],
+      "class level or SUBCLASS line under a class .MOD row (in data.mods[].class_lines of the class's record, or in data.class_lines of this book's class_mod record when the class is of another book)": [
+        "starfarershb_classes_mods.lst:114",
+        "starfarershb_classes_mods.lst:115",
+        "starfarershb_classes_mods.lst:116",
+        "starfarershb_classes_mods.lst:121",
+        "starfarershb_classes_mods.lst:122",
+        "starfarershb_classes_mods.lst:123",
+        "starfarershb_classes_mods.lst:128",
+        "starfarershb_classes_mods.lst:130",
+        "starfarershb_classes_mods.lst:131",
+        "starfarershb_classes_mods.lst:132",
+        "starfarershb_classes_mods.lst:136",
+        "starfarershb_classes_mods.lst:137",
+        "starfarershb_classes_mods.lst:138",
+        "starfarershb_classes_mods.lst:143",
+        "starfarershb_classes_mods.lst:147",
+        "starfarershb_classes_mods.lst:148",
+        "starfarershb_classes_mods.lst:149",
+        "starfarershb_classes_mods.lst:16",
+        "starfarershb_classes_mods.lst:165",
+        "starfarershb_classes_mods.lst:166",
+        "starfarershb_classes_mods.lst:167",
+        "starfarershb_classes_mods.lst:17",
+        "starfarershb_classes_mods.lst:171",
+        "starfarershb_classes_mods.lst:175",
+        "starfarershb_classes_mods.lst:176",
+        "starfarershb_classes_mods.lst:177",
+        "starfarershb_classes_mods.lst:18",
+        "starfarershb_classes_mods.lst:181",
+        "starfarershb_classes_mods.lst:182",
+        "starfarershb_classes_mods.lst:183",
+        "starfarershb_classes_mods.lst:23",
+        "starfarershb_classes_mods.lst:24",
+        "starfarershb_classes_mods.lst:25",
+        "starfarershb_classes_mods.lst:30",
+        "starfarershb_classes_mods.lst:31",
+        "starfarershb_classes_mods.lst:32",
+        "starfarershb_classes_mods.lst:40",
+        "starfarershb_classes_mods.lst:41",
+        "starfarershb_classes_mods.lst:43",
+        "starfarershb_classes_mods.lst:44",
+        "starfarershb_classes_mods.lst:48",
+        "starfarershb_classes_mods.lst:49",
+        "starfarershb_classes_mods.lst:50",
+        "starfarershb_classes_mods.lst:54",
+        "starfarershb_classes_mods.lst:55",
+        "starfarershb_classes_mods.lst:56",
+        "starfarershb_classes_mods.lst:60",
+        "starfarershb_classes_mods.lst:61",
+        "starfarershb_classes_mods.lst:65",
+        "starfarershb_classes_mods.lst:66",
+        "starfarershb_classes_mods.lst:67",
+        "starfarershb_classes_mods.lst:68",
+        "starfarershb_classes_mods.lst:69",
+        "starfarershb_classes_mods.lst:70",
+        "starfarershb_classes_mods.lst:74",
+        "starfarershb_classes_mods.lst:75",
+        "starfarershb_classes_mods.lst:76",
+        "starfarershb_classes_mods.lst:78",
+        "starfarershb_classes_mods.lst:79",
+        "starfarershb_classes_mods.lst:80",
+        "starfarershb_classes_mods.lst:81",
+        "starfarershb_classes_mods.lst:82",
+        "starfarershb_classes_mods.lst:83",
+        "starfarershb_classes_mods.lst:87",
+        "starfarershb_classes_mods.lst:88",
+        "starfarershb_classes_mods.lst:89",
+        "starfarershb_classes_mods.lst:93",
+        "starfarershb_classes_mods.lst:94",
+        "starfarershb_classes_mods.lst:98",
+        "starfarershb_classes_mods.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "starfarershb_classes_base.lst:17",
+        "starfarershb_classes_base.lst:35",
+        "starfarershb_classes_npc.lst:17",
+        "starfarershb_classes_prestige.lst:21",
+        "starfarershb_classes_prestige.lst:23",
+        "starfarershb_classes_prestige.lst:38",
+        "starfarershb_classes_prestige.lst:40",
+        "starfarershb_classes_prestige.lst:53",
+        "starfarershb_classes_prestige.lst:55",
+        "starfarershb_classes_prestige.lst:57"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 742
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/dragonstar/starfarers_handbook/shb_abilitycategories.lst\"",
+      "what": "6 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/shb_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_profs_armor.lst\"",
+      "what": "13 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_profs_armor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_biosettings.lst\"",
+      "what": "6 row(s) of 1 BIOSET file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_biosettings.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_weapprofs.lst\"",
+      "what": "55 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_weapprofs.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/3e/corpus/3e_starfarershb -path '*_mod/*.json' | wc -l",
+      "what": "95 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "starfarershb_classes_mods.lst"
+    }
+  ]
+}

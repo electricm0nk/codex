@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Cloaker ~ Moan",
+    "name": "Moan",
+    "description": "A cloaker can emit a dangerous subsonic moan as a standard action. By changing the frequency, the cloaker can cause one of four effects. Cloakers are immune to these sonic, mindaffecting attacks. Unless otherwise specified, a creature that successfully saves against one of these effects cannot be affected by the same moan effect from the same cloaker for 24 hours. All save DCs for moan effects are Charisma-based. &nl; Unnerve: Anyone within a 60-foot spread automatically takes a -2 penalty on attack and damage rolls. Those forced to hear the moan for more than 6 consecutive rounds must succeed on a DC 15 Will save or enter a trance, unable to attack or defend themselves until the moaning stops. &nl; Fear: Anyone within a 30-foot spread must succeed on a DC 15 Will save or become panicked for 2 rounds. &nl; Nausea: Anyone in a 30-foot cone must succeed on a DC 15 Fortitude save or be overcome by nausea and weakness. Affected characters fall prone and become nauseated for 1d4+1 rounds. &nl; Stupor: A single creature within 30 feet of the cloaker must succeed on a DC 15 Fortitude save or be affected as though by a hold monster spell for 5 rounds. Even after a successful save, the creature must repeat the save if the cloaker uses this effect again.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cloaker ~ Moan"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CloakerRaceTrait.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A cloaker can emit a dangerous subsonic moan as a standard action. By changing the frequency, the cloaker can cause one of four effects. Cloakers are immune to these sonic, mindaffecting attacks. Unless otherwise specified, a creature that successfully saves against one of these effects cannot be affected by the same moan effect from the same cloaker for 24 hours. All save DCs for moan effects are Charisma-based."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Unnerve: Anyone within a 60-foot spread automatically takes a -2 penalty on attack and damage rolls. Those forced to hear the moan for more than 6 consecutive rounds must succeed on a DC 15 Will save or enter a trance, unable to attack or defend themselves until the moaning stops."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Fear: Anyone within a 30-foot spread must succeed on a DC 15 Will save or become panicked for 2 rounds."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Nausea: Anyone in a 30-foot cone must succeed on a DC 15 Fortitude save or be overcome by nausea and weakness. Affected characters fall prone and become nauseated for 1d4+1 rounds."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Stupor: A single creature within 30 feet of the cloaker must succeed on a DC 15 Fortitude save or be affected as though by a hold monster spell for 5 rounds. Even after a successful save, the creature must repeat the save if the cloaker uses this effect again."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1294,
+    "record_key": "Cloaker ~ Moan"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

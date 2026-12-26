@@ -1,0 +1,144 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:39Z",
+  "data": {
+    "key": "Paragon",
+    "name": "Paragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 103,
+        "head": "CLASS:Paragon",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Mounted Combat,Weapon Focus (Longbow),Weapon Focus (Katana)"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Riding=12"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Honour 15+"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "15"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "CLASS:Paragon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|TYPE=Craft|Diplomacy|Gather Information|Handle Animal|Innuendo|Intimidate|Jump|Ride|Sense Motive|Swim"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Bladeless Duel ~ Paragon"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Action Without Thought ~ Paragon"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Mounted Mastery ~ Paragon"
+          }
+        ]
+      },
+      {
+        "line": 109,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Zen Archery ~ Paragon"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Sword Saint ~ Paragon"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_classes.lst",
+    "sha256": "ec4b1db0a6e12042c75321917543584d524636343d451f0e1eaf181f94ca0ea4",
+    "line": 101,
+    "record_key": "Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

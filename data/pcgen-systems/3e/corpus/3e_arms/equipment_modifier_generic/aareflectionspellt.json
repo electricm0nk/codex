@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "AAREFLECTIONSPELLT",
+    "name": "Spell Reflection ~ Transmutation",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AAREFLECTIONSPELLT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Shield"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "AAREFLECTIONSPELLC,AAREFLECTIONSPELLD,AAREFLECTIONSPELLEN,AAREFLECTIONSPELLEV,AAREFLECTIONSPELLI,AAREFLECTIONSPELLN,AAREFLECTIONSPELLA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PRETYPE:1,Enhancement],[PRETYPE:1,Armor,Shield]"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Ammunition"
+      },
+      {
+        "key": "SPROP",
+        "value": "On a successful Reflex save the armor will reflect a spell of the Transmutation school back on the caster."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equipmod.lst",
+    "sha256": "91ae3ba47af265c9a8131d9324c6f4ec63a1f7ed48ee2b97ae9a337d66aa924b",
+    "line": 71,
+    "record_key": "AAREFLECTIONSPELLT"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

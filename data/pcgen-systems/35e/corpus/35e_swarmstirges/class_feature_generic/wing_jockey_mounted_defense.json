@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:32Z",
+  "data": {
+    "key": "Wing Jockey (Mounted Defense)",
+    "name": "Wing Jockey (Mounted Defense)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MountedDefenseAC|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MountedDefenseAC|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "When a Wing Jockey is riding a mount with which she has established an empathic link they both gain a +1 insight bonus to their ACs."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|MountedDefenseAC|TYPE=Insight"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_abilities_class.lst",
+    "sha256": "cdb39bf3545c4aafdf88a00deaa910bfdeb58f6c00d3cb086f9c4a631b8adbd4",
+    "line": 16,
+    "record_key": "Wing Jockey (Mounted Defense)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

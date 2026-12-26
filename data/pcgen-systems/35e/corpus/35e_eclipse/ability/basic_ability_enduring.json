@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Mystic Artist Basic ~ Enduring",
+    "name": "Basic Ability / Enduring",
+    "description": "&nl;(+3 CP). The effects of your art persist 2x as long as usual after the exposure.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mystic Artist Basic ~ Enduring"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_4c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistSkillTotal"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "4,CATEGORY=Special Ability,Enduring"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;(+3 CP). The effects of your art persist 2x as long as usual after the exposure.|!PREABILITY:2,CATEGORY=Special Ability,Enduring"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;(+6 CP). The effects of your art persist 3x as long as usual after the exposure.|!PREABILITY:3,CATEGORY=Special Ability,Enduring|PREABILITY:2,CATEGORY=Special Ability,Enduring"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;(+9 CP). The effects of your art persist 5x as long as usual after the exposure.|!PREABILITY:4,CATEGORY=Special Ability,Enduring|PREABILITY:3,CATEGORY=Special Ability,Enduring"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;(+12 CP). The effects of your art persist 10x as long as usual after the exposure.|PREABILITY:4,CATEGORY=Special Ability,Enduring"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 373,
+    "record_key": "Mystic Artist Basic ~ Enduring"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

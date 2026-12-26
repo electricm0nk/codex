@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Basic Upgrade ~ Dualism",
+    "name": "Basic Upgrade / Dualism",
+    "description": "(6 or more CP, OPTIONAL). This allows use of both Positive and Negative energy. While it is possible for a character to use both negative and positive energy normally, they must buy uses, Intensity, and Magnitude modifiers separately.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Basic Upgrade ~ Dualism"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_3d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.ChannelingBasicUpgrade"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 or more CP, OPTIONAL). This allows use of both Positive and Negative energy. While it is possible for a character to use both negative and positive energy normally, they must buy uses, Intensity, and Magnitude modifiers separately."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 62,
+    "record_key": "Basic Upgrade ~ Dualism"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

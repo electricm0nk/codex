@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Flight Maneuverability",
+    "name": "Flight Maneuverability",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Maneuverability|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Maneuverability(Clumsy)|PREVARLTEQ:Maneuverability,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Maneuverability(Poor)|PREVAREQ:Maneuverability,2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Maneuverability(Average)|PREVAREQ:Maneuverability,3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Maneuverability(Good)|PREVAREQ:Maneuverability,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Maneuverability(Perfect)|PREVARGTEQ:Maneuverability,5"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Adjust Flight Maneuverability up or down by assigning a possitive or negative number"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|Maneuverability|%CHOICE"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=-4|MAX=4|TITLE=Flight Maneuverability Adjustment"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_ability_monster.lst",
+    "sha256": "6b29dcc4bc73c2ca60ddd70a454b2c22140770c30819bfb9fd57e307421f601e",
+    "line": 487,
+    "record_key": "Flight Maneuverability"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

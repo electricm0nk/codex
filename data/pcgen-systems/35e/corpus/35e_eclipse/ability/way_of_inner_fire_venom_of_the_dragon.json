@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of Inner Fire ~ Venom of the Dragon",
+    "name": "Way of Inner Fire / Venom of the Dragon",
+    "description": "(+6 CP, requires Eye of the Dragon). Venom of the Dragon allows a character to store up to (Int score) levels of actual spells thrown at them, which they may release and use as a Standard Action even if they couldn't normally cast those spells. This only applies to \"friendly\" incoming spells, cast by an ally for the explicit purpose of absorption. Like Eye of the Dragon, Venom of the Dragon may be taken up to (Wis Mod +2) times and stacks with itself. The absorption limit of the Eye of the Dragon.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of Inner Fire ~ Venom of the Dragon"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_1k"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayofInnerFire"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of Inner Fire ~ Eye of the Dragon"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Eye of the Dragon). Venom of the Dragon allows a character to store up to (Int score) levels of actual spells thrown at them, which they may release and use as a Standard Action even if they couldn't normally cast those spells. This only applies to \"friendly\" incoming spells, cast by an ally for the explicit purpose of absorption. Like Eye of the Dragon, Venom of the Dragon may be taken up to (Wis Mod +2) times and stacks with itself. The absorption limit of the Eye of the Dragon."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=WIS+2|NOCHOICE"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 456,
+    "record_key": "Way of Inner Fire ~ Venom of the Dragon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Operate Vehicle (Aircraft - +1 to skill)",
+    "name": "Operate Vehicle (Aircraft - +1 to skill)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation_Skill.Drifter_Skills.Adventurer_Skills.Athlete_Skills.Domestic_Skills.Engineer_Skills.Laborer_Skills.Law_Enforcement_Skills.Rural_Skills"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Starting Occupation,Operate Vehicle (Aircraft - class skill)"
+      },
+      {
+        "key": "PRECSKILL",
+        "value": "1,Operate Vehicle (Aircraft)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Operate Vehicle (Aircraft)|1|TYPE=Competance"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Operate Vehicle (Aircraft)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_occupations.lst",
+    "sha256": "02fe57c6d44b0274183981beecfe76488cc0cb5bb5a331683e740f1609ceba70",
+    "line": 168,
+    "record_key": "Operate Vehicle (Aircraft - +1 to skill)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

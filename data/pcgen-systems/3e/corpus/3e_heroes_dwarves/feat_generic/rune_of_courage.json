@@ -1,0 +1,97 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "member_types": [
+      "RunePriest"
+    ],
+    "key": "Rune of Courage",
+    "name": "Rune of Courage",
+    "description": "Divine power runs through this rune, granting the wielder the courage to face any foe.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dwarf"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=11"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "inscribe on any weapon"
+      },
+      {
+        "key": "DESC",
+        "value": "Divine power runs through this rune, granting the wielder the courage to face any foe."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+        "line": 56,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "RunePriest"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dwarf"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=11"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "inscribe on any weapon"
+      },
+      {
+        "key": "DESC",
+        "value": "Divine power runs through this rune, granting the wielder the courage to face any foe."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "TYPE",
+        "value": "RunePriest"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+    "sha256": "61ecd6154a761c2b12eccce70dca5d48beef1151e1cb7c47ef7bc4b090ef0e25",
+    "line": 39,
+    "record_key": "Rune of Courage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

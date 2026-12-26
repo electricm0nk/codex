@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Synergy ~ Concerto",
+    "name": "Synergy / Concerto",
+    "description": "Concerto focuses the power of occultists, allowing them to accomplish more than they could alone. Up to four magic-users with compatible styles (arcane, divine, psionic) and similar levels (each must have a casting level at least two-thirds that of the primary caster) may assist another occultist in weaving a spell. The woven spell may be up to (number of aides/2) levels higher than primary caster could normally manage and gains a (number of assistants+1) Caster Level bonus. The group must collectively contribute the necessary spell levels during casting, but they may arrange that however they please and need not know the spell chosen.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Synergy ~ Concerto"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_3g"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Synergy Skill 30 ~ Concerto"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Synergy"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SynergySkillLvl,5"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,30"
+      },
+      {
+        "key": "DESC",
+        "value": "Concerto focuses the power of occultists, allowing them to accomplish more than they could alone. Up to four magic-users with compatible styles (arcane, divine, psionic) and similar levels (each must have a casting level at least two-thirds that of the primary caster) may assist another occultist in weaving a spell. The woven spell may be up to (number of aides/2) levels higher than primary caster could normally manage and gains a (number of assistants+1) Caster Level bonus. The group must collectively contribute the necessary spell levels during casting, but they may arrange that however they please and need not know the spell chosen."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SynergySkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 366,
+    "record_key": "Synergy ~ Concerto"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

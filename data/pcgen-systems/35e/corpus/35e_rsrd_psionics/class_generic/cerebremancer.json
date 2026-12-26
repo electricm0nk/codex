@@ -1,0 +1,242 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Cerebremancer",
+    "name": "Cerebremancer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige.Psionic"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicClasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PsiCrystalLVL|CL|PREABILITY:1,CATEGORY=FEAT,Psicrystal Affinity"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Cer"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 211,
+        "head": "CLASS:Cerebremancer",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Arcana)=6,Knowledge (Psionics)=6"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=2"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Psionic=2"
+          }
+        ]
+      },
+      {
+        "line": 213,
+        "head": "CLASS:Cerebremancer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Decipher Script|Knowledge (Arcana)|Knowledge (Psionics)|TYPE=Profession|Psicraft|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 215,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      },
+      {
+        "line": 216,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      },
+      {
+        "line": 217,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      },
+      {
+        "line": 218,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      },
+      {
+        "line": 219,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      },
+      {
+        "line": 220,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      },
+      {
+        "line": 221,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      },
+      {
+        "line": 222,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      },
+      {
+        "line": 223,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      },
+      {
+        "line": 224,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_classes.lst",
+    "sha256": "7da6d09a20227d1d2e340e81b60351f41346d2b10a43e3ae03fccd2f8f1dd083",
+    "line": 209,
+    "record_key": "Cerebremancer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Spear-Pistol (Pistol)",
+    "name": "Spear-Pistol (Pistol)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Spear-Pistol"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Piercing.Spear.Double"
+      },
+      {
+        "key": "COST",
+        "value": "1360"
+      },
+      {
+        "key": "WT",
+        "value": "13"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.73"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_equip.lst",
+    "sha256": "cc4ce2fc29067c571d671a9b34cd7d4a1d4c7bc415bf3a86e6aec1e7e614044e",
+    "line": 29,
+    "record_key": "Spear-Pistol (Pistol)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "MA ~ Oaken Storm ~ BC",
+    "name": "Oaken Storm Basic Chooser",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MA ~ Oaken Storm ~ BC"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MA ~ Oaken Storm"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "ABILITY|Martial Arts|Attack 1|Attack 2|Attack 3|Attack 4|Defenses 1|Defenses 2|Defenses 3|Defenses 4|Power 1|Toughness 1|Toughness 2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MartialArtsDisplay(%LIST)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+    "sha256": "a6f32effca289e651eae3100b5b13ad08a37d8c340976772f5082eff6a7fae80",
+    "line": 69,
+    "record_key": "MA ~ Oaken Storm ~ BC"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

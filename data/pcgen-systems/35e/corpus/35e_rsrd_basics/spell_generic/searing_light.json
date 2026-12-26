@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Searing Light",
+    "name": "Searing Light",
+    "description": "Ranged touch attack deals (min(CASTERLEVEL/2,5))d8 damage; (min(CASTERLEVEL,10))d6 against undead; (min(CASTERLEVEL,10))d8 to undead vulnerable to bright light; construct or inanimate object only takes (min(CASTERLEVEL/2,5))d6 damage.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=3"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Sun=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Ray"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsS"
+      },
+      {
+        "key": "DESC",
+        "value": "Ranged touch attack deals (min(CASTERLEVEL/2,5))d8 damage; (min(CASTERLEVEL,10))d6 against undead; (min(CASTERLEVEL,10))d8 to undead vulnerable to bright light; construct or inanimate object only takes (min(CASTERLEVEL/2,5))d6 damage.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1215,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Focusing divine power like a ray of the sun, you project a blast of light from your open palm. You must succeed on a ranged touch attack to strike your target. A creature struck by this ray of light takes 1d8 points of damage per two caster levels [maximum 5d8]. An undead creature takes 1d6 points of damage per caster level [maximum 10d6], and an undead creature particularly vulnerable to bright light takes 1d8 points of damage per caster level [maximum 10d8]. A construct or inanimate object takes only 1d6 points of damage per two caster levels [maximum 5d6].|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=3"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Sun=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Ray"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsS"
+      },
+      {
+        "key": "DESC",
+        "value": "Ranged touch attack deals (min(CASTERLEVEL/2,5))d8 damage; (min(CASTERLEVEL,10))d6 against undead; (min(CASTERLEVEL,10))d8 to undead vulnerable to bright light; construct or inanimate object only takes (min(CASTERLEVEL/2,5))d6 damage.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Focusing divine power like a ray of the sun, you project a blast of light from your open palm. You must succeed on a ranged touch attack to strike your target. A creature struck by this ray of light takes 1d8 points of damage per two caster levels [maximum 5d8]. An undead creature takes 1d6 points of damage per caster level [maximum 10d6], and an undead creature particularly vulnerable to bright light takes 1d8 points of damage per caster level [maximum 10d8]. A construct or inanimate object takes only 1d6 points of damage per two caster levels [maximum 5d6].|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 472,
+    "record_key": "Searing Light"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

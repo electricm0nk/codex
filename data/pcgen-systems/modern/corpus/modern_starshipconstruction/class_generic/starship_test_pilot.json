@@ -1,0 +1,178 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:59Z",
+  "data": {
+    "key": "Starship Test Pilot",
+    "name": "Starship Test Pilot",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 22,
+        "head": "CLASS:Starship Test Pilot",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Starship Operation"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Pilot=6,Repair=3"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "CLASS:Starship Test Pilot",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Computer Use|Craft (Electronic)|Craft (Mechanical)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Knowledge (Technology)|Navigate|Pilot|Profession|Repair"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Right Stuff+%|RightStuff"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|RightStuff|CL/5+1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RightStuff|0"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Workaround +%|Workaround"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Workaround|CL/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Workaround|0"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=StarshipTestPilot"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=StarshipTestPilot"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Outside of the Envelope"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=StarshipTestPilot"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction_classes_advanced.lst",
+    "sha256": "a186647a1063be298656c5a51e6b2327fa139504edbd442ff3d4dc28848725c0",
+    "line": 20,
+    "record_key": "Starship Test Pilot"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

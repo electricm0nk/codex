@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "SHARD_SKILL5",
+    "name": "Shard Skill Bonus (Competence)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SHARD_SKILL5"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NONAME"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shard"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicitems"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Shard5"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,EQMODTYPE=Shard"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|%CHOICE|5|TYPE=Competence"
+      },
+      {
+        "key": "SPROP",
+        "value": "One time temporary competence bonus to %CHOICE"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TITLE=Skill Bonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_equipmods_psionic.lst",
+    "sha256": "fe229099e4a2433adb770433f1e24e34b536845b9ab08fc179571b5e2cc978e4",
+    "line": 61,
+    "record_key": "SHARD_SKILL5"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

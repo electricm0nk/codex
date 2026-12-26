@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Minor Bloodline ~ Giant (Fire)",
+    "name": "Giant, Fire",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Minor Bloodline ~ Giant (Fire)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodline.Minor"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Power ~ +2 on Climb checks|PREVARGTEQ:ECL,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Power ~ Power Attack|PREVARGTEQ:ECL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Power ~ Strength +1|PRECLASS:1,Bloodline=1|PREVARGTEQ:ECL,12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Power ~ +1 to natural armor|PRECLASS:1,Bloodline=1|PREVARGTEQ:ECL,16"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Power ~ Fire giant affinity +2|PRECLASS:1,Bloodline=1|PREVARGTEQ:ECL,20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 190,
+    "record_key": "Minor Bloodline ~ Giant (Fire)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

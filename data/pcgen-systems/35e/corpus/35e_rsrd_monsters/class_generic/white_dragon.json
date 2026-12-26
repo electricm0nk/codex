@@ -1,0 +1,494 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:12Z",
+  "data": {
+    "key": "White Dragon",
+    "name": "White Dragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersDr-Dw"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonAge|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel()/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 219,
+        "head": "CLASS:White Dragon",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Dragon (White%"
+          },
+          {
+            "key": "PRERACETYPE",
+            "value": "Dragon"
+          }
+        ]
+      },
+      {
+        "line": 221,
+        "head": "CLASS:White Dragon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "YES"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Listen|Search|Spot|Concentration|Diplomacy|Escape Artist|Intimidate|TYPE=Knowledge|Sense Motive|Use Magic Device|Hide|Move Silently|Swim"
+          }
+        ]
+      },
+      {
+        "line": 222,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonCL|max(DragonAge,(var(\"BL=Sorcerer\")+var(\"CL=Sorcerer\")))"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DragonCL|0"
+          }
+        ]
+      },
+      {
+        "line": 223,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "VISION",
+            "value": "Keen Senses"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|CL-1|TYPE=NaturalArmor.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BlindsenseRange|60|TYPE=Base|"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DarkvisionRange|120|TYPE=Base"
+          }
+        ]
+      },
+      {
+        "line": 225,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDamageDie|6"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponCone|max((SIZE-1)*10,15)"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDice|DragonAge"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Breath Weapon ~ Cone of Cold"
+          }
+        ]
+      },
+      {
+        "line": 226,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immunity To Cold"
+          }
+        ]
+      },
+      {
+        "line": 227,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Vulnerability To Fire"
+          }
+        ]
+      },
+      {
+        "line": 228,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immunity To Paralysis"
+          }
+        ]
+      },
+      {
+        "line": 229,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immunity To Sleep"
+          }
+        ]
+      },
+      {
+        "line": 230,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dragon ~ Keen Senses"
+          }
+        ]
+      },
+      {
+        "line": 232,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FrightfulPresRange|DragonAge*30|PREVARGTEQ:DragonAge,5"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Frightful Presence|PREVARGTEQ:DragonAge,5"
+          }
+        ]
+      },
+      {
+        "line": 234,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CR|2|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1|TYPE=Base"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Icewalking"
+          }
+        ]
+      },
+      {
+        "line": 235,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CR|3|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|2|TYPE=Base"
+          }
+        ]
+      },
+      {
+        "line": 236,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CR|4|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|3|TYPE=Base"
+          }
+        ]
+      },
+      {
+        "line": 237,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CR|6|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|4|TYPE=Base"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Innate|TIMES=3|CASTERLEVEL=DragonCL|Fog Cloud,12+CHA"
+          }
+        ]
+      },
+      {
+        "line": 238,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "16"
+          },
+          {
+            "key": "DR",
+            "value": "5/Magic"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CR|8|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|5|TYPE=Base"
+          }
+        ]
+      },
+      {
+        "line": 239,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "18"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CR|10|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|6|TYPE=Base"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Innate|TIMES=3|CASTERLEVEL=DragonCL|Gust of Wind,12+CHA"
+          }
+        ]
+      },
+      {
+        "line": 240,
+        "head": "21",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "20"
+          },
+          {
+            "key": "DR",
+            "value": "10/Magic"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CR|12|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|7|TYPE=Base"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Crush"
+          }
+        ]
+      },
+      {
+        "line": 241,
+        "head": "24",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "21"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CR|15|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|8|TYPE=Base"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Freezing Fog"
+          }
+        ]
+      },
+      {
+        "line": 242,
+        "head": "27",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "23"
+          },
+          {
+            "key": "DR",
+            "value": "15/Magic"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CR|17|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|9|TYPE=Base"
+          }
+        ]
+      },
+      {
+        "line": 243,
+        "head": "30",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "24"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CR|18|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|10|TYPE=Base"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Innate|TIMES=3|CASTERLEVEL=DragonCL|Wall of Ice,14+CHA"
+          }
+        ]
+      },
+      {
+        "line": 244,
+        "head": "33",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "25"
+          },
+          {
+            "key": "DR",
+            "value": "20/Magic"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CR|19|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|11|TYPE=Base"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Tail Sweep"
+          }
+        ]
+      },
+      {
+        "line": 245,
+        "head": "36",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "27"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CR|21|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|12|TYPE=Base"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Innate|TIMES=1|CASTERLEVEL=DragonCL|Control Weather,17+CHA"
+          }
+        ]
+      },
+      {
+        "line": 248,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Sorcerer"
+          }
+        ]
+      },
+      {
+        "line": 249,
+        "head": "20:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 250,
+        "head": "21:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/monsters/rsrd_classes_monsters_dragons.lst",
+    "sha256": "2d0ffe1abf712fed7737ab4bec46ceaae46ab0f8fe5f28d8c42f96707d8af192",
+    "line": 217,
+    "record_key": "White Dragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

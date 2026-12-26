@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of Valour ~ Curse",
+    "name": "Way of Valour / Curse",
+    "description": "(+6 CP, requires Dominion). You may spend DP to shape the destiny of those who oppose you. 2 DP creates a minor curse, 4 DP fashions a major curse, and 6 DP fashions an awesome curse. These curses work on groups or family lines, not individuals - unless that individual is powerful enough to personally count as a major factor in world affairs. Curses on individuals are normally handled by simple spells. Curses have three rules, listed below. They must be vague. You cannot describe an exact effect, only a general idea. \"-6 Con Score\" is not acceptable. \"The Curse of Wasting\" is good. Curses can produce backlash and cause you trouble now and then. Normally, this means you'll share the curse for a while or have bad luck for a few weeks for calling one. All curses have an escape hatch. You must think up a particular method by which the curse can end, and if that escape hatch closes, you get to think up another one.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of Valour ~ Curse"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_3g"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.WayOfValor"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Dominion"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Dominion). You may spend DP to shape the destiny of those who oppose you. 2 DP creates a minor curse, 4 DP fashions a major curse, and 6 DP fashions an awesome curse. These curses work on groups or family lines, not individuals - unless that individual is powerful enough to personally count as a major factor in world affairs. Curses on individuals are normally handled by simple spells. Curses have three rules, listed below. They must be vague. You cannot describe an exact effect, only a general idea. \"-6 Con Score\" is not acceptable. \"The Curse of Wasting\" is good. Curses can produce backlash and cause you trouble now and then. Normally, this means you'll share the curse for a while or have bad luck for a few weeks for calling one. All curses have an escape hatch. You must think up a particular method by which the curse can end, and if that escape hatch closes, you get to think up another one."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.74"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 227,
+    "record_key": "Way of Valour ~ Curse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Observant",
+    "name": "Observant",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.DedicatedTalent.Empathic"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Talent,Empathy,Skill Emphasis"
+      },
+      {
+        "key": "PREVARGT",
+        "value": "DedicatedTalentPool,DedicatedTalentUsed"
+      },
+      {
+        "key": "SAB",
+        "value": "Observant"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Sense Motive,Gather Information|(CHECK.WILLPOWER.BASE)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DedicatedTalentUsed|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_abilities.lst",
+    "sha256": "b4bbf088c912bbbad9c08c311018f7fd1af4b34a3c87313f853d7ac850aa27eb",
+    "line": 43,
+    "record_key": "Observant"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

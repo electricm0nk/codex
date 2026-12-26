@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Deep Sleep ~ Cosmic Awareness",
+    "name": "Deep Sleep / Cosmic Awareness",
+    "description": "(+6 CP), allows the user to gain mysterious insights into the universe with a successful Wis check, obtaining obscure prophecies, strange clues, odd riddles, a glimpse of the obvious, some good advice, or whatever other information the Game Master feels like giving out today. The GM sets the DC for deliberate use, which increases by +5 per usage in a day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deep Sleep ~ Cosmic Awareness"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Deep Sleep_1d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Deep Sleep"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP), allows the user to gain mysterious insights into the universe with a successful Wis check, obtaining obscure prophecies, strange clues, odd riddles, a glimpse of the obvious, some good advice, or whatever other information the Game Master feels like giving out today. The GM sets the DC for deliberate use, which increases by +5 per usage in a day."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 238,
+    "record_key": "Deep Sleep ~ Cosmic Awareness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

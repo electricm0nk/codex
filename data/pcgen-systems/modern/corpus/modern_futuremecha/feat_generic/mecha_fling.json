@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "Mecha Fling",
+    "name": "Mecha Fling",
+    "description": "Your mecha can make a grapple check at a -20 penalty against an opponent at least two size categories smaller than it. If the grapple succeeds, you can use an attack action to fling the held opponent on your next action. (see text for damage and how to fling your opponent at another target)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Mecha"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Mecha Operation"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "1 free hand slot"
+      },
+      {
+        "key": "DESC",
+        "value": "Your mecha can make a grapple check at a -20 penalty against an opponent at least two size categories smaller than it. If the grapple succeeds, you can use an attack action to fling the held opponent on your next action. (see text for damage and how to fling your opponent at another target)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_feats.lst",
+    "sha256": "81622af6da839540cfea2c379a8100b18270fbc68eabe434c31d6bcee562c5eb",
+    "line": 18,
+    "record_key": "Mecha Fling"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

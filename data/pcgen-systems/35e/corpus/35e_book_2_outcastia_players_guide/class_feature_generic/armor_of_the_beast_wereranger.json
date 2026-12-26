@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Armor of the Beast ~ Wereranger",
+    "name": "Armor of the Beast",
+    "description": "Natural Armor bonus +%1 only applied if he is wearing no heavier armor than padded.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Armor of the Beast ~ Wereranger"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WererangerArmorOfTheBeastBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Natural Armor bonus +%1|WererangerArmorOfTheBeastBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "only applied if he is wearing no heavier armor than padded."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.142"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 363,
+    "record_key": "Armor of the Beast ~ Wereranger"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

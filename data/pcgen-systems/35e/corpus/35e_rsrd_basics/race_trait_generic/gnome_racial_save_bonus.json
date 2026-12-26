@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Gnome ~ Racial Save Bonus",
+    "name": "Saving Throw Bonus",
+    "description": "+2 racial bonus on saving throws against illusions: Gnomes are innately familiar with illusions of all kinds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gnome ~ Racial Save Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "GnomeRaceTrait.SpecialQuality.SaveBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 racial bonus on saving throws against illusions: Gnomes are innately familiar with illusions of all kinds."
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 racial bonus on saving throws against illusions"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 511,
+    "record_key": "Gnome ~ Racial Save Bonus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

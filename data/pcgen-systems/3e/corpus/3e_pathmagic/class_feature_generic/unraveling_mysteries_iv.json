@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:09Z",
+  "data": {
+    "key": "Unraveling Mysteries IV",
+    "name": "Unraveling Mysteries IV",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LegendaryMundaneArts.PuzzlemasterLAPL4"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.LegendaryMundaneArts"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Puzzlemaster=4"
+      },
+      {
+        "key": "SAB",
+        "value": "Unraveling Mysteries"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Decipher Script,Disable Device,Use Magic Device|20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_abilities_class.lst",
+    "sha256": "7ba047c3628967d1f1608b53898ac2e8dcc0c99e2e9f07ef22af0e9ffca8d203",
+    "line": 315,
+    "record_key": "Unraveling Mysteries IV"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

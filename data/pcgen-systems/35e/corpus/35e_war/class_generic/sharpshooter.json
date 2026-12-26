@@ -1,0 +1,214 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:20:58Z",
+  "data": {
+    "key": "Sharpshooter",
+    "name": "Sharpshooter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.72"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Shp"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 213,
+        "head": "CLASS:Sharpshooter",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Weapon Focus (Shortbow%),Weapon Focus (Longbow%),Weapon Focus (Crossbow%)"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Far Shot,Point Blank Shot,Precise Shot"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 215,
+        "head": "CLASS:Sharpshooter",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Handle Animal|Intimidate|Jump|Ride|Swim"
+          }
+        ]
+      },
+      {
+        "line": 216,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Eagle|2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Eagle|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Eagle Eye Shot ~ Sharpshooter"
+          }
+        ]
+      },
+      {
+        "line": 217,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "VISION",
+            "value": "Low-Light Vision"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Low-light Vision ~ Sharpshooter"
+          }
+        ]
+      },
+      {
+        "line": 218,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Disarming Shot ~ Sharpshooter"
+          }
+        ]
+      },
+      {
+        "line": 219,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Sharpshooter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 220,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Stumbling Shot ~ Sharpshooter"
+          }
+        ]
+      },
+      {
+        "line": 221,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Eagle|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Intimidating Shot ~ Sharpshooter"
+          }
+        ]
+      },
+      {
+        "line": 222,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Covering Fire ~ Sharpshooter"
+          }
+        ]
+      },
+      {
+        "line": 223,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Sharpshooter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 224,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immobilizing Shot ~ Sharpshooter"
+          }
+        ]
+      },
+      {
+        "line": 225,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Killing Shot ~ Sharpshooter"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/war/warclasses.lst",
+    "sha256": "95dbf6ba5a9632648561f740f1fbff439e07bf7df59538afae87fe9fc01263a8",
+    "line": 211,
+    "record_key": "Sharpshooter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

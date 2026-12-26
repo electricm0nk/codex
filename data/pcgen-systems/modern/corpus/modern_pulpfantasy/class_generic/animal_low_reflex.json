@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Animal (Low Reflex)",
+    "name": "Animal (Low Reflex)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.149"
+      },
+      {
+        "key": "LEVELSPERFEAT",
+        "value": "0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel()/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel()/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 15,
+        "head": "CLASS:Animal (Low Reflex)",
+        "raw_tokens": [
+          {
+            "key": "!PRECLASS",
+            "value": "1,Animal=1"
+          },
+          {
+            "key": "PRERACETYPE",
+            "value": "Animal"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "CLASS:Animal (Low Reflex)",
+        "raw_tokens": [
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          },
+          {
+            "key": "MONSKILL",
+            "value": "10"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_classes_monster.lst",
+    "sha256": "dfe15dc8327a2cc6a819e4799e21abe8f981572c73b69a1ab0a7b22fc1751999",
+    "line": 13,
+    "record_key": "Animal (Low Reflex)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

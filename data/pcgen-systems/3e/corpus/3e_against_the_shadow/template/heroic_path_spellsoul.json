@@ -1,0 +1,144 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Heroic Path (Spellsoul)",
+    "name": "Heroic Path (Spellsoul)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Spellsoul Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeroicPath|0"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HeroicPath,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MetamagicAuraTimes|floor((TL+1)/3)|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MetamagicAuraMaxLvl|min(9,floor(TL/2))|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MagicResistance|1|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellEnergy|2|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MagicResistance|1|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellEnergy|2|PREPCLEVEL:MIN=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MagicResistance|1|PREPCLEVEL:MIN=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MagicResistance|1|PREPCLEVEL:MIN=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellEnergy|2|PREPCLEVEL:MIN=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MagicResistance|1|PREPCLEVEL:MIN=19"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Metamagic Aura|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Metamagic Aura Enlarge|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Magic Resistance|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Metamagic Aura Extend|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Metamagic Aura Reduce|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Metamagic Aura Attract|PREPCLEVEL:MIN=8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Metamagic Aura Empower|PREPCLEVEL:MIN=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Metamagic Aura Maximize|PREPCLEVEL:MIN=12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Metamagic Aura Destroy|PREPCLEVEL:MIN=14"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Metamagic Aura Absorb|PREPCLEVEL:MIN=16"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Metamagic Aura Redirect|PREPCLEVEL:MIN=18"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Metamagic Aura Suppress Magic|PREPCLEVEL:MIN=20"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Untapped Potential"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_templates_heroic_paths.lst",
+    "sha256": "bcae331a5e6e7c1bce0e1b05fd64746a272658245047c589a3dcdba601c6110e",
+    "line": 101,
+    "record_key": "Heroic Path (Spellsoul)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

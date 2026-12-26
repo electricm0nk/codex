@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Dagger of Eternal Unrest",
+    "name": "Dagger of Eternal Unrest",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Knife"
+      },
+      {
+        "key": "TYPE",
+        "value": "FX.Magic.Artifact.Weapon.Simple.Melee.Ranged.Piercing.Metal"
+      },
+      {
+        "key": "COST",
+        "value": "47"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Knife"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS3W"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "SPROP",
+        "value": "3 times per day, if the dagger is used in a successful coup de grace, the wielder may have the blade cast animate dead on the victim."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_fx.lst",
+    "sha256": "ee06518ae09f169cad042f602f835c791d24bb5a8df5f288b10d287bc9774797",
+    "line": 117,
+    "record_key": "Dagger of Eternal Unrest"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

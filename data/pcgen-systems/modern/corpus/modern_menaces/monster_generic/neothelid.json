@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:24Z",
+  "data": {
+    "key": "Neothelid",
+    "name": "Neothelid",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FACT",
+        "value": "BaseSize|G"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "FACE",
+        "value": "20,20"
+      },
+      {
+        "key": "REACH",
+        "value": "20"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (500')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|15|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|16"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Climb|Listen|Swim"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Improved Grab|Neothelid Breath Weapon|Swallow Whole"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Tentacle Rake,Weapon.Melee.Natural,*4,2d6"
+      },
+      {
+        "key": "DR",
+        "value": "15/+2"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Aberration (Basic):25"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Aberration"
+      },
+      {
+        "key": "TYPE",
+        "value": "Aberration"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Aberration"
+      },
+      {
+        "key": "CR",
+        "value": "18"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MenaceCreaturesJ-Z"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=10|Charm Person,11+CHA|Clairaudience/Clairvoyance,12+WIS|Detect Thoughts,12+CHA|Levitate,12+DEX|Suggestion,12+CHA|Telekinesis,14+CON"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/menaces/menaces_races_j-z.lst",
+    "sha256": "f87267953f16258619b3dfebc2e106030b414905a6e3ee7d594b39f138d0c111",
+    "line": 24,
+    "record_key": "Neothelid"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

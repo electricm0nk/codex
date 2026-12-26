@@ -1,0 +1,184 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:33Z",
+  "data": {
+    "key": "Grimorden",
+    "name": "Grimorden",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|6|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|7|TYPE=Deflection.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Bluff|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Hide,Intimidate,Listen,Move Silently,Spot,Use Magic Device|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Knowledge (Arcana),Knowledge (The Planes),Spellcraft|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Hide|Intimidate|Knowledge (Arcana)|Knowledge (The Planes)|Listen|Move Silently|Spellcraft|Spot|Use Magic Device"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Abyssal|Celestial|Common|Elven"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|All Martial Weapon Proficiencies"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Piercing.Slashing,*2,1d6"
+      },
+      {
+        "key": "SAB",
+        "value": "Spell-like Abilities(Sp)"
+      },
+      {
+        "key": "SAB",
+        "value": "Ability Drain(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Wave of Power(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Improved Grab(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Immunities(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Resistances(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Command Undead(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Rapid Healing(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Devour Soul(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "True Name(Su)"
+      },
+      {
+        "key": "SR",
+        "value": "23"
+      },
+      {
+        "key": "DR",
+        "value": "20/+2"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:9"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "10,16"
+      },
+      {
+        "key": "CR",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.73"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/auran_d20/dark_awakenings_guardian/guardianraces.lst",
+    "sha256": "df34f4eddae5f73f209d846f1508b9677f5d21e30051b89006e6bd6fe507f9b5",
+    "line": 5,
+    "record_key": "Grimorden"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

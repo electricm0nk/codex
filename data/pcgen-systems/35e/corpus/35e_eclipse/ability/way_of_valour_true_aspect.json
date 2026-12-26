@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of Valour ~ True Aspect",
+    "name": "Way of Valour / True Aspect",
+    "description": "(+6 CP, requires Curse). You may spend DP to increase your powers, putting into action things you've merely been practicing. Each DP you spend (up to a limit of 3) adds 12 temporary CP for the next hour. Since this represents things you're working on, you must permanently purchase at least two-thirds of the abilities so employed within the next (one level per DP spent).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of Valour ~ True Aspect"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_3h"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.WayOfValor"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of Valour ~ Curse"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Curse). You may spend DP to increase your powers, putting into action things you've merely been practicing. Each DP you spend (up to a limit of 3) adds 12 temporary CP for the next hour. Since this represents things you're working on, you must permanently purchase at least two-thirds of the abilities so employed within the next (one level per DP spent)."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.74"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 228,
+    "record_key": "Way of Valour ~ True Aspect"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

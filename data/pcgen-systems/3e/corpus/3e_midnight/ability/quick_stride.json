@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:24:26Z",
+  "data": {
+    "key": "Quick Stride",
+    "name": "Quick Stride",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special.WildlanderTrait"
+      },
+      {
+        "key": "SAB",
+        "value": "Quick Stride (Ex)"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE=Walk|10|PREVARLT:COUNT[EQTYPE.ARMOR.EQUIPPED.IS.HEAVY],1,COUNT[EQTYPE.ARMOR.EQUIPPED.IS.MEDIUM],1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats_hidden.lst",
+    "sha256": "b944edb820b7acf2c7eaae9bc5095255f528a4baa04b8401d2751e603d9bb025",
+    "line": 47,
+    "record_key": "Quick Stride"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

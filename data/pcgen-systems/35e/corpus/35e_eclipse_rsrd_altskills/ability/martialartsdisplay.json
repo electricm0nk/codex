@@ -1,0 +1,228 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "MartialArtsDisplay",
+    "name": "MartialArtsDisplay",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "ABILITY|Martial Arts|ALL"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Attack|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Attack%)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Defenses|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Defenses%)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Power|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Power%)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Strike|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Strike)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Synergy|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Synergy%)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Toughness|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Toughness%)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Battlecry|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Battlecry)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Blinding Strike|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Blinding Strike)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Breaking|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Breaking)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Crippling|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Crippling)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Instant Stand|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Instant Stand)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Mighty Blow|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Mighty Blow)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Mind Like Moon|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Mind Like Moon)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Prone Combat|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Prone Combat)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Reach|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Reach)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Sneak Attack|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Sneak Attack)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Versatility|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Versatility)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Weapon Kata|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Weapon Kata)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Blind-Fight|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Blind-Fight)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Combat Reflexes|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Combat Reflexes)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Deflect Arrows|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Deflect Arrows)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Dodge|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Dodge)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Expertise|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Expertise)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Improved Bull Rush|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Improved Bull Rush)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Improved Disarm|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Improved Disarm)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Improved Trip|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Improved Trip)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Mobility|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Mobility)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Quick Draw|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Quick Draw)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Rapid Shot|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Rapid Shot)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Sunder|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Sunder)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Whirlwind Attack|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Whirlwind Attack)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Focused Blow|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Focused Blow)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Healing Hand|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Healing Hand)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Inner Strength|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Inner Strength)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Iron Skin|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Iron Skin)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Ki Block|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Ki Block)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Ki Focus|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Ki Focus)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Light Foot|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Light Foot)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ One Finger|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (One Finger)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Overburden|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Overburden)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Paralyze|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Paralyze)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Resist Pain|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Resist Pain)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Serpent Strike|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Serpent Strike)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Touch Strike|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Touch Strike)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Vanishing|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Vanishing)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MA_OS ~ Wrath|PREABILITY:1,CATEGORY=Special Ability,MartialArtsDisplay (Wrath)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+    "sha256": "4ea04d288134325cef9575bdc608162666291474dd823cb47f819bd5865ac447",
+    "line": 188,
+    "record_key": "MartialArtsDisplay"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

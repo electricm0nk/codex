@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Swift Scion",
+    "name": "Swift Scion",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.169"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 1271,
+        "head": "CLASS:Swift Scion",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Climb|TYPE=Craft|Diplomacy|Escape Artist|Hide|Jump|Listen|Move Silently|TYPE=Perform|TYPE=Profession|Search|Sense Motive|Spot|Swim|Tumble|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 1272,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "CLASSSKILLS|Appraise,Concentration,Decipher Script,Disable Device,Disguise,Gather Information,Sleight of Hand,Speak Language,Spellcraft,Survival,Use Magic Device,TYPE=Knowledge"
+          }
+        ]
+      },
+      {
+        "line": 1273,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "CLASSSKILLS|Appraise,Concentration,Decipher Script,Disable Device,Disguise,Gather Information,Sleight of Hand,Speak Language,Spellcraft,Survival,Use Magic Device,TYPE=Knowledge"
+          }
+        ]
+      },
+      {
+        "line": 1275,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Swift Scion Ability|(CL+2)/4"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 1269,
+    "record_key": "Swift Scion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

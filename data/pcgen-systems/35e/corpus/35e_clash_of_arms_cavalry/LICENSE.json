@@ -1,0 +1,45 @@
+{
+  "book": "35e_clash_of_arms_cavalry",
+  "classified_at": "2026-12-25T17:28:53Z",
+  "classified_by_cycle": "book lane (scripts/book_lane.py run)",
+  "license_declaration": {
+    "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's .pcc carries ISOGL:YES and 10 COPYRIGHT line(s)",
+    "product_identity_note": "Names and texts the source flags (NAMEISPI:YES, DESCISPI:YES in its rows, or in the rows of a book it needs) are hidden; names the source does not flag are kept as shipped. Rules text is Open Game Content.",
+    "product_identity_source": "the source's own row flags: a name is hidden where its row (or a row of a book it needs) says NAMEISPI:YES, a text where it says DESCISPI:YES; section_15 is the copyright notice the licence asks to carry, not a list of Product Identity"
+  },
+  "operator_sign_off": {
+    "note": "Set true only after an operator has reviewed this book's classification pass, per docs/governance/ogl-pi-blacklist.md's DRAFT header.",
+    "signed_off": false,
+    "signed_off_at": null
+  },
+  "records_processed": 118,
+  "records_redacted": 0,
+  "redaction_policy": {
+    "blacklist_source": "none: no fixed term list acts on a system book (operator rulings R1, R3)",
+    "blacklist_version_reviewed": null,
+    "flags": "NAMEISPI:YES, DESCISPI:YES",
+    "marker": "[redacted PI]",
+    "pi_field_recorded": true,
+    "schema_preserving": true
+  },
+  "redistribution_posture": "ogl-notice-attached",
+  "screening_method_note": "records_processed 118 = find data/pcgen-systems/35e/corpus/35e_clash_of_arms_cavalry -mindepth 2 -name '*.json' ! -name LICENSE.json ! -name book.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l; records_redacted 0 = those whose pi_marker or pi_field is set or whose license is not OGL. Third-party COPYRIGHT lines: 7 (book.json license). Written by scripts/book_lane.py; not an exhaustive human legal review.",
+  "section_15": [
+    "Open Game COPYRIGHT v 1.0 Copyright 2000, Wizards of the Coast, Inc.",
+    "System Reference Document Copyright 2000-2003, Wizards of the Coast, Inc.; Authors Jonathan Tweet, Monte Cook, Skip Williams, Rich baker, Andy Collins, David Noonan, Rich Redman, Bruce R. Cordell, based on original material by E. Gary Gygax and Dave Arneson.",
+    "Legends of Excalibur Copyright 2003, RPGObjects; Author Charles Rice.",
+    "Modern System Reference Document Copyright 2002, Wizards of the Coast, Inc.; Authors Bill Slavicsek, Jeff Grubb, Rich Redman, Charles Ryan, based on material by Jonathan Tweet, Monte Cook, Skip Williams, Richard Baker, Peter Adkison, Bruce R. Cordell, John Tynes, Andy Collins, and JD Wiker.",
+    "Unearthed Arcana Copyright 2004, Wizards of the Coast; Author Andy Collins, Jesse Decker, David Noonan, Rich Redman",
+    "Swords of the Father, copyright 2003 The Game Mechanics",
+    "Mutants and Masterminds, copyright 2002 Green Ronin Publishing.",
+    "Legends of the Dark Ages Copyright 2005, RPGObjects; Author Charles Rice, Chris Davis.",
+    "Notice of Copyright: Clash of arms: Cavalry is ©2007 Vigilance Press.",
+    "PCGen dataset conversion for Clash of Arms: Cavalry Copyright 2007, PCgen Data team (Including, but not limited to Paul W. King, Eddy Anthony (MoSaT))",
+    "Open Game License v 1.0 Copyright 2000, Wizards of the Coast, Inc.",
+    "Unearthed Arcana Copyright 2004, Wizards of the Coast; Author Andy Collins, Jesse Decker, David Noonan, Rich Redman Swords of the Father, copyright 2003 The Game Mechanics Mutants and Masterminds, copyright 2002 Green Ronin Publishing."
+  ],
+  "section_15_sources": {
+    "OGL.txt": 2,
+    "pcc_copyright_lines": 10
+  }
+}

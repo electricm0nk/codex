@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Fast Healing",
+    "name": "Fast Healing",
+    "description": "%1 hit points healed at the beginning of your turn.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.ModifyAC"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FastHealingBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 hit points healed at the beginning of your turn.|FastHealingBonus|PREVARGT:FastHealingBonus,0"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|%1|FastHealingBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|%1|FastHealingBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_ability_monster.lst",
+    "sha256": "6b29dcc4bc73c2ca60ddd70a454b2c22140770c30819bfb9fd57e307421f601e",
+    "line": 110,
+    "record_key": "Fast Healing"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

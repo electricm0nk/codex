@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:01Z",
+  "data": {
+    "key": "Improved Underwater Combat",
+    "name": "Improved Underwater Combat",
+    "description": "No penalty to Initiative and attack rolls in underwater melee combat whilst using piercing weapons. No effect on slashing or bludgeoning weapons.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Underwater Combat"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "6"
+      },
+      {
+        "key": "DESC",
+        "value": "No penalty to Initiative and attack rolls in underwater melee combat whilst using piercing weapons. No effect on slashing or bludgeoning weapons."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodfeats.lst",
+    "sha256": "6f0f52059317df00e37bf0c229acc23cc13f50c1b59da6d759affada479f0ccd",
+    "line": 10,
+    "record_key": "Improved Underwater Combat"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

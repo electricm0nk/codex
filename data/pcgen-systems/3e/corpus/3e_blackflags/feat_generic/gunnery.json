@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:38Z",
+  "data": {
+    "key": "Gunnery",
+    "name": "Gunnery",
+    "description": "Trained in use of cannons and heavy weaponry.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Panache"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Firearms Proficiency"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "NO"
+      },
+      {
+        "key": "DESC",
+        "value": "Trained in use of cannons and heavy weaponry."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/black_flags/blackflags_feats.lst",
+    "sha256": "2df3cba23377a9922d6e6b79e01c664537493a9101dec2d8b7c58be5d0c942da",
+    "line": 10,
+    "record_key": "Gunnery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

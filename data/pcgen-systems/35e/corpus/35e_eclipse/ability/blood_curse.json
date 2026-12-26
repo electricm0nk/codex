@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Blood Curse",
+    "name": "Blood Curse",
+    "description": "(6 CP). You may curse a single target, suppressing 12 CP worth of their abilities as they select. If the target dies, or if you triumph over them utterly in another way, you may select another target after a month has passed. If you die, nothing short of a special-purpose epic quest or divine action can nullify your curse. Sadly, a good curse requires at least a month to work and must be directed at a precisely identified target (\"the dark lord behind these attacks\" is not good enough). Only the most powerful Blood Curse currently in effect on any given target counts. A peasant granny may curse the usurping demon prince, but she can't simply get together a dozen friends and curse him into oblivion.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Blood Curse_1a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may curse a single target, suppressing 12 CP worth of their abilities as they select. If the target dies, or if you triumph over them utterly in another way, you may select another target after a month has passed. If you die, nothing short of a special-purpose epic quest or divine action can nullify your curse. Sadly, a good curse requires at least a month to work and must be directed at a precisely identified target (\"the dark lord behind these attacks\" is not good enough). Only the most powerful Blood Curse currently in effect on any given target counts. A peasant granny may curse the usurping demon prince, but she can't simply get together a dozen friends and curse him into oblivion."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 127,
+    "record_key": "Blood Curse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

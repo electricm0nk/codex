@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Profession (Apothecary)",
+    "name": "Profession (Apothecary)",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Profession (Apothecary)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "ApothecaryFeat|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ApothecaryFeat|1|PRESKILLTOT:Profession (Apothecary)=6|TYPE=NoStack"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalistskills.lst",
+    "sha256": "69d0ea5840db7dad9401c56ac4794b82cc0bf23206d01347cdc8e16ac8fc088c",
+    "line": 8,
+    "record_key": "Profession (Apothecary).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:55:50Z",
+  "data": {
+    "key": "Stranglehold",
+    "name": "Stranglehold",
+    "description": "You possess a powerful, effective, grappling technique.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Minotaur"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=14"
+      },
+      {
+        "key": "DESC",
+        "value": "You possess a powerful, effective, grappling technique."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurfeats.lst",
+    "sha256": "79fc1d19848686fd48a4bcdb89273281113bc65b281e4bacf96a3ed7a23d227a",
+    "line": 9,
+    "record_key": "Stranglehold"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

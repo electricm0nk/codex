@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Ranger ~ Animal Companion",
+    "name": "Ranger ~ Animal Companion",
+    "description": null,
+    "mod_of": {
+      "kind": "class_feature",
+      "key": "Ranger ~ Animal Companion",
+      "category": "Special Ability"
+    },
+    "raw_tokens": [
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Caracal,Fox,Snake (Spitting Cobra),Wildcat"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Dire Animal (Dire Mongoose),Lynx|FOLLOWERADJUSTMENT:-3"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Saber-Tooth|FOLLOWERADJUSTMENT:-6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_abilities_class.lst",
+    "sha256": "9f73acfc63d11a7b05453028d98f444032111968fda59acb7bf11a0044251f90",
+    "line": 289,
+    "record_key": "CATEGORY=Special Ability|Ranger ~ Animal Companion.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Curse of Blood - Greater",
+    "name": "Curse of Blood - Greater",
+    "description": "You cast curses with more potency than other spells.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Curse of Blood, Greater"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Curse of Blood"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "CG,CN,CE"
+      },
+      {
+        "key": "PRESPELLCAST",
+        "value": "MEMORIZE=N"
+      },
+      {
+        "key": "DESC",
+        "value": "You cast curses with more potency than other spells."
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|DESCRIPTOR.Curse|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_feats.lst",
+    "sha256": "e5269ac77a6f412cf85cdf557fe1f61e46106041e19298300741434d8cc58273",
+    "line": 9,
+    "record_key": "Curse of Blood - Greater"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Fey Blood",
+    "name": "Fey Blood",
+    "description": "You have fey blood running in your veins.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodgift"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=17"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Spellcaster level 1"
+      },
+      {
+        "key": "DESC",
+        "value": "You have fey blood running in your veins."
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|ALLSPELLS|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLSTAT;Class=Sorcerer|MAX((STRSCORE-10),(DEXSCORE-10),(CONSCORE-10),(INTSCORE-10),(WISSCORE-10),(CHASCORE-10)-BASESPELLSTAT)"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLSTAT;CLASS=Bard|MAX((STRSCORE-10),(DEXSCORE-10),(CONSCORE-10),(INTSCORE-10),(WISSCORE-10),(CHASCORE-10)-BASESPELLSTAT)"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLKNOWNSTAT;CLASS=Bard|max(((STRSCORE-10),(DEXSCORE-10),(CONSCORE-10),(INTSCORE-10),(WISSCORE-10),(CHASCORE-10))-BASESPELLKNOWNSTAT)"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLKNOWNSTAT;CLASS=Sorcerer|max(STR,DEX,CON,INT,WIS,CHA-BASESPELLKNOWNSTAT)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_background.lst",
+    "sha256": "dd1b3746aef9c1671cf10180be93f20c1f02214059f473691f3d6a37084973c9",
+    "line": 66,
+    "record_key": "Fey Blood"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

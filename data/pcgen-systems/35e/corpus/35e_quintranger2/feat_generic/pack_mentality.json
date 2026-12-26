@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "Pack Mentality",
+    "name": "Pack Mentality",
+    "description": "You and your animal companion fight as one, overwhelming your opponents with instinctively coordinated attacks.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Must have an Animal companion"
+      },
+      {
+        "key": "DESC",
+        "value": "You and your animal companion fight as one, overwhelming your opponents with instinctively coordinated attacks."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.109"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_feats.lst",
+    "sha256": "7bba6316ae4a4510b2f5bd9219bf0fae397d340a017e418858bc32fbba302d69",
+    "line": 31,
+    "record_key": "Pack Mentality"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

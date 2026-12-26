@@ -1,0 +1,144 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Heroic Path (Northblooded)",
+    "name": "Heroic Path (Northblooded)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Northblooded Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeroicPath|0"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HeroicPath,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|1|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|1|PREPCLEVEL:MIN=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|1|PREPCLEVEL:MIN=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|1|PREPCLEVEL:MIN=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|5|TYPE=EnergyResistance|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BattleCryLvl|TL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BattleCryTimes|1|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HowlingWindsQuestions,HowlingWindsTimes|1|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BattleCryTimes|1|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HowlingWindsQuestions,HowlingWindsTimes|1|PREPCLEVEL:MIN=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|15|TYPE=EnergyResistance|PREPCLEVEL:MIN=9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HowlingWindsTimes,HowlingWindsQuestions|1|PREPCLEVEL:MIN=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FrostWeaponTimes|1|PREPCLEVEL:MIN=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BattleCryTimes|1|PREPCLEVEL:MIN=14"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BattleCryTimes|1|PREPCLEVEL:MIN=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FrostWeaponTimes|1|PREPCLEVEL:MIN=19"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Northborn|PREPCLEVEL:MIN=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance To Cold|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Battle Cry|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Howling Winds|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Aura of Warmth|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Frost Weapon|PREPCLEVEL:MIN=13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity To Cold|PREPCLEVEL:MIN=16"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_templates_heroic_paths.lst",
+    "sha256": "bcae331a5e6e7c1bce0e1b05fd64746a272658245047c589a3dcdba601c6110e",
+    "line": 68,
+    "record_key": "Heroic Path (Northblooded)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

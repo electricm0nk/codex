@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Instrument (Stringed)",
+    "name": "Instrument (Stringed)",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Instrument (Stringed)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_equip.lst",
+    "sha256": "a8e9a64b84432fe33da1e221c8a95b9a580c5d7bc25a286767395b7bef019087",
+    "line": 61,
+    "record_key": "Instrument (Stringed).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

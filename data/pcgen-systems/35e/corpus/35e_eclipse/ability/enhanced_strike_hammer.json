@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Enhanced Strike ~ Hammer",
+    "name": "Enhanced Strike / Hammer",
+    "description": "allows the attack to deal maximum damage while gaining a +5 bonus to hit.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Enhanced Strike ~ Hammer"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Enhanced Strike_1f, Hammer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "allows the attack to deal maximum damage while gaining a +5 bonus to hit."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 108,
+    "record_key": "Enhanced Strike ~ Hammer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

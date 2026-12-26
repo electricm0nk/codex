@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Malicious Curse",
+    "name": "Malicious Curse",
+    "description": "Dexterity",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ClassFeature.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MaliciousCurseProgression|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Dexterity|PREVAREQ:MaliciousCurseProgression,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Dexterity and Strength|PREVAREQ:MaliciousCurseProgression,2"
+      },
+      {
+        "key": "DESC",
+        "value": "Dexterity, Strength and Constitution|PREVARGTEQ:MaliciousCurseProgression,3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_abilities_class.lst",
+    "sha256": "8c11cc7c6ddd618a0998f45bba27956a55a6163d5dcd5e2064c23210a0e38a3c",
+    "line": 12,
+    "record_key": "Malicious Curse"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

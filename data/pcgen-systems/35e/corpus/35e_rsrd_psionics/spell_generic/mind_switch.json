@@ -1,0 +1,126 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Mind Switch",
+    "name": "Mind Switch",
+    "description": "You switch minds with another.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=6[PREVARGTEQ:PsionicTelepath,1]"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 round"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "XPCOST",
+        "value": "100"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicPowersG-P"
+      },
+      {
+        "key": "DESC",
+        "value": "You switch minds with another.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+        "line": 518,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You can attempt to take control of a nearby living creature, forcing your mind (and soul) into its body, and its mind into your body. You can target any creature whose Hit Dice are equal to or less than your manifester level. You possess the target's body and force the creature's mind into your body unless it succeeds on a Will save. You can move your mind back into your own body whenever you desire, which returns the subject's mind to its own body and ends the power. If the manifestation succeeds, your life force occupies the host body, and the host's life force takes over yours. You can call on rudimentary or instinctive knowledge of the subject creature, but not upon its acquired or learned knowledge (such as skills and feats it possesses). The same is true for the subject in your body. The mind switch brings about the following changes. . You gain the type of your assumed body. . You gain the Strength, Dexterity, and Constitution scores of your assumed body. . You gain the natural armor, natural attacks, movement, and other simple physical characteristics of your assumed body. . You gain the extraordinary special attacks and qualities of your assumed body, but you do not gain supernatural or spell-like abilities. . You gain the possessions and equipment of your assumed body. . You retain your own hit points, saving throws (possibly modified by new ability scores), class abilities, supernatural and spell-like abilities, spells and powers, and skills and feats (although skill checks use your new ability scores, and you may be temporarily unable to use feats whose requirements you do not meet in your new body). Supernatural abilities that require a certain body part may be unavailable in your new form. If either body is killed while the power is in effect, the other participant also dies when the power ends. If one participant's body becomes petrified, imprisoned by temporal stasis or imprisonment, or incapacitated in some other way, the other participant will be incapacitated in that way when the power ends. A targeted dispel psionics (or similar spells or effects) successfully manifested on either participant causes both minds to return to their original bodies. XP Cost: 100 XP. Augment: For every 2 additional power points you spend, this power's save DC increases by 1.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=6[PREVARGTEQ:PsionicTelepath,1]"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 round"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "XPCOST",
+        "value": "100"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicPowersG-P"
+      },
+      {
+        "key": "DESC",
+        "value": "You switch minds with another.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "You can attempt to take control of a nearby living creature, forcing your mind (and soul) into its body, and its mind into your body. You can target any creature whose Hit Dice are equal to or less than your manifester level. You possess the target's body and force the creature's mind into your body unless it succeeds on a Will save. You can move your mind back into your own body whenever you desire, which returns the subject's mind to its own body and ends the power. If the manifestation succeeds, your life force occupies the host body, and the host's life force takes over yours. You can call on rudimentary or instinctive knowledge of the subject creature, but not upon its acquired or learned knowledge (such as skills and feats it possesses). The same is true for the subject in your body. The mind switch brings about the following changes. . You gain the type of your assumed body. . You gain the Strength, Dexterity, and Constitution scores of your assumed body. . You gain the natural armor, natural attacks, movement, and other simple physical characteristics of your assumed body. . You gain the extraordinary special attacks and qualities of your assumed body, but you do not gain supernatural or spell-like abilities. . You gain the possessions and equipment of your assumed body. . You retain your own hit points, saving throws (possibly modified by new ability scores), class abilities, supernatural and spell-like abilities, spells and powers, and skills and feats (although skill checks use your new ability scores, and you may be temporarily unable to use feats whose requirements you do not meet in your new body). Supernatural abilities that require a certain body part may be unavailable in your new form. If either body is killed while the power is in effect, the other participant also dies when the power ends. If one participant's body becomes petrified, imprisoned by temporal stasis or imprisonment, or incapacitated in some other way, the other participant will be incapacitated in that way when the power ends. A targeted dispel psionics (or similar spells or effects) successfully manifested on either participant causes both minds to return to their original bodies. XP Cost: 100 XP. Augment: For every 2 additional power points you spend, this power's save DC increases by 1.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+    "sha256": "4adc47befb3a134768f74fac4dc093badb8dd11c1c9bfea8eada7d68db53131e",
+    "line": 205,
+    "record_key": "Mind Switch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

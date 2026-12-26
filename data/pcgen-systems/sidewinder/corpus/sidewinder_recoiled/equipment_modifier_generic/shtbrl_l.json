@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "SHTBRL_L",
+    "name": "Shortened Barrel",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SHTBRL_L"
+      },
+      {
+        "key": "TYPE",
+        "value": "Longarm"
+      },
+      {
+        "key": "COST",
+        "value": "3*BASECOST"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "LNGBRL_L,SAWBRL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.147"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQM|WEIGHTADD|-1"
+      },
+      {
+        "key": "SPROP",
+        "value": "No penalty for firing from horseback, -10 feet range increment"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_equipmods.lst",
+    "sha256": "0f78490e7095a35f55d29c138752981edfbcfd251bc59dfade4642a664fab271",
+    "line": 17,
+    "record_key": "SHTBRL_L"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

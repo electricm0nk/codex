@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Heroic Path (Ironborn)",
+    "name": "Heroic Path (Ironborn)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ironborn Heroic Path"
+      },
+      {
+        "key": "HITDIE",
+        "value": "%up1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DR",
+        "value": "0/-"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      },
+      {
+        "key": "SAB",
+        "value": "Incredible Resilience"
+      },
+      {
+        "key": "SAB",
+        "value": "Improved Healing (Ex) +%|(TL+1)/5|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeroicPath|0"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HeroicPath,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|(TL+2)/5|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|-|TL/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|(TL+3)/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates.lst",
+    "sha256": "d171c5a4fbfe2ca3b51cbfaa2f1f36e65f7e1d5b4ea1607bdbf1116444a143c5",
+    "line": 21,
+    "record_key": "Heroic Path (Ironborn)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

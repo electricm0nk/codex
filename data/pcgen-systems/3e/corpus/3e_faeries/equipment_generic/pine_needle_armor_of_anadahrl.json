@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Pine Needle Armor of Anadahrl",
+    "name": "Pine Needle Armor of Anadahrl",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Leather",
+      "path": "3e/wizards_of_the_coast/srd/basics/srd_equip_armorshields.lst",
+      "line": 7
+    },
+    "mods": [
+      {
+        "path": "3e/dragonwing_games/bastion_press/faeries/faeries_equipment.lst",
+        "line": 73,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "MinorItem"
+          },
+          {
+            "key": "COST",
+            "value": "40800"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Item|TIMES=1|TIMEUNIT=Week|CASTERLEVEL=11|Wall of Thorns"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Leather"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Light.Suit.Standard.Nonmetal"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "LEATHER"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SRDEquipmentI"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "MinorItem"
+      },
+      {
+        "key": "COST",
+        "value": "40800"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Item|TIMES=1|TIMEUNIT=Week|CASTERLEVEL=11|Wall of Thorns"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_equipment.lst",
+    "sha256": "bc03cf6f411446f40d191c89226f98419d7c65303374ec46583367ad91e22887",
+    "line": 70,
+    "record_key": "Pine Needle Armor of Anadahrl"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

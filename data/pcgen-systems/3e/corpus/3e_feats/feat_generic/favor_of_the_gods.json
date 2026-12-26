@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Favor of the Gods",
+    "name": "Favor of the Gods",
+    "description": "You have earned the favor of your deity.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LN,Deity"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "you must successfully undertake two quests for him - one to expand his interests, and an additional one againstan enemygod. Both these quests must involve great hardship for you, during which time your ideals are tested and deemed worthy."
+      },
+      {
+        "key": "DESC",
+        "value": "You have earned the favor of your deity."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "FavoredclassCleric"
+      },
+      {
+        "key": "BONUS",
+        "value": "DOMAIN|NUMBER|1|PRECLASS:1,Cleric=1,Paladin=1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.136"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 19,
+    "record_key": "Favor of the Gods"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

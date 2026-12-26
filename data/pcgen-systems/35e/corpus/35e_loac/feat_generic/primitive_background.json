@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:41Z",
+  "data": {
+    "key": "Primitive Background",
+    "name": "Primitive Background",
+    "description": "Many mercenaries come from barbarian lands at the edge of civilization. They are drawn to the civilized lands in pursuit of fortune and glory, or perhaps out of a desire to see how the more advanced peoples live. Often they are not impressed.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rage"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "DESC",
+        "value": "Many mercenaries come from barbarian lands at the edge of civilization. They are drawn to the civilized lands in pursuit of fortune and glory, or perhaps out of a desire to see how the more advanced peoples live. Often they are not impressed."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "WEAPONPROFICIENCY|EQUIPMENT[TYPE=Simple]"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Primitive Background"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=%LIST|TOHIT,DAMAGE|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/rpg_objects/legends_of_the_ancients/carthage/loac_feat.lst",
+    "sha256": "f72cda243893d305376b03d25ceb17ebd053959d11858e9768c79f90f48a14bb",
+    "line": 7,
+    "record_key": "Primitive Background"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

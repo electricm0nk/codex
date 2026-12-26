@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:49Z",
+  "data": {
+    "key": "Sign Language",
+    "name": "Sign Language",
+    "raw_tokens": [
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "None.Language"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/sovereignskills.lst",
+    "sha256": "50a1987d649cca11765e8c1fefb58abb528ac8723df6036a4793bf34b16f2064",
+    "line": 7,
+    "record_key": "Sign Language"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

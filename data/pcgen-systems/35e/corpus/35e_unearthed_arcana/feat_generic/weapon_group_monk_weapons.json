@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Weapon Group (Monk Weapons)",
+    "name": "Weapon Group (Monk Weapons)",
+    "description": "[Not Implemented] You understand how to use weapons normally favored by monks.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon Group"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Improved Unarmed Strike."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] You understand how to use weapons normally favored by monks."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.97"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You make attack rolls with the following weapons normally: kama, nunchaku, quarterstaff, sai, shuriken, and siangham. Normal: When using a weapon with which you are not proficient, you take a -4 penalty on attack rolls."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 54,
+    "record_key": "Weapon Group (Monk Weapons)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

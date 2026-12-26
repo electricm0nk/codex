@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Gnome Racial Trait Default",
+    "name": "Gnome Racial Trait Default",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 103,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Gnome Racial Trait|AUTOMATIC|Gnome Save Bonus|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeSaveBonus"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 104,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Gnome Racial Trait|AUTOMATIC|Gnome Attacks|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeAttacks"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 105,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Gnome Racial Trait|AUTOMATIC|Gnome Speak with Animals|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeSpeakWithAnimals"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 106,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Gnome Racial Trait|AUTOMATIC|Gnome Low-Light Vision|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeLowLightVision"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 107,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Gnome Racial Trait|AUTOMATIC|Racial Traits ~ Gnome"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 108,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Gnome Racial Trait|AUTOMATIC|Gnome Dodge|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeDodge"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 109,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Gnome Racial Trait|AUTOMATIC|Gnome Listen Skill|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeListenSkill"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 110,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Gnome Racial Trait|AUTOMATIC|Gnome Alchemy Skill|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeAlchemySkill"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 111,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Gnome Racial Trait|AUTOMATIC|Gnome Spell-Like Abilities|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeSpellLikeAbilities"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gnome Racial Trait|AUTOMATIC|Gnome Save Bonus|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeSaveBonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gnome Racial Trait|AUTOMATIC|Gnome Attacks|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeAttacks"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gnome Racial Trait|AUTOMATIC|Gnome Speak with Animals|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeSpeakWithAnimals"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gnome Racial Trait|AUTOMATIC|Gnome Low-Light Vision|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeLowLightVision"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gnome Racial Trait|AUTOMATIC|Racial Traits ~ Gnome"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gnome Racial Trait|AUTOMATIC|Gnome Dodge|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeDodge"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gnome Racial Trait|AUTOMATIC|Gnome Listen Skill|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeListenSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gnome Racial Trait|AUTOMATIC|Gnome Alchemy Skill|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeAlchemySkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gnome Racial Trait|AUTOMATIC|Gnome Spell-Like Abilities|!PREABILITY:1,CATEGORY=Special Ability,TYPE.GnomeSpellLikeAbilities"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 50,
+    "record_key": "Gnome Racial Trait Default"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

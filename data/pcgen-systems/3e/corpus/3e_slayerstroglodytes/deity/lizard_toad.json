@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:55:55Z",
+  "data": {
+    "key": "Lizard Toad",
+    "name": "Lizard Toad",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Evil|PREALIGN:LG,LN,LE,NG,TN,NE,CG,CN,CE,NONE"
+      },
+      {
+        "key": "DESC",
+        "value": "God of Troglodytes"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|None"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Troglodyte"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31,13-14"
+      }
+    ],
+    "description": "God of Troglodytes"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/slayers_guides/troglodytes/slayerstroglodytesdeities.lst",
+    "sha256": "06bdc23ca685310437c20d23bde9cae2083797dcbfb643161d018312fb34047c",
+    "line": 4,
+    "record_key": "Lizard Toad"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "key": "Armored Casting ~ Holder",
+    "name": "Armored Casting ~ Holder",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|SPELLFAILURE|-var(\"ArmorCastingHeavy\")|PREEQUIP:1,TYPE=ARMOR.Heavy"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|SPELLFAILURE|-var(\"ArmorCastingMedium\")|PREEQUIP:1,TYPE=ARMOR.Medium"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|SPELLFAILURE|-var(\"ArmorCastingLight\")|PREEQUIP:1,TYPE=ARMOR.Light"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_abilities_classes.lst",
+    "sha256": "fda3b63679622054e0e9ceb2cf5e4aa4dc1346d3637b0711eb7419e038f766bc",
+    "line": 82,
+    "record_key": "Armored Casting ~ Holder"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

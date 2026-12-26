@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Half-Elf Racial Traits",
+    "name": "Half-Elf Racial Traits",
+    "description": "Immunity to sleep spells and similar magical effects, and a +2 racial bonus on saving throw against enchantment spells or effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Elf Racial Traits"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "Immunity to sleep spells and similar magical effects, and a +2 racial bonus on saving throw against enchantment spells or effects.|PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Racial Immunity"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Low-light Vision: A half-elf can see twice as far as a human in starlight, moonlight, torchlight, and similar conditions of poor illumination. She retains the ability to distinguish color and detail under these conditions.|PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Low-Light Vision"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+1 racial bonus on Listen, Search, and Spot checks: A half-elf does not have the elf's ability to notice secret doors simply by passing near them. Half-elves have keen senses, but not as keen as those of an elf.|PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Racial +1 Skill Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+2 racial bonus on Diplomacy and Gather Information checks: Half-elves get along naturally with all people.|PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Racial +2 Skill Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Elven Blood: For all effects related to race, a half-elf is considered an elf. Half-elves, for example, are just as vulnerable to special effects that affect elves as their elf ancestors are, and they can use magic items that are only usable by elves. (See the Monster Manual for more information about elves, and the Dungeon Master's Guide for more on magic items.)|PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Elven Blood"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 521,
+    "record_key": "Half-Elf Racial Traits"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

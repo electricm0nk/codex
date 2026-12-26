@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Invisibility Sphere",
+    "name": "Invisibility Sphere",
+    "description": "Makes everyone within 10 ft. invisible.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal or touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "10-ft.-radius sphere around the creature or object touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless) or Will negates (harmless, object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless) or Yes (harmless, object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Makes everyone within 10 ft. invisible."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 205,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Makes everyone within 10 feet invisible.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 325,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "All creatures within 10 feet of the recipient, including the recipient, vanish from sight, even from darkvision.  The center of the effect is mobile with the recipient.  If the creatures are carrying gear, the gear vanishes, too. Those affected by this spell cannot see each other but can see themselves. Any affected creature moving out of the area becomes visible, but creatures moving into the area after the spell is cast do not become invisible.  Items dropped or put down by an invisible creature become visible; items picked up disappear if tucked into the clothing worn by the creature. Light, however, never becomes invisible, although a source of light can become so. Any part of an item that the subject carries but that extends more than 10 feet beyond the range of the spell becomes visible. The subjects are not magically silenced, and certain other conditions can render a recipient detectable. Affected creatures (other than the recipient) who attack negate the invisibility only for themselves. If the spell recipient attacks, the invisibility sphere ends.  For purposes of this spell, an \"attack\" includes any spell targeting a foe or whose area or effect includes a foe. (Exactly who is a foe depends on the invisible character's perceptions.) Actions directed at unattended objects do not break the spell. Causing harm indirectly is not an attack. If a subject attacks directly, however, it immediately becomes visible along with all its gear. Note that spells that specifically affect allies but not foes are not attacks for this purpose, even when they include foes in their area. An invisible creature gains a +40 bonus on Hide checks if immobile, or a +20 bonus on Hide checks if moving. Pinpointing the location of an invisible character who isn't attempting to hide requires a Spot check against DC 40 if immobile or DC 20 if moving. |PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal or touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "10-ft.-radius sphere around the creature or object touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless) or Will negates (harmless, object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless) or Yes (harmless, object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Makes everyone within 10 ft. invisible."
+      },
+      {
+        "key": "DESC",
+        "value": "Makes everyone within 10 feet invisible.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "All creatures within 10 feet of the recipient, including the recipient, vanish from sight, even from darkvision.  The center of the effect is mobile with the recipient.  If the creatures are carrying gear, the gear vanishes, too. Those affected by this spell cannot see each other but can see themselves. Any affected creature moving out of the area becomes visible, but creatures moving into the area after the spell is cast do not become invisible.  Items dropped or put down by an invisible creature become visible; items picked up disappear if tucked into the clothing worn by the creature. Light, however, never becomes invisible, although a source of light can become so. Any part of an item that the subject carries but that extends more than 10 feet beyond the range of the spell becomes visible. The subjects are not magically silenced, and certain other conditions can render a recipient detectable. Affected creatures (other than the recipient) who attack negate the invisibility only for themselves. If the spell recipient attacks, the invisibility sphere ends.  For purposes of this spell, an \"attack\" includes any spell targeting a foe or whose area or effect includes a foe. (Exactly who is a foe depends on the invisible character's perceptions.) Actions directed at unattended objects do not break the spell. Causing harm indirectly is not an attack. If a subject attacks directly, however, it immediately becomes visible along with all its gear. Note that spells that specifically affect allies but not foes are not attacks for this purpose, even when they include foes in their area. An invisible creature gains a +40 bonus on Hide checks if immobile, or a +20 bonus on Hide checks if moving. Pinpointing the location of an invisible character who isn't attempting to hide requires a Spot check against DC 40 if immobile or DC 20 if moving. |PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 73,
+    "record_key": "Invisibility Sphere"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

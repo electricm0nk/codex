@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Acrobatics",
+    "name": "Acrobatics",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity.Class.Default.Base"
+      },
+      {
+        "key": "DESC",
+        "value": "Balance ,Escape Artist, Juggle, Tumble"
+      }
+    ],
+    "description": "Balance ,Escape Artist, Juggle, Tumble"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_skills.lst",
+    "sha256": "d4fd1f39ef266bff3ed72f0a21d4a15b25d921de1733f721967b3481136be709",
+    "line": 4,
+    "record_key": "Acrobatics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:23Z",
+  "data": {
+    "key": "PSIBANE_R",
+    "name": "Psibane",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "PSIBANE_R"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicItems"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,Enhancement,Weapon,Ranged"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Thrown"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NEGLEVELS|1|PRETEMPLATE:1,PSIONIC"
+      },
+      {
+        "key": "SPROP",
+        "value": "+2 attack bonus and does +2d6 bonus damage vs. psionic creatures bestowed on ammunition"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Negative Levels"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_equipmods.lst",
+    "sha256": "d5e423b71b458b554bb4c49b06115323c62870b1a3916cf302122f92c359614b",
+    "line": 62,
+    "record_key": "PSIBANE_R"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

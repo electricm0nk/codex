@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Spellcasting Ability ~ Wis",
+    "name": "Spellcasting Ability ~ Wis",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spellcasting Ability"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPoolBonus|1+if(CasterLVL>=3,3,0)|PRESTAT:1,WIS=14|!PRESTAT:1,WIS=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPoolBonus|1+if(CasterLVL>=3,3,0)+if(CasterLVL>=5,5,0)|PRESTAT:1,WIS=16|!PRESTAT:1,WIS=18"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPoolBonus|1+if(CasterLVL>=3,3,0)+if(CasterLVL>=5,5,0)+if(CasterLVL>=7,7,0)|PRESTAT:1,WIS=18|!PRESTAT:1,WIS=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPoolBonus|2+if(CasterLVL>=3,3,0)+if(CasterLVL>=5,5,0)+if(CasterLVL>=7,7,0)|PRESTAT:1,WIS=20|!PRESTAT:1,WIS=22"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPoolBonus|1+if(CasterLVL>=3,6,0)+if(CasterLVL>=5,5,0)+if(CasterLVL>=7,7,0)|PRESTAT:1,WIS=22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 252,
+    "record_key": "Spellcasting Ability ~ Wis"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Item Familiar ~ Sapience",
+    "name": "Sapience",
+    "description": "If a character with an item familiar is at least 7th level, the item gains rudimentary sapience. It gains Intelligence, Wisdom, and Charisma scores. Two of these scores (player's or DM's choice) are 10 and one is 12. The item familiar also gains an Ego score (see Item Ego, page 270 of the Dungeon Master's Guide). This last score should not come into play very often-an item familiars is completely loyal to its master, unless its master radically changes alignment or one or the other is affected by some strange compulsion.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Item Familiar ~ Sapience"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "If a character with an item familiar is at least 7th level, the item gains rudimentary sapience. It gains Intelligence, Wisdom, and Charisma scores. Two of these scores (player's or DM's choice) are 10 and one is 12. The item familiar also gains an Ego score (see Item Ego, page 270 of the Dungeon Master's Guide). This last score should not come into play very often-an item familiars is completely loyal to its master, unless its master radically changes alignment or one or the other is affected by some strange compulsion."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.171"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 320,
+    "record_key": "Item Familiar ~ Sapience"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

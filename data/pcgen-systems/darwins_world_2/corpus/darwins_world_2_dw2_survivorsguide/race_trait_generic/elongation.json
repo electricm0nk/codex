@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Elongation",
+    "name": "Elongation",
+    "description": "You are able to stretch your arms, legs, neck and torso for either +%1' reach or base speed for %2 rounds",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Mutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "elongRch|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "elongDur|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to stretch your arms, legs, neck and torso for either +%1' reach or base speed for %2 rounds|elongRch|elongDur"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Escape Artist|4|TYPE=mutation"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|elongRch|(5*count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Elongation\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|elongDur|(max(CON,1)*5)*count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Elongation\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 392,
+    "record_key": "Elongation"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

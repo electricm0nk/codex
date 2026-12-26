@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:31Z",
+  "data": {
+    "key": "Shadow Familiar",
+    "name": "Shadow Familiar",
+    "description": "Your familiar has been infused with energy from the Plane of Shadow.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Summon Familiar"
+      },
+      {
+        "key": "PRESPELLSCHOOLSUB",
+        "value": "3,Shadow=1"
+      },
+      {
+        "key": "DESC",
+        "value": "Your familiar has been infused with energy from the Plane of Shadow."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/school_of_illusion/schoolillusion_feats.lst",
+    "sha256": "792bdd57efadf37eab69bf1a83278b52c65ad494f1079e38a8e957e8f4992073",
+    "line": 24,
+    "record_key": "Shadow Familiar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

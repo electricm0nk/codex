@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "FORT_MODERATE",
+    "name": "Fortification (Moderate)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "FORT_MODERATE"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Shield"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "FORT_LT,FORT_HVY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Armor,Shield"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "Produces a magic force field that protects vital areas. You get a 75% chance that a critical hit or sneak attack is negated"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equipmods_fx.lst",
+    "sha256": "beccd59c12a7213e4e07593df90d0177bdfaeea43e72ab287826c4e3d173c635",
+    "line": 19,
+    "record_key": "FORT_MODERATE"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

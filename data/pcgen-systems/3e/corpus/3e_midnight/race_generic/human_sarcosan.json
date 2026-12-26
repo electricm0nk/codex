@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Human (Sarcosan)",
+    "name": "Human (Sarcosan)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "HIGHESTLEVELCLASS"
+      },
+      {
+        "key": "XTRASKILLPTSPERLVL",
+        "value": "1"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "2"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Courtier,Halfling,Norther,Orcish,Orcish Pidgin,Trader's Tongue"
+      },
+      {
+        "key": "CHANGEPROF",
+        "value": "Cedeku=Martial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Diplomacy,Sense Motive|2|TYPE=Racial"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Southern Erenland)"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Colonial|Erenlander"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 racial bonus on Wilderness Lore checks when on the southern plains"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 racial bonus on Gather Information and Knowledge checks when in large cities"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 bonus on Handle Animal and Ride checks when working with horses"
+      },
+      {
+        "key": "SAB",
+        "value": "+1 racial bonus on weapon damage rolls when attacking from horseback"
+      },
+      {
+        "key": "SAB",
+        "value": "Natural horsemen"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_races.lst",
+    "sha256": "f5ecb654442dbcdc91267cb20275e3fae23a3bb2df2d9360b65c10b361f535ed",
+    "line": 15,
+    "record_key": "Human (Sarcosan)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Rogue ~ Sneak Attack",
+    "name": "Sneak Attack",
+    "description": "A rogue can use a sneak attack on an enemy who is distracted, flanked, or flat-footed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rogue ~ Sneak Attack"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Rogue Class Feature"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SneakAttackDice|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A rogue can use a sneak attack on an enemy who is distracted, flanked, or flat-footed."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SneakAttackDice|(RogueLVL+1)/2"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Sneak Attack (%1d6)|SneakAttackDice"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 239,
+    "record_key": "Rogue ~ Sneak Attack"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

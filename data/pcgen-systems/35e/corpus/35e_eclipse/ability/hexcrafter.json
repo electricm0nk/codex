@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Hexcrafter Base",
+    "name": "Hexcrafter",
+    "description": "Hexcrafter Caster level is %2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hexcrafter Base"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpellCasterOutput"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HexcrafterMagicLvls|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PointBuyHexcrafterLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PointBuyHexcrafterCasterLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Hexcrafter Caster level is %2|HexcrafterMagicLvls|PointBuyHexcrafterCasterLvl+CasterLevelAll"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|ALLSPELLS|INT"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PointBuyHexcrafterCasterLvl|count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"NAME=Base Caster Level ~ Specialized ~ Hexcrafter\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_misc.lst",
+    "sha256": "150c30fea0b5abc3eb8e5d9d6e0fb71f4ebe4c7019691b81b8e265d015b554d8",
+    "line": 11,
+    "record_key": "Hexcrafter Base"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

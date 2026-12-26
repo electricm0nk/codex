@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Martial Arts Skill ~ Expertise",
+    "name": "Martial Arts Master / Expertise",
+    "description": "As Combet Expertise feat - When you use the attack action or the full attack action in melee, you can take a penalty of as much as %1 on your attack roll and add the same number as a dodge bonus to your Armor Class.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martial Arts Skill ~ Expertise"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial Arts_3e"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MartialArtsSkill.MasterMartialTech.AdvAndMastMartialTech"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "4,CATEGORY=Special Ability,TYPE.AdvAndMastMartialTech"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MartialArtsSkillTotal,7"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MartialArtsBasicTaken,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CombatExpertiseMax|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As Combet Expertise feat - When you use the attack action or the full attack action in melee, you can take a penalty of as much as %1 on your attack roll and add the same number as a dodge bonus to your Armor Class.|CombatExpertiseMax"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CombatExpertiseMax|min(BAB,5)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 301,
+    "record_key": "Martial Arts Skill ~ Expertise"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:23:01Z",
+  "data": {
+    "key": "Radical",
+    "name": "Radical",
+    "description": "Radical background characters, much like the Resentful background blame the Ancients for blowing up the planet and creating mutation. They bitterly resent the destruction of civilization and actively seek to destroy all remnants of their forefathers. Unlike the Resentfuls, however, they may use the technology of the Ancients to further their own ends.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Background"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "Radical background characters, much like the Resentful background blame the Ancients for blowing up the planet and creating mutation. They bitterly resent the destruction of civilization and actively seek to destroy all remnants of their forefathers. Unlike the Resentfuls, however, they may use the technology of the Ancients to further their own ends."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Background (Radical)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 10,
+    "record_key": "Radical"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

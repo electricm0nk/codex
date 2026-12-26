@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Mastery of Touch ~ High Psionia",
+    "name": "Mastery of Touch",
+    "description": "The mastermind can make attacks of opportunity using any power he knows with a range of touch, if he has at least one hand free. This does not preclude the normal manifestation of a psionic power during the same round. Touch attacks of opportunity cost their normal manifestation cost. This ability costs you a permanent 15 power points. Note: This ability does not combine with Psionic Reach to give the mastermind a huge threat area (no 30 foot or 60 foot reach).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mastery of Touch ~ High Psionia"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.HighPsionia.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The mastermind can make attacks of opportunity using any power he knows with a range of touch, if he has at least one hand free. This does not preclude the normal manifestation of a psionic power during the same round. Touch attacks of opportunity cost their normal manifestation cost. This ability costs you a permanent 15 power points. Note: This ability does not combine with Psionic Reach to give the mastermind a huge threat area (no 30 foot or 60 foot reach)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 236,
+    "record_key": "Mastery of Touch ~ High Psionia"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

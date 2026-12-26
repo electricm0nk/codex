@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Myrantian",
+    "name": "Myrantian",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Spoken.Written"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_language.lst",
+    "sha256": "db1f50e7e0967363ea3647bba22d8786f0dd1bbec6a6f0d02f565e5a3432c40f",
+    "line": 22,
+    "record_key": "Myrantian"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

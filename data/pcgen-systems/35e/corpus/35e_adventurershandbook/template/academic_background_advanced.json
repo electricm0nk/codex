@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Academic Background Advanced",
+    "name": "Academic Background Advanced",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.91"
+      },
+      {
+        "key": "PRELANG",
+        "value": "5,Elven,Draconic,Dwarven,Gnome,Halfling"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Giant,Gnoll,Goblin,Orc,Sylvan,Undercommon"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_templates.lst",
+    "sha256": "ad76fd2aa88f4d68784e30b89f4b003c82a6dd0920e9db1f65b96acf5c57a8d7",
+    "line": 13,
+    "record_key": "Academic Background Advanced"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Sling",
+    "name": "Sling",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Sling"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Archaic.Standard.Ballistic"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "RANGE",
+        "value": "50"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaEquipment"
+      },
+      {
+        "key": "SPROP",
+        "value": "Lead bullets. Stones deal 1d3 damage and suffer -1 to attack"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_weap_ranged.lst",
+    "sha256": "c0a348f088e7edc2ff7e0aa5322a9957768f65d77299ef7adeed2d0a6cdb80b5",
+    "line": 17,
+    "record_key": "Sling"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

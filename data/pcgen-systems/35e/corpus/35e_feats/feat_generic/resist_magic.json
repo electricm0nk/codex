@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Resist Magic",
+    "name": "Resist Magic",
+    "description": "Your study of magic has allowed you to unlock a path to magic few know of",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Arcane=9"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Arcana)=8,Spellcraft=12"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "3,INT=15,WIS=13,CHA=13"
+      },
+      {
+        "key": "DESC",
+        "value": "Your study of magic has allowed you to unlock a path to magic few know of"
+      },
+      {
+        "key": "SR",
+        "value": "TL+5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.124"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_magic.lst",
+    "sha256": "11193149dcd201d574a1813b3dd5b4f38df2c6bcf86296554e5bedaac49c74f3",
+    "line": 231,
+    "record_key": "Resist Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

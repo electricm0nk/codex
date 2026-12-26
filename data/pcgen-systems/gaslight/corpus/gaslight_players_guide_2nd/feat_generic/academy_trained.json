@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Academy Trained",
+    "name": "Academy Trained",
+    "description": "You studied magic at one of the primary schools of magic worldwide (Harvard, Royal Academy of Magic, etc.)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "The ability to cast and prepare arcane spells."
+      },
+      {
+        "key": "DESC",
+        "value": "You studied magic at one of the primary schools of magic worldwide (Harvard, Royal Academy of Magic, etc.)"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You gain four new spells of your choice to add to your spellbook every time you gain a spellcasting level. These spells are representative of research you have done to learn new spells. If you are a specialist wizard then you are required to have half your new spells be from the school of magic you have specialized."
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 15,
+        "raw_tokens": [
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.163"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "The ability to cast and prepare arcane spells."
+      },
+      {
+        "key": "DESC",
+        "value": "You studied magic at one of the primary schools of magic worldwide (Harvard, Royal Academy of Magic, etc.)"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You gain four new spells of your choice to add to your spellbook every time you gain a spellcasting level. These spells are representative of research you have done to learn new spells. If you are a specialist wizard then you are required to have half your new spells be from the school of magic you have specialized."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.163"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats.lst",
+    "sha256": "9345f80152d109e6bd503baabf732ade0601fc26d53d52cb90e5ed6771a9d375",
+    "line": 18,
+    "record_key": "Academy Trained"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

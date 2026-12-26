@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Percussion Cap Pistol (Revolver)",
+    "name": "Percussion Cap Pistol (Revolver)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Percussion Cap Pistol"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Ranged.Piercing.Standard.Container.Projectile.Firearms.Pistol"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Bullet=1|Shot=1"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "RANGE",
+        "value": "50"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.150"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_equip_weap_ranged.lst",
+    "sha256": "317139d4df5687c93d763a991b0a3922ac7017b26281cd490435736f77b2cf7e",
+    "line": 21,
+    "record_key": "Percussion Cap Pistol (Revolver)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

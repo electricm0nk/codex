@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Wayfarer",
+    "name": "Wayfarer",
+    "description": "(6 CP). This allows the user to be a priestof an entire pantheon, force, or philosophy, rather than a given deity. In practical terms, it means that in games where the GM restricts spells from the normal lists based on the deity's personality (i.e., the Ocean god doesn't give out Flamestrike), the priest may still use them. Similarly, you're much less likely to be assigned a quest, can use spells with any alignment descriptor regardless of your alignment, and generally don't have anyone keeping an judgmental eye on you. On the downside, there isn't anyone keeping an eye on you, so don't count on divine intervention.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). This allows the user to be a priestof an entire pantheon, force, or philosophy, rather than a given deity. In practical terms, it means that in games where the GM restricts spells from the normal lists based on the deity's personality (i.e., the Ocean god doesn't give out Flamestrike), the priest may still use them. Similarly, you're much less likely to be assigned a quest, can use spells with any alignment descriptor regardless of your alignment, and generally don't have anyone keeping an judgmental eye on you. On the downside, there isn't anyone keeping an eye on you, so don't count on divine intervention."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 849,
+    "record_key": "Wayfarer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

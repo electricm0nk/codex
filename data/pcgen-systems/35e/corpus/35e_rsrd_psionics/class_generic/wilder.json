@@ -1,0 +1,534 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Wilder",
+    "name": "Wilder",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.Psionic.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicClasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PsiCrystalLVL|CL|PREABILITY:1,CATEGORY=FEAT,Psicrystal Affinity"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Psionic"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 139,
+        "head": "CLASS:Wilder",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Autohypnosis|Balance|Bluff|Climb|Concentration|TYPE=Craft|Escape Artist|Intimidate|Jump|Knowledge (Psionics)|Listen|TYPE=Profession|Psicraft|Sense Motive|Spot|Swim|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 141,
+        "head": "CLASS:Wilder",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Wilder|CL"
+          }
+        ]
+      },
+      {
+        "line": 143,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=ArmorProfLight|TYPE=ShieldProf|TYPE=WeaponProfSimple"
+          }
+        ]
+      },
+      {
+        "line": 145,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WilderML|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WilderML|var(\"BL=Wilder\")"
+          },
+          {
+            "key": "DEFINE",
+            "value": "WilderML|0"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Psionic"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|4|PREVARGTEQ:WilderML,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:WilderML,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|6|PREVARGTEQ:WilderML,4"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|8|PREVARGTEQ:WilderML,5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|10|PREVARGTEQ:WilderML,6"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|11|PREVARGTEQ:WilderML,7"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|12|PREVARGTEQ:WilderML,8"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|14|PREVARGTEQ:WilderML,9"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|16|PREVARGTEQ:WilderML,10"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|18|PREVARGTEQ:WilderML,11"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|20|PREVARGTEQ:WilderML,12"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|21|PREVARGTEQ:WilderML,13"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|23|PREVARGTEQ:WilderML,14"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|25|PREVARGTEQ:WilderML,15"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|26|PREVARGTEQ:WilderML,16"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|29|PREVARGTEQ:WilderML,17"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|30|PREVARGTEQ:WilderML,18"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|31|PREVARGTEQ:WilderML,19"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|32|PREVARGTEQ:WilderML,20"
+          }
+        ]
+      },
+      {
+        "line": 151,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(CHA*WilderML)/2|TYPE=WilderBonusPP"
+          }
+        ]
+      },
+      {
+        "line": 154,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PsychicEnervation|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildSurge|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Psychic Enervation|Wild Surge"
+          }
+        ]
+      },
+      {
+        "line": 155,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EludeTouch|CHA"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Elude Touch"
+          }
+        ]
+      },
+      {
+        "line": 156,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildSurge|1"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SurgingEuphoria|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Surging Euphoria"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|VolatileMind|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Volatile Mind"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildSurge|1"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|VolatileMind|1"
+          }
+        ]
+      },
+      {
+        "line": 163,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildSurge|1"
+          }
+        ]
+      },
+      {
+        "line": 165,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1,1,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SurgingEuphoria|1"
+          }
+        ]
+      },
+      {
+        "line": 166,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1,1,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|VolatileMind|1"
+          }
+        ]
+      },
+      {
+        "line": 167,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1,1,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 168,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1,1,1,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildSurge|1"
+          }
+        ]
+      },
+      {
+        "line": 169,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1,1,1,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 170,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1,1,1,1,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|VolatileMind|1"
+          }
+        ]
+      },
+      {
+        "line": 171,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1,1,1,1,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 172,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1,1,1,1,1,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildSurge|1"
+          }
+        ]
+      },
+      {
+        "line": 173,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,1,1,1,1,1,1,1,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SurgingEuphoria|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_classes.lst",
+    "sha256": "7da6d09a20227d1d2e340e81b60351f41346d2b10a43e3ae03fccd2f8f1dd083",
+    "line": 137,
+    "record_key": "Wilder"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

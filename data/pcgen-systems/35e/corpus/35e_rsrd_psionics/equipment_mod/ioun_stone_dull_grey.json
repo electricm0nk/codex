@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Ioun Stone (Dull Grey)",
+    "name": "Ioun Stone (Dull Grey)",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Ioun Stone (Dull Grey)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicItems"
+      },
+      {
+        "key": "SPROP",
+        "value": "Provides 1 psionic power point then disintegrates."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_equip.lst",
+    "sha256": "ee850ecc645aa11c2141e634000009f03791ca2fddac722ceaf34c432e75b01f",
+    "line": 16,
+    "record_key": "Ioun Stone (Dull Grey).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

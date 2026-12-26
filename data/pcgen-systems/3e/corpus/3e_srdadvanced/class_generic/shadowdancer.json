@@ -1,0 +1,241 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Shadowdancer",
+    "name": "Shadowdancer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdbasiccharacterclassesii"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Shd"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 111,
+        "head": "CLASS:Shadowdancer",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Dodge,Mobility,Combat Reflexes"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Hide=10,Move Silently=8,Perform=5"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "CLASS:Shadowdancer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Decipher Script|Diplomacy|Disguise|Escape Artist|Hide|Jump|Listen|Move Silently|Perform|Pick Pocket|TYPE=Profession|Search|Spot|Tumble|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shadowdancer Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Hide in Plain Sight"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "VISION",
+            "value": "Darkvision (60')"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodge|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Evasion|Uncanny Dodge"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShadowCompanionLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shadow Illusion|Summon Shadow"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=1|CASTERLEVEL=CL+var(\"BL=Shadowdancer\")|Silent Image,11+CHA"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShadowJump|20"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shadow Jump"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodge|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Defensive Roll"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShadowJump|20"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Slippery Mind"
+          }
+        ]
+      },
+      {
+        "line": 124,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShadowJump|40"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "9",
+        "raw_tokens": []
+      },
+      {
+        "line": 126,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShadowJump|80"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodge|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improved Evasion"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_classes_prestige.lst",
+    "sha256": "28f64418c836f2a352de1b44f2091e50933af252da32e242184556acd6be8127",
+    "line": 109,
+    "record_key": "Shadowdancer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Air ~ Weathermonger",
+    "name": "Path of Air / Weathermonger",
+    "description": "The Witch may foresee and manipulate the weather in small ways. If relevant to the task at hand - such as in piloting a ship through a hurricane - this provides a +5 bonus for 1 Power. On an active level, the user can attempt to raise winds. Unfortunately, while a gust of wind will work almost anywhere, there has to be an ongoing electrical storm before one can channel lightning effects. Raising a gust of wind costs 1-3 Power depending on the strength of the gust desired ~ 1 will blow out torches or supply a cooling breeze for a while, 2 can provide wind for a ship for a few minutes or sweep someone off their feet - while 3 can produce a hurricane strength gust equal to a Wind Wall spell. Users may channel existing storms into creating snow, rain, sleet, or lightning. This costs 2 Power. Lightning effects deal damage as per Infliction, but with a maximum range of the entire storm region. If there are any Witches powerful enough to do it, creating a storm would cost at least 20 Power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Air ~ Weathermonger"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_6k"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "The Witch may foresee and manipulate the weather in small ways. If relevant to the task at hand - such as in piloting a ship through a hurricane - this provides a +5 bonus for 1 Power. On an active level, the user can attempt to raise winds. Unfortunately, while a gust of wind will work almost anywhere, there has to be an ongoing electrical storm before one can channel lightning effects. Raising a gust of wind costs 1-3 Power depending on the strength of the gust desired ~ 1 will blow out torches or supply a cooling breeze for a while, 2 can provide wind for a ship for a few minutes or sweep someone off their feet - while 3 can produce a hurricane strength gust equal to a Wind Wall spell. Users may channel existing storms into creating snow, rain, sleet, or lightning. This costs 2 Power. Lightning effects deal damage as per Infliction, but with a maximum range of the entire storm region. If there are any Witches powerful enough to do it, creating a storm would cost at least 20 Power."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.121"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 717,
+    "record_key": "The Path of Air ~ Weathermonger"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

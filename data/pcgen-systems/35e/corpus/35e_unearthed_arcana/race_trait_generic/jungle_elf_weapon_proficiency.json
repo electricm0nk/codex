@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Jungle Elf ~ Weapon Proficiency",
+    "name": "Weapon Proficiency",
+    "description": "Weapon Proficiency: Jungle elves receive the Martial Weapon Proficiency feats for the handaxe, rapier, shortsword, and shortbow (including composite shortbow) as bonus feats. Proficiency with a rapier is a vestige of past glories and an honored tradition among jungle elves. The other weapons are useful tools for survival in their environment.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Jungle Elf ~ Weapon Proficiency"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ElfRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Weapon Proficiency: Jungle elves receive the Martial Weapon Proficiency feats for the handaxe, rapier, shortsword, and shortbow (including composite shortbow) as bonus feats. Proficiency with a rapier is a vestige of past glories and an honored tradition among jungle elves. The other weapons are useful tools for survival in their environment."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Martial Weapon Proficiency (handaxe)|Martial Weapon Proficiency (Rapier)|Martial Weapon Proficiency (Shortbow)|Martial Weapon Proficiency (Sword (Short))"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 109,
+    "record_key": "Jungle Elf ~ Weapon Proficiency"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

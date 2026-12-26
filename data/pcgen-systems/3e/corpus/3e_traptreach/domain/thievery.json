@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:02Z",
+  "data": {
+    "key": "Thievery",
+    "name": "Thievery",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Pick Pocket|Open Lock|Move Silently"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.52-53"
+      },
+      {
+        "key": "DESC",
+        "value": "Pick Pocket, Open Locks, and Move Silently are class skills."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Thievery=1|Knock|Thievery=2|True Filch|Thievery=3|Perfect Crime|Thievery=4|Detect Traps|Thievery=5|Dimension Door|Thievery=6|Greater Knock|Thievery=7|Discern Location|Thievery=8|Lair|Thievery=9|Steal Body"
+      }
+    ],
+    "description": "Pick Pocket, Open Locks, and Move Silently are class skills."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_domains.lst",
+    "sha256": "426d2cc045189d86090e8c4661a98603486eb0f48bae230974538406a15e99c3",
+    "line": 4,
+    "record_key": "Thievery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

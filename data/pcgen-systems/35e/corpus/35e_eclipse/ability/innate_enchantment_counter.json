@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Innate Enchantment Counter",
+    "name": "Innate Enchantment Counter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InnateEnchantmentPoolCount|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Innate Enchantment Choice|InnateEnchantmentPoolCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InnateEnchantmentPoolCount|5000"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InnateEnchantmentPoolCount|1000*count(\"ABILITIES\",\"NAME=Innate Enchantment / Additional\",\"CATEGORY=Special Ability\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InnateEnchantmentAdditional|1000*count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"NAME=Innate Enchantment / Additional\")"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 336,
+    "record_key": "Innate Enchantment Counter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

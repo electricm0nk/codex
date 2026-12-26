@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Ray of Hope",
+    "name": "Ray of Hope",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Talisman.Unique"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "201"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Charms and Talismans"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalismanCount|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "A drop of celestial light caught in a vial, feather, or similar token, a Ray of Hope can be called on 2d4 times before it dissolves in a burst of light. When activated, it inspires those good beings within 30 Ft (+2 Morale Bonus to all Checks, Saves, Attacks, Damage, and AC) for ten minutes and may, at the game master's option, cause any one additional effect (usually chosen from among: Turn Undead/Evil Outsiders, Dispel Darkness, Cure Moderate Wounds or Dismissal) in a similar area at an effective level of 20. Rays of Hope can be \"created\", but it takes an extremely powerful and holy priest to do so."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_equipment.lst",
+    "sha256": "cf88eba5b88f2a5df8ce4450caea5c51e74d7c372606f614c6ff10d24fff35d9",
+    "line": 214,
+    "record_key": "Ray of Hope"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

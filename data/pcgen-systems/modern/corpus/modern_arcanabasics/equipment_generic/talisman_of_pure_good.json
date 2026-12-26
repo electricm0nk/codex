@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Talisman of Pure Good",
+    "name": "Talisman of Pure Good",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "FX.Magic.Artifact.Amulet"
+      },
+      {
+        "key": "COST",
+        "value": "35"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "CHARGED_ITEM_7|CHARGES[7]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "SPROP",
+        "value": "On touch deals 6d6 points of damage to divine spellcasters without an allegiance to good (8d6 with allegiance to evil)."
+      },
+      {
+        "key": "SPROP",
+        "value": "Divine Spellcaster with an allegiance to good can cause a fiery crack to open at the feet of a Divine Spellcaster with an allegiance to evil, sending the victim hurtling to the center of earth."
+      },
+      {
+        "key": "SPROP",
+        "value": "Works only on solid ground."
+      },
+      {
+        "key": "SPROP",
+        "value": "The victim may get a Reflex save (DC 19)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_fx.lst",
+    "sha256": "ee06518ae09f169cad042f602f835c791d24bb5a8df5f288b10d287bc9774797",
+    "line": 126,
+    "record_key": "Talisman of Pure Good"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

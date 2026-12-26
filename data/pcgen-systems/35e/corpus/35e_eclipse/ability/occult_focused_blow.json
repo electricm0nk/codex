@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "MA_OS ~ Focused Blow",
+    "name": "Occult / Focused Blow",
+    "description": "(-2 Con) You may combine all your attacks against a single target into a single mighty blow made with your highest attack bonus. For example, if you normally attacked at +12/+7/+2, a focused blow would cause triple damage at +12.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MA_OS ~ Focused Blow"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial_Arts_Display_D"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MASkillTrackerOccult"
+      },
+      {
+        "key": "DESC",
+        "value": "(-2 Con) You may combine all your attacks against a single target into a single mighty blow made with your highest attack bonus. For example, if you normally attacked at +12/+7/+2, a focused blow would cause triple damage at +12."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+    "sha256": "a6f32effca289e651eae3100b5b13ad08a37d8c340976772f5082eff6a7fae80",
+    "line": 230,
+    "record_key": "MA_OS ~ Focused Blow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

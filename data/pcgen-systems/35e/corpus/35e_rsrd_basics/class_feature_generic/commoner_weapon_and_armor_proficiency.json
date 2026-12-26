@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Commoner ~ Weapon and Armor Proficiency",
+    "name": "Weapon and Armor Proficiency",
+    "description": "The commoner is proficient with one simple weapon. He is not proficient with any other weapons, nor is he proficient with any type of armor or shields.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Commoner ~ Weapon and Armor Proficiency"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpecialQuality.CommonerClassFeatures"
+      },
+      {
+        "key": "DESC",
+        "value": "The commoner is proficient with one simple weapon. He is not proficient with any other weapons, nor is he proficient with any type of armor or shields."
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Auto"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Simple Weapon Proficiency Choice|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "NPCClasses"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 609,
+    "record_key": "Commoner ~ Weapon and Armor Proficiency"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

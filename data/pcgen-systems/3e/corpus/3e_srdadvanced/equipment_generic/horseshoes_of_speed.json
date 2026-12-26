@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Horseshoes of Speed",
+    "name": "Horseshoes of Speed",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Boot"
+      },
+      {
+        "key": "COST",
+        "value": "1900"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "SLOTS",
+        "value": "4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "IRON"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemswondrousitems"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEMULT|TYPE.Walk|2|TYPE=Enhancement|PRERACE:1,RACETYPE=Animal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_equip_wondrousitems.lst",
+    "sha256": "1ca7a084e8b15e1e18d8bfd9edbfde6553390e25597573952a920cef59589291",
+    "line": 155,
+    "record_key": "Horseshoes of Speed"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

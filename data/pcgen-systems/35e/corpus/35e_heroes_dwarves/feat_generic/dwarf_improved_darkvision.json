@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:18Z",
+  "data": {
+    "key": "Dwarf Improved Darkvision",
+    "name": "Improved Darkvision",
+    "description": "For whatever reason -- a purer bloodline, deep dwarf ancestry, or simply too many years underground-- you have better darkvision than most dwarves.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dwarf Improved Darkvision"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dwarf"
+      },
+      {
+        "key": "DESC",
+        "value": "For whatever reason -- a purer bloodline, deep dwarf ancestry, or simply too many years underground-- you have better darkvision than most dwarves."
+      },
+      {
+        "key": "BONUS",
+        "value": "VISION|DarkVision|30"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+    "sha256": "19b47ea401777e0e25d875bd9369aa063e37f0dbb7e7a2759eedfdbff4f6c94c",
+    "line": 15,
+    "record_key": "Dwarf Improved Darkvision"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

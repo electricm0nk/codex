@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Insane Driver",
+    "name": "Insane Driver",
+    "description": "The Slasher drives like everybody does in New York.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Stalker"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Drive=1"
+      },
+      {
+        "key": "PREVARLTEQ",
+        "value": "CurrentSanity,-10"
+      },
+      {
+        "key": "DESC",
+        "value": "The Slasher drives like everybody does in New York."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Drive|4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_feats.lst",
+    "sha256": "d41ae2a7a0b83a8a6bcf67f9de79c8f50bacb1f70212eabf4df081ac9547ceeb",
+    "line": 26,
+    "record_key": "Insane Driver"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

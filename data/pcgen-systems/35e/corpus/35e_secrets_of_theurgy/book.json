@@ -1,0 +1,166 @@
+{
+  "campaign": "EN Publishing - Secrets of Theurgy",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "sot_ability_categories.lst"
+    ],
+    "not_ingested": {
+      "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_ability_categories.lst": {
+        "rows": 3,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_abilities_class.lst",
+      "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_ability_categories.lst",
+      "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_class_mod.lst",
+      "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_class_prestige.lst",
+      "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_equipment_staves.lst",
+      "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_feats.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_secrets_of_theurgy",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 59,
+      "pcgen": 59
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    },
+    "feat": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    }
+  },
+  "license": {
+    "copyright_lines": 13,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 80,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2,
+      3,
+      6,
+      7,
+      8,
+      9,
+      10,
+      13
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/en_publishing/en_spellcraft/secrets_of_theurgy/secrets_of_theurgy.pcc",
+  "rows": {
+    "mod_rows_as_records": 2,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "sot_class_prestige.lst:10",
+        "sot_class_prestige.lst:11",
+        "sot_class_prestige.lst:12",
+        "sot_class_prestige.lst:13",
+        "sot_class_prestige.lst:14",
+        "sot_class_prestige.lst:15",
+        "sot_class_prestige.lst:16",
+        "sot_class_prestige.lst:17",
+        "sot_class_prestige.lst:18",
+        "sot_class_prestige.lst:19",
+        "sot_class_prestige.lst:23",
+        "sot_class_prestige.lst:24",
+        "sot_class_prestige.lst:33",
+        "sot_class_prestige.lst:34",
+        "sot_class_prestige.lst:35",
+        "sot_class_prestige.lst:36",
+        "sot_class_prestige.lst:37",
+        "sot_class_prestige.lst:38",
+        "sot_class_prestige.lst:39",
+        "sot_class_prestige.lst:40",
+        "sot_class_prestige.lst:41",
+        "sot_class_prestige.lst:42",
+        "sot_class_prestige.lst:46",
+        "sot_class_prestige.lst:47",
+        "sot_class_prestige.lst:56",
+        "sot_class_prestige.lst:57",
+        "sot_class_prestige.lst:58",
+        "sot_class_prestige.lst:59",
+        "sot_class_prestige.lst:60",
+        "sot_class_prestige.lst:61",
+        "sot_class_prestige.lst:62",
+        "sot_class_prestige.lst:63",
+        "sot_class_prestige.lst:64",
+        "sot_class_prestige.lst:65",
+        "sot_class_prestige.lst:69",
+        "sot_class_prestige.lst:70",
+        "sot_class_prestige.lst:79",
+        "sot_class_prestige.lst:80"
+      ],
+      "class level or SUBCLASS line under a class .MOD row (in data.mods[].class_lines of the class's record, or in data.class_lines of this book's class_mod record when the class is of another book)": [
+        "sot_class_mod.lst:10",
+        "sot_class_mod.lst:11",
+        "sot_class_mod.lst:12",
+        "sot_class_mod.lst:13",
+        "sot_class_mod.lst:14",
+        "sot_class_mod.lst:15",
+        "sot_class_mod.lst:20",
+        "sot_class_mod.lst:6"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "sot_class_prestige.lst:22",
+        "sot_class_prestige.lst:30",
+        "sot_class_prestige.lst:32",
+        "sot_class_prestige.lst:45",
+        "sot_class_prestige.lst:53",
+        "sot_class_prestige.lst:55",
+        "sot_class_prestige.lst:68",
+        "sot_class_prestige.lst:7",
+        "sot_class_prestige.lst:76",
+        "sot_class_prestige.lst:78",
+        "sot_class_prestige.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 124
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/en_publishing/en_spellcraft/secrets_of_theurgy/secrets_of_theurgy.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 3, 6, 7, 8, 9, 10, 13] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/en_publishing/en_spellcraft/secrets_of_theurgy/secrets_of_theurgy.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_ability_categories.lst\"",
+      "what": "3 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_ability_categories.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_secrets_of_theurgy -path '*_mod/*.json' | wc -l",
+      "what": "2 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "sot_class_mod.lst"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Half-Elf ~ Fire",
+    "name": "Fire",
+    "description": "+1 racial bonus on attack rolls against water creatures, including extraplanar creatures from the Elemental Plane of Water.  -1 penalty on all saving throws against spells, spell-like abilities, and supernatural abilities used by water creatures, including extraplanar creatures from the Elemental Plane of Water.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Elf ~ Fire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Half-ElfSubrace.AltSubraceChoice"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Internal,TYPE.AltSubraceChoice],[PREABILITY:1,CATEGORY=Internal,Half-Elf ~ Fire]"
+      },
+      {
+        "key": "DESC",
+        "value": " +1 racial bonus on attack rolls against water creatures, including extraplanar creatures from the Elemental Plane of Water.  -1 penalty on all saving throws against spells, spell-like abilities, and supernatural abilities used by water creatures, including extraplanar creatures from the Elemental Plane of Water."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Fire Half-Elf"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Racial Trait ~ Fire"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Half-Elf Race Trait|AUTOMATIC|Half-Elf ~ Elven Blood|!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalfElfBlood"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Half-Elf Race Trait|AUTOMATIC|Half-Elf ~ Low-Light Vision|PREVAREQ:DisableRacialTraits,0|!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalfElfRacialVision"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Half-Elf Race Trait|AUTOMATIC|Half-Elf ~ Racial +1 Skill Bonus|PREVAREQ:DisableRacialTraits,0|!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalfElfPerception"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Half-Elf Race Trait|AUTOMATIC|Half-Elf ~ Racial +2 Skill Bonus|PREVAREQ:DisableRacialTraits,0|!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalfElfPersuasion"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Half-Elf Race Trait|AUTOMATIC|Half-Elf ~ Racial Immunity|PREVAREQ:DisableRacialTraits,0|!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalfElfImunity"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 75,
+    "record_key": "Half-Elf ~ Fire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

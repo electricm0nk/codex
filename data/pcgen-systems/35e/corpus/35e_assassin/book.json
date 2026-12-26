@@ -1,0 +1,112 @@
+{
+  "campaign": "Mongoose - Power Classes Volume I - Assassin - 3.5 Conversion",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "assassinweapprofs.lst"
+    ],
+    "not_ingested": {
+      "35e/mongoose_publishing/power_classes/assassin/assassinweapprofs.lst": {
+        "rows": 7,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/mongoose_publishing/power_classes/assassin/assassinclasses.lst",
+      "35e/mongoose_publishing/power_classes/assassin/assassin_feats_hidden.lst",
+      "35e/mongoose_publishing/power_classes/assassin/assassinpotionspoisons.lst",
+      "35e/mongoose_publishing/power_classes/assassin/assassinequip.lst",
+      "35e/mongoose_publishing/power_classes/assassin/assassinequipweapammo.lst",
+      "35e/mongoose_publishing/power_classes/assassin/assassinequipweapmelee.lst",
+      "35e/mongoose_publishing/power_classes/assassin/assassinequipweapranged.lst",
+      "35e/mongoose_publishing/power_classes/assassin/assassinequipmods.lst",
+      "35e/mongoose_publishing/power_classes/assassin/assassinweapprofs.lst",
+      "35e/mongoose_publishing/power_classes/assassin/assassin_35e/assassinclasses_35e.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_assassin",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 20,
+      "pcgen": 20
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "feat": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 27,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2,
+      3,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/mongoose_publishing/power_classes/assassin/assassin_35e/assassin_35e.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 1,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "assassinclasses.lst:12",
+        "assassinclasses.lst:14",
+        "assassinclasses.lst:15",
+        "assassinclasses.lst:17",
+        "assassinclasses.lst:18",
+        "assassinclasses.lst:19",
+        "assassinclasses.lst:20",
+        "assassinclasses.lst:21",
+        "assassinclasses.lst:22"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "assassinclasses.lst:10",
+        "assassinclasses.lst:8"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 39
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/power_classes/assassin/assassin_35e/assassin_35e.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 3, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/mongoose_publishing/power_classes/assassin/assassin_35e/assassin_35e.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/power_classes/assassin/assassinweapprofs.lst\"",
+      "what": "7 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/mongoose_publishing/power_classes/assassin/assassinweapprofs.lst"
+    }
+  ]
+}

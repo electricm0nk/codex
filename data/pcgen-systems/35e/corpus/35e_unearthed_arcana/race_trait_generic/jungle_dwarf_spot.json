@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Jungle Dwarf ~ Spot",
+    "name": "+2 bonus on Spot checks",
+    "description": "+2 bonus on Spot checks: Jungle dwarves have keen eyesight.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Jungle Dwarf ~ Spot"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DwarfRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 bonus on Spot checks: Jungle dwarves have keen eyesight."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot|2|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 108,
+    "record_key": "Jungle Dwarf ~ Spot"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

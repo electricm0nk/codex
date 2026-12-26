@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of the Dragon's Speech ~ Glamour",
+    "name": "Way of the Dragon's Speech / Glamour",
+    "description": "(+6 CP, requires Mindspeech). Glamour is a sort of illusion magic. It alters how people interpret what they see, but not the physical nature of it. It can make a just plain ugly person look roughly distinguished or a poorly-dressed person seem fashionably apathetic about fashion (in the way only the super-rich might be able to get away with). There is no save; the user simply gets to describe him- or herself, and those in a 15-foot radius, in his or her own words.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of the Dragon's Speech ~ Glamour"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_2k"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayofDragonsSpeech"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of the Dragon's Speech ~ Ears of the Wind"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Mindspeech). Glamour is a sort of illusion magic. It alters how people interpret what they see, but not the physical nature of it. It can make a just plain ugly person look roughly distinguished or a poorly-dressed person seem fashionably apathetic about fashion (in the way only the super-rich might be able to get away with). There is no save; the user simply gets to describe him- or herself, and those in a 15-foot radius, in his or her own words."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.95"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 482,
+    "record_key": "Way of the Dragon's Speech ~ Glamour"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

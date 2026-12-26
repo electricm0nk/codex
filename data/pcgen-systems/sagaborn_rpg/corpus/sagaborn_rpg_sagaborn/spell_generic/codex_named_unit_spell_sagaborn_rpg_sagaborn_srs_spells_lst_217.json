@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:12:26Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_sagaborn_rpg_sagaborn_srs_spells_lst_217)",
+    "name": "Codex-Named Unit (spell_sagaborn_rpg_sagaborn_srs_spells_lst_217)",
+    "description": "An invisible but tangible field of force surrounds the subject of a [redacted PI] spell, providing a +4 armor bonus to AC. Unlike mundane armor, [redacted PI] entails no armor check penalty, arcane spell failure chance, or speed reduction. Since it is made of force, incorporeal creatures can't bypass it the way they do normal armor.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mana=1"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instant"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "DESC",
+        "value": "An invisible but tangible field of force surrounds the subject of a [redacted PI] spell, providing a +4 armor bonus to AC. Unlike mundane armor, [redacted PI] entails no armor check penalty, arcane spell failure chance, or speed reduction. Since it is made of force, incorporeal creatures can't bypass it the way they do normal armor."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 217,
+    "record_key": "Codex-Named Unit (spell_sagaborn_rpg_sagaborn_srs_spells_lst_217)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens,description",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "sagaborn_rpg_sagaborn:srs_spells.lst:217"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Duergar ~ Racial Listen Spot Bonus",
+    "name": "Listen Spot Bonus",
+    "description": "+1 racial bonus on Listen and Spot checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Duergar ~ Racial Listen Spot Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RaceTrait.DwarfRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DwarfListenSpotBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 racial bonus on Listen and Spot checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen,Spot|DwarfListenSpotBonus|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfListenSpotBonus|1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+%1 racial bonus on Listen and Spot checks.|DwarfListenSpotBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 484,
+    "record_key": "Duergar ~ Racial Listen Spot Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

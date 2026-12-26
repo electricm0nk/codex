@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "Racial Traits ~ Halfling",
+    "name": "Halfling Racial Traits",
+    "description": "+2 racial bonus on Climb, Jump, and Move Silently checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racial Traits ~ Halfling"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.HalflingRacialTrait"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 231,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+2 racial bonus on Climb, Jump, and Move Silently checks.|PREABILITY:1,CATEGORY=Special Ability,Halfling Skills"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 232,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; +1 racial bonus on all saving throws.|PREABILITY:1,CATEGORY=Special Ability,Halfling Saves"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 233,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; +2 morale bonus on saving throws against fear|PREABILITY:1,CATEGORY=Special Ability,Halfling Morale"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 234,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; +1 racial bonus on attack rolls with thrown weapons and slings.|PREABILITY:1,CATEGORY=Special Ability,Halfling Thrown Attacks"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 235,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; +2 racial bonus on Listen checks.|PREABILITY:1,CATEGORY=Special Ability,Halfling Listen"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racial Traits ~ Halfling"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.HalflingRacialTrait"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 racial bonus on Climb, Jump, and Move Silently checks.|PREABILITY:1,CATEGORY=Special Ability,Halfling Skills"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +1 racial bonus on all saving throws.|PREABILITY:1,CATEGORY=Special Ability,Halfling Saves"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +2 morale bonus on saving throws against fear|PREABILITY:1,CATEGORY=Special Ability,Halfling Morale"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +1 racial bonus on attack rolls with thrown weapons and slings.|PREABILITY:1,CATEGORY=Special Ability,Halfling Thrown Attacks"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +2 racial bonus on Listen checks.|PREABILITY:1,CATEGORY=Special Ability,Halfling Listen"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 230,
+    "record_key": "Racial Traits ~ Halfling"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

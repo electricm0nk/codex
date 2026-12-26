@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:33Z",
+  "data": {
+    "key": "Bullet (7.62mmR AP/20)",
+    "name": "Bullet (7.62mmR AP/20)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Standard.Metal.Bullet"
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      },
+      {
+        "key": "SPROP",
+        "value": "Damage -1"
+      },
+      {
+        "key": "SPROP",
+        "value": "If your target has armor or natural armor, you gain a +1 circumstance bonus on attack rolls"
+      },
+      {
+        "key": "SPROP",
+        "value": "Res(+2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_equip.lst",
+    "sha256": "86b13abfd0607ae788601cf184a9bc5cc7ccdb9abf37aa4ad2cbf7178500423a",
+    "line": 132,
+    "record_key": "Bullet (7.62mmR AP/20)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

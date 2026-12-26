@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Solid Fog",
+    "name": "Solid Fog",
+    "description": "This spell functions like Fog Cloud, but in addition to obscuring sight, the Solid Fog is so thick that any creature attempting to move through it progresses at a speed of 5', regardless of its normal speed, and it takes a -2 penalty to all melee attack and melee damage rolls. The vapors prevent effective ranged weapon attacks (except for magic rays and the like). A creature or object that falls into Solid Fog is slowed, so that each 10' of vapor that it passes through reduces falling damage by 1d6. A creature can't take a 5' step while in Solid Fog. However, unlike normal fog, only a severe wind (31+ mph) disperses these vapors, and it does so in 1 round.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=7"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium (100')"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 minute per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "No"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell functions like Fog Cloud, but in addition to obscuring sight, the Solid Fog is so thick that any creature attempting to move through it progresses at a speed of 5', regardless of its normal speed, and it takes a -2 penalty to all melee attack and melee damage rolls. The vapors prevent effective ranged weapon attacks (except for magic rays and the like). A creature or object that falls into Solid Fog is slowed, so that each 10' of vapor that it passes through reduces falling damage by 1d6. A creature can't take a 5' step while in Solid Fog. However, unlike normal fog, only a severe wind (31+ mph) disperses these vapors, and it does so in 1 round."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 188,
+    "record_key": "Solid Fog"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

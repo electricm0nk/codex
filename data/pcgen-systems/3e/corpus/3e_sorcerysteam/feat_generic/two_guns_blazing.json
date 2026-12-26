@@ -1,0 +1,89 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "member_types": [
+      "Musketeer"
+    ],
+    "key": "Two Guns Blazing",
+    "name": "Two Guns Blazing",
+    "description": "You can fire a gun in each hand with reduced penalties",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "You can fire a gun in each hand with reduced penalties"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT-PRIMARY,TOHIT-SECONDARY|2|TYPE=Ranged"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.106"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_feats_mods.lst",
+        "line": 53,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Musketeer"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "You can fire a gun in each hand with reduced penalties"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT-PRIMARY,TOHIT-SECONDARY|2|TYPE=Ranged"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.106"
+      },
+      {
+        "key": "TYPE",
+        "value": "Musketeer"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_feats.lst",
+    "sha256": "3443861c8806365883103062070aaf3eb921be4aaac19e16cdf1cd7c2f52dbf3",
+    "line": 35,
+    "record_key": "Two Guns Blazing"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

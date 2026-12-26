@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:44Z",
+  "data": {
+    "key": "Leap of The Monkey",
+    "name": "Leap of The Monkey",
+    "description": "Character does not loose DEX bonus to AC when climbing as long as climb last only a single round",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Jump=5,Climb=5"
+      },
+      {
+        "key": "DESC",
+        "value": "Character does not loose DEX bonus to AC when climbing as long as climb last only a single round"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/jade_and_steel/jadesteelfeats.lst",
+    "sha256": "59a40a26d6c75bd4d2148e54102b70c13a7804b241e40473b99b836769452463",
+    "line": 9,
+    "record_key": "Leap of The Monkey"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

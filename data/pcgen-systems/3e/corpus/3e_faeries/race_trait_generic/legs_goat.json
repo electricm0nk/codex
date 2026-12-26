@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Legs (Goat)",
+    "name": "Legs (Goat)",
+    "description": "Racial Trait (Goat Legs)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FaerieRacialTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Racial Trait (Goat Legs)"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Run"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Dodge|PRESIZEGTEQ:S"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RacialTraitsECL|0.75"
+      },
+      {
+        "key": "COST",
+        "value": "0.75"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_abilities_racial.lst",
+    "sha256": "2b6c0776bfc5f0a80e1998d649c6376d96085106e8e3d12b8a447abac034b876",
+    "line": 42,
+    "record_key": "Legs (Goat)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

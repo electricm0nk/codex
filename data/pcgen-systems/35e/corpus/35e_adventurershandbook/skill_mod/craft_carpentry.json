@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Craft (Carpentry)",
+    "name": "Craft (Carpentry)",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Craft (Carpentry)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Woodworking),Craft (Whittling),Profession (Cooper)|SynergyBonus|PRESKILL:1,Craft (Carpentry)=5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_skills.lst",
+    "sha256": "ccf019ea447f4d02f4f093c88b19e78b5d3d644abeaf4171469fe2071104877e",
+    "line": 72,
+    "record_key": "Craft (Carpentry).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

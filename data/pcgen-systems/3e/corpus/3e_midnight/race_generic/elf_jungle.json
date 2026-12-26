@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Elf (Jungle)",
+    "name": "Elf (Jungle)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Elf"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Wildlander"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Colonial,Erenlander,Halfling,High Elven,Trader's Tongue"
+      },
+      {
+        "key": "CHANGEPROF",
+        "value": "Fighting Knife,Sepi=Martial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Will|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen,Search,Spot|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|-2|TYPE=Racial"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Nature)|Knowledge (Aruun)"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|High Elven Pidgin|Jungle Mouth"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Sepi|Shortbow|Longbow|Longbow (Composite)|Shortbow (Composite)"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 bonus on Climb checks when climbing trees"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 racial bonus to Hide and Move Silently in forest, jungle, and woodlands"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 racial bonus on Knowledge (Nature) and Wilderness Lore checks in forests, jungle, and woodlands"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_races.lst",
+    "sha256": "f5ecb654442dbcdc91267cb20275e3fae23a3bb2df2d9360b65c10b361f535ed",
+    "line": 11,
+    "record_key": "Elf (Jungle)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

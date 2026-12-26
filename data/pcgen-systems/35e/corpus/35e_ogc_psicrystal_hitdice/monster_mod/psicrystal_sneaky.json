@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Psicrystal (Sneaky)",
+    "name": "Psicrystal (Sneaky)",
+    "description": null,
+    "mod_of": {
+      "kind": "monster",
+      "key": "Psicrystal (Sneaky)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "MONSTERCLASS",
+        "value": "Construct (Psicrystal):1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/pcgen/psicrystal_hitdice/pcgen_ogc_races_psicrystals.lst",
+    "sha256": "a6c5ef12b2072f91647768a4b193a02a174ffd5a6de4bf080ff4a41294e45b8c",
+    "line": 21,
+    "record_key": "Psicrystal (Sneaky).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

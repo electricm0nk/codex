@@ -1,0 +1,451 @@
+{
+  "campaign": "3.5 RSRD Epic",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "rsrd_ability_categories_epic.lst",
+      "rsrd_companionmod_epic.lst",
+      "rsrd_kits_epic_races.lst",
+      "rsrd_kits_epic_races_dragons.lst",
+      "rsrd_kits_treasure_epic_equip.lst",
+      "rsrd_weaponprofs_epic.lst"
+    ],
+    "not_ingested": {
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_ability_categories_epic.lst": {
+        "rows": 37,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_companionmod_epic.lst": {
+        "rows": 49,
+        "tag": "COMPANIONMOD"
+      },
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_kits_epic_races.lst": {
+        "rows": 1424,
+        "tag": "KIT"
+      },
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_kits_epic_races_dragons.lst": {
+        "rows": 1225,
+        "tag": "KIT"
+      },
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_kits_treasure_epic_equip.lst": {
+        "rows": 164,
+        "tag": "KIT"
+      },
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_weaponprofs_epic.lst": {
+        "rows": 2,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_abilities_class_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_abilities_epic_companions.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_ability_categories_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_base_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_monsters_dragons_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_prestige_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_companionmod_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_monster_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_dragons_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_templates_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_skills_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_equip_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_equipmods_epic_enhancing.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_spells_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_kits_epic_races.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_kits_epic_races_dragons.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_kits_treasure_epic_equip.lst",
+      "35e/wizards_of_the_coast/rsrd/epic/rsrd_weaponprofs_epic.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_rsrd_epic",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "class": {
+      "excluded": {},
+      "held": 17,
+      "pcgen": 17
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 62,
+      "pcgen": 62
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 173,
+      "pcgen": 173
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 89,
+      "pcgen": 89
+    },
+    "feat": {
+      "excluded": {},
+      "held": 166,
+      "pcgen": 166
+    },
+    "monster": {
+      "excluded": {},
+      "held": 100,
+      "pcgen": 100
+    },
+    "spell": {
+      "excluded": {},
+      "held": 47,
+      "pcgen": 47
+    },
+    "template": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 738,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "3.5 RSRD Monsters",
+      "path": "35e/wizards_of_the_coast/rsrd/monsters/_rsrd_monsters.pcc",
+      "status": "held:35e_rsrd_monsters"
+    },
+    {
+      "campaign": "3.5 RSRD",
+      "path": "35e/wizards_of_the_coast/rsrd/_revised_system_reference_document.pcc",
+      "status": "campaign:35e_revised_system_reference_document"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - Core Book I",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_corebook1.pcc",
+      "status": "campaign:35e_rsrd_campaign_corebook1"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - Core Books I and II",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_corebook2.pcc",
+      "status": "campaign:35e_rsrd_campaign_corebook2"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - Core Books I - III",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_corebook3.pcc",
+      "status": "campaign:35e_rsrd_campaign_corebook3"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - No Psionics",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_no_psionics.pcc",
+      "status": "campaign:35e_rsrd_campaign_no_psionics"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/wizards_of_the_coast/rsrd/epic/_rsrd_epic.pcc",
+  "rows": {
+    "mod_rows_as_records": 79,
+    "mod_rows_merged": 1396,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "rsrd_classes_epic.lst:100",
+        "rsrd_classes_epic.lst:109",
+        "rsrd_classes_epic.lst:110",
+        "rsrd_classes_epic.lst:111",
+        "rsrd_classes_epic.lst:112",
+        "rsrd_classes_epic.lst:113",
+        "rsrd_classes_epic.lst:12",
+        "rsrd_classes_epic.lst:122",
+        "rsrd_classes_epic.lst:123",
+        "rsrd_classes_epic.lst:124",
+        "rsrd_classes_epic.lst:125",
+        "rsrd_classes_epic.lst:126",
+        "rsrd_classes_epic.lst:127",
+        "rsrd_classes_epic.lst:136",
+        "rsrd_classes_epic.lst:14",
+        "rsrd_classes_epic.lst:142",
+        "rsrd_classes_epic.lst:148",
+        "rsrd_classes_epic.lst:154",
+        "rsrd_classes_epic.lst:16",
+        "rsrd_classes_epic.lst:160",
+        "rsrd_classes_epic.lst:166",
+        "rsrd_classes_epic.lst:17",
+        "rsrd_classes_epic.lst:18",
+        "rsrd_classes_epic.lst:19",
+        "rsrd_classes_epic.lst:27",
+        "rsrd_classes_epic.lst:28",
+        "rsrd_classes_epic.lst:29",
+        "rsrd_classes_epic.lst:30",
+        "rsrd_classes_epic.lst:31",
+        "rsrd_classes_epic.lst:32",
+        "rsrd_classes_epic.lst:40",
+        "rsrd_classes_epic.lst:41",
+        "rsrd_classes_epic.lst:42",
+        "rsrd_classes_epic.lst:43",
+        "rsrd_classes_epic.lst:44",
+        "rsrd_classes_epic.lst:45",
+        "rsrd_classes_epic.lst:53",
+        "rsrd_classes_epic.lst:54",
+        "rsrd_classes_epic.lst:55",
+        "rsrd_classes_epic.lst:56",
+        "rsrd_classes_epic.lst:66",
+        "rsrd_classes_epic.lst:67",
+        "rsrd_classes_epic.lst:68",
+        "rsrd_classes_epic.lst:69",
+        "rsrd_classes_epic.lst:70",
+        "rsrd_classes_epic.lst:71",
+        "rsrd_classes_epic.lst:80",
+        "rsrd_classes_epic.lst:81",
+        "rsrd_classes_epic.lst:82",
+        "rsrd_classes_epic.lst:83",
+        "rsrd_classes_epic.lst:84",
+        "rsrd_classes_epic.lst:85",
+        "rsrd_classes_epic.lst:86",
+        "rsrd_classes_epic.lst:87",
+        "rsrd_classes_epic.lst:96",
+        "rsrd_classes_epic.lst:97",
+        "rsrd_classes_epic.lst:98",
+        "rsrd_classes_epic.lst:99",
+        "rsrd_classes_monsters_dragons_epic.lst:18",
+        "rsrd_classes_monsters_dragons_epic.lst:19",
+        "rsrd_classes_monsters_dragons_epic.lst:21",
+        "rsrd_classes_monsters_dragons_epic.lst:30",
+        "rsrd_classes_monsters_dragons_epic.lst:31",
+        "rsrd_classes_monsters_dragons_epic.lst:32",
+        "rsrd_classes_monsters_dragons_epic.lst:33",
+        "rsrd_classes_monsters_dragons_epic.lst:34",
+        "rsrd_classes_monsters_dragons_epic.lst:35",
+        "rsrd_classes_monsters_dragons_epic.lst:36",
+        "rsrd_classes_monsters_dragons_epic.lst:37",
+        "rsrd_classes_monsters_dragons_epic.lst:38",
+        "rsrd_classes_monsters_dragons_epic.lst:39",
+        "rsrd_classes_monsters_dragons_epic.lst:40",
+        "rsrd_classes_monsters_dragons_epic.lst:41",
+        "rsrd_classes_monsters_dragons_epic.lst:42",
+        "rsrd_classes_monsters_dragons_epic.lst:44"
+      ],
+      "class level or SUBCLASS line under a class .MOD row (in data.mods[].class_lines of the class's record, or in data.class_lines of this book's class_mod record when the class is of another book)": [
+        "rsrd_classes_base_epic.lst:11",
+        "rsrd_classes_base_epic.lst:15",
+        "rsrd_classes_base_epic.lst:19",
+        "rsrd_classes_base_epic.lst:20",
+        "rsrd_classes_base_epic.lst:24",
+        "rsrd_classes_base_epic.lst:28",
+        "rsrd_classes_base_epic.lst:32",
+        "rsrd_classes_base_epic.lst:36",
+        "rsrd_classes_base_epic.lst:40",
+        "rsrd_classes_base_epic.lst:44",
+        "rsrd_classes_base_epic.lst:48",
+        "rsrd_classes_base_epic.lst:7",
+        "rsrd_classes_monsters_dragons_epic.lst:101",
+        "rsrd_classes_monsters_dragons_epic.lst:102",
+        "rsrd_classes_monsters_dragons_epic.lst:110",
+        "rsrd_classes_monsters_dragons_epic.lst:112",
+        "rsrd_classes_monsters_dragons_epic.lst:113",
+        "rsrd_classes_monsters_dragons_epic.lst:114",
+        "rsrd_classes_monsters_dragons_epic.lst:116",
+        "rsrd_classes_monsters_dragons_epic.lst:118",
+        "rsrd_classes_monsters_dragons_epic.lst:119",
+        "rsrd_classes_monsters_dragons_epic.lst:127",
+        "rsrd_classes_monsters_dragons_epic.lst:129",
+        "rsrd_classes_monsters_dragons_epic.lst:130",
+        "rsrd_classes_monsters_dragons_epic.lst:131",
+        "rsrd_classes_monsters_dragons_epic.lst:133",
+        "rsrd_classes_monsters_dragons_epic.lst:135",
+        "rsrd_classes_monsters_dragons_epic.lst:136",
+        "rsrd_classes_monsters_dragons_epic.lst:149",
+        "rsrd_classes_monsters_dragons_epic.lst:150",
+        "rsrd_classes_monsters_dragons_epic.lst:152",
+        "rsrd_classes_monsters_dragons_epic.lst:153",
+        "rsrd_classes_monsters_dragons_epic.lst:154",
+        "rsrd_classes_monsters_dragons_epic.lst:156",
+        "rsrd_classes_monsters_dragons_epic.lst:158",
+        "rsrd_classes_monsters_dragons_epic.lst:159",
+        "rsrd_classes_monsters_dragons_epic.lst:167",
+        "rsrd_classes_monsters_dragons_epic.lst:169",
+        "rsrd_classes_monsters_dragons_epic.lst:170",
+        "rsrd_classes_monsters_dragons_epic.lst:171",
+        "rsrd_classes_monsters_dragons_epic.lst:173",
+        "rsrd_classes_monsters_dragons_epic.lst:175",
+        "rsrd_classes_monsters_dragons_epic.lst:176",
+        "rsrd_classes_monsters_dragons_epic.lst:184",
+        "rsrd_classes_monsters_dragons_epic.lst:186",
+        "rsrd_classes_monsters_dragons_epic.lst:187",
+        "rsrd_classes_monsters_dragons_epic.lst:188",
+        "rsrd_classes_monsters_dragons_epic.lst:190",
+        "rsrd_classes_monsters_dragons_epic.lst:192",
+        "rsrd_classes_monsters_dragons_epic.lst:193",
+        "rsrd_classes_monsters_dragons_epic.lst:201",
+        "rsrd_classes_monsters_dragons_epic.lst:203",
+        "rsrd_classes_monsters_dragons_epic.lst:204",
+        "rsrd_classes_monsters_dragons_epic.lst:205",
+        "rsrd_classes_monsters_dragons_epic.lst:207",
+        "rsrd_classes_monsters_dragons_epic.lst:209",
+        "rsrd_classes_monsters_dragons_epic.lst:210",
+        "rsrd_classes_monsters_dragons_epic.lst:218",
+        "rsrd_classes_monsters_dragons_epic.lst:220",
+        "rsrd_classes_monsters_dragons_epic.lst:221",
+        "rsrd_classes_monsters_dragons_epic.lst:222",
+        "rsrd_classes_monsters_dragons_epic.lst:224",
+        "rsrd_classes_monsters_dragons_epic.lst:226",
+        "rsrd_classes_monsters_dragons_epic.lst:227",
+        "rsrd_classes_monsters_dragons_epic.lst:58",
+        "rsrd_classes_monsters_dragons_epic.lst:59",
+        "rsrd_classes_monsters_dragons_epic.lst:61",
+        "rsrd_classes_monsters_dragons_epic.lst:62",
+        "rsrd_classes_monsters_dragons_epic.lst:63",
+        "rsrd_classes_monsters_dragons_epic.lst:65",
+        "rsrd_classes_monsters_dragons_epic.lst:67",
+        "rsrd_classes_monsters_dragons_epic.lst:68",
+        "rsrd_classes_monsters_dragons_epic.lst:76",
+        "rsrd_classes_monsters_dragons_epic.lst:78",
+        "rsrd_classes_monsters_dragons_epic.lst:79",
+        "rsrd_classes_monsters_dragons_epic.lst:80",
+        "rsrd_classes_monsters_dragons_epic.lst:82",
+        "rsrd_classes_monsters_dragons_epic.lst:84",
+        "rsrd_classes_monsters_dragons_epic.lst:85",
+        "rsrd_classes_monsters_dragons_epic.lst:93",
+        "rsrd_classes_monsters_dragons_epic.lst:95",
+        "rsrd_classes_monsters_dragons_epic.lst:96",
+        "rsrd_classes_monsters_dragons_epic.lst:97",
+        "rsrd_classes_monsters_dragons_epic.lst:99",
+        "rsrd_classes_prestige_epic.lst:12",
+        "rsrd_classes_prestige_epic.lst:13",
+        "rsrd_classes_prestige_epic.lst:18",
+        "rsrd_classes_prestige_epic.lst:19",
+        "rsrd_classes_prestige_epic.lst:24",
+        "rsrd_classes_prestige_epic.lst:30",
+        "rsrd_classes_prestige_epic.lst:31",
+        "rsrd_classes_prestige_epic.lst:32",
+        "rsrd_classes_prestige_epic.lst:37",
+        "rsrd_classes_prestige_epic.lst:42",
+        "rsrd_classes_prestige_epic.lst:47",
+        "rsrd_classes_prestige_epic.lst:48",
+        "rsrd_classes_prestige_epic.lst:53",
+        "rsrd_classes_prestige_epic.lst:54",
+        "rsrd_classes_prestige_epic.lst:59",
+        "rsrd_classes_prestige_epic.lst:60",
+        "rsrd_classes_prestige_epic.lst:65",
+        "rsrd_classes_prestige_epic.lst:66",
+        "rsrd_classes_prestige_epic.lst:67",
+        "rsrd_classes_prestige_epic.lst:7",
+        "rsrd_classes_prestige_epic.lst:72",
+        "rsrd_classes_prestige_epic.lst:73"
+      ],
+      "exact twin of an earlier row": [
+        "rsrd_feats_epic_mods.lst:301",
+        "rsrd_feats_epic_mods.lst:322",
+        "rsrd_feats_epic_mods.lst:324",
+        "rsrd_feats_epic_mods.lst:326",
+        "rsrd_feats_epic_mods.lst:414",
+        "rsrd_feats_epic_mods.lst:418",
+        "rsrd_feats_epic_mods.lst:423",
+        "rsrd_feats_epic_mods.lst:425",
+        "rsrd_feats_epic_mods.lst:627",
+        "rsrd_feats_epic_mods.lst:648",
+        "rsrd_feats_epic_mods.lst:650",
+        "rsrd_feats_epic_mods.lst:652"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "rsrd_classes_epic.lst:10",
+        "rsrd_classes_epic.lst:106",
+        "rsrd_classes_epic.lst:108",
+        "rsrd_classes_epic.lst:119",
+        "rsrd_classes_epic.lst:121",
+        "rsrd_classes_epic.lst:135",
+        "rsrd_classes_epic.lst:141",
+        "rsrd_classes_epic.lst:147",
+        "rsrd_classes_epic.lst:153",
+        "rsrd_classes_epic.lst:159",
+        "rsrd_classes_epic.lst:165",
+        "rsrd_classes_epic.lst:24",
+        "rsrd_classes_epic.lst:26",
+        "rsrd_classes_epic.lst:37",
+        "rsrd_classes_epic.lst:39",
+        "rsrd_classes_epic.lst:50",
+        "rsrd_classes_epic.lst:52",
+        "rsrd_classes_epic.lst:63",
+        "rsrd_classes_epic.lst:65",
+        "rsrd_classes_epic.lst:77",
+        "rsrd_classes_epic.lst:79",
+        "rsrd_classes_epic.lst:8",
+        "rsrd_classes_epic.lst:93",
+        "rsrd_classes_epic.lst:95",
+        "rsrd_classes_monsters_dragons_epic.lst:15",
+        "rsrd_classes_monsters_dragons_epic.lst:17",
+        "rsrd_classes_monsters_dragons_epic.lst:27",
+        "rsrd_classes_monsters_dragons_epic.lst:29"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 60,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|EpicBarbarian|EpicBard|EpicCleric|EpicDruid|EpicFighter|EpicMonk|EpicPaladin|EpicRanger|EpicRogue|EpicSorcerer|EpicWizard"
+      },
+      {
+        "line": 61,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|EpicArcaneArcher|EpicArcaneTrickster|EpicAssassin|EpicBlackguard|EpicDragonDisciple|EpicDuelist|EpicDwarvenDefender|EpicEldritchKnight|EpicHorizonWalker|EpicLoremaster|EpicMysticTheurge|EpicShadowdancer"
+      },
+      {
+        "line": 62,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|AgentRetriever|CosmicDescryer|DivineEmissary|GuardianParamount|HighProselytizer|LegendaryDreadnought|PerfectWight"
+      }
+    ],
+    "source_rows": 2355
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/wizards_of_the_coast/rsrd/epic/rsrd_ability_categories_epic.lst\"",
+      "what": "37 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/wizards_of_the_coast/rsrd/epic/rsrd_ability_categories_epic.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/wizards_of_the_coast/rsrd/epic/rsrd_companionmod_epic.lst\"",
+      "what": "49 row(s) of 1 COMPANIONMOD file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/wizards_of_the_coast/rsrd/epic/rsrd_companionmod_epic.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/wizards_of_the_coast/rsrd/epic/rsrd_kits_epic_races.lst\"",
+      "what": "2813 row(s) of 3 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/wizards_of_the_coast/rsrd/epic/rsrd_kits_epic_races.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/wizards_of_the_coast/rsrd/epic/rsrd_weaponprofs_epic.lst\"",
+      "what": "2 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/wizards_of_the_coast/rsrd/epic/rsrd_weaponprofs_epic.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_rsrd_epic -path '*_mod/*.json' | wc -l",
+      "what": "79 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "rsrd_abilities_class_epic.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(HIDETYPE):' \"$PCGEN_CORPUS_ROOT/35e/wizards_of_the_coast/rsrd/epic/_rsrd_epic.pcc\"",
+      "what": "3 .pcc rule line(s) (HIDETYPE) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "35e/wizards_of_the_coast/rsrd/epic/_rsrd_epic.pcc"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:57Z",
+  "data": {
+    "key": "Arcane Prodigy",
+    "name": "Arcane Prodigy",
+    "description": "You learn a number of extra hexes equal to half your Intelligence bonus (rounded up) each level.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Arcane=0"
+      },
+      {
+        "key": "DESC",
+        "value": "You learn a number of extra hexes equal to half your Intelligence bonus (rounded up) each level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_huckster/wayhuckster_feats.lst",
+    "sha256": "4411595cf9fa3ae41ea649ba3fbf2a983dacdd597d5a43e32baad9614f6a2a8b",
+    "line": 6,
+    "record_key": "Arcane Prodigy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Pixie ~ Low-Light Vision",
+    "name": "Low-Light Vision",
+    "description": "A pixie can see twice as far as a human in starlight, moonlight, torchlight and similar conditions of poor illumination. He retains the ability to distinguish color and detail under these conditions.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pixie ~ Low-Light Vision"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pixie Race Trait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A pixie can see twice as far as a human in starlight, moonlight, torchlight and similar conditions of poor illumination. He retains the ability to distinguish color and detail under these conditions."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HasLowlightVision|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_racial.lst",
+    "sha256": "4a08a1fd13366100916bb6f89c43000f52ed2621bed79d3f41480048950da7b6",
+    "line": 47,
+    "record_key": "Pixie ~ Low-Light Vision"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

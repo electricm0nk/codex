@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Spirit Weapon ~ Switch",
+    "name": "Spirit Weapon / Switch",
+    "description": "(+3 CP) enables a character to do either stun or lethal damage at will. For each additional +3 CP the user may add an additional type of damage to his or her repertoire.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spirit Weapon ~ Switch"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Spirit Weapon_2b_Switch_a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.SpiritWeapon"
+      },
+      {
+        "key": "DESC",
+        "value": " (+3 CP) enables a character to do either stun or lethal damage at will. For each additional +3 CP the user may add an additional type of damage to his or her repertoire."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 250,
+    "record_key": "Spirit Weapon ~ Switch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

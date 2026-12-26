@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "T-95 Cavalcade Chain Gun",
+    "name": "T-95 Cavalcade Chain Gun",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|T 95 Calvalcade"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Exotic.Ballistic"
+      },
+      {
+        "key": "COST",
+        "value": "21"
+      },
+      {
+        "key": "WT",
+        "value": "185"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "7d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "60"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureVehicles"
+      },
+      {
+        "key": "SPROP",
+        "value": "Mil(+3), linked magazine"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S,A"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weapons_ranged_vehicles.lst",
+    "sha256": "7ea11510957590b172f9fcd3ebbaf82f6ba21132212d1ec697c785ed40de09e4",
+    "line": 5,
+    "record_key": "T-95 Cavalcade Chain Gun"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

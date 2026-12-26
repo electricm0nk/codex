@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Jump",
+    "name": "Jump",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Jump",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Maneuver (Attack From Above),Maneuver (High Dive),Maneuver (Leap to Different Elevation),Maneuver (Vaulting),Maneuver (Charged Jump),Maneuver (Leap onto a Horse),Maneuver (Rider's Leap),Maneuver (Tackle)|skillinfo(\"TOTALRANK\", \"Jump\")"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Maneuver (Attack From Above)|Maneuver (High Dive)|Maneuver (Leap to Different Elevation)|Maneuver (Vaulting)|Maneuver (Charged Jump)|Maneuver (Leap onto a Horse)|Maneuver (Rider's Leap)|Maneuver (Tackle)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_skills.lst",
+    "sha256": "efba0149e72ff0cb578230963bbcbc61effc1225052ccfa62872df625c0f35fd",
+    "line": 44,
+    "record_key": "Jump.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

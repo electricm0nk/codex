@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Desert Half-Elf ~ Racial +1 Skill Bonus",
+    "name": "+1 racial bonus on Search, and Spot checks.",
+    "description": "+1 racial bonus on Search, and Spot checks: A half-elf does not have the elf's ability to notice secret doors simply by passing near them. Half-elves have keen senses, but not as keen as those of an elf.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Desert Half-Elf ~ Racial +1 Skill Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HalfElfRaceTrait.RaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 racial bonus on Search, and Spot checks: A half-elf does not have the elf's ability to notice secret doors simply by passing near them. Half-elves have keen senses, but not as keen as those of an elf."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Search,Spot|1|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 100,
+    "record_key": "Desert Half-Elf ~ Racial +1 Skill Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

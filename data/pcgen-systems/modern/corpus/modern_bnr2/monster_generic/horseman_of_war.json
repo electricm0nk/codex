@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:37Z",
+  "data": {
+    "key": "Horseman of War",
+    "name": "Horseman of War",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|9|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,CON|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX,WIS,CHA|4"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Intimidate|Knowledge (Arcane Lore)|Listen|Ride|Search|Sense Motive|Spot|Survival"
+      },
+      {
+        "key": "SAB",
+        "value": "Telepathy (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Heat Immunity"
+      },
+      {
+        "key": "SAB",
+        "value": "Cold Immunity"
+      },
+      {
+        "key": "SAB",
+        "value": "Poison Immunity"
+      },
+      {
+        "key": "SAB",
+        "value": "Critical Hit Immunity"
+      },
+      {
+        "key": "SAB",
+        "value": "Summon Steed (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Instill Hate (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Blood Sword (Su)"
+      },
+      {
+        "key": "DR",
+        "value": "10/+2"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:20"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "CR",
+        "value": "16"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.78"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_relics/bnr2_race.lst",
+    "sha256": "f7dca7b89b863c373aed77747e1aafe8fbaf0cee8498956b1567ab997ad13d1e",
+    "line": 10,
+    "record_key": "Horseman of War"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

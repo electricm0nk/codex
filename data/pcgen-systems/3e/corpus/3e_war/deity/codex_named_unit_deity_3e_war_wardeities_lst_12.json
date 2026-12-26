@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:00Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_3e_war_wardeities_lst_12)",
+    "name": "Codex-Named Unit (deity_3e_war_wardeities_lst_12)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Evil,Trickery,War|PREALIGN:NE"
+      },
+      {
+        "key": "DESC",
+        "value": "Lord of Betrayal, patron of war profiteers"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|None"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|War"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Dagger"
+      },
+      {
+        "key": "ALIGN",
+        "value": "NE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.111"
+      }
+    ],
+    "description": "Lord of Betrayal, patron of war profiteers"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/war/wardeities.lst",
+    "sha256": "6156bee165b81311103622a1f30dd0342b48d3952b6fe75d4f7f2f26aa03c595",
+    "line": 12,
+    "record_key": "Codex-Named Unit (deity_3e_war_wardeities_lst_12)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_war:wardeities.lst:12"
+  }
+}

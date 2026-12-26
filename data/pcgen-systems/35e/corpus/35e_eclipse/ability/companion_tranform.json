@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Companion ~ Tranform",
+    "name": "Companion / Tranform",
+    "description": "(+6 CP) allows you to take a form similar to your Companion's, and the Companion to take a form of your species. You both need not use this ability at the same time, but may if you wish. &nl;(+6 CP) allows you assume a form similar to your Companion, and the Companion to take a form of your species.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Companion ~ Tranform"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Companion_1h"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Companion"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) allows you to take a form similar to your Companion's, and the Companion to take a form of your species. You both need not use this ability at the same time, but may if you wish."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;(+6 CP) allows you assume a form similar to your Companion, and the Companion to take a form of your species."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 171,
+    "record_key": "Companion ~ Tranform"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

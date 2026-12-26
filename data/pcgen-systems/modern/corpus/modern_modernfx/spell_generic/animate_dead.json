@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Animate Dead",
+    "name": "Animate Dead",
+    "description": "Creates undead skeletons and zombies.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=3|Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Evil"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One or more corpses touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Creates undead skeletons and zombies."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 148,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Creates undead skeletons and zombies.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 268,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell turns the bones or bodies of dead creatures into undead skeletons or zombies that follow the caster's spoken commands. The skeletons or zombies can follow the caster, or can remain in an area and attack any creature (or just a specific type of creature) entering the place. The undead remain animated until they are destroyed. (A destroyed skeleton or zombie can't be animated again.) Regardless of the type of undead, a caster can't create more HD of undead than twice his or her caster level with a single casting of animate dead. The undead created remain under caster's control indefinitely. No matter how many times the caster uses this spell, however, he or she can control only 4 HD worth of undead creatures per caster level. If the caster exceeds this number, all the newly created creatures fall under his or her control, and any excess undead from previous castings become uncontrolled (the caster chooses which creatures are released). Any undead the character commands (if the character has the ability to command or rebuke undead) do not count toward the limit. Skeletons: A skeleton can be created only from a mostly intact corpse or skeleton; the corpse must have bones. If a skeleton is made from a corpse, the flesh falls off the bones. The statistics for a skeleton depend on its size; they do not depend on what abilities the creature may have had while alive. Zombies: A zombie can be created only from a mostly intact corpse; the creature must have a true anatomy. The statistics for a zombie depend on its size, not on what abilities the creature may have had while alive. Material Component: Purchase DC 15 + 1 per 2 HD of the undead.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=3|Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Evil"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One or more corpses touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Creates undead skeletons and zombies."
+      },
+      {
+        "key": "DESC",
+        "value": "Creates undead skeletons and zombies.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell turns the bones or bodies of dead creatures into undead skeletons or zombies that follow the caster's spoken commands. The skeletons or zombies can follow the caster, or can remain in an area and attack any creature (or just a specific type of creature) entering the place. The undead remain animated until they are destroyed. (A destroyed skeleton or zombie can't be animated again.) Regardless of the type of undead, a caster can't create more HD of undead than twice his or her caster level with a single casting of animate dead. The undead created remain under caster's control indefinitely. No matter how many times the caster uses this spell, however, he or she can control only 4 HD worth of undead creatures per caster level. If the caster exceeds this number, all the newly created creatures fall under his or her control, and any excess undead from previous castings become uncontrolled (the caster chooses which creatures are released). Any undead the character commands (if the character has the ability to command or rebuke undead) do not count toward the limit. Skeletons: A skeleton can be created only from a mostly intact corpse or skeleton; the corpse must have bones. If a skeleton is made from a corpse, the flesh falls off the bones. The statistics for a skeleton depend on its size; they do not depend on what abilities the creature may have had while alive. Zombies: A zombie can be created only from a mostly intact corpse; the creature must have a true anatomy. The statistics for a zombie depend on its size, not on what abilities the creature may have had while alive. Material Component: Purchase DC 15 + 1 per 2 HD of the undead.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 16,
+    "record_key": "Animate Dead"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

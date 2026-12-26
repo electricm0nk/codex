@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:07:59Z",
+  "data": {
+    "key": "Ringing Spittoon",
+    "name": "Ringing Spittoon",
+    "description": "At the beginning of any Showdown, the character may spit at any nearby spittoon to make it ring, possibly causing Initiative penalty to nearby characters.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,TYPE.Perform=4"
+      },
+      {
+        "key": "DESC",
+        "value": "At the beginning of any Showdown, the character may spit at any nearby spittoon to make it ring, possibly causing Initiative penalty to nearby characters."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1_feats.lst",
+    "sha256": "2f7bf4691049276a4bc427e1bac2a4ca3a11fc0b5b444f26155e24d3884b4c30",
+    "line": 10,
+    "record_key": "Ringing Spittoon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

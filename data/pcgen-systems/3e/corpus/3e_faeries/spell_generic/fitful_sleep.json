@@ -1,0 +1,194 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Fitful Sleep",
+    "name": "Fitful Sleep",
+    "description": "Curse that denies restful sleep and spell preparation until removed",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=3|Bard,Sorcerer,Wizard=4"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Dream=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Phantasm"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.96"
+      },
+      {
+        "key": "DESC",
+        "value": "Curse that denies restful sleep and spell preparation until removed"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/dragonwing_games/bastion_press/faeries/faeries_spells.lst",
+        "line": 108,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Faerie Hunter=4"
+          }
+        ]
+      },
+      {
+        "path": "3e/dragonwing_games/bastion_press/faeries/faeries_spells.lst",
+        "line": 144,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Fey Prankster=4"
+          }
+        ]
+      },
+      {
+        "path": "3e/dragonwing_games/bastion_press/faeries/faeries_spells.lst",
+        "line": 188,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Mortal Slayer=4"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=3|Bard,Sorcerer,Wizard=4"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Dream=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Phantasm"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.96"
+      },
+      {
+        "key": "DESC",
+        "value": "Curse that denies restful sleep and spell preparation until removed"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Faerie Hunter=4"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Fey Prankster=4"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mortal Slayer=4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_spells.lst",
+    "sha256": "162ff63a2f1e0ae95a0c953b1ace7a466f75de78172997f5e5ef3730187981f9",
+    "line": 27,
+    "record_key": "Fitful Sleep"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

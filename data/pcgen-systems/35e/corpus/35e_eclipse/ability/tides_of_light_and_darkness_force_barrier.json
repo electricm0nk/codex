@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Tides of Light and Darkness ~ Force Barrier",
+    "name": "Tides of Light and Darkness / Force Barrier",
+    "description": "(6 CP). You may expend a Channeling attempt to create a wall, dome, sphere, or other simple form of pure force within your range. Such creations must fit within a cube %1 (Intensity) feet on a side and last for (Magnitude) rounds. In other ways they are similar to a Wall of Force.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tides of Light and Darkness ~ Force Barrier"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_9g_3"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.TidesOfLightAndDark"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Tides of Light and Darkness ~ Repulsion"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to create a wall, dome, sphere, or other simple form of pure force within your range. Such creations must fit within a cube %1 (Intensity) feet on a side and last for (Magnitude) rounds. In other ways they are similar to a Wall of Force."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 174,
+    "record_key": "Tides of Light and Darkness ~ Force Barrier"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of the Pharaoh ~ Soulshield",
+    "name": "Path of the Pharaoh / Soulshield",
+    "description": "(+6 CP, requires Godfire). Soulshield protects your followers after they die. In other words, when one of them dies, their soul is automatically drawn to your divine realm. It cannot be trapped or held on the material plane or by a spell of less than 9th level. Any creature, item, or spell that does so is immediately brought your attention, so that you may rip the offender into tiny pieces for having the effrontery to insult you so.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of the Pharaoh ~ Soulshield"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_4j"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.PathOfThePharaoh"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of the Pharaoh ~ Godfire"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Godfire). Soulshield protects your followers after they die. In other words, when one of them dies, their soul is automatically drawn to your divine realm. It cannot be trapped or held on the material plane or by a spell of less than 9th level. Any creature, item, or spell that does so is immediately brought your attention, so that you may rip the offender into tiny pieces for having the effrontery to insult you so."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 240,
+    "record_key": "Path of the Pharaoh ~ Soulshield"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

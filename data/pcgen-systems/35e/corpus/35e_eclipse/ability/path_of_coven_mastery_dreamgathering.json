@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Coven Mastery ~ Dreamgathering",
+    "name": "Path of Coven Mastery / Dreamgathering",
+    "description": "This technique summons the astral forms of all coven members ~ i.e., anyone who agrees to the use of this technique] to a specially prepared safe astral location for 3 Power. For an additional 2, this location has whatever furniture or scenery the user wishes, though it is all merely illusion except to astral forms. For an additional 4 Power, targets need not have the Dreamfaring ability to join in. Those attending must be asleep or entranced. Unwilling participants do receive saving throws as normal.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Coven Mastery ~ Dreamgathering"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "This technique summons the astral forms of all coven members ~ i.e., anyone who agrees to the use of this technique] to a specially prepared safe astral location for 3 Power. For an additional 2, this location has whatever furniture or scenery the user wishes, though it is all merely illusion except to astral forms. For an additional 4 Power, targets need not have the Dreamfaring ability to join in. Those attending must be asleep or entranced. Unwilling participants do receive saving throws as normal."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.115"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 653,
+    "record_key": "The Path of Coven Mastery ~ Dreamgathering"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

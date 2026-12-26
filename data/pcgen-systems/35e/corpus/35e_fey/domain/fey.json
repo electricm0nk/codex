@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:23Z",
+  "data": {
+    "key": "Fey",
+    "name": "Fey",
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|SCHOOL.Enchantment|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      },
+      {
+        "key": "DESC",
+        "value": "You cast Enchantment spells at +1 caster level."
+      }
+    ],
+    "description": "You cast Enchantment spells at +1 caster level."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_domains.lst",
+    "sha256": "0cf3d78a68fbb980443d5b10c1b3700b8c01fe15c60aa8493cff8885edac8287",
+    "line": 5,
+    "record_key": "Fey"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

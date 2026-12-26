@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Hedge Mage ~ Druid",
+    "name": "Hedge Mage ~ Druid",
+    "description": "Adds the Hedge Magic Spells to the this class; Add Template \"01 - Allow Techno Hedge Magic Spells\" if you are playing a futuristic game.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HedgeMageChoice"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Druid=1"
+      },
+      {
+        "key": "DESC",
+        "value": "Adds the Hedge Magic Spells to the this class; Add Template \"01 - Allow Techno Hedge Magic Spells\" if you are playing a futuristic game."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Hedge Mage ~ Druid / Techo|PRETEMPLATE:1,01 - Allow Techno Hedge Magic Spells"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Druid=0|Air Mattress,Blanket,Butcher,Call Domestic Animal,Check Edibility,Check Health,Clean Clothing,Contraception,Create Element,Cure Hide,Dry,Extract (Butter),Gauntlets,Light,Mage Hand,Magnification,Message,Mill,Mnemonic,Painkiller,Pantomime,Prestidigitation,Purify Food and Drink,Sharpen,Soothe Infant,Tally Up,The Good Cook,Transfuse,Umbrella,Unplug Drains|Druid=1|Alarm,Animal Influence,Child Ward,Dentistry,Deodorize (House),Dowsing,Expel Parasites,Preservation,Process,Relieve Illness,Relieve Poison,Remove (Lice),Scarecrow,Sheer (Sheep),Snapshot,Tarp,Unburn Meal,Unseen Servant|Druid=2|Continual Flame,Dreamcatcher,Find Stray,Fountain,Harvest,Hearthfire,Herb Mastery,Render,Sow,Spring Cleaning,The Laborers's Word,Thresh,TPE ~ Train Animal,Tree to Lumber,Turn Soil,Ward versus Vermin,Weedkill"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 19,
+    "record_key": "Hedge Mage ~ Druid"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Paladin of Tyranny ~ Smite Good",
+    "name": "Smite Good",
+    "description": "Once per day, a paladin of tyranny may attempt to smite good with one normal melee attack. This ability is otherwise identical to the standard paladin's ability to smite evil, including increased daily uses as the paladin of tyranny gains class levels.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Paladin of Tyranny ~ Smite Good"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PaladinClassFeatures.Internal"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PaladinSmiteGoodLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, a paladin of tyranny may attempt to smite good with one normal melee attack. This ability is otherwise identical to the standard paladin's ability to smite evil, including increased daily uses as the paladin of tyranny gains class levels."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteGood|PaladinSmiteGoodLVL/5+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteGoodDamage|PaladinSmiteGoodLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 104,
+    "record_key": "Paladin of Tyranny ~ Smite Good"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Martial Arts Skill ~ Defenses",
+    "name": "Martial Arts Basic / Defenses",
+    "description": "Gain additional +1 each time taken [currently +%1] bonus to AC when you are unarmored or lightly armored.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martial Arts Skill ~ Defenses"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial Arts_1b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MartialArtsSkill.BasicTechnique.MartialArtsBasicTechnique"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "4,CATEGORY=Special Ability,Martial Arts Skill ~ Defenses"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MartialArtsDefense|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain additional +1 each time taken [currently +%1] bonus to AC when you are unarmored or lightly armored.|MartialArtsDefense"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|MartialArtsDefense|TYPE=MartialArts|PREVARLT:var(\"COUNT[EQTYPE.ARMOR.IS.MEDIUM]\"),1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MartialArtsDefense|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 270,
+    "record_key": "Martial Arts Skill ~ Defenses"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

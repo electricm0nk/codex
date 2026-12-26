@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "The Guide",
+    "name": "The Guide",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TheWindingPaths"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Animal Affinity,Endurance,Mounted Archery,Mounted Combat,Negotiator,Ride-By Attack,Run,Self-Sufficient,Trample,Skill Focus (Diplomacy),Skill Focus (Handle Animal),Skill Focus (Knowledge (Geography)),Skill Focus (Ride)"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Diplomacy=5,Handle Animal=5,Knowledge (Geography)=5,Ride=5"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|The Guide|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_abilities_careers.lst",
+    "sha256": "87b498c3143eda12f02f3e5bbd9a22993719e4171d7897623b909a887272937a",
+    "line": 29,
+    "record_key": "The Guide"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

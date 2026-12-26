@@ -1,0 +1,204 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Dragon (Force Ancient)",
+    "name": "Dragon (Force Ancient)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Dragon (Force 10)"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "C"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,60,Fly,300"
+      },
+      {
+        "key": "FACE",
+        "value": "30"
+      },
+      {
+        "key": "REACH",
+        "value": "20"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|64|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|56"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|42"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|44"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|44"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|44"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlindsenseRange|60|TYPE=Base|"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|120|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponCone|70"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDice|50"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDamageDie|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushDice|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushDamageDie|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushBonusDamage|42"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FrightfulPresenceDC|64"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TailSweepDice|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TailSweepDamageDie|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TailSweepBonusDamage|42"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EpicDragon|1"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Appraise|Bluff|Concentration|Craft (Alchemy)|Diplomacy|Escape Artist|Gather Information|Intimidate|Jump|Listen|Search|Sense Motive|Spellcraft|Spot|Use Magic Device|TYPE=Knowledge"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Blur|Breath Weapon ~ Cone of Force|Crush|Deflecting Force|Displacement|Epic Dragon ~ Empower Spell-Like Ability|Epic Dragon ~ Maximize Spell-Like Ability|Flight Maneuverability|Frightful Presence|Immunities|Immunity To Force|Immunity To Paralysis|Immunity To Sleep|Keen Senses|Tail Sweep"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing,*1,4d8|Claw,Weapon.Natural.Melee.Finesseable.Piercing.Slashing,*2,4d6|Wing,Weapon.Natural.Melee.Finesseable.Bludgeoning,*2,2d8|Tail Slap,Weapon.Natural.Melee.Finesseable.Bludgeoning,*1,4d6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EpicDragon|0"
+      },
+      {
+        "key": "SR",
+        "value": "51"
+      },
+      {
+        "key": "DR",
+        "value": "25/Epic"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Force Dragon:65"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Force"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "69"
+      },
+      {
+        "key": "CR",
+        "value": "43"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicMonsters(A-E)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=30|Forcecage,17+CHA|Maze,18+CHA|Resilient Sphere,14+CHA|Wall of Force,15+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_dragons_epic.lst",
+    "sha256": "e03e5b79988e76e2f4b8c6881a440cb7ba104f9ba04c960a5368c36e140f2ed1",
+    "line": 20,
+    "record_key": "Dragon (Force Ancient)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

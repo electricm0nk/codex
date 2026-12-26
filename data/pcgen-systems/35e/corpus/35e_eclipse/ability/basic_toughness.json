@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "MA_OS ~ Toughness",
+    "name": "Basic / Toughness",
+    "description": "You gain DR 1/-. This stacks with itself.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MA_OS ~ Toughness"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial_Arts_Display_A"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MASkillTrackerBasic"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain DR 1/-. This stacks with itself."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|-|1"
+      },
+      {
+        "key": "DR",
+        "value": "0/-"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+    "sha256": "a6f32effca289e651eae3100b5b13ad08a37d8c340976772f5082eff6a7fae80",
+    "line": 197,
+    "record_key": "MA_OS ~ Toughness"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

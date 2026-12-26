@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Master of Incantations",
+    "name": "Master of Incantations",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ArcaneScholarAbility.DarkSageAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Master of Incantations (+%)|Mstr_of_Incnttn"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Mstr_of_Incnttn|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mstr_of_Incnttn|var(\"CL=Arcane Scholar\")+var(\"CL=Dark Sage\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20+p.44"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats_hidden.lst",
+    "sha256": "d4feb183d90caa26d60de509e3c75426d7e7904083b65c6f55630fec7a7d585d",
+    "line": 47,
+    "record_key": "Master of Incantations"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

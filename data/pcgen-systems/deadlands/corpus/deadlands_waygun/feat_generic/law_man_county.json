@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:52Z",
+  "data": {
+    "key": "Law Man (County)",
+    "name": "Law Man (County)",
+    "description": "You have the authorization and jurisdiction to enforce the law within the indicated area.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Law Man (Town/City)"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Law Dog=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You have the authorization and jurisdiction to enforce the law within the indicated area."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunfeats.lst",
+    "sha256": "eb499431cbf53aa9bc8620d43cb0287462d4a411564bf87adecb6297c70425ba",
+    "line": 8,
+    "record_key": "Law Man (County)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:37Z",
+  "data": {
+    "key": "Dragon Turtle-Class Troop Transport",
+    "name": "Dragon Turtle-Class Troop Transport",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Ships.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "336000"
+      },
+      {
+        "key": "COST",
+        "value": "27200"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.121"
+      },
+      {
+        "key": "SPROP",
+        "value": "Oceanworthy"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wave Rider"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip_ships.lst",
+    "sha256": "9368766de86236c963b0151984b50f07b566b4cd96b9af7ae124e31a7944306d",
+    "line": 11,
+    "record_key": "Dragon Turtle-Class Troop Transport"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Racial Trait ~ Earth",
+    "name": "General Earth Racial Trait",
+    "description": "Traits associated with earth include insight and thoughtfulness. Creatures with strong ties to the earth element tend to be serious folk. Many are careful researchers or masterful strategists. Politically they believe in self-reliance and in benefiting from their own efforts. Members of earth races often vary in appearance from their typical cousins. Common earth race features include earthlike skin, eyes like gems or like black pits, gravelly voices, large hands and feet, iron gray hair, and a metallic sheen to the skin.All members of earth races have the following traits. &nl; +1 racial bonus on attack rolls against creatures of the air subtype, including extraplanar creatures from the Elemental Plane of Air. &nl;-2 penalty on all saving throws against spells, spell-like abilities, and supernatural abilities with the air subtype or used by creatures of the air subtype, including extraplanar creatures from the Elemental Plane of Air. &nl;Stability: An earth creature gains a +4 bonus on ability checks made to resist being bull rushed or tripped when standing on the ground (but not when climbing, flying, riding, or otherwise not standing firmly on the ground). If the standard race already has this ability, the bonuses stack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racial Trait ~ Earth"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Traits associated with earth include insight and thoughtfulness. Creatures with strong ties to the earth element tend to be serious folk. Many are careful researchers or masterful strategists. Politically they believe in self-reliance and in benefiting from their own efforts. Members of earth races often vary in appearance from their typical cousins. Common earth race features include earthlike skin, eyes like gems or like black pits, gravelly voices, large hands and feet, iron gray hair, and a metallic sheen to the skin.All members of earth races have the following traits."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +1 racial bonus on attack rolls against creatures of the air subtype, including extraplanar creatures from the Elemental Plane of Air."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;-2 penalty on all saving throws against spells, spell-like abilities, and supernatural abilities with the air subtype or used by creatures of the air subtype, including extraplanar creatures from the Elemental Plane of Air."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Stability: An earth creature gains a +4 bonus on ability checks made to resist being bull rushed or tripped when standing on the ground (but not when climbing, flying, riding, or otherwise not standing firmly on the ground). If the standard race already has this ability, the bonuses stack."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 15,
+    "record_key": "Racial Trait ~ Earth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

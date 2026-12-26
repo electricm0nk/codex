@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "AUTOFIRE",
+    "name": "Autofire",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AUTOFIRE"
+      },
+      {
+        "key": "TYPE",
+        "value": "Automatic"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "DBLTAP"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdequipmentweaponsandarmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|4|PREABILITY:1,CATEGORY=FEAT,Advanced Firearms Proficiency"
+      },
+      {
+        "key": "SPROP",
+        "value": "Adds 2 dice to damage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equipmods.lst",
+    "sha256": "c74e747cf802483891f2421641ab41b7f053063e1af688de609e2f49995e4b39",
+    "line": 56,
+    "record_key": "AUTOFIRE"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

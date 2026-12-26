@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:25:37Z",
+  "data": {
+    "key": "Blowgun (Mong)",
+    "name": "Blowgun (Mong)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Blowgun"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Ranged.Piercing.Wooden.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Needle=1"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1"
+      },
+      {
+        "key": "RANGE",
+        "value": "5"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11,14-15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/power_classes/assassin/assassinequipweapranged.lst",
+    "sha256": "eea052cc383c7c24ac2a4089e1fc2f32a890151c0653d0ce03093456f06b2c29",
+    "line": 6,
+    "record_key": "Blowgun (Mong)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

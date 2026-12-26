@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Half-Dragon ~ Eclipse",
+    "name": "Half-Dragon",
+    "description": "You have the Half-Dragon Template",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Dragon ~ Eclipse"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Template_2_Half-Dragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.TemplatesRacial"
+      },
+      {
+        "key": "DESC",
+        "value": "You have the Half-Dragon Template"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Black|Blue|Brass|Bronze|Copper|Gold|Green|Red|Silver|White"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Eclipse ~ Template Level +3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Breath Weapon|Half-Dragon ~ Resistances|Immunity to Paralysis|Immunity to Sleep|Martial Arts|Martial Arts|Occult Sense ~ Darkvision|Occult Sense ~ Low light"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Template Character Points|-115"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON,INT,CHA|2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 892,
+    "record_key": "Half-Dragon ~ Eclipse"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

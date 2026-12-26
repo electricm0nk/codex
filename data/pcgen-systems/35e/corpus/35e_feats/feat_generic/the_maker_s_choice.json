@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "The Maker's Choice",
+    "name": "The Maker's Choice",
+    "description": "Your god has blessed you with the tools to defeat your enemies.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Divine=15"
+      },
+      {
+        "key": "DESC",
+        "value": "Your god has blessed you with the tools to defeat your enemies."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Animal companion Druid|Aura of courage Paladin|Bardic knowledge Bard|Damage reduction 2/- Barbarian|Divine grace Paladin|Divine health ~ Paladin|Evasion Rogue|Favored enemy Ranger|Nature sense Druid|Rage l/day Barbarian|Smite evil Paladin|Sneak attack +2d6 Rogue|Trackless step Druid|Uncanny dodge Barbarian (Can't be flanked)|Uncanny dodge Barbarian (Dex bonus to AC)|Venom immunity Druid|Weapon specialization Fighter|Woodland stride Druid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.118"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_magic.lst",
+    "sha256": "11193149dcd201d574a1813b3dd5b4f38df2c6bcf86296554e5bedaac49c74f3",
+    "line": 177,
+    "record_key": "The Maker's Choice"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

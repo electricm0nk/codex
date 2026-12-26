@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Bonus Spell Points (Sorcerer)",
+    "name": "Bonus Spell Points (Sorcerer)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Spell_Points_Sorcerer_Bonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SorcererSpellStatScore|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SorcererSpellLVL|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 12|PREVAREQ:SorcererSpellStatScore,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 14|PREVAREQ:SorcererSpellStatScore,2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 16|PREVAREQ:SorcererSpellStatScore,3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 18|PREVAREQ:SorcererSpellStatScore,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 20|PREVAREQ:SorcererSpellStatScore,5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 22|PREVAREQ:SorcererSpellStatScore,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 24|PREVAREQ:SorcererSpellStatScore,7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 26|PREVAREQ:SorcererSpellStatScore,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 28|PREVAREQ:SorcererSpellStatScore,9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 30|PREVAREQ:SorcererSpellStatScore,10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 32|PREVAREQ:SorcererSpellStatScore,11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 34|PREVAREQ:SorcererSpellStatScore,12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 36|PREVAREQ:SorcererSpellStatScore,13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 38|PREVAREQ:SorcererSpellStatScore,14"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 40|PREVAREQ:SorcererSpellStatScore,15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 42|PREVAREQ:SorcererSpellStatScore,16"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 44|PREVAREQ:SorcererSpellStatScore,17"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 46|PREVAREQ:SorcererSpellStatScore,18"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 48|PREVAREQ:SorcererSpellStatScore,19"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Sorcerer 50|PREVARGTEQ:SorcererSpellStatScore,20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SorcererSpellStatScore|(CHASCORE-10)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SorcererSpellLVL|min(1,(SorcererLVL)/2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 167,
+    "record_key": "Bonus Spell Points (Sorcerer)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

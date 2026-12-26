@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Unnerving Laugh",
+    "name": "Unnerving Laugh",
+    "description": "The Slasher has a tendency to giggle at all the wrong moments (funerals, open heart surgery, vows of silence, etc.).",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Stalker"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Catch Phrase"
+      },
+      {
+        "key": "PREVARLTEQ",
+        "value": "CurrentSanity,-10"
+      },
+      {
+        "key": "SAB",
+        "value": "Unnerving Laugh DC %|20+CHA"
+      },
+      {
+        "key": "DESC",
+        "value": "The Slasher has a tendency to giggle at all the wrong moments (funerals, open heart surgery, vows of silence, etc.)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_feats.lst",
+    "sha256": "d41ae2a7a0b83a8a6bcf67f9de79c8f50bacb1f70212eabf4df081ac9547ceeb",
+    "line": 35,
+    "record_key": "Unnerving Laugh"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

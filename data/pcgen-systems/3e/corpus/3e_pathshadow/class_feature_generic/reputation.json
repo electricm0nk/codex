@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Reputation",
+    "name": "Reputation",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "QuestionerSpecialAbilities"
+      },
+      {
+        "key": "SAB",
+        "value": "Reputation"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.1, Questioner, Special Ability"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_abilities_mod.lst",
+        "line": 12,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "QuestionerChoice"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "QuestionerSpecialAbilities"
+      },
+      {
+        "key": "SAB",
+        "value": "Reputation"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.1, Questioner, Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "QuestionerChoice"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_abilities_class.lst",
+    "sha256": "d03eb29a93768c925bb1bbe6192c04f0d1372f0c2646f2e48385e8a17b612dcb",
+    "line": 82,
+    "record_key": "Reputation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

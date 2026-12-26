@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Leadership ~ Eclipse",
+    "name": "Leadership",
+    "description": "(6 CP). You have relatively obedient followers who are willing to follow your orders. By default they're of your general type, but with +3 CP and the Game Master's permission you may command an exotic race, undead, elementals, demons or other outsiders appropriate to your nature, or even (for another +3 CP) animated objects or other constructs. In any case, you gain followers with a total ECL of (2 x [your level + your Cha Mod]). While none of them can have an ECL greater than (your character level - 3) or less than 1, you may otherwise allocate levels, and describe their personality traits and areas of expertise, as desired. Their equipment is up to the GM, but is usually typical for NPCs. Their levels may be increased, or additional followers may be added, as you go up in level; the Game Master should make adjustments. While followers are not slavishly loyal unless the character truly deserves such loyalty, they are reliable within reason. Lost followers can be replaced as long as the character is making a reasonable effort to do so and isn't abusing his or her followers; this will usually require 2d6 months.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Leadership ~ Eclipse"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Leadership_1aa"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You have relatively obedient followers who are willing to follow your orders. By default they're of your general type, but with +3 CP and the Game Master's permission you may command an exotic race, undead, elementals, demons or other outsiders appropriate to your nature, or even (for another +3 CP) animated objects or other constructs. In any case, you gain followers with a total ECL of (2 x [your level + your Cha Mod]). While none of them can have an ECL greater than (your character level - 3) or less than 1, you may otherwise allocate levels, and describe their personality traits and areas of expertise, as desired. Their equipment is up to the GM, but is usually typical for NPCs. Their levels may be increased, or additional followers may be added, as you go up in level; the Game Master should make adjustments. While followers are not slavishly loyal unless the character truly deserves such loyalty, they are reliable within reason. Lost followers can be replaced as long as the character is making a reasonable effort to do so and isn't abusing his or her followers; this will usually require 2d6 months."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 541,
+    "record_key": "Leadership ~ Eclipse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,406 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Ehtzara",
+    "name": "Ehtzara",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.174"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Eht"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 155,
+        "head": "CLASS:Ehtzara",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Iron Will"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Skill Focus (Scry),Skill Focus (Knowledge (Arcana))"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "CG,CN,CE"
+          },
+          {
+            "key": "PREMULT",
+            "value": "3,[PRESKILL:1,Knowledge (Arcana)=8,Spellcraft=8],[PRESKILL:1,Alchemy=4,Scry=4],[PRESKILL:1,TYPE.Craft=1]"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,INT=14,WIS=14"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "CLASS:Ehtzara",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "3"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Animal Empathy|Concentration|TYPE=Craft|Decipher Script|Handle Animal|Heal|Intimidate|Knowledge (Nature)|Knowledge (The Planes)|Knowledge (Religion)|TYPE=Profession|Scry|Spellcraft|Spot|Use Magic Device|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "CLASS:Ehtzara",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Ehtzara|CL"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Spot Bonus +%|EhtzaraSpotBonus"
+          },
+          {
+            "key": "SAB",
+            "value": "Craft Fetish"
+          },
+          {
+            "key": "SAB",
+            "value": "Frightful Presence"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Spot|EhtzaraSpotBonus"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FamiliarLVL|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EhtzaraSpotBonus|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "EhtzaraSpotBonus|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Summon Familiar"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "5,3,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Healing Touch SAB:Speak with Animals %/day|SpeakWithAnimals"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SpeakWithAnimals|CL/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SpeakWithAnimals|0"
+          }
+        ]
+      },
+      {
+        "line": 163,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,3,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "5,4,2,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Imbue Fetish +%|Fetish"
+          },
+          {
+            "key": "SAB",
+            "value": "Speak With Dead %/day|SpeakWithDead"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Fetish|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SpeakWithDead|CL/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Fetish|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SpeakWithDead|0"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,4,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,3,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Undead Awareness"
+          },
+          {
+            "key": "SAB",
+            "value": "See Invisible"
+          }
+        ]
+      },
+      {
+        "line": 165,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,5,3,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,4,2,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Wild Shape %/day|WildShape"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShape|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Fetish|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "WildShape|0"
+          }
+        ]
+      },
+      {
+        "line": 166,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,4,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "7,6,5,3,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Create Scrying Pool"
+          }
+        ]
+      },
+      {
+        "line": 167,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,5,3,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "7,6,5,4,2,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Curse of Retort"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Fetish|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShape|1"
+          }
+        ]
+      },
+      {
+        "line": 168,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,4,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "8,7,6,5,3,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Summon Elemental (Weird)"
+          }
+        ]
+      },
+      {
+        "line": 169,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,5,3,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "8,7,6,5,4,2,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Circle of Protection"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Fetish|1"
+          }
+        ]
+      },
+      {
+        "line": 170,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,5,3,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,8,7,6,5,3,2,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Rite of Devouring"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Fetish|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShape|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_classes.lst",
+    "sha256": "654ce091abdad2308d11eb0f883658f13a09cb0efea6459779e4ceb6c725b9b0",
+    "line": 153,
+    "record_key": "Ehtzara"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

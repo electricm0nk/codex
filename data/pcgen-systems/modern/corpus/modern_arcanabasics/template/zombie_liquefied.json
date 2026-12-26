@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Zombie {Liquefied}",
+    "name": "Zombie {Liquefied}",
+    "raw_tokens": [
+      {
+        "key": "HITDIE",
+        "value": "12"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Slam (Fine)|Slam (Diminutive)|Slam (Tiny)|Slam (Small)|Slam (Medium)|Slam (Large)|Slam (Huge)|Slam (Gargantuan)|Slam (Colossal)"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Liquefied Zombie (Fine)|Liquefied Zombie (Diminutive)|Liquefied Zombie (Tiny)|Liquefied Zombie (Small)|Liquefied Zombie (Medium)|Liquefied Zombie (Large)|Liquefied Zombie (Huge)|Liquefied Zombie (Gargantuan)|Liquefied Zombie (Colossal)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|WIS"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "LOCK|CHA|1"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,Construct,Elemental,Ooze,Plant,Undead"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Exotic Melee Weapon Proficiency Selection|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK|PRESIZEEQ:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=NaturalArmor.STACK|PRESIZEEQ:L"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=NaturalArmor.STACK|PRESIZEEQ:H"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|6|TYPE=NaturalArmor.STACK|PRESIZEEQ:G"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|10|TYPE=NaturalArmor.STACK|PRESIZEEQ:C"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Liquefied Spew"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Archaic Weapons Proficiency|Personal Firearms Proficiency|Simple Weapons Proficiency|Toughness"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "TYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_templates.lst",
+    "sha256": "47e88286dfb5349310a12879e025af26490fb13874f62effa29a5c0c7c228f31",
+    "line": 15,
+    "record_key": "Zombie {Liquefied}"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

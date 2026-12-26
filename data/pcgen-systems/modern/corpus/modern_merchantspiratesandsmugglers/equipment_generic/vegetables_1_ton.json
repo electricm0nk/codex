@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:48Z",
+  "data": {
+    "key": "Vegetables (1 ton)",
+    "name": "Vegetables (1 ton)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "CommonItems"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_equip.lst",
+    "sha256": "e4ed1eb0c820fd83c645503493a0c849908f071044f7a1995ea0353da0856a7b",
+    "line": 19,
+    "record_key": "Vegetables (1 ton)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

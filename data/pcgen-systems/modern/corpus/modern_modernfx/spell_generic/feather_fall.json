@@ -1,0 +1,172 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Feather Fall",
+    "name": "Feather Fall",
+    "description": "Objects or creatures fall slowly.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Feather Fall"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Fire"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "See text"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Any free-falling objects or creatures in a 10-ft. radius whose weight does not total more than (CASTERLEVEL*300) lb."
+      },
+      {
+        "key": "DURATION",
+        "value": "Until landing or (CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless) or Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Objects or creatures fall slowly."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 183,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Objects or creatures fall slowly.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 303,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The creatures or objects affected fall slowly. The rate of falling is instantly changed to a mere 60 feet per round, with no damage incurred upon landing while the spell is in effect. However, when the spell duration ceases, a normal rate of fall resumes. The character can cast this spell with an instant utterance, quickly enough to save him or herself if he or she unexpectedly falls. Casting the spell is a free action. This spell has no effect on ranged weapons unless they are falling quite a distance. If the spell is cast on a falling item the item does half normal damage based on weight with no bonus for the height of the drop.  The spell works only upon free-falling objects. It does not affect melee weapon attacks or charging or flying creatures. |PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Feather Fall"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Fire"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "See text"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Any free-falling objects or creatures in a 10-ft. radius whose weight does not total more than (CASTERLEVEL*300) lb."
+      },
+      {
+        "key": "DURATION",
+        "value": "Until landing or (CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless) or Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Objects or creatures fall slowly."
+      },
+      {
+        "key": "DESC",
+        "value": "Objects or creatures fall slowly.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The creatures or objects affected fall slowly. The rate of falling is instantly changed to a mere 60 feet per round, with no damage incurred upon landing while the spell is in effect. However, when the spell duration ceases, a normal rate of fall resumes. The character can cast this spell with an instant utterance, quickly enough to save him or herself if he or she unexpectedly falls. Casting the spell is a free action. This spell has no effect on ranged weapons unless they are falling quite a distance. If the spell is cast on a falling item the item does half normal damage based on weight with no bonus for the height of the drop.  The spell works only upon free-falling objects. It does not affect melee weapon attacks or charging or flying creatures. |PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 51,
+    "record_key": "Feather Fall"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

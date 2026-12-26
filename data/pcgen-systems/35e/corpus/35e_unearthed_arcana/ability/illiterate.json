@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Trait ~ Illiterate",
+    "name": "Illiterate",
+    "description": "You cannot read, but you have devoted yourself to learning other skills.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Illiterate"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Traits.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You cannot read, but you have devoted yourself to learning other skills."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|CLASS"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|%LIST|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Choose any one skill except Decipher Script or Forgery. You gain a +1 bonus on checks using that skill. Drawback - You are illiterate. Special -  You can eliminate the negative effect of this trait by spending 2 skill points to become literate. Unlike with the barbarian, you cannot become literate by taking a level in any class other than barbarian. You can't select this trait if your character is already illiterate because of race, class, or any other reason."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 291,
+    "record_key": "Trait ~ Illiterate"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

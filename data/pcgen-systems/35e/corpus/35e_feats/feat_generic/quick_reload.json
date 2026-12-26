@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Quick Reload",
+    "name": "Quick Reload",
+    "description": "You skill with a firearm extends to reloading it a fast and accurate manner.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PREABILITY:1,CATEGORY=FEAT,Exotic Weapon Proficiency],[PREABILITY:1,CATEGORY=FEAT,Combat Reflexes,Combat Reflexes ~ AEG]"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Exotic Weapon Proficiency (firearms)"
+      },
+      {
+        "key": "DESC",
+        "value": "You skill with a firearm extends to reloading it a fast and accurate manner."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.65"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_general.lst",
+    "sha256": "d804502252904f947ccbf310fcf44545576765e4dc3144da1d9149f6f972ac19",
+    "line": 473,
+    "record_key": "Quick Reload"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

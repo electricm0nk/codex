@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Sword of Power ~ Greatsword",
+    "name": "Sword of Power ~ Greatsword",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Greatsword"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Martial.Melee.Slashing.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "321180"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Greatsword"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS1W"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Sword of Power|TIMES=1|CASTERLEVEL=17|Mass Suggestion|PREABILITY:1,CATEGORY=FEAT,Weapon Specialization (Greatsword)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeasershipScore|5|PREABILITY:1,CATEGORY=FEAT,Weapon Specialization (Greatsword)"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|5|TYPE=Enhancement|PREABILITY:1,CATEGORY=FEAT,Weapon Specialization (Greatsword)"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|CRITRANGEDOUBLE|1|PREABILITY:1,CATEGORY=FEAT,Weapon Specialization (Greatsword)"
+      },
+      {
+        "key": "SPROP",
+        "value": "Repels all spells cast at wielder as if protected by Spell Turning|PREABILITY:1,CATEGORY=FEAT,Weapon Specialization (Greatsword)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_melee_specific.lst",
+    "sha256": "1a6885817dc2ab9326bc09b574fd427899c01c9c00df5cbee436c69fb3c02b79",
+    "line": 18,
+    "record_key": "Sword of Power ~ Greatsword"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

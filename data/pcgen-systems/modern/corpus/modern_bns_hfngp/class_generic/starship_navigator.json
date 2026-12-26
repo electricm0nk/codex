@@ -1,0 +1,184 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:42Z",
+  "data": {
+    "key": "Starship Navigator",
+    "name": "Starship Navigator",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 54,
+        "head": "CLASS:Starship Navigator",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Spacer,Improved Slingshot"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Computer Use=6,Navigate=6"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "CLASS:Starship Navigator",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Computer Use|Concentration|Knowledge (Current Events)|Knowledge (Physical Sciences)|Knowledge (Popular Culture)|Knowledge (Tactics)|Knowledge (Technology)|Navigate|Pilot|Repair|Search|Spot"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Slingshot +%|Slingshot"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Slingshot|(CL/5)+1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Slingshot|0"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Sensor Expert +%|CL"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=StarshipNavigator"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Weapon Lock +%|WeaponLock"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WeaponLock|CL/4"
+          },
+          {
+            "key": "DEFINE",
+            "value": "WeaponLock|0"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=StarshipNavigator"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Sensor Mastery"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=StarshipNavigator"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_classes_advanced.lst",
+    "sha256": "ac996999e74765251a80642c0bb77ec318dbf078a991065ee65da395f70ff687",
+    "line": 52,
+    "record_key": "Starship Navigator"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

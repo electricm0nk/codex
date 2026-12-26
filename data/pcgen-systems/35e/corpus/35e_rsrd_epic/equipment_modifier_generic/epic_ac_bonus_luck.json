@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "EPIC_AC_BONUS_LUCK",
+    "name": "|Epic AC Bonus (Luck)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "EPIC_AC_BONUS_LUCK"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Shield.Weapon.Amulet.Belt.Bracer.Cape.Glove.Headgear.Instrument.Mantle.Ring.Robe.Shirt.Eyegear.Boot.Staff.Rod"
+      },
+      {
+        "key": "COST",
+        "value": "(25000*%CHOICE*%CHOICE)"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Enhancement.Magic.Epic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicMagicItems"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREMULT:2,[PRETYPE:1,Enhancement],[PRETYPE:1,Armor,Shield,Weapon]],[PRETYPE:1,Amulet,Belt,Bracer,Cape,Glove,Headgear,Instrument,Mantle,Ring,Robe,Shirt,Eyegear,Boot]"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|%CHOICE|TYPE=Luck"
+      },
+      {
+        "key": "SPROP",
+        "value": "Luck bonus to armor class of %CHOICE"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|MIN=6|MAX=20|TITLE=Armor Other Bonus"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|MIN=6|MAX=20|TITLE=Armor Other Bonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equipmods_epic_enhancing.lst",
+    "sha256": "e5335cf0fcfcea092b1fe078190da050f7fa918013ff2523ecbf5660397aa615",
+    "line": 93,
+    "record_key": "EPIC_AC_BONUS_LUCK"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

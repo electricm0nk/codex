@@ -1,0 +1,244 @@
+{
+  "campaign": "Eclipse - The Codex Persona (RSRD) - Alternate Skills",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse__datacontrols.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_companion.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_disadvantages.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_enchantments.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_misc.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_proficiencies.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_racial.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_ability_categories.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_class.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_companionmods.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_equip.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_feats.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_kits.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_profs_armor.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_profs_shields.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_profs_weapons.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_races_companions.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_races_samples.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_skills.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_skills_ma.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_spells.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_templates.lst",
+      "_universal/datacontrols_no_align.lst",
+      "_universal/races.lst"
+    ],
+    "not_enumerated": [
+      "eclipse_rsrd_ability_categories.lst",
+      "eclipse_rsrd_profs_weapons.lst"
+    ],
+    "not_ingested": {
+      "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_ability_categories.lst": {
+        "rows": 2,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_profs_weapons.lst": {
+        "rows": 10,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_skills.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_ability_categories.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_class_mods.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_profs_weapons.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_races_companions.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_eclipse_rsrd_altskills",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 515,
+      "pcgen": 515
+    },
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "companion": {
+      "excluded": {},
+      "held": 31,
+      "pcgen": 31
+    },
+    "skill": {
+      "excluded": {},
+      "held": 21,
+      "pcgen": 21
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 611,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/_eclipse_rsrd_altskills.pcc",
+  "rows": {
+    "mod_rows_as_records": 43,
+    "mod_rows_merged": 64,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "eclipse_rsrd_class_mods.lst:63",
+        "eclipse_rsrd_class_mods.lst:64",
+        "eclipse_rsrd_class_mods.lst:65",
+        "eclipse_rsrd_class_mods.lst:66",
+        "eclipse_rsrd_class_mods.lst:67",
+        "eclipse_rsrd_class_mods.lst:68",
+        "eclipse_rsrd_class_mods.lst:69",
+        "eclipse_rsrd_class_mods.lst:70",
+        "eclipse_rsrd_class_mods.lst:71",
+        "eclipse_rsrd_class_mods.lst:72",
+        "eclipse_rsrd_class_mods.lst:73",
+        "eclipse_rsrd_class_mods.lst:74",
+        "eclipse_rsrd_class_mods.lst:75",
+        "eclipse_rsrd_class_mods.lst:76",
+        "eclipse_rsrd_class_mods.lst:77",
+        "eclipse_rsrd_class_mods.lst:78",
+        "eclipse_rsrd_class_mods.lst:79",
+        "eclipse_rsrd_class_mods.lst:80",
+        "eclipse_rsrd_class_mods.lst:81",
+        "eclipse_rsrd_class_mods.lst:82"
+      ],
+      "class level or SUBCLASS line under a class .MOD row (in data.mods[].class_lines of the class's record, or in data.class_lines of this book's class_mod record when the class is of another book)": [
+        "eclipse_rsrd_class_mods.lst:46",
+        "eclipse_rsrd_class_mods.lst:47",
+        "eclipse_rsrd_class_mods.lst:48",
+        "eclipse_rsrd_class_mods.lst:49",
+        "eclipse_rsrd_class_mods.lst:50",
+        "eclipse_rsrd_class_mods.lst:51",
+        "eclipse_rsrd_class_mods.lst:52",
+        "eclipse_rsrd_class_mods.lst:53"
+      ],
+      "exact twin of an earlier row": [
+        "eclipse_rsrd_abilities.lst:84"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "eclipse_rsrd_class_mods.lst:59"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 48,
+        "tag": "BONUS",
+        "text": "BONUS:ABILITYPOOL|Disadvantages|3|PREVARGTEQ:EclipseClass,1"
+      },
+      {
+        "line": 104,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|SpecialQuality|SpecialAttack|Extraordinary|SpellLike|Supernatural|AttackOption|Aura|Immunity|ModifyAC|Resistance|Weakness"
+      },
+      {
+        "line": 105,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|DisadvantageCounter|Corruptable|General|NaturalMagicChoice|ManaChoice|Awareness|Base Attack Bonus|HD|SkillBuy|WayofDragonsCraft|WayofDragonsSpeech"
+      },
+      {
+        "line": 106,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|WayofWingsofFire|WayofHostingtheEssence|WayofInnerFire|WayoftheArtificer"
+      },
+      {
+        "line": 107,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|ArtoftheOccult|PathofDissonance|CelebratedWay|ChordsOfFate|PathOfWhispers|PathOfArtisticMastery|Synergy|Manipulation|Inspiration"
+      },
+      {
+        "line": 108,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|MartialArtsSkill|OccultMartialTech|MasterMartialTech|AdvancedMartialTech|BasicTechnique"
+      },
+      {
+        "line": 109,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|Channeling|PathOfInfusions|PlanarBonds|HandOfDarkness|HatredsWeal|GloriousTouch|ChannelingBasicUpgrade|ChannelingBaseUpgrade"
+      },
+      {
+        "line": 110,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|Focusing|MultipleMedia"
+      },
+      {
+        "line": 111,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|CharCreation|DivineWrath|Hexcrafting|PathOfThePharaoh|SpellCasterOutput|SpiritWeapon|SpiritWeaponCap|SpiritWeaponDamage|TheBoundlessRealms|TidesOfLightAndDark"
+      },
+      {
+        "line": 112,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|WayOfOmnipresence|WayOfTheLands|WayOfValor|WitchcraftOutput|Special Ability|ChannelingBase|EclipseAbilityOutput"
+      },
+      {
+        "line": 114,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:SKILL|AdeptChoice|NormalSkill|MartialArtsStyle|Sample"
+      },
+      {
+        "line": 115,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:SKILL|OccultSkill|ThaumaturgyNecromancy|ThaumaturgyWeatherControl|ThaumaturgyPsychokinesis|ThaumaturgyTelepathy|ThaumaturgyWarping|ThaumaturgyHealing|ThaumaturgyESP|ThaumaturgyMysticism|TheurgicalVerb|TheurgicalNoun"
+      }
+    ],
+    "source_rows": 705
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/_eclipse_rsrd_altskills.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/_eclipse_rsrd_altskills.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_ability_categories.lst\"",
+      "what": "2 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_ability_categories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_profs_weapons.lst\"",
+      "what": "10 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_profs_weapons.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_eclipse_rsrd_altskills -path '*_mod/*.json' | wc -l",
+      "what": "43 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "eclipse_rsrd_abilities.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(BONUS|HIDETYPE):' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/_eclipse_rsrd_altskills.pcc\"",
+      "what": "12 .pcc rule line(s) (BONUS, HIDETYPE) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/_eclipse_rsrd_altskills.pcc"
+    }
+  ]
+}

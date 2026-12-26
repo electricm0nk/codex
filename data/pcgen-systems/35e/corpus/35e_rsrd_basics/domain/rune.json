@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Rune",
+    "name": "Rune",
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Scribe Scroll"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "DivineDomainsandSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Free Scribe Scroll feat."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Rune=1|Erase|Rune=2|Secret Page|Rune=3|Glyph of Warding|Rune=4|Explosive Runes|Rune=5|Planar Binding (Lesser)|Rune=6|Glyph of Warding (Greater)|Rune=7|Instant Summons|Rune=8|Symbol of Death|Rune=9|Teleportation Circle"
+      }
+    ],
+    "description": "Free Scribe Scroll feat."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_domains.lst",
+    "sha256": "bea45d888b7da2c0e09c5354984eb82c910bcbbb29df053adbeb9b63fa8c1711",
+    "line": 41,
+    "record_key": "Rune"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

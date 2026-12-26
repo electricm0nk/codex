@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Repair(class skill)",
+    "name": "Repair(class skill)",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Repair(class skill)",
+      "category": "Starting Occupation"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Explorer_Skills"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/timeline/roaring20s_abilities_occupations.lst",
+    "sha256": "670aa2a6ac447befd3b0a217e695142f3c4f555ff645d3d757eec2a351190a82",
+    "line": 79,
+    "record_key": "CATEGORY=Starting Occupation|Repair(class skill).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

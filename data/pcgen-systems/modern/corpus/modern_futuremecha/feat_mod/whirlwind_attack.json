@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Whirlwind Attack",
+    "name": "Whirlwind Attack",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Whirlwind Attack",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "MechaJockey"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_feats_mod.lst",
+    "sha256": "799f3ab79ace5492c5ae41d65dc1c90875767c6c1107ea128b8d7935d65efd5d",
+    "line": 30,
+    "record_key": "CATEGORY=FEAT|Whirlwind Attack.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

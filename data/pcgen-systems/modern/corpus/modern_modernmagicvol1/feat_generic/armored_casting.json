@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:27Z",
+  "data": {
+    "key": "Armored Casting",
+    "name": "Armored Casting",
+    "description": "You are skilled at casting spells while wearing armor.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.ArcaneSpecOp.Thaumaturgical"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Armor Proficiency (Light)"
+      },
+      {
+        "key": "DESC",
+        "value": "You are skilled at casting spells while wearing armor."
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|SPELLFAILURE|-10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_feats.lst",
+    "sha256": "39ea797388056d3fdf50c69e78880326711cbc67622e00e9971a1aa97bfb745e",
+    "line": 9,
+    "record_key": "Armored Casting"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

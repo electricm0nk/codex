@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Thaumaturgist Base",
+    "name": "Thaumaturgist",
+    "description": "Thaumaturgist Caster level is %2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Thaumaturgist Base"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpellCasterOutput"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ThaumaturgistMagicLvls|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PointBuyThaumaturgistLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PointBuyThaumaturgistCasterLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Thaumaturgist Caster level is %2|ThaumaturgistMagicLvls|PointBuyThaumaturgistCasterLvl+CasterLevelAll"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|ALLSPELLS|INT"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PointBuyThaumaturgistCasterLvl|count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"KEY=Base Caster Level ~ Specialized ~ Thaumaturgist and Dweomer\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_misc.lst",
+    "sha256": "150c30fea0b5abc3eb8e5d9d6e0fb71f4ebe4c7019691b81b8e265d015b554d8",
+    "line": 12,
+    "record_key": "Thaumaturgist Base"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

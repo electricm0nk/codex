@@ -1,0 +1,218 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Aaleear Enchanter",
+    "name": "Aaleear Enchanter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8-10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+2)/2"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 7,
+        "head": "CLASS:Aaleear Enchanter",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "2,[PRESKILL:1,TYPE.Craft=4],[PRESKILL:2,Knowledge (Arcana)=9,Perform (Chant)=9]"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Aaleear"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=1"
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "head": "CLASS:Aaleear Enchanter",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Appraise|Concentration|TYPE=Craft|Knowledge (Arcana)|Perform|TYPE=Profession|Scry|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Recognize Enchantments"
+          },
+          {
+            "key": "SAB",
+            "value": "Resist Magic +%|AaleearResistMagic"
+          },
+          {
+            "key": "SAB",
+            "value": "Enchant Normal Item %|EnchantNormal"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Aaleear Enchanter Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Spellcraft|2|TYPE=Competence"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AaleearResistMagic|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EnchantNormal|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "EnchantNormal|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AaleearResistMagic|0"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AaleearResistMagic|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EnchantNormal|1"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Aaleear Enchanter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AaleearResistMagic|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EnchantNormal|1"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Aaleear Enchanter Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AaleearResistMagic|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EnchantNormal|1"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AaleearResistMagic|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesclasses.lst",
+    "sha256": "7b85d17b79357639ace9a6669a9942c746ed5cdf83c8091f3e3287c78fcd8363",
+    "line": 5,
+    "record_key": "Aaleear Enchanter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

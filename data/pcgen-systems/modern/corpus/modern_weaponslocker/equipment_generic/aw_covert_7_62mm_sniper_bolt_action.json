@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "AW Covert (7.62mm Sniper Bolt-Action)",
+    "name": "AW Covert (7.62mm Sniper Bolt-Action)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|AW Covert"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Sniper.Container.Ballistic.DeadAim.Military.SpecialOperations.BoltAction.Projectile.Personal.Longarm"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=30"
+      },
+      {
+        "key": "COST",
+        "value": "17"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MASTERCRAFT_WEAP_HIT_2.SCP_STD.SPPRSS_RFL"
+      },
+      {
+        "key": "RANGE",
+        "value": "60"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|1|PREABILITY:1,CATEGORY=FEAT,Dead Aim"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine 30,Res(+2), see text on silencer/suppressor"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|Single"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_sniper.lst",
+    "sha256": "a10529e068d5ac15c7135974e6995c6f906f50a406e65e3529076258942271ff",
+    "line": 20,
+    "record_key": "AW Covert (7.62mm Sniper Bolt-Action)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

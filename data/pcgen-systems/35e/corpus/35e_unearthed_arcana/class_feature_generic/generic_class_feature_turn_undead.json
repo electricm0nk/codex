@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Generic Class Feature ~ Turn Undead",
+    "name": "Turn Undead",
+    "description": "As the cleric ability. Prerequisite: ability to cast divine spells.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Generic Class Feature ~ Turn Undead"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.GenericClassFeature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "As the cleric ability. Prerequisite: ability to cast divine spells."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 242,
+    "record_key": "Generic Class Feature ~ Turn Undead"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

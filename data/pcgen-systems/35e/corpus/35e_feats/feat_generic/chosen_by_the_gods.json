@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Chosen by the Gods",
+    "name": "Chosen by the Gods",
+    "description": "Whether because of great heroism or pure luck, you have been proclaimed ahero of your religion by your god or his immediate, supernatural servants.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "You must haveexactlythe samealignment asyour god, and you must perform agreat act in his name - the recovery of a lost artifact, the defeat of a rival god'sfavoredservants,etc."
+      },
+      {
+        "key": "DESC",
+        "value": "Whether because of great heroism or pure luck, you have been proclaimed ahero of your religion by your god or his immediate, supernatural servants."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.135"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 15,
+    "record_key": "Chosen by the Gods"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

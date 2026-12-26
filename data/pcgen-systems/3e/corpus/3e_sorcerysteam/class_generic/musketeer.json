@@ -1,0 +1,286 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Musketeer",
+    "name": "Musketeer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Msk"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 62,
+        "head": "CLASS:Musketeer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Climb|Concentration|TYPE=Craft|Diplomacy|Disable Device|Escape Artist|Gather Information|Intimidate|Jump|Munitions|TYPE=Profession|Ride|Sense Motive|Spot|Swim|Tumble|Use Rope|Use Steamcraft Device"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Musketeer Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Combat Reload|Rapid Reload (Firearms)"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Reload on the Run"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Avoid Fire +% (Ex)|AvoidFire"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AvoidFire|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AvoidFire|0"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": " Move and I'll Shoot (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Musketeer Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AvoidFire|1"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Take Cover (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Musketeer Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Crack Shot (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AvoidFire|1"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Musketeer Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Deadly Aim (%d6 Bonus Damage)(Ex)|DeadlyAim"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DeadlyAim|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DeadlyAim|0"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Musketeer Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AvoidFire|1"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DeadlyAim|1"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Musketeer Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DeadlyAim|1"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Musketeer Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_classes_base.lst",
+    "sha256": "614023b1cc898aedacc60e6f1771ecf628e45caa209b11c429e5cf2c40b2495b",
+    "line": 60,
+    "record_key": "Musketeer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

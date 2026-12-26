@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Retribution",
+    "name": "Retribution",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, as a supernatural ability, you can make a strike of vengeance with a single weapon against an individual that has harmed you in combat.  If this attack succeeds, you deal maximum damage."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Retribution=1|Shield of Faith|Retribution=2|Bear's Endurance|Retribution=3|Malicious Intent (Greater)|Retribution=4|Fire Shield|Retribution=5|Mark of Justice|Retribution=6|Planar Ally|Retribution=7|Spell Turning|Retribution=8|Greater Curse|Retribution=9|Storm of Vengeance"
+      }
+    ],
+    "description": "Once per day, as a supernatural ability, you can make a strike of vengeance with a single weapon against an individual that has harmed you in combat.  If this attack succeeds, you deal maximum damage."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 27,
+    "record_key": "Retribution"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Dist_Attune_3",
+    "name": "Attunements / 3",
+    "description": "modify how magic \"works\" for a character. Common variants include having to study before you go to sleep rather then after - although you still must get enough sleep to fully empower those spells - regaining mana at some time other then the usual in a mana-based system, \"attunement\" to a specific spell (Allowing you to cast it as if it was one level lower), an inability to give up your personal energies to make magic items, learning an extra rune or spell, having a unique \"flourish\" or \"signature\" that appears in all your spells - or perhaps only when you want it to - having to sing your spells when you're not a bard of some sort, being able to get a \"natural\" power boost in some specific situation (Whenever you use a pinch of ruby dust, whenever Sagittarius is ascendent, etcetera), working your magics thru spirits who can be persuaded to make minor adjustments in the spells but sometimes aren't entirely reliable, being able to boost your effective casting level by taking extra time, performing all of your verbal components with a harmonica, being dependent on a talisman to wield some of your powers, using an exotic magical style, having the ability to change your spell selections a bit more quickly then usual, being a \"vessel\" of mana in spell point based systems, (Some can simply transfer it to other people, others can be drained by any skilled mage who touches them), only gaining a portion of the usual spells after you sleep and study - or mana whenever it's regained - being able to draw on extra mana or spells for a minute or so around that time, being a \"spell vampire\", who does not gain spells normally but must drain them from other spellcasters, being unusually bad (or good) at magics in a particular school, the ability to \"supercharge\" a spell once a day, getting too much mana or too many spells when they're renewed (And causing random effects or problems unless precautions are taken), or losing spells or mana slowly through the day regardless of whether or not you expend them. Obviously enough, most of this doesn't mean much unless you're a spellcaster. Affinities affect your ability to use particular types of magic items; you may have trouble with wands, or be able to make unusually good use of them, find that magical weapons do not function for you, or that scrying devices will occasionally grant you glimpses of things far beyond their usual limits.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dist_Attune_3"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Distinctions"
+      },
+      {
+        "key": "DESC",
+        "value": "modify how magic \"works\" for a character. Common variants include having to study before you go to sleep rather then after - although you still must get enough sleep to fully empower those spells - regaining mana at some time other then the usual in a mana-based system, \"attunement\" to a specific spell (Allowing you to cast it as if it was one level lower), an inability to give up your personal energies to make magic items, learning an extra rune or spell, having a unique \"flourish\" or \"signature\" that appears in all your spells - or perhaps only when you want it to - having to sing your spells when you're not a bard of some sort, being able to get a \"natural\" power boost in some specific situation (Whenever you use a pinch of ruby dust, whenever Sagittarius is ascendent, etcetera), working your magics thru spirits who can be persuaded to make minor adjustments in the spells but sometimes aren't entirely reliable, being able to boost your effective casting level by taking extra time, performing all of your verbal components with a harmonica, being dependent on a talisman to wield some of your powers, using an exotic magical style, having the ability to change your spell selections a bit more quickly then usual, being a \"vessel\" of mana in spell point based systems, (Some can simply transfer it to other people, others can be drained by any skilled mage who touches them), only gaining a portion of the usual spells after you sleep and study - or mana whenever it's regained - being able to draw on extra mana or spells for a minute or so around that time, being a \"spell vampire\", who does not gain spells normally but must drain them from other spellcasters, being unusually bad (or good) at magics in a particular school, the ability to \"supercharge\" a spell once a day, getting too much mana or too many spells when they're renewed (And causing random effects or problems unless precautions are taken), or losing spells or mana slowly through the day regardless of whether or not you expend them. Obviously enough, most of this doesn't mean much unless you're a spellcaster. Affinities affect your ability to use particular types of magic items; you may have trouble with wands, or be able to make unusually good use of them, find that magical weapons do not function for you, or that scrying devices will occasionally grant you glimpses of things far beyond their usual limits."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 17,
+    "record_key": "Dist_Attune_3"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "The Survivor",
+    "name": "The Survivor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TheWindingPaths"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Alertness,Diehard,Endurance,Great Fortitude,Iron Will,Lightning Reflexes,Run,Self-Sufficient,Toughness,Skill Focus (Escape Artist),Skill Focus (Heal),Skill Focus (Knowledge (Geography)),Skill Focus (Survival)"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Escape Artist=5,Heal=5,Knowledge (Geography)=5,Survival=5"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|The Survivor|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_abilities_careers.lst",
+    "sha256": "87b498c3143eda12f02f3e5bbd9a22993719e4171d7897623b909a887272937a",
+    "line": 43,
+    "record_key": "The Survivor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

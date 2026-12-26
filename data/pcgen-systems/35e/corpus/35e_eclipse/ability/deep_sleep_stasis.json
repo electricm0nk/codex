@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Deep Sleep ~ Stasis",
+    "name": "Deep Sleep / Stasis",
+    "description": "(+3 CP) requires Body Control and enables the character to make a Wis check (DC 15) to enter stasis. The character needs no air, food, drink, or rest, and does not suffer from poisons, but cannot move or take any physical actions. The character does not age in this state.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deep Sleep ~ Stasis"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Deep Sleep_1g"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Deep Sleep"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) requires Body Control and enables the character to make a Wis check (DC 15) to enter stasis. The character needs no air, food, drink, or rest, and does not suffer from poisons, but cannot move or take any physical actions. The character does not age in this state."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 241,
+    "record_key": "Deep Sleep ~ Stasis"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

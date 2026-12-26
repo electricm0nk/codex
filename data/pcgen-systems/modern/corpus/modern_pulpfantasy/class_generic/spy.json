@@ -1,0 +1,208 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Spy",
+    "name": "Spy",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Advanced.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.121"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+2)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Spy"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 288,
+        "head": "CLASS:Spy",
+        "raw_tokens": [
+          {
+            "key": "PRELANG",
+            "value": "2,ANY"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Diplomacy=8,Sense Motive=8"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,CHA=15"
+          }
+        ]
+      },
+      {
+        "line": 290,
+        "head": "CLASS:Spy",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|TYPE=Craft|Disable Device|Decipher Script|Diplomacy|Disguise|Demolitions|Drive|Escape Artist|Gather Information|Hide|Intimidate|Jump|Listen|Move Silently|READ/WRITE LANGUAGE|Search|Sense Motive|SPEAK LANGUAGE|Spot|Tumble|Swim"
+          }
+        ]
+      },
+      {
+        "line": 291,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AssumeIdentityNum|(CL+2)/3"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Assumed Identity"
+          }
+        ]
+      },
+      {
+        "line": 292,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Language Training"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Extend Cover"
+          }
+        ]
+      },
+      {
+        "line": 293,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|License to Kill"
+          }
+        ]
+      },
+      {
+        "line": 294,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Assumed Identity"
+          }
+        ]
+      },
+      {
+        "line": 295,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Language Training"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Bald Faced Liar"
+          }
+        ]
+      },
+      {
+        "line": 296,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Self Deception"
+          }
+        ]
+      },
+      {
+        "line": 297,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Assumed Identity"
+          }
+        ]
+      },
+      {
+        "line": 298,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Language Training"
+          }
+        ]
+      },
+      {
+        "line": 299,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Assumed Identity"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_classes_advanced.lst",
+    "sha256": "f8af54a93c910787b32fb901af297fe8cb912293dac3f16c960f68893846ebc1",
+    "line": 286,
+    "record_key": "Spy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

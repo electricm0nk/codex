@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Pip",
+    "name": "Pip",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Knowledge,Luck|PREALIGN:CG,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Greater Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Checkerboard pattern with manacles."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Feather of Heaven, Hand of Fate, Lord of Providence, Master of Destiny, Sign Bringer."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Nobles, gamblers, merchants, travelers, adventurers, seers, fortunetellers, diviners, and mystics."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Sling"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      }
+    ],
+    "description": "Greater Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "31ccb183d8bed36ea4186e6295e447568396e1bcf6c8241e29f0aaff2eb97522",
+    "line": 24,
+    "record_key": "Pip"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

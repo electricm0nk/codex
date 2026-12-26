@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:17Z",
+  "data": {
+    "key": "Heighten Power",
+    "name": "Heighten Power",
+    "description": "You can manifest a power as if it were a higher level than it actually is",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metapsionic.Telepath.Battlemind"
+      },
+      {
+        "key": "DESC",
+        "value": "You can manifest a power as if it were a higher level than it actually is"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_feats.lst",
+    "sha256": "a37f10ab243790750e7ee7be2bbbe20cb936ba8d30c1d3407a698eef9e63fdd8",
+    "line": 31,
+    "record_key": "Heighten Power"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

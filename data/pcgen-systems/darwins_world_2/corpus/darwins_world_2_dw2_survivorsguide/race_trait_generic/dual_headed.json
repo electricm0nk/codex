@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Dual Headed",
+    "name": "Dual Headed",
+    "description": "You have two heads. This results in a +1 to Spot and Listen checks, no chance to be flanked, and two saves made for Blindness/Deafness checks (see text).",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Mutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SAB",
+        "value": "Two Heads (Cannot be Flanked)"
+      },
+      {
+        "key": "DESC",
+        "value": "You have two heads. This results in a +1 to Spot and Listen checks, no chance to be flanked, and two saves made for Blindness/Deafness checks (see text)."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen,Spot|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SLOTS|HEADGEAR|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SLOTS|AMULET|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SLOTS|EYEGEAR|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 390,
+    "record_key": "Dual Headed"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

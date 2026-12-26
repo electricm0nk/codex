@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Essence Mastery",
+    "name": "Essence Mastery",
+    "description": "You have mastered the art of spell study and casting, learning whatever you can and making it your own.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,TYPE.Metamagic"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PRECLASS:1,Wizard.Wizard=1],[!PRECLASS:1,Wizard.Abjurer=1,Wizard.Conjurer=1,Wizard.Diviner=1,Wizard.Enchanter=1,Wizard.Evoker=1,Wizard.Illusionist=1,Wizard.Necromancer=1,Wizard.Transmuter=1]"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "4,Knowledge (Arcana)=15,Knowledge (Nature)=8,Knowledge (Religion)=8,Spellcraft=15"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "6,STR=10,DEX=10,CON=10,INT=10,WIS=10,CHA=10"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "non-specialist wizard only."
+      },
+      {
+        "key": "DESC",
+        "value": "You have mastered the art of spell study and casting, learning whatever you can and making it your own."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.112"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_magic.lst",
+    "sha256": "11193149dcd201d574a1813b3dd5b4f38df2c6bcf86296554e5bedaac49c74f3",
+    "line": 121,
+    "record_key": "Essence Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

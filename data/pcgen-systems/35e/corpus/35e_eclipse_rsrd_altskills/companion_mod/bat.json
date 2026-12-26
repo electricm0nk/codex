@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Bat",
+    "name": "Bat",
+    "description": null,
+    "mod_of": {
+      "kind": "companion",
+      "key": "Bat",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "RACESUBTYPE",
+        "value": "Familiar"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_races_companions.lst",
+    "sha256": "676e956e1233da17252d6bdb9df1123379d0f797a47c0cc0c05a06ddd570e982",
+    "line": 36,
+    "record_key": "Bat.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

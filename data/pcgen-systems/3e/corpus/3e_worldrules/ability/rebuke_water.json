@@ -1,0 +1,230 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Rebuke Water",
+    "name": "Rebuke Water",
+    "description": "%1/day (turn level %2) (turn damage %3d%4+%5)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Turning.TurnWater"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesWater|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelWater|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceWater|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeWater|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusWater|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckWater|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesWater|TurnLevelWater|TurnDiceWater|TurnDieSizeWater|TurnDamagePlusWater"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesWater|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelWater|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceWater|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeWater|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusWater|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckWater|TurnCheckBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsi"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 410,
+        "raw_tokens": [
+          {
+            "key": "ASPECT",
+            "value": "TurnType|Rebuke"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnKind|Water"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnTimes|%1|TurnTimesWater"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnLevel|%1|TurnLevelWater"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnDamage|%1d%2+%3|TurnDiceWater|TurnDieSizeWater|TurnDamagePlusWater"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnCheck|%1|TurnCheckWater"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnNotes|You command Water creatures with total hit dice up to %1.|TurnLevelWater/2"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Turning.TurnWater"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesWater|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelWater|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceWater|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeWater|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusWater|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckWater|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesWater|TurnLevelWater|TurnDiceWater|TurnDieSizeWater|TurnDamagePlusWater"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesWater|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelWater|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceWater|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeWater|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusWater|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckWater|TurnCheckBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsi"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnType|Rebuke"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnKind|Water"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnTimes|%1|TurnTimesWater"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnLevel|%1|TurnLevelWater"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnDamage|%1d%2+%3|TurnDiceWater|TurnDieSizeWater|TurnDamagePlusWater"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnCheck|%1|TurnCheckWater"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnNotes|You command Water creatures with total hit dice up to %1.|TurnLevelWater/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 397,
+    "record_key": "Rebuke Water"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

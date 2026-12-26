@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Half-FeyCreatureAbilities",
+    "name": "Half-FeyCreatureAbilities",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Race|TIMES=1|CASTERLEVEL=TL|Bad Luck|Good Luck|PREPCLEVEL:MIN=1"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Race|TIMES=1|CASTERLEVEL=TL|Second Sight|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Race|TIMES=1|CASTERLEVEL=TL|Fitful Sleep|Luck of the Fey|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Race|TIMES=1|CASTERLEVEL=TL|Antilife Filter|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Race|TIMES=1|CASTERLEVEL=TL|Shrink Creature|PREPCLEVEL:MIN=9"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Race|TIMES=1|CASTERLEVEL=TL|Fork Path|PREPCLEVEL:MIN=11"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Race|TIMES=1|CASTERLEVEL=TL|Stray from Path|PREPCLEVEL:MIN=13"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Race|TIMES=1|CASTERLEVEL=TL|Fey Curtain|PREPCLEVEL:MIN=15"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Race|TIMES=1|CASTERLEVEL=TL|Summon Fey IX|PREPCLEVEL:MIN=17"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Race|TIMES=1|CASTERLEVEL=TL|Create Doorway and Sideroad|PREPCLEVEL:MIN=19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_abilities_racial.lst",
+    "sha256": "2b6c0776bfc5f0a80e1998d649c6376d96085106e8e3d12b8a447abac034b876",
+    "line": 130,
+    "record_key": "Half-FeyCreatureAbilities"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

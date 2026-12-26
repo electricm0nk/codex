@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Delayed Blast Fireball",
+    "name": "Delayed Blast Fireball",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Delayed Blast Fireball",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SUBSCHOOL",
+        "value": "Fire"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/school_of_evocation/schoolevocation_spells.lst",
+    "sha256": "42c7d9e6d7b965c9c6e4a739efd514979c70109e3661d72e9e53f2d1d865c804",
+    "line": 105,
+    "record_key": "Delayed Blast Fireball.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

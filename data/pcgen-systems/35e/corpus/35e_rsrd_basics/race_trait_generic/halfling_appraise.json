@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Halfling Appraise",
+    "name": "+2 racial bonus on Appraise checks that are related to stone or metal items.",
+    "description": "+%1 racial bonus on Appraise checks that are related to stone or metal items.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Halfling Appraise"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DwarfAppraiseSkillBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 racial bonus on Appraise checks that are related to stone or metal items.|DwarfAppraiseSkillBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfAppraiseSkillBonus|2"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Appraise|DwarfAppraiseSkillBonus|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 3084,
+    "record_key": "Halfling Appraise"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

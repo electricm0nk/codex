@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Invisibility",
+    "name": "Invisibility",
+    "description": "You are capable of turning yourself invisible.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Infernal"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Infernal Pact"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InvisibilityTimes|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=InvisibilityTimes|CASTERLEVEL=TL|Invisibility"
+      },
+      {
+        "key": "DESC",
+        "value": "You are capable of turning yourself invisible."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|InvisibilityPenalty"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Charisma|-InvisibilityCHADecrease"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvisibilityTimes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvisibilityCHADecrease|1|PREABILITY:2,CHECKMULT,CATEGORY=FEAT,Invisibility"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_infernal.lst",
+    "sha256": "1f09050db50bc2d7dc1bac3749324263bdf2b6d8d0bb39389bd64da3baeaf949",
+    "line": 23,
+    "record_key": "Invisibility"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

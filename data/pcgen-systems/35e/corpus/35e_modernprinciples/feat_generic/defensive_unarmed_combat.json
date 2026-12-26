@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:44Z",
+  "data": {
+    "key": "Defensive Unarmed Combat",
+    "name": "Defensive Unarmed Combat",
+    "description": "The character may have a natural propensity for fisticuffs or may have had training. Whatever the reason, the character moves like a leaf on the wind, always just out of reach of the opponent's pummeling fists.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "The character may have a natural propensity for fisticuffs or may have had training. Whatever the reason, the character moves like a leaf on the wind, always just out of reach of the opponent's pummeling fists."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/swords_edge_publishing/modern_medieval/modern_principles/modernprinciples_feats.lst",
+    "sha256": "b7cf0a1c5c7b657aa52732a76f59634491825849b87c62d050e626b0153b1f66",
+    "line": 13,
+    "record_key": "Defensive Unarmed Combat"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

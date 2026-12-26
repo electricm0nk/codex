@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Reincarnate",
+    "name": "Reincarnate",
+    "description": "Brings dead subject back in a random body.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Dead creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "COST",
+        "value": "1000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsP-R"
+      },
+      {
+        "key": "DESC",
+        "value": "Brings dead subject back in a random body.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1185,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "With this spell, you bring back a dead creature in another body, provided that its death occurred no more than one week before the casting of the spell and the subject's soul is free and willing to return. If the subject's soul is not willing to return, the spell does not work; therefore, a subject that wants to return receives no saving throw. Since the dead creature is returning in a new body, all physical ills and afflictions are repaired. The condition of the remains is not a factor. So long as some small portion of the creature's body still exists, it can be reincarnated, but the portion receiving the spell must have been part of the creature's body at the time of death. The magic of the spell creates an entirely new young adult body for the soul to inhabit from the natural elements at hand. This process takes 1 hour to complete.  When the body is ready, the subject is reincarnated. A reincarnated creature recalls the majority of its former life and form. It retains any class abilities, feats, or skill ranks it formerly possessed. Its class, base attack bonus, base save bonuses, and hit points are unchanged. Strength, Dexterity, and Constitution scores depend partly on the new body. First eliminate the subject's racial adjustments [since it is no longer of his previous race] and then apply the adjustments found below to its remaining ability scores. The subject's level [or Hit Dice] is reduced by 1. If the subject was 1st level, its new Constitution score is reduced by 2. [If this reduction would put its Con at 0 or lower, it can't be reincarnated]. This level/HD loss or Constitution loss cannot be repaired by any means. It's possible for the change in the subject's ability scores to make it difficult for it to pursue its previous character class. If this is the case, the subject is well advised to become a multiclass character. For a humanoid creature, the new incarnation is determined using the following table. For nonhumanoid creatures, a similar table of creatures of the same type should be created. A creature that has been turned into an undead creature or killed by a death effect can't be returned to life by this spell.  Constructs, elementals, outsiders, and undead creatures can't be reincarnated. The spell cannot bring back a creature who has died of old age. &nl;d%% &pipe;Incarnation &pipe;Str &pipe;Dex &pipe;Con &nl;01 &pipe;Bugbear &pipe;+4 &pipe;+2 &pipe;+2 &nl;02-13 &pipe;Dwarf &pipe;+0 &pipe;+0 &pipe;+2 &nl;14-25 &pipe;Elf &pipe;+0 &pipe;+2 &pipe;-2 &nl;26 &pipe;Gnoll &pipe;+4 &pipe;+0 &pipe;+2 &nl;27-38 &pipe;Gnome &pipe;-2 &pipe;+0 &pipe;+2 &nl;39-42 &pipe;Goblin &pipe;-2 &pipe;+2 &pipe;+0 &nl;43-52 &pipe;Half-elf &pipe;+0 &pipe;+0 &pipe;+0 &nl;53-62 &pipe;Half-orc &pipe;+2 &pipe;+0 &pipe;+0 &nl;63-74 &pipe;Halfling &pipe;-2 &pipe;+2 &pipe;+0 &nl;75-89 &pipe;Human &pipe;+0 &pipe;+0 &pipe;+0 &nl;90-93 &pipe;Kobold &pipe;-4 &pipe;+2 &pipe;-2 &nl;94 &pipe;Lizardfolk &pipe;+2 &pipe;+0 &pipe;+2 &nl;95-98 &pipe;Orc &pipe;+4 &pipe;+0 &pipe;+0 &nl;99 &pipe;Troglodyte &pipe;+0 &pipe;-2 &pipe;+4 &nl;100 &pipe;Other &pipe;? &pipe;? &pipe;? &nl;The reincarnated creature gains all abilities associated with its new form, including forms of movement and speeds, natural armor, natural attacks, extraordinary abilities, and the like, but it doesn't automatically speak the language of the new form.  A wish or a miracle spell can restore a reincarnated character to his or her original form. Material Component: Rare oils and unguents worth a total of least 1,000 gp, spread over the remains.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Dead creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "COST",
+        "value": "1000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsP-R"
+      },
+      {
+        "key": "DESC",
+        "value": "Brings dead subject back in a random body.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "With this spell, you bring back a dead creature in another body, provided that its death occurred no more than one week before the casting of the spell and the subject's soul is free and willing to return. If the subject's soul is not willing to return, the spell does not work; therefore, a subject that wants to return receives no saving throw. Since the dead creature is returning in a new body, all physical ills and afflictions are repaired. The condition of the remains is not a factor. So long as some small portion of the creature's body still exists, it can be reincarnated, but the portion receiving the spell must have been part of the creature's body at the time of death. The magic of the spell creates an entirely new young adult body for the soul to inhabit from the natural elements at hand. This process takes 1 hour to complete.  When the body is ready, the subject is reincarnated. A reincarnated creature recalls the majority of its former life and form. It retains any class abilities, feats, or skill ranks it formerly possessed. Its class, base attack bonus, base save bonuses, and hit points are unchanged. Strength, Dexterity, and Constitution scores depend partly on the new body. First eliminate the subject's racial adjustments [since it is no longer of his previous race] and then apply the adjustments found below to its remaining ability scores. The subject's level [or Hit Dice] is reduced by 1. If the subject was 1st level, its new Constitution score is reduced by 2. [If this reduction would put its Con at 0 or lower, it can't be reincarnated]. This level/HD loss or Constitution loss cannot be repaired by any means. It's possible for the change in the subject's ability scores to make it difficult for it to pursue its previous character class. If this is the case, the subject is well advised to become a multiclass character. For a humanoid creature, the new incarnation is determined using the following table. For nonhumanoid creatures, a similar table of creatures of the same type should be created. A creature that has been turned into an undead creature or killed by a death effect can't be returned to life by this spell.  Constructs, elementals, outsiders, and undead creatures can't be reincarnated. The spell cannot bring back a creature who has died of old age. &nl;d%% &pipe;Incarnation &pipe;Str &pipe;Dex &pipe;Con &nl;01 &pipe;Bugbear &pipe;+4 &pipe;+2 &pipe;+2 &nl;02-13 &pipe;Dwarf &pipe;+0 &pipe;+0 &pipe;+2 &nl;14-25 &pipe;Elf &pipe;+0 &pipe;+2 &pipe;-2 &nl;26 &pipe;Gnoll &pipe;+4 &pipe;+0 &pipe;+2 &nl;27-38 &pipe;Gnome &pipe;-2 &pipe;+0 &pipe;+2 &nl;39-42 &pipe;Goblin &pipe;-2 &pipe;+2 &pipe;+0 &nl;43-52 &pipe;Half-elf &pipe;+0 &pipe;+0 &pipe;+0 &nl;53-62 &pipe;Half-orc &pipe;+2 &pipe;+0 &pipe;+0 &nl;63-74 &pipe;Halfling &pipe;-2 &pipe;+2 &pipe;+0 &nl;75-89 &pipe;Human &pipe;+0 &pipe;+0 &pipe;+0 &nl;90-93 &pipe;Kobold &pipe;-4 &pipe;+2 &pipe;-2 &nl;94 &pipe;Lizardfolk &pipe;+2 &pipe;+0 &pipe;+2 &nl;95-98 &pipe;Orc &pipe;+4 &pipe;+0 &pipe;+0 &nl;99 &pipe;Troglodyte &pipe;+0 &pipe;-2 &pipe;+4 &nl;100 &pipe;Other &pipe;? &pipe;? &pipe;? &nl;The reincarnated creature gains all abilities associated with its new form, including forms of movement and speeds, natural armor, natural attacks, extraordinary abilities, and the like, but it doesn't automatically speak the language of the new form.  A wish or a miracle spell can restore a reincarnated character to his or her original form. Material Component: Rare oils and unguents worth a total of least 1,000 gp, spread over the remains.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 442,
+    "record_key": "Reincarnate"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

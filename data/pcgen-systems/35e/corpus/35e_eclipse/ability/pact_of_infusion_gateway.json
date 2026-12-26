@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Pact ~ Infusion ~ Gateway",
+    "name": "Pact of Infusion / Gateway",
+    "description": "makes you a living nexus for your patron's power. Whenever you use your power it or its minions may project their powers through you or even use you as an actual gateway to visit the material plane. It's even possible that other creatures may be pulled through. While this can be both helpful and harmful, it's probably a good thing that the scale of the gateway is limited by how much power you use.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pact ~ Infusion ~ Gateway"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_2t"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.Pact"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PactLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "makes you a living nexus for your patron's power. Whenever you use your power it or its minions may project their powers through you or even use you as an actual gateway to visit the material plane. It's even possible that other creatures may be pulled through. While this can be both helpful and harmful, it's probably a good thing that the scale of the gateway is limited by how much power you use."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Pact"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Advanced Witchcraft Ability|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PactLevel|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.112"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 630,
+    "record_key": "Pact ~ Infusion ~ Gateway"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

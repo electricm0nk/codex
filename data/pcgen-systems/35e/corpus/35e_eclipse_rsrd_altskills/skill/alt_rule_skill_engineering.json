@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Engineering",
+    "name": "Engineering",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Engineering"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Engineering"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Knowledge/Architecture and Engineering, building and operating siege engines, machinery, mills, clockwork, hydraulics, pneumatics, deducing things about structures (such as locating secret rooms, passages, and doors), finding weak points to attack (can effectively double damage against inanimate objects with a GMO check), building gadgets, and working with pretty much anything else mechanical. Engineers may specify one quasi-magical gadget they routinely carry for every three full ranks in engineering that they carry, and may trade these out given a week or two. If you want a pocket full of smoke pellets, a clockwork mechanism that fast-reloads your heavy crossbow five times before it needs ten minutes rewinding, a spring-loaded sleeve-grapnel, a sword that can fire it's blade at an opponent, sneezing powder, and other gizmos, then this is the skill for you."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 17,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Engineering|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Engineering),Full Skill Buy (Alt Rule Skill ~ Engineering)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Engineering"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Engineering"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Knowledge/Architecture and Engineering, building and operating siege engines, machinery, mills, clockwork, hydraulics, pneumatics, deducing things about structures (such as locating secret rooms, passages, and doors), finding weak points to attack (can effectively double damage against inanimate objects with a GMO check), building gadgets, and working with pretty much anything else mechanical. Engineers may specify one quasi-magical gadget they routinely carry for every three full ranks in engineering that they carry, and may trade these out given a week or two. If you want a pocket full of smoke pellets, a clockwork mechanism that fast-reloads your heavy crossbow five times before it needs ten minutes rewinding, a spring-loaded sleeve-grapnel, a sword that can fire it's blade at an opponent, sneezing powder, and other gizmos, then this is the skill for you."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Engineering|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Engineering),Full Skill Buy (Alt Rule Skill ~ Engineering)"
+      }
+    ],
+    "description": "Includes Knowledge/Architecture and Engineering, building and operating siege engines, machinery, mills, clockwork, hydraulics, pneumatics, deducing things about structures (such as locating secret rooms, passages, and doors), finding weak points to attack (can effectively double damage against inanimate objects with a GMO check), building gadgets, and working with pretty much anything else mechanical. Engineers may specify one quasi-magical gadget they routinely carry for every three full ranks in engineering that they carry, and may trade these out given a week or two. If you want a pocket full of smoke pellets, a clockwork mechanism that fast-reloads your heavy crossbow five times before it needs ten minutes rewinding, a spring-loaded sleeve-grapnel, a sword that can fire it's blade at an opponent, sneezing powder, and other gizmos, then this is the skill for you."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 12,
+    "record_key": "Alt Rule Skill ~ Engineering"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

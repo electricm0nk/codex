@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Drow ~ Spell-Like Abilities",
+    "name": "Spell-Like Abilities",
+    "description": "Drow can use the following spell-like abilities once per day: dancing lights, darkness, faerie fire. Caster level equals the drow's class levels.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drow ~ Spell-Like Abilities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RaceTrait.ElfRaceTrait"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DancingLightsTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DarknessTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FaerieFireTimes|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=DancingLightsTimes|CASTERLEVEL=TL|Dancing Lights,10+CHA|PRESTAT:1,INT=10"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=DarknessTimes|CASTERLEVEL=TL|Darkness,12+CHA|PRESTAT:1,INT=10"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=FaerieFireTimes|CASTERLEVEL=TL|Faerie Fire,11+CHA|PRESTAT:1,INT=10"
+      },
+      {
+        "key": "DESC",
+        "value": "Drow can use the following spell-like abilities once per day: dancing lights, darkness, faerie fire. Caster level equals the drow's class levels."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DancingLightsTimes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarknessTimes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FaerieFireTimes|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 574,
+    "record_key": "Drow ~ Spell-Like Abilities"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

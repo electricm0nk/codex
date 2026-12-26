@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Turn Air",
+    "name": "Turn Air",
+    "description": "%1/day (turn level %2) (turn damage %3d%4+%5)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ClericClassFeatures.SpecialAttack.Turning.TurnAir"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckAir|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesAir|TurnLevelAir|TurnDiceAir|TurnDieSizeAir|TurnDamagePlusAir"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesAir|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelAir|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceAir|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeAir|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusAir|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckAir|TurnCheckBase"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnType|Turn"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnKind|Air"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnTimes|%1|TurnTimesAir"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnLevel|%1|TurnLevelAir"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnDamage|%1d%2+%3|TurnDiceAir|TurnDieSizeAir|TurnDamagePlusAir"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnCheck|%1|TurnCheckAir"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnNotes|You destroy Air creatures with total hit dice up to %1.|TurnLevelAir/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 178,
+    "record_key": "Turn Air"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Panicked",
+    "name": "Panicked",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdconditionsummary"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "You are panicked and must drop anything you hold and flee at top speed from the source of your fear"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SAVE|Fortitude,Reflex,Will|-2|TYPE=Morale"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SKILL|TYPE=Strength,TYPE=Dexterity,TYPE=Constitution,TYPE=Intelligence,TYPE=Wisdom,TYPE=Charisma|-2"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_templates_types.lst",
+    "sha256": "3c0cf2432bc4a1fb48c65ddd7e361e19f9df6373418988a875d46a1b3e066a21",
+    "line": 71,
+    "record_key": "Panicked"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

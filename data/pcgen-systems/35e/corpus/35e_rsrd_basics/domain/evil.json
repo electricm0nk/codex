@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Evil",
+    "name": "Evil",
+    "raw_tokens": [
+      {
+        "key": "PREALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Aura of Evil"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|DESCRIPTOR.Evil|1|PRERULE:1,SYS_DOMAIN"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AuraEvil|AlignmentAuraBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellListI"
+      },
+      {
+        "key": "DESC",
+        "value": "You cast evil spells at +1 caster level."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Evil=1|Protection from Good|Evil=2|Desecrate|Evil=3|Magic Circle against Good|Evil=4|Unholy Blight|Evil=5|Dispel Good|Evil=6|Create Undead|Evil=7|Blasphemy|Evil=8|Unholy Aura|Evil=9|Summon Monster IX"
+      }
+    ],
+    "description": "You cast evil spells at +1 caster level."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_domains.lst",
+    "sha256": "bea45d888b7da2c0e09c5354984eb82c910bcbbb29df053adbeb9b63fa8c1711",
+    "line": 12,
+    "record_key": "Evil"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

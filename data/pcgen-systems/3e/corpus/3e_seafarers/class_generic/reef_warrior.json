@@ -1,0 +1,246 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:37Z",
+  "data": {
+    "key": "Reef Warrior",
+    "name": "Reef Warrior",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|RfW"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 9,
+        "head": "CLASS:Reef Warrior",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Skill Focus (Swim)"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LN,NG,TN"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Elf%"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Swim=6,Hide=4"
+          },
+          {
+            "key": "PRETEMPLATE",
+            "value": "1,Coral Elf"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "CLASS:Reef Warrior",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Heal|Hide|Intimidate|Listen|Scry|Search|Spot|Swim"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Reef Bonding"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Coral Skin +%|CoralSkin"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|CoralSkin|TYPE=NaturalArmor"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CoralSkin|CL/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "CoralSkin|0"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Sustenance (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Alien Presence % (Ex)|AlienPresence"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CHA|AlienPresence"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AlienPresence|-1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AlienPresence|0"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Meld (Su)"
+          },
+          {
+            "key": "SAB",
+            "value": "Reef Attunement (Su)"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AlienPresence|-1"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spikes (Su)"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AlienPresence|-1"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Reefwalking (Sp)"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AlienPresence|-1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_classes_prestige.lst",
+    "sha256": "c365fd832d423218ec76ac0e42bb2396a36a593d96ba7967ad62bdab7125372e",
+    "line": 7,
+    "record_key": "Reef Warrior"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

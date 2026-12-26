@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Chaotic Magic",
+    "name": "Chaotic Magic",
+    "description": "Your magic seethes with chaotic energy, difficult to control but equally difficult to counter.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest.Metamagic"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Ability to cast spells.Must be of chaotic alignment. You must visit aplane with a strong, inherently chaotic element, and cast a spell of your highest level but remain in absolute control of it for the spell's duration."
+      },
+      {
+        "key": "DESC",
+        "value": "Your magic seethes with chaotic energy, difficult to control but equally difficult to counter."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.135"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 13,
+    "record_key": "Chaotic Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

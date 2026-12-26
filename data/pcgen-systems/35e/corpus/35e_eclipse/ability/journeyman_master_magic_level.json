@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Journeyman ~ Master ~ Magic Level",
+    "name": "Journeyman / Master / Magic Level",
+    "description": "You may buy abilities of the chosen type as if you were two levels higher.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Journeyman ~ Master ~ Magic Level"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Jack Of All Trades_5b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Journeyman ~ Magic Level"
+      },
+      {
+        "key": "DESC",
+        "value": "You may buy abilities of the chosen type as if you were two levels higher."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EclipseMagicLvlMax|1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 535,
+    "record_key": "Journeyman ~ Master ~ Magic Level"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

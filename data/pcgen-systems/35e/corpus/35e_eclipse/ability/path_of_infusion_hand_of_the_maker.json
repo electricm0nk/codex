@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Infusion ~ Hand of the Maker",
+    "name": "Path of Infusion / Hand of the Maker",
+    "description": "(6 CP). You may expend a Channeling attempt to create (positive energy) up to (Magnitude) cubic feet of inanimate material. Unfortunately, creation costs 1 XP per 5 GP value of the materials created above 25 GP to make real and permanent items. If the required amount is not spent created items persist for only [Intensity] hours. Attempting to entrap a creature allows a save. Using positive energy on a creature provides the effects of Regeneration and Greater Restoration at Caster Level equal to (Intensity) and heals (Magnitude) points of damage. All of these effects have a range of 60 feet and targets may make a Reflex save %1 (DC 15 + Cha Mod) if this is relevant.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Infusion ~ Hand of the Maker"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_6d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutputOfInfusions"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Infusion ~ Living Matrix"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to create (positive energy) up to (Magnitude) cubic feet of inanimate material. Unfortunately, creation costs 1 XP per 5 GP value of the materials created above 25 GP to make real and permanent items. If the required amount is not spent created items persist for only [Intensity] hours. Attempting to entrap a creature allows a save. Using positive energy on a creature provides the effects of Regeneration and Greater Restoration at Caster Level equal to (Intensity) and heals (Magnitude) points of damage. All of these effects have a range of 60 feet and targets may make a Reflex save %1 (DC 15 + Cha Mod) if this is relevant.|15+CHA"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 148,
+    "record_key": "Path of Infusion ~ Hand of the Maker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

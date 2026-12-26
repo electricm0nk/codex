@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Mentor",
+    "name": "Mentor",
+    "description": "(6 CP). You receive special training from some individual or group, whether natural or supernatural. As long as you obey the dictates of your trainer(s) - taking on odd missions for the ancestor spirits who show up to teach you, following the rituals of the sect, or whatever other requirements the Game Master imposes - you gain a 10%% bonus on all earned experience.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Mentor_1a"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Mentor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You receive special training from some individual or group, whether natural or supernatural. As long as you obey the dictates of your trainer(s) - taking on odd missions for the ancestor spirits who show up to teach you, following the rituals of the sect, or whatever other requirements the Game Master imposes - you gain a 10%% bonus on all earned experience."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 574,
+    "record_key": "Mentor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

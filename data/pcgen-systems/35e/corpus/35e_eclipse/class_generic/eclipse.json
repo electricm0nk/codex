@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Eclipse",
+    "name": "Eclipse",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "1"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC.Eclipse"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EclipseClass|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EclipseClass|1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|EPB"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 141,
+        "head": "CLASS:Eclipse",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Eclipse|CL"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "1:REPEATLEVEL:1|SKIP=0|MAX=20",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "SKILLPOINTS"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_class.lst",
+    "sha256": "1f1c679cb9451b0730f8a154d25eefdd335a0d0addc15407ebe52e8a74524f7e",
+    "line": 139,
+    "record_key": "Eclipse"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

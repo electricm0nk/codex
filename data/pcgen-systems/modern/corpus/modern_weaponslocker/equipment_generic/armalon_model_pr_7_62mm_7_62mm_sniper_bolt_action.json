@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "Armalon Model PR 7.62mm (7.62mm Sniper Bolt-Action)",
+    "name": "Armalon Model PR 7.62mm (7.62mm Sniper Bolt-Action)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Armalon Model PR (7.62mm Sniper Bolt-Action)"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Armalon Model PR"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Sniper.Container.Ballistic.Military.BoltAction.Projectile.Personal.Longarm"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=20"
+      },
+      {
+        "key": "COST",
+        "value": "22"
+      },
+      {
+        "key": "WT",
+        "value": "12"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d10"
+      },
+      {
+        "key": "RANGE",
+        "value": "100"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine 30,Lic(+1)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|Single"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_sniper.lst",
+    "sha256": "a10529e068d5ac15c7135974e6995c6f906f50a406e65e3529076258942271ff",
+    "line": 12,
+    "record_key": "Armalon Model PR 7.62mm (7.62mm Sniper Bolt-Action)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

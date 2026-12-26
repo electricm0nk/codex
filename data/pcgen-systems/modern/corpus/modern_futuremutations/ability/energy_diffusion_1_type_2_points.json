@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:23:49Z",
+  "data": {
+    "key": "Energy Diffusion (1 Type/2 points)",
+    "name": "Energy Diffusion (1 Type/2 points)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Energy Diffusion (1 Type)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MinorMutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Mutation,Energy Diffusion (2 Types/2 points),Energy Absorption (1 Type/4 points),Energy Absorption (2 Types/4 points)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MutantEnergyAbsorption|0"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Resistance (Acid)|Resistance (Cold)|Resistance (Electricity)|Resistance (Fire)|Resistance (Sonic)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MutantEnergyAbsorption|10"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mutations/futuremutations_feats.lst",
+    "sha256": "da5ab48e408d9ad4467ccab8caea8a2c92b3aaaefb7572c0213ba9663b7e8e81",
+    "line": 24,
+    "record_key": "Energy Diffusion (1 Type/2 points)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

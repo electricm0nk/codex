@@ -1,0 +1,372 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:21Z",
+  "data": {
+    "key": "Totem",
+    "name": "Totem",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")*3)/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Ttm"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 7,
+        "head": "CLASS:Totem",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "TN"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must be Human or Humaniod that has been transformed into an animal. Must be committed to the ideals of the Reborn. Must go through the Ritual of Rebirth."
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "head": "CLASS:Totem",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Animal Empathy|Bluff|Climb|Concentration|Diplomacy|Heal|Intuit Direction|Listen|Sense Motive|Spot|Swim|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "CLASS:Totem",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4|LEVEL=5"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Totem|classlevel(\"APPLIEDAS=NONEPIC\")"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Cloak of Nature (Su)"
+          },
+          {
+            "key": "SAB",
+            "value": "Divine Health (Ex)"
+          },
+          {
+            "key": "SAB",
+            "value": "Fixed Form (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "3/+1|PREVAREQ:classlevel(\"APPLIEDAS=NONEPIC\"),2"
+          },
+          {
+            "key": "SAB",
+            "value": "Universal Speech (Sp)"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "5/+1|PREVAREQ:classlevel(\"APPLIEDAS=NONEPIC\"),3"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "7/+1|PREVAREQ:classlevel(\"APPLIEDAS=NONEPIC\"),4"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "7/+2|PREVAREQ:classlevel(\"APPLIEDAS=NONEPIC\"),5"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "9/+2|PREVAREQ:classlevel(\"APPLIEDAS=NONEPIC\"),6"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "12/+2|PREVAREQ:classlevel(\"APPLIEDAS=NONEPIC\"),7"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "15/+2|PREVAREQ:classlevel(\"APPLIEDAS=NONEPIC\"),8"
+          },
+          {
+            "key": "SAB",
+            "value": "Cloak of Majesty (Su)"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "15/+3|PREVAREQ:classlevel(\"APPLIEDAS=NONEPIC\"),9"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "20/+3|PREVAREQ:classlevel(\"APPLIEDAS=NONEPIC\"),10"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,6"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,6"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,6,6"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,6,6"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,2,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,6,6,6"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,2,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,6,6,6"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,2,1,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,6,6,6,6"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,2,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,6,6,6,6"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,2,2,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,6,6,6,6,5"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsclasses.lst",
+    "sha256": "4fc4baa4af94f4f045c5eae3a4e9bd6be6c4187743947d9f6963d328a9645623",
+    "line": 5,
+    "record_key": "Totem"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

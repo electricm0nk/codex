@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "PLUS_9_WEAP",
+    "name": "+9 (Enhancement to Weapon or Ammunition)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "PLUS_9_WEAP"
+      },
+      {
+        "key": "FORMATCAT",
+        "value": "MIDDLE"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=+9"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "9"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Masterwork.Enhancement.Magic.Epic.Plus9"
+      },
+      {
+        "key": "REPLACES",
+        "value": "PLUS1W,PLUS2W,PLUS3W,PLUS4W,PLUS5W,PLUS_6_WEAP,PLUS_7_WEAP,PLUS_8_WEAP,PLUS_10_WEAP,MWORKW"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD EpicMagicItems"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE=Ammunition|400*PLUSTOTAL*PLUSTOTAL"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE=Weapon|20000*HEADPLUSTOTAL*HEADPLUSTOTAL"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE=Ammunition|6|!PRETYPE:1,EQMODTYPE=MasterworkQuality"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE=Weapon|300|!PRETYPE:1,EQMODTYPE=MasterworkQuality"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|9|TYPE=Enhancement"
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "NO"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equipmods_epic_enhancing.lst",
+    "sha256": "e5335cf0fcfcea092b1fe078190da050f7fa918013ff2523ecbf5660397aa615",
+    "line": 18,
+    "record_key": "PLUS_9_WEAP"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

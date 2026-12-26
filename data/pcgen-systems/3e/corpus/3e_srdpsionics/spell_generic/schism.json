@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Schism",
+    "name": "Schism",
+    "description": "Splits your mind into two independently functional parts",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "Splits your mind into two independently functional parts|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 557,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester's mind splits into two independent parts. Each part functions in complete autonomy, like two characters in one body. The newly partitioned mind does not control the body physically but is free to take one partial action each round that is completely mental (such as manifesting a power). Both minds communicate with each other telepathically. Both can use psionic powers, even at the same time, although both draw from the same power point pool. All powers manifested by the newly partitioned personality cost a number of power points equal to their standard cost +2. This effect allows the character to take an extra partial action each round, either before or after his or her regular action, as long as that action is the manifestation of a power or some other nonphysical activity. Manifesting powers in threatened areas still provokes attacks of opportunity.  If the manifester is subjected to a compulsion or charm effect while of two minds, make a second saving throw if the manifester fails the first. If both fail, then schism ends and the character is affected normally by the power. If one fails, the other part of the character's mind is still free to act normally. Note: The spell haste does not function on a \"split-minded\" creature due to its fragmented consciousness. Other spells and powers designated by the DM are likewise unlikely to function, or at the very best, to affect only one of the personalities.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "Splits your mind into two independently functional parts|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester's mind splits into two independent parts. Each part functions in complete autonomy, like two characters in one body. The newly partitioned mind does not control the body physically but is free to take one partial action each round that is completely mental (such as manifesting a power). Both minds communicate with each other telepathically. Both can use psionic powers, even at the same time, although both draw from the same power point pool. All powers manifested by the newly partitioned personality cost a number of power points equal to their standard cost +2. This effect allows the character to take an extra partial action each round, either before or after his or her regular action, as long as that action is the manifestation of a power or some other nonphysical activity. Manifesting powers in threatened areas still provokes attacks of opportunity.  If the manifester is subjected to a compulsion or charm effect while of two minds, make a second saving throw if the manifester fails the first. If both fail, then schism ends and the character is affected normally by the power. If one fails, the other part of the character's mind is still free to act normally. Note: The spell haste does not function on a \"split-minded\" creature due to its fragmented consciousness. Other spells and powers designated by the DM are likewise unlikely to function, or at the very best, to affect only one of the personalities.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 252,
+    "record_key": "Schism"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

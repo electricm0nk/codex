@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "Racial Traits ~ Dwarf",
+    "name": "Dwarf Racial Traits",
+    "description": "+%1 racial bonus on saving throws against poison.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racial Traits ~ Dwarf"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.DwarfRacialTrait"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 158,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+%1 racial bonus on saving throws against poison.|DwarfPoisonSaveBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf Poison Resistance"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 159,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;+%1 racial bonus on saving throws against spells and spell-like effects.|DwarfSpellSaveBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf Spell Resistance"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 160,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;+%1 racial bonus on attack rolls against orcs and goblinoids.|DwarfRacialCombatBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf Attacks"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 161,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;+%1 dodge bonus against giants.|DwarfDodgeGiantBonus|PREABILITY:1,CATEGORY=Special Ability,Dodge Giant"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 162,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;+%1 racial bonus on Appraise checks that are related to stone or metal items.|DwarfAppraiseSkillBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf Appraise"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 163,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;+%1 racial bonus on Craft checks that are related to stone or metal.|DwarfCraftSkillBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf Craft"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racial Traits ~ Dwarf"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.DwarfRacialTrait"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 racial bonus on saving throws against poison.|DwarfPoisonSaveBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf Poison Resistance"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+%1 racial bonus on saving throws against spells and spell-like effects.|DwarfSpellSaveBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf Spell Resistance"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+%1 racial bonus on attack rolls against orcs and goblinoids.|DwarfRacialCombatBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf Attacks"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+%1 dodge bonus against giants.|DwarfDodgeGiantBonus|PREABILITY:1,CATEGORY=Special Ability,Dodge Giant"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+%1 racial bonus on Appraise checks that are related to stone or metal items.|DwarfAppraiseSkillBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf Appraise"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+%1 racial bonus on Craft checks that are related to stone or metal.|DwarfCraftSkillBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf Craft"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 157,
+    "record_key": "Racial Traits ~ Dwarf"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

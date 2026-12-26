@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:13Z",
+  "data": {
+    "key": "Defile Alter",
+    "name": "Defile Alter",
+    "description": "This spell imbues a bone altar with an unholy aura. Not only does it become available as a material component for related spells, it also has the power to drive mad any creature (except minotaurs) who so much as glances at it.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Adept,Cleric=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "8 hours"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch/Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Bone Altar/Target Creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanant/until target is removed from sight of altar."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None/Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell imbues a bone altar with an unholy aura. Not only does it become available as a material component for related spells, it also has the power to drive mad any creature (except minotaurs) who so much as glances at it."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurspells.lst",
+    "sha256": "4b9e050a84159a987ba53ffd6ddd7ec8ce76f52161ca5b1d581cea5289dcf0ca",
+    "line": 5,
+    "record_key": "Defile Alter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

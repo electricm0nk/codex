@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "FAERIES_BANE_FEY",
+    "name": "Fey Bane",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "FAERIES_BANE_FEY"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT,DAMAGE|2|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "enhancement bonus of +2 and deals additional 2d6 damage to fey"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_equipmods.lst",
+    "sha256": "4bc80f5915697e4fa56072fb866f1975453eb5e70af00c72f11b67e8bbfd9886",
+    "line": 25,
+    "record_key": "FAERIES_BANE_FEY"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

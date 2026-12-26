@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Weapon Focus",
+    "name": "Weapon Focus",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Weapon Focus",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=%LIST|TOHIT|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=%LIST|TOHIT|1|TYPE=WeaponFocus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_mods.lst",
+    "sha256": "506965e1915d75ff4d44279e4d021fdc8e9099d20699ab1a22dc455e8951250a",
+    "line": 32,
+    "record_key": "CATEGORY=FEAT|Weapon Focus.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

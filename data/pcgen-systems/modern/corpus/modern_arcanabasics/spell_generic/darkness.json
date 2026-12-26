@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Darkness",
+    "name": "Darkness",
+    "description": "Causes an object to radiate darkness out to a 20-foot radius.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Holy Unholy Knight,Mystic=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Darkness"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Object touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 88,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Causes an object to radiate darkness out to a 20-foot radius.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 150,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell causes an object to radiate darkness out to a 20- foot radius. Not even creatures who can normally see in the dark (such as with darkvision) can see in an area shrouded in magical darkness. Normal lights (flashlights, candles, lanterns, and so forth) do not illuminate the darkened area, nor do light spells of lower level (such as light and dancing lights). Darkness and the 2nd-level spell daylight cancel each other, leaving whatever light conditions normally prevail in the overlapping areas of the spells. If the spell is cast on a small object that is then placed inside or under a lightproof covering, the spell's effects are blocked until the covering is removed. Darkness counters or dispels any light spell of equal or lower level.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Holy Unholy Knight,Mystic=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Darkness"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Object touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Causes an object to radiate darkness out to a 20-foot radius.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell causes an object to radiate darkness out to a 20- foot radius. Not even creatures who can normally see in the dark (such as with darkvision) can see in an area shrouded in magical darkness. Normal lights (flashlights, candles, lanterns, and so forth) do not illuminate the darkened area, nor do light spells of lower level (such as light and dancing lights). Darkness and the 2nd-level spell daylight cancel each other, leaving whatever light conditions normally prevail in the overlapping areas of the spells. If the spell is cast on a small object that is then placed inside or under a lightproof covering, the spell's effects are blocked until the covering is removed. Darkness counters or dispels any light spell of equal or lower level.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 11,
+    "record_key": "Darkness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

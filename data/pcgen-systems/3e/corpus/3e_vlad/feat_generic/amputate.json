@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:50Z",
+  "data": {
+    "key": "Amputate",
+    "name": "Amputate",
+    "description": "This is the brutal but often necessary task of removing a shattered or sevearly injured limb either because it is ruined or to prevent the onset of gangrene.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Heal=8"
+      },
+      {
+        "key": "DESC",
+        "value": "This is the brutal but often necessary task of removing a shattered or sevearly injured limb either because it is ruined or to prevent the onset of gangrene."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/vlad_the_impaler/vlad_feats.lst",
+    "sha256": "277c40c9b494df8ec7802fd6ac94af228ffc66a345613ed95762dcfbaaff4c07",
+    "line": 7,
+    "record_key": "Amputate"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

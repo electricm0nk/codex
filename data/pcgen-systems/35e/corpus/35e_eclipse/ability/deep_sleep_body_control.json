@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Deep Sleep ~ Body Control",
+    "name": "Deep Sleep / Body Control",
+    "description": "(+6 CP) allows the character to reduce his or her need for sleep, oxygen, food, and water to one quarter normal, or to resist poisons, with a successful Wis (DC 15) check. Unfortunately, this requires sinking into a meditative trance. Acting while maintaining such a state requires the use of 1 Power or 1/4th point of Mana per round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deep Sleep ~ Body Control"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Deep Sleep_1f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Deep Sleep"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) allows the character to reduce his or her need for sleep, oxygen, food, and water to one quarter normal, or to resist poisons, with a successful Wis (DC 15) check. Unfortunately, this requires sinking into a meditative trance. Acting while maintaining such a state requires the use of 1 Power or 1/4th point of Mana per round."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 240,
+    "record_key": "Deep Sleep ~ Body Control"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

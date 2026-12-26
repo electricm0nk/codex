@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Shapeshift ~ Shrink ~ Microscale",
+    "name": "Shapeshift / Shrink / Microscale",
+    "description": "For +12 CP this may be extended to microscale forms",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shapeshift ~ Shrink ~ Microscale"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Shapeshift_2g"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Shapeshift,Shapeshift ~ Shrink ~ Fine"
+      },
+      {
+        "key": "DESC",
+        "value": "For +12 CP this may be extended to microscale forms"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShapeshiftShrink|1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 730,
+    "record_key": "Shapeshift ~ Shrink ~ Microscale"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

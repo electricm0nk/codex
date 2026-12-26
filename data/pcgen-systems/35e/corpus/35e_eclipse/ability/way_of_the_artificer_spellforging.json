@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of the Artificer ~ Spellforging",
+    "name": "Way of the Artificer / Spellforging",
+    "description": "(+6 CP, requires Charmsmith). Spellforging allows the user to imbue items with minor magical properties. He or she can make items other than scrolls worth up to 4000 GP. Mundane costs for masterwork items or materials are irrelevant; only the magical costs matter when computing this limit. The user must fulfill any prerequisite requirements other than the usual Create Item Path. Spellforgers usually make \"Talismans\" instead of \"Potions,\" but they work the same way.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of the Artificer ~ Spellforging"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_1c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayoftheArtificer"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of the Artificer ~ Charmsmith"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Charmsmith). Spellforging allows the user to imbue items with minor magical properties. He or she can make items other than scrolls worth up to 4000 GP. Mundane costs for masterwork items or materials are irrelevant; only the magical costs matter when computing this limit. The user must fulfill any prerequisite requirements other than the usual Create Item Path. Spellforgers usually make \"Talismans\" instead of \"Potions,\" but they work the same way."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Character Points|VIRTUAL|Way of the Artificer ~ Dragonsmith|PREABILITY:1,CATEGORY=FEAT,TYPE=ItemCreation"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Character Points|VIRTUAL|Way of the Artificer ~ Dragonsmith|PREABILITY:1,CATEGORY=Special Ability,TYPE=ItemCreation"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.92"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 437,
+    "record_key": "Way of the Artificer ~ Spellforging"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

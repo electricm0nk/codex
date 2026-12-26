@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Pact ~ Infusion ~ Possession",
+    "name": "Pact of Infusion / Possession",
+    "description": "takes hold of the character at various intervals. On the bright side, the GM can sometimes take actions for the character when he or she's been rendered unconscious or stunned. On the downside, this causes the character to sometimes take actions he or she doesn't want to. NPC's sometimes go mad from the mental strain, but most PC's are made of tougher stuff.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pact ~ Infusion ~ Possession"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_2v"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.Pact"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PactLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "takes hold of the character at various intervals. On the bright side, the GM can sometimes take actions for the character when he or she's been rendered unconscious or stunned. On the downside, this causes the character to sometimes take actions he or she doesn't want to. NPC's sometimes go mad from the mental strain, but most PC's are made of tougher stuff."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Pact"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Advanced Witchcraft Ability|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PactLevel|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.112"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 632,
+    "record_key": "Pact ~ Infusion ~ Possession"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "PLUS3S",
+    "name": "PLUS3S",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment_modifier",
+      "key": "PLUS3S",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "REPLACES",
+        "value": "PLUS1S,PLUS2S,PLUS4S,PLUS5S,PLUS_6_SHLD,PLUS_7_SHLD,PLUS_8_SHLD,PLUS_9_SHLD,PLUS_10_SHLD,MWORKA"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE=Shield|10000*PLUSTOTAL*PLUSTOTAL-1000*PLUSTOTAL*PLUSTOTAL|PREMULT:1,[PRETYPE:1,Epic],[PREVARGTEQ:PLUSTOTAL,11]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equipmods_epic_enhancing.lst",
+    "sha256": "e5335cf0fcfcea092b1fe078190da050f7fa918013ff2523ecbf5660397aa615",
+    "line": 129,
+    "record_key": "PLUS3S.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Cross-Training",
+    "name": "Cross-Training",
+    "description": "You are fanatically dedicated to improving some aspects of yourself, while being willing to let other aspects atrophy",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.GentleWarrior.Survivalist"
+      },
+      {
+        "key": "DESC",
+        "value": "You are fanatically dedicated to improving some aspects of yourself, while being willing to let other aspects atrophy"
+      },
+      {
+        "key": "ADD",
+        "value": "ABILITY|FEAT|NORMAL|Raise Abilities"
+      },
+      {
+        "key": "ADD",
+        "value": "ABILITY|FEAT|NORMAL|Lower Ability"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats.lst",
+    "sha256": "d0b6654e7f7876688f8ba6150d9f5c80fb420b8c08e8625c5d3dbb08dd536b08",
+    "line": 14,
+    "record_key": "Cross-Training"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

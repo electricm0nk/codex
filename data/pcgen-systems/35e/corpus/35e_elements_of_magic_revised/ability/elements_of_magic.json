@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:14Z",
+  "data": {
+    "key": "Elements of Magic",
+    "name": "Elements of Magic",
+    "description": "Base Magic Points (%1), Bonus Magic Points (%2), Total Magic Points (%3)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EOMCasterlevel|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CantripsPerDay|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BaseSpellPoints|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BonusSpellPoints|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TotalSpellPoints|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Base Magic Points (%1), Bonus Magic Points (%2), Total Magic Points (%3)|BaseSpellPoints|BonusSpellPoints|TotalSpellPoints"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Magic Points ~ Base|Magic Points ~ Bonus|Magic Points ~ Total"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Magical Tradition|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TotalSpellPoints|BaseSpellPoints+BonusSpellPoints"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/elements_of_magic_revised/eomr_abilities.lst",
+    "sha256": "596482a0d76e4846805f81fd323b656ae14834548b2832a3fb36a8f27f8fc832",
+    "line": 7,
+    "record_key": "Elements of Magic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

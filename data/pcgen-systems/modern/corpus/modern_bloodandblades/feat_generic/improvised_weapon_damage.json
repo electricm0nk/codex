@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Improvised Weapon Damage",
+    "name": "Improvised Weapon Damage",
+    "description": "Your kitchen is a veritable arsenal.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Improvised Implements"
+      },
+      {
+        "key": "DESC",
+        "value": "Your kitchen is a veritable arsenal."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_feats.lst",
+    "sha256": "d41ae2a7a0b83a8a6bcf67f9de79c8f50bacb1f70212eabf4df081ac9547ceeb",
+    "line": 9,
+    "record_key": "Improvised Weapon Damage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Brave's Guardian Spirit (Owl 2)",
+    "name": "Brave's Guardian Spirit (Owl 2)",
+    "description": "Add your Charisma modifier (if positive) to your roll when determining if you are eligible for the Harrowed Prestige Class.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Guardian2"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Brave's Guardian Spirit (Owl 1)"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Brave=17"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=17"
+      },
+      {
+        "key": "DESC",
+        "value": "Add your Charisma modifier (if positive) to your roll when determining if you are eligible for the Harrowed Prestige Class."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.111"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_abilities_classes.lst",
+    "sha256": "1d15321ad87f0f59e710731996e3b6302aa1430db3840932eed8d10378dc917f",
+    "line": 240,
+    "record_key": "Brave's Guardian Spirit (Owl 2)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

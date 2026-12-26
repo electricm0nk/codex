@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Fiendish",
+    "name": "Fiendish",
+    "raw_tokens": [
+      {
+        "key": "DR",
+        "value": "5/+1|PREHD:MIN=4,MAX=7"
+      },
+      {
+        "key": "DR",
+        "value": "5/+2|PREHD:MIN=8,MAX=11"
+      },
+      {
+        "key": "DR",
+        "value": "10/+3|PREHD:MIN=12"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Fiendish (Animal)|Fiendish (Vermin)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonsterstemplates"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|SR|min(25,HD*2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PREHD:MIN=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PREHD:MIN=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireResistanceBonus,ColdResistanceBonus|min(20,(floor((HD+4)/4)*5))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteGood|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance To Cold|Resistance To Fire|Smite Good"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_templates.lst",
+    "sha256": "74d4e10374dde365b42aee85da34d87880e2446fecc6b41b4da374eca0cfc4f9",
+    "line": 21,
+    "record_key": "Fiendish"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

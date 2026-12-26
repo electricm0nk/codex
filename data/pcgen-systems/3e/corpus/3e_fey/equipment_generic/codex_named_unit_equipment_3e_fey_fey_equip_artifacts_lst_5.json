@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:55:09Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_3e_fey_fey_equip_artifacts_lst_5)",
+    "name": "Codex-Named Unit (equipment_3e_fey_fey_equip_artifacts_lst_5)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Artifact.Major"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "SPROP",
+        "value": "Protection from Elements, Minor Golbe of Invulnerability"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_equip_artifacts.lst",
+    "sha256": "31d854f87a0cabcc2e7df7e338feca3a1e8801e4d8b3c0889b5e1a26947602f7",
+    "line": 5,
+    "record_key": "Codex-Named Unit (equipment_3e_fey_fey_equip_artifacts_lst_5)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_fey:fey_equip_artifacts.lst:5"
+  }
+}

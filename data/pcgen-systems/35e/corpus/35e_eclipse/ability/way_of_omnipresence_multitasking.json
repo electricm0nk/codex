@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of Omnipresence ~ Multitasking",
+    "name": "Way of Omnipresence / Multitasking",
+    "description": "(+6 CP, requires Ears of the Wind). You may use whatever divination, clairvoyance, or similar powers you possess to watch up to (character level) events, locations, or situations at once. You take no penalty for this, and may still act normally. In other words, you can easily focus as much mental effort as is needed on any one problem, without fragmenting your mind. Characters without clairvoyant powers may still listen to multiple sets of advisors, read several reports at once, keep an eye on the children, and practice fencing, all at the same time.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of Omnipresence ~ Multitasking"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_2b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.WayOfOmnipresence"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of Omnipresence ~ Ears of the Wind"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Ears of the Wind). You may use whatever divination, clairvoyance, or similar powers you possess to watch up to (character level) events, locations, or situations at once. You take no penalty for this, and may still act normally. In other words, you can easily focus as much mental effort as is needed on any one problem, without fragmenting your mind. Characters without clairvoyant powers may still listen to multiple sets of advisors, read several reports at once, keep an eye on the children, and practice fencing, all at the same time."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.73"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 214,
+    "record_key": "Way of Omnipresence ~ Multitasking"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

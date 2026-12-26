@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Psychic (Psychic Shield)",
+    "name": "Psychic Shield",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Psychic (Psychic Shield)"
+      },
+      {
+        "key": "KEY",
+        "value": "Psychic (Psychic Shield)"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "YES"
+      },
+      {
+        "key": "EXCLUSIVE",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.PsychicAbility.Psychic.PsychicWildTalent"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:PsychicBypass,1],[PREABILITY:1,CATEGORY=FEAT,Psychic Ability,Wild Talent Psychic (Psychic (Psychic Shield))]"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "skillinfo(\"TOTALRANK\",\"Psychic (Psychic Shield)\"),Skill_Rank_Cap_Psychic (Psychic Shield)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.348"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ Psychic (Psychic Shield)|var(\"SKILL.Psychic (Psychic Shield).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ Psychic (Psychic Shield)|skillinfo(\"TOTALRANK\", \"Psychic (Psychic Shield)\")|TYPE=Base"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_skills.lst",
+    "sha256": "4866bb9839dfe6f3863b030ca2c952f565ed69d75149696fa0cc967620f8aaa8",
+    "line": 105,
+    "record_key": "Psychic (Psychic Shield)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

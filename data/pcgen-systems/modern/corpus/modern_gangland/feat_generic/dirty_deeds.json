@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:54Z",
+  "data": {
+    "key": "Dirty Deeds",
+    "name": "Dirty Deeds",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeature"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Dirty Deeds +%d6|DirtyDeeds"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DirtyDeeds|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_system/gangland/gangland_feats_hidden.lst",
+    "sha256": "4f5acf17135b201e0bf71b2cd3f497fd9510cbed28b13a4b077dc7d7d3feccc4",
+    "line": 9,
+    "record_key": "Dirty Deeds"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,344 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "key": "Circle Walker",
+    "name": "Circle Walker",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.78"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|CWa"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 245,
+        "head": "CLASS:Circle Walker",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Doppelganger (DF)"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "See Text."
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 247,
+        "head": "CLASS:Circle Walker",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Bluff|TYPE=Craft|Diplomacy|Gather Information|Hide|Intimidate|Jump|TYPE=Knowledge|Listen|Move Silently|Open Lock|TYPE=Perform|TYPE=Profession|Search|Sense Motive|Speak Language|Spellcraft|Spot"
+          }
+        ]
+      },
+      {
+        "line": 249,
+        "head": "CLASS:Circle Walker",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Circle Walker|CL"
+          }
+        ]
+      },
+      {
+        "line": 250,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Circle Walker=1|Animate Rope,Cause Fear,Disguise Self,Ghost Sound,Magic Aura,Obscuring Mist,Silent Image,Ventriloquism"
+          }
+        ]
+      },
+      {
+        "line": 251,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Circle Walker=2|Cat's Grace,Darkness,Detect Thoughts,Hypnotic Pattern,Invisibility,Minor Image,Misdirection,Obscure Object,Rope Trick"
+          }
+        ]
+      },
+      {
+        "line": 252,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Circle Walker=3|Dispel Magic,Invisibility Sphere,Magic Circle against Chaos,Magic Circle against Evil,Magic Circle against Good,Magic Circle against Law,Major Image,Nondetection,Suggestion"
+          }
+        ]
+      },
+      {
+        "line": 253,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Circle Walker=4|Detect Scrying,Dimension Door,Hallucinatory Terrain,Illusory Wall,Invisibility (Greater),Polymorph,Scrying"
+          }
+        ]
+      },
+      {
+        "line": 255,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Face the Challenge"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Circle Walker Gift|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SmiteEvil|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SmiteGood|0"
+          }
+        ]
+      },
+      {
+        "line": 256,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,3"
+          }
+        ]
+      },
+      {
+        "line": 257,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,3,2"
+          },
+          {
+            "key": "SAB",
+            "value": "The Great Oath"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Circle Walker Gift|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Circle Walker Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 258,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,4,3"
+          }
+        ]
+      },
+      {
+        "line": 259,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,4,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Circle Walker Gift|1"
+          }
+        ]
+      },
+      {
+        "line": 260,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 261,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,4,4,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Circle Walker Gift|1"
+          }
+        ]
+      },
+      {
+        "line": 262,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 263,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,4,4,4,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Circle Walker Gift|1"
+          }
+        ]
+      },
+      {
+        "line": 264,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,3,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,4,4,4,4"
+          },
+          {
+            "key": "SAB",
+            "value": "Master of the Circle"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_classes_prestige.lst",
+    "sha256": "ef65c2a4db5acabf83dc2a81ad18366d5d21ef98c3baed834eb1eac4300f63d4",
+    "line": 243,
+    "record_key": "Circle Walker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

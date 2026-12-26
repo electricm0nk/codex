@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Spell Points ~ Druid",
+    "name": "Spell Points ~ Druid",
+    "description": "Spell points %1",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Spell_Points_Druid|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Spell points %1|Spell_Points_Druid"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points (Druid)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|2|TYPE=Base|PRECLASS:1,Druid=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|4|TYPE=Base|PRECLASS:1,Druid=2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|7|TYPE=Base|PRECLASS:1,Druid=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|11|TYPE=Base|PRECLASS:1,Druid=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|16|TYPE=Base|PRECLASS:1,Druid=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|24|TYPE=Base|PRECLASS:1,Druid=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|33|TYPE=Base|PRECLASS:1,Druid=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|44|TYPE=Base|PRECLASS:1,Druid=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|56|TYPE=Base|PRECLASS:1,Druid=9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|72|TYPE=Base|PRECLASS:1,Druid=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|88|TYPE=Base|PRECLASS:1,Druid=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|104|TYPE=Base|PRECLASS:1,Druid=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|120|TYPE=Base|PRECLASS:1,Druid=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|136|TYPE=Base|PRECLASS:1,Druid=14"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|152|TYPE=Base|PRECLASS:1,Druid=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|168|TYPE=Base|PRECLASS:1,Druid=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|184|TYPE=Base|PRECLASS:1,Druid=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|200|TYPE=Base|PRECLASS:1,Druid=18"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|216|TYPE=Base|PRECLASS:1,Druid=19"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid|232|TYPE=Base|PRECLASS:1,Druid=20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 94,
+    "record_key": "Spell Points ~ Druid"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

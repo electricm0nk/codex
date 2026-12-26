@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "PLUS4A",
+    "name": "PLUS4A",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment_modifier",
+      "key": "PLUS4A",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "FORMATCAT",
+        "value": "FRONT"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/pcgen/renamer/pcgen_ogc_equipmods.lst",
+    "sha256": "3e9c6e21b16a7da6e64a0aaac17ddb06974ce8b0108736ca62a881844d0e4ea3",
+    "line": 22,
+    "record_key": "PLUS4A.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

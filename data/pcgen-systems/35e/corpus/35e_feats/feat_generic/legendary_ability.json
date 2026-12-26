@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Legendary Ability",
+    "name": "Legendary Ability",
+    "description": "One of your abilities has marked you as more than mortal.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=20,DEX=20,CON=20,INT=20,WIS=20,CHA=20"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Any ability score 20+, which you used to best in a duel an unique, supernatural creature known for that ability (20+ in the ability)."
+      },
+      {
+        "key": "DESC",
+        "value": "One of your abilities has marked you as more than mortal."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.137"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 26,
+    "record_key": "Legendary Ability"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

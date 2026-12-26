@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Create Item ~ Alchemic Mastery",
+    "name": "Create Item / Alchemic Mastery",
+    "description": "(+3 CP) lets you distill XP (whether personal, donated or harvested) into alchemical mixtures. These function as universal power components, storing those XP for later use by anyone in making items, transmuting, or in casting spells with XP components. Unfortunately, it costs 2 XP to store 1 and the stored points cannot be used for other purposes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Create Item ~ Alchemic Mastery"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Create Item_1l"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Create Item"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) lets you distill XP (whether personal, donated or harvested) into alchemical mixtures. These function as universal power components, storing those XP for later use by anyone in making items, transmuting, or in casting spells with XP components. Unfortunately, it costs 2 XP to store 1 and the stored points cannot be used for other purposes."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 201,
+    "record_key": "Create Item ~ Alchemic Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

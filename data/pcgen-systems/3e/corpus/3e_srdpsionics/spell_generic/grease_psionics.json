@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Grease (Psionics)",
+    "name": "Grease",
+    "description": "Makes 10 ft square or one object slippery",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Grease (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=1"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One object or a 10-ft. x 10-ft. square"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Makes 10 ft square or one object slippery|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 462,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "A grease power covers a solid surface with a layer of slippery grease. Any creature entering the area or caught in it when the power is manifested must make a successful Reflex save or slip, skid, and fall. Those who successfully save can move at half speed across the surface. However, those who remain in the area must each make a new saving throw each round to avoid falling and to be able to move. The DM should adjust saving throws by circumstance. The power can also be used to create a greasy coating on an item. Material objects not in use are always affected by this power, while objects wielded or employed by creatures receive a Reflex save to avoid the effect. If the initial saving throw fails, the creature immediately drops the item. A saving throw must be made each round the creature attempts to pick up or use the greased item.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Grease (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=1"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One object or a 10-ft. x 10-ft. square"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Makes 10 ft square or one object slippery|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "A grease power covers a solid surface with a layer of slippery grease. Any creature entering the area or caught in it when the power is manifested must make a successful Reflex save or slip, skid, and fall. Those who successfully save can move at half speed across the surface. However, those who remain in the area must each make a new saving throw each round to avoid falling and to be able to move. The DM should adjust saving throws by circumstance. The power can also be used to create a greasy coating on an item. Material objects not in use are always affected by this power, while objects wielded or employed by creatures receive a Reflex save to avoid the effect. If the initial saving throw fails, the creature immediately drops the item. A saving throw must be made each round the creature attempts to pick up or use the greased item.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 147,
+    "record_key": "Grease (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

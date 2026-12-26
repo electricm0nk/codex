@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:26:01Z",
+  "data": {
+    "key": "Favored Terrain I",
+    "name": "Favored Terrain I",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "TYPE",
+        "value": "RangerTerrain"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Favored Terrain I"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=2"
+      },
+      {
+        "key": "SAB",
+        "value": "favored Terrain (%CHOICE) +%|FavoredTerrain1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FavoredTerrain1|0"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|STRING|Aquatic|Arctic|Desert|Forest|Hill|Marsh|Mountain|Plains|Underground"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredTerrain1|COUNT[FEATTYPE=RangerTerrain]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_feats_hidden.lst",
+    "sha256": "3a5b2c507deecd5df97c06b49d0e4ae72e2ed88c9f2370de31c20462fec56deb",
+    "line": 53,
+    "record_key": "Favored Terrain I"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Athletics",
+    "name": "Athletics",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Athletics"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "ACHECK",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity.DEX.Base.Eclipse.Athletics"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Climb, Jump and Swim. Also covers things like power-lifting, kicking open doors, running marathons, outrunning monsters, and similar activities. The user may make an Athletics check instead of a straight attribute check for such attempts. At rank 8 you may take 3d4 damage to pull off an nigh-impossible stunt - briefly supporting an impossible weight, dashing across water for a few seconds, sinking your fingers into the stone of a wall while falling past it to try to climb it again, diving off a cliff with a rope to catch up to a falling individual and catch them, and so on. At Rank 16 the damage from such a stunt is reduced to 2d4, and at rank 24 to 1d4."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 12,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Athletics|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Athletics),Full Skill Buy (Alt Rule Skill ~ Athletics)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Athletics"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "ACHECK",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity.DEX.Base.Eclipse.Athletics"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Climb, Jump and Swim. Also covers things like power-lifting, kicking open doors, running marathons, outrunning monsters, and similar activities. The user may make an Athletics check instead of a straight attribute check for such attempts. At rank 8 you may take 3d4 damage to pull off an nigh-impossible stunt - briefly supporting an impossible weight, dashing across water for a few seconds, sinking your fingers into the stone of a wall while falling past it to try to climb it again, diving off a cliff with a rope to catch up to a falling individual and catch them, and so on. At Rank 16 the damage from such a stunt is reduced to 2d4, and at rank 24 to 1d4."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Athletics|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Athletics),Full Skill Buy (Alt Rule Skill ~ Athletics)"
+      }
+    ],
+    "description": "Includes Climb, Jump and Swim. Also covers things like power-lifting, kicking open doors, running marathons, outrunning monsters, and similar activities. The user may make an Athletics check instead of a straight attribute check for such attempts. At rank 8 you may take 3d4 damage to pull off an nigh-impossible stunt - briefly supporting an impossible weight, dashing across water for a few seconds, sinking your fingers into the stone of a wall while falling past it to try to climb it again, diving off a cliff with a rope to catch up to a falling individual and catch them, and so on. At Rank 16 the damage from such a stunt is reduced to 2d4, and at rank 24 to 1d4."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 7,
+    "record_key": "Alt Rule Skill ~ Athletics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "FIRE_WARD",
+    "name": "Fire Warding",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "FIRE_WARD"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Shield"
+      },
+      {
+        "key": "PLUS",
+        "value": "6"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicMagicItems"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PRETYPE:1,Enhancement],[PRETYPE:1,Armor,Shield]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireResistanceBonusSp|50|TYPE=Base"
+      },
+      {
+        "key": "SPROP",
+        "value": "absorbs 50 points of Fire damage per round"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Resistance To Fire (Sp)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equipmods_epic_enhancing.lst",
+    "sha256": "e5335cf0fcfcea092b1fe078190da050f7fa918013ff2523ecbf5660397aa615",
+    "line": 30,
+    "record_key": "FIRE_WARD"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

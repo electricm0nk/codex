@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Boundless Realms ~ Sea of Darkness",
+    "name": "Boundless Realms / Sea of Darkness",
+    "description": "(6 CP). You may enhance the radius of basic Channeling effects by +%1 feet [60 ft. base]. Sadly, using this ability costs an extra Channeling attempt.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Boundless Realms ~ Sea of Darkness"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_9j_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.TheBoundlessRealms"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,The Boundless Realms ~ Circle of Power ~ Negative"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SeaOfDarknessRangeBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may enhance the radius of basic Channeling effects by +%1 feet [60 ft. base]. Sadly, using this ability costs an extra Channeling attempt.|SeaOfDarknessRangeBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SeaOfDarknessRangeBonus|60"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SeaOfDarknessRange|SeaOfDarknessRangeBonus"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 187,
+    "record_key": "The Boundless Realms ~ Sea of Darkness"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

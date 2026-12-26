@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Talent ~ Disburse Magic",
+    "name": "Disburse Magic",
+    "description": "Once per round when you would normally be affected by magic, you may negate it so that you take no damage from it. You must be aware of the attack and not flat-footed. It is handled like a Heroic Action, attempting to disburse magic doesn't count as an action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Talent ~ Disburse Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per round when you would normally be affected by magic, you may negate it so that you take no damage from it. You must be aware of the attack and not flat-footed. It is handled like a Heroic Action, attempting to disburse magic doesn't count as an action."
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 269,
+    "record_key": "Talent ~ Disburse Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

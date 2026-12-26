@@ -1,0 +1,392 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:31Z",
+  "data": {
+    "key": "Devoted Illusionist",
+    "name": "Devoted Illusionist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Ill"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 12,
+        "head": "CLASS:Devoted Illusionist",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "CG,CN,CE"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "CLASS:Devoted Illusionist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Bluff|Concentration|TYPE=Craft|Diplomacy|Disguise|TYPE=Knowledge|TYPE=Profession|Scry|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "CLASS:Devoted Illusionist",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "YES"
+          },
+          {
+            "key": "PROHIBITED",
+            "value": "Abjuration,Conjuration,Divination,Enchantment,Evocation,Necromancy,Transmutation"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Devoted Illusionist|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Wizard"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Devoted Illusionist Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "DC|SCHOOL.Illusion|IllusionFocus"
+          },
+          {
+            "key": "DEFINE",
+            "value": "IllusionFocus|0"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Devotion"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Devoted Illusionist|1"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3"
+          },
+          {
+            "key": "SAB",
+            "value": "Augment illusion (% levels)|AugmentIllusion"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AugmentIllusion|CL/4+1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AugmentIllusion|0"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Illusion focus (+%)|IllusionFocus"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|IllusionFocus|CL/6+1"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,4,3"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,4,3,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Clear senses"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,4,4,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Devoted Illusionist|1"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,5,4,3,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Master of illusion (Sp)"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,5,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,5,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,5,5,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,5,5,5,4,4"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,5,5,5,5,5"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Devoted Illusionist|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/school_of_illusion/schoolillusion_classes.lst",
+    "sha256": "bd4db9273a87ffc75c9e21a50597d5b5aa651f9eb685ec1beb81afcc53f01e3d",
+    "line": 10,
+    "record_key": "Devoted Illusionist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

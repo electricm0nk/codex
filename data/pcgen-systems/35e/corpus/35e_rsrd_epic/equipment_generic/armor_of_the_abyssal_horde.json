@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Armor of the Abyssal Horde",
+    "name": "Armor of the Abyssal Horde",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Full Plate"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic.Magic.Enhancement.Armor.Heavy.Suit.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "1500"
+      },
+      {
+        "key": "WT",
+        "value": "50"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MAGIC_COST|406610.MWORKA.PLUS_6_ARMR.STEEL"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicMagicItems1"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "35"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Negative Levels"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|8|TYPE=Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NegLevels|2|PREALIGN:LG,LN,NG,TN,CG,CN"
+      },
+      {
+        "key": "SPROP",
+        "value": "Clawed gauntlets afflict the target as if struck by an energy drain spell (Fortitude negates DC 23)"
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|Armor of the Abyssal Horde Claw Attack"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equip_epic.lst",
+    "sha256": "7b36c06eb75b479f04caa9c505f8b48aab54e091845c033090f03df88d8260e4",
+    "line": 12,
+    "record_key": "Armor of the Abyssal Horde"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

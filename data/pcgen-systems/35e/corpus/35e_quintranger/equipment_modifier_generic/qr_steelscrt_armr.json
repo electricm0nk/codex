@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "QR_STEELSCRT_ARMR",
+    "name": "Steel Secret",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "QR_STEELSCRT_ARMR"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "40"
+      },
+      {
+        "key": "SPROP",
+        "value": "+1 AC bonus against critical hit confirmation rolls"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_eqmods.lst",
+    "sha256": "40de1b9d8fece595e40d3163e94ff95ee867bf4dac3b6f1696b54578600e72fb",
+    "line": 7,
+    "record_key": "QR_STEELSCRT_ARMR"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

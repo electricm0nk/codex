@@ -1,0 +1,172 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Greater Magic Weapon",
+    "name": "Greater Magic Weapon",
+    "description": "+(min(floor((CASTERLEVEL)/3),5)).",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=3|Acolyte=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One weapon or 50 projectiles, all of which must be in contact with each other at the time of casting"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless, object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless, object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "+(min(floor((CASTERLEVEL)/3),5))."
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Adds bonus to weapon.  Not intended for Unarmed Strike or other natural weapons"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "EQ|Weapon|WEAPON|DAMAGE,TOHIT|1+(min(1,%CHOICE/8))|TYPE=Enhancement"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 191,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+1 bonus/three levels (max +5).|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 311,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell gives a weapon an enhancement bonus to attack and damage of +1. This bonus increases to +2 at 8th caster level. An enhancement bonus does not stack with a mastercraft weapon's bonus to attack. Alternatively, the caster can affect up to fifty arrows, bolts, or individual bullets, or a single magazine of up to 50 rounds. The projectiles must be of the same type, and they have to be together. Projectiles (but not thrown weapons) lose their transmutation after use. A caster can't cast this spell on a natural weapon such as an unarmed strike |PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=3|Acolyte=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One weapon or 50 projectiles, all of which must be in contact with each other at the time of casting"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless, object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless, object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "+(min(floor((CASTERLEVEL)/3),5))."
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Adds bonus to weapon.  Not intended for Unarmed Strike or other natural weapons"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "EQ|Weapon|WEAPON|DAMAGE,TOHIT|1+(min(1,%CHOICE/8))|TYPE=Enhancement"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 bonus/three levels (max +5).|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell gives a weapon an enhancement bonus to attack and damage of +1. This bonus increases to +2 at 8th caster level. An enhancement bonus does not stack with a mastercraft weapon's bonus to attack. Alternatively, the caster can affect up to fifty arrows, bolts, or individual bullets, or a single magazine of up to 50 rounds. The projectiles must be of the same type, and they have to be together. Projectiles (but not thrown weapons) lose their transmutation after use. A caster can't cast this spell on a natural weapon such as an unarmed strike |PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 59,
+    "record_key": "Greater Magic Weapon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

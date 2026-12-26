@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "QRII_RETURN_SHLD",
+    "name": "Returning",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "QRII_RETURN_SHLD"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Light,Buckler"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_equipmods.lst",
+    "sha256": "95ff358f8d54dd1763d89da44822602587a8997ddddad43c236ec27f085d7789",
+    "line": 30,
+    "record_key": "QRII_RETURN_SHLD"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

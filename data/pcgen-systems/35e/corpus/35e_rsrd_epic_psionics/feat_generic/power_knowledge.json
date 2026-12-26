@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:04Z",
+  "data": {
+    "key": "Power Knowledge",
+    "name": "Power Knowledge",
+    "description": "You add two additional powers to your list of powers known.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic.Psionic"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "ability to manifest powers of the normal maximum power level in at least one psionic class."
+      },
+      {
+        "key": "DESC",
+        "value": "You add two additional powers to your list of powers known."
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You learn two new powers of any level up to the highest level of power you can manifest. The powers you select must be on your class list or the list for your discipline."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_feats_psionic_epic.lst",
+    "sha256": "8623bf18e0bf3613327aecab016d8c3f96000e4ed85f96dd8392611edef8d318",
+    "line": 27,
+    "record_key": "Power Knowledge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

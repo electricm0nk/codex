@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "DBL_SIDED",
+    "name": "Double-sided",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "DBL_SIDED"
+      },
+      {
+        "key": "TYPE",
+        "value": "Clothing"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaEquipment"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Clothing"
+      },
+      {
+        "key": "SPROP",
+        "value": "+2 equipment bonus on Disguise checks"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equipmods.lst",
+    "sha256": "0615d4bec7e338084356fdfd06ebb81de974ed2f15e950697468ae513318fd64",
+    "line": 19,
+    "record_key": "DBL_SIDED"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

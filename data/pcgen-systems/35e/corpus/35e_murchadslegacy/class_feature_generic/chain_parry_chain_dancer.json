@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Chain Parry ~ Chain Dancer",
+    "name": "Chain Parry",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chain Parry ~ Chain Dancer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChainParryAC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1|ChainParryAC"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Weapon Specialization(Chain (Spiked))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChainParryAC|CL"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "when armed with a spiked chain or elongated spiked chain the chain dancer can use his weapon of choice to attempt to automatically parry other attacks. This will apply an AC bonus valid when the character has a spiked chain and is not flatfooted."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|ChainParryAC|TYPE=Temporary"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_abilities_class.lst",
+    "sha256": "5b8ad6bb6af32f8910a63003266f1344c12dd8e3833bde08dc2144209afa1918",
+    "line": 10,
+    "record_key": "Chain Parry ~ Chain Dancer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

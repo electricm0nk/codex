@@ -1,0 +1,42 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Luck Domain",
+    "name": "Luck Domain",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "MonsterDomainGranter"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Cleric Domain ~ Luck|PREABILITY:1,CATEGORY=Internal,Cleric Class"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Sorcerer Domain ~ Luck|!PREABILITY:1,CATEGORY=Internal,Cleric Class"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 112,
+    "record_key": "Luck Domain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

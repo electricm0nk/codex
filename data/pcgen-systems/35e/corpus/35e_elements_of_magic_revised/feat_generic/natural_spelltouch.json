@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:14Z",
+  "data": {
+    "key": "Natural Spelltouch",
+    "name": "Natural Spelltouch",
+    "description": "You can cast spells with a range of touch through melee attacks with weapons made of animal or plant matter.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Tradition"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Vaneljesti Spellweaver"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Transform Life"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Combat Casting"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Nature)=4"
+      },
+      {
+        "key": "PREVARGT",
+        "value": "EOMCasterlevel,0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast spells with a range of touch through melee attacks with weapons made of animal or plant matter."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/elements_of_magic_revised/eomr_feats.lst",
+    "sha256": "52959a5109ae97998299524bb1acb733abf0001739f4db677b9b1805b00dc63b",
+    "line": 50,
+    "record_key": "Natural Spelltouch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

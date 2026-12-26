@@ -1,0 +1,101 @@
+{
+  "campaign": "3.5 RSRD Divine",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "rsrd_divine_abilitycategories.lst"
+    ],
+    "not_ingested": {
+      "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilitycategories.lst": {
+        "rows": 1,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+      "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilitycategories.lst",
+      "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_templates.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_rsrd_divine",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 187,
+      "pcgen": 187
+    },
+    "feat": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "template": {
+      "excluded": {},
+      "held": 42,
+      "pcgen": 42
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 230,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "3.5 RSRD",
+      "path": "35e/wizards_of_the_coast/rsrd/_revised_system_reference_document.pcc",
+      "status": "campaign:35e_revised_system_reference_document"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - Core Book I",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_corebook1.pcc",
+      "status": "campaign:35e_rsrd_campaign_corebook1"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - Core Books I and II",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_corebook2.pcc",
+      "status": "campaign:35e_rsrd_campaign_corebook2"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - Core Books I - III",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_corebook3.pcc",
+      "status": "campaign:35e_rsrd_campaign_corebook3"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - No Psionics",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_no_psionics.pcc",
+      "status": "campaign:35e_rsrd_campaign_no_psionics"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/wizards_of_the_coast/rsrd/divine/_rsrd_divine.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 72,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 302
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilitycategories.lst\"",
+      "what": "1 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilitycategories.lst"
+    }
+  ]
+}

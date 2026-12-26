@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:42Z",
+  "data": {
+    "key": "Club (Stone)",
+    "name": "Club (Stone)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Weapon.Simple.Melee.Bludgeoning"
+      },
+      {
+        "key": "COST",
+        "value": "80"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d8"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEWEB",
+        "value": "http://www.peginc.com/WeirdWest/Support/Adventures/HotWW"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_web/deadlandswebequipweapmelee.lst",
+    "sha256": "afb0468d408b991f4be7427a829cdfadc479bdbafafad39a69079d290ed11818",
+    "line": 6,
+    "record_key": "Club (Stone)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

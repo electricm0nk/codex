@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of the Dragon's Speech ~ Voice of the Dragon",
+    "name": "Way of the Dragon's Speech / Voice of the Dragon",
+    "description": "(+6 CP, requires Awe of the Dragon). A character with Voice of the Dragon gains enormous telepathic \"volume.\" He or she may- Project the Awe of the Dragon over a 1000 foot radius. Project the Awe to another location he or she can see or scry. Even characters not sensitive to psychic or magic powers will sense this anywhere close to the area. Attempt to Stun (for 1d4 rounds), Fascinate, or Panic those affected by the base radius of the Awe. Attempt to disrupt any other character's mindaffecting abilities affecting those within the base radius of the Awe. This allows affected characters to make a new saving throw. Attempt to Stun, Fascinate, Panic, or free from mind affecting effects, any one target within line of sight range. A Will save at a DC of (10 + Level/3 + Cha Mod) will negate these effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of the Dragon's Speech ~ Voice of the Dragon"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_2m"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayofDragonsSpeech"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of the Dragon's Speech ~ Awe of the Dragon"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Awe of the Dragon). A character with Voice of the Dragon gains enormous telepathic \"volume.\" He or she may- Project the Awe of the Dragon over a 1000 foot radius. Project the Awe to another location he or she can see or scry. Even characters not sensitive to psychic or magic powers will sense this anywhere close to the area. Attempt to Stun (for 1d4 rounds), Fascinate, or Panic those affected by the base radius of the Awe. Attempt to disrupt any other character's mindaffecting abilities affecting those within the base radius of the Awe. This allows affected characters to make a new saving throw. Attempt to Stun, Fascinate, Panic, or free from mind affecting effects, any one target within line of sight range. A Will save at a DC of (10 + Level/3 + Cha Mod) will negate these effects."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.95"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 484,
+    "record_key": "Way of the Dragon's Speech ~ Voice of the Dragon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Spell Storing ~ Multiple Embedment Level II",
+    "name": "Spell Storing / Multiple Embedment Level II",
+    "description": "(+3 CP). This allows the user to imbue an item or items with a total of up to 50 charges as a single enchantment. Multiply the base cost by (5 + Total Charges / 2). Applying this upgrade limits the spells which can be embedded to a maximum of level four.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Storing ~ Multiple Embedment Level II"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Spell Storing_1h"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.EclipseAbilityOutput.SpellStoring"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Spell Storing ~ Multiple Embedment Level I"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP). This allows the user to imbue an item or items with a total of up to 50 charges as a single enchantment. Multiply the base cost by (5 + Total Charges / 2). Applying this upgrade limits the spells which can be embedded to a maximum of level four."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.98"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 521,
+    "record_key": "Spell Storing ~ Multiple Embedment Level II"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

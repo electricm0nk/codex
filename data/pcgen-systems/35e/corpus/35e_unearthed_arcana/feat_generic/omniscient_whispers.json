@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Omniscient Whispers",
+    "name": "Omniscient Whispers",
+    "description": "[Not Implemented] A constant, barely audible muttering echoes in your ears, usually beyond your comprehension. But if you focus all your energy on listening, you sometimes catch a sentence or two that bears directly on your current situation.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spelltouched"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Exposure to commune or contact other plane spell."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] A constant, barely audible muttering echoes in your ears, usually beyond your comprehension. But if you focus all your energy on listening, you sometimes catch a sentence or two that bears directly on your current situation."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.94"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Once per week, you can tune into the voices you hear, getting the answer to a question much as if you had asked it with a commune spell. Using this feat renders you exhausted."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 33,
+    "record_key": "Omniscient Whispers"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

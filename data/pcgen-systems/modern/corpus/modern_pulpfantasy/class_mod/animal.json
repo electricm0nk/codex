@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Animal",
+    "name": "Animal",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Animal",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "!PRECLASS",
+        "value": "1,Animal (Low Reflex)=1"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_classes_monster.lst",
+    "sha256": "dfe15dc8327a2cc6a819e4799e21abe8f981572c73b69a1ab0a7b22fc1751999",
+    "line": 10,
+    "record_key": "CLASS:Animal.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

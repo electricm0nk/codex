@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Traits Output ~ Ooze",
+    "name": "Ooze Traits",
+    "description": "Oozes eat/breathe but do not sleep. Oozes are Immune to all mind-influencing effects (charms/ compulsions/ phantasms/ patterns/ and morale effects). Blind: Immune to gaze attacks/ visual effects/ illusions/ and other attack forms that rely on sight. Immune to poison/ sleep effects/ paralysis/ polymorph/ and stunning. Not subject to critical hits or flanking.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Traits Output ~ Ooze"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Oozes eat/breathe but do not sleep. Oozes are Immune to all mind-influencing effects (charms/ compulsions/ phantasms/ patterns/ and morale effects). Blind: Immune to gaze attacks/ visual effects/ illusions/ and other attack forms that rely on sight. Immune to poison/ sleep effects/ paralysis/ polymorph/ and stunning. Not subject to critical hits or flanking."
+      },
+      {
+        "key": "DESC",
+        "value": "Some oozes have the ability to inflict acid damage to objects (%1 damage per full round of contact)|OozeObjectAcidDamageAmount|PREVARGT:OozeHasObjectAcidDamage,0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "TypesSubtypesAbilities"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 324,
+    "record_key": "Traits Output ~ Ooze"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

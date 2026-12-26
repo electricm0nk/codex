@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Very Limited Spell List (+1/2 CP)",
+    "name": "Character Creation Very Limited Spell List",
+    "description": "(+.5) The character's spell lists are unusually specialized, or otherwise restricted, for his or her magic style and class. The Paladin doesn't receive this, because his or her spell list covers nearly anything he or she might want to do and even offers some unique and powerful spells. Rangers, on the other hand, don't have nearly the versatility they arguably should get, so they receive this small bonus. &nl;You have a restricted spell list. Gain 1/2 CP per level. [+%1 total CP].",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Very Limited Spell List (+1/2 CP)"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Very Limited Spell List"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Character Creation.CharCreation.General"
+      },
+      {
+        "key": "DESC",
+        "value": "(+.5) The character's spell lists are unusually specialized, or otherwise restricted, for his or her magic style and class. The Paladin doesn't receive this, because his or her spell list covers nearly anything he or she might want to do and even offers some unique and powerful spells. Rangers, on the other hand, don't have nearly the versatility they arguably should get, so they receive this small bonus."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;You have a restricted spell list. Gain 1/2 CP per level. [+%1 total CP].|EclipseClassLvl/2"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Restrictions"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharacterPoints,CharacterPointsTotal|var(\"EclipseClassLvl\")/2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 57,
+    "record_key": "Very Limited Spell List (+1/2 CP)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

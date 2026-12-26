@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Companion ~ Additional",
+    "name": "Companion / Additional",
+    "description": "(+6 CP) allows you to gain another Companion. The new Companion gains the benefits of any Great Form, Might, Storage, Transform, or Template bonuses already given to a previous Companion, if applicable and you so desire. &nl;Gain additional companions with the same upgrades.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Companion ~ Additional"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Companion_1j"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Companion"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) allows you to gain another Companion. The new Companion gains the benefits of any Great Form, Might, Storage, Transform, or Template bonuses already given to a previous Companion, if applicable and you so desire."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Gain additional companions with the same upgrades."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Companion Choice|1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 173,
+    "record_key": "Companion ~ Additional"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

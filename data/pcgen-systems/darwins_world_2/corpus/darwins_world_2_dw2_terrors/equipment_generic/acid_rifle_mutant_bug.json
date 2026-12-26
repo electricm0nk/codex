@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:41Z",
+  "data": {
+    "key": "Acid Rifle (Mutant Bug)",
+    "name": "Acid Rifle (Mutant Bug)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Acid Rifle"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Acid Rifle"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Longarm.Acid.Personal.Semiauto.Container.Futuristic"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|PwrClip=1|PwrBelt=1|PwrBack=1"
+      },
+      {
+        "key": "COST",
+        "value": "20000"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d12"
+      },
+      {
+        "key": "RANGE",
+        "value": "20"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.128"
+      },
+      {
+        "key": "SPROP",
+        "value": "Power Clip,Belt or Back; Ranged Touch + See Text"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_equip_weap_ranged_firearms.lst",
+    "sha256": "ffbd6cc23e41920328426d765b3f80362d270353a79c2596961d98a05f79e701",
+    "line": 6,
+    "record_key": "Acid Rifle (Mutant Bug)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

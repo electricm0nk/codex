@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Denarka",
+    "name": "Denarka",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "GOOD,Light,LUCK,TRAVEL|PREALIGN:LG,LN,NG,TN,CG,CN"
+      },
+      {
+        "key": "DESC",
+        "value": "Church of Light"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Mace (Light)|Mace (Heavy)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ],
+    "description": "Church of Light"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_deities.lst",
+    "sha256": "310e268fa0a2b9123d14ee0a0640c3f964328d4d50f9710716eb1c44c716bdf4",
+    "line": 17,
+    "record_key": "Denarka"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

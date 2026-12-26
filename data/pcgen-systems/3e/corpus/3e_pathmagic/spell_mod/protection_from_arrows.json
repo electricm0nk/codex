@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Protection from Arrows",
+    "name": "Protection from Arrows",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Protection from Arrows",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mind Weaver=2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_spells.lst",
+    "sha256": "152eb4f55a8ece3c4b222750a40aa6ac5f2fdd5a0512d85ecf7d0d8ddb033757",
+    "line": 49,
+    "record_key": "Protection from Arrows.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

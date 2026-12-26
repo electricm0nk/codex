@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Control Flames",
+    "name": "Control Flames",
+    "description": "Control the intensity or movements of one fire source",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One nonmagical fire source up to (CASTERLEVEL) sq. ft. - see text"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Control the intensity or movements of one fire source|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 388,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester controls the intensity or movements of one fire source. A nonmagical fire source can be controlled if its bed or base is equal to or less than 1 square foot/level; larger fires cannot be controlled. The manifester can freely switch control between fire sources, or change the character of control, while maintaining concentration, but only one specified change can be made to one fire source in a round. When control over a fire source lapses, that fire immediately returns to its original state (or goes out if it has no fuel or has been moved beyond its original bed). Increase/Decrease Flame: The manifester can increase a fire's size by up to 1 square foot/level. Each 1-square-foot expansion increases the potential damage the flames can deal by +1. The manifester can increase a fire's size beyond the original area, as long as it was equal to or smaller than the allowed size to begin with. The manifester can artificially keep a fire burning that would normally expire for lack of fuel, but dousing a controlled fire in sufficient water still puts it out. The manifester can decrease the intensity of a flame by 1 square foot/level. Each such decrease in flame intensity causes a -1 reduction to its damage potential (to a minimum of 1 point). Reducing a fire's size to zero extinguishes it ? permanently. Animate Fire: The manifester can make a fire move as if a living creature. An animated fire moves with a speed of 30 feet. It can have a crude humanoid or crude shape (or something more artistic, with an appropriate Craft [sculpting] check against a DC set by the DM), as long as the fire's overall volume does not exceed its original volume. A fire that moves away from its fuel or its original bed dies as soon as control over it lapses. The animated fire can attack a target, using the controller's base attack bonus to deliver touch attacks. A successful attack has a chance to set the foe on fire (the foe must roll a Reflex save [DC 15] to avoid this). Normally the victim is allowed a Reflex save each round to put out the flames; otherwise the fire burns for another 1d6 points of damage. Additional hits by the animated fire mean additional chances of ignition. The damage from multiple normal fires stacks, but the victim gets a saving throw each round to negate each fire. It is possible to switch control from the animated fire to intensify flames that are already burning (thus denying the foe Reflex saves after the first).|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One nonmagical fire source up to (CASTERLEVEL) sq. ft. - see text"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Control the intensity or movements of one fire source|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester controls the intensity or movements of one fire source. A nonmagical fire source can be controlled if its bed or base is equal to or less than 1 square foot/level; larger fires cannot be controlled. The manifester can freely switch control between fire sources, or change the character of control, while maintaining concentration, but only one specified change can be made to one fire source in a round. When control over a fire source lapses, that fire immediately returns to its original state (or goes out if it has no fuel or has been moved beyond its original bed). Increase/Decrease Flame: The manifester can increase a fire's size by up to 1 square foot/level. Each 1-square-foot expansion increases the potential damage the flames can deal by +1. The manifester can increase a fire's size beyond the original area, as long as it was equal to or smaller than the allowed size to begin with. The manifester can artificially keep a fire burning that would normally expire for lack of fuel, but dousing a controlled fire in sufficient water still puts it out. The manifester can decrease the intensity of a flame by 1 square foot/level. Each such decrease in flame intensity causes a -1 reduction to its damage potential (to a minimum of 1 point). Reducing a fire's size to zero extinguishes it ? permanently. Animate Fire: The manifester can make a fire move as if a living creature. An animated fire moves with a speed of 30 feet. It can have a crude humanoid or crude shape (or something more artistic, with an appropriate Craft [sculpting] check against a DC set by the DM), as long as the fire's overall volume does not exceed its original volume. A fire that moves away from its fuel or its original bed dies as soon as control over it lapses. The animated fire can attack a target, using the controller's base attack bonus to deliver touch attacks. A successful attack has a chance to set the foe on fire (the foe must roll a Reflex save [DC 15] to avoid this). Normally the victim is allowed a Reflex save each round to put out the flames; otherwise the fire burns for another 1d6 points of damage. Additional hits by the animated fire mean additional chances of ignition. The damage from multiple normal fires stacks, but the victim gets a saving throw each round to negate each fire. It is possible to switch control from the animated fire to intensify flames that are already burning (thus denying the foe Reflex saves after the first).|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 71,
+    "record_key": "Control Flames"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

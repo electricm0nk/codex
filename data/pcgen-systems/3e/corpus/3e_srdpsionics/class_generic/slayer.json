@@ -1,0 +1,470 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:33Z",
+  "data": {
+    "key": "Slayer",
+    "name": "Slayer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Psionic.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicclasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Psionic"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 191,
+        "head": "CLASS:Slayer",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Track"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Mortal Enemy Lore)=1,Wilderness Lore=4"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must have killed a Mortal Enemy, either individually or as part of a group comprising no more than six members"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "3"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "BasePowerPoints,3"
+          }
+        ]
+      },
+      {
+        "line": 193,
+        "head": "CLASS:Slayer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|Knowledge (Mortal Enemy Lore)|Listen|Psicraft|Sense Motive|Spot|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 195,
+        "head": "CLASS:Slayer",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "SPELL"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Slayer|classlevel(\"APPLIEDAS=NONEPIC\")"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Psion"
+          }
+        ]
+      },
+      {
+        "line": 197,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|PsionicClass"
+          }
+        ]
+      },
+      {
+        "line": 199,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SlayerML|classlevel(\"APPLIEDAS=NONEPIC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SlayerML|var(\"BL=Slayer\")"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SlayerML|0"
+          }
+        ]
+      },
+      {
+        "line": 200,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:SlayerML,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:SlayerML,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:SlayerML,4"
+          }
+        ]
+      },
+      {
+        "line": 201,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:SlayerML,5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:SlayerML,6"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:SlayerML,7"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:SlayerML,8"
+          }
+        ]
+      },
+      {
+        "line": 202,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:SlayerML,9"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:SlayerML,10"
+          }
+        ]
+      },
+      {
+        "line": 203,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-1)/4))*2+1|PREVARGTEQ:SlayerML,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-2)/4))*2+3|PREVARGTEQ:SlayerML,3"
+          }
+        ]
+      },
+      {
+        "line": 204,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-3)/4))*2+5|PREVARGTEQ:SlayerML,5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-4)/4))*2+7|PREVARGTEQ:SlayerML,7"
+          }
+        ]
+      },
+      {
+        "line": 205,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-5)/4))*2+9|PREVARGTEQ:SlayerML,9"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-6)/4))*2+11|PREVARGTEQ:SlayerML,11"
+          }
+        ]
+      },
+      {
+        "line": 206,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-7)/4))*2+13|PREVARGTEQ:SlayerML,13"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-8)/4))*2+15|PREVARGTEQ:SlayerML,15"
+          }
+        ]
+      },
+      {
+        "line": 207,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-9)/4))*2+17|PREVARGTEQ:SlayerML,17"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-10)/4))*2+19|PREVARGTEQ:SlayerML,19"
+          }
+        ]
+      },
+      {
+        "line": 209,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies|All Martial Weapon Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Martial Weapon Proficiency Output|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 210,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 211,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 213,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Favored Enemy (Mortal Enemy)|Mortal Enemy Sense"
+          }
+        ]
+      },
+      {
+        "line": 214,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Brain Nausea"
+          }
+        ]
+      },
+      {
+        "line": 215,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Slayer Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          }
+        ]
+      },
+      {
+        "line": 216,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Lucid Buffer"
+          }
+        ]
+      },
+      {
+        "line": 217,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Slayer Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 218,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Cerebral Blind"
+          }
+        ]
+      },
+      {
+        "line": 219,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Slayer Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          }
+        ]
+      },
+      {
+        "line": 220,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Breach Power Resistance"
+          }
+        ]
+      },
+      {
+        "line": 221,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Slayer Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          }
+        ]
+      },
+      {
+        "line": 222,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blast Feedback"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_classes_psionic.lst",
+    "sha256": "ebb1823e3d44c2385abc734612c6c3c62bbfb3135eb9c1991ef9187bb3931e48",
+    "line": 189,
+    "record_key": "Slayer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

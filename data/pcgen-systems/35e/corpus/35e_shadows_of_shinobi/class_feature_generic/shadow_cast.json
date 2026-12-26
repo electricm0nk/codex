@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:13Z",
+  "data": {
+    "key": "Shadow Cast",
+    "name": "Shadow Cast",
+    "description": "%1/day (shadow conjuration)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShadowCast|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=ShadowSaint|CASTERLEVEL=5+ShadowSaint|Shadow Conjuration,10+ShadowSaint|PREVARGTEQ:ShadowSaint,2"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=ShadowSaint|CASTERLEVEL=5+ShadowSaint|Shadow Walk,10+ShadowSaint|PREVARGTEQ:ShadowSaint,6"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=ShadowSaint|CASTERLEVEL=5+ShadowSaint|Shadow Evocation,10+ShadowSaint|PREVARGTEQ:ShadowSaint,10"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (shadow conjuration)|ShadowCast|PREMULT:2,[PREVARGTEQ:ShadowSaint,2],[PREVARLT:ShadowSaint,6]"
+      },
+      {
+        "key": "DESC",
+        "value": "Shadow Cast %1/day (shadow conjuration, shadow walk) (Sp)|ShadowCast|PREMULT:2,[PREVARGTEQ:ShadowSaint,6],[PREVARLT:ShadowSaint,10]"
+      },
+      {
+        "key": "DESC",
+        "value": "Shadow Cast %1/day (shadow conjuration, shadow evocation, shadow walk) (Sp)|ShadowCast|PREVARGTEQ:ShadowSaint,10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_abilities_class.lst",
+    "sha256": "d7291b16574de803123855ce9f0fa9845fa696e4c6fe030334f20e8accd0101a",
+    "line": 46,
+    "record_key": "Shadow Cast"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

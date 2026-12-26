@@ -1,0 +1,191 @@
+{
+  "campaign": "PE - Deadlands Supplement - The Way of the Gun",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "waygunweapprofs.lst",
+      "wotg_abilitycategories.lst"
+    ],
+    "not_ingested": {
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunweapprofs.lst": {
+        "rows": 3,
+        "tag": "WEAPONPROF"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/wotg_abilitycategories.lst": {
+        "rows": 5,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/wotg_abilitycategories.lst",
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunclasses.lst",
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunequip.lst",
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunequipweapammo.lst",
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunequipweapranged.lst",
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunequipwondrousitems.lst",
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunfeats.lst",
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunweapprofs.lst",
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunequipmods.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Deadlands",
+  "generated_by": "scripts/book_lane.py",
+  "id": "deadlands_waygun",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 104,
+      "pcgen": 104
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 14,
+      "pcgen": 14
+    },
+    "feat": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 134,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygun.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "waygunclasses.lst:10",
+        "waygunclasses.lst:100",
+        "waygunclasses.lst:102",
+        "waygunclasses.lst:103",
+        "waygunclasses.lst:104",
+        "waygunclasses.lst:105",
+        "waygunclasses.lst:106",
+        "waygunclasses.lst:107",
+        "waygunclasses.lst:11",
+        "waygunclasses.lst:115",
+        "waygunclasses.lst:116",
+        "waygunclasses.lst:117",
+        "waygunclasses.lst:118",
+        "waygunclasses.lst:126",
+        "waygunclasses.lst:127",
+        "waygunclasses.lst:128",
+        "waygunclasses.lst:129",
+        "waygunclasses.lst:13",
+        "waygunclasses.lst:130",
+        "waygunclasses.lst:14",
+        "waygunclasses.lst:15",
+        "waygunclasses.lst:16",
+        "waygunclasses.lst:17",
+        "waygunclasses.lst:18",
+        "waygunclasses.lst:19",
+        "waygunclasses.lst:20",
+        "waygunclasses.lst:28",
+        "waygunclasses.lst:29",
+        "waygunclasses.lst:31",
+        "waygunclasses.lst:32",
+        "waygunclasses.lst:33",
+        "waygunclasses.lst:34",
+        "waygunclasses.lst:35",
+        "waygunclasses.lst:36",
+        "waygunclasses.lst:37",
+        "waygunclasses.lst:38",
+        "waygunclasses.lst:46",
+        "waygunclasses.lst:47",
+        "waygunclasses.lst:49",
+        "waygunclasses.lst:50",
+        "waygunclasses.lst:51",
+        "waygunclasses.lst:52",
+        "waygunclasses.lst:53",
+        "waygunclasses.lst:54",
+        "waygunclasses.lst:55",
+        "waygunclasses.lst:56",
+        "waygunclasses.lst:57",
+        "waygunclasses.lst:58",
+        "waygunclasses.lst:66",
+        "waygunclasses.lst:68",
+        "waygunclasses.lst:69",
+        "waygunclasses.lst:70",
+        "waygunclasses.lst:71",
+        "waygunclasses.lst:72",
+        "waygunclasses.lst:73",
+        "waygunclasses.lst:74",
+        "waygunclasses.lst:82",
+        "waygunclasses.lst:83",
+        "waygunclasses.lst:84",
+        "waygunclasses.lst:85",
+        "waygunclasses.lst:86",
+        "waygunclasses.lst:87",
+        "waygunclasses.lst:88",
+        "waygunclasses.lst:89",
+        "waygunclasses.lst:90",
+        "waygunclasses.lst:91",
+        "waygunclasses.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "waygunclasses.lst:112",
+        "waygunclasses.lst:114",
+        "waygunclasses.lst:123",
+        "waygunclasses.lst:125",
+        "waygunclasses.lst:25",
+        "waygunclasses.lst:27",
+        "waygunclasses.lst:43",
+        "waygunclasses.lst:45",
+        "waygunclasses.lst:63",
+        "waygunclasses.lst:65",
+        "waygunclasses.lst:7",
+        "waygunclasses.lst:79",
+        "waygunclasses.lst:81",
+        "waygunclasses.lst:9",
+        "waygunclasses.lst:96",
+        "waygunclasses.lst:98"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 217
+  },
+  "schema_version": 1,
+  "system": "deadlands",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygun.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygun.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/wotg_abilitycategories.lst\"",
+      "what": "5 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/wotg_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunweapprofs.lst\"",
+      "what": "3 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunweapprofs.lst"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Greater Magic Defense",
+    "name": "Greater Magic Defense",
+    "description": "You have spell resistance equal to 15+ your casterlevel. It never interferes with your own spells or incantations, and you can voluntariliy lower your spell resistance at any time. This replaces the spell resistance granted by Improved Magic Defense, it does not augment it.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.ArcaneScholar"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Magic Defense,Improved Magic Defense"
+      },
+      {
+        "key": "PRESPELLCAST",
+        "value": "TYPE=Arcane,TYPE=Divine"
+      },
+      {
+        "key": "DEFINE",
+        "value": "G_CSTR_LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have spell resistance equal to 15+ your casterlevel. It never interferes with your own spells or incantations, and you can voluntariliy lower your spell resistance at any time. This replaces the spell resistance granted by Improved Magic Defense, it does not augment it."
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|SR|15+G_CSTR_LVL|TYPE=Nostack"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|G_CSTR_LVL|max(var(\"CL=Mage\"),var(\"CL=Techno Mage\"),var(\"CL=Adept\"),var(\"CL=Acolyte\"),var(\"CL=Mystic\"),var(\"CL=Holy Unholy Knight\"),if(var(\"CL=Archmage\")>0,var(\"CL=Mage\")+var(\"CL=Techno Mage\")+var(\"CL=Adept\")+var(\"CL=Archmage\"),0),if(var(\"CL=Ecclesiarch\")>0,var(\"CL=Acolyte\")+var(\"CL=Mystic\")+var(\"CL=Holy Unholy Knight\")+var(\"CL=Ecclesiarch\"),0))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.56"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats.lst",
+    "sha256": "d0b6654e7f7876688f8ba6150d9f5c80fb420b8c08e8625c5d3dbb08dd536b08",
+    "line": 22,
+    "record_key": "Greater Magic Defense"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

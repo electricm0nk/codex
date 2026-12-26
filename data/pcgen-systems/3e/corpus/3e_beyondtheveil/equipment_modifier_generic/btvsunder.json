@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:11Z",
+  "data": {
+    "key": "BTVSUNDER",
+    "name": "Sundering",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "BTVSUNDER"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,EQMODTYPE=MagicalEnhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "+4 circumstance bonus to Sunder attempts"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/beyond_the_veil/beyondtheveilequipmods.lst",
+    "sha256": "30fdaaab039f3d710fa9a4fb675600be0c40891ac12d1cf13a6c9d0117133654",
+    "line": 5,
+    "record_key": "BTVSUNDER"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

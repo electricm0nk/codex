@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Blessed Blades",
+    "name": "Blessed Blades",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Charm"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.190"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Charms and Talismans"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharmCount|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Blades|TOHIT|1|TYPE=Sacred"
+      },
+      {
+        "key": "SPROP",
+        "value": "Imbued with positive energy, these weapons gain a +1 sacred bonus to hit and damage. A hit on an undead creature or evil outsider of more than 6 HD will overload and destroy them - but the energy released from the weapon will do an extra 10D4 damage to the creature struck in the process. Sadly - since charms are linked to their wielders - the wielder will be exposed to such an opponent's powers (typically an undead's touch attack or an outsider's corruption) at the same time. They are potent, but risky, weapons in a demon-hunter's arsenal, as they're good-aligned. These are also very rare, since it takes a fairly powerful, and very skillful, priest-smith to make them. In most cases, they have to be discovered."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_equipment.lst",
+    "sha256": "cf88eba5b88f2a5df8ce4450caea5c51e74d7c372606f614c6ff10d24fff35d9",
+    "line": 64,
+    "record_key": "Blessed Blades"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

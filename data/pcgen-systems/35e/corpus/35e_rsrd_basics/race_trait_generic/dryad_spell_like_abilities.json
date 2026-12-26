@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Dryad ~ Spell-Like Abilities",
+    "name": "Spell-Like Abilities",
+    "description": "At will-entangle (DC 13), speak with plants, tree shape; 3/day- charm person (DC 13), deep slumber (DC 15), tree stride; 1/day-suggestion (DC 15). Caster level 6th. The save DCs are Wisdom-based.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dryad ~ Spell-Like Abilities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DryadRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "At will-entangle (DC 13), speak with plants, tree shape; 3/day- charm person (DC 13), deep slumber (DC 15), tree stride; 1/day-suggestion (DC 15). Caster level 6th. The save DCs are Wisdom-based."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1640,
+    "record_key": "Dryad ~ Spell-Like Abilities"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

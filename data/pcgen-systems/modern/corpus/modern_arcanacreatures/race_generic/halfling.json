@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:11Z",
+  "data": {
+    "key": "Halfling",
+    "name": "Halfling",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|S"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Dwarven,Elven,Gnome,Goblin,Orc"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.THROWN|1|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.SLING|1|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Reflex,Will|1|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb,Jump,Listen,Move Silently|2|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Humanoid;LEVEL=1|(INT+6)*(-3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Diplomacy|Sleight of Hand|TYPE=Knowledge"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Halfling"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Archaic Weapons Proficiency"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Shadowkind"
+      },
+      {
+        "key": "TYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Shadowkind"
+      },
+      {
+        "key": "CR",
+        "value": "1/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_races.lst",
+    "sha256": "41a5fed10e6ad7e0e0a709cc6cf42a747368a8a244b1da638e068ce0e60d0eae",
+    "line": 92,
+    "record_key": "Halfling"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

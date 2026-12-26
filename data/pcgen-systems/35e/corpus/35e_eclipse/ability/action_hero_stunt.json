@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Action Hero ~ Stunt",
+    "name": "Action Hero / Stunt",
+    "description": "temporarily enhances your current abilities by a total of +6 CP. Constant-effect abilities purchased in this fashion work for one minute. Other abilities last for one round. In any case, the extra CP can only be used to enhance abilities related to your current talents and must be approved by the Game Master. They may, however, exceed the normal purchase limits. \"Stunts\" may be Corrupted or Specialized under the usual rules. Popular uses of this ability include taking an extra Standard Action (Reflex Training), gaining an extra use of any \"uses-per-time period\" ability (Bonus Uses), or automatically stabilizing your condition (Grant of Aid). \"Taking 20\" when this is not normally allowed (Luck), making a mighty effort (Hysteria), instantly refreshing a spell slot (Invocation), or \"throwing off\" mental influences (Immunity; the influence is gone for good if the power in question has a specified duration, but comes back after a minute if it's permanent) are also popular. &nl;Temporarily enhances your current abilities by a total of +6 CP. Constant-effect abilities work for one minute. Other abilities last one round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Action Hero ~ Stunt"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Action Hero_1c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.ActionHeroChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "temporarily enhances your current abilities by a total of +6 CP. Constant-effect abilities purchased in this fashion work for one minute. Other abilities last for one round. In any case, the extra CP can only be used to enhance abilities related to your current talents and must be approved by the Game Master. They may, however, exceed the normal purchase limits. \"Stunts\" may be Corrupted or Specialized under the usual rules. Popular uses of this ability include taking an extra Standard Action (Reflex Training), gaining an extra use of any \"uses-per-time period\" ability (Bonus Uses), or automatically stabilizing your condition (Grant of Aid). \"Taking 20\" when this is not normally allowed (Luck), making a mighty effort (Hysteria), instantly refreshing a spell slot (Invocation), or \"throwing off\" mental influences (Immunity; the influence is gone for good if the power in question has a specified duration, but comes back after a minute if it's permanent) are also popular."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Temporarily enhances your current abilities by a total of +6 CP. Constant-effect abilities work for one minute. Other abilities last one round."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 88,
+    "record_key": "Action Hero ~ Stunt"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

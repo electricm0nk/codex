@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Shield Other",
+    "name": "Shield Other",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Shield Other",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Sisterhood=2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/slayers_guides/amazons/slayersamazonsspells.lst",
+    "sha256": "3a7d94dc0e935a959273a7e049152fe8b543e224b3271e54a690897a5ad80c96",
+    "line": 23,
+    "record_key": "Shield Other.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

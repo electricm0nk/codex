@@ -1,0 +1,818 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Cleric",
+    "name": "Cleric",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ClassesI"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Abyssal,Celestial,Infernal"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Good|PREALIGN:LE,NE,CE"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Good|PREDEITYALIGN:LE,NE,CE"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Evil|PREALIGN:LG,NG,CG"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Evil|PREDEITYALIGN:LG,NG,CG"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Lawful|PREALIGN:CG,CN,CE"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Lawful|PREDEITYALIGN:CG,CN,CE"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Chaotic|PREALIGN:LG,LN,LE"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Chaotic|PREDEITYALIGN:LG,LN,LE"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ClericLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "DOMAIN|NUMBER|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClericLVL|CL"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "RighteousMightDR"
+      },
+      {
+        "key": "ROLE",
+        "value": "Cleric"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Clr"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_classes.lst",
+        "line": 871,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|ClassBABModerate*3/4|TYPE=ClassBABModerate|PREVAREQ:UseFractionalBAB,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+          }
+        ],
+        "class_lines": []
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_classes.lst",
+        "line": 1213,
+        "raw_tokens": [],
+        "class_lines": [
+          {
+            "line": 1215,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Obscuring Mist|Cleric=2|Wind Wall|Cleric=3|Gaseous Form|Cleric=4|Air Walk|Cleric=5|Control Winds|Cleric=6|Chain Lightning|Cleric=7|Control Weather|Cleric=8|Whirlwind|Cleric=9|Elemental Swarm|PREVAREQ:AirDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1217,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Calm Animals|Cleric=2|Hold Animal|Cleric=3|Dominate Animal|Cleric=4|Summon Nature's Ally IV|Cleric=5|Commune with Nature|Cleric=6|Antilife Shell|Cleric=7|Animal Shapes|Cleric=8|Summon Nature's Ally VIII|Cleric=9|Shapechange|PREVAREQ:AnimalDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1219,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Protection from Law|Cleric=2|Shatter|Cleric=3|Magic Circle Against Law|Cleric=4|Chaos Hammer|Cleric=5|Dispel Law|Cleric=6|Animate Objects|Cleric=7|Word of Chaos|Cleric=8|Cloak of Chaos|Cleric=9|Summon Monster IX|PREVAREQ:ChaosDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1221,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Cause Fear|Cleric=2|Death Knell|Cleric=3|Animate Dead|Cleric=4|Death Ward|Cleric=5|Slay Living|Cleric=6|Create Undead|Cleric=7|Destruction|Cleric=8|Create Greater Undead|Cleric=9|Wail of the Banshee|PREVAREQ:DeathDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1223,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Inflict Light Wounds|Cleric=2|Shatter|Cleric=3|Contagion|Cleric=4|Inflict Critical Wounds|Cleric=5|Inflict Light Wounds (Mass)|Cleric=6|Harm|Cleric=7|Disintegrate|Cleric=8|Earthquake|Cleric=9|Implosion|PREVAREQ:DestructionDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1225,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Magic Stone|Cleric=2|Soften Earth and Stone|Cleric=3|Stone Shape|Cleric=4|Spike Stones|Cleric=5|Wall of Stone|Cleric=6|Stoneskin|Cleric=7|Earthquake|Cleric=8|Iron Body|Cleric=9|Elemental Swarm|PREVAREQ:EarthDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1227,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Protection from Good|Cleric=2|Desecrate|Cleric=3|Magic Circle Against Good|Cleric=4|Unholy Blight|Cleric=5|Dispel Good|Cleric=6|Create Undead|Cleric=7|Blasphemy|Cleric=8|Unholy Aura|Cleric=9|Summon Monster IX|PREVAREQ:EvilDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1229,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Burning Hands|Cleric=2|Produce Flame|Cleric=3|Resist Energy|Cleric=4|Wall of Fire|Cleric=5|Fire Shield|Cleric=6|Fire Seeds|Cleric=7|Fire Storm|Cleric=8|Incendiary Cloud|Cleric=9|Elemental Swarm|PREVAREQ:FireDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1231,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Protection from Evil|Cleric=2|Aid|Cleric=3|Magic Circle Against Evil|Cleric=4|Holy Smite|Cleric=5|Dispel Evil|Cleric=6|Blade Barrier|Cleric=7|Holy Word|Cleric=8|Holy Aura|Cleric=9|Summon Monster IX|PREVAREQ:GoodDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1233,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Cure Light Wounds|Cleric=2|Cure Moderate Wounds|Cleric=3|Cure Serious Wounds|Cleric=4|Cure Critical Wounds|Cleric=5|Cure Light Wounds (Mass)|Cleric=6|Heal|Cleric=7|Regenerate|Cleric=8|Cure Critical Wounds (Mass)|Cleric=9|Heal (Mass)|PREVAREQ:HealingDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1235,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Protection from Chaos|Cleric=2|Calm Emotions|Cleric=3|Magic Circle Against Chaos|Cleric=4|Order's Wrath|Cleric=5|Dispel Chaos|Cleric=6|Hold Monster|Cleric=7|Dictum|Cleric=8|Shield of Law|Cleric=9|Summon Monster IX|PREVAREQ:LawDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1237,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Entropic Shield|Cleric=2|Aid|Cleric=3|Protection from Energy|Cleric=4|Freedom of Movement|Cleric=5|Break Enchantment|Cleric=6|Mislead|Cleric=7|Spell Turning|Cleric=8|Moment of Prescience|Cleric=9|Miracle|PREVAREQ:LuckDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1239,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Detect Secret Doors|Cleric=2|Detect Thoughts|Cleric=3|Clairaudience/Clairvoyance|Cleric=4|Divination|Cleric=5|True Seeing|Cleric=6|Find the Path|Cleric=7|Legend Lore|Cleric=8|Discern Location|Cleric=9|Foresight|PREVAREQ:KnowledgeDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1241,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Magic Aura|Cleric=2|Identify|Cleric=3|Dispel Magic|Cleric=4|Imbue with Spell Ability|Cleric=5|Spell Resistance|Cleric=6|Antimagic Field|Cleric=7|Spell Turning|Cleric=8|Protection from Spells|Cleric=9|Mage's Disjunction|PREVAREQ:MagicDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1243,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Entangle|Cleric=2|Barkskin|Cleric=3|Plant Growth|Cleric=4|Command Plants|Cleric=5|Wall of Thorns|Cleric=6|Repel Wood|Cleric=7|Animate Plants|Cleric=8|Control Plants|Cleric=9|Shambler|PREVAREQ:PlantDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1245,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Sanctuary|Cleric=2|Shield Other|Cleric=3|Protection from Energy|Cleric=4|Spell Immunity|Cleric=5|Spell Resistance|Cleric=6|Antimagic Field|Cleric=7|Repulsion|Cleric=8|Mind Blank|Cleric=9|Prismatic Sphere|PREVAREQ:ProtectionDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1247,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Enlarge Person|Cleric=2|Bull's Strength|Cleric=3|Magic Vestment|Cleric=4|Spell Immunity|Cleric=5|Righteous Might|Cleric=6|Stoneskin|Cleric=7|Grasping Hand|Cleric=8|Clenched Fist|Cleric=9|Crushing Hand|PREVAREQ:StrengthDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1249,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Endure Elements|Cleric=2|Heat Metal|Cleric=3|Searing Light|Cleric=4|Fire Shield|Cleric=5|Flame Strike|Cleric=6|Fire Seeds|Cleric=7|Sunbeam|Cleric=8|Sunburst|Cleric=9|Prismatic Sphere|PREVAREQ:SunDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1251,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Longstrider|Cleric=2|Locate Object|Cleric=3|Fly|Cleric=4|Dimension Door|Cleric=5|Teleport|Cleric=6|Find the Path|Cleric=7|Teleport (Greater)|Cleric=8|Phase Door|Cleric=9|Astral Projection|PREVAREQ:TravelDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1253,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Disguise Self|Cleric=2|Invisibility|Cleric=3|Nondetection|Cleric=4|Confusion|Cleric=5|False Vision|Cleric=6|Mislead|Cleric=7|Screen|Cleric=8|Polymorph Any Object|Cleric=9|Time Stop|PREVAREQ:TrickeryDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1255,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Magic Weapon|Cleric=2|Spiritual Weapon|Cleric=3|Magic Vestment|Cleric=4|Divine Power|Cleric=5|Flame Strike|Cleric=6|Blade Barrier|Cleric=7|Power Word Blind|Cleric=8|Power Word Stun|Cleric=9|Power Word Kill|PREVAREQ:WarDomainAllowed,1"
+              }
+            ]
+          },
+          {
+            "line": 1257,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Cleric=1|Obscuring Mist|Cleric=2|Fog Cloud|Cleric=3|Water Breathing|Cleric=4|Control Water|Cleric=5|Ice Storm|Cleric=6|Cone of Cold|Cleric=7|Acid Fog|Cleric=8|Horrid Wilting|Cleric=9|Elemental Swarm|PREVAREQ:WaterDomainAllowed,1"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ClassesI"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Abyssal,Celestial,Infernal"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Good|PREALIGN:LE,NE,CE"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Good|PREDEITYALIGN:LE,NE,CE"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Evil|PREALIGN:LG,NG,CG"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Evil|PREDEITYALIGN:LG,NG,CG"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Lawful|PREALIGN:CG,CN,CE"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Lawful|PREDEITYALIGN:CG,CN,CE"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Chaotic|PREALIGN:LG,LN,LE"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Chaotic|PREDEITYALIGN:LG,LN,LE"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ClericLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "DOMAIN|NUMBER|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClericLVL|CL"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "RighteousMightDR"
+      },
+      {
+        "key": "ROLE",
+        "value": "Cleric"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Clr"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|ClassBABModerate*3/4|TYPE=ClassBABModerate|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 75,
+        "head": "CLASS:Cleric",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Heal|Knowledge (Arcana)|Knowledge (History)|Knowledge (Religion)|Knowledge (The Planes)|TYPE=Profession|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "CLASS:Cleric",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4|LEVEL=5|LEVEL=6|LEVEL=7|LEVEL=8|LEVEL=9"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Cleric|CL"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Cleric Class Feature|AUTOMATIC|Cleric ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Cleric Class Feature|AUTOMATIC|Cleric ~ Aura"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Cleric Class Feature|AUTOMATIC|Cleric ~ Spells"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Cleric Class Feature|AUTOMATIC|Cleric ~ Spontaneous Casting"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Cleric Class Feature|AUTOMATIC|Cleric ~ Alignment Spells"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Cleric Class Feature|AUTOMATIC|Cleric ~ Turn or Rebuke Undead"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Cleric Class Feature|AUTOMATIC|Cleric ~ Bonus Languages"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,4,4"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADDDOMAINS",
+            "value": "Chaos[PRETEMPLATE:1,Vampire]"
+          }
+        ]
+      },
+      {
+        "line": 109,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADDDOMAINS",
+            "value": "Destruction[PRETEMPLATE:1,Vampire]"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADDDOMAINS",
+            "value": "Evil[PRETEMPLATE:1,Vampire]"
+          }
+        ]
+      },
+      {
+        "line": 111,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADDDOMAINS",
+            "value": "Trickery[PRETEMPLATE:1,Vampire]"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_classes.lst",
+    "sha256": "8080038038100f7326f4b23b2dfb30082e436a7a079f6be3e936a98b2306a6ca",
+    "line": 73,
+    "record_key": "Cleric"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

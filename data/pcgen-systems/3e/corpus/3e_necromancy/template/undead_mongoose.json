@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:55:03Z",
+  "data": {
+    "key": "Undead ~ Mongoose",
+    "name": "Undead ~ Mongoose",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Undead"
+      },
+      {
+        "key": "HITDIE",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      },
+      {
+        "key": "SAB",
+        "value": "Immune to mind-influencing effects/poison/sleep/paralysis/stunning/disease"
+      },
+      {
+        "key": "SAB",
+        "value": "Not subject to critical hits/subdual damage/ability damage/energy drain/death from massive damage"
+      },
+      {
+        "key": "SAB",
+        "value": "No longer required to make Negative Energy Checks when using Necromantic Feats"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/necromancy/necromancy_templates.lst",
+    "sha256": "707598e816edd45a420756b34243b94a41af2f2752458a64dce9206961c2885f",
+    "line": 5,
+    "record_key": "Undead ~ Mongoose"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

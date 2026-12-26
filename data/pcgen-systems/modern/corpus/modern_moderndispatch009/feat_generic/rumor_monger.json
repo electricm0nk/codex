@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:00:15Z",
+  "data": {
+    "key": "Rumor Monger",
+    "name": "Rumor Monger",
+    "description": "Your friends have keen ears and tend to pass along useful bits of information they come across to you.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Charismatic"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "at least 1 Influence ally"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Reputation,6"
+      },
+      {
+        "key": "DESC",
+        "value": "Your friends have keen ears and tend to pass along useful bits of information they come across to you."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/009_talking_bout_my_reputation/moderndispatch009_feats.lst",
+    "sha256": "779e229dc50d542284402b9a2b8e829b2c7415114eebf756a06218053279e293",
+    "line": 11,
+    "record_key": "Rumor Monger"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

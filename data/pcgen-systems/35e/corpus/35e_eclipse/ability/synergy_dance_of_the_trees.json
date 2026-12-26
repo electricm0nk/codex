@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Synergy ~ Dance of the Trees",
+    "name": "Synergy / Dance of the Trees",
+    "description": "This ability grants the amazing power to affect inanimate objects with art. Objects are affected as if by the Animate Object spell cast at the user's level and the user may apply any one other basic ability to it or them - even though constructs would normally be immune to such effects. Static media create permanent animations, although they may not leave the area of effect. Of course, if you animate the art itself it doesn't need to.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Synergy ~ Dance of the Trees"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_3i"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Synergy Skill 60 ~ Dance of the Trees"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Synergy"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SynergySkillLvl,7"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,60"
+      },
+      {
+        "key": "DESC",
+        "value": "This ability grants the amazing power to affect inanimate objects with art. Objects are affected as if by the Animate Object spell cast at the user's level and the user may apply any one other basic ability to it or them - even though constructs would normally be immune to such effects. Static media create permanent animations, although they may not leave the area of effect. Of course, if you animate the art itself it doesn't need to."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SynergySkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 368,
+    "record_key": "Synergy ~ Dance of the Trees"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

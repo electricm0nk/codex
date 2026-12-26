@@ -1,0 +1,113 @@
+{
+  "campaign": "BP - Into the Black",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "intotheblack_kits.lst",
+      "intotheblack_prof_weapons.lst"
+    ],
+    "not_ingested": {
+      "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_kits.lst": {
+        "rows": 295,
+        "tag": "KIT"
+      },
+      "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_prof_weapons.lst": {
+        "rows": 2,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_abilities.lst",
+      "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_equipment.lst",
+      "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_kits.lst",
+      "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_prof_weapons.lst",
+      "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_races.lst",
+      "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_skills.lst",
+      "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_spells.lst",
+      "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_templates_diseases.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_intotheblack",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 68,
+      "pcgen": 68
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 22,
+      "pcgen": 22
+    },
+    "monster": {
+      "excluded": {},
+      "held": 25,
+      "pcgen": 25
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 19,
+      "pcgen": 19
+    },
+    "template": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 146,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/dragonwing_games/bastion_press/into_the_black/intotheblack.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 2,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 148
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/dragonwing_games/bastion_press/into_the_black/intotheblack.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/dragonwing_games/bastion_press/into_the_black/intotheblack.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/dragonwing_games/bastion_press/into_the_black/intotheblack_kits.lst\"",
+      "what": "295 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_kits.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/dragonwing_games/bastion_press/into_the_black/intotheblack_prof_weapons.lst\"",
+      "what": "2 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_prof_weapons.lst"
+    }
+  ]
+}

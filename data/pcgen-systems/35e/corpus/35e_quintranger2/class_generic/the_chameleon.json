@@ -1,0 +1,246 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "The Chameleon",
+    "name": "The Chameleon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TheChameleonLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|TC"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 33,
+        "head": "CLASS:The Chameleon",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Skill Focus (Hide),Skill Focus (Move Silently),Stealthy"
+          },
+          {
+            "key": "PRECLASS",
+            "value": "1,Ranger=4"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Hide=10,Knowledge (Nature)=10,Move Silently=4"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "CLASS:The Chameleon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Climb|Concentration|Disguise|Hide|Jump|Knowledge (geography)|Knowledge (Nature)|Listen|Move Silently|Ride|Search|Spot|Survival|Swim"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Chameleon Camouflage|TC ~ Silent Phantom"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|TC ~ Moving Shadow"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|TC ~ Swift and Silent"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|TC ~ Keen Eye"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BlindsightRange|20"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|TC ~ Blindsight"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Chameleon Hide in Plain Sight"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|TC ~ True Seeing"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|TC ~ Improved Invisibility"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|TC ~ Absolute Silence Absolute Stillness"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|TC ~ Fade from the World"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_classes_prestige.lst",
+    "sha256": "dbba42ff7f8ef7c4f5b04321b1a32d00c00e124ee895490e9d70b18da89c7ebe",
+    "line": 31,
+    "record_key": "The Chameleon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,193 @@
+{
+  "campaign": "FFG - City Works - Source Book",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "cityworks_abilitycategories.lst",
+      "cityworks_kits_starting.lst"
+    ],
+    "not_ingested": {
+      "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_abilitycategories.lst": {
+        "rows": 2,
+        "tag": "ABILITYCATEGORY"
+      },
+      "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_kits_starting.lst": {
+        "rows": 37,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_abilitycategories.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_classes.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_classes_prestige.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_feats.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_feats_hidden.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_spells.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_kits_starting.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_equip_potionsscrolls.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_equip_rodsstaffswands.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_cityworks",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "class": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 22,
+      "pcgen": 22
+    },
+    "feat": {
+      "excluded": {},
+      "held": 12,
+      "pcgen": 12
+    },
+    "spell": {
+      "excluded": {},
+      "held": 12,
+      "pcgen": 12
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 56,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "cityworks_classes.lst:11",
+        "cityworks_classes.lst:12",
+        "cityworks_classes.lst:14",
+        "cityworks_classes.lst:16",
+        "cityworks_classes.lst:17",
+        "cityworks_classes.lst:18",
+        "cityworks_classes.lst:19",
+        "cityworks_classes.lst:20",
+        "cityworks_classes.lst:21",
+        "cityworks_classes.lst:22",
+        "cityworks_classes.lst:23",
+        "cityworks_classes.lst:24",
+        "cityworks_classes.lst:25",
+        "cityworks_classes.lst:26",
+        "cityworks_classes.lst:27",
+        "cityworks_classes.lst:28",
+        "cityworks_classes.lst:29",
+        "cityworks_classes.lst:30",
+        "cityworks_classes.lst:31",
+        "cityworks_classes.lst:40",
+        "cityworks_classes.lst:42",
+        "cityworks_classes.lst:44",
+        "cityworks_classes.lst:45",
+        "cityworks_classes.lst:46",
+        "cityworks_classes.lst:47",
+        "cityworks_classes.lst:48",
+        "cityworks_classes.lst:49",
+        "cityworks_classes.lst:50",
+        "cityworks_classes.lst:57",
+        "cityworks_classes.lst:59",
+        "cityworks_classes.lst:60",
+        "cityworks_classes.lst:61",
+        "cityworks_classes.lst:62",
+        "cityworks_classes.lst:63",
+        "cityworks_classes.lst:64",
+        "cityworks_classes.lst:65",
+        "cityworks_classes.lst:66",
+        "cityworks_classes.lst:67",
+        "cityworks_classes.lst:68",
+        "cityworks_classes.lst:69",
+        "cityworks_classes.lst:70",
+        "cityworks_classes.lst:9",
+        "cityworks_classes_prestige.lst:12",
+        "cityworks_classes_prestige.lst:13",
+        "cityworks_classes_prestige.lst:14",
+        "cityworks_classes_prestige.lst:15",
+        "cityworks_classes_prestige.lst:16",
+        "cityworks_classes_prestige.lst:17",
+        "cityworks_classes_prestige.lst:18",
+        "cityworks_classes_prestige.lst:19",
+        "cityworks_classes_prestige.lst:20",
+        "cityworks_classes_prestige.lst:21",
+        "cityworks_classes_prestige.lst:30",
+        "cityworks_classes_prestige.lst:31",
+        "cityworks_classes_prestige.lst:32",
+        "cityworks_classes_prestige.lst:33",
+        "cityworks_classes_prestige.lst:34",
+        "cityworks_classes_prestige.lst:35",
+        "cityworks_classes_prestige.lst:36",
+        "cityworks_classes_prestige.lst:37",
+        "cityworks_classes_prestige.lst:38",
+        "cityworks_classes_prestige.lst:39",
+        "cityworks_classes_prestige.lst:50",
+        "cityworks_classes_prestige.lst:52",
+        "cityworks_classes_prestige.lst:54",
+        "cityworks_classes_prestige.lst:55",
+        "cityworks_classes_prestige.lst:56",
+        "cityworks_classes_prestige.lst:57",
+        "cityworks_classes_prestige.lst:58",
+        "cityworks_classes_prestige.lst:59"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "cityworks_classes.lst:37",
+        "cityworks_classes.lst:39",
+        "cityworks_classes.lst:56",
+        "cityworks_classes.lst:8",
+        "cityworks_classes_prestige.lst:11",
+        "cityworks_classes_prestige.lst:27",
+        "cityworks_classes_prestige.lst:29",
+        "cityworks_classes_prestige.lst:47",
+        "cityworks_classes_prestige.lst:49",
+        "cityworks_classes_prestige.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 136
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_abilitycategories.lst\"",
+      "what": "2 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_kits_starting.lst\"",
+      "what": "37 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_kits_starting.lst"
+    }
+  ]
+}

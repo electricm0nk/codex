@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Turn/Rebuke Humans",
+    "name": "Turn/Rebuke Humans",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special.Turning.Humans"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Turn/Rebuke Humans (Su) ~ %/day (Turn Level % ~ Turn Damage %d%+%)|TurnTimesHumans|TurnLevelHumans|TurnDiceHumans|TurnDieSizeHumans|TurnDamagePlusHumans"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesHumans|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelHumans|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceHumans|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeHumans|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusHumans|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckHumans|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesHumans|TurnTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelHumans|TurnLevel"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceHumans|TurnDice"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeHumans|TurnDieSize"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusHumans|TurnDamagePlus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckHumans|TurnCheck"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_class.lst",
+    "sha256": "8fccc88bf634909748a334e5207ca8ea89669e5cfaef2a3f213d3e8954de883d",
+    "line": 30,
+    "record_key": "Turn/Rebuke Humans"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

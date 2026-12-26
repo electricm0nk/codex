@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Split Movement",
+    "name": "Split Movement",
+    "description": "(6 CP). The user selects a specific type of action (like attacking or spellcasting) He or she may then split his or her movement up into sections before and after that type of action. Consider each move separately. He or she does not gain any bonus for using Move-Equivalent Actions and may not use more of them than he or she normally could. The Game Master may want to draw a distinction between ranged and melee attacks, schools of magic, or disciplines, making this ability much more specific.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). The user selects a specific type of action (like attacking or spellcasting) He or she may then split his or her movement up into sections before and after that type of action. Consider each move separately. He or she does not gain any bonus for using Move-Equivalent Actions and may not use more of them than he or she normally could. The Game Master may want to draw a distinction between ranged and melee attacks, schools of magic, or disciplines, making this ability much more specific."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 263,
+    "record_key": "Split Movement"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

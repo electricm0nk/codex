@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Artistic Mastery ~ Acclaim",
+    "name": "Path of Artistic Mastery / Acclaim",
+    "description": "(+6 CP, requires Mass Influence). Your art may focus the combined magic of your audience into various effects. In general- 1] The effect always involves the entire assembly, although the artist may exempt him- or her- self. 2] The audience must number at least 500. Audience members who have participated in a similar performance within the last three months do not count. 3] The effect must be something which the audience wants. Most commonly this means - Escape, Protection, Healing, Environmental changes, Summoning, Destruction.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Artistic Mastery ~ Acclaim"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_5d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistOfArtisticMastery"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Artistic Mastery ~ Mass Influence"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Mass Influence). Your art may focus the combined magic of your audience into various effects. In general- 1] The effect always involves the entire assembly, although the artist may exempt him- or her- self. 2] The audience must number at least 500. Audience members who have participated in a similar performance within the last three months do not count. 3] The effect must be something which the audience wants. Most commonly this means - Escape, Protection, Healing, Environmental changes, Summoning, Destruction."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 387,
+    "record_key": "Path of Artistic Mastery ~ Acclaim"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

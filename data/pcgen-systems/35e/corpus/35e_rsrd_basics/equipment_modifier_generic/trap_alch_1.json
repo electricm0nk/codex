@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "TRAP_ALCH_1",
+    "name": "Trap Alchemical Effect Lvl 1",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "TRAP_ALCH_1"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trap"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "TrapAddOn.Alchemical"
+      },
+      {
+        "key": "REPLACES",
+        "value": "TRAP_ALCH_2,TRAP_ALCH_3,TRAP_ALCH_4,TRAP_ALCH_5,TRAP_ALCH_6,TRAP_ALCH_7,TRAP_ALCH_8,TRAP_ALCH_9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD Traps"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Mechanical"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TrapCR|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Trap Alchemical Effect Lvl 1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TrapCR|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equipmods.lst",
+    "sha256": "edf47287537460ced8cee63e0d2794266fb0644109ed7f56b61d2bc398890474",
+    "line": 70,
+    "record_key": "TRAP_ALCH_1"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

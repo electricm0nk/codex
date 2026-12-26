@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Wild Shape ~ Beast Lord Display",
+    "name": "Wild Shape (Small/Medium) Choice",
+    "description": "Choose 2 Small or Medium animals that you can turn himself into and back again once per day. Your options for new forms include all creatures with the animal type [Select only MEDIUM or SMALL].",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Shape ~ Beast Lord Display"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose 2 Small or Medium animals that you can turn himself into and back again once per day. Your options for new forms include all creatures with the animal type [Select only MEDIUM or SMALL]."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "RACE|RACETYPE=Animal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 45,
+    "record_key": "Wild Shape ~ Beast Lord Display"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

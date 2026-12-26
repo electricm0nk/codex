@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Knowledge (Geology)",
+    "name": "Knowledge (Geology)",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Knowledge (Geology)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Tech"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_skills.lst",
+    "sha256": "ab2f18e4ece81a17a4f4f6d9b389d40962757165e61695a75744025142fa211f",
+    "line": 25,
+    "record_key": "Knowledge (Geology).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Nondetection",
+    "name": "Nondetection",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Nondetection",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Assassin=3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_spells_mods.lst",
+    "sha256": "4cfb8ee1e1d8e939894a56c6918d0ea13d316da243db0fb3b8786b80fa67f1b4",
+    "line": 17,
+    "record_key": "Nondetection.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

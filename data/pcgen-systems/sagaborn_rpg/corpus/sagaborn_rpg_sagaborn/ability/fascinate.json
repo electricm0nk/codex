@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Bardic Music ~ Fascinate",
+    "name": "Fascinate",
+    "description": "A bard can use his music or poetics to cause one or more creatures to become fascinated with him. Each creature to be fascinated must be within 90', able to see and hear the bard, and able to pay attention to him. The bard must also be able to see the creature. The distraction of a nearby combat or other dangers prevents the ability from working. For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability. To use the ability, a bard makes a Heroic Action vs. the target's Will save. If a creature's saving throw succeeds, the bard cannot attempt to fascinate that creature again for 24 hours. If its saving throw fails, the creature sits quietly and listens to the song, taking no other actions, for as long as the bard continues to play and concentrate. If any distraction occurs--such as combat, someone yelling, or physical contact--the spell is broken. Any obvious threat--such as someone drawing a weapon, casting a spell, or aiming a ranged weapon at the target--automatically breaks the effect. Fascinate is an enchantment (compulsion), mind-affecting ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bardic Music ~ Fascinate"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FascinatePeople|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A bard can use his music or poetics to cause one or more creatures to become fascinated with him. Each creature to be fascinated must be within 90', able to see and hear the bard, and able to pay attention to him. The bard must also be able to see the creature. The distraction of a nearby combat or other dangers prevents the ability from working. For every three levels a bard attains beyond 1st, he can target one additional creature with a single use of this ability. To use the ability, a bard makes a Heroic Action vs. the target's Will save. If a creature's saving throw succeeds, the bard cannot attempt to fascinate that creature again for 24 hours. If its saving throw fails, the creature sits quietly and listens to the song, taking no other actions, for as long as the bard continues to play and concentrate. If any distraction occurs--such as combat, someone yelling, or physical contact--the spell is broken. Any obvious threat--such as someone drawing a weapon, casting a spell, or aiming a ranged weapon at the target--automatically breaks the effect. Fascinate is an enchantment (compulsion), mind-affecting ability."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FascinatePeople|1+(BardLVL>=4)+(BardLVL>=7)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Fascinate (%1 people)|FascinatePeople"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 198,
+    "record_key": "Bardic Music ~ Fascinate"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

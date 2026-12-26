@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "Thieves' Tools",
+    "name": "Thieves' Tools",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools.Resizable.Thief.ThiefTools"
+      },
+      {
+        "key": "COST",
+        "value": "30"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "EQMOD",
+        "value": "IRON"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SRDEquipmentII"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device,Open Lock|0|TYPE=Circumstance"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device,Open Lock|2|TYPE=Circumstance|PRETYPE:1,Masterwork"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_equip.lst",
+    "sha256": "a684ceb6eeada1006f3d56f50f9f55b8d7021a6fe40135f796b161c5e3d2d268",
+    "line": 169,
+    "record_key": "Thieves' Tools"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

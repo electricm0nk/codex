@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Confusion",
+    "name": "Confusion",
+    "description": "Makes subject behave oddly for (CASTERLEVEL) rounds",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "All creatures in a 15-ft. radius"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Makes subject behave oddly for (CASTERLEVEL) rounds"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 164,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Makes subject behave oddly for 1 round/level.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 284,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Creatures affected by this spell behave randomly, as indicated on the following table. d10 roll [1 - Wander away for 1 minute (unless prevented)]; [2-6 -Do nothing for 1 round]; [7-9 - Attack nearest creature for 1 round]; [10 - Act normally for 1 round]  Except on a result of 1, roll again each round on the creature's turn to see what the subject does in that round. Wandering creatures leave the scene as if disinterested. Attackers are not at any special advantage when attacking them. Any confused creature who is attacked automatically attacks its attackers on its next turn.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "All creatures in a 15-ft. radius"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Makes subject behave oddly for (CASTERLEVEL) rounds"
+      },
+      {
+        "key": "DESC",
+        "value": "Makes subject behave oddly for 1 round/level.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Creatures affected by this spell behave randomly, as indicated on the following table. d10 roll [1 - Wander away for 1 minute (unless prevented)]; [2-6 -Do nothing for 1 round]; [7-9 - Attack nearest creature for 1 round]; [10 - Act normally for 1 round]  Except on a result of 1, roll again each round on the creature's turn to see what the subject does in that round. Wandering creatures leave the scene as if disinterested. Attackers are not at any special advantage when attacking them. Any confused creature who is attacked automatically attacks its attackers on its next turn.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 32,
+    "record_key": "Confusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

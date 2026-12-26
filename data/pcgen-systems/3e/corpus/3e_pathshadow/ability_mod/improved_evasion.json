@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Improved Evasion",
+    "name": "Improved Evasion",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Improved Evasion",
+      "category": "Special Ability"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "QuestionerChoice"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_abilities_mod.lst",
+    "sha256": "917b2f94fe8462a84af907900177fbadd2b51473c4bd6b36ad16d24e13cf6d1e",
+    "line": 11,
+    "record_key": "CATEGORY=Special Ability|Improved Evasion.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

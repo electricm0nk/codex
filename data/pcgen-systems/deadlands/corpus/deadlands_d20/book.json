@@ -1,0 +1,499 @@
+{
+  "campaign": "PE - Deadlands Core Rulebook - Deadlands D20",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "_universal/races.lst"
+    ],
+    "not_enumerated": [
+      "deadlands__align.lst",
+      "deadlands__datacontrols.lst",
+      "deadlands__saves.lst",
+      "deadlands__sizes.lst",
+      "deadlands__stats.lst",
+      "deadlands_mon_kits.lst",
+      "deadlands_profs_armor.lst",
+      "deadlands_profs_shield.lst",
+      "deadlands_weaponprofs.lst",
+      "dl_abilitycategories.lst",
+      "dl_kits.lst"
+    ],
+    "not_ingested": {
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__align.lst": {
+        "rows": 11,
+        "tag": "ALIGNMENT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__datacontrols.lst": {
+        "rows": 23,
+        "tag": "DATACONTROL"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__saves.lst": {
+        "rows": 3,
+        "tag": "SAVE"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__sizes.lst": {
+        "rows": 85,
+        "tag": "SIZE"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__stats.lst": {
+        "rows": 6,
+        "tag": "STAT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_mon_kits.lst": {
+        "rows": 195,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_profs_armor.lst": {
+        "rows": 6,
+        "tag": "ARMORPROF"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_profs_shield.lst": {
+        "rows": 2,
+        "tag": "SHIELDPROF"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_weaponprofs.lst": {
+        "rows": 25,
+        "tag": "WEAPONPROF"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_abilitycategories.lst": {
+        "rows": 53,
+        "tag": "ABILITYCATEGORY"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_kits.lst": {
+        "rows": 10,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__datacontrols.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__stats.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__align.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__saves.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__sizes.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_abilities_classes.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_abilities_racial.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_abilitycategories.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_kits.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_classes.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_equip_armorshields.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_equip.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_equip_coins.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_equip_wondrousitems.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_equip_weap_ammo.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_equip_weap_melee.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_equip_weap_ranged.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_races.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_skills.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_spells.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_templates.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_weaponprofs.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_languages.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_equipmods.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_mon_classes.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_mon_feats.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_mon_kits.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_mon_races.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_mon_templates.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_profs_armor.lst",
+      "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_profs_shield.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Deadlands",
+  "generated_by": "scripts/book_lane.py",
+  "id": "deadlands_d20",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 33,
+      "pcgen": 33
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 164,
+      "pcgen": 164
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 188,
+      "pcgen": 188
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 16,
+      "pcgen": 16
+    },
+    "feat": {
+      "excluded": {},
+      "held": 87,
+      "pcgen": 87
+    },
+    "language": {
+      "excluded": {},
+      "held": 39,
+      "pcgen": 39
+    },
+    "monster": {
+      "excluded": {},
+      "held": 17,
+      "pcgen": 17
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "race": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "skill": {
+      "excluded": {},
+      "held": 165,
+      "pcgen": 165
+    },
+    "spell": {
+      "excluded": {},
+      "held": 556,
+      "pcgen": 556
+    },
+    "template": {
+      "excluded": {},
+      "held": 29,
+      "pcgen": 29
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 1296,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 552,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "CATEGORY:Internal row no written record points to": [
+        "dl_abilities_racial.lst:4"
+      ],
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "deadlands_classes.lst:10",
+        "deadlands_classes.lst:100",
+        "deadlands_classes.lst:101",
+        "deadlands_classes.lst:108",
+        "deadlands_classes.lst:110",
+        "deadlands_classes.lst:111",
+        "deadlands_classes.lst:112",
+        "deadlands_classes.lst:113",
+        "deadlands_classes.lst:114",
+        "deadlands_classes.lst:115",
+        "deadlands_classes.lst:116",
+        "deadlands_classes.lst:117",
+        "deadlands_classes.lst:118",
+        "deadlands_classes.lst:119",
+        "deadlands_classes.lst:12",
+        "deadlands_classes.lst:120",
+        "deadlands_classes.lst:121",
+        "deadlands_classes.lst:122",
+        "deadlands_classes.lst:13",
+        "deadlands_classes.lst:131",
+        "deadlands_classes.lst:134",
+        "deadlands_classes.lst:135",
+        "deadlands_classes.lst:136",
+        "deadlands_classes.lst:137",
+        "deadlands_classes.lst:138",
+        "deadlands_classes.lst:139",
+        "deadlands_classes.lst:14",
+        "deadlands_classes.lst:140",
+        "deadlands_classes.lst:141",
+        "deadlands_classes.lst:142",
+        "deadlands_classes.lst:143",
+        "deadlands_classes.lst:144",
+        "deadlands_classes.lst:145",
+        "deadlands_classes.lst:146",
+        "deadlands_classes.lst:147",
+        "deadlands_classes.lst:148",
+        "deadlands_classes.lst:149",
+        "deadlands_classes.lst:15",
+        "deadlands_classes.lst:150",
+        "deadlands_classes.lst:151",
+        "deadlands_classes.lst:152",
+        "deadlands_classes.lst:153",
+        "deadlands_classes.lst:159",
+        "deadlands_classes.lst:16",
+        "deadlands_classes.lst:161",
+        "deadlands_classes.lst:162",
+        "deadlands_classes.lst:163",
+        "deadlands_classes.lst:164",
+        "deadlands_classes.lst:165",
+        "deadlands_classes.lst:166",
+        "deadlands_classes.lst:167",
+        "deadlands_classes.lst:168",
+        "deadlands_classes.lst:169",
+        "deadlands_classes.lst:17",
+        "deadlands_classes.lst:170",
+        "deadlands_classes.lst:171",
+        "deadlands_classes.lst:177",
+        "deadlands_classes.lst:179",
+        "deadlands_classes.lst:180",
+        "deadlands_classes.lst:182",
+        "deadlands_classes.lst:183",
+        "deadlands_classes.lst:184",
+        "deadlands_classes.lst:185",
+        "deadlands_classes.lst:186",
+        "deadlands_classes.lst:187",
+        "deadlands_classes.lst:188",
+        "deadlands_classes.lst:189",
+        "deadlands_classes.lst:190",
+        "deadlands_classes.lst:191",
+        "deadlands_classes.lst:192",
+        "deadlands_classes.lst:193",
+        "deadlands_classes.lst:200",
+        "deadlands_classes.lst:202",
+        "deadlands_classes.lst:203",
+        "deadlands_classes.lst:204",
+        "deadlands_classes.lst:205",
+        "deadlands_classes.lst:206",
+        "deadlands_classes.lst:207",
+        "deadlands_classes.lst:208",
+        "deadlands_classes.lst:209",
+        "deadlands_classes.lst:216",
+        "deadlands_classes.lst:218",
+        "deadlands_classes.lst:219",
+        "deadlands_classes.lst:220",
+        "deadlands_classes.lst:221",
+        "deadlands_classes.lst:222",
+        "deadlands_classes.lst:223",
+        "deadlands_classes.lst:224",
+        "deadlands_classes.lst:225",
+        "deadlands_classes.lst:226",
+        "deadlands_classes.lst:227",
+        "deadlands_classes.lst:228",
+        "deadlands_classes.lst:229",
+        "deadlands_classes.lst:238",
+        "deadlands_classes.lst:239",
+        "deadlands_classes.lst:241",
+        "deadlands_classes.lst:242",
+        "deadlands_classes.lst:243",
+        "deadlands_classes.lst:244",
+        "deadlands_classes.lst:245",
+        "deadlands_classes.lst:246",
+        "deadlands_classes.lst:247",
+        "deadlands_classes.lst:248",
+        "deadlands_classes.lst:249",
+        "deadlands_classes.lst:250",
+        "deadlands_classes.lst:251",
+        "deadlands_classes.lst:252",
+        "deadlands_classes.lst:253",
+        "deadlands_classes.lst:254",
+        "deadlands_classes.lst:255",
+        "deadlands_classes.lst:256",
+        "deadlands_classes.lst:257",
+        "deadlands_classes.lst:258",
+        "deadlands_classes.lst:259",
+        "deadlands_classes.lst:260",
+        "deadlands_classes.lst:269",
+        "deadlands_classes.lst:27",
+        "deadlands_classes.lst:271",
+        "deadlands_classes.lst:272",
+        "deadlands_classes.lst:273",
+        "deadlands_classes.lst:274",
+        "deadlands_classes.lst:275",
+        "deadlands_classes.lst:276",
+        "deadlands_classes.lst:29",
+        "deadlands_classes.lst:30",
+        "deadlands_classes.lst:31",
+        "deadlands_classes.lst:32",
+        "deadlands_classes.lst:33",
+        "deadlands_classes.lst:34",
+        "deadlands_classes.lst:35",
+        "deadlands_classes.lst:36",
+        "deadlands_classes.lst:37",
+        "deadlands_classes.lst:38",
+        "deadlands_classes.lst:39",
+        "deadlands_classes.lst:40",
+        "deadlands_classes.lst:41",
+        "deadlands_classes.lst:42",
+        "deadlands_classes.lst:43",
+        "deadlands_classes.lst:44",
+        "deadlands_classes.lst:45",
+        "deadlands_classes.lst:46",
+        "deadlands_classes.lst:47",
+        "deadlands_classes.lst:48",
+        "deadlands_classes.lst:58",
+        "deadlands_classes.lst:60",
+        "deadlands_classes.lst:61",
+        "deadlands_classes.lst:62",
+        "deadlands_classes.lst:63",
+        "deadlands_classes.lst:65",
+        "deadlands_classes.lst:66",
+        "deadlands_classes.lst:67",
+        "deadlands_classes.lst:68",
+        "deadlands_classes.lst:69",
+        "deadlands_classes.lst:70",
+        "deadlands_classes.lst:71",
+        "deadlands_classes.lst:72",
+        "deadlands_classes.lst:73",
+        "deadlands_classes.lst:74",
+        "deadlands_classes.lst:75",
+        "deadlands_classes.lst:76",
+        "deadlands_classes.lst:77",
+        "deadlands_classes.lst:78",
+        "deadlands_classes.lst:79",
+        "deadlands_classes.lst:80",
+        "deadlands_classes.lst:81",
+        "deadlands_classes.lst:82",
+        "deadlands_classes.lst:83",
+        "deadlands_classes.lst:84",
+        "deadlands_classes.lst:91",
+        "deadlands_classes.lst:92",
+        "deadlands_classes.lst:93",
+        "deadlands_classes.lst:95",
+        "deadlands_classes.lst:96",
+        "deadlands_classes.lst:97",
+        "deadlands_classes.lst:98",
+        "deadlands_classes.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "deadlands_classes.lst:107",
+        "deadlands_classes.lst:127",
+        "deadlands_classes.lst:129",
+        "deadlands_classes.lst:158",
+        "deadlands_classes.lst:176",
+        "deadlands_classes.lst:198",
+        "deadlands_classes.lst:214",
+        "deadlands_classes.lst:22",
+        "deadlands_classes.lst:234",
+        "deadlands_classes.lst:236",
+        "deadlands_classes.lst:24",
+        "deadlands_classes.lst:26",
+        "deadlands_classes.lst:265",
+        "deadlands_classes.lst:267",
+        "deadlands_classes.lst:53",
+        "deadlands_classes.lst:55",
+        "deadlands_classes.lst:57",
+        "deadlands_classes.lst:7",
+        "deadlands_classes.lst:89",
+        "deadlands_classes.lst:9",
+        "deadlands_mon_classes.lst:100",
+        "deadlands_mon_classes.lst:102",
+        "deadlands_mon_classes.lst:107",
+        "deadlands_mon_classes.lst:109",
+        "deadlands_mon_classes.lst:11",
+        "deadlands_mon_classes.lst:114",
+        "deadlands_mon_classes.lst:116",
+        "deadlands_mon_classes.lst:121",
+        "deadlands_mon_classes.lst:123",
+        "deadlands_mon_classes.lst:128",
+        "deadlands_mon_classes.lst:130",
+        "deadlands_mon_classes.lst:135",
+        "deadlands_mon_classes.lst:137",
+        "deadlands_mon_classes.lst:142",
+        "deadlands_mon_classes.lst:144",
+        "deadlands_mon_classes.lst:149",
+        "deadlands_mon_classes.lst:151",
+        "deadlands_mon_classes.lst:16",
+        "deadlands_mon_classes.lst:18",
+        "deadlands_mon_classes.lst:23",
+        "deadlands_mon_classes.lst:25",
+        "deadlands_mon_classes.lst:30",
+        "deadlands_mon_classes.lst:32",
+        "deadlands_mon_classes.lst:37",
+        "deadlands_mon_classes.lst:39",
+        "deadlands_mon_classes.lst:44",
+        "deadlands_mon_classes.lst:46",
+        "deadlands_mon_classes.lst:51",
+        "deadlands_mon_classes.lst:53",
+        "deadlands_mon_classes.lst:58",
+        "deadlands_mon_classes.lst:60",
+        "deadlands_mon_classes.lst:65",
+        "deadlands_mon_classes.lst:67",
+        "deadlands_mon_classes.lst:72",
+        "deadlands_mon_classes.lst:74",
+        "deadlands_mon_classes.lst:79",
+        "deadlands_mon_classes.lst:81",
+        "deadlands_mon_classes.lst:86",
+        "deadlands_mon_classes.lst:88",
+        "deadlands_mon_classes.lst:9",
+        "deadlands_mon_classes.lst:93",
+        "deadlands_mon_classes.lst:95"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 2087
+  },
+  "schema_version": 1,
+  "system": "deadlands",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_abilitycategories.lst\"",
+      "what": "53 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__align.lst\"",
+      "what": "11 row(s) of 1 ALIGNMENT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__align.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_profs_armor.lst\"",
+      "what": "6 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_profs_armor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__datacontrols.lst\"",
+      "what": "23 row(s) of 1 DATACONTROL file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__datacontrols.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_mon_kits.lst\"",
+      "what": "205 row(s) of 2 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_mon_kits.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__saves.lst\"",
+      "what": "3 row(s) of 1 SAVE file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__saves.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_profs_shield.lst\"",
+      "what": "2 row(s) of 1 SHIELDPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_profs_shield.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__sizes.lst\"",
+      "what": "85 row(s) of 1 SIZE file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__sizes.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__stats.lst\"",
+      "what": "6 row(s) of 1 STAT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands__stats.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_weaponprofs.lst\"",
+      "what": "25 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_weaponprofs.lst"
+    }
+  ]
+}

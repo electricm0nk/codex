@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Half-Dwarf",
+    "name": "Half-Dwarf",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Fighter"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "UNENCUMBEREDMOVE",
+        "value": "HeavyLoad|HeavyArmor"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (30')"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Giant,Gnome,Goblin,Orc,Terran,Undercommon"
+      },
+      {
+        "key": "CHANGEPROF",
+        "value": "Urgrosh (Dwarven),Waraxe (Dwarven)=Martial"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Half Dwarf Early Life|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Dwarven|Common"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Dwarf ~ Poison Save Bonus|Dwarf ~ Stability|Dwarf ~ Stonecunning|Dwarven Blood|Half Dwarf Stoneworking Skills"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Dwarf"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_races.lst",
+    "sha256": "8e0917cb49ef735ba45d3e706579075e032b511aec0bcb0a7a1b4116b9244247",
+    "line": 8,
+    "record_key": "Half-Dwarf"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

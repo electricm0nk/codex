@@ -1,0 +1,380 @@
+{
+  "campaign": "Adventurer's Handbook",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "ahb_abilitycategories.lst",
+      "ahb_biosettings.lst",
+      "ahb_profs_armor.lst",
+      "ahb_profs_weapon.lst"
+    ],
+    "not_ingested": {
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_abilitycategories.lst": {
+        "rows": 9,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_biosettings.lst": {
+        "rows": 58,
+        "tag": "BIOSET"
+      },
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_profs_armor.lst": {
+        "rows": 1,
+        "tag": "ARMORPROF"
+      },
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_profs_weapon.lst": {
+        "rows": 10,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_abilitycategories.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_abilities_class.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_abilities_class_prestige.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_abilities_race.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_skills.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_languages.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_feats.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_races.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_templates.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_biosettings.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_classes_base.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_classes_npc.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_classes_prestige.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_domains.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_spells.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_equip.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_profs_weapon.lst",
+      "35e/nitehawk_interactive/adventurers_handbook/ahb_profs_armor.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_adventurershandbook",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 15,
+      "pcgen": 15
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 44,
+      "pcgen": 44
+    },
+    "domain": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 26,
+      "pcgen": 26
+    },
+    "feat": {
+      "excluded": {},
+      "held": 50,
+      "pcgen": 50
+    },
+    "language": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 15,
+      "pcgen": 15
+    },
+    "race": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "skill": {
+      "excluded": {},
+      "held": 33,
+      "pcgen": 33
+    },
+    "spell": {
+      "excluded": {},
+      "held": 65,
+      "pcgen": 65
+    },
+    "template": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 80,
+    "pi_review": "not needed",
+    "records_processed": 661,
+    "records_redacted": 1,
+    "third_party_copyright_lines": [
+      2
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "3.5 RSRD Basics",
+      "path": "35e/wizards_of_the_coast/rsrd/basics/_rsrd_basics.pcc",
+      "status": "held:35e_rsrd_basics"
+    },
+    {
+      "campaign": "Outcastia Campaign Book II - Players Guide Book",
+      "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/book_2_outcastia_players_guide.pcc",
+      "status": "held:35e_book_2_outcastia_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/nitehawk_interactive/adventurers_handbook/adventurershandbook.pcc",
+  "rows": {
+    "mod_rows_as_records": 389,
+    "mod_rows_merged": 35,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "ahb_classes_base.lst:100",
+        "ahb_classes_base.lst:101",
+        "ahb_classes_base.lst:102",
+        "ahb_classes_base.lst:103",
+        "ahb_classes_base.lst:104",
+        "ahb_classes_base.lst:105",
+        "ahb_classes_base.lst:106",
+        "ahb_classes_base.lst:107",
+        "ahb_classes_base.lst:108",
+        "ahb_classes_base.lst:109",
+        "ahb_classes_base.lst:110",
+        "ahb_classes_base.lst:114",
+        "ahb_classes_base.lst:115",
+        "ahb_classes_base.lst:116",
+        "ahb_classes_base.lst:117",
+        "ahb_classes_base.lst:118",
+        "ahb_classes_base.lst:119",
+        "ahb_classes_base.lst:120",
+        "ahb_classes_base.lst:121",
+        "ahb_classes_base.lst:122",
+        "ahb_classes_base.lst:123",
+        "ahb_classes_base.lst:124",
+        "ahb_classes_base.lst:125",
+        "ahb_classes_base.lst:126",
+        "ahb_classes_base.lst:127",
+        "ahb_classes_base.lst:138",
+        "ahb_classes_base.lst:140",
+        "ahb_classes_base.lst:141",
+        "ahb_classes_base.lst:142",
+        "ahb_classes_base.lst:143",
+        "ahb_classes_base.lst:145",
+        "ahb_classes_base.lst:146",
+        "ahb_classes_base.lst:147",
+        "ahb_classes_base.lst:148",
+        "ahb_classes_base.lst:149",
+        "ahb_classes_base.lst:15",
+        "ahb_classes_base.lst:150",
+        "ahb_classes_base.lst:151",
+        "ahb_classes_base.lst:152",
+        "ahb_classes_base.lst:153",
+        "ahb_classes_base.lst:154",
+        "ahb_classes_base.lst:155",
+        "ahb_classes_base.lst:156",
+        "ahb_classes_base.lst:157",
+        "ahb_classes_base.lst:158",
+        "ahb_classes_base.lst:159",
+        "ahb_classes_base.lst:16",
+        "ahb_classes_base.lst:160",
+        "ahb_classes_base.lst:161",
+        "ahb_classes_base.lst:162",
+        "ahb_classes_base.lst:163",
+        "ahb_classes_base.lst:164",
+        "ahb_classes_base.lst:177",
+        "ahb_classes_base.lst:178",
+        "ahb_classes_base.lst:179",
+        "ahb_classes_base.lst:18",
+        "ahb_classes_base.lst:181",
+        "ahb_classes_base.lst:182",
+        "ahb_classes_base.lst:183",
+        "ahb_classes_base.lst:184",
+        "ahb_classes_base.lst:185",
+        "ahb_classes_base.lst:19",
+        "ahb_classes_base.lst:195",
+        "ahb_classes_base.lst:197",
+        "ahb_classes_base.lst:199",
+        "ahb_classes_base.lst:20",
+        "ahb_classes_base.lst:200",
+        "ahb_classes_base.lst:201",
+        "ahb_classes_base.lst:21",
+        "ahb_classes_base.lst:22",
+        "ahb_classes_base.lst:23",
+        "ahb_classes_base.lst:24",
+        "ahb_classes_base.lst:25",
+        "ahb_classes_base.lst:26",
+        "ahb_classes_base.lst:36",
+        "ahb_classes_base.lst:37",
+        "ahb_classes_base.lst:39",
+        "ahb_classes_base.lst:40",
+        "ahb_classes_base.lst:41",
+        "ahb_classes_base.lst:42",
+        "ahb_classes_base.lst:43",
+        "ahb_classes_base.lst:44",
+        "ahb_classes_base.lst:45",
+        "ahb_classes_base.lst:46",
+        "ahb_classes_base.lst:47",
+        "ahb_classes_base.lst:48",
+        "ahb_classes_base.lst:49",
+        "ahb_classes_base.lst:50",
+        "ahb_classes_base.lst:51",
+        "ahb_classes_base.lst:52",
+        "ahb_classes_base.lst:53",
+        "ahb_classes_base.lst:54",
+        "ahb_classes_base.lst:71",
+        "ahb_classes_base.lst:72",
+        "ahb_classes_base.lst:75",
+        "ahb_classes_base.lst:76",
+        "ahb_classes_base.lst:77",
+        "ahb_classes_base.lst:78",
+        "ahb_classes_base.lst:79",
+        "ahb_classes_base.lst:80",
+        "ahb_classes_base.lst:81",
+        "ahb_classes_base.lst:82",
+        "ahb_classes_base.lst:83",
+        "ahb_classes_base.lst:84",
+        "ahb_classes_base.lst:85",
+        "ahb_classes_base.lst:86",
+        "ahb_classes_base.lst:87",
+        "ahb_classes_base.lst:88",
+        "ahb_classes_base.lst:89",
+        "ahb_classes_base.lst:91",
+        "ahb_classes_base.lst:92",
+        "ahb_classes_base.lst:93",
+        "ahb_classes_base.lst:94",
+        "ahb_classes_base.lst:95",
+        "ahb_classes_base.lst:96",
+        "ahb_classes_base.lst:97",
+        "ahb_classes_base.lst:98",
+        "ahb_classes_base.lst:99",
+        "ahb_classes_npc.lst:11",
+        "ahb_classes_npc.lst:12",
+        "ahb_classes_npc.lst:13",
+        "ahb_classes_npc.lst:15",
+        "ahb_classes_npc.lst:23",
+        "ahb_classes_npc.lst:24",
+        "ahb_classes_npc.lst:26",
+        "ahb_classes_npc.lst:27",
+        "ahb_classes_npc.lst:28",
+        "ahb_classes_npc.lst:29",
+        "ahb_classes_npc.lst:30",
+        "ahb_classes_npc.lst:38",
+        "ahb_classes_prestige.lst:15",
+        "ahb_classes_prestige.lst:16",
+        "ahb_classes_prestige.lst:18",
+        "ahb_classes_prestige.lst:19",
+        "ahb_classes_prestige.lst:20",
+        "ahb_classes_prestige.lst:21",
+        "ahb_classes_prestige.lst:22",
+        "ahb_classes_prestige.lst:23",
+        "ahb_classes_prestige.lst:24",
+        "ahb_classes_prestige.lst:33",
+        "ahb_classes_prestige.lst:34",
+        "ahb_classes_prestige.lst:36",
+        "ahb_classes_prestige.lst:37",
+        "ahb_classes_prestige.lst:38",
+        "ahb_classes_prestige.lst:39",
+        "ahb_classes_prestige.lst:40",
+        "ahb_classes_prestige.lst:41",
+        "ahb_classes_prestige.lst:50",
+        "ahb_classes_prestige.lst:51",
+        "ahb_classes_prestige.lst:52",
+        "ahb_classes_prestige.lst:54",
+        "ahb_classes_prestige.lst:55",
+        "ahb_classes_prestige.lst:56",
+        "ahb_classes_prestige.lst:57",
+        "ahb_classes_prestige.lst:58",
+        "ahb_classes_prestige.lst:69",
+        "ahb_classes_prestige.lst:70",
+        "ahb_classes_prestige.lst:72",
+        "ahb_classes_prestige.lst:73",
+        "ahb_classes_prestige.lst:74",
+        "ahb_classes_prestige.lst:75",
+        "ahb_classes_prestige.lst:76",
+        "ahb_classes_prestige.lst:77"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "ahb_classes_base.lst:11",
+        "ahb_classes_base.lst:13",
+        "ahb_classes_base.lst:132",
+        "ahb_classes_base.lst:134",
+        "ahb_classes_base.lst:136",
+        "ahb_classes_base.lst:172",
+        "ahb_classes_base.lst:174",
+        "ahb_classes_base.lst:191",
+        "ahb_classes_base.lst:32",
+        "ahb_classes_base.lst:34",
+        "ahb_classes_base.lst:65",
+        "ahb_classes_base.lst:67",
+        "ahb_classes_base.lst:69",
+        "ahb_classes_npc.lst:21",
+        "ahb_classes_npc.lst:36",
+        "ahb_classes_npc.lst:9",
+        "ahb_classes_prestige.lst:11",
+        "ahb_classes_prestige.lst:13",
+        "ahb_classes_prestige.lst:29",
+        "ahb_classes_prestige.lst:31",
+        "ahb_classes_prestige.lst:46",
+        "ahb_classes_prestige.lst:48",
+        "ahb_classes_prestige.lst:65",
+        "ahb_classes_prestige.lst:67"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 883
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/nitehawk_interactive/adventurers_handbook/adventurershandbook.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/nitehawk_interactive/adventurers_handbook/adventurershandbook.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/nitehawk_interactive/adventurers_handbook/ahb_abilitycategories.lst\"",
+      "what": "9 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/nitehawk_interactive/adventurers_handbook/ahb_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/nitehawk_interactive/adventurers_handbook/ahb_profs_armor.lst\"",
+      "what": "1 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/nitehawk_interactive/adventurers_handbook/ahb_profs_armor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/nitehawk_interactive/adventurers_handbook/ahb_biosettings.lst\"",
+      "what": "58 row(s) of 1 BIOSET file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/nitehawk_interactive/adventurers_handbook/ahb_biosettings.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/nitehawk_interactive/adventurers_handbook/ahb_profs_weapon.lst\"",
+      "what": "10 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/nitehawk_interactive/adventurers_handbook/ahb_profs_weapon.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_adventurershandbook -path '*_mod/*.json' | wc -l",
+      "what": "389 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "ahb_skills.lst"
+    }
+  ]
+}

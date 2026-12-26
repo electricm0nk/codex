@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Disintegrate (Psionics)",
+    "name": "Disintegrate",
+    "description": "Disintegrate up to 10 cubic feet of matter",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Disintegrate (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=6"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Au, Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Ray"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude partial"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Disintegrate up to 10 cubic feet of matter|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 411,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "A ray springs from the manifester's finger, causing the creature or object it strikes to glow and vanish, leaving behind only a trace of fine dust. The manifester must make a successful ranged touch attack to hit. Up to a 10-foot cube of nonliving matter is affected, so the power disintegrates only part of any very large object or structure targeted. The ray affects even magical and psionic matter or energy of a magical or psionic nature, but not areas that negate psionics or magic. A creature or object that makes a successful Fortitude save is only partially affected. It suffers 5d6 points of damage instead of disintegrating. Only the first creature or object struck can be affected (that is, the ray only affects one target per manifestation).|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Disintegrate (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=6"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Au, Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Ray"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude partial"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Disintegrate up to 10 cubic feet of matter|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "A ray springs from the manifester's finger, causing the creature or object it strikes to glow and vanish, leaving behind only a trace of fine dust. The manifester must make a successful ranged touch attack to hit. Up to a 10-foot cube of nonliving matter is affected, so the power disintegrates only part of any very large object or structure targeted. The ray affects even magical and psionic matter or energy of a magical or psionic nature, but not areas that negate psionics or magic. A creature or object that makes a successful Fortitude save is only partially affected. It suffers 5d6 points of damage instead of disintegrating. Only the first creature or object struck can be affected (that is, the ray only affects one target per manifestation).|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 96,
+    "record_key": "Disintegrate (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

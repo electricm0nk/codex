@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Divine Mastery",
+    "name": "Divine Mastery",
+    "description": null,
+    "mod_of": {
+      "kind": "race_trait",
+      "key": "Divine Mastery",
+      "category": "Special Ability"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "WoodElfRacialTalent"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_abilities_racial.lst",
+    "sha256": "7c322833f6a2fa525d82ca571ec9de511e5fbce5f5ba54ffb7582d2ec50e2d1a",
+    "line": 37,
+    "record_key": "CATEGORY=Special Ability|Divine Mastery.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

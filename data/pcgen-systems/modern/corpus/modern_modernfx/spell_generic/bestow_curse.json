@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Bestow Curse",
+    "name": "Bestow Curse",
+    "description": "-6 to an ability; -4 on attacks, saves, and checks; or 50%% chance of losing each action.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=3|Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "-6 to an ability; -4 on attacks, saves, and checks; or 50%% chance of losing each action."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 153,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "-6 to an ability; -4 on attacks, saves, and checks; or 50%% chance of losing each action.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 273,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The caster places a curse on the creature touched. The caster chooses one of the three following effects, depending on the version selected: -6 penalty to an ability score (minimum score of 1). -4 penalty on attack rolls, saving throws, ability checks, and skill checks. Each turn, the target has a 50%% chance to act normally; otherwise, he or she takes no action. A character may also invent his or her own curse, but it should be no more powerful than those described above, and the GM has final say on the curse's effect. The curse cannot be dispelled, but it can be removed with a break enchantment or remove curse spell. Bestow curse counters remove curse.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=3|Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "-6 to an ability; -4 on attacks, saves, and checks; or 50%% chance of losing each action."
+      },
+      {
+        "key": "DESC",
+        "value": "-6 to an ability; -4 on attacks, saves, and checks; or 50%% chance of losing each action.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The caster places a curse on the creature touched. The caster chooses one of the three following effects, depending on the version selected: -6 penalty to an ability score (minimum score of 1). -4 penalty on attack rolls, saving throws, ability checks, and skill checks. Each turn, the target has a 50%% chance to act normally; otherwise, he or she takes no action. A character may also invent his or her own curse, but it should be no more powerful than those described above, and the GM has final say on the curse's effect. The curse cannot be dispelled, but it can be removed with a break enchantment or remove curse spell. Bestow curse counters remove curse.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 21,
+    "record_key": "Bestow Curse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

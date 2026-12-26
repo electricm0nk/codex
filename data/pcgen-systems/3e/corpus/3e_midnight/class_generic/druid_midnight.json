@@ -1,0 +1,178 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Druid (Midnight)",
+    "name": "Druid (Midnight)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Druid"
+      },
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Druidic"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 138,
+        "head": "CLASS:Druid (Midnight)",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Magecraft (Spiritual)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Nature)=8,Wilderness Lore=8"
+          },
+          {
+            "key": "PRESPELL",
+            "value": "1,Animal Friendship"
+          }
+        ]
+      },
+      {
+        "line": 140,
+        "head": "CLASS:Druid (Midnight)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Animal Empathy|Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Intuit Direction|Knowledge (Nature)|TYPE=Profession|Scry|Spellcraft|Swim|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 143,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Druidcraft"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Nature Sense"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|Club|Dagger|Longbow|Shortbow|Quarterstaff"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Wispering World (Ex) (+% % feet)|WisperingCheck|WhisperingArea"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WisperingCheck|CL+WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WhisperingArea|CL*500"
+          },
+          {
+            "key": "DEFINE",
+            "value": "WisperingCheck|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "WhisperingArea|0"
+          }
+        ]
+      },
+      {
+        "line": 145,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Woodland Stride"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Trackless Step"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immune to Poisons"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Fey Friend"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+    "sha256": "4b401bec45a3aec705bd3f7642101d2f1cca3fe758fae9bdb74a8b5d2ae2a5e9",
+    "line": 136,
+    "record_key": "Druid (Midnight)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

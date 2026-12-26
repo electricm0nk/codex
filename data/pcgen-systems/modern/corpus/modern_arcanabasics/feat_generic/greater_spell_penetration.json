@@ -1,0 +1,98 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "member_types": [
+      "Mystic",
+      "TechnoMage"
+    ],
+    "key": "Greater Spell Penetration",
+    "name": "Greater Spell Penetration",
+    "description": "Your spells are remarkably potent, breaking through spell resistance more readily than normal",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Mage.Acolyte"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Spell Penetration"
+      },
+      {
+        "key": "DESC",
+        "value": "Your spells are remarkably potent, breaking through spell resistance more readily than normal"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellPenetrationFeat|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats_mod.lst",
+        "line": 48,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Mystic.TechnoMage"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Mage.Acolyte"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Spell Penetration"
+      },
+      {
+        "key": "DESC",
+        "value": "Your spells are remarkably potent, breaking through spell resistance more readily than normal"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellPenetrationFeat|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mystic.TechnoMage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats.lst",
+    "sha256": "e0219a55752497a559811f96e45a44a60eaf66089135dbbfec304b7523232490",
+    "line": 20,
+    "record_key": "Greater Spell Penetration"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Hallow",
+    "name": "Hallow",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Hallow",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Endings=5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsspells.lst",
+    "sha256": "51eb5bc3c3b1a3b4c5ebec10c7931d018642ac2aeaa4c5b352910762a15a4d73",
+    "line": 24,
+    "record_key": "Hallow.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Psicrystal ~ Personality",
+    "name": "Personality",
+    "description": "Every psicrystal has a personality. See Psicrystal Personality, below.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psicrystal ~ Personality"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.RaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Every psicrystal has a personality. See Psicrystal Personality, below."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_abilities_class.lst",
+    "sha256": "37bf3ee076acbb2d4592ed499477cffb712bc132e60cbf2f1cff0cc8777e8e60",
+    "line": 66,
+    "record_key": "Psicrystal ~ Personality"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

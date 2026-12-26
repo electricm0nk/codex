@@ -1,0 +1,208 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Reduce Animal",
+    "name": "Reduce Animal",
+    "description": "Shrinks one willing animal.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid=2|Ranger=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One willing animal of Small, Medium, Large, or Huge size"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsP-R"
+      },
+      {
+        "key": "DESC",
+        "value": "Shrinks one willing animal.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 726,
+        "raw_tokens": [
+          {
+            "key": "SOURCEPAGE",
+            "value": "SpellsP-R"
+          },
+          {
+            "key": "TEMPDESC",
+            "value": "Applies the effects of shrinking an animal"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "ANYPC|COMBAT|TOHIT,AC|1|TYPE=Size|PRERACE:1,RACETYPE=Animal"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "ANYPC|SIZEMOD|NUMBER|-1|TYPE=Temporary|PRERACE:1,RACETYPE=Animal|PRESIZELT:F"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "ANYPC|SIZEMOD|NUMBER|-1|TYPE=Temporary|PRERACE:1,RACETYPE=Animal"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "ANYPC|STAT|STR|-1*(min(2,STRSCORE-1))|TYPE=Size|PRERACE:1,RACETYPE=Animal"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "ANYPC|STAT|DEX|2|TYPE=Size|PRERACE:1,RACETYPE=Animal|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1180,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell functions like reduce person, except that it affects a single willing animal. Reduce the damage dealt by the animal's natural attacks as appropriate for its new size.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid=2|Ranger=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One willing animal of Small, Medium, Large, or Huge size"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "DESC",
+        "value": "Shrinks one willing animal.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsP-R"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Applies the effects of shrinking an animal"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|TOHIT,AC|1|TYPE=Size|PRERACE:1,RACETYPE=Animal"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SIZEMOD|NUMBER|-1|TYPE=Temporary|PRERACE:1,RACETYPE=Animal|PRESIZELT:F"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SIZEMOD|NUMBER|-1|TYPE=Temporary|PRERACE:1,RACETYPE=Animal"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|STAT|STR|-1*(min(2,STRSCORE-1))|TYPE=Size|PRERACE:1,RACETYPE=Animal"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|STAT|DEX|2|TYPE=Size|PRERACE:1,RACETYPE=Animal|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell functions like reduce person, except that it affects a single willing animal. Reduce the damage dealt by the animal's natural attacks as appropriate for its new size.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 437,
+    "record_key": "Reduce Animal"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

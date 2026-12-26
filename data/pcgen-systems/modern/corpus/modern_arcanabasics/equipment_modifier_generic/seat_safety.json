@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "SEAT_SAFETY",
+    "name": "Seats of Safety",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SEAT_SAFETY"
+      },
+      {
+        "key": "TYPE",
+        "value": "Transportation"
+      },
+      {
+        "key": "COST",
+        "value": "-BASECOST"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "SEAT_HLDMNSTR"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Transportation|if(BASECOST<25,29,if(BASECOST<28,30,if(BASECOST<30,31,if(BASECOST<31,32,if(BASECOST<33,33,BASECOST+1)))))"
+      },
+      {
+        "key": "SPROP",
+        "value": "Occupants gain three-quarter cover from the seats (+7 cover bonus to defense, +3 cover bonus to Reflex saves) and take no damage from vehicle collisons. The seats only work when the doors are closed"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equipmods_fx.lst",
+    "sha256": "beccd59c12a7213e4e07593df90d0177bdfaeea43e72ab287826c4e3d173c635",
+    "line": 136,
+    "record_key": "SEAT_SAFETY"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

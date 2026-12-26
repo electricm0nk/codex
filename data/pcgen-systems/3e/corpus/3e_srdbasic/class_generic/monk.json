@@ -1,0 +1,524 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Monk",
+    "name": "Monk",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdbasiccharacterclassesi"
+      },
+      {
+        "key": "ATTACKCYCLE",
+        "value": "UAB|3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MonkLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Mnk"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 263,
+        "head": "CLASS:Monk",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          }
+        ]
+      },
+      {
+        "line": 265,
+        "head": "CLASS:Monk",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Concentration|TYPE=Craft|Diplomacy|Escape Artist|Hide|Jump|Knowledge (Arcana)|Listen|Move Silently|Perform|TYPE=Profession|Swim|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 267,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies|Monk Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 269,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MonkStunningLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Stunning Attack"
+          }
+        ]
+      },
+      {
+        "line": 270,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MonkSR|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MonkSR|0"
+          }
+        ]
+      },
+      {
+        "line": 271,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MonkSpeedLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Monk Fast Movement"
+          }
+        ]
+      },
+      {
+        "line": 272,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WholenessHpLVL|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "WholenessHpLVL|0"
+          }
+        ]
+      },
+      {
+        "line": 273,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MonkACLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Monk AC"
+          }
+        ]
+      },
+      {
+        "line": 275,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FlurryOfBlows|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Flurry of Blows"
+          },
+          {
+            "key": "AUTO",
+            "value": "EQUIP|Flurry of Blows"
+          }
+        ]
+      },
+      {
+        "line": 277,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1,1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8"
+          },
+          {
+            "key": "UMULT",
+            "value": "2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Evasion|!PREABILITY:1,CATEGORY=Special Ability,Improved Evasion"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Improved Unarmed Strike"
+          }
+        ]
+      },
+      {
+        "line": 278,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1,1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Deflect Arrows"
+          }
+        ]
+      },
+      {
+        "line": 279,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1,1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Still Mind"
+          }
+        ]
+      },
+      {
+        "line": 280,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SlowFall|20"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SlowFallMonkProgression|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Slow Fall"
+          }
+        ]
+      },
+      {
+        "line": 281,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Purity of Body"
+          }
+        ]
+      },
+      {
+        "line": 282,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SlowFall|10"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Improved Trip"
+          }
+        ]
+      },
+      {
+        "line": 283,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Leap of the Clouds|Wholeness of Body"
+          }
+        ]
+      },
+      {
+        "line": 284,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SlowFall|20"
+          }
+        ]
+      },
+      {
+        "line": 285,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improved Evasion"
+          }
+        ]
+      },
+      {
+        "line": 286,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|KiStrike|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ki Strike"
+          }
+        ]
+      },
+      {
+        "line": 287,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Diamond Body"
+          }
+        ]
+      },
+      {
+        "line": 288,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12,4d8"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Abundant Step"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=1|CASTERLEVEL=CL/2|Dimension Door,14+WIS"
+          }
+        ]
+      },
+      {
+        "line": 289,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12,4d8"
+          },
+          {
+            "key": "SR",
+            "value": "10+MonkSR"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|KiStrike|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Diamond Soul"
+          }
+        ]
+      },
+      {
+        "line": 290,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12,4d8"
+          }
+        ]
+      },
+      {
+        "line": 291,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12,4d8"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|QuiverPalm|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Quivering Palm"
+          }
+        ]
+      },
+      {
+        "line": 292,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d6,1d8,1d10,2d6,1d20,2d10,2d12,4d8,4d10"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|KiStrike|1"
+          }
+        ]
+      },
+      {
+        "line": 293,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d6,1d8,1d10,2d6,1d20,2d10,2d12,4d8,4d10"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Timeless Body|Tongue of the Sun and Moon"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Timeless Body"
+          }
+        ]
+      },
+      {
+        "line": 294,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d6,1d8,1d10,2d6,1d20,2d10,2d12,4d8,4d10"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SlowFallMonkProgression|1"
+          }
+        ]
+      },
+      {
+        "line": 295,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d6,1d8,1d10,2d6,1d20,2d10,2d12,4d8,4d10"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EmptyBody|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Empty Body"
+          }
+        ]
+      },
+      {
+        "line": 296,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d6,1d8,1d10,2d6,1d20,2d10,2d12,4d8,4d10"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Perfect Self"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Monk Outsider"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_classes_base.lst",
+    "sha256": "c852dc7e44f33ef64d28236233f68c89ad73c7239d58d6ac3acbd6d6e6e6ce2f",
+    "line": 261,
+    "record_key": "Monk"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

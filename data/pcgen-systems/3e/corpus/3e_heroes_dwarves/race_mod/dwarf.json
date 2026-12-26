@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Dwarf",
+    "name": "Dwarf",
+    "description": null,
+    "mod_of": {
+      "kind": "race",
+      "key": "Dwarf",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Dwarves)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_races.lst",
+    "sha256": "74d56fbb56b480dffa66634a5ae315ac62c1af060e3afbfe4e709f127de74cfb",
+    "line": 6,
+    "record_key": "Dwarf.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

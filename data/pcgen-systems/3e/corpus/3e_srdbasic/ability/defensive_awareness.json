@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Defensive Awareness",
+    "name": "Defensive Awareness",
+    "description": "Dex bonus to AC",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ModifyAC"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UncannyDodge|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ImprovedUncannyDodge|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UncannyTraps|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Dex bonus to AC|PREVARGT:UncannyDodge,0"
+      },
+      {
+        "key": "DESC",
+        "value": "Can't be flanked|PREVARGT:ImprovedUncannyDodge,0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 against traps|UncannyTraps|PREVARGT:UncannyTraps,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImprovedUncannyDodge|max(UncannyDodge-1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UncannyTraps|max(UncannyDodge-2,0)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_prestige.lst",
+    "sha256": "b24e5c067992b2d339c8400118ed382a8ad84a8e25f44f5ce986a0b66baf2a93",
+    "line": 54,
+    "record_key": "Defensive Awareness"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

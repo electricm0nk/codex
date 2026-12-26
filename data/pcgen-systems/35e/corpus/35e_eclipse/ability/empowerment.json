@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Empowerment",
+    "name": "Empowerment",
+    "description": "(6 CP). You may link your own energies with those of a charged or uses-per-day magic item in your possession up to (3+Int Mod) times per day. The item uses the highest of its or your attribute modifiers and Casting Level. The spell levels, psionic Power, and other components for the effect come from the item or from you as desired. XP costs are always borne by you. You may Specialize in a particular type of device. In this case, waive the times-per-day usage limit. If you apply this variant to Siddhisyoga talents (page 44), the effects you wish to enhance must have a particular theme. You cannot simply apply it to all of your talents.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Empowerment"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may link your own energies with those of a charged or uses-per-day magic item in your possession up to (3+Int Mod) times per day. The item uses the highest of its or your attribute modifiers and Casting Level. The spell levels, psionic Power, and other components for the effect come from the item or from you as desired. XP costs are always borne by you. You may Specialize in a particular type of device. In this case, waive the times-per-day usage limit. If you apply this variant to Siddhisyoga talents (page 44), the effects you wish to enhance must have a particular theme. You cannot simply apply it to all of your talents."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 254,
+    "record_key": "Empowerment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

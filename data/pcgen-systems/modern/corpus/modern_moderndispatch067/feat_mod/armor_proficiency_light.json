@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Armor Proficiency (Light)",
+    "name": "Armor Proficiency (Light)",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Armor Proficiency (Light)",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "BadCop.GoodCop"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/067_the_precinct/moderndispatch067_feats_mod.lst",
+    "sha256": "9b26e283ee68087a4d8f6f2e757e7313a70153112163bf0dae17eb941da4f64d",
+    "line": 7,
+    "record_key": "CATEGORY=FEAT|Armor Proficiency (Light).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

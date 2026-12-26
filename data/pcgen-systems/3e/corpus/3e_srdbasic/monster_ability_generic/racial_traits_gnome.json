@@ -1,0 +1,162 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "Racial Traits ~ Gnome",
+    "name": "Gnome Racial Traits",
+    "description": "+2 racial bonus on saving throws against illusions",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racial Traits ~ Gnome"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.GnomeRacialTrait.RacialTrait"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 195,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+2 racial bonus on saving throws against illusions|PREABILITY:1,CATEGORY=Special Ability,Gnome Save Bonus"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 196,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; +1 racial bonus to attack rolls against kobolds and goblinoids (goblins, hobgoblins, and bugbears): Gnomes battle these creatures frequently and practice special techniques for fighting them.|PREABILITY:1,CATEGORY=Special Ability,Gnome Attacks"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 197,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; +4 dodge bonus against giants.|PREABILITY:1,CATEGORY=Special Ability,Gnome Dodge"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 198,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; +2 racial bonus on Listen checks.|PREABILITY:1,CATEGORY=Special Ability,Gnome Listen Skill"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 199,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; +2 racial bonus on Alchemy checks.|PREABILITY:1,CATEGORY=Special Ability,Gnome Alchemy Skill"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 200,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; Once per day a gnome can use \"Speak with Animals\" [per the spell] as a spell-like ability to speak with a burrowing mammal (a badger, fox, rabbit, etc.). This ability is innate to gnomes. It has a duration of 1 minute (the gnome is considered a 1st-level caster when he uses this ability, regardless of his actual level).|PREABILITY:1,CATEGORY=Special Ability,Gnome Speak with Animals"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 201,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; Gnomes with Intelligence scores of 10 or higher may cast the 0-level spells (cantrips) dancing lights, ghost sound, and prestidigitation, each once per day. These are arcane spells. Treat the gnome as a 1st-level caster for all spell effects dependent on level (range for all three spells and duration for ghost sound).|PREABILITY:1,CATEGORY=Special Ability,Gnome Spell-Like Abilities"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racial Traits ~ Gnome"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.GnomeRacialTrait.RacialTrait"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 racial bonus on saving throws against illusions|PREABILITY:1,CATEGORY=Special Ability,Gnome Save Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +1 racial bonus to attack rolls against kobolds and goblinoids (goblins, hobgoblins, and bugbears): Gnomes battle these creatures frequently and practice special techniques for fighting them.|PREABILITY:1,CATEGORY=Special Ability,Gnome Attacks"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +4 dodge bonus against giants.|PREABILITY:1,CATEGORY=Special Ability,Gnome Dodge"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +2 racial bonus on Listen checks.|PREABILITY:1,CATEGORY=Special Ability,Gnome Listen Skill"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +2 racial bonus on Alchemy checks.|PREABILITY:1,CATEGORY=Special Ability,Gnome Alchemy Skill"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Once per day a gnome can use \"Speak with Animals\" [per the spell] as a spell-like ability to speak with a burrowing mammal (a badger, fox, rabbit, etc.). This ability is innate to gnomes. It has a duration of 1 minute (the gnome is considered a 1st-level caster when he uses this ability, regardless of his actual level).|PREABILITY:1,CATEGORY=Special Ability,Gnome Speak with Animals"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Gnomes with Intelligence scores of 10 or higher may cast the 0-level spells (cantrips) dancing lights, ghost sound, and prestidigitation, each once per day. These are arcane spells. Treat the gnome as a 1st-level caster for all spell effects dependent on level (range for all three spells and duration for ghost sound).|PREABILITY:1,CATEGORY=Special Ability,Gnome Spell-Like Abilities"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 194,
+    "record_key": "Racial Traits ~ Gnome"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

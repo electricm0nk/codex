@@ -1,0 +1,386 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Chameleon",
+    "name": "Chameleon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.3, Chameleon"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Chm"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 14,
+        "head": "CLASS:Chameleon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|Concentration|TYPE=Craft|Decipher Script|Diplomacy|Disable Device|Disguise|Escape Artist|Forgery|Gather Information|Hide|Innuendo|Jump|Listen|Move Silently|Open Lock|Perform|Pick Pocket|TYPE=Profession|Read Lips|Search|Sense Motive|Spot|Speak Language|Spellcraft|Swim"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "CLASS:Chameleon",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "PROHIBITED",
+            "value": "Conjuration,Evocation,Necromancy,Transmutation"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Chameleon|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Wizard"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SneakAttackDice|(CL+1)/4"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sneak Attack"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Quick Change (% disguises)|Disguises"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Disguise|(CL+1)/2|TYPE=Competence"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Disguises|(CL+10)/5"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Disguises|0"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|Dagger|Dagger (Punching)|Dart|Mace (Light)|Sap|Shortbow|Shortbow (Composite)|Sword (Short)"
+          },
+          {
+            "key": "WEAPONBONUS",
+            "value": "Crossbow (Hand)|Crossbow (Light)"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Evasion"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Masked Aura"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,2,0"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Chameleon Special Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,3,2,0"
+          },
+          {
+            "key": "SAB",
+            "value": "Hidden Thoughts"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,3,3,3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Chameleon Special Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,3,3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Chameleon Special Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_classes_core.lst",
+    "sha256": "3111d3974d04056aa9a42fe01d21a9124ae4ee967375be5271f1c20010c544c5",
+    "line": 12,
+    "record_key": "Chameleon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,98 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:26:27Z",
+  "data": {
+    "key": "Profession (Merchant)",
+    "name": "Profession (Merchant)",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.Profession"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodskills.lst",
+        "line": 10,
+        "raw_tokens": [
+          {
+            "key": "USEUNTRAINED",
+            "value": "NO"
+          },
+          {
+            "key": "EXCLUSIVE",
+            "value": "YES"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Profession (Merchant)|SynergyBonus|PRESKILL:1,Bluff=5|TYPE=Synergy.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Profession (Merchant)|SynergyBonus|PRESKILL:1,Sense Motive=5|TYPE=Synergy.STACK"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.Profession"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "EXCLUSIVE",
+        "value": "YES"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Profession (Merchant)|SynergyBonus|PRESKILL:1,Bluff=5|TYPE=Synergy.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Profession (Merchant)|SynergyBonus|PRESKILL:1,Sense Motive=5|TYPE=Synergy.STACK"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodskills.lst",
+    "sha256": "34b995159e7a83d94bdfbcee9c8b4a2fc2c6a875b8d9e6fe329fb1a4d91e0c6c",
+    "line": 6,
+    "record_key": "Profession (Merchant)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

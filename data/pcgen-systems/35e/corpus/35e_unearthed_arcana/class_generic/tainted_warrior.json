@@ -1,0 +1,138 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Tainted Warrior",
+    "name": "Tainted Warrior",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.192"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TaintedWarriorLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TaintedWarriorLVL|CL"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 1293,
+        "head": "CLASS:Tainted Warrior",
+        "raw_tokens": [
+          {
+            "key": "!PREALIGN",
+            "value": "LG,NG,CG"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Alignment: Any nongood. Base Attack Bonus: +5. Taint: Character's taint score must be 10 or more. Special: Character must locate and join a temple devoted to an evil deity."
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 1295,
+        "head": "CLASS:Tainted Warrior",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Intimidate|Jump|Ride|Sense Motive|Swim"
+          }
+        ]
+      },
+      {
+        "line": 1297,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Tainted Warrior ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 1298,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Tainted Warrior ~ Taint Suppression"
+          }
+        ]
+      },
+      {
+        "line": 1299,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Tainted Warrior ~ Damage Reduction"
+          }
+        ]
+      },
+      {
+        "line": 1300,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Tainted Warrior ~ Tainted Strike"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 1291,
+    "record_key": "Tainted Warrior"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

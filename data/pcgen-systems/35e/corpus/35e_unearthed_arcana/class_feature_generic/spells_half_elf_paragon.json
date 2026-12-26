@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Spells ~ Half-Elf Paragon",
+    "name": "Spells per Day",
+    "description": "At 2nd level, a half-elf paragon gains new spells per day (and spells known, if applicable) as if she had also gained a level in a spellcasting class she belonged to before adding the level. She does not, however, gain any other benefit a character of that class would have gained (bonus metamagic or item creation feats, bard or assassin abilities, and so on). This essentially means that she adds the level of half-elf paragon to the level in the spellcasting class, then determines spells per day, spells known, and caster level accordingly. If a character had more than one spellcasting class before she became a half-elf paragon, she must decide to which class she adds the level of half-elf paragon. If a half-elf paragon has no levels in a spellcasting class, this class feature has no effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spells ~ Half-Elf Paragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, a half-elf paragon gains new spells per day (and spells known, if applicable) as if she had also gained a level in a spellcasting class she belonged to before adding the level. She does not, however, gain any other benefit a character of that class would have gained (bonus metamagic or item creation feats, bard or assassin abilities, and so on). This essentially means that she adds the level of half-elf paragon to the level in the spellcasting class, then determines spells per day, spells known, and caster level accordingly. If a character had more than one spellcasting class before she became a half-elf paragon, she must decide to which class she adds the level of half-elf paragon. If a half-elf paragon has no levels in a spellcasting class, this class feature has no effect."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 316,
+    "record_key": "Spells ~ Half-Elf Paragon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

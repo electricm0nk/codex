@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Create Item ~ Harvest of Artifice",
+    "name": "Create Item / Harvest of Artifice",
+    "description": "(+6 CP) lets you gather and expend up to 100 XP (+50 per additional +3 CP) per month on item creation or Transmutations (below) at no personal cost. You cannot add these points to your personal total, accumulate them from month to month, or use them for other purposes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Create Item ~ Harvest of Artifice"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Create Item_1k"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Create Item"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) lets you gather and expend up to 100 XP (+50 per additional +3 CP) per month on item creation or Transmutations (below) at no personal cost. You cannot add these points to your personal total, accumulate them from month to month, or use them for other purposes."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 200,
+    "record_key": "Create Item ~ Harvest of Artifice"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

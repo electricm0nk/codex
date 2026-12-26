@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:00:37Z",
+  "data": {
+    "key": "Divine Healing",
+    "name": "Divine Healing",
+    "description": "Your touch heals the wounded.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Watcher.Nephilim.Celestial"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,The Watcher=2"
+      },
+      {
+        "key": "SAB",
+        "value": "Heal one person 1/day for 1d8+% points of damage|TL/2"
+      },
+      {
+        "key": "DESC",
+        "value": "Your touch heals the wounded."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/090_the_watchers/moderndispatch090_feats.lst",
+    "sha256": "9c08041d483dc1f74122a2d8ca620c1415aebeed90362abb40c17044798e780c",
+    "line": 14,
+    "record_key": "Divine Healing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

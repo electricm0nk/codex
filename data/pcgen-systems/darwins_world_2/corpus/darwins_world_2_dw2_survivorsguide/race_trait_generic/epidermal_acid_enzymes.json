@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Epidermal Acid Enzymes",
+    "name": "Epidermal Acid Enzymes",
+    "description": "Your touch deals %1 pts of damage to metallic (or just %2 pts to flesh)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Mutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "dmgMet|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "dmgFle|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your touch deals %1 pts of damage to metallic (or just %2 pts to flesh)|dmgMet|dmgFle"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|dmgMet|10+(10*count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Epidermal Acid Enzymes\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|dmgFle|count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Epidermal Acid Enzymes\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.80"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 397,
+    "record_key": "Epidermal Acid Enzymes"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

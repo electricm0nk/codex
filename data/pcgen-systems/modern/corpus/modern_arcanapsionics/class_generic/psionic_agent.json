@@ -1,0 +1,340 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:17Z",
+  "data": {
+    "key": "Psionic Agent",
+    "name": "Psionic Agent",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaPsionics"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)*2/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Psionic"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 8,
+        "head": "CLASS:Psionic Agent",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Wild Talent"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Hide=6,Move Silently=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "CLASS:Psionic Agent",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Autohypnosis|Balance|Climb|Concentration|Drive|Escape Artist|Hide|Knowledge (Current Events)|Knowledge (Streetwise)|Listen|Move Silently|Profession|Read/Write Language|Search|Sleight of Hand|SPEAK LANGUAGE|Spot|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "CLASS:Psionic Agent",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "SPELL"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Psionic Agent|CL"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Psionic Agent=0|Burst,Detect Psionics,Far Punch,Finger of Fire,Missive,Verve"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Psionic Agent=1|Combat Precognition,Lesser Concussion"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Psionic Agent=2|Combat Focus,Combat Prescience,Darkvision,Levitate,Sensitivity to Psychic Impressions"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Psionic Agent=3|Metaphysical Weapon"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerPoints|2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PowerPoints|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Psionic Skills"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerPoints|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Psionic Focus"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Agent Feat|CL/3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerPoints|1"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerPoints|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Draw Power"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerPoints|3"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Charged Shot"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerPoints|3"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerPoints|5"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Combat Manifestation"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerPoints|5"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Power Penetration"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerPoints|5"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerPoints|7"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Deadly Aim"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_classes_advanced.lst",
+    "sha256": "bd4996c397b7c13a2c266c3de843e1ba90d6247a76da3d41b9ea72e32625b69d",
+    "line": 6,
+    "record_key": "Psionic Agent"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

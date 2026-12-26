@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Dissonance ~ Maddening",
+    "name": "Path of Dissonance / Maddening",
+    "description": "(+6 CP, Requires Stunning). Your art can undermine sanity. Those exposed briefly must resist or become confused, as if affected by the Confusion spell, for as long as the art continues plus one round per level of the artist. Long-term exposure (at least ten minutes worth for performance arts, usually hours or days for static arts) requires another save to avoid becoming Feebleminded as well.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Dissonance ~ Maddening"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_8i"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistofDissonance"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Dissonance ~ Stunning"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, Requires Stunning). Your art can undermine sanity. Those exposed briefly must resist or become confused, as if affected by the Confusion spell, for as long as the art continues plus one round per level of the artist. Long-term exposure (at least ten minutes worth for performance arts, usually hours or days for static arts) requires another save to avoid becoming Feebleminded as well."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 417,
+    "record_key": "Path of Dissonance ~ Maddening"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Dowsing",
+    "name": "Dowsing",
+    "description": "Dowsing has two basic effects; it provides a +5 bonus on an attempt to find something and allows the search to be conducted without actually going and making it. Thus, when looking for water [survival] instead of carefully inspecting the ground and digging small holes looking for traces of moisture, one can wander around with a stick. When searching for a hidden cave entrance, one can sit at home and swing a pendulum over a map instead of crawling about in the hills. You can use dowsing - whether with a stick or a pedatum - to search for oil, for internal infections and injuries, to look for water, game, fish, gems, tombs, roads, lost children, mystical nexi or ley lines, and many other items. Unfortunately, remote searches provide only general locations at best - and it can be rather difficult to tell when you're wrong; the GM should roll in secret for remote searches. Thus using a pendulum and a map may help you find the general location of that ancient crypt, but to locate the door precisely, you'll have to go to that area and do some more searching.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Special"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Self"
+      },
+      {
+        "key": "DURATION",
+        "value": "5d6 minutes to obtain results."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Dowsing has two basic effects; it provides a +5 bonus on an attempt to find something and allows the search to be conducted without actually going and making it. Thus, when looking for water [survival] instead of carefully inspecting the ground and digging small holes looking for traces of moisture, one can wander around with a stick. When searching for a hidden cave entrance, one can sit at home and swing a pendulum over a map instead of crawling about in the hills. You can use dowsing - whether with a stick or a pedatum - to search for oil, for internal infections and injuries, to look for water, game, fish, gems, tombs, roads, lost children, mystical nexi or ley lines, and many other items. Unfortunately, remote searches provide only general locations at best - and it can be rather difficult to tell when you're wrong; the GM should roll in secret for remote searches. Thus using a pendulum and a map may help you find the general location of that ancient crypt, but to locate the door precisely, you'll have to go to that area and do some more searching."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 650,
+    "record_key": "Dowsing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

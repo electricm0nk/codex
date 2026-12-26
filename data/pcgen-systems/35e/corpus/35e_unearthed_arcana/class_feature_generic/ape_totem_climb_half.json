@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Ape Totem ~ Climb (Half)",
+    "name": "Climb (Half Speed)",
+    "description": "At 1st level, an ape-totem barbarian gains a climb speed equal to one-half his base land speed (round down to the nearest 5- foot interval).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ape Totem ~ Climb (Half)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.BarbarianClassFeatures"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, an ape-totem barbarian gains a climb speed equal to one-half his base land speed (round down to the nearest 5- foot interval)."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Ape Totem ~ Climb Half"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 16,
+    "record_key": "Ape Totem ~ Climb (Half)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

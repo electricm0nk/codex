@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Adaptation",
+    "name": "Adaptation",
+    "description": "(6 CP). Adaptation allows you to become accustomed to a stressful environment, position, or situation, avoiding it's penalties. For example, you can become used to fighting while prone, while on the pitching deck of a ship, while climbing, or while in zeroor high-gravity environments. Adaption to the desert or to an arctic environment would negate the effects of environmental stress, movement penalties, and similar annoyances in that environment. A social specialist could even become used to working with a hostile audience, and no longer suffer penalties to his or her skills in such situations. Unless combined with some form of Damage Reduction, or other appropriate defense, Adaption does not suffice for survival in environments which inflict damage on a per-round basis. ! You may take this ability multiple times. Each time, it affects another combat situation or environment.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Adaptation allows you to become accustomed to a stressful environment, position, or situation, avoiding it's penalties. For example, you can become used to fighting while prone, while on the pitching deck of a ship, while climbing, or while in zeroor high-gravity environments. Adaption to the desert or to an arctic environment would negate the effects of environmental stress, movement penalties, and similar annoyances in that environment. A social specialist could even become used to working with a hostile audience, and no longer suffer penalties to his or her skills in such situations. Unless combined with some form of Damage Reduction, or other appropriate defense, Adaption does not suffice for survival in environments which inflict damage on a per-round basis. ! You may take this ability multiple times. Each time, it affects another combat situation or environment."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 99,
+    "record_key": "Adaptation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Headband of Epic Intellect +10",
+    "name": "Headband of Epic Intellect +10",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Headband of Intellect +10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Epic.Wondrous.Headgear"
+      },
+      {
+        "key": "COST",
+        "value": "1000000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicMagicItemsOther"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOINTS|NUMBER|-5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|10|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equip_epic.lst",
+    "sha256": "7b36c06eb75b479f04caa9c505f8b48aab54e091845c033090f03df88d8260e4",
+    "line": 200,
+    "record_key": "Headband of Epic Intellect +10"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

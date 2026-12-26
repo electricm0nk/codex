@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Druidic Avenger ~ Rage",
+    "name": "Rage",
+    "description": "%1 times/day (%2 rounds) Bonuses when enraged (STR +%1, CON +%2, Will +%3, AC -%4, HP %5)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Druidic Avenger ~ Rage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageConBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageStrBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageACPenalty|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageMorale|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Enraged|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageTimesLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 times/day (%2 rounds)|RageTimes|RageDuration"
+      },
+      {
+        "key": "DESC",
+        "value": "Bonuses when enraged (STR +%1, CON +%2, Will +%3, AC -%4, HP %5)|RageStrBonus|RageConBonus|RageMorale|RageACPenalty|(RageConBonus/2)*TL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageBonus|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageDuration|CON+3+(RageConBonus/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageConBonus|RageBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageStrBonus|RageBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageACPenalty|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageMorale|RageBonus/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageTimes|(RageTimesLVL-1)/5+1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SAVE|Will|RageMorale"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|-1*(RageACPenalty)"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|CON|RageConBonus"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|RageStrBonus"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|RageDuration|-(RageConBonus/2)"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|Enraged|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 170,
+    "record_key": "Druidic Avenger ~ Rage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

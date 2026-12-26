@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Half-Dragon Progression Tracker",
+    "name": "Half-Dragon Progression Tracker",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RemoveRacialTrait|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DraconicDiscretionaryAbilityCount|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RemoveRacialTrait|TL/2|!PRERACE:1,RACESUBTYPE=Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DraconicDiscretionaryAbilityCount|RacialTraitRemoved"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DraconicDiscretionaryAbilityCount|TL/2|PRERACE:1,RACESUBTYPE=Human"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_racial.lst",
+    "sha256": "282b80aaf5db2f5f1e5f03f51e78fe6f3dc1c0d7b2ab390d20ed1431e6d157ef",
+    "line": 24,
+    "record_key": "Half-Dragon Progression Tracker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

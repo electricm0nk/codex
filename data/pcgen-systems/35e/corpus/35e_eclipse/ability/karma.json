@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Karma",
+    "name": "Karma",
+    "description": "One a character takes the Karma feat, he or she gains the attention of cosmic forces. The user may gain and spend \"Karma\" points. One point of \"Good Karma\" comes free with the feat. Characters may only accumulate 5 total Karma points. Spending one gets the user a +10 synergy bonus to all die rolls except damage for the next round. The character adds +1 Good Karma per level gained, +1 per act of dramatic heroism, or +1 per CP spent. The character adds +1 point of \"Bad Karma\" per act of gross villainy and evil. Bad Karma works just as well as Good Karma for the user, but the Game Master then gets to inflict random havoc on the character's allies. One of the leading causes of death for characters who spend Bad Karma is homicide by their former friends.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Karma_1a"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Karma"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "One a character takes the Karma feat, he or she gains the attention of cosmic forces. The user may gain and spend \"Karma\" points. One point of \"Good Karma\" comes free with the feat. Characters may only accumulate 5 total Karma points. Spending one gets the user a +10 synergy bonus to all die rolls except damage for the next round. The character adds +1 Good Karma per level gained, +1 per act of dramatic heroism, or +1 per CP spent. The character adds +1 point of \"Bad Karma\" per act of gross villainy and evil. Bad Karma works just as well as Good Karma for the user, but the Game Master then gets to inflict random havoc on the character's allies. One of the leading causes of death for characters who spend Bad Karma is homicide by their former friends."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 538,
+    "record_key": "Karma"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,490 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Wizard",
+    "name": "Wizard",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdbasiccharacterclassesii"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Draconic"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Wiz"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 439,
+        "head": "CLASS:Wizard",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Scry|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 441,
+        "head": "CLASS:Wizard",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "YES"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Wizard|CL"
+          }
+        ]
+      },
+      {
+        "line": 442,
+        "head": "SUBCLASS:Abjurer",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "2"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Abjuration"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 443,
+        "head": "SUBCLASS:Conjurer",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "4"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Conjuration"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 444,
+        "head": "SUBCLASS:Diviner",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "1"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Divination"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 445,
+        "head": "SUBCLASS:Enchanter",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "2"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Enchantment"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 446,
+        "head": "SUBCLASS:Evoker",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "4"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Evocation"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 447,
+        "head": "SUBCLASS:Illusionist",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "2"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Illusion"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 448,
+        "head": "SUBCLASS:Necromancer",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "1"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Necromancy"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 449,
+        "head": "SUBCLASS:Transmuter",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "4"
+          },
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Transmutation"
+          },
+          {
+            "key": "KNOWNSPELLSFROMSPECIALTY",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 451,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies|Wizard Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 453,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FamiliarLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Summon Familiar"
+          }
+        ]
+      },
+      {
+        "line": 455,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wizard Feat|CL/5"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Free Spell Book|PREMULT:1,[PREMULT:2,[PREPCLEVEL:MAX=0],[PRECLASS:1,Wizard=1]],[PREMULT:2,[!PRECLASS:1,TYPE.Base=0],[PRECLASS:1,Wizard=1]]"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Scribe Scroll"
+          }
+        ]
+      },
+      {
+        "line": 456,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          }
+        ]
+      },
+      {
+        "line": 457,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 458,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 459,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 460,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 461,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 462,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 463,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 464,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 465,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 466,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 467,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 468,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 469,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 470,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 471,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 472,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 473,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 474,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4,4,4,4"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_classes_base.lst",
+    "sha256": "c852dc7e44f33ef64d28236233f68c89ad73c7239d58d6ac3acbd6d6e6e6ce2f",
+    "line": 437,
+    "record_key": "Wizard"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

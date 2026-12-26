@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Wealth Template ~ Common",
+    "name": "Wealth Level / 03 Common",
+    "description": "You live decently, and can even afford a bit of education, a few books, a larger family, and good tools. If you decide to \"go adventuring\" you can afford basic equipment, although usually not an especially wide assortment of it. This is the most common default starting point for characters from the lower classes, implying a reasonably successful career as a craftsman, lesser crook, farmer, guard, or whatever.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wealth Template ~ Common"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.WTCommon"
+      },
+      {
+        "key": "DESC",
+        "value": "You live decently, and can even afford a bit of education, a few books, a larger family, and good tools. If you decide to \"go adventuring\" you can afford basic equipment, although usually not an especially wide assortment of it. This is the most common default starting point for characters from the lower classes, implying a reasonably successful career as a craftsman, lesser crook, farmer, guard, or whatever."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.186"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 103,
+    "record_key": "Wealth Template ~ Common"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

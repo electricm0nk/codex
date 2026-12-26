@@ -1,0 +1,210 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:52Z",
+  "data": {
+    "key": "Desperado",
+    "name": "Desperado",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|max((classlevel(\"APPLIEDAS=NONEPIC\")-1)/2,0)"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Dsp"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 63,
+        "head": "CLASS:Desperado",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LE,TN,NE,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Gunplay=4,Ride=6,Wilderness Lore=4"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "CLASS:Desperado",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|TYPE=Craft|Demolitions|Forgery|Gamblin'|Gunplay|Hide|Holdout|Intimidate|Jump|Knowledge (Geography)|Knowledge (Local)|Move Silently|Open Lock|TYPE=Profession|Ride|Search|Speed Load|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Firearms Proficiency (Pistol)|Firearms Proficiency (Rifle)|Firearms Proficiency (Shotgun)|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Pistol|TYPE=Rifle|TYPE=Shotgun"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Mean as a Rattler"
+          },
+          {
+            "key": "SAB",
+            "value": "Sneak Attack +%d6|SneakAttackDice"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Diplomacy|-2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SneakAttackDice|(classlevel(\"APPLIEDAS=NONEPIC\")+2)/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SneakAttackDice|0"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Paunch (%/day)|Paunch"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Paunch|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Paunch|0"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Hideout %|Hideout"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Hideout|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Hideout|0"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Paunch|1"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Gang"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Hideout|1"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Paunch|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunclasses.lst",
+    "sha256": "2394ac2a981301b8668ffb8dac7770ee739a22f39221028a02c03fc0832b34d2",
+    "line": 61,
+    "record_key": "Desperado"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

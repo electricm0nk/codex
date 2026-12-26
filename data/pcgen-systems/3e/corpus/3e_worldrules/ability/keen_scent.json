@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Keen Scent",
+    "name": "Keen Scent",
+    "description": "Range %1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Keen Scent"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.Vision"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KeenScentRange|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Range %1|KeenScentRange"
+      },
+      {
+        "key": "VISION",
+        "value": "Keen Scent (KeenScentRange)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Vision|Keen Scent %1 ft.|KeenScentRange"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 552,
+    "record_key": "Keen Scent"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

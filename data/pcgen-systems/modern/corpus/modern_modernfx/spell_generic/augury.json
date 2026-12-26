@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Augury",
+    "name": "Augury",
+    "description": "Learn whether an action will be good or bad.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Learn whether an action will be good or bad."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 151,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Learn whether an action will be good or bad.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 271,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "An augury can tell the caster whether a particular action will bring good or bad results for him or her in the immediate future.  The base chance for receiving a meaningful reply is 70%% + 1%% per caster level; the GM makes the roll secretly. The GM may determine that the question is so straightforward that a successful result is automatic, or so vague as to have no chance of success. If the augury succeeds, the caster gets one of four results: \"Weal\" (if the action will probably bring good results). \"Woe\" (for bad results). \"Weal and woe\" (for both). \"Nothing\" (for actions that don't have especially good or bad results). If the spell fails, the caster gets the \"nothing\" result. A divine caster who gets the \"nothing\" result has no way to tell whether it was the consequence of a failed or successful augury. The augury can see into the future only about half an hour, so anything that might happen after that does not affect the augury.  All augury spells cast by the same person about the same topic use the same result as the first augury.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Learn whether an action will be good or bad."
+      },
+      {
+        "key": "DESC",
+        "value": "Learn whether an action will be good or bad.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "An augury can tell the caster whether a particular action will bring good or bad results for him or her in the immediate future.  The base chance for receiving a meaningful reply is 70%% + 1%% per caster level; the GM makes the roll secretly. The GM may determine that the question is so straightforward that a successful result is automatic, or so vague as to have no chance of success. If the augury succeeds, the caster gets one of four results: \"Weal\" (if the action will probably bring good results). \"Woe\" (for bad results). \"Weal and woe\" (for both). \"Nothing\" (for actions that don't have especially good or bad results). If the spell fails, the caster gets the \"nothing\" result. A divine caster who gets the \"nothing\" result has no way to tell whether it was the consequence of a failed or successful augury. The augury can see into the future only about half an hour, so anything that might happen after that does not affect the augury.  All augury spells cast by the same person about the same topic use the same result as the first augury.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 19,
+    "record_key": "Augury"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

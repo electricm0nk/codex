@@ -1,0 +1,200 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Dragon (Prismatic Adult)",
+    "name": "Dragon (Prismatic Adult)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Dragon (Prismatic 06)"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "C"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,60,Fly,300"
+      },
+      {
+        "key": "FACE",
+        "value": "30"
+      },
+      {
+        "key": "REACH",
+        "value": "20"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|47|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|38"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|30"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|30"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|30"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|30"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlindsenseRange|60|TYPE=Base|"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|120|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponSpray|70"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushDice|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushDamageDie|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushBonusDamage|28"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FrightfulPresenceDC|49"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TailSweepDice|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TailSweepDamageDie|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TailSweepBonusDamage|28"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EpicDragon|1"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Balance|Bluff|Climb|Concentration|Diplomacy|Disable Device|Escape Artist|Gather Information|Heal|Intimidate|Jump|Listen|Move Silently|Open Lock|Search|Sense Motive|Spellcraft|Spot|Survival|Tumble|Use Magic Device|TYPE=Knowledge|TYPE=Perform"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Breath Weapon ~ Prismatic Spray|Crush|Deflecting Force|Epic Dragon ~ Empower Spell-Like Ability|Epic Dragon ~ Maximize Spell-Like Ability|Flight Maneuverability|Frightful Presence|Immunities|Immunity To Blindness|Immunity To Light|Immunity To Paralysis|Immunity To Sleep|Keen Senses|Tail Sweep"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing,*1,4d8|Claw,Weapon.Natural.Melee.Finesseable.Piercing.Slashing,*2,4d6|Wing,Weapon.Natural.Melee.Finesseable.Bludgeoning,*2,2d8|Tail Slap,Weapon.Natural.Melee.Finesseable.Bludgeoning,*1,4d6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EpicDragon|0"
+      },
+      {
+        "key": "SR",
+        "value": "54"
+      },
+      {
+        "key": "DR",
+        "value": "15/Epic"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Prismatic Dragon:48"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Light"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "52"
+      },
+      {
+        "key": "CR",
+        "value": "39"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicMonsters(A-E)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=20|Hypnotic Pattern,12+CHA|Rainbow Pattern,14+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=20|Sunbeam,17+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_dragons_epic.lst",
+    "sha256": "e03e5b79988e76e2f4b8c6881a440cb7ba104f9ba04c960a5368c36e140f2ed1",
+    "line": 32,
+    "record_key": "Dragon (Prismatic Adult)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

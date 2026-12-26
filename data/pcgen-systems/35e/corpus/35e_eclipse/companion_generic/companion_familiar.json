@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Companion ~ Familiar",
+    "name": "Familiar",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Companion ~ Familiar"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Companion_2_Familiar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CompanionChoice"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MasterGrantedCompanionPoints|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EclipseFamiliar|0"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Master ~ Familiar"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharacterPoints,CharacterPointsTotal,MasterGrantedCompanionPoints|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EclipseFamiliar|1"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Familiar|EclipseFamiliar"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|RACESUBTYPE=Familiar"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_companion.lst",
+    "sha256": "17e5ca8ebb10edbb8f8287a641faad96f95ab112322b6dff2fab4526a53d33fd",
+    "line": 6,
+    "record_key": "Companion ~ Familiar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

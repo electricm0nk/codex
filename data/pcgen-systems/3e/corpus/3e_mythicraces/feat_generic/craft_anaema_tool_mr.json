@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Craft Anaema Tool (MR)",
+    "name": "Craft Anaema Tool (MR)",
+    "description": "Character can create spirit tools with which anaema and humans may each interact normally.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special.ItemCreation"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Spellcaster=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Anaema"
+      },
+      {
+        "key": "DESC",
+        "value": "Character can create spirit tools with which anaema and humans may each interact normally."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesfeats.lst",
+    "sha256": "2314467c8b618fa075b7ba6bb250bcdd9d154af8c675a6ce300023871345d8a0",
+    "line": 6,
+    "record_key": "Craft Anaema Tool (MR)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:49Z",
+  "data": {
+    "key": "Quick Action",
+    "name": "Quick Action",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility"
+      },
+      {
+        "key": "SAB",
+        "value": "Quick Action +% |QuickAction"
+      },
+      {
+        "key": "DEFINE",
+        "value": "QuickAction|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|QuickAction"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/ssc_abilities.lst",
+    "sha256": "2f65c4928ffb00b1dbf1ce8fb39bb84e945db21c04e28f168ba671cb67a6c330",
+    "line": 57,
+    "record_key": "Quick Action"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

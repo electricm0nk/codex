@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Archmage ~ Total Spellcasting",
+    "name": "Total Spellcasting",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Archmage ~ Total Spellcasting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Total Spellcasting"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|Techno Mage|CL=Mage|PRECLASS:1,Techno Mage=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|Mage|CL=Techno Mage|PRECLASS:1,Mage=1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+    "sha256": "bf90a117d3063f6bb8dda416fcf3f504096a42902a118eae0e4f3a97ebdbed0b",
+    "line": 137,
+    "record_key": "Archmage ~ Total Spellcasting"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

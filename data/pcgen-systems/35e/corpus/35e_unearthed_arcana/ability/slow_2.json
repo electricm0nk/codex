@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Trait ~ Slow",
+    "name": "Slow",
+    "description": "You are slow, but sturdier than average members of your race.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Slow"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Traits.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You are slow, but sturdier than average members of your race."
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|TL"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|/2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Add +1 to your hit points gained at each level. Drawback - Your base land speed is halved (round down to the nearest 5-foot interval). Special -  You must have a base land speed of at least 20 feet to select this trait."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 305,
+    "record_key": "Trait ~ Slow"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

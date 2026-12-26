@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Bardic Inspire Courage",
+    "name": "Bardic Inspire Courage",
+    "description": "+%1 to saves against charm or fear effects and +%2 morale bonus on attack and damage rolls.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Inspire Courage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InspireCourageSaves|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InspireCourageAttack|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 to saves against charm or fear effects and +%2 morale bonus on attack and damage rolls.|InspireCourageSaves|InspireCourageAttack"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InspireCourageSaves|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InspireCourageAttack|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 373,
+    "record_key": "Bardic Inspire Courage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

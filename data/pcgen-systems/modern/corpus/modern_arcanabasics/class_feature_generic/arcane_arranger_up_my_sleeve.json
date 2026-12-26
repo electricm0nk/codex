@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Arcane Arranger ~ Up My Sleeve",
+    "name": "Up My Sleeve",
+    "description": "You gain the supernatural ability to pull a specific item out of thin air. As a move action, you may cause to disappear into an extra-dimensional space. The item becomes impossible to detect by any means, however detect magical aura spells will reveal a moderate magical aura around the hand that last held the item. As a move action, you can cause any of the items to reappear in your hand.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Arranger ~ Up My Sleeve"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Arcane Arranger Class Feature"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArcaneArrangerLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain the supernatural ability to pull a specific item out of thin air. As a move action, you may cause"
+      },
+      {
+        "key": "DESC",
+        "value": " any item currently in your possession (with a size no greater than Small)|PREVARLT:ArcaneArrangerLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": " a single object currently in your possession of up to Large size or up to three objects of up to Small size (each of which may be retrieved individually)|PREVARGTEQ:ArcaneArrangerLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": " to disappear into an extra-dimensional space. The item becomes impossible to detect by any means, however detect magical aura spells will reveal a moderate magical aura around the hand that last held the item. As a move action, you can cause any of the items to reappear in your hand."
+      },
+      {
+        "key": "DESC",
+        "value": "You may only hide one item at a time in this fashion.|PREVARLT:ArcaneArrangerLVL,10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+    "sha256": "bf90a117d3063f6bb8dda416fcf3f504096a42902a118eae0e4f3a97ebdbed0b",
+    "line": 24,
+    "record_key": "Arcane Arranger ~ Up My Sleeve"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

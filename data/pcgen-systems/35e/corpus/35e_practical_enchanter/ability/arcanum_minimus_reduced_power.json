@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Arcanum Minimus ~ Reduced Power",
+    "name": "Arcanum Minimus / Reduced Power",
+    "description": "This isn't actually a power source; it's what happens when a spell is cast without building up the power to do it properly, usually due to failure to fulfill other conditions from this list. Spells suffer a -2 on the DC of saving against them and a -4 on the effective caster level per \"missing\" condition. Factors such as duration and range are reduced as the game master wishes. A few very high-level mages may not care (\"So who cares if it only goes off at L12? It maxes out at 10!\"), but lesser magi need every scrap of power they can muster.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcanum Minimus ~ Reduced Power"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ArcanumMinimusFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "This isn't actually a power source; it's what happens when a spell is cast without building up the power to do it properly, usually due to failure to fulfill other conditions from this list. Spells suffer a -2 on the DC of saving against them and a -4 on the effective caster level per \"missing\" condition. Factors such as duration and range are reduced as the game master wishes. A few very high-level mages may not care (\"So who cares if it only goes off at L12? It maxes out at 10!\"), but lesser magi need every scrap of power they can muster."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.126"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 163,
+    "record_key": "Arcanum Minimus ~ Reduced Power"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

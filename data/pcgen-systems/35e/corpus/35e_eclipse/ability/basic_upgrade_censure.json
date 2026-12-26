@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Basic Upgrade ~ Censure",
+    "name": "Basic Upgrade / Censure",
+    "description": "(6 CP). You may lace your Channeling effects with additional energies, allowing you to affect an additional category of targets. Common categories include good and evil outsiders, elemental pairs, animals, or plants. In the case of elementals or outsiders, you bolster an allied type while rebuking its opposite (for example, rebuking fire elementals while bolstering water). Animals and plants are Bolstered through positive energy and Rebuked by negative. You may take Censure multiple times to affect multiple groups. Such creatures are considered to have a base Turn Resistance equal to one-half their Spell Resistance, if any. Characters who opt to buy Channeling which only affects creatures of a specific type may apply the Specialized modifier.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Basic Upgrade ~ Censure"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_3a0"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.ChannelingBasicUpgrade"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may lace your Channeling effects with additional energies, allowing you to affect an additional category of targets. Common categories include good and evil outsiders, elemental pairs, animals, or plants. In the case of elementals or outsiders, you bolster an allied type while rebuking its opposite (for example, rebuking fire elementals while bolstering water). Animals and plants are Bolstered through positive energy and Rebuked by negative. You may take Censure multiple times to affect multiple groups. Such creatures are considered to have a base Turn Resistance equal to one-half their Spell Resistance, if any. Characters who opt to buy Channeling which only affects creatures of a specific type may apply the Specialized modifier."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Censure Selection|1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 47,
+    "record_key": "Basic Upgrade ~ Censure"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

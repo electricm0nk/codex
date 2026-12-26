@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Artistic Mastery ~ Influence",
+    "name": "Path of Artistic Mastery / Influence",
+    "description": "(+6 CP, requires Composition). You may shift the beliefs and attitudes of your audience on a semi-permanent basis. For example, you can foster acceptance of another race, clear up general misunderstandings about a religion, or raise support for a rebellion against a corrupt government. On the other hand, you can also spread slander, confuse issues, and make the population accepting of ill governance. Your targets will gain the benefits, or suffer the penalties, of a one-step shift in reaction rolls throughout the region. The modifier will remain in force until it's again changed, whether by another mystic artist, by pub l ic actions and explanations, or by some other means.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Artistic Mastery ~ Influence"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_5b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistOfArtisticMastery"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Artistic Mastery ~ Composition"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Composition). You may shift the beliefs and attitudes of your audience on a semi-permanent basis. For example, you can foster acceptance of another race, clear up general misunderstandings about a religion, or raise support for a rebellion against a corrupt government. On the other hand, you can also spread slander, confuse issues, and make the population accepting of ill governance. Your targets will gain the benefits, or suffer the penalties, of a one-step shift in reaction rolls throughout the region. The modifier will remain in force until it's again changed, whether by another mystic artist, by pub l ic actions and explanations, or by some other means."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 385,
+    "record_key": "Path of Artistic Mastery ~ Influence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

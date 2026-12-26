@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Arctic Dwarf ~ Appraise and Craft Bonus",
+    "name": "Appraise and Craft Bonus",
+    "description": "&nl;+2 racial bonus on Appraise and Craft checks related to items made of ice.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arctic Dwarf ~ Appraise and Craft Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.DwarfRaceTrait"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+2 racial bonus on Appraise and Craft checks related to items made of ice."
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+2 racial bonus on Appraise and Craft checks related to items made of ice."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 82,
+    "record_key": "Arctic Dwarf ~ Appraise and Craft Bonus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

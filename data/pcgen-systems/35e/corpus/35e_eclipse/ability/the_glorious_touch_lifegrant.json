@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Glorious Touch ~ Lifegrant",
+    "name": "The Glorious Touch / Lifegrant",
+    "description": "(6 CP). You may spend a Channeling attempt to breath life into lifeless matter. For the newly (less than an hour) dead, this equates to Resurrection. Plants and Animals can be Awakened. Relatively formless items, such as stones, generally become elemental creatures. Items with reasonable forms, such as a statue, become living things and may or may not (at the user's option) be transformed into flesh. Using this ability normally costs 1 XP per 10 pounds of material affected. Yes, this will allow you to make new species or to bring back extinct ones. Use with caution.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Glorious Touch ~ Lifegrant"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_1i"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.GloriousTouch"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Channeling ~ Positive,The Glorious Touch ~ The Inner Fire"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may spend a Channeling attempt to breath life into lifeless matter. For the newly (less than an hour) dead, this equates to Resurrection. Plants and Animals can be Awakened. Relatively formless items, such as stones, generally become elemental creatures. Items with reasonable forms, such as a statue, become living things and may or may not (at the user's option) be transformed into flesh. Using this ability normally costs 1 XP per 10 pounds of material affected. Yes, this will allow you to make new species or to bring back extinct ones. Use with caution."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 91,
+    "record_key": "The Glorious Touch ~ Lifegrant"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

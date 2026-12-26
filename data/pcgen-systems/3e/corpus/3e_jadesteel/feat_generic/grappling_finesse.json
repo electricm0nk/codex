@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:44Z",
+  "data": {
+    "key": "Grappling Finesse",
+    "name": "Grappling Finesse",
+    "description": "May substitute DEX bonus for STR when making Grapple and Trip checks",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Improved Unarmed Strike,Weapon Finesse (Unarmed)"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Necrology)=4"
+      },
+      {
+        "key": "DESC",
+        "value": "May substitute DEX bonus for STR when making Grapple and Trip checks"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/jade_and_steel/jadesteelfeats.lst",
+    "sha256": "59a40a26d6c75bd4d2148e54102b70c13a7804b241e40473b99b836769452463",
+    "line": 7,
+    "record_key": "Grappling Finesse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

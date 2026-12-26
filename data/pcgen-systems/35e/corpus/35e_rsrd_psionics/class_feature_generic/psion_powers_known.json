@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Psion ~ Powers Known",
+    "name": "Powers Known",
+    "description": "A psion begins play knowing three psion powers of your choice. Each time he achieves a new level, he unlocks the knowledge of new powers. Choose the powers known from the psion power list, or from the list of powers of your chosen discipline. You cannot choose powers from disciplines other than your chosen discipline. (Exception: The feats Expanded Knowledge and Epic Expanded Knowledge do allow a psion to learn powers from the lists of other disciplines or even other classes.) A psion can manifest any power that has a power point cost equal to or lower than his manifester level. The number of times a psion can manifest powers in a day is limited only by his daily power points.  A psion simply knows his powers; they are ingrained in his mind. He does not need to prepare them (in the way that some spellcasters prepare their spells), though he must get a good night's sleep each day to regain all his spent power points. The Difficulty Class for saving throws against psion powers is 10 + the power's level + the psion's Intelligence modifier. Maximum Power Level Known: A psion begins play with the ability to learn 1st-level powers. As he attains higher levels, a psion may gain the ability to master more complex powers. To learn or manifest a power, a psion must have an Intelligence score of at least 10 + the power's level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psion ~ Powers Known"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.PsionClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A psion begins play knowing three psion powers of your choice. Each time he achieves a new level, he unlocks the knowledge of new powers. Choose the powers known from the psion power list, or from the list of powers of your chosen discipline. You cannot choose powers from disciplines other than your chosen discipline. (Exception: The feats Expanded Knowledge and Epic Expanded Knowledge do allow a psion to learn powers from the lists of other disciplines or even other classes.) A psion can manifest any power that has a power point cost equal to or lower than his manifester level. The number of times a psion can manifest powers in a day is limited only by his daily power points.  A psion simply knows his powers; they are ingrained in his mind. He does not need to prepare them (in the way that some spellcasters prepare their spells), though he must get a good night's sleep each day to regain all his spent power points. The Difficulty Class for saving throws against psion powers is 10 + the power's level + the psion's Intelligence modifier. Maximum Power Level Known: A psion begins play with the ability to learn 1st-level powers. As he attains higher levels, a psion may gain the ability to master more complex powers. To learn or manifest a power, a psion must have an Intelligence score of at least 10 + the power's level."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_abilities_class.lst",
+    "sha256": "37bf3ee076acbb2d4592ed499477cffb712bc132e60cbf2f1cff0cc8777e8e60",
+    "line": 49,
+    "record_key": "Psion ~ Powers Known"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

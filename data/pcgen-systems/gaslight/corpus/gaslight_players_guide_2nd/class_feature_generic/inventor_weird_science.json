@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Inventor ~ Weird Science",
+    "name": "Weird Science",
+    "description": "An inventor is not a spellcaster, but instead possesses the ability to imbue items with magical power. This weird science allows the inventor to create devices that combine the effects of one or more spells, either arcane or divine. Weird science devices must be invented in advance, however -- they cannot be created on the fly. The time to create such devices is 4 hours per spell level used. As such, an inventor usually has a \"xed collection of regularly-carried devices\". Weird science devices are temporary and unreliable. They are able to be used reliably a number of times per day equal to 1 plus half the class level of the inventor who built the device (rounding up, naturally). The device may be used by anyone -- but if used by someone other than the inventor who built it, it requires a Use Device roll at DC 15 to activate (a failed roll indicates that the device fails to activate for that user, and a roll of 1 means that the device has a malfunction as described on the malfunction table below).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inventor ~ Weird Science"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.InventorClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An inventor is not a spellcaster, but instead possesses the ability to imbue items with magical power. This weird science allows the inventor to create devices that combine the effects of one or more spells, either arcane or divine. Weird science devices must be invented in advance, however -- they cannot be created on the fly. The time to create such devices is 4 hours per spell level used. As such, an inventor usually has a \"xed collection of regularly-carried devices\". Weird science devices are temporary and unreliable. They are able to be used reliably a number of times per day equal to 1 plus half the class level of the inventor who built the device (rounding up, naturally). The device may be used by anyone -- but if used by someone other than the inventor who built it, it requires a Use Device roll at DC 15 to activate (a failed roll indicates that the device fails to activate for that user, and a roll of 1 means that the device has a malfunction as described on the malfunction table below)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.106"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_class.lst",
+    "sha256": "d2bf77812139332c56a3d544c6d190d15d848e94b3599b501b12daf6a6e9bfbd",
+    "line": 295,
+    "record_key": "Inventor ~ Weird Science"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,184 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:38Z",
+  "data": {
+    "key": "Physician",
+    "name": "Physician",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Phy"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 200,
+        "head": "CLASS:Physician",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "3,Alchemy=6,Wilderness Lore=6,Heal=8"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,INT=12"
+          }
+        ]
+      },
+      {
+        "line": 202,
+        "head": "CLASS:Physician",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Balance|Concentration|Heal|Knowledge (Medicine)|Profession (Physician)|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 203,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Cure Minor Wounds %/day (Ex)|PhysicianMinor"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PhysicianMinor|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PhysicianMinor|0"
+          }
+        ]
+      },
+      {
+        "line": 204,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Amputate"
+          }
+        ]
+      },
+      {
+        "line": 205,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Treat Sickness (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 206,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Heal Wounds %/day (Ex)|BFHealWounds"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFHealWounds|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFHealWounds|0"
+          }
+        ]
+      },
+      {
+        "line": 207,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Remove Disease 1/day (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 208,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Save Limb (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 209,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFHealWounds|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/black_flags/blackflags_classes.lst",
+    "sha256": "df1c418a9331da1e63c266d62adbff42e1fbe15112b97ac934b7e4ee7c4367dc",
+    "line": 198,
+    "record_key": "Physician"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

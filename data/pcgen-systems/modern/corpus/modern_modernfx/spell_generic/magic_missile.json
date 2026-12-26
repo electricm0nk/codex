@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Magic Missile",
+    "name": "Magic Missile",
+    "description": "1d4+1 damage; (min(floor((CASTERLEVEL)/2),5)) missiles.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Force"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to five creatures, no two of which can be more than 15 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "No"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "1d4+1 damage; (min(floor((CASTERLEVEL)/2),5)) missiles."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 216,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "1d4+1 damage; +1 missile/two levels above 1st (max 5).|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 336,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "A missile of magical energy shoots from the caster and unerringly strikes its target, dealing 1d4+1 points of damage. The missile strikes unerringly, even if the target is in melee or has anything less than total cover or concealment. Specific parts of a creature can't be singled out. Inanimate objects are not damaged by the spell. For every two levels of experience past 1st, the caster gains an additional missile. He or she has two at 3rd level, three at 5th level, four at 7th level, and the maximum of five missiles at 9th level. If the caster shoots multiple missiles, they can be targeted at a single creature or several creatures. A single missile can strike only one creature. The caster must designate targets before rolling for spell resistance or roll damage. |PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Force"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to five creatures, no two of which can be more than 15 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "No"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "1d4+1 damage; (min(floor((CASTERLEVEL)/2),5)) missiles."
+      },
+      {
+        "key": "DESC",
+        "value": "1d4+1 damage; +1 missile/two levels above 1st (max 5).|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "A missile of magical energy shoots from the caster and unerringly strikes its target, dealing 1d4+1 points of damage. The missile strikes unerringly, even if the target is in melee or has anything less than total cover or concealment. Specific parts of a creature can't be singled out. Inanimate objects are not damaged by the spell. For every two levels of experience past 1st, the caster gains an additional missile. He or she has two at 3rd level, three at 5th level, four at 7th level, and the maximum of five missiles at 9th level. If the caster shoots multiple missiles, they can be targeted at a single creature or several creatures. A single missile can strike only one creature. The caster must designate targets before rolling for spell resistance or roll damage. |PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 84,
+    "record_key": "Magic Missile"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

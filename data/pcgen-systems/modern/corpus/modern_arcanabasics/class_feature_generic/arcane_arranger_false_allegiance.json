@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Arcane Arranger ~ False Allegiance",
+    "name": "False Allegiance",
+    "description": "You fit in with whatever group you choose to be with. You can successfully emulate an allegiance you know about. You gain the +2 circumstance bonus on Charisma-based skills when dealing with an individual of the same allegiance.  The allegiance and its bonus is considered in effect until a check is failed, at which point the false allegiance is revealed.  Supernatural and spell-like abilities that determine allegiance are not affected by your false allegiance ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Arranger ~ False Allegiance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Arcane Arranger Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "You fit in with whatever group you choose to be with. You can successfully emulate an allegiance you know about. You gain the +2 circumstance bonus on Charisma-based skills when dealing with an individual of the same allegiance.  The allegiance and its bonus is considered in effect until a check is failed, at which point the false allegiance is revealed.  Supernatural and spell-like abilities that determine allegiance are not affected by your false allegiance ability."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+    "sha256": "bf90a117d3063f6bb8dda416fcf3f504096a42902a118eae0e4f3a97ebdbed0b",
+    "line": 21,
+    "record_key": "Arcane Arranger ~ False Allegiance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

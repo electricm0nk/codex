@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Growth",
+    "name": "Growth",
+    "description": "(48 CP per level). Each level of Growth increases a character's size by one level with all appropriate modifiers. The Game Master is encouraged to play up problems with living expenses, fitting into normal buildings and vehicles, and getting equipment.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Growth"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Size_1_Growth"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.TemplatesRacial.Corruptable"
+      },
+      {
+        "key": "PRESIZENEQ",
+        "value": "C"
+      },
+      {
+        "key": "DESC",
+        "value": "(48 CP per level). Each level of Growth increases a character's size by one level with all appropriate modifiers. The Game Master is encouraged to play up problems with living expenses, fitting into normal buildings and vehicles, and getting equipment."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SIZEMOD|NUMBER|1"
+      },
+      {
+        "key": "COST",
+        "value": "48"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 885,
+    "record_key": "Growth"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

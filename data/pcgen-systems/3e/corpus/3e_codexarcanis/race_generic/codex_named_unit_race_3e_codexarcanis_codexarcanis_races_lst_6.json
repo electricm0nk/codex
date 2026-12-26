@@ -1,0 +1,87 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:11:15Z",
+  "data": {
+    "key": "Codex-Named Unit (race_3e_codexarcanis_codexarcanis_races_lst_6)",
+    "name": "Codex-Named Unit (race_3e_codexarcanis_codexarcanis_races_lst_6)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Altherin,High Coryani"
+      },
+      {
+        "key": "WEAPONBONUS",
+        "value": "Longsword|Rapier"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Will|2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Eloran|Low Coryani"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Longsword|Sword (Short)|Shortbow|Longbow|Longbow (Composite)|Shortbow (Composite)"
+      },
+      {
+        "key": "SAB",
+        "value": "Immunity to sleep and non-magical disease,do not appear to age after reaching maturity and in fact cannot die from old age"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "[redacted PI] Subraces"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.161"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_races.lst",
+    "sha256": "597e816e56a447788e4ba549b85333287e419c6a70580cda75ec0a6e6616d48a",
+    "line": 6,
+    "record_key": "Codex-Named Unit (race_3e_codexarcanis_codexarcanis_races_lst_6)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_codexarcanis:codexarcanis_races.lst:6"
+  }
+}

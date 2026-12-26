@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "COL_MCH",
+    "name": "Colossal Mecha",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "COL_MCH"
+      },
+      {
+        "key": "TYPE",
+        "value": "Superstructure"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Colossal"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Large,Huge,Gargantuan"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|m_hp|TYPE=Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Climb,Drive,Escape Artist,Hide,Move Silently,Pilot,Tumble|-4|!PREABILITY:1,CATEGORY=FEAT,Mecha Operation"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|32|TYPE=Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-4|TYPE=Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SzMdfr|-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_Slots|25"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_hp|800"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_BaseSpeed|60"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FightingSpace|30"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_Reach|15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_BasePurchaseDC|60"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MchArmrPnlt|2|PREABILITY:1,CATEGORY=FEAT,Advanced Mecha Operation (Colossal)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Crush_Num|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Crush_Dice|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sweep_Num|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sweep_Dice|8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Crush_Num|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Crush_Dice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sweep_Num|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sweep_Dice|0"
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|Colossal Mecha Slam Attack"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equipmods.lst",
+    "sha256": "988df935f2628fdf07a37d82560692ac5206e1c2b93bc15fc91c71f9fb0f7561",
+    "line": 29,
+    "record_key": "COL_MCH"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

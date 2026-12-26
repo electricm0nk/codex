@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Assassin ~ Save Bonus against Poison",
+    "name": "Save Bonus against Poison",
+    "description": "+%1 save against poisons",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Assassin ~ Save Bonus against Poison"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.AssassinClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AssassinPoisonSaveBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AssassinPoisonSave|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 save against poisons|AssassinPoisonSave"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AssassinPoisonSaveBonus|AssassinLVL/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|+%1 Save against Poison|AssassinPoisonSaveBonus"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "The assassin gains a natural saving throw bonus to all poisons gained at 2nd level that increases by +1 for every two additional levels the assassin gains."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 658,
+    "record_key": "Assassin ~ Save Bonus against Poison"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Improvise Weapon ~ Surprise Strike",
+    "name": "Improvise Weapon / Surprise Strike",
+    "description": "(+6 CP) lets the user select one opponent, who is then considered flat-footed against the user for one round. This works once per combat encounter.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Improvise Weapon ~ Surprise Strike"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Improvise Weapon / Surprise Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) lets the user select one opponent, who is then considered flat-footed against the user for one round. This works once per combat encounter."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 202,
+    "record_key": "Improvise Weapon ~ Surprise Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

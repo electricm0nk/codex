@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "Mine (psionic)",
+    "name": "Mine (psionic)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Mine, psionic"
+      },
+      {
+        "key": "TYPE",
+        "value": "Explosive.PL8"
+      },
+      {
+        "key": "COST",
+        "value": "22"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "-"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "0"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "SPROP",
+        "value": "Burst Radius 10', Res(+2), creatures with psionic abilities or powers must make a Reflex save (DC 18) or cannot use psionic abilities or psionic powers for 1d4 rounds and must make a Will save (DC 15) or suffer 1d6 points of temporary Intelligence, Wisdom, and Charisma damage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weap.lst",
+    "sha256": "6ad0b46ea8e004671ca8306a264de625aa6de50c0af82515db8134a68312f818",
+    "line": 45,
+    "record_key": "Mine (psionic)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

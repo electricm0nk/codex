@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Dragon Disciple ~ Ability Boost",
+    "name": "Ability Boost",
+    "description": "As a dragon disciple gains levels in this prestige class, his ability scores increase as noted on Table: The Dragon Disciple. These increases stack and are gained as if through level advancement.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Disciple ~ Ability Boost"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.ClassFeatures.Dragon DiscipleClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "As a dragon disciple gains levels in this prestige class, his ability scores increase as noted on Table: The Dragon Disciple. These increases stack and are gained as if through level advancement."
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2|PREVARGTEQ:DragonDiscipleLVL,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2|PREVARGTEQ:DragonDiscipleLVL,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2|PREVARGTEQ:DragonDiscipleLVL,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|2|PREVARGTEQ:DragonDiscipleLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4|PREVARGTEQ:DragonDiscipleLVL,10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2|PREVARGTEQ:DragonDiscipleLVL,10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 704,
+    "record_key": "Dragon Disciple ~ Ability Boost"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

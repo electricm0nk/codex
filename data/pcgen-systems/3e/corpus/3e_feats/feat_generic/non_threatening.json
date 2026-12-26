@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Non-threatening",
+    "name": "Non-threatening",
+    "description": "You have a timid, harmless manner that cause slarge, powerful creatures (such as dragons) to under estimate the threat that you pose. They look on you as an easily crushed victim not worth the effort.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "1,Size small or lower"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a timid, harmless manner that cause slarge, powerful creatures (such as dragons) to under estimate the threat that you pose. They look on you as an easily crushed victim not worth the effort."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_general.lst",
+    "sha256": "a4b83e5a1709de2f6c8815ee96c45fbf278f6042e262e57d60afd90179b2a27e",
+    "line": 402,
+    "record_key": "Non-threatening"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

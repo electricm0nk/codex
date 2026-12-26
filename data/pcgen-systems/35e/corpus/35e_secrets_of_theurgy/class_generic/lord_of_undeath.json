@@ -1,0 +1,302 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:22Z",
+  "data": {
+    "key": "Lord of Undeath",
+    "name": "Lord of Undeath",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "6"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|LoU"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 30,
+        "head": "CLASS:Lord of Undeath",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Extra Turning,Rebuke Undead"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Religion)=6,Knowledge (Arcana)=6"
+          },
+          {
+            "key": "PRESPELL",
+            "value": "1,Animate Dead"
+          },
+          {
+            "key": "PRESPELLSCHOOL",
+            "value": "2,Necromancy=2"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=2"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Divine=2"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Patron deity must not be adverse to the creation of undead. Must be able to cast 1 level 2 arcane/necromancy spell and 1 level 2 divine/necromancy spell."
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "CLASS:Lord of Undeath",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Decipher Script|Knowledge (arcana)|Knowledge (religion)|TYPE=Profession|Search|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|NegativeChannelLevel|CL"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Negative Channel|Theurgy"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dance of the Dead"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|High Necromancy"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ArmyOfDarkness|5"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Army of Darkness"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Spontaneous Animation"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ArmyOfDarkness|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|The Heart of Necromancy"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "CLASS:Lord of Undeath",
+        "raw_tokens": []
+      },
+      {
+        "line": 46,
+        "head": "SUBSTITUTIONCLASS:Lesser Lord of Undeath Option",
+        "raw_tokens": []
+      },
+      {
+        "line": 47,
+        "head": "SUBSTITUTIONLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|NegativeChannelLevel|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Negative Channel|Theurgy"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_class_prestige.lst",
+    "sha256": "cc4440c2c08243059312043ecfc1da3d5e49d0598f8bbf48fa71304046cae020",
+    "line": 28,
+    "record_key": "Lord of Undeath"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

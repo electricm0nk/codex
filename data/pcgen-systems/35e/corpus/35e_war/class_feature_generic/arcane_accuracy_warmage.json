@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:58Z",
+  "data": {
+    "key": "Arcane Accuracy ~ Warmage",
+    "name": "Arcane Accuracy",
+    "description": "+1 / level",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Accuracy ~ Warmage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": " +1 / level"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/war/war_abilities_class.lst",
+    "sha256": "e108b093512492da0ead7f01f95ad569c13dffa2daf38ea71f0409b84d1a9805",
+    "line": 130,
+    "record_key": "Arcane Accuracy ~ Warmage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

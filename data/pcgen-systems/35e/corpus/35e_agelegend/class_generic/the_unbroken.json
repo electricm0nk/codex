@@ -1,0 +1,194 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "key": "The Unbroken",
+    "name": "The Unbroken",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.116"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Unb"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 437,
+        "head": "CLASS:The Unbroken",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "4,CATEGORY=FEAT,Endurance,Great Fortitude,Iron Will,Lightning Reflexes"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Concentration=8,Escape Artist=4,Sense Motive=4,Survival=4"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "The character must be a former slave who has spent at least one year in slavery."
+          }
+        ]
+      },
+      {
+        "line": 439,
+        "head": "CLASS:The Unbroken",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Craft|Concentration|Escape Artist|Hide|Sense Motive|Spot|Survival"
+          }
+        ]
+      },
+      {
+        "line": 440,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 442,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Pain Immunity (Ex)"
+          },
+          {
+            "key": "SAB",
+            "value": "Force of Will (Ex) +%|ForceOfWill"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Unbroken Resistance Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ForceOfWill|floor((CL+1)/2)*2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ForceOfWill|0"
+          }
+        ]
+      },
+      {
+        "line": 443,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Fortress of the Mind (Ex) +4 bonus against Charm effects|PREVARLT:CL,4"
+          }
+        ]
+      },
+      {
+        "line": 444,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Fortress of the Mind (Ex) Ignore Charm effects|PREVARLT:CL,6"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Unbroken Resistance Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 445,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Fortress of the Mind (Ex) Ignore Charm effects and +4 against Compulsion effects|PREVARLT:CL,8"
+          }
+        ]
+      },
+      {
+        "line": 446,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Unbroken Resistance Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 447,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Fortress of the Mind (Ex) Ignore Charm and Compulsion effects|PREVARLT:CL,10"
+          }
+        ]
+      },
+      {
+        "line": 448,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Fortress of the Mind (Ex) Immune to all Mind-Affecting spells and effects."
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_classes_prestige.lst",
+    "sha256": "ef65c2a4db5acabf83dc2a81ad18366d5d21ef98c3baed834eb1eac4300f63d4",
+    "line": 435,
+    "record_key": "The Unbroken"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Greater Barghest ~ Spell-Like Abilities",
+    "name": "Spell-Like Abilities",
+    "description": "In addition to the spell-like abilities all barghests possess, a greater barghest gains the following abilities. At will-invisibility sphere; 1/day-mass bull's strength, mass enlarge person. Caster level equals the greater barghest's HD. The save DC against a greater barghest's spell-like abilities is 14 + spell level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Greater Barghest ~ Spell-Like Abilities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Greater BarghestRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "In addition to the spell-like abilities all barghests possess, a greater barghest gains the following abilities. At will-invisibility sphere; 1/day-mass bull's strength, mass enlarge person. Caster level equals the greater barghest's HD. The save DC against a greater barghest's spell-like abilities is 14 + spell level."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1226,
+    "record_key": "Greater Barghest ~ Spell-Like Abilities"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

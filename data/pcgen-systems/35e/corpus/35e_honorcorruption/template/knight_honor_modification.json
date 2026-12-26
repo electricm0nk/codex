@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:11Z",
+  "data": {
+    "key": "Knight Honor Modification",
+    "name": "Knight Honor Modification",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Subclass (Knight Lvl 01)"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "This can be used to modify the Honor value of a Knight. This can be applied multiple times."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|VAR|HonorScore|%CHOICE|PRETEMPLATE:1,Subclass (Knight Lvl 01)"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=-10|MAX=10|TITLE=Honor Modification"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/honor_and_corruption/honorcorruption_templates.lst",
+    "sha256": "0c3e0a02a64b30c8f48984d83c2c3db46f8fccad30c3276dcad71d4df3a1360a",
+    "line": 59,
+    "record_key": "Knight Honor Modification"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

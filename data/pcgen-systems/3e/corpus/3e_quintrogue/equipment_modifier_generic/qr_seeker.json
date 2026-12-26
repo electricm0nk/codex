@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:33Z",
+  "data": {
+    "key": "QR_SEEKER",
+    "name": "Seeker",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "QR_SEEKER"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ammunition"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58-59"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,EQMOD=MagicalEnhancement"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Thrown,Ammunition"
+      },
+      {
+        "key": "SPROP",
+        "value": "Weapon that misses will attempt to strike on its own in subsequent rounds. (see text)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequipmods.lst",
+    "sha256": "8a26695a051d361b1c21ee685c1ae89f83028bb233d9c1d3ded3814fa38c0504",
+    "line": 14,
+    "record_key": "QR_SEEKER"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,216 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Physician",
+    "name": "Physician",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Phy"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 209,
+        "head": "CLASS:Physician",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Physician"
+          },
+          {
+            "key": "PREMULT",
+            "value": "2,[PRESKILL:2,Alchemy=8,Heal=8],[PRESKILL:1,Profession (Surgeon)=8,Profession (Doctor)=8]"
+          }
+        ]
+      },
+      {
+        "line": 211,
+        "head": "CLASS:Physician",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Craft|Hide|Intuit Direction|Listen|Move Silently|Ride|Spot|Use Rope|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 212,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 213,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 215,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Survey the Damage"
+          }
+        ]
+      },
+      {
+        "line": 216,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Healing Hand"
+          },
+          {
+            "key": "SAB",
+            "value": "Medicinal Knowledge I (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Heal|4|TYPE=Competence"
+          }
+        ]
+      },
+      {
+        "line": 217,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Temporary Reprieve (1d6+%) (Ex)|TemporaryReprieve"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|TemporaryReprieve|((CL-1)/2)*CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "TemporaryReprieve|0"
+          }
+        ]
+      },
+      {
+        "line": 218,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Model of Health (Ex)"
+          },
+          {
+            "key": "SAB",
+            "value": "Restore Health (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SAVE|Fortitude|2"
+          }
+        ]
+      },
+      {
+        "line": 219,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Hand of Life (Ex)"
+          },
+          {
+            "key": "SAB",
+            "value": "Medicinal Knowledge II (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 220,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Reaper's Bane (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 221,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Medicinal Knowledge III (Ex)"
+          },
+          {
+            "key": "SAB",
+            "value": "Master Physician (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|TemporaryReprieve|CL"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_classes_prestige.lst",
+    "sha256": "c8437d2aa8f570d899b2d4596588bb6527ca08527ecd4912268b1bde55b8c0c3",
+    "line": 207,
+    "record_key": "Physician"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

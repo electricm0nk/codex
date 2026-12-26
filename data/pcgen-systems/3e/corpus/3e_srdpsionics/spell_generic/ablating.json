@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Ablating",
+    "name": "Ablating",
+    "description": "Shield to increase chance to survive Negate Psionics",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=6"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma, Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal or Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You or one willing creature or one object-total weight up to (CASTERLEVEL*100) lbs"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Shield to increase chance to survive Negate Psionics|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 330,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester creates a psychokinetic shield around the subject that bolsters its powers' chance to survive a negate psionics power (or dispel magic spell). When ablating is manifested on a ? creature or object, add +6 to the DC of the negation check or dispel check for each ongoing power subject to negate psionics. Thus, the DC for each power check is equal to 11 + the power-to-be-negated's manifester level +6. Ablating ends when its duration expires or after a negate psionics is manifested on its subject. Negate psionics can negate ablating, but against a targeted negation, ablating is always checked last. Against an area negation, ablating is checked according to its level.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=6"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma, Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal or Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You or one willing creature or one object-total weight up to (CASTERLEVEL*100) lbs"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Shield to increase chance to survive Negate Psionics|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester creates a psychokinetic shield around the subject that bolsters its powers' chance to survive a negate psionics power (or dispel magic spell). When ablating is manifested on a ? creature or object, add +6 to the DC of the negation check or dispel check for each ongoing power subject to negate psionics. Thus, the DC for each power check is equal to 11 + the power-to-be-negated's manifester level +6. Ablating ends when its duration expires or after a negate psionics is manifested on its subject. Negate psionics can negate ablating, but against a targeted negation, ablating is always checked last. Against an area negation, ablating is checked according to its level.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 9,
+    "record_key": "Ablating"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

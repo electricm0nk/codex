@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "SIGHT",
+    "name": "Sight",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SIGHT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicitems"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot|1|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "Opponents who flank only gain +1, -2 penalty vs Gaze attacks"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_equipmods_psionic.lst",
+    "sha256": "fe229099e4a2433adb770433f1e24e34b536845b9ab08fc179571b5e2cc978e4",
+    "line": 41,
+    "record_key": "SIGHT"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

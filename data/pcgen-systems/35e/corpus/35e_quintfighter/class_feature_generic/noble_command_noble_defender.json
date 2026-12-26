@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:22Z",
+  "data": {
+    "key": "Noble Command ~ Noble Defender",
+    "name": "Noble Command",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Noble Command ~ Noble Defender"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NobleCommand|0"
+      },
+      {
+        "key": "DESC",
+        "value": " +%1|NobleCommand"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighter_abilities_class.lst",
+    "sha256": "ea58526b0efe10b71360aedf092006ad8affacd97913a2c0b98f36141cf2aed8",
+    "line": 46,
+    "record_key": "Noble Command ~ Noble Defender"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Healer's Kit",
+    "name": "Healer's Kit",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Healer's Kit",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Medicine)|4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/swords_edge_publishing/modern_medieval/modern_principles/modernprinciples_equip.lst",
+    "sha256": "ed1b13618b89b14394793c18afe4e9ea2d6deebe9f46226ca205e4b707a6f9b2",
+    "line": 6,
+    "record_key": "Healer's Kit.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

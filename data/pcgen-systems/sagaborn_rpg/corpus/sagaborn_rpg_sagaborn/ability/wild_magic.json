@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Wylder ~ Wild Magic",
+    "name": "Wild Magic",
+    "description": "A burst of energy explodes from the wylder's hands toward a target. You must succeed at a ranged touch attack +2. It causes 1d4+1 points of damage, gaining 1d4 in power every 2 levels. It is a force effect. Range 60'.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wylder ~ Wild Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Wylder Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "A burst of energy explodes from the wylder's hands toward a target. You must succeed at a ranged touch attack +2. It causes 1d4+1 points of damage, gaining 1d4 in power every 2 levels. It is a force effect. Range 60'."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 172,
+    "record_key": "Wylder ~ Wild Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

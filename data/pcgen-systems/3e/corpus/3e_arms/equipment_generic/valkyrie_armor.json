@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Valkyrie Armor",
+    "name": "Valkyrie Armor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Full Plate"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Armor.Heavy.Standard.Suit.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "29220"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-1"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Full Plate"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AAWEIGHTLESSA.PLUS3A"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "25"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Rage"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Valkyrie Armor|TIMES=1|CASTERLEVEL=5|Lightning Bolt,13|Phantom Steed"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageTimes|2"
+      },
+      {
+        "key": "SPROP",
+        "value": "Valkyrie Rage twice per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_armorshield_specific.lst",
+    "sha256": "e01e5ec622e309821e990f7f17df5757abd7a07d563d1f75dd4cd8b4aba85672",
+    "line": 61,
+    "record_key": "Valkyrie Armor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

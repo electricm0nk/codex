@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Dodge",
+    "name": "Dodge",
+    "description": "During your action, you designate an opponent and receive a +%1 dodge bonus to Armor Class against attacks from that opponent.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter.ModifyAC"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FeatDodgeBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "During your action, you designate an opponent and receive a +%1 dodge bonus to Armor Class against attacks from that opponent.|FeatDodgeBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FeatDodgeBonus|1|TYPE=Feat"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Feats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+    "sha256": "d2d6dfeabd90c4c957dbb3b8dd26407afd7f6dfa572014d008bf1029b390fdcd",
+    "line": 39,
+    "record_key": "Dodge"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

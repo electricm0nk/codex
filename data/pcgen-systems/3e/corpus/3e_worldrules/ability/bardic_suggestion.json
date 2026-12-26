@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Bardic Suggestion",
+    "name": "Bardic Suggestion",
+    "description": "Will DC %1 negates - does not count against Bardic Music uses",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Suggestion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.SpellLike"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SuggestionDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SingleSuggestionDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Will DC %1 negates - does not count against Bardic Music uses|SingleSuggestionDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SuggestionDC|13+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SingleSuggestionDC|SuggestionDC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 375,
+    "record_key": "Bardic Suggestion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

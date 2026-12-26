@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Forest Gnome Traits ~ Forest Gnome",
+    "name": "Forest Gnome Traits",
+    "description": "These traits are in addition to the rock gnome traits, except where noted. &nl;Pass without Trace (Su): A forest gnome has the innate ability to use pass without trace (self only, as a free action) as the spell cast by a druid of the forest gnome's class levels. &nl; +1 racial bonus on attack rolls against kobolds, goblinoids, orcs, and reptilian humanoids. &nl;Automatic Languages: Gnome, Elven, Sylvan, and a simple language that enables them to communicate on a very basic level with forest animals (this replaces the rock gnome's speak with animals ability). Bonus Languages: Common, Draconic, Dwarven, Giant, Goblin, Orc. This trait replaces the rock gnome's automatic and bonus languages. &nl; +4 racial bonus on Hide checks, which improves to +8 in a wooded area.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Forest Gnome Traits ~ Forest Gnome"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary"
+      },
+      {
+        "key": "TYPE",
+        "value": "RaceTrait.GnomeRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "These traits are in addition to the rock gnome traits, except where noted. &nl;Pass without Trace (Su): A forest gnome has the innate ability to use pass without trace (self only, as a free action) as the spell cast by a druid of the forest gnome's class levels. &nl; +1 racial bonus on attack rolls against kobolds, goblinoids, orcs, and reptilian humanoids. &nl;Automatic Languages: Gnome, Elven, Sylvan, and a simple language that enables them to communicate on a very basic level with forest animals (this replaces the rock gnome's speak with animals ability). Bonus Languages: Common, Draconic, Dwarven, Giant, Goblin, Orc. This trait replaces the rock gnome's automatic and bonus languages. &nl; +4 racial bonus on Hide checks, which improves to +8 in a wooded area."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 585,
+    "record_key": "Forest Gnome Traits ~ Forest Gnome"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

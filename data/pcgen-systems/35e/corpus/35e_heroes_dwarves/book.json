@@ -1,0 +1,269 @@
+{
+  "campaign": "Heroes of High Favor - Dwarves - 3.5 Conversion",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "heroes_dwarves_ability_category.lst"
+    ],
+    "not_ingested": {
+      "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_ability_category.lst": {
+        "rows": 7,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_abilities_classes.lst",
+      "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_ability_category.lst",
+      "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_classes.lst",
+      "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_equipmods.lst",
+      "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+      "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_races.lst",
+      "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_skills.lst",
+      "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_templates.lst",
+      "35e/badaxe_games/heroes_of_high_favor/dwarves/dwarves_35e/heroes_dwarves_classes_35e.lst",
+      "35e/badaxe_games/heroes_of_high_favor/dwarves/dwarves_35e/heroes_dwarves_feats_35e.lst",
+      "35e/badaxe_games/heroes_of_high_favor/dwarves/dwarves_35e/heroes_dwarves_templates_35e.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_heroes_dwarves",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 73,
+      "pcgen": 73
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 46,
+      "pcgen": 46
+    },
+    "feat": {
+      "excluded": {},
+      "held": 31,
+      "pcgen": 31
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "template": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 166,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      6
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/badaxe_games/heroes_of_high_favor/dwarves/dwarves_35e/heroes_dwarves_35e.pcc",
+  "rows": {
+    "mod_rows_as_records": 1,
+    "mod_rows_merged": 25,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "heroes_dwarves_classes.lst:106",
+        "heroes_dwarves_classes.lst:108",
+        "heroes_dwarves_classes.lst:11",
+        "heroes_dwarves_classes.lst:110",
+        "heroes_dwarves_classes.lst:111",
+        "heroes_dwarves_classes.lst:112",
+        "heroes_dwarves_classes.lst:114",
+        "heroes_dwarves_classes.lst:115",
+        "heroes_dwarves_classes.lst:116",
+        "heroes_dwarves_classes.lst:117",
+        "heroes_dwarves_classes.lst:118",
+        "heroes_dwarves_classes.lst:119",
+        "heroes_dwarves_classes.lst:12",
+        "heroes_dwarves_classes.lst:120",
+        "heroes_dwarves_classes.lst:121",
+        "heroes_dwarves_classes.lst:122",
+        "heroes_dwarves_classes.lst:123",
+        "heroes_dwarves_classes.lst:13",
+        "heroes_dwarves_classes.lst:132",
+        "heroes_dwarves_classes.lst:133",
+        "heroes_dwarves_classes.lst:134",
+        "heroes_dwarves_classes.lst:135",
+        "heroes_dwarves_classes.lst:136",
+        "heroes_dwarves_classes.lst:137",
+        "heroes_dwarves_classes.lst:138",
+        "heroes_dwarves_classes.lst:139",
+        "heroes_dwarves_classes.lst:14",
+        "heroes_dwarves_classes.lst:140",
+        "heroes_dwarves_classes.lst:15",
+        "heroes_dwarves_classes.lst:152",
+        "heroes_dwarves_classes.lst:153",
+        "heroes_dwarves_classes.lst:154",
+        "heroes_dwarves_classes.lst:155",
+        "heroes_dwarves_classes.lst:156",
+        "heroes_dwarves_classes.lst:157",
+        "heroes_dwarves_classes.lst:158",
+        "heroes_dwarves_classes.lst:159",
+        "heroes_dwarves_classes.lst:16",
+        "heroes_dwarves_classes.lst:160",
+        "heroes_dwarves_classes.lst:161",
+        "heroes_dwarves_classes.lst:17",
+        "heroes_dwarves_classes.lst:170",
+        "heroes_dwarves_classes.lst:171",
+        "heroes_dwarves_classes.lst:172",
+        "heroes_dwarves_classes.lst:173",
+        "heroes_dwarves_classes.lst:174",
+        "heroes_dwarves_classes.lst:175",
+        "heroes_dwarves_classes.lst:176",
+        "heroes_dwarves_classes.lst:177",
+        "heroes_dwarves_classes.lst:178",
+        "heroes_dwarves_classes.lst:18",
+        "heroes_dwarves_classes.lst:187",
+        "heroes_dwarves_classes.lst:188",
+        "heroes_dwarves_classes.lst:189",
+        "heroes_dwarves_classes.lst:19",
+        "heroes_dwarves_classes.lst:190",
+        "heroes_dwarves_classes.lst:191",
+        "heroes_dwarves_classes.lst:192",
+        "heroes_dwarves_classes.lst:193",
+        "heroes_dwarves_classes.lst:194",
+        "heroes_dwarves_classes.lst:195",
+        "heroes_dwarves_classes.lst:196",
+        "heroes_dwarves_classes.lst:20",
+        "heroes_dwarves_classes.lst:205",
+        "heroes_dwarves_classes.lst:206",
+        "heroes_dwarves_classes.lst:207",
+        "heroes_dwarves_classes.lst:208",
+        "heroes_dwarves_classes.lst:209",
+        "heroes_dwarves_classes.lst:21",
+        "heroes_dwarves_classes.lst:210",
+        "heroes_dwarves_classes.lst:211",
+        "heroes_dwarves_classes.lst:212",
+        "heroes_dwarves_classes.lst:213",
+        "heroes_dwarves_classes.lst:214",
+        "heroes_dwarves_classes.lst:31",
+        "heroes_dwarves_classes.lst:32",
+        "heroes_dwarves_classes.lst:33",
+        "heroes_dwarves_classes.lst:35",
+        "heroes_dwarves_classes.lst:36",
+        "heroes_dwarves_classes.lst:42",
+        "heroes_dwarves_classes.lst:43",
+        "heroes_dwarves_classes.lst:44",
+        "heroes_dwarves_classes.lst:45",
+        "heroes_dwarves_classes.lst:57",
+        "heroes_dwarves_classes.lst:58",
+        "heroes_dwarves_classes.lst:59",
+        "heroes_dwarves_classes.lst:61",
+        "heroes_dwarves_classes.lst:62",
+        "heroes_dwarves_classes.lst:63",
+        "heroes_dwarves_classes.lst:64",
+        "heroes_dwarves_classes.lst:65",
+        "heroes_dwarves_classes.lst:66",
+        "heroes_dwarves_classes.lst:67",
+        "heroes_dwarves_classes.lst:68",
+        "heroes_dwarves_classes.lst:69",
+        "heroes_dwarves_classes.lst:70",
+        "heroes_dwarves_classes.lst:72",
+        "heroes_dwarves_classes.lst:73",
+        "heroes_dwarves_classes.lst:74",
+        "heroes_dwarves_classes.lst:75",
+        "heroes_dwarves_classes.lst:76",
+        "heroes_dwarves_classes.lst:85",
+        "heroes_dwarves_classes.lst:86",
+        "heroes_dwarves_classes.lst:87",
+        "heroes_dwarves_classes.lst:88",
+        "heroes_dwarves_classes.lst:89",
+        "heroes_dwarves_classes.lst:90",
+        "heroes_dwarves_classes.lst:91",
+        "heroes_dwarves_classes.lst:92",
+        "heroes_dwarves_classes.lst:93",
+        "heroes_dwarves_classes.lst:94",
+        "heroes_dwarves_classes.lst:95"
+      ],
+      "class level or SUBCLASS line under a class .MOD row (in data.mods[].class_lines of the class's record, or in data.class_lines of this book's class_mod record when the class is of another book)": [
+        "heroes_dwarves_classes_35e.lst:10",
+        "heroes_dwarves_classes_35e.lst:11",
+        "heroes_dwarves_classes_35e.lst:12",
+        "heroes_dwarves_classes_35e.lst:22",
+        "heroes_dwarves_classes_35e.lst:36",
+        "heroes_dwarves_classes_35e.lst:37"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "heroes_dwarves_classes.lst:10",
+        "heroes_dwarves_classes.lst:103",
+        "heroes_dwarves_classes.lst:105",
+        "heroes_dwarves_classes.lst:129",
+        "heroes_dwarves_classes.lst:131",
+        "heroes_dwarves_classes.lst:148",
+        "heroes_dwarves_classes.lst:150",
+        "heroes_dwarves_classes.lst:167",
+        "heroes_dwarves_classes.lst:169",
+        "heroes_dwarves_classes.lst:184",
+        "heroes_dwarves_classes.lst:186",
+        "heroes_dwarves_classes.lst:202",
+        "heroes_dwarves_classes.lst:204",
+        "heroes_dwarves_classes.lst:27",
+        "heroes_dwarves_classes.lst:29",
+        "heroes_dwarves_classes.lst:51",
+        "heroes_dwarves_classes.lst:53",
+        "heroes_dwarves_classes.lst:55",
+        "heroes_dwarves_classes.lst:8",
+        "heroes_dwarves_classes.lst:82",
+        "heroes_dwarves_classes.lst:84"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 45,
+        "tag": "FORWARDREF",
+        "text": "FORWARDREF:SPELL|Endurance,Greater Command,Greater Magic Weapon,Healing Circle"
+      }
+    ],
+    "source_rows": 330
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/badaxe_games/heroes_of_high_favor/dwarves/dwarves_35e/heroes_dwarves_35e.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 6] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/badaxe_games/heroes_of_high_favor/dwarves/dwarves_35e/heroes_dwarves_35e.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_ability_category.lst\"",
+      "what": "7 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_ability_category.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_heroes_dwarves -path '*_mod/*.json' | wc -l",
+      "what": "1 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "heroes_dwarves_races.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(FORWARDREF):' \"$PCGEN_CORPUS_ROOT/35e/badaxe_games/heroes_of_high_favor/dwarves/dwarves_35e/heroes_dwarves_35e.pcc\"",
+      "what": "1 .pcc rule line(s) (FORWARDREF) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "35e/badaxe_games/heroes_of_high_favor/dwarves/dwarves_35e/heroes_dwarves_35e.pcc"
+    }
+  ]
+}

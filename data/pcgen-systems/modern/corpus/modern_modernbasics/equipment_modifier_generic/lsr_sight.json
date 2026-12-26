@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "LSR_SIGHT",
+    "name": "Laser Sight",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "LSR_SIGHT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Firearm"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdequipmentgeneral"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQM|WEIGHTADD|.5"
+      },
+      {
+        "key": "SPROP",
+        "value": "Laser Sight Purchase DC 15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equipmods.lst",
+    "sha256": "c74e747cf802483891f2421641ab41b7f053063e1af688de609e2f49995e4b39",
+    "line": 62,
+    "record_key": "LSR_SIGHT"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

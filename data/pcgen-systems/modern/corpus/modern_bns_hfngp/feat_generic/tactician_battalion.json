@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:42Z",
+  "data": {
+    "key": "Tactician (Battalion)",
+    "name": "Tactician (Battalion)",
+    "description": "The character is able to command armies or armadas into battle, leading large scale engagements due to her training in logistics and military history.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.StarshipMarine"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Tactician (Company)"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Tactics)=12"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=15"
+      },
+      {
+        "key": "DESC",
+        "value": "The character is able to command armies or armadas into battle, leading large scale engagements due to her training in logistics and military history."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats.lst",
+    "sha256": "e7c1cc0ed690dd2f1185cb24dd4f053ba1ebac2d69b8e2c5c02074dc45e02e66",
+    "line": 22,
+    "record_key": "Tactician (Battalion)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

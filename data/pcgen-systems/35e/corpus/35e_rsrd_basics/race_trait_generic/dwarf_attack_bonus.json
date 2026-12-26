@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Dwarf ~ Attack Bonus",
+    "name": "Attack Bonus",
+    "description": "+%1 racial bonus on attack rolls against orcs and goblinoids",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dwarf ~ Attack Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RaceTrait.DwarfRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DwarfRacialCombatBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 racial bonus on attack rolls against orcs and goblinoids|DwarfRacialCombatBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfRacialCombatBonus|1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+%1 racial bonus on attack rolls against orcs and goblinoids|DwarfRacialCombatBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 472,
+    "record_key": "Dwarf ~ Attack Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

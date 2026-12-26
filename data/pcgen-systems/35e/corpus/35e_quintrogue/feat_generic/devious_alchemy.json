@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:45Z",
+  "data": {
+    "key": "Devious Alchemy",
+    "name": "Devious Alchemy",
+    "description": "You know how to get the most out of your reagents, allowing you to replace expensive or rare components of poisons.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rogue"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Poison Craftsman"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Rogue=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You know how to get the most out of your reagents, allowing you to replace expensive or rare components of poisons."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_rogue/quintroguefeats.lst",
+    "sha256": "ec38ed172732a8572d3e25eaff4a2f4814c47fbf0b3a8fe2548f87916d3d0c9b",
+    "line": 16,
+    "record_key": "Devious Alchemy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Planetouched Tiefling ~ Darkness",
+    "name": "Darkness",
+    "description": "A tiefling can use darkness once per day (caster level equal to class levels).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Planetouched Tiefling ~ Darkness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TieflingRaceTrait.SpecialAttack.SpellLike"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TieflingDarknessTimes|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=var(\"TieflingDarknessTimes\")|CASTERLEVEL=max(1,TL)|Darkness,12+CHA"
+      },
+      {
+        "key": "DESC",
+        "value": "A tiefling can use darkness once per day (caster level equal to class levels)."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TieflingDarknessTimes|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2281,
+    "record_key": "Planetouched Tiefling ~ Darkness"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

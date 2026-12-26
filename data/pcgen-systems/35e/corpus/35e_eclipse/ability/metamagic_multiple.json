@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Metamagic ~ Multiple",
+    "name": "Metamagic / Multiple",
+    "description": "You have learned how to combine multiple spells into one. (6 CP).  Common applications of this technique include: &nl; Combine. You may stuff a number of spell levels into a single spell slot equal to the (slot level -1) and cast them as one effect. Thus, several low level spells can go off with one casting. The spells do not need the same target, duration, or any other attribute. The sole exception is if the caster uses a spell slot with inherent limitations on it such as those possessed by a Wizard with school specialization. In that case, every spell within the slot must meet every requirement of the slot. &nl; Spamming repeats a spell multiple times.. The cost is equal to (+2 SL + the number of times the character desires the spell to activate). This cost is reduced by 1 if the spell takes effect once per round instead of all going off at once and by 2 if the user must \"recast\" each successive repetition on successive rounds. For example, a Fireball that takes effect four times would cost +6 spell levels. If only one goes off per round, it's +5. If you have to keep casting, it's only +4. &nl; The Chain variant (+3 SL) jumps from target to target, just like the 3.0 Chain Lightning spell. It homes in on the nearest available valid target, then strikes the next. GM's and players should use some caution with this power, as it tends to go out of control. This effect reduces the effective Caster Level by 1 per jump. Some spells, such as Charm Monster, may not be suitable and the GM can ban them or increase the cost. Reduce this option to +2 SL if the spell only jumps once per round. &nl; Bump (+4 SL), similar to Chain, lets spells hit the primary target, then affect one secondary target per Caster Level at half power. Reduce this option to +3 SL if the spell only takes effect once per round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Metamagic ~ Multiple"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Metamagic_1_Multiple"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.Metamagical.Corruptable.Streamline"
+      },
+      {
+        "key": "DESC",
+        "value": "You have learned how to combine multiple spells into one."
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP).  Common applications of this technique include: &nl; Combine. You may stuff a number of spell levels into a single spell slot equal to the (slot level -1) and cast them as one effect. Thus, several low level spells can go off with one casting. The spells do not need the same target, duration, or any other attribute. The sole exception is if the caster uses a spell slot with inherent limitations on it such as those possessed by a Wizard with school specialization. In that case, every spell within the slot must meet every requirement of the slot. &nl; Spamming repeats a spell multiple times.. The cost is equal to (+2 SL + the number of times the character desires the spell to activate). This cost is reduced by 1 if the spell takes effect once per round instead of all going off at once and by 2 if the user must \"recast\" each successive repetition on successive rounds. For example, a Fireball that takes effect four times would cost +6 spell levels. If only one goes off per round, it's +5. If you have to keep casting, it's only +4. &nl; The Chain variant (+3 SL) jumps from target to target, just like the 3.0 Chain Lightning spell. It homes in on the nearest available valid target, then strikes the next. GM's and players should use some caution with this power, as it tends to go out of control. This effect reduces the effective Caster Level by 1 per jump. Some spells, such as Charm Monster, may not be suitable and the GM can ban them or increase the cost. Reduce this option to +2 SL if the spell only jumps once per round. &nl; Bump (+4 SL), similar to Chain, lets spells hit the primary target, then affect one secondary target per Caster Level at half power. Reduce this option to +3 SL if the spell only takes effect once per round."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_metamagic.lst",
+    "sha256": "8781b6cfb57834890f609cb39e3c135338aaf6845abd93e335acd35b23d80a17",
+    "line": 14,
+    "record_key": "Metamagic ~ Multiple"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

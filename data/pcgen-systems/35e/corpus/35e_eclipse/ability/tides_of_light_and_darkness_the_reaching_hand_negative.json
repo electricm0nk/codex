@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Tides of Light and Darkness ~ The Reaching Hand ~ Negative",
+    "name": "Tides of Light and Darkness / The Reaching Hand / Negative",
+    "description": "(6 CP). The base ranges of your Channeling abilities double (to 120 feet in most cases).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tides of Light and Darkness ~ The Reaching Hand ~ Negative"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_9h_1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.TidesOfLightAndDark"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Channeling ~ Negative"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). The base ranges of your Channeling abilities double (to 120 feet in most cases)."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NegativeEnergyRange|ChannelingRangeBase"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 171,
+    "record_key": "Tides of Light and Darkness ~ The Reaching Hand ~ Negative"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

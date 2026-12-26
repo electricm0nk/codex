@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Darkness ~ Lure of Darkness",
+    "name": "Path of Darkness / Lure of Darkness",
+    "description": "Darkness' lure allows the Witch to gather slaves or servants from among those vulnerable to evil or at least vulnerable to temptation. The user gains ~ Cha Mod x 2 minor servants, who will serve loyally almost to the point of suicide, if necessary. The user also gains 1d4+1 apprentices or allies at half his or her character level. The user should define how all of these were attracted: money, addiction, blackmail, insanity, or sheer morbid curiosity are all good choices.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Darkness ~ Lure of Darkness"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4t"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "Darkness' lure allows the Witch to gather slaves or servants from among those vulnerable to evil or at least vulnerable to temptation. The user gains ~ Cha Mod x 2 minor servants, who will serve loyally almost to the point of suicide, if necessary. The user also gains 1d4+1 apprentices or allies at half his or her character level. The user should define how all of these were attracted: money, addiction, blackmail, insanity, or sheer morbid curiosity are all good choices."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.117"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 675,
+    "record_key": "The Path of Darkness ~ Lure of Darkness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

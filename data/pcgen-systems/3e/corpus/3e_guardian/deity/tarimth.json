@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:33Z",
+  "data": {
+    "key": "Tarimth",
+    "name": "Tarimth",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Air,Knowledge,Luck|PREALIGN:LG,LN,LE,NG,TN,NE,CG,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "God of the Moon and Stars,The Emperor of Stars"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Winked Ebony Disk"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Eldorian|Elven"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Shortbow"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.80"
+      }
+    ],
+    "description": "God of the Moon and Stars,The Emperor of Stars"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/auran_d20/dark_awakenings_guardian/guardiandeities.lst",
+    "sha256": "38969e61b01b49ad0e84149c4b54be2a32a20ca6d45cdcb98ae34d505d87c808",
+    "line": 9,
+    "record_key": "Tarimth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

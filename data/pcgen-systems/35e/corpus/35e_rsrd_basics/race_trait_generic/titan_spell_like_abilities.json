@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Titan ~ Spell-Like Abilities",
+    "name": "Spell-Like Abilities",
+    "description": "At will-chain lightning (DC 23), charm monster (DC 21), cure critical wounds (DC 21), fire storm (DC 24), greater dispel magic, hold monster (DC 22), invisibility, invisibility purge, levitate, persistent image (DC 22), polymorph (humanoid forms only, duration 1 hour); 3/day-etherealness, word of chaos (DC 22), summon nature's ally IX; 1/day-gate, maze, meteor swarm (DC 26). Caster level 20th. The save DCs are Charisma-based. &nl; In addition, titans of good or neutral alignment can use the following additional spell-like abilities: At will-daylight, holy smite (DC 21), remove curse (DC 21); 1/day-greater restoration. Caster level 20th. The save DCs are Charisma-based. &nl; Titans of evil alignment can use the following additional spell-like abilities: At will-bestow curse (DC 21), deeper darkness, unholy blight (DC 21); 1/day-crushing hand (DC 26). Caster level 20th. The save DCs are Charisma-based.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Titan ~ Spell-Like Abilities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TitanRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "At will-chain lightning (DC 23), charm monster (DC 21), cure critical wounds (DC 21), fire storm (DC 24), greater dispel magic, hold monster (DC 22), invisibility, invisibility purge, levitate, persistent image (DC 22), polymorph (humanoid forms only, duration 1 hour); 3/day-etherealness, word of chaos (DC 22), summon nature's ally IX; 1/day-gate, maze, meteor swarm (DC 26). Caster level 20th. The save DCs are Charisma-based."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; In addition, titans of good or neutral alignment can use the following additional spell-like abilities: At will-daylight, holy smite (DC 21), remove curse (DC 21); 1/day-greater restoration. Caster level 20th. The save DCs are Charisma-based."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Titans of evil alignment can use the following additional spell-like abilities: At will-bestow curse (DC 21), deeper darkness, unholy blight (DC 21); 1/day-crushing hand (DC 26). Caster level 20th. The save DCs are Charisma-based."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2516,
+    "record_key": "Titan ~ Spell-Like Abilities"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Item Familiar Special Ability ~ Armor/Shield/Weapon Special Ability",
+    "name": "Armor, Shield, or Weapon Special Ability",
+    "description": "An item familiar empowered with this special ability gains an ability equivalent to a +1 bonus (as found on Table 7-5, 7-6, or 7-14 in the Dungeon Master's Guide), such as the light fortification, bashing, or defending special ability. This ability contributes to the overall enhancement bonus of the item and its value but does not cost the master of the familiar any gold pieces or time. This ability may be used in conjunction with the normal rules for improving an existing magic item (see Improving an Item Familiar, below, and Adding New Abilities, page 288 of the Dungeon Master's Guide). A character may select this special ability multiple times, each time enabling her familiar to gain a different ability equivalent to a +1 bonus. Prerequisite: The item familiar must be a type of magic armor, a magic shield, or a magic weapon.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Item Familiar Special Ability ~ Armor/Shield/Weapon Special Ability"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Item Familiar Special Ability.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An item familiar empowered with this special ability gains an ability equivalent to a +1 bonus (as found on Table 7-5, 7-6, or 7-14 in the Dungeon Master's Guide), such as the light fortification, bashing, or defending special ability. This ability contributes to the overall enhancement bonus of the item and its value but does not cost the master of the familiar any gold pieces or time. This ability may be used in conjunction with the normal rules for improving an existing magic item (see Improving an Item Familiar, below, and Adding New Abilities, page 288 of the Dungeon Master's Guide). A character may select this special ability multiple times, each time enabling her familiar to gain a different ability equivalent to a +1 bonus. Prerequisite: The item familiar must be a type of magic armor, a magic shield, or a magic weapon."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.172"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 327,
+    "record_key": "Item Familiar Special Ability ~ Armor/Shield/Weapon Special Ability"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

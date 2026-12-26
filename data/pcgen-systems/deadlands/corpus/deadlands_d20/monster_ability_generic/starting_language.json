@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Starting Language",
+    "name": "Starting Language",
+    "description": "%1 is your native language.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StartingLanguageRankFix|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 is your native language.|%LIST"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TYPE=Language"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|%LIST|2-StartingLanguageRankFix"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|%LIST|4+StartingLanguageRankFix"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StartingLanguageRankFix|MIN((TL-1),2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_abilities_racial.lst",
+    "sha256": "38a1d95063eb34984f3817bfb3d43fec18be4faf2d791af2204ca215cede93ca",
+    "line": 6,
+    "record_key": "Starting Language"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

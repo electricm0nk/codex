@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Immortal Vigor I",
+    "name": "Innate Enchantment / Immortal Vigor I",
+    "description": "Gain 2d6 + (Con Bonus x2) worth of HP. In this case 12+CON. &nl;[At Will] As grants 12 + CON*2 HP.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Immortal Vigor I"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Immortal Vigor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain 2d6 + (Con Bonus x2) worth of HP. In this case 12+CON."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;[At Will] As grants 12 + CON*2 HP."
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|12+(CON*2)"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 372,
+    "record_key": "Innate Enchantment ~ L1 ~ Immortal Vigor I"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

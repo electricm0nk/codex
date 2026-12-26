@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Create Artifact ~ Eclipse",
+    "name": "Create Artifact",
+    "description": "(6 CP) You may create magical items the old-fashioned way, with bizarre mystic ingredients, strange rituals, and guesswork. While very powerful, and supremely flexible, this is laborious, dangerous, and unreliable, which is why modern methods supplanted it. Occasional adventurers, whether in search of supreme power, or simply because they prefer the quests and mysticism of such creations to spending time and effort to learn modern methods, still study such antiquities.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Create Artifact ~ Eclipse"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable.ItemCreation"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP) You may create magical items the old-fashioned way, with bizarre mystic ingredients, strange rituals, and guesswork. While very powerful, and supremely flexible, this is laborious, dangerous, and unreliable, which is why modern methods supplanted it. Occasional adventurers, whether in search of supreme power, or simply because they prefer the quests and mysticism of such creations to spending time and effort to learn modern methods, still study such antiquities."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 188,
+    "record_key": "Create Artifact ~ Eclipse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

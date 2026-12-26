@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Painkiller",
+    "name": "Painkiller",
+    "description": "Painkiller is pretty simple; while the spell endures, it can be applied to an injury or to an area of the body, and - while the target may feel a bit of discomfort or pressure - the sensations of pain in that area will be reduced as much as the caster desired. This is good for soothing children, relieving the pain of the dying to allow them to speak clearly, counteracting stiffness, soreness, and limps, resisting torture, and backstabbing people without letting them notice it. Unfortunately, pain is an important warning; it is unwise to simply turn it off for long, or to do so in order to engage in activities that it was warning you against; an unwise user can easily further injure himself or herself.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One Creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Painkiller is pretty simple; while the spell endures, it can be applied to an injury or to an area of the body, and - while the target may feel a bit of discomfort or pressure - the sensations of pain in that area will be reduced as much as the caster desired. This is good for soothing children, relieving the pain of the dying to allow them to speak clearly, counteracting stiffness, soreness, and limps, resisting torture, and backstabbing people without letting them notice it. Unfortunately, pain is an important warning; it is unwise to simply turn it off for long, or to do so in order to engage in activities that it was warning you against; an unwise user can easily further injure himself or herself."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 630,
+    "record_key": "Painkiller"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
