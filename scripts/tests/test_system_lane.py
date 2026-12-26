@@ -3046,5 +3046,58 @@ class OwnFlagGateP1(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+class ShadmarFixesP4(unittest.TestCase):
+    """More books lane part 2, P4: (a) a data file that is not UTF-8 whose only high bytes are the Mac Roman dashes
+    and quotes (0xD0-0xD5) and none of the Windows-1252 range 0x80-0x9F is read as Mac Roman (an apostrophe is
+    `\u2019`, not `\u00d5`); a Windows-1252 file is read as before. (b) A `.pcc` INFOTEXT:/LICENSE: line with a
+    Designation of Product Identity is carried in LICENSE.json `notice`, from the designation to the end of the
+    line, verbatim, the book's own flagged names hidden by the marker."""
+
+    def test_mac_roman_quotes_are_read_as_quotes(self):
+        raw = b"Adventurer\xd5s Handbook Copyright 2005 (\xd2Wizards\xd3) \xd0 x"
+        self.assertEqual(S.decode(raw), "Adventurer\u2019s Handbook Copyright 2005 (\u201cWizards\u201d) \u2013 x")
+        self.assertEqual(S.decode("caf\u00e9 \u2013 \u2019".encode("cp1252")), "caf\u00e9 \u2013 \u2019")
+        self.assertEqual(S.decode("\u00d5ld".encode("cp1252") + b" \xe9"), "\u00d5ld \u00e9")
+
+    def test_section_15_of_a_mac_roman_text_file(self):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_p4a_"))
+        try:
+            p = tmp / "OGL.txt"
+            p.write_bytes(b"15 COPYRIGHT NOTICE\nOpen Game License v 1.0 Copyright 2000, Wizards of the Coast, Inc.\n\n"
+                          b"Adventurer\xd5s Handbook Copyright 2005-2009, Some Games\n")
+            self.assertEqual(S.text_section_15(str(p))[1], "Adventurer\u2019s Handbook Copyright 2005-2009, Some Games")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_the_designation_is_carried_as_the_notice(self):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_p4b_"))
+        try:
+            pcc = ("CAMPAIGN:Lab\nISOGL:YES\nCOPYRIGHT:Open Game License v 1.0a\nSPELL:lab_spells.lst\n"
+                   "INFOTEXT:This printing is done under the OGL. Designation of Product Identity: the names of the "
+                   "Vessani Grace line. The above Product Identity is not Open Game Content. Any use must bear a "
+                   "legal notice.\n")
+            m, root = scratch_run(tmp, "35e/pub/lab/lab.pcc", {
+                "lab_spells.lst": "Vessani Grace\tNAMEISPI:YES\tSCHOOL:Evocation\tDESC:grace.\n"
+                                  "Light\tSCHOOL:Evocation\tDESC:light.\n"}, pcc)
+            lic = json.loads((root / "LICENSE.json").read_text())
+            self.assertEqual(lic["notice"], ["Designation of Product Identity: the names of the [redacted PI] line. "
+                                             "The above Product Identity is not Open Game Content. Any use must bear "
+                                             "a legal notice."])
+            old = os.environ.get("PCGEN_CORPUS_ROOT")
+            os.environ["PCGEN_CORPUS_ROOT"] = str(tmp / "corpus")
+            try:
+                del lic["notice"]
+                (root / "LICENSE.json").write_text(json.dumps(lic))
+                self.assertTrue(L.relicense(str(tmp / "repo"), m["id"]))
+                self.assertIn("notice", json.loads((root / "LICENSE.json").read_text()))
+            finally:
+                if old is None:
+                    os.environ.pop("PCGEN_CORPUS_ROOT", None)
+                else:
+                    os.environ["PCGEN_CORPUS_ROOT"] = old
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 if __name__ == "__main__":
     unittest.main()

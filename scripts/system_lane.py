@@ -136,11 +136,25 @@ def snake(text: str) -> str:
 READ_AS_CP1252: set[str] = set()
 
 
+# More books lane part 2, P4: a file whose only high bytes are the Mac Roman dashes and quotes (0xD0-0xD5: en and em
+# dash, the double and single quotes) and none of the Windows-1252 range 0x80-0x9F is Mac Roman (5 OGL text files of
+# the 11 systems at the pin, among them 35e_shadmar's: `Adventurer\xd5s` is an apostrophe, not `\u00d5`).
+MAC_ROMAN_PUNCT = frozenset(range(0xD0, 0xD6))
+
+
+def is_mac_roman(raw: bytes) -> bool:
+    high = {b for b in raw if b > 0x7F}
+    return bool(high) and high <= MAC_ROMAN_PUNCT
+
+
 def decode(raw: bytes, path: str | None = None) -> str:
-    """UTF-8; else Windows-1252 (a byte it leaves undefined becomes U+FFFD), noting the file in `READ_AS_CP1252`."""
+    """UTF-8; else Mac Roman when its only high bytes are Mac Roman punctuation (`is_mac_roman`, P4); else
+    Windows-1252 (a byte it leaves undefined becomes U+FFFD), noting the file in `READ_AS_CP1252`."""
     try:
         return raw.decode("utf-8")
     except UnicodeDecodeError:
+        if is_mac_roman(raw):
+            return raw.decode("mac_roman")
         if path:
             READ_AS_CP1252.add(os.path.abspath(path))
         return raw.decode("cp1252", errors="replace")

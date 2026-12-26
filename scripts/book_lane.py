@@ -455,6 +455,7 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
     if src != rel:
         lic["licence_from"] = S.book_id(corpus, src)
     perm = permission_lines(corpus, rel)
+    notice_lines = book_notice(corpus, rel, pi_names)  # P4: and the designation, flagged names hidden
     if perm:  # H3: the permission or policy sentence, verbatim (the book is held; it is kept with the run)
         lic["permission_lines"] = perm
     if pi_narrow:  # G3d: a marked name that is a rules word stays inside tokens: an operator reads it
@@ -589,7 +590,7 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
                                          "oracle_sha", "generated_by")}  # the book id is the folder name (`35e_undead`)
         manifest = {**SR.redact_manifest(manifest, pi_names), **keep}
     write_json(os.path.join(root, "book.json"), manifest)
-    write_license(root, book, rel, manifest["license"], section_15=sec15, notice=perm or None, sources=sec15_sources,
+    write_license(root, book, rel, manifest["license"], section_15=sec15, notice=notice_lines or None, sources=sec15_sources,
                   licence_from=None if src == rel else {"book": S.book_id(corpus, src), "pcgen_path": src,
                                                         "ruling": S.LICENCE_FROM_NEEDING_BOOK_RULING})
     return manifest
@@ -1162,6 +1163,9 @@ def relicense(repo: str, book: str) -> bool:
         if hit and new.get("section_15") != sec15:  # the redacted places are named in book.json, which is not written
             print(f"{book}: Section 15 line(s) {hit} hold a flagged name (redacted)", file=sys.stderr)
         new["section_15"], new["section_15_sources"] = sec15, sources
+        notice = book_notice(corpus, rel, strong)  # P4: the designation of Product Identity, names hidden
+        if notice:
+            new["notice"] = notice
     if new != old:
         write_json(path, new)
     return new != old
@@ -1219,6 +1223,28 @@ def permission_line_places(corpus: str, pcc: str) -> list[tuple[int, str]]:
                     for s in re.split(r"(?<=[.!?;])\s+", v)):
                 out.append((n, f"{t}:{v}"))
     return out
+
+
+# More books lane part 2, P4: a `.pcc` INFOTEXT:/LICENSE: line that designates Product Identity (what is not open,
+# and the notice it asks a user to bear) is carried in LICENSE.json `notice`, from the designation to the end of the
+# line, verbatim, with the book's own flagged names hidden (35e_shadmar, its line 29, the one parked book with one).
+DESIGNATION = re.compile(r"\bdesignation of product identity\b", re.IGNORECASE)
+
+
+def designation_lines(corpus: str, pcc: str) -> list[str]:
+    out = []
+    for line in S.read(corpus, pcc).splitlines():
+        for t, v in S.pcc_tags(line):
+            m = DESIGNATION.search(v) if t in ("INFOTEXT", "LICENSE") else None
+            if m:
+                out.append(v[m.start():].strip())
+    return out
+
+
+def book_notice(corpus: str, pcc: str, names) -> list[str]:
+    """The LICENSE.json `notice` of a book: its permission or policy lines (H3), then its Product Identity
+    designation (P4), each with the flagged names `names` hidden by the marker."""
+    return [SR.redact_text(x, names)[0] for x in permission_lines(corpus, pcc) + designation_lines(corpus, pcc)]
 
 
 # More books lane M1 (operator ruling 2026-12-26): a public statement in a `.pcc` that the book is printed under the
