@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Field Operative",
+    "name": "Field Operative",
+    "description": "Your hands-on experience has taught you how to gather and pass on information right under the nose of the enemy.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "BasicSkill"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "3,Innuendo=1,Read Lips=1,Sense Motive=1"
+      },
+      {
+        "key": "DESC",
+        "value": "Your hands-on experience has taught you how to gather and pass on information right under the nose of the enemy."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Innuendo,Read Lips,Sense Motive|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Innuendo,Read Lips,Sense Motive|1|PREABILITY:1,CATEGORY=FEAT,Advanced Skill Mastery (Field Operative)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Innuendo,Read Lips,Sense Motive|1|PREABILITY:1,CATEGORY=FEAT,Grand Skill Mastery (Field Operative)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Innuendo,Read Lips,Sense Motive|1|PREABILITY:1,CATEGORY=FEAT,Perfect Skill Mastery (Field Operative)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 184,
+    "record_key": "Field Operative"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,126 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Tumble",
+    "name": "Tumble",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "ACHECK",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Tumble|SynergyBonus|PRESKILL:1,Jump=5|TYPE=Synergy.STACK"
+      }
+    ],
+    "mods": [
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_skills_mod.lst",
+        "line": 43,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "UnlockedPotential"
+          },
+          {
+            "key": "VISIBLE",
+            "value": "DISPLAY"
+          },
+          {
+            "key": "PREVARLTEQ",
+            "value": "skillinfo(\"TOTALRANK\",\"Tumble\"),Allowed_RankTumble"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Display ~ Tumble|var(\"SKILL.Tumble.MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Display ~ Tumble|skillinfo(\"TOTALRANK\", \"Tumble\")|TYPE=Base"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "ACHECK",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Tumble|SynergyBonus|PRESKILL:1,Jump=5|TYPE=Synergy.STACK"
+      },
+      {
+        "key": "TYPE",
+        "value": "UnlockedPotential"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREVARLTEQ",
+        "value": "skillinfo(\"TOTALRANK\",\"Tumble\"),Allowed_RankTumble"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ Tumble|var(\"SKILL.Tumble.MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ Tumble|skillinfo(\"TOTALRANK\", \"Tumble\")|TYPE=Base"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_skills.lst",
+    "sha256": "e60b30bfc73ab9f9dd65bc756c25b66a4389d54ec88b3d9c22b62a37d93e1ebd",
+    "line": 48,
+    "record_key": "Tumble"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

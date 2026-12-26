@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "[redacted PI]",
+    "name": "[redacted PI]",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|[redacted PI]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gear.Standard.Weapon.Melee.Subdual"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "WT",
+        "value": "0.1"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "0"
+      },
+      {
+        "key": "FUMBLERANGE",
+        "value": "1-2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "0"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_melee_weapons.lst",
+    "sha256": "df6f224cf9cc4196b0b65d8ce9ee1391cb9ef0897acd757a11153c0fbcaf35e8",
+    "line": 22,
+    "record_key": "[redacted PI]"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "key,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

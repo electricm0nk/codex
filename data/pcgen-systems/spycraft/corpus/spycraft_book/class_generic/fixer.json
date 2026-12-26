@@ -1,0 +1,294 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Fixer",
+    "name": "Fixer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")*3)/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|CL-(CL>=4)-(CL>=8)-(CL>=13)-(CL>=18)|TYPE=ClassDefense.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|(floor((CL*3)/5))-(floor(CL/5))"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(((classlevel(\"APPLIEDAS=NONEPIC\")+3)*2)/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BUDGETPOINTS|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GADGETPOINTS|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Fix"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 42,
+        "head": "CLASS:Fixer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Boating|Climb|TYPE=Craft|Demolitions|Driver|Electronics|Escape Artist|Forgery|Hide|TYPE=Hobby|Innuendo|Jump|TYPE=Knowledge|LANGUAGES|TYPE=Language|Listen|Move Silently|Open Lock|TYPE=Profession|Search|Sleight of Hand|Spot|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Procure ~ Fixer"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Evasion"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sneak Attack"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Uncanny Dodge"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improvisation ~ Fixer"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Master Thief ~ Fixer"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Defensive Roll ~ Fixer"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wildcard Gadget ~ Fixer"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Weapon Group Proficiency (Handgun)|Weapon Group Proficiency (Hurled)|Weapon Group Proficiency (Melee)|Weapon Group Proficiency (Rifle)"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Class Core Ability"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|EvasionFactor|1+(CL>=11)+(CL>=19)"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SneakAttackDice|(CL-1)/2"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodge|CL/4"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FixerImprovisation|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "FixerMasterThief|0"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fixer Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fixer Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DefensiveRoll|CL/10"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fixer Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fixer Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fixer Class Ability|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_classes.lst",
+    "sha256": "72c38e44c9eb2c850d2c8dd02dfccf1ad6f880a15c2deb6b7a4a56f9e3c000d7",
+    "line": 40,
+    "record_key": "Fixer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

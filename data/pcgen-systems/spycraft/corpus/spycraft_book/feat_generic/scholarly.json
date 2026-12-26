@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Scholarly",
+    "name": "Scholarly",
+    "description": "You have delved into a number of esoteric subjects in your spare time.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "BasicSkill"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Concentration=1,TYPE.Knowledge=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You have delved into a number of esoteric subjects in your spare time."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Concentration,TYPE.Knowledge|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Concentration,TYPE.Knowledge|1|PREABILITY:1,CATEGORY=FEAT,Advanced Skill Mastery (Scholarly)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Concentration,TYPE.Knowledge|1|PREABILITY:1,CATEGORY=FEAT,Grand Skill Mastery (Scholarly)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Concentration,TYPE.Knowledge|1|PREABILITY:1,CATEGORY=FEAT,Perfect Skill Mastery (Scholarly)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 194,
+    "record_key": "Scholarly"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Filthy Rich",
+    "name": "Filthy Rich",
+    "description": "You don't just live the high life - you were born to it.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Style"
+      },
+      {
+        "key": "DESC",
+        "value": "You don't just live the high life - you were born to it."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.91"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 224,
+    "record_key": "Filthy Rich"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

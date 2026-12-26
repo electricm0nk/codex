@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Improved Equilibrium",
+    "name": "Improved Equilibrium",
+    "description": "You are able to perform acrobatic maneuvers on high rooftops, sloping ledges, and other precarious surfaces with remarkable ease.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Covert"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Balance=4,Climb=4"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to perform acrobatic maneuvers on high rooftops, sloping ledges, and other precarious surfaces with remarkable ease."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 161,
+    "record_key": "Improved Equilibrium"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

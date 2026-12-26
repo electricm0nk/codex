@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Armor Use ~ Soldier",
+    "name": "Armor Use",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Armor Use ~ Soldier"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArmorUse|0"
+      },
+      {
+        "key": "DESC",
+        "value": " +%1|ArmorUse"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|ArmorUse|PREEQUIP:1,TYPE=Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|ACCCHECK|0-ArmorUse|PREEQUIP:1,TYPE=Armor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_class.lst",
+    "sha256": "9a1726b10ad96717eb28eb3f26558efbeaa20163a371898b2802537e7e000d11",
+    "line": 37,
+    "record_key": "Armor Use ~ Soldier"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

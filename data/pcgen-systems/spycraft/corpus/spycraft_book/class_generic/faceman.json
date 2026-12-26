@@ -1,0 +1,304 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Faceman",
+    "name": "Faceman",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")*3)/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|(((CL+4)*3)/5)-2|TYPE=ClassDefense.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|CL-(CL>=4)-(CL>=8)-(CL>=13)-(CL>=18)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|(((classlevel(\"APPLIEDAS=NONEPIC\")+3)*2)/5)-(classlevel(\"APPLIEDAS=NONEPIC\")==15)-(classlevel(\"APPLIEDAS=NONEPIC\")==17)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BUDGETPOINTS|CL*3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GADGETPOINTS|CL/2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Fac"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 13,
+        "head": "CLASS:Faceman",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|TYPE=Craft|Cultures|Diplomacy|Disguise|Driver|Forgery|Gather Information|TYPE=Hobby|Innuendo|TYPE=Knowledge|LANGUAGES|TYPE=Language|Open Lock|Perform|TYPE=Profession|Read Lips|Search|Sense Motive|Sleight of Hand|Spot"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Linguist ~ Faceman"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Cold Read ~ Faceman"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Quick Change ~ Faceman"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Backup ~ Faceman"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fake it ~ Faceman"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|1000 Faces ~ Faceman"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bald-Faced Lie ~ Faceman"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)|Weapon Group Proficiency (Handgun)|Weapon Group Proficiency (Hurled)|Weapon Group Proficiency (Melee)|Weapon Group Proficiency (Rifle)"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FaceLinguist|(CL/4)+2"
+          },
+          {
+            "key": "ADD",
+            "value": "LANGUAGE|2|TYPE=Spoken"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Class Core Ability"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ColdRead|1"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|QuickChange|(CL-1)/2"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Backup|CL/4"
+          },
+          {
+            "key": "ADD",
+            "value": "LANGUAGE|TYPE=Spoken"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Fakeit|(CL-3)/3"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "LANGUAGE|TYPE=Spoken"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ThousandFaces|CL/10"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ColdRead|1"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "LANGUAGE|TYPE=Spoken"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "LANGUAGE|TYPE=Spoken"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ColdRead|1"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "LANGUAGE|TYPE=Spoken"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_classes.lst",
+    "sha256": "72c38e44c9eb2c850d2c8dd02dfccf1ad6f880a15c2deb6b7a4a56f9e3c000d7",
+    "line": 11,
+    "record_key": "Faceman"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

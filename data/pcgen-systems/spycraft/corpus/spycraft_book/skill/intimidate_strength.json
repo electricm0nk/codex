@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Intimidate (Strength)",
+    "name": "Intimidate (Strength)",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "STR"
+      },
+      {
+        "key": "TYPE",
+        "value": "Strength"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.56"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_skills.lst",
+    "sha256": "e60b30bfc73ab9f9dd65bc756c25b66a4389d54ec88b3d9c22b62a37d93e1ebd",
+    "line": 61,
+    "record_key": "Intimidate (Strength)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

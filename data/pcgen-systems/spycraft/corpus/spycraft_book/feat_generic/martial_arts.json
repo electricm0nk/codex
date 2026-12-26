@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Martial Arts",
+    "name": "Martial Arts",
+    "description": "You have received focused training in unarmed combat and are able to deal greater damage or even critical hits when using unarmed attacks.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "UnarmedCombat"
+      },
+      {
+        "key": "DESC",
+        "value": "You have received focused training in unarmed combat and are able to deal greater damage or even critical hits when using unarmed attacks."
+      },
+      {
+        "key": "UDAM",
+        "value": "1d1,1d2,1d3,1d4,1d6,1d8,2d6,3d6,4d6,4d6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.80"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 118,
+    "record_key": "Martial Arts"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

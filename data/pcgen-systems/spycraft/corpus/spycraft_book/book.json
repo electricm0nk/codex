@@ -1,0 +1,344 @@
+{
+  "campaign": "Spycraft Espionage Handbook",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "_universal/datacontrols_no_align.lst",
+      "_universal/races.lst"
+    ],
+    "not_enumerated": [
+      "spycraft__saves.lst",
+      "spycraft__sizes.lst",
+      "spycraft__stats.lst",
+      "spycraft_abilitycategory.lst",
+      "spycraft_weaponprofs.lst"
+    ],
+    "not_ingested": {
+      "spycraft/crafty_games/spycraft/spycraft/spycraft__saves.lst": {
+        "rows": 3,
+        "tag": "SAVE"
+      },
+      "spycraft/crafty_games/spycraft/spycraft/spycraft__sizes.lst": {
+        "rows": 96,
+        "tag": "SIZE"
+      },
+      "spycraft/crafty_games/spycraft/spycraft/spycraft__stats.lst": {
+        "rows": 6,
+        "tag": "STAT"
+      },
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_abilitycategory.lst": {
+        "rows": 30,
+        "tag": "ABILITYCATEGORY"
+      },
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_weaponprofs.lst": {
+        "rows": 57,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "spycraft/crafty_games/spycraft/spycraft/spycraft__saves.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft__stats.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft__sizes.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_class.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_abilitycategory.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_classes.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_departments.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_languages.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_skills.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_skills_languages.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_templates.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_weaponprofs.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_gadgets.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_ammunition.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_exotic_weapons.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_firearms.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_hurled_weapons.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_melee_weapons.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_other.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_protective.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_tactical.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_gadget_mods.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_vehicles.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_vehicle_mods.lst",
+      "spycraft/crafty_games/spycraft/spycraft/spycraft_skills_mod.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Spycraft",
+  "generated_by": "scripts/book_lane.py",
+  "id": "spycraft_book",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 106,
+      "pcgen": 106
+    },
+    "class": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 32,
+      "pcgen": 32
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 435,
+      "pcgen": 435
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 83,
+      "pcgen": 83
+    },
+    "feat": {
+      "excluded": {},
+      "held": 177,
+      "pcgen": 177
+    },
+    "language": {
+      "excluded": {},
+      "held": 58,
+      "pcgen": 58
+    },
+    "monster": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "skill": {
+      "excluded": {},
+      "held": 315,
+      "pcgen": 315
+    },
+    "template": {
+      "excluded": {},
+      "held": 74,
+      "pcgen": 74
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 230,
+    "pi_review": "needed",
+    "pi_review_note": "operator ruling 2026-12-26: the book is written; its 3 marked name(s) that are also rules words of the system are hidden in their own record only (name, key, description, file name), never inside tokens; pi_review stays needed",
+    "pi_rules_words": [
+      "Backpack",
+      "Belt",
+      "Clothing"
+    ],
+    "records_processed": 1296,
+    "records_redacted": 208,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "spycraft/crafty_games/spycraft/spycraft/spycraft.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 516,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "spycraft_classes.lst:101",
+        "spycraft_classes.lst:102",
+        "spycraft_classes.lst:103",
+        "spycraft_classes.lst:104",
+        "spycraft_classes.lst:105",
+        "spycraft_classes.lst:106",
+        "spycraft_classes.lst:108",
+        "spycraft_classes.lst:109",
+        "spycraft_classes.lst:110",
+        "spycraft_classes.lst:111",
+        "spycraft_classes.lst:112",
+        "spycraft_classes.lst:113",
+        "spycraft_classes.lst:114",
+        "spycraft_classes.lst:115",
+        "spycraft_classes.lst:116",
+        "spycraft_classes.lst:117",
+        "spycraft_classes.lst:118",
+        "spycraft_classes.lst:119",
+        "spycraft_classes.lst:129",
+        "spycraft_classes.lst:130",
+        "spycraft_classes.lst:131",
+        "spycraft_classes.lst:133",
+        "spycraft_classes.lst:134",
+        "spycraft_classes.lst:135",
+        "spycraft_classes.lst:136",
+        "spycraft_classes.lst:137",
+        "spycraft_classes.lst:138",
+        "spycraft_classes.lst:139",
+        "spycraft_classes.lst:140",
+        "spycraft_classes.lst:141",
+        "spycraft_classes.lst:142",
+        "spycraft_classes.lst:143",
+        "spycraft_classes.lst:144",
+        "spycraft_classes.lst:145",
+        "spycraft_classes.lst:146",
+        "spycraft_classes.lst:147",
+        "spycraft_classes.lst:148",
+        "spycraft_classes.lst:149",
+        "spycraft_classes.lst:15",
+        "spycraft_classes.lst:150",
+        "spycraft_classes.lst:159",
+        "spycraft_classes.lst:16",
+        "spycraft_classes.lst:160",
+        "spycraft_classes.lst:161",
+        "spycraft_classes.lst:162",
+        "spycraft_classes.lst:163",
+        "spycraft_classes.lst:164",
+        "spycraft_classes.lst:166",
+        "spycraft_classes.lst:167",
+        "spycraft_classes.lst:168",
+        "spycraft_classes.lst:169",
+        "spycraft_classes.lst:17",
+        "spycraft_classes.lst:170",
+        "spycraft_classes.lst:171",
+        "spycraft_classes.lst:172",
+        "spycraft_classes.lst:173",
+        "spycraft_classes.lst:174",
+        "spycraft_classes.lst:175",
+        "spycraft_classes.lst:176",
+        "spycraft_classes.lst:177",
+        "spycraft_classes.lst:178",
+        "spycraft_classes.lst:179",
+        "spycraft_classes.lst:18",
+        "spycraft_classes.lst:180",
+        "spycraft_classes.lst:189",
+        "spycraft_classes.lst:19",
+        "spycraft_classes.lst:20",
+        "spycraft_classes.lst:21",
+        "spycraft_classes.lst:23",
+        "spycraft_classes.lst:24",
+        "spycraft_classes.lst:25",
+        "spycraft_classes.lst:26",
+        "spycraft_classes.lst:27",
+        "spycraft_classes.lst:28",
+        "spycraft_classes.lst:29",
+        "spycraft_classes.lst:30",
+        "spycraft_classes.lst:31",
+        "spycraft_classes.lst:32",
+        "spycraft_classes.lst:33",
+        "spycraft_classes.lst:34",
+        "spycraft_classes.lst:35",
+        "spycraft_classes.lst:44",
+        "spycraft_classes.lst:45",
+        "spycraft_classes.lst:46",
+        "spycraft_classes.lst:47",
+        "spycraft_classes.lst:48",
+        "spycraft_classes.lst:49",
+        "spycraft_classes.lst:50",
+        "spycraft_classes.lst:51",
+        "spycraft_classes.lst:53",
+        "spycraft_classes.lst:54",
+        "spycraft_classes.lst:55",
+        "spycraft_classes.lst:56",
+        "spycraft_classes.lst:57",
+        "spycraft_classes.lst:58",
+        "spycraft_classes.lst:59",
+        "spycraft_classes.lst:60",
+        "spycraft_classes.lst:61",
+        "spycraft_classes.lst:62",
+        "spycraft_classes.lst:63",
+        "spycraft_classes.lst:72",
+        "spycraft_classes.lst:73",
+        "spycraft_classes.lst:74",
+        "spycraft_classes.lst:75",
+        "spycraft_classes.lst:76",
+        "spycraft_classes.lst:78",
+        "spycraft_classes.lst:79",
+        "spycraft_classes.lst:80",
+        "spycraft_classes.lst:81",
+        "spycraft_classes.lst:82",
+        "spycraft_classes.lst:83",
+        "spycraft_classes.lst:84",
+        "spycraft_classes.lst:85",
+        "spycraft_classes.lst:86",
+        "spycraft_classes.lst:87",
+        "spycraft_classes.lst:88",
+        "spycraft_classes.lst:89",
+        "spycraft_classes.lst:90",
+        "spycraft_classes.lst:91",
+        "spycraft_classes.lst:92"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "spycraft_classes.lst:127",
+        "spycraft_classes.lst:13",
+        "spycraft_classes.lst:157",
+        "spycraft_classes.lst:187",
+        "spycraft_classes.lst:42",
+        "spycraft_classes.lst:70",
+        "spycraft_classes.lst:99"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 69,
+        "tag": "HELP",
+        "text": "HELP:./help_spycraft.html"
+      },
+      {
+        "line": 75,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:SKILL|UnlockedPotential"
+      }
+    ],
+    "source_rows": 1939
+  },
+  "schema_version": 1,
+  "system": "spycraft",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/spycraft/crafty_games/spycraft/spycraft/spycraft.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "spycraft/crafty_games/spycraft/spycraft/spycraft.pcc"
+    },
+    {
+      "command": "grep -n -w -F -e 'Backpack' \"$PCGEN_CORPUS_ROOT/spycraft/crafty_games/spycraft/spycraft/spycraft.pcc\"",
+      "what": "PI review needed: 3 marked name(s) are also rules words of the system (a TYPE value, token key or row name of the open SRD books), redacted only in the name, key, description and file name of the marked record, never inside tokens: Backpack, Belt, Clothing",
+      "where": "spycraft/crafty_games/spycraft/spycraft/spycraft.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/spycraft/crafty_games/spycraft/spycraft/spycraft_abilitycategory.lst\"",
+      "what": "30 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilitycategory.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/spycraft/crafty_games/spycraft/spycraft/spycraft__saves.lst\"",
+      "what": "3 row(s) of 1 SAVE file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "spycraft/crafty_games/spycraft/spycraft/spycraft__saves.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/spycraft/crafty_games/spycraft/spycraft/spycraft__sizes.lst\"",
+      "what": "96 row(s) of 1 SIZE file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "spycraft/crafty_games/spycraft/spycraft/spycraft__sizes.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/spycraft/crafty_games/spycraft/spycraft/spycraft__stats.lst\"",
+      "what": "6 row(s) of 1 STAT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "spycraft/crafty_games/spycraft/spycraft/spycraft__stats.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/spycraft/crafty_games/spycraft/spycraft/spycraft_weaponprofs.lst\"",
+      "what": "57 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "spycraft/crafty_games/spycraft/spycraft/spycraft_weaponprofs.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(HELP|HIDETYPE):' \"$PCGEN_CORPUS_ROOT/spycraft/crafty_games/spycraft/spycraft/spycraft.pcc\"",
+      "what": "2 .pcc rule line(s) (HELP, HIDETYPE) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "spycraft/crafty_games/spycraft/spycraft/spycraft.pcc"
+    }
+  ]
+}

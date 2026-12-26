@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Morter",
+    "name": "Morter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Morter"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gear.Standard.Weapon.Ranged.Tactical"
+      },
+      {
+        "key": "COST",
+        "value": "40"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "0"
+      },
+      {
+        "key": "FUMBLERANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "0"
+      },
+      {
+        "key": "RANGE",
+        "value": "600"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.118"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_tactical.lst",
+    "sha256": "00e5b2cffc2a8d5a17a634934b70234664196134f34e69ba78fadd3126b83be4",
+    "line": 28,
+    "record_key": "Morter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

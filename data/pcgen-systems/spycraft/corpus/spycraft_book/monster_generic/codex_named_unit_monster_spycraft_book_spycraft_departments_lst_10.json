@@ -1,0 +1,111 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Codex-Named Unit (monster_spycraft_book_spycraft_departments_lst_10)",
+    "name": "Codex-Named Unit (monster_spycraft_book_spycraft_departments_lst_10)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|[redacted PI] Feat|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Power Broker Selection|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy,Intimidate|(TL/4)+1|TYPE=Department"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GADGETPOINTS|(TL/4)+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MISSIONBUDGET|(TL/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BUDGETPOINTS|5"
+      },
+      {
+        "key": "CSKILL",
+        "value": "TYPE=Background"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|English"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Department"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Agent"
+      },
+      {
+        "key": "CR",
+        "value": "1/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_departments.lst",
+    "sha256": "c030dd60ebf7de7b5802f43e4cd8161b5dbea1e5f4d3a0b51c6db222445a1213",
+    "line": 10,
+    "record_key": "Codex-Named Unit (monster_spycraft_book_spycraft_departments_lst_10)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "spycraft_book:spycraft_departments.lst:10"
+  }
+}

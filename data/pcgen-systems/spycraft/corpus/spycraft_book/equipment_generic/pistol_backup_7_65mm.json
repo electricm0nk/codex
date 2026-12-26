@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Pistol (Backup 7.65mm)",
+    "name": "Pistol (Backup 7.65mm)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "7.65mm Backup Pistol"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Pistol"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gear.Standard.Weapon.Ranged.Piercing.Firearm.Handgun.Pistol"
+      },
+      {
+        "key": "COST",
+        "value": "7"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "FUMBLERANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.113"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_firearms.lst",
+    "sha256": "d37503ff7e725b68c2b2d45935f173a8eb9c84c5af133163b1b7507d57497a61",
+    "line": 18,
+    "record_key": "Pistol (Backup 7.65mm)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

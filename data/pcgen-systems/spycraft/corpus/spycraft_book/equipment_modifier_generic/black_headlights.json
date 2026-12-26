@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "BLACK_HEADLIGHTS",
+    "name": "Black headlights",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "BLACK_HEADLIGHTS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vehicle"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.151"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CURRENTVEHICLEMODS|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Black headlights"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_vehicle_mods.lst",
+    "sha256": "ec0dcd557e51193753101909b3fb90960554a0aa98af04e48a0516bea3933be3",
+    "line": 13,
+    "record_key": "BLACK_HEADLIGHTS"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

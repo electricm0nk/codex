@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Display ~ Background (Nemesis)",
+    "name": "Background (Nemesis)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Display ~ Background (Nemesis)"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "None.Background"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.98"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_skills_mod.lst",
+    "sha256": "da2177f570e3bbfbdfd9ca71cfc83d7e3ec359993e583a1ce25e81f52fa993e8",
+    "line": 261,
+    "record_key": "Display ~ Background (Nemesis)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Fixer Evasion",
+    "name": "Fixer Evasion",
+    "description": "Evasion (no damage on save)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.CrossClassAbility"
+      },
+      {
+        "key": "DESC",
+        "value": "Evasion (no damage on save)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities.lst",
+    "sha256": "f9ccea73b63fa9f9ea8f0fd1e05d004d59ca191810dd3ea00f42dfa743a961ea",
+    "line": 326,
+    "record_key": "Fixer Evasion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

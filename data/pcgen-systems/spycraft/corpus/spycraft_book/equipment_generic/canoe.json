@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Canoe",
+    "name": "Canoe",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Vehicle.Watercraft.Standard.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "*UNLIM"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.149"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLESPEED|40"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEDEFENSE|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEHANDLING|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEWOUNDPOINTS|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEHARDNESS|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_vehicles.lst",
+    "sha256": "618194578cd33cf8fe98b41621927f5055740a92788c5169709357d758438b66",
+    "line": 60,
+    "record_key": "Canoe"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

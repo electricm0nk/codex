@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Intercept Communication",
+    "name": "Intercept Communication",
+    "description": "Intercept Communication (%1/session)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SnoopAbility"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InterceptCommunication|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Intercept Communication (%1/session)|InterceptCommunication"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InterceptCommunication|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities.lst",
+    "sha256": "f9ccea73b63fa9f9ea8f0fd1e05d004d59ca191810dd3ea00f42dfa743a961ea",
+    "line": 354,
+    "record_key": "Intercept Communication"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

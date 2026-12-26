@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Ordinary Past",
+    "name": "Ordinary Past",
+    "description": "You used to lead an ordinary 9 to 5 lifestyle.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "BasicSkill"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "3,TYPE.Craft=1,TYPE.Hobby=1,TYPE.Profession=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You used to lead an ordinary 9 to 5 lifestyle."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Craft,TYPE.Hobby,TYPE.Profession|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Craft,TYPE.Hobby,TYPE.Profession|1|PREABILITY:1,CATEGORY=FEAT,Advanced Skill Mastery (Ordinary Past)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Craft,TYPE.Hobby,TYPE.Profession|1|PREABILITY:1,CATEGORY=FEAT,Grand Skill Mastery (Ordinary Past)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Craft,TYPE.Hobby,TYPE.Profession|1|PREABILITY:1,CATEGORY=FEAT,Perfect Skill Mastery (Ordinary Past)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 190,
+    "record_key": "Ordinary Past"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

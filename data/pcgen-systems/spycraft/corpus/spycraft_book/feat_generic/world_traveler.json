@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "World Traveler",
+    "name": "World Traveler",
+    "description": "You were a member of the Peace Corps or similar organization, and received training required to provide basic medical support in other countries.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "BasicSkill"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "3,Cultures=1,Languages=1,First Aid=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You were a member of the Peace Corps or similar organization, and received training required to provide basic medical support in other countries."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Cultures,Languages,First Aid|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Cultures,Languages,First Aid|1|PREABILITY:1,CATEGORY=FEAT,Advanced Skill Mastery (World Traveler)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Cultures,Languages,First Aid|1|PREABILITY:1,CATEGORY=FEAT,Grand Skill Mastery (World Traveler)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Cultures,Languages,First Aid|1|PREABILITY:1,CATEGORY=FEAT,Perfect Skill Mastery (World Traveler)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 197,
+    "record_key": "World Traveler"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Throwing Basics",
+    "name": "Throwing Basics",
+    "description": "You have trained in the fundamentals of throws and sweeps.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "UnarmedCombat"
+      },
+      {
+        "key": "SAB",
+        "value": "Flying Tackle"
+      },
+      {
+        "key": "SAB",
+        "value": "Foot Sweep"
+      },
+      {
+        "key": "DESC",
+        "value": "You have trained in the fundamentals of throws and sweeps."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 124,
+    "record_key": "Throwing Basics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

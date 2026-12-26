@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "AAV",
+    "name": "AAV",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Vehicle.Armored.Standard.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "*UNLIM"
+      },
+      {
+        "key": "COST",
+        "value": "11"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.151"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLESPEED|300"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEDEFENSE|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEHANDLING|-6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEWOUNDPOINTS|260"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEHARDNESS|13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_vehicles.lst",
+    "sha256": "618194578cd33cf8fe98b41621927f5055740a92788c5169709357d758438b66",
+    "line": 93,
+    "record_key": "AAV"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

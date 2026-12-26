@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Mathematical Genius",
+    "name": "Mathematical Genius",
+    "description": "You have an innate understanding of mathematics that greatly aids your understanding of computers and cryptography.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "BasicSkill"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Computers=1,Cryptography=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You have an innate understanding of mathematics that greatly aids your understanding of computers and cryptography."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Computers,Cryptography|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Computers,Cryptography|1|PREABILITY:1,CATEGORY=FEAT,Advanced Skill Mastery (Mathematical Genius)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Computers,Cryptography|1|PREABILITY:1,CATEGORY=FEAT,Grand Skill Mastery (Mathematical Genius)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Computers,Cryptography|1|PREABILITY:1,CATEGORY=FEAT,Perfect Skill Mastery (Mathematical Genius)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 188,
+    "record_key": "Mathematical Genius"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

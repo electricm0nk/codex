@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Unlocked Potential",
+    "name": "Unlocked Potential",
+    "description": "You have incredible potential for improvement with one of your skills.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "AdvancedSkill"
+      },
+      {
+        "key": "DESC",
+        "value": "You have incredible potential for improvement with one of your skills."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Mx_RankAppraise|Mx_RankBackground_Amnesia|Mx_RankBackground_Debt|Mx_RankBackground_Defeated|Mx_RankBackground_Fear|Mx_RankBackground_Game_Control_Fiat|Mx_RankBackground_Hunted|Mx_RankBackground_Long_Term_Mission|Mx_RankBackground_Lost_Love|Mx_RankBackground_Mistaken_Identity|Mx_RankBackground_Nemesis|Mx_RankBackground_Obligation|Mx_RankBackground_Resolved_Background_Points|Mx_RankBackground_Romance|Mx_RankBackground_Stolen_Object|Mx_RankBackground_True_Identity|Mx_RankBackground_Vendetta|Mx_RankBackground_Vow|Mx_RankBalance|Mx_RankBluff|Mx_RankBoating|Mx_RankBureaucracy|Mx_RankClimb|Mx_RankComputers|Mx_RankConcentration|Mx_RankCraft_Bookbinding|Mx_RankCraft_Calligraphy|Mx_RankCraft_Carpentry|Mx_RankCraft_Ceramics|Mx_RankCraft_Painting|Mx_RankCraft_Plumbing|Mx_RankCraft_Welding|Mx_RankCryptography|Mx_RankCultures|Mx_RankDemolitions|Mx_RankDiplomacy|Mx_RankDisguise|Mx_RankDriver|Mx_RankElectronics|Mx_RankEscape_Artist|Mx_RankFirst_Aid|Mx_RankForgery|Mx_RankGather_Information|Mx_RankHandle_Animal|Mx_RankHide|Mx_RankHobby_Clubbing|Mx_RankHobby_Creative_Writing|Mx_RankHobby_Gambling|Mx_RankHobby_Gaming|Mx_RankHobby_Gardening|Mx_RankHobby_Internet_Surfing|Mx_RankHobby_Jogging|Mx_RankHobby_Puzzle_Solving|Mx_RankHobby_Reading|Mx_RankHobby_Shopping|Mx_RankHobby_Socializing|Mx_RankHobby_Stamp_Collecting|Mx_RankHobby_Tinkering|Mx_RankHobby_Travelling|Mx_RankInnuendo|Mx_RankIntimidate|Mx_RankJump|Mx_RankKnowledge_Architecture|Mx_RankKnowledge_Big_Business|Mx_RankKnowledge_Biology|Mx_RankKnowledge_Chaos_Theory|Mx_RankKnowledge_Chemistry|Mx_RankKnowledge_Conspiracy_Theory|Mx_RankKnowledge_Criminal_Behavior|Mx_RankKnowledge_Engineering|Mx_RankKnowledge_English_Literature|Mx_RankKnowledge_Finance|Mx_RankKnowledge_Forensics|Mx_RankKnowledge_Geography|Mx_RankKnowledge_History|Mx_RankKnowledge_Idle_Gossip|Mx_RankKnowledge_Local|Mx_RankKnowledge_Munitions|Mx_RankKnowledge_Nature|Mx_RankKnowledge_Occult_Science|Mx_RankKnowledge_Physics|Mx_RankKnowledge_Political_Science|Mx_RankKnowledge_Religion|Mx_RankKnowledge_Spy_Agencies|Mx_RankKnowledge_Underworld|Mx_RankKnowledge_Vehicals|Mx_RankLanguages|Mx_RankListen|Mx_RankMechanics|Mx_RankMove_Silently|Mx_RankOpen_Lock|Mx_RankPerform|Mx_RankPilot|Mx_RankProfession_Computer_Technicion|Mx_RankProfession_Diplomat|Mx_RankProfession_Doctor|Mx_RankProfession_Hunter|Mx_RankProfession_Lawyer|Mx_RankProfession_Mechanic|Mx_RankProfession_Military_Officer|Mx_RankProfession_Spy|Mx_RankProfession_Teacher|Mx_RankProfession_Terrorist|Mx_RankProfession_Web_Programmer|Mx_RankRead_Lips|Mx_RankSearch|Mx_RankSense_Motive|Mx_RankSleight_of_Hand|Mx_RankSport_Baseball|Mx_RankSport_Basketball|Mx_RankSport_Boat_Racing|Mx_RankSport_Drag_Racing|Mx_RankSport_Football|Mx_RankSport_Hockey|Mx_RankSport_Horse_Racing|Mx_RankSport_Jai_alai|Mx_RankSport_Plane_Racing|Mx_RankSport_Rugby|Mx_RankSport_Soccer|Mx_RankSport_Stock_Car_Racing|Mx_RankSport_Swimming|Mx_RankSport_Tennis|Mx_RankSport_Track_and_Field|Mx_RankSpot|Mx_CodexVare028ef056d|Mx_RankSurvival|Mx_RankSwim|Mx_RankTumble|Mx_RankUse_Rope|TITLE=Choose the Skill You want to increase the Maximum Ranks"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Unlocked Potential Skill Tracker"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|%LIST|3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 215,
+    "record_key": "Unlocked Potential"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

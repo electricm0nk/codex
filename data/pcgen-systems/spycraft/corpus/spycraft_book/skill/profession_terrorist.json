@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Profession (Terrorist)",
+    "name": "Profession (Terrorist)",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.Profession"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ],
+    "mods": [
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_skills_mod.lst",
+        "line": 100,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "UnlockedPotential"
+          },
+          {
+            "key": "VISIBLE",
+            "value": "DISPLAY"
+          },
+          {
+            "key": "PREVARLTEQ",
+            "value": "skillinfo(\"TOTALRANK\",\"Profession (Terrorist)\"),Allowed_RankProfession_Terrorist"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Display ~ Profession (Terrorist)|var(\"SKILL.Profession (Terrorist).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Display ~ Profession (Terrorist)|skillinfo(\"TOTALRANK\", \"Profession (Terrorist)\")|TYPE=Base"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.Profession"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      },
+      {
+        "key": "TYPE",
+        "value": "UnlockedPotential"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREVARLTEQ",
+        "value": "skillinfo(\"TOTALRANK\",\"Profession (Terrorist)\"),Allowed_RankProfession_Terrorist"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ Profession (Terrorist)|var(\"SKILL.Profession (Terrorist).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ Profession (Terrorist)|skillinfo(\"TOTALRANK\", \"Profession (Terrorist)\")|TYPE=Base"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_skills.lst",
+    "sha256": "e60b30bfc73ab9f9dd65bc756c25b66a4389d54ec88b3d9c22b62a37d93e1ebd",
+    "line": 125,
+    "record_key": "Profession (Terrorist)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

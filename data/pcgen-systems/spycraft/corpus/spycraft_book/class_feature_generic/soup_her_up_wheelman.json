@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Soup Her Up ~ Wheelman",
+    "name": "Soup Her Up",
+    "description": "(%1 percent)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Soup Her Up ~ Wheelman"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SoupHerUp|0"
+      },
+      {
+        "key": "DESC",
+        "value": " (%1 percent)|SoupHerUp"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_class.lst",
+    "sha256": "9a1726b10ad96717eb28eb3f26558efbeaa20163a371898b2802537e7e000d11",
+    "line": 46,
+    "record_key": "Soup Her Up ~ Wheelman"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Nimble Fingers",
+    "name": "Nimble Fingers",
+    "description": "Your natural skills as a thief have been finely honed by years of experience and training.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Covert"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "3,Escape Artist=4,Open Lock=4,Sleight of Hand=4"
+      },
+      {
+        "key": "SAB",
+        "value": "Fast Slip %/session|FastSlip"
+      },
+      {
+        "key": "SAB",
+        "value": "Fast Pick %/session|FastPick"
+      },
+      {
+        "key": "SAB",
+        "value": "Fast Swipe %/session|FastSwipe"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FastSlip|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FastPick|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FastSwipe|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your natural skills as a thief have been finely honed by years of experience and training."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FastSlip,FastPick,FastSwipe|(TL/4)+1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 164,
+    "record_key": "Nimble Fingers"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

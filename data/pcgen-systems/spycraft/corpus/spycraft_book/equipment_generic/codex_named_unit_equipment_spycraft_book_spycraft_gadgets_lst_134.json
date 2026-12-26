@@ -1,0 +1,83 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_spycraft_book_spycraft_gadgets_lst_134)",
+    "name": "Codex-Named Unit (equipment_spycraft_book_spycraft_gadgets_lst_134)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Knife"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gadget.Standard.Weapon.Melee.Ranged.Piercing.Thrown"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "FUMBLERANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "RANGE",
+        "value": "5"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.146"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|DAMAGE.Melee|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_gadgets.lst",
+    "sha256": "cf97bd77b5339fd7c1ba336b0e25a3e7e5a0f94ccc0dd0939942d7ecbe142305",
+    "line": 134,
+    "record_key": "Codex-Named Unit (equipment_spycraft_book_spycraft_gadgets_lst_134)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "spycraft_book:spycraft_gadgets.lst:134"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Knowledge (Political Science)",
+    "name": "Knowledge (Political Science)",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.Knowledge"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      }
+    ],
+    "mods": [
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_skills_mod.lst",
+        "line": 86,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "UnlockedPotential"
+          },
+          {
+            "key": "VISIBLE",
+            "value": "DISPLAY"
+          },
+          {
+            "key": "PREVARLTEQ",
+            "value": "skillinfo(\"TOTALRANK\",\"Knowledge (Political Science)\"),Allowed_RankKnowledge_Political_Science"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Display ~ Knowledge (Political Science)|var(\"SKILL.Knowledge (Political Science).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Display ~ Knowledge (Political Science)|skillinfo(\"TOTALRANK\", \"Knowledge (Political Science)\")|TYPE=Base"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.Knowledge"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "TYPE",
+        "value": "UnlockedPotential"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREVARLTEQ",
+        "value": "skillinfo(\"TOTALRANK\",\"Knowledge (Political Science)\"),Allowed_RankKnowledge_Political_Science"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ Knowledge (Political Science)|var(\"SKILL.Knowledge (Political Science).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ Knowledge (Political Science)|skillinfo(\"TOTALRANK\", \"Knowledge (Political Science)\")|TYPE=Base"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_skills.lst",
+    "sha256": "e60b30bfc73ab9f9dd65bc756c25b66a4389d54ec88b3d9c22b62a37d93e1ebd",
+    "line": 110,
+    "record_key": "Knowledge (Political Science)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

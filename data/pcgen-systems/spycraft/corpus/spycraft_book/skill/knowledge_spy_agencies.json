@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Knowledge (Spy Agencies)",
+    "name": "Knowledge (Spy Agencies)",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.Knowledge"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      }
+    ],
+    "mods": [
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_skills_mod.lst",
+        "line": 88,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "UnlockedPotential"
+          },
+          {
+            "key": "VISIBLE",
+            "value": "DISPLAY"
+          },
+          {
+            "key": "PREVARLTEQ",
+            "value": "skillinfo(\"TOTALRANK\",\"Knowledge (Spy Agencies)\"),Allowed_RankKnowledge_Spy_Agencies"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Display ~ Knowledge (Spy Agencies)|var(\"SKILL.Knowledge (Spy Agencies).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Display ~ Knowledge (Spy Agencies)|skillinfo(\"TOTALRANK\", \"Knowledge (Spy Agencies)\")|TYPE=Base"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.Knowledge"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "TYPE",
+        "value": "UnlockedPotential"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREVARLTEQ",
+        "value": "skillinfo(\"TOTALRANK\",\"Knowledge (Spy Agencies)\"),Allowed_RankKnowledge_Spy_Agencies"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ Knowledge (Spy Agencies)|var(\"SKILL.Knowledge (Spy Agencies).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ Knowledge (Spy Agencies)|skillinfo(\"TOTALRANK\", \"Knowledge (Spy Agencies)\")|TYPE=Base"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_skills.lst",
+    "sha256": "e60b30bfc73ab9f9dd65bc756c25b66a4389d54ec88b3d9c22b62a37d93e1ebd",
+    "line": 112,
+    "record_key": "Knowledge (Spy Agencies)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Acrobatic",
+    "name": "Acrobatic",
+    "description": "You are very agile.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "BasicSkill"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "3,Balance=1,Jump=1,Tumble=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You are very agile."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Jump,Tumble|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Jump,Tumble|1|PREABILITY:1,CATEGORY=FEAT,Advanced Skill Mastery (Acrobatic)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Jump,Tumble|1|PREABILITY:1,CATEGORY=FEAT,Grand Skill Mastery (Acrobatic)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Jump,Tumble|1|PREABILITY:1,CATEGORY=FEAT,Perfect Skill Mastery (Acrobatic)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 181,
+    "record_key": "Acrobatic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
