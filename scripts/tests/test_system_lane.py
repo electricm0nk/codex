@@ -3106,5 +3106,33 @@ class ShadmarFixesP4(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+class StatusLeftOutReason(unittest.TestCase):
+    """More books lane part 2, P6: a book of `docs/stc/system-lanes/more-books-left-out.tsv` (columns `book`,
+    `reason`) shows its reason in the status table's `left out` column, is no work-list line, and is counted in the
+    totals; every other row shows `-`."""
+
+    def test_the_reason_is_in_the_row(self):
+        tmp = scratch_system(Path(tempfile.mkdtemp(prefix="system_lane_p6_")))
+        repo = tmp / "repo"
+        try:
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            d = repo / "docs/stc/system-lanes"
+            d.mkdir(parents=True)
+            (d / "more-books-left-out.tsv").write_text(
+                "book\treason\tguard hash\n35e_supplement\tname guard hits: waits for a ruling\tabcd1234\n"
+                "35e_supplement\tname guard hits: waits for a ruling\tbcde2345\n")
+            rows = ST.rows(str(tmp), str(repo), "35e", check_fn=lambda r, b: [])
+            by = {r["id"]: r for r in rows}
+            self.assertEqual(by["35e_supplement"]["left_out"], "name guard hits: waits for a ruling")
+            self.assertEqual(by["35e_srd_basics"]["left_out"], "-")
+            self.assertNotIn("35e_supplement\t35e/pub_one_press/supplement_book/pop_supplement_35e.pcc",
+                             ST.todo_lines(rows))
+            self.assertIn("left out 1", ST.totals(rows))
+            self.assertIn("| name guard hits: waits for a ruling |", ST.render("35e", rows))
+            self.assertIn("left out", ST.HEADER)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 if __name__ == "__main__":
     unittest.main()

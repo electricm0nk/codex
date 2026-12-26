@@ -13,7 +13,7 @@ other books' files or `.pcc`; homebrew: never ingested), open content (`ISOGL:YE
 COPYRIGHT line), folder on the branch (its book.json is tracked in git), record count (record files in its folder),
 check (green/red: `book_lane.py check`; none: no folder), pi_review (needed: a `LICENSE:` line of the `.pcc` claims
 names, or a Product Identity hold rule holds it), held (H3: `book_lane.hold_reason`, `-` when none; a held book is
-not in `--todo`). Made by this command only, never by hand. A name the data flags (`NAMEISPI:YES`) is not written
+not in `--todo`), left out (P6: the reason `more-books-left-out.tsv` gives, `-` when none; not in `--todo`). Made by this command only, never by hand. A name the data flags (`NAMEISPI:YES`) is not written
 in either file: it is `[redacted PI <8 hex of its SHA-256>]` (`hide_names`); `--todo` prints the paths as they are.
 
 `<system>-private-repo.tsv` (operator ruling R4, 2026-12-25): one row per `.pcc` with a private deal (`ISLICENSED:YES`
@@ -43,9 +43,32 @@ import system_records as SR  # noqa: E402
 
 REPO = os.path.dirname(SCRIPTS)
 COLUMNS = ("id", "path", "type", "game_mode", "open", "on_branch", "records", "check", "not_written",
-           "not_ingested", "pi_review", "held")
+           "not_ingested", "pi_review", "held", "left_out")
 HEADER = ("book id", "PCGen path", "type", "game mode", "open content", "folder on origin/system", "records", "check",
-          "units not written", "rows not ingested", "pi_review", "held")
+          "units not written", "rows not ingested", "pi_review", "held", "left out")
+# More books lane part 2, P6: a book the more books lane leaves out (no hold rule holds it, a gate or a pending
+# operator ruling keeps it out) shows the reason of this file in the `left out` column; it is no work-list line.
+LEFT_OUT_FILE = os.path.join("docs", "stc", "system-lanes", "more-books-left-out.tsv")
+
+
+def left_out(repo: str) -> dict[str, str]:
+    """{book id: reason} of `LEFT_OUT_FILE` (columns `book` and `reason`; empty when the file is absent)."""
+    try:
+        lines = open(os.path.join(repo, LEFT_OUT_FILE), encoding="utf-8").read().splitlines()
+    except OSError:
+        return {}
+    if not lines:
+        return {}
+    head = lines[0].split("\t")
+    if "book" not in head or "reason" not in head:
+        return {}
+    b, r = head.index("book"), head.index("reason")
+    out: dict[str, str] = {}
+    for line in lines[1:]:
+        f = line.split("\t")
+        if len(f) > max(b, r) and f[b]:
+            out.setdefault(f[b], f[r])
+    return out
 
 
 def tracked_books(repo: str, system: str, branch: str | None = None) -> set[str]:
@@ -98,6 +121,7 @@ def rows(corpus: str, repo: str, system: str, check_fn=None, state_fn=None, bran
     if state_fn is None:
         state_fn = (lambda r, b: ("red", e) if (e := check_fn(r, b)) else ("green", [])) if check_fn else L.check_state
     tracked = tracked_books(repo, system, branch)
+    out_books = left_out(repo)
     out = []
     for pcc in S.system_pccs(corpus, system, homebrew=True):
         bid = S.book_id(corpus, pcc)
@@ -116,7 +140,8 @@ def rows(corpus: str, repo: str, system: str, check_fn=None, state_fn=None, bran
                     "not_written": not_written(root) if has_folder else "-",
                     "not_ingested": rows_not_ingested(root) if has_folder else "-",
                     "pi_review": pi_review(root, corpus, pcc, repo),
-                    "held": L.hold_reason(corpus, pcc, repo) or "-"})
+                    "held": L.hold_reason(corpus, pcc, repo) or "-",
+                    "left_out": out_books.get(bid, "-")})
     return out
 
 
@@ -127,7 +152,7 @@ def is_done(r: dict) -> bool:
 def todo_lines(rs: list[dict]) -> list[str]:
     out, last = [], None
     for r in sorted((r for r in rs if r["type"] == "book" and r["open"] == "yes" and not is_done(r)
-                     and r.get("held", "-") == "-"),  # H3: a held book is not worked
+                     and r.get("held", "-") == "-" and r.get("left_out", "-") == "-"),  # H3, P6: not worked
                     key=lambda r: (r["path"].split("/")[1], r["path"])):
         pub = r["path"].split("/")[1]
         if pub != last:
@@ -142,7 +167,8 @@ def totals(rs: list[dict]) -> str:
     books = [r for r in rs if r["type"] == "book"]
     return (f"pcc {len(rs)}; books {t['book']} (open {sum(r['open'] == 'yes' for r in books)}); campaigns "
             f"{t['campaign']}; homebrew {t['homebrew']}; other game mode {t['other game mode']}; folders on branch {sum(r['on_branch'] == 'yes' for r in rs)}; "
-            f"done {sum(is_done(r) for r in books)}; held {sum(r.get('held', '-') != '-' for r in rs)}; check green {sum(r['check'] == 'green' for r in rs)}; "
+            f"done {sum(is_done(r) for r in books)}; held {sum(r.get('held', '-') != '-' for r in rs)}; "
+            f"left out {sum(r.get('left_out', '-') != '-' for r in rs)}; check green {sum(r['check'] == 'green' for r in rs)}; "
             f"check yellow {sum(r['check'] == 'yellow' for r in rs)}; check red {sum(r['check'] == 'red' for r in rs)}; "
             f"records {sum(r['records'] for r in rs)}")
 
