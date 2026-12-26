@@ -2,12 +2,12 @@
   "population": "in_scope",
   "completeness": "chassis_only",
   "data": {
-    "key": "Snake (Black Mamba)",
-    "name": "Snake (Black Mamba)",
+    "key": "Snake (Tiny/Viper)",
+    "name": "Snake (Tiny/Viper)",
     "description": null,
     "mod_of": {
-      "kind": "race",
-      "key": "Snake (Black Mamba)",
+      "kind": "monster",
+      "key": "Snake (Tiny/Viper)",
       "category": null
     },
     "raw_tokens": [
@@ -21,8 +21,8 @@
     "kind": "lst_token",
     "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_races.lst",
     "sha256": "2124738281df60eb94b8e0beb2d092a438d60205f97b62ead031baca4c8f4679",
-    "line": 25,
-    "record_key": "Snake (Black Mamba).MOD"
+    "line": 28,
+    "record_key": "Snake (Tiny/Viper).MOD"
   },
   "license": "OGL",
   "pi_field": null,

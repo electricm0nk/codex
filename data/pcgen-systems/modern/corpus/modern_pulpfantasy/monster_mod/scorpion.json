@@ -6,7 +6,7 @@
     "name": "Scorpion",
     "description": null,
     "mod_of": {
-      "kind": "race",
+      "kind": "monster",
       "key": "Scorpion",
       "category": null
     },

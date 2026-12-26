@@ -2,18 +2,18 @@
   "population": "in_scope",
   "completeness": "chassis_only",
   "data": {
-    "key": "Snake (Cobra)",
-    "name": "Snake (Cobra)",
+    "key": "Octopus (Giant)",
+    "name": "Octopus (Giant)",
     "description": null,
     "mod_of": {
-      "kind": "race",
-      "key": "Snake (Cobra)",
+      "kind": "monster",
+      "key": "Octopus (Giant)",
       "category": null
     },
     "raw_tokens": [
       {
         "key": "SOURCEPAGE",
-        "value": "p.152"
+        "value": "p.151"
       }
     ]
   },
@@ -21,8 +21,8 @@
     "kind": "lst_token",
     "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_races.lst",
     "sha256": "2124738281df60eb94b8e0beb2d092a438d60205f97b62ead031baca4c8f4679",
-    "line": 24,
-    "record_key": "Snake (Cobra).MOD"
+    "line": 18,
+    "record_key": "Octopus (Giant).MOD"
   },
   "license": "OGL",
   "pi_field": null,

@@ -2,18 +2,18 @@
   "population": "in_scope",
   "completeness": "chassis_only",
   "data": {
-    "key": "Monitor Lizard",
-    "name": "Monitor Lizard",
+    "key": "Chimpanzee",
+    "name": "Chimpanzee",
     "description": null,
     "mod_of": {
-      "kind": "race",
-      "key": "Monitor Lizard",
+      "kind": "monster",
+      "key": "Chimpanzee",
       "category": null
     },
     "raw_tokens": [
       {
         "key": "SOURCEPAGE",
-        "value": "p.150"
+        "value": "p.149"
       }
     ]
   },
@@ -21,8 +21,8 @@
     "kind": "lst_token",
     "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_races.lst",
     "sha256": "2124738281df60eb94b8e0beb2d092a438d60205f97b62ead031baca4c8f4679",
-    "line": 16,
-    "record_key": "Monitor Lizard.MOD"
+    "line": 13,
+    "record_key": "Chimpanzee.MOD"
   },
   "license": "OGL",
   "pi_field": null,
