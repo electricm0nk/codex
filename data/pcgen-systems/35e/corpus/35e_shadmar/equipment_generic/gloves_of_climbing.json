@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:01:48Z",
+  "data": {
+    "key": "Gloves of Climbing",
+    "name": "Gloves of Climbing",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Glove.Wondrous.Cursed"
+      },
+      {
+        "key": "COST",
+        "value": "61500"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SLOTS",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/shadmar/shadmar_equip.lst",
+    "sha256": "3919fb933135528a13e8e100e4ee5fba3a280ab9f639edee8119b735f5508e16",
+    "line": 25,
+    "record_key": "Gloves of Climbing"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

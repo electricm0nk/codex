@@ -1,0 +1,79 @@
+{
+  "campaign": "From the laboratory of the Mad Wizard Shadmar (Rev. 2)",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/nitehawk_interactive/shadmar/shadmar_equip.lst",
+      "35e/nitehawk_interactive/shadmar/shadmar_spells.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_shadmar",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 19,
+      "pcgen": 19
+    },
+    "spell": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 81,
+    "pi_review": "not needed",
+    "records_processed": 25,
+    "records_redacted": 2,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "3.5 RSRD Basics",
+      "path": "35e/wizards_of_the_coast/rsrd/basics/_rsrd_basics.pcc",
+      "status": "held:35e_rsrd_basics"
+    },
+    {
+      "campaign": "Outcastia Campaign Book II - Players Guide Book",
+      "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/book_2_outcastia_players_guide.pcc",
+      "status": "held:35e_book_2_outcastia_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/nitehawk_interactive/shadmar/shadmar.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 4,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [
+      {
+        "line": 42,
+        "tag": "ALLOWDUPES",
+        "text": "ALLOWDUPES:SPELL"
+      }
+    ],
+    "source_rows": 29
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -n -E '(^|\t)(ALLOWDUPES):' \"$PCGEN_CORPUS_ROOT/35e/nitehawk_interactive/shadmar/shadmar.pcc\"",
+      "what": "1 .pcc rule line(s) (ALLOWDUPES) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "35e/nitehawk_interactive/shadmar/shadmar.pcc"
+    }
+  ]
+}

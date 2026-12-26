@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:01:48Z",
+  "data": {
+    "key": "Circlet of the Learned",
+    "name": "Circlet of the Learned",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Headgear.Circlet.Cursed"
+      },
+      {
+        "key": "COST",
+        "value": "47500"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Knowledge|15|TYPE=Insight"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/shadmar/shadmar_equip.lst",
+    "sha256": "3919fb933135528a13e8e100e4ee5fba3a280ab9f639edee8119b735f5508e16",
+    "line": 21,
+    "record_key": "Circlet of the Learned"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

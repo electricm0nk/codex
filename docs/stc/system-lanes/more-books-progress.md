@@ -16,3 +16,4 @@ guarded word is written here. The receipt of each step is in `more-books-receipt
   `LICENSE:` line that claims names still holds; book.json keeps `license.pi_review` `needed` and a new
   `license.pi_review_note` (`book_lane.PI_REVIEW_NOTE`); test `PiReviewBooksComeIn`, and
   `MarkedRulesWordsReason` moved to the ruled state. Of the 16: 12 in, 4 still held by a second reason (receipt M3).
+- book 35e_shadmar: done. Records 25 (`find data/pcgen-systems/35e/corpus/35e_shadmar -mindepth 2 -name '*.json' | wc -l`), check yellow (`python3 scripts/book_lane.py check --id 35e_shadmar`); gate: name guard 0 hits, flagged-name check 0 hits, longest path .

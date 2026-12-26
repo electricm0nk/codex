@@ -1,0 +1,114 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:01:48Z",
+  "data": {
+    "key": "Razor Shield of Travel",
+    "name": "Razor Shield of Travel",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Razor Shield",
+      "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_equip_weapons.lst",
+      "line": 14
+    },
+    "mods": [
+      {
+        "path": "35e/nitehawk_interactive/shadmar/shadmar_equip.lst",
+        "line": 28,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Magic.Cursed"
+          },
+          {
+            "key": "COST",
+            "value": "182650"
+          },
+          {
+            "key": "WT",
+            "value": "6"
+          },
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.13"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Razor Shield"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.Piercing.Dagger.MeleeSlashing"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield.Light"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-1"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Shield"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Cursed"
+      },
+      {
+        "key": "COST",
+        "value": "182650"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/shadmar/shadmar_equip.lst",
+    "sha256": "3919fb933135528a13e8e100e4ee5fba3a280ab9f639edee8119b735f5508e16",
+    "line": 41,
+    "record_key": "Razor Shield of Travel"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

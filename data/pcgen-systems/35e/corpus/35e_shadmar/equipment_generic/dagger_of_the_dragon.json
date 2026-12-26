@@ -1,0 +1,118 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:01:48Z",
+  "data": {
+    "key": "Dagger of the Dragon",
+    "name": "Dagger of the Dragon",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Dagger",
+      "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_arms_and_armor.lst",
+      "line": 62
+    },
+    "mods": [
+      {
+        "path": "35e/nitehawk_interactive/shadmar/shadmar_equip.lst",
+        "line": 9,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Magic.Cursed"
+          },
+          {
+            "key": "COST",
+            "value": "34552"
+          },
+          {
+            "key": "WT",
+            "value": "2"
+          },
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.8"
+          },
+          {
+            "key": "BONUS",
+            "value": "WEAPON|TOHIT,DAMAGE|2|TYPE=Enhancement"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Dagger"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.Finesseable.Ranged.Thrown.Simple.Standard.Piercing.Slashing.Dagger"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "WIELD",
+        "value": "Light"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Cursed"
+      },
+      {
+        "key": "COST",
+        "value": "34552"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT,DAMAGE|2|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/shadmar/shadmar_equip.lst",
+    "sha256": "3919fb933135528a13e8e100e4ee5fba3a280ab9f639edee8119b735f5508e16",
+    "line": 8,
+    "record_key": "Dagger of the Dragon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
