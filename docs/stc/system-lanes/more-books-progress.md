@@ -146,3 +146,11 @@ receipts, not for book folders.
   (`awk -F'\t' 'NR>1{n[$3]+=$5} END{for (h in n) print h, n[h]}' docs/stc/system-lanes/more-books-left-out.tsv`).
   The rows of part 1 for the 11 books (the flagged-name check, no longer a gate for book folders) are gone from
   that file; they stay in its history (`git show 79925ee369:docs/stc/system-lanes/more-books-left-out.tsv`).
+- P6 tool: done. `system_lane_status.left_out`, `LEFT_OUT_FILE`: a book of `more-books-left-out.tsv` shows its
+  reason in a new last column `left out`, is no `--todo` line and is counted (`left out N`) in the totals. Test
+  first: `StatusLeftOutReason` (red before: no `left_out` key; green after).
+- P6 status: done. `python3 scripts/system_lane_status.py <S> --branch system/more-books` for 35e, 3e, spycraft, 5e,
+  darwins_world_2 (pinned PCGen, `book_lane_data` on PATH), not edited by hand; `<S>-private-repo.tsv` unchanged for
+  all 5. Totals (`grep '^Totals' docs/stc/system-lanes/<S>-status.md`): 35e folders 82, held 54, left out 0, records
+  28948; 3e folders 68, held 12, left out 0, records 19266; spycraft folders 2, records 1640; 5e folders 1, left out
+  1 (its reason in the row), records 176; darwins_world_2 folders 2, records 1336; check red 0 on each.
