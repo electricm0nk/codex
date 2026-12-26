@@ -1,0 +1,91 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:10Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_3e_undead_undeadspells_lst_20)",
+    "name": "Codex-Named Unit (spell_3e_undead_undeadspells_lst_20)",
+    "description": "This spell animates all of the dead within range.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=7|Sorcerer,Wizard=8"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Death=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 full round"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "10-ft/level radius spread centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round +1/level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.77"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell animates all of the dead within range."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/undead/undeadspells.lst",
+    "sha256": "671ffd72842fead1d1ecb3792ef48aeadf10e6608a2b866bea988e09dbd82c33",
+    "line": 20,
+    "record_key": "Codex-Named Unit (spell_3e_undead_undeadspells_lst_20)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_undead:undeadspells.lst:20"
+  }
+}

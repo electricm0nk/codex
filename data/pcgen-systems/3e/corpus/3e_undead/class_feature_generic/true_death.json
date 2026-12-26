@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:10Z",
+  "data": {
+    "key": "True Death ~ [redacted PI]",
+    "name": "True Death",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "True Death ~ [redacted PI]"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/undead/undead_abilities_class.lst",
+    "sha256": "59c9e09b73be1b3b1f8146959cc44ef6adc9e70fe67c38eb9f7cd3b13f3e38a1",
+    "line": 66,
+    "record_key": "True Death ~ [redacted PI]"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "key,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

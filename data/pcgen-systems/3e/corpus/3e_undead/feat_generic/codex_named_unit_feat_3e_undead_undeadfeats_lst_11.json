@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:10Z",
+  "data": {
+    "key": "Codex-Named Unit (feat_3e_undead_undeadfeats_lst_11)",
+    "name": "Codex-Named Unit (feat_3e_undead_undeadfeats_lst_11)",
+    "description": "You gain a +4 competence bonus on saves to shrug off the permanent effects of gaining a negative level and to resist any spells that deal negative levels.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,NG,CG"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=14"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +4 competence bonus on saves to shrug off the permanent effects of gaining a negative level and to resist any spells that deal negative levels."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/undead/undeadfeats.lst",
+    "sha256": "eaa3ee834ff84de57c2313b3b0ac6150dec7fbc71657005119415f79d2abd632",
+    "line": 11,
+    "record_key": "Codex-Named Unit (feat_3e_undead_undeadfeats_lst_11)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_undead:undeadfeats.lst:11"
+  }
+}
