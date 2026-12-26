@@ -1,0 +1,203 @@
+{
+  "campaign": "AEG - Evil Source Book - 3.5 Conversion",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "evil_abilitycategories.lst",
+      "evil_kits_races.lst"
+    ],
+    "not_ingested": {
+      "35e/alderac_entertainment_group/evil/evil_abilitycategories.lst": {
+        "rows": 1,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/alderac_entertainment_group/evil/evil_kits_races.lst": {
+        "rows": 61,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/alderac_entertainment_group/evil/evil_35e/evil_classes_35e.lst",
+      "35e/alderac_entertainment_group/evil/evil_35e/evil_spells_35e.lst",
+      "35e/alderac_entertainment_group/evil/evil_abilities_class.lst",
+      "35e/alderac_entertainment_group/evil/evil_abilitycategories.lst",
+      "35e/alderac_entertainment_group/evil/evil_languages.lst",
+      "35e/alderac_entertainment_group/evil/evil_deities.lst",
+      "35e/alderac_entertainment_group/evil/evil_domains.lst",
+      "35e/alderac_entertainment_group/evil/evil_races.lst",
+      "35e/alderac_entertainment_group/evil/evil_skills.lst",
+      "35e/alderac_entertainment_group/evil/evil_classes.lst",
+      "35e/alderac_entertainment_group/evil/evil_feats.lst",
+      "35e/alderac_entertainment_group/evil/evil_kits_races.lst",
+      "35e/alderac_entertainment_group/evil/evil_equip_potionsscrolls.lst",
+      "35e/alderac_entertainment_group/evil/evil_equip_rodsstaffswands.lst",
+      "35e/alderac_entertainment_group/evil/evil_equip_wondrousitems.lst",
+      "35e/alderac_entertainment_group/evil/evil_equip_artifacts.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_evil",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "deity": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "domain": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 51,
+      "pcgen": 51
+    },
+    "feat": {
+      "excluded": {},
+      "held": 33,
+      "pcgen": 33
+    },
+    "language": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "monster": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "race": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "skill": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "spell": {
+      "excluded": {},
+      "held": 24,
+      "pcgen": 24
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 40,
+    "pi_review": "needed",
+    "pi_review_note": "operator ruling 2026-12-26: the book is written; its 3 marked name(s) that are also rules words of the system are hidden in their own record only (name, key, description, file name), never inside tokens; pi_review stays needed",
+    "pi_rules_word_hashes": [
+      "04224b1d",
+      "a6e65fce",
+      "e16a9d4d"
+    ],
+    "pi_rules_words_count": 3,
+    "records_processed": 244,
+    "records_redacted": 51,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/alderac_entertainment_group/evil/evil_35e/evil_35e.pcc",
+  "rows": {
+    "mod_rows_as_records": 87,
+    "mod_rows_merged": 3,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "evil_classes.lst:10",
+        "evil_classes.lst:11",
+        "evil_classes.lst:12",
+        "evil_classes.lst:13",
+        "evil_classes.lst:14",
+        "evil_classes.lst:15",
+        "evil_classes.lst:16",
+        "evil_classes.lst:17",
+        "evil_classes.lst:18",
+        "evil_classes.lst:19",
+        "evil_classes.lst:27",
+        "evil_classes.lst:28",
+        "evil_classes.lst:29",
+        "evil_classes.lst:30",
+        "evil_classes.lst:31",
+        "evil_classes.lst:32",
+        "evil_classes.lst:33",
+        "evil_classes.lst:34",
+        "evil_classes.lst:35",
+        "evil_classes.lst:36",
+        "evil_classes.lst:44",
+        "evil_classes.lst:45",
+        "evil_classes.lst:46",
+        "evil_classes.lst:47",
+        "evil_classes.lst:48",
+        "evil_classes.lst:49",
+        "evil_classes.lst:50"
+      ],
+      "excluded by the INCLUDE/EXCLUDE option of its .pcc line": [
+        "evil_domains.lst:7"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "evil_classes.lst:24",
+        "evil_classes.lst:26",
+        "evil_classes.lst:41",
+        "evil_classes.lst:43",
+        "evil_classes.lst:7",
+        "evil_classes.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 281
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/alderac_entertainment_group/evil/evil_35e/evil_35e.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/alderac_entertainment_group/evil/evil_35e/evil_35e.pcc"
+    },
+    {
+      "command": "grep -rn 'NAMEISPI:YES' \"$PCGEN_CORPUS_ROOT/35e/alderac_entertainment_group/evil/evil_35e\"",
+      "what": "PI review needed: 3 marked name(s) are also rules words of the system (a TYPE value, token key or row name of the open SRD books), redacted only in the name, key, description and file name of the marked record, never inside tokens; by the 8 hex of the SHA-256 of the name (`book_lane.name_hash`): 04224b1d, a6e65fce, e16a9d4d",
+      "where": "35e/alderac_entertainment_group/evil/evil_35e/evil_35e.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/alderac_entertainment_group/evil/evil_abilitycategories.lst\"",
+      "what": "1 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/alderac_entertainment_group/evil/evil_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/alderac_entertainment_group/evil/evil_kits_races.lst\"",
+      "what": "61 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/alderac_entertainment_group/evil/evil_kits_races.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_evil -path '*_mod/*.json' | wc -l",
+      "what": "87 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "evil_spells_35e.lst"
+    }
+  ]
+}

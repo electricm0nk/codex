@@ -122,3 +122,4 @@ receipts, not for book folders.
   <its book.json pcgen_path>`; stamp-only files put back; committed: `book.json` only (1 todo entry, 2 lines). Check
   yellow; name guard 0 hits.
 - book 35e_dragons (P2): done. Records 147 (`find data/pcgen-systems/35e/corpus/35e_dragons -mindepth 2 -name '*.json' | wc -l`), check yellow (`python3 scripts/book_lane.py check --id 35e_dragons`); no hold reason, no `ISLICENSED:YES`; gate 0 hits, 0 kept (`python3 scripts/book_lane.py gate --id 35e_dragons`); name guard diff and path list 0 hits; longest path 144.
+- book 35e_evil (P2): done. Records 244 (`find data/pcgen-systems/35e/corpus/35e_evil -mindepth 2 -name '*.json' | wc -l`), check yellow (`python3 scripts/book_lane.py check --id 35e_evil`); no hold reason, no `ISLICENSED:YES`; gate 0 hits, 31 kept uses of 3 rules word(s) (`python3 scripts/book_lane.py gate --id 35e_evil`); name guard diff and path list 0 hits; longest path 131.

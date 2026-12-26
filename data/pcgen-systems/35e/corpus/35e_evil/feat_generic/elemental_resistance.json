@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:18Z",
+  "data": {
+    "key": "Elemental Resistance",
+    "name": "Elemental Resistance",
+    "description": "You ignore the first 25 points of damage from one element source.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Infernal"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Infernal Pact"
+      },
+      {
+        "key": "DESC",
+        "value": "You ignore the first 25 points of damage from one element source."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Acid|Cold|Electricity|Fire|Sonic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/evil/evil_feats.lst",
+    "sha256": "fd9bd603f31c0b5da88b55ec0fe5a8d36e2e62e427ae35503e18cc1ba64c3301",
+    "line": 9,
+    "record_key": "Elemental Resistance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

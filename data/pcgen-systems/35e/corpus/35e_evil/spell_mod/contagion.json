@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Contagion",
+    "name": "Contagion",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Contagion",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Destruction,Disease,Plague=3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/evil/evil_35e/evil_spells_35e.lst",
+    "sha256": "ba530a57ba6350983c09df0261a669042abf93013bfd7bff38c3a4bddbf0854a",
+    "line": 43,
+    "record_key": "Contagion.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

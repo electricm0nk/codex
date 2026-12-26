@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:18Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_35e_evil_evil_deities_lst_8)",
+    "name": "Codex-Named Unit (deity_35e_evil_evil_deities_lst_8)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Darkness,Evil|PREALIGN:LE,TN,NE,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Lord of the Dark"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|None"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Evil"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Sap"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      }
+    ],
+    "description": "Lord of the Dark"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/evil/evil_deities.lst",
+    "sha256": "cd10480aa9d46045138accb168faf5ef98d1162b57fc1e20f4a4f094f76fd4dd",
+    "line": 8,
+    "record_key": "Codex-Named Unit (deity_35e_evil_evil_deities_lst_8)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_evil:evil_deities.lst:8"
+  }
+}
