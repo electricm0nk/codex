@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:37Z",
+  "data": {
+    "key": "Force Control Shape",
+    "name": "Force Control Shape",
+    "description": "The secret tome, the Rule of Dawn, has shown you much in controlling lycanthropes.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Order"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=13"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,PerpetualDay"
+      },
+      {
+        "key": "DESC",
+        "value": "The secret tome, the Rule of Dawn, has shown you much in controlling lycanthropes."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_feats.lst",
+    "sha256": "6cbbfd2e372deae3ce199ab328700ebfffa30b8274d65a4ca5461c46a40aea37",
+    "line": 20,
+    "record_key": "Force Control Shape"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

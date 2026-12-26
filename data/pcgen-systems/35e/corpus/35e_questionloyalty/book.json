@@ -1,0 +1,138 @@
+{
+  "campaign": "A Question of Loyalty: A Guidebook to Military Orders",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "questionloyalty_categories_core.lst"
+    ],
+    "not_ingested": {
+      "35e/alea_publishing_group/question_of_loyalty/questionloyalty_categories_core.lst": {
+        "rows": 4,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/alea_publishing_group/question_of_loyalty/questionloyalty_categories_core.lst",
+      "35e/alea_publishing_group/question_of_loyalty/questionloyalty_abilities.lst",
+      "35e/alea_publishing_group/question_of_loyalty/questionloyalty_class_prestige_epic.lst",
+      "35e/alea_publishing_group/question_of_loyalty/questionloyalty_class_prestige.lst",
+      "35e/alea_publishing_group/question_of_loyalty/questionloyalty_feats.lst",
+      "35e/alea_publishing_group/question_of_loyalty/questionloyalty_races_monsters.lst",
+      "35e/alea_publishing_group/question_of_loyalty/questionloyalty_skills.lst",
+      "35e/alea_publishing_group/question_of_loyalty/questionloyalty_spells.lst",
+      "35e/alea_publishing_group/question_of_loyalty/questionloyalty_templates.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_questionloyalty",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 62,
+      "pcgen": 62
+    },
+    "class": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "feat": {
+      "excluded": {},
+      "held": 38,
+      "pcgen": 38
+    },
+    "monster": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "skill": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "spell": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "template": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 6,
+    "pi_review": "needed",
+    "pi_review_note": "operator ruling 2026-12-26: the book is written; its 1 marked name(s) that are also rules words of the system are hidden in their own record only (name, key, description, file name), never inside tokens; pi_review stays needed",
+    "pi_rules_word_hashes": [
+      "94c41436"
+    ],
+    "pi_rules_words_count": 1,
+    "records_processed": 123,
+    "records_redacted": 6,
+    "third_party_copyright_lines": [
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "questionloyalty_class_prestige.lst:12",
+        "questionloyalty_class_prestige.lst:13",
+        "questionloyalty_class_prestige.lst:15",
+        "questionloyalty_class_prestige.lst:16",
+        "questionloyalty_class_prestige.lst:17",
+        "questionloyalty_class_prestige.lst:18",
+        "questionloyalty_class_prestige.lst:19",
+        "questionloyalty_class_prestige_epic.lst:11",
+        "questionloyalty_class_prestige_epic.lst:12",
+        "questionloyalty_class_prestige_epic.lst:13",
+        "questionloyalty_class_prestige_epic.lst:14"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "questionloyalty_class_prestige.lst:10",
+        "questionloyalty_class_prestige.lst:8",
+        "questionloyalty_class_prestige_epic.lst:10",
+        "questionloyalty_class_prestige_epic.lst:8"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 138
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/alea_publishing_group/question_of_loyalty/questionloyalty.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/alea_publishing_group/question_of_loyalty/questionloyalty.pcc"
+    },
+    {
+      "command": "grep -rn 'NAMEISPI:YES' \"$PCGEN_CORPUS_ROOT/35e/alea_publishing_group/question_of_loyalty\"",
+      "what": "PI review needed: 1 marked name(s) are also rules words of the system (a TYPE value, token key or row name of the open SRD books), redacted only in the name, key, description and file name of the marked record, never inside tokens; by the 8 hex of the SHA-256 of the name (`book_lane.name_hash`): 94c41436",
+      "where": "35e/alea_publishing_group/question_of_loyalty/questionloyalty.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/alea_publishing_group/question_of_loyalty/questionloyalty_categories_core.lst\"",
+      "what": "4 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_categories_core.lst"
+    }
+  ]
+}

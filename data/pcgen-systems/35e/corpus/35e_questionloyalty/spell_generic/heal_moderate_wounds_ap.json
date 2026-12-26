@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:37Z",
+  "data": {
+    "key": "Heal Moderate Wounds ~ AP",
+    "name": "Heal Moderate Wounds ~ AP",
+    "description": "This spell functions like cure moderate wounds [PHB Chapter.11], except as noted above.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Heal Moderate Wounds"
+      },
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Healing"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,Quicken Spell"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 free action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will half (harmless); see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless); see text"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell functions like cure moderate wounds [PHB Chapter.11], except as noted above."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_spells.lst",
+    "sha256": "79c00786219aaf611722e72151cc30c1f12f3de5c4cf526190a5053258bfc7c0",
+    "line": 8,
+    "record_key": "Heal Moderate Wounds ~ AP"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

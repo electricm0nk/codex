@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:37Z",
+  "data": {
+    "key": "Improved Share Spells",
+    "name": "Improved Share Spells",
+    "description": "Your bond between you and your companion has strengthened.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Must have one of the following: Animal Companion, Animal Companion class ability or Summon Familiar class ability"
+      },
+      {
+        "key": "DESC",
+        "value": "Your bond between you and your companion has strengthened."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_feats.lst",
+    "sha256": "6cbbfd2e372deae3ce199ab328700ebfffa30b8274d65a4ca5461c46a40aea37",
+    "line": 27,
+    "record_key": "Improved Share Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
