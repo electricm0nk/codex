@@ -148,3 +148,4 @@ Batches 2, 3 and 4 go in one pull request (the operator chose option 1 of 3). Re
 ## Operator direction, 2026-12-23 19:05
 
 "Remember to use our test-broker". Record: decisions.md D-17.
+- 2026-12-24 18:15 (operator, STC-50 run): batches 5 to 13 (93 books) go to `develop` in one pull request. Package decisions.md D-18.

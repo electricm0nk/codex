@@ -8,4 +8,6 @@
 - `AGENTS.md` rule 10 and "If you are dispatching work to other agents".
 - `docs/governance/ogl-pi-blacklist.md` — the PI sort; `docs/governance/no-stub-mvp-doctrine.md` — the per-cycle audit.
 - `docs/governance/blocker-closure-doctrine.md` — the rule `decisions.md` D-2 overrides for this package.
-- Retrospective (Z1 adds it here): `docs/retro/<slug>-retrospective.md`.
+- Retrospective (closure Z1): `docs/retro/stc-50-remaining-pf-books-in-lanes-retrospective.md` — lane cost, why the batches merged in fewer
+  pull requests than planned, the check cost, the hidden panic, the three missing join steps, the YouTrack section, named changes.
+- The book path as it ran: `docs/architecture/corpus-ingest.md`, "How to onboard a book".

@@ -163,3 +163,9 @@ Operator: "Remember to use our test-broker". This replaces the first sentence of
   cold build folder (390 s of it the build). The warm build folder was not timed.
 - Limits: only the HEAD commit is sent; files written on the machine are lost; no direct ssh.
 - The door `scripts/run_tests.sh` still cannot lease (todo T-1): agents call the wrapper. Local cargo is the fallback.
+
+## D-18. Batches 5 to 13 go in one pull request (operator, 2026-12-24 18:15)
+
+The lead asked: how do the 93 books of batches 5 to 13 on `stc50/big-join` go to `develop`: one pull request, three, or
+nine (D-4). Operator: "One pull request". It changes D-4 for batches 5 to 13: one branch (`stc50/big-join`), one check,
+one merge. The receipt is `artifacts/joins/big-join.md` on that branch.

@@ -810,37 +810,64 @@ the graceful-skip pattern shown above.
 
 ## How to onboard a book
 
-PF1e book onboarding is open work. Ten books were added by STC-48 along this path; the path is in
-`docs/stc/stc-48-paizo-books-first-ten/technical-design.md` §1 to §5. The old procedure
-`docs/governance/book-ingestion-playbook.md` is retired and is history only. The `v06_work_inventory` binary it used is gone.
-The frozen inventory `docs/work-inventory.json` is never edited; added books go in `docs/work-inventory.pathfinder-1e-added.json`.
+STC-50 added 128 PF books along this path (`docs/stc/stc-50-remaining-pf-books-in-lanes/`). The full join recipe, step
+by step, is `workflow-instruction.md` section 5 of that package; the receipts that ran it are its `artifacts/joins/`
+(`J1.md`, `land-2-4.md`, `big-join.md`). The STC-48 path (`docs/stc/stc-48-paizo-books-first-ten/technical-design.md`)
+and `docs/governance/book-ingestion-playbook.md` are history. The frozen `docs/work-inventory.json` is never edited.
 
-The path for one book:
+**1. Lane, one per book (no cargo, seconds per book).** In the book's own tree:
 
-1. Set the oracle: `scripts/fetch-pcgen-oracle.sh` (the pin is `scripts/pcgen-oracle-pin.env`).
-2. Add the book id to `BOOK_DIRS` in `crates/codex-ingest/src/pcgen_import/system_books.rs`, sorted.
-3. Make the added inventory: `python3 scripts/book_inventory_producer.py --out docs/work-inventory.pathfinder-1e-added.json --book <id>`
-   (`--check --out <file>` exits 1 on a difference). Name every added book in one run; a single `--book` drops the others.
-4. List the missing registrations: `python3 scripts/book_onboarding_check.py <id>` (exit 0 clean, 1 faults, 2 cannot answer). It is a floor:
-   a book can pass it and still leave a red build.
-5. Write the data with the generators, in the order of `technical-design.md` §3 (`sheet_rule_convert --dump` to scratch, never `--write`;
-   `gen_settled_corpus`, the gap-table generators, `ingest_spells`, `gen_cache_class_feature`, `ingest_races`,
-   `ingest_race_traits`, then `rules_tables_package --write` and `--check`, then the `enrich_*_raw_tokens` post-steps).
-6. Write `data/corpus/<id>/LICENSE.json` and a row in `docs/governance/license-matrix.md`
-   (`docs/governance/ogl-pi-blacklist.md` §5). A record that carries another publisher's copyright line is left out.
-7. Move the pinned counts (`technical-design.md` §4), then run the gates of `scripts/verify.sh` (`technical-design.md` §5).
-   The pull request check is the gate for the wide runs (`AGENTS.md` rule 10).
+```bash
+eval "$(bash scripts/fetch-pcgen-oracle.sh --quiet)"              # PCGEN_CORPUS_ROOT, PCGEN_REPO_DIR at the pin
+python3 scripts/book_lane.py needs "<pcgen path>"                  # the books it needs: held, or lanes of their own
+python3 scripts/book_lane.py run --id <id> --pcgen-path "<pcgen path>"   # writes data/corpus/<id>/ only
+python3 scripts/book_lane.py check --id <id>                       # exit 0
+```
 
-**The per-file count-pinning tax.** The cost of a book is per file, not per record. The tax is touching each place that pins a count:
-the book's `rules_catalog/<book>/` resolver and its test; the generators and their round-trip tests; every count assertion in
-`tests/`, `src/` and `apps/` that names the book; `RuleSetId` and the cross-book registries (`feats_all.rs`,
-`monster_chassis::MONSTER_BOOKS`, `class_spell_levels.rs`); and the Product Identity screening path if the book brings a record shape the
-blacklist has not seen. Derive every count with a command, cite it, and re-derive at time of use.
-Before a commit that adds or removes records, `grep` for the old and new counts across `tests/`, `src/`, `apps/`.
+`run` makes the Python kinds (template, power, domain, language, skill, deity, ability, race trait), the member typing
+and `_settled/` bundles (the `book_lane_data` binary, on `PATH`, built once per tool change), `LICENSE.json` and
+`data/corpus/<id>/book.json`. Every other kind is named `join: ...` in `book.json` and made at the join. A book id or
+name that holds a blacklisted term gets neutral names (`scripts/codex_neutral_name.py`). A tool that rewrote another
+book's files: restore them, never commit them.
 
-Book counts: use one denominator per figure and name it. `ls -d data/corpus/*/ | wc -l` counts corpus folders;
-`awk '/pub enum RuleSetId/,/^}/' src/rules_core/rules_catalog/mod.rs | grep -cE "^\s+[A-Z][A-Za-z0-9_]*,\s*$"` counts `RuleSetId` variants.
-Starfinder 1e has its own book registry (`system_books.rs`, see §"The Starfinder 1e converter").
+**2. Prep, per book, no cargo.** Lane-data fix-ups, trait records (`book_lane.py make --id <id> --kind trait`), and an
+empty book leaves here (`book_lane.py check` prints `FAIL zero records`). Recipe section 5, steps 1 and 2.
+
+**3. Join, one branch per pull request.** In this order (recipe steps 3 to 13):
+
+1. the added inventory: `python3 scripts/book_inventory_producer.py --out docs/work-inventory.pathfinder-1e-added.json --book <id> ...`
+   (every added book in one run);
+2. monster and companion tables: `scripts/transcribe_monster_tables.py`, `scripts/transcribe_companion_tables.py`;
+3. the generated lists: `python3 scripts/book_registry.py --join <ids> && python3 scripts/book_registry.py --write`
+   (spell modules, class family list, gap lists, monster and companion rows and wire codes; it prints one `todo` line
+   per row a person still writes; `--check` exits 0 when the lists match the `book.json` files);
+4. spells (`ingest_spells <id>`, `gen_cache_spell_lane_dump`), then the whole-tree generators (`gen_settled_corpus`,
+   the gap-table and gap-cache generators, `gen_cache_class_feature`, `rules_tables_package --write`, `gen_book_cache`),
+   `book_registry.py --join` again once the gap tables exist;
+5. **`settle_equipment_prices`** before the enrichers and the last `gen_settled_corpus`; `settle_equipment_prices -- --check`
+   prints 0 files after (todo T-38; without it a lane's unpriced records keep their raw `COST`);
+6. enrichers (`enrich_equipment_raw_tokens`, `enrich_class_raw_tokens`, `gen_class_feature_grants`), then
+   `gen_settled_corpus`, `rules_tables_package --write` and `--check`;
+7. the lane recount: `book_lane.py run` and `book_lane.py check --id <id> --after-join` per book;
+8. **`restamp_wiring_class <ids>`** over the joined books (todo T-39; the big join restamped 1626 records, `git show --stat cba3a789ee | tail -1`; the tool
+   writes sorted keys, so keep only the `wiring_class` and `wiring_class_signals` changes);
+9. **the `LICENSE.json` recount** after every whole-tree generator has written (todo T-60; 12 books drifted in the
+   big join, `grep -n 'records_redacted. were stale' docs/stc/stc-50-remaining-pf-books-in-lanes/artifacts/joins/big-join.md`; the receipt used `book_lane.py`'s own `records` and `write_license`, not a rerun of `run`);
+10. the converter: `cargo run --locked --release -p codex-ingest --bin sheet_rule_convert -- --write`;
+11. the count pins: `python3 scripts/book_counts.py --write`, `--pins-from-tests` (moves each by-hand pin a failing
+    `assert_eq!` names; read every `moved` line against the diff), `--check`; then `book_registry.py --check`;
+12. the judgment rows by hand (book collisions, cross-book feat keys, the trap baseline, `price-unknown.json`);
+13. the quick stages: the one `scripts/verify.sh --local --only ...` command of the recipe's section 6, and the
+    package name guard `python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json`.
+
+**4. The pull request check is the gate** (`AGENTS.md` rule 10). A job stops at its first red step, so a round shows
+one red target per job: run the job's steps locally with `--no-fail-fast` before a fix push. A panic in a shared
+catalog (a book with no wire code) hides every test behind it.
+
+Book counts: name the denominator. `ls -d data/corpus/*/ | wc -l` counts corpus folders;
+`awk '/pub enum RuleSetId/,/^}/' src/rules_core/rules_catalog/mod.rs | grep -cE "^\s+[A-Z][A-Za-z0-9_]*,\s*$"` counts
+`RuleSetId` variants. `python3 scripts/book_onboarding_check.py <id>` lists missing registrations; it misses 12 of the
+generated lists (todo T-5). Starfinder 1e has its own book registry (`system_books.rs`, see §"The Starfinder 1e converter").
 
 ## How to extend
 

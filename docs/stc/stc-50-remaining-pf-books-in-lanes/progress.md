@@ -7,7 +7,7 @@ date: 2026-12-22
 
 # STC-50 — progress
 
-Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
+**Status: closed 2026-12-25** (closure Z1, CODEX-222). Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
 
 ## Launch values (set after P0, decisions.md D-9)
 
@@ -41,12 +41,37 @@ Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
 - 2026-12-23 J2, J3, J4 prepared on their own branches on top of the first J1 head: `stc50/batch-2-prep` `3db600fead` (7 of 9 books), `stc50/batch-3-prep` `a019581dbe` (8 of 10), `stc50/batch-4-prep` `cecdb2acac` (9 of 10). Left out, each a todo entry in its receipt: `andoran_spirit_of_liberty` (class differs from a later printing), `dungeons_of_golarion`, `bastards_of_golarion`, `cheliax_empire_of_devils` (book id holds a blacklisted term), `blood_of_the_ancients` (zero records). Decision (lead): the prepare steps are chained; the pull requests stay one at a time (D-4).
 - 2026-12-23 15:50 J2 land started: batch 2 moves onto `bd00293914` as branch `stc50/batch-2`. Decision (lead): no more prepare steps on the old head; each later batch lands on the one before it.
 - 2026-12-23 16:40 run 3 started after the operator's direction (D-15): 7 tool fixes and 9 triage agents.
+- 2026-12-23 17:20 run 3 ended: 7 tool fixes on branches `stc50/fix-<name>`; 4 of the 7 did not compile for lack of a local cargo slot. Triage of batches 5 to 13 in the lead's scratch folder (not in the repo).
+- 2026-12-23 18:40 #461 round 3 red: 3 pins (prestige-alone count, converter record count, frontend class roster). Fix round 3 pushed: `3f9a9c64a4`.
+- 2026-12-23 19:30 tools integrated: `stc50/tools` `7c49a22397` holds the 7 fixes and the join recipe (`workflow-instruction.md` section 5 on that branch). Cargo runs went to the test broker (D-17).
+- 2026-12-23 20:05 book prep for batches 5 to 13 and the 4 books left out before: 93 of 94 ready on `stc50/prep-b0` and `stc50/prep-b5` to `stc50/prep-b13`. Left out: `blood_of_the_ancients` (zero records). No cargo ran in this step.
+- 2026-12-23 20:10 big join started on `stc50/big-join` (93 books, generators, no pins yet). Landing of batches 2 to 4 runs on `stc50/batch-2-4` (D-16).
+- 2026-12-23 23:10 #461 merged into `develop` with `scripts/merge_pr.sh 461`: merge commit `4d8403e04d`. CODEX-209 Done. Build run 51506729131 (`publish-tester-release.yml`) started.
+- 2026-12-24 00:10 batches 2 to 4 landed on `stc50/batch-2-4` (24 books, receipt `artifacts/joins/land-2-4.md` on that branch); `develop` merged in; pull request #462 opened (D-16).
+- 2026-12-24 00:20 big join ended: 93 of 93 books on `stc50/big-join`, no pins yet. Run 4 started: batches 2 to 4 merge into it, pins once, stages.
+- 2026-12-24 03:35 #462 round 1 red: 2 root tests (bloodline count 36 to 38, one comment word) and 2 desktop tests (region of origin count, class facts file). Fix round 1 runs.
+- 2026-12-24 03:40 build after #461 green: `alpha-v0.50.201-4d8403e0`.
+- 2026-12-24 09:30: #462 round 2 was red on one slow test (`rules_core::class_census::tests::no_computed_class_is_unoffered_without_a_named_reason`, prestige literal 78 beside 79). Fix round 2 pushed `2f7cbda5ab`. Round 3 of the check runs.
+- 2026-12-24 12:45: `stc50/big-join` fix rounds 1 to 4 are pushed (head `5a65103895`, receipt `artifacts/joins/big-join.md`): feat identity collision, equipment prices, wiring class restamp, import speed, then the slow pins. Round 4 ran all 98 root slow rows and 88 of 280 desktop slow rows (figures from the agent result, run `wf_9c0f5289-9f1`). Two tests stay red: the Viking Bonus Feat gap notice (`ability_budget`) and ammunition with DAMAGE that gets an attack row (`character_hub`).
+- 2026-12-24 12:55: run 5 started (`wf_72080138-b38`): one agent fixes the two red tests, one agent runs the desktop slow rows that never ran (own tree `.worktrees/stc50-big-slow`, branch `stc50/big-join-slow`), then one agent merges both into `stc50/big-join`. No pull request for batches 5 to 13 is open: the operator has not said if they go in one, three or nine pull requests (ruling D-4 says one per batch).
+- 2026-12-24 14:32: #462 round 3 green; merged into `develop` with `scripts/merge_pr.sh 462` (merge commit `4bdd36822f`). CODEX-210, CODEX-211 and CODEX-212 set Done. In `develop` now: 35 books of this package (11 + 24). Build run 51653480943 runs.
+- 2026-12-24 15:45: run 5 ended (`wf_72080138-b38`), `stc50/big-join` at `b7d32cc129`: the two red slow tests are green; all 192 desktop slow rows that had not run have run (190 passed at once, figures from the agent result); one real defect fixed: 43 joined books had no wire code in the companion and monster catalogs, so those screens panicked.
+- 2026-12-24 18:10: run 6 ended (`wf_d0110304-1ab`), `stc50/big-join` at `539d78a546` with `develop` merged in: monster pins, six rows with no source page, the Horns of Naraga description (lead decision on CODEX-213, todd-review), five class catalog pins that the panic had hidden, companion and monster maps now generated by `scripts/book_registry.py`. Second lead decision on CODEX-213: six monster book titles with a product-identity term show the book code. Todo rows T-45 to T-53 added (`50868e6006`). Run 7 started: fast root tests by module. No pull request for batches 5 to 13 is open; the operator has not chosen one, three or nine pull requests.
+- 2026-12-25 10:35: run 7 ended (`wf_cf313105-0bc`), `stc50/big-join` at `542b463a01`: fast root tests by module; 8 red tests fixed (87 missing control tables, monster chassis pin, a duplicate record, license counts and others; receipt section "Land, fix round 7"). 98 codex-ingest integration targets did not run locally. Operator ruling D-18: one pull request for batches 5 to 13; the lead opens it.
+- 2026-12-25 10:40: pull request #463 opened from `stc50/big-join` (`542b463a01`) for batches 5 to 13 (D-18). Build after #462 green: `alpha-v0.50.202-4bdd3682`.
+- 2026-12-25 12:55: #463 round 1 red (`gh pr view 463 --json statusCheckRollup`): root job, one test; desktop job, two Market price tests. Run 8 had the root fix ready (`c13695d7df`, not pushed) and measured the import: this branch 608.7 s, `develop` 945.5 s for the 56 files of the check (agent figures, receipt section "Land, fix round 8"). Lead decision on CODEX-213 (todd-review): the cross-book .MOD wording stays. Todo rows T-54 to T-61 added (`1bfde32e93`). Fix round 1 started.
+- 2026-12-25 15:40: #463 fix round 1 pushed (`1e4c2e9fc9`, run `wf_368bb7be-13d`): of the 54 Market rows, 1 fixed at the source (a `.MOD` row of a held book now adds its cost), 1 priced from the cited price file, 52 listed in `price-unknown.json` with a reason; 2 of the 52 are priced by PCGen through a formula the converter does not read (todo). The desktop job steps ran locally with `--no-fail-fast`: 7 targets, 0 failed; frontend 255 of 255 files (agent figures, receipt section "Pull request #463, fix round 1"). Both desktop slow tier parts of round 1 ended green. Round 2 of the check runs.
+- 2026-12-25 18:27: #463 round 2 green on `1e4c2e9fc9` (7 of 7); merged into `develop`, merge commit `987183fa0b` (`gh pr view 463 --json mergeCommit`). In `develop` now: 128 books of this package (11 + 24 + 93); `blood_of_the_ancients` stays out (T-44). Build run 51864243788 runs.
+- 2026-12-25 closure Z1 (CODEX-222): `develop` merged into `tranche-50`; board read back (CODEX-213 to CODEX-221 and the two pilot book cards set Done with the pull request named); todo rows T-62 to T-68 (CODEX-432 to CODEX-438), T-61 done; retrospective `docs/retro/stc-50-remaining-pf-books-in-lanes-retrospective.md`; `docs/architecture/corpus-ingest.md` "How to onboard a book" rewritten for the lane path; release notes; sweep of `stc50/*` branches, trees and build folders; closing pull request opened. Package closed.
+- 2026-12-25 21:04: build after #463 green: `alpha-v0.50.203-987183fa` (`gh run view 51864243788`; Linux and macOS; the Windows job runs only on `test` and `main`).
 
 ## Batches
 
 | Batch | Lanes Done | PR | Check | Merged | Alpha |
 |---|---|---|---|---|---|
-| 1 | 9 of 9 and 2 pilot books | #461 | round 1 red (package name guard), round 2 red (root and desktop tests), round 3 running on `bd00293914` | | |
+| 1 | 9 of 9 and 2 pilot books | #461 | round 1 red (package name guard), round 2 red (root and desktop tests), round 3 red (3 pins), round 4 green on `3f9a9c64a4` (`gh pr checks 461`: 13 of 13 pass) | 2026-12-23 23:10, merge commit `4d8403e04d` | `alpha-v0.50.201-4d8403e0` (build run 51506729131 green: `gh run view 51506729131`) |
+| 2 to 4 | 24 books (7, 8, 9) | #462 | round 1 red (2 root tests, 2 desktop tests), fixed in `482989b24a`; round 2 red (one slow class census test, a stale prestige literal 78), fixed in `2f7cbda5ab`; round 3 green on `2f7cbda5ab` (`gh pr view 462 --json statusCheckRollup`: 7 of 7 SUCCESS) | 2026-12-24 14:32, merge commit `4bdd36822f` | `alpha-v0.50.202-4bdd3682` (build run 51653480943 green) |
+| 5 to 13 | 93 books | #463 (ruling D-18) | round 1 on `542b463a01` red: root job 1 test (racial trait prose), desktop job 2 tests (54 Market rows without a price); fix round 1 pushed `1e4c2e9fc9`; round 2 green on `1e4c2e9fc9` (`gh pr view 463 --json statusCheckRollup`: 7 of 7 SUCCESS) | 2026-12-25 about 18:30, merge commit `987183fa0b` | `alpha-v0.50.203-987183fa` (build run 51864243788 green) |
 
 ## Open blockers
 
@@ -60,3 +85,4 @@ Questions for the operator only (D-2). Card lines go in the cycle log, never her
 - 2026-12-23 16:30 (OPERATOR): "we are hardly making a dent in our quota - we need to be throwing more at it!" Recorded as D-15.
 - 2026-12-23 16:50 (OPERATOR): "1": batches 2, 3 and 4 go in one pull request. Recorded as D-16.
 - 2026-12-23 19:05 (OPERATOR): "Remember to use our test-broker". Recorded as D-17. The tools integration and the landing of batches 2 to 4 were stopped and started again at 19:30 with the broker as their first lane for cargo.
+- 2026-12-24 18:15 (OPERATOR): batches 5 to 13 go in one pull request. Recorded as D-18.
