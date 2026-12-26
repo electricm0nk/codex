@@ -2015,6 +2015,13 @@ class LicenceFromTheNeedingBook(unittest.TestCase):
         self.assertIn("5e_system_reference_document_5_0", lic["license_declaration"]["open_game_content"])
         m = json.loads((Path(S.book_root(str(tmp), book)) / "book.json").read_text())
         self.assertEqual(m["license"]["licence_from"], "5e_system_reference_document_5_0")
+        # more books lane part 2, P5: a todo entry on the COPYRIGHT lines names the .pcc that supplies the licence
+        cr = [t for t in m["todo"] if "COPYRIGHT" in t["what"]]
+        self.assertTrue(cr, m["todo"])
+        for t in cr:
+            self.assertIn(self.SRD, t["command"])
+            self.assertNotIn(self.HELPER, t["command"])
+            self.assertEqual(t["where"], self.SRD)
 
 
 class PiReviewBooksComeIn(unittest.TestCase):

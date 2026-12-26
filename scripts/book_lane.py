@@ -491,8 +491,9 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
     todo += lane_todo
     if lic["third_party_copyright_lines"]:
         todo.append({"what": f"third-party COPYRIGHT line(s) {lic['third_party_copyright_lines']} (1-based, among the "
-                     "COPYRIGHT: lines): review the units they name before records ship", "where": rel,
-                     "command": f"grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/{rel}\""})
+                     "COPYRIGHT: lines): review the units they name before records ship", "where": src,
+                     # P5: the .pcc that supplies the licence (M2: the needing book's, for a listed book)
+                     "command": f"grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/{src}\""})
     if pi_narrow:
         todo.append({"what": f"PI review needed: {len(pi_narrow)} marked name(s) are also rules words of the system "
                      "(a TYPE value, token key or row name of the open SRD books), redacted only in the name, key, "
@@ -584,7 +585,7 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
         manifest["todo"].append({
             "what": f"operator ruling: Section 15 line(s) {sec15_hit} (1-based, among the COPYRIGHT: lines) hold a name "
                     "the book marks NAMEISPI:YES and are redacted in LICENSE.json; the OGL asks for them verbatim",
-            "where": rel, "command": f"grep -n '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/{rel}\""})
+            "where": src, "command": f"grep -n '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/{src}\""})
     if pi_names:  # F2: the manifest names units and rows; PCGen paths stay as they are (the check reads them)
         keep = {k: manifest[k] for k in ("schema_version", "id", "pcgen_path", "system", "game_mode", "needs", "files",
                                          "oracle_sha", "generated_by")}  # the book id is the folder name (`35e_undead`)
