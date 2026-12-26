@@ -1197,8 +1197,14 @@ class RulesWordsStayInTokens(unittest.TestCase):
             self.assertNotIn("undead", p.name)
             self.assertNotIn("Undead", json.dumps({k: dom["data"][k] for k in ("name", "key", "description")}))
             self.assertEqual(m["license"]["pi_review"], "needed")
-            self.assertEqual(m["license"]["pi_rules_words"], ["Undead"])
-            self.assertTrue(any("rules words" in t["what"] for t in m["todo"]), m["todo"])
+            # more books lane part 2, P3: book.json gives a count and the 8-hex hashes, never the word in clear
+            self.assertNotIn("pi_rules_words", m["license"])
+            self.assertEqual(m["license"]["pi_rules_words_count"], 1)
+            self.assertEqual(m["license"]["pi_rules_word_hashes"], [hashlib.sha256(b"undead").hexdigest()[:8]])
+            entry = next(t for t in m["todo"] if "rules words" in t["what"])
+            self.assertNotIn("undead", json.dumps(entry).lower())
+            self.assertNotIn("undead", json.dumps(m["license"]).lower())
+            self.assertIn(hashlib.sha256(b"undead").hexdigest()[:8], entry["what"])
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

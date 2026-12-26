@@ -458,7 +458,9 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
     if perm:  # H3: the permission or policy sentence, verbatim (the book is held; it is kept with the run)
         lic["permission_lines"] = perm
     if pi_narrow:  # G3d: a marked name that is a rules word stays inside tokens: an operator reads it
-        lic["pi_rules_words"] = sorted(pi_narrow)
+        # more books lane part 2, P3: a count and the 8-hex hashes (`name_hash`), never the word in clear
+        lic["pi_rules_words_count"] = len(pi_narrow)
+        lic["pi_rules_word_hashes"] = sorted({name_hash(n) for n in pi_narrow})
         lic["pi_review"] = "needed"
         lic["pi_review_note"] = PI_REVIEW_NOTE.format(n=len(pi_narrow))
     tp_names = third_party_names(third_lines)
@@ -493,9 +495,10 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
     if pi_narrow:
         todo.append({"what": f"PI review needed: {len(pi_narrow)} marked name(s) are also rules words of the system "
                      "(a TYPE value, token key or row name of the open SRD books), redacted only in the name, key, "
-                     "description and file name of the marked record, never inside tokens: "
-                     + ", ".join(sorted(pi_narrow)), "where": rel,
-                     "command": f"grep -n -w -F -e '{sorted(pi_narrow)[0]}' \"$PCGEN_CORPUS_ROOT/{rel}\""})
+                     "description and file name of the marked record, never inside tokens; by the 8 hex of the "
+                     "SHA-256 of the name (`book_lane.name_hash`): " + ", ".join(sorted({name_hash(n) for n in pi_narrow})),
+                     "where": rel,
+                     "command": f"grep -rn 'NAMEISPI:YES' \"$PCGEN_CORPUS_ROOT/{os.path.dirname(rel)}\""})
     if notice["pi_review"] == "needed":
         todo.append({"what": f"PI review needed: LICENSE: line(s) {notice['license_lines_claiming_names']} of the .pcc "
                      "claim names of a kind (deities, equipment, feats, spells, ...) that NAMEISPI need not mark",
